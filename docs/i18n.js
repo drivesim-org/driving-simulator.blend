@@ -35,6 +35,23 @@ window.DRIVESIM_I18N = {
       ["Wheels & Cabin", "16\" VW Wellington 7-spoke alloys · Anthracite Cloth interior · VW Gamma + 6-CD", "16\" VW Road America twin-7-spoke alloys · Sonnenbeige Leather/Alcantara + Vavona Wood · VW MFD Nav"],
       ["Engine Badge & Plate", "1.9 TDI (AFN, 110 PS, red 'I') · WOB B5 198", "1.9 TDI PD (AVF, 130 PS, red 'DI') · WOB BG 301"]
     ],
+    comparePoloTitle: "Design Comparison: Polo III (6N, 1998) vs Polo III GP (6N2, 2000)",
+    comparePoloSub: "Drag the slider left or right to compare every authentic pre-facelift (6N) vs facelift (6N2) design change verified against Wikipedia reference photography.",
+    comparePoloFrontTitle: "Front Fascia — Pre-facelift 6N vs Facelift 6N2",
+    comparePoloRearTitle: "Rear Fascia — Pre-facelift 6N vs Facelift 6N2",
+    lbl6N: "Polo III (6N, 1998)",
+    lbl6N2: "Polo III GP (6N2, 2000)",
+    th6N: "VW Polo III (6N, 1998)",
+    th6N2: "VW Polo III GP (6N2, 2000)",
+    cmpPoloRows: [
+      ["Hood & Radiator Grille", "Straight hood leading edge (no notch), narrow matte-black 3-slat grille inside white frame", "Semicircular hood cutout for large VW emblem, wide 4-slat body-colored grille"],
+      ["Headlights & Turn Signals", "2-piece fluted H4 main glass + large separate amber-orange wraparound corner turn signal", "Clear crystal lens with dual H7+H1 faceted reflectors + crystal-clear white corner turn signal"],
+      ["Front Bumper & Side Trim", "Smooth bumper with single black lower intake, black side rub strips, black door handles & amber fender repeaters", "Body-colored protective molding strip, wide 3-section black mesh lower intake, painted rub strips/handles & clear repeaters"],
+      ["Rear License Plate & Tailgate", "License plate mounted on tailgate with recessed black key-handle below, 'SDI' left / 'POLO' right", "License plate relocated into deep rear bumper recess; clean tailgate with large VW, painted handle, 'POLO' left / 'TDI' (red I) right"],
+      ["Taillights", "Vertical outer amber turn section + ruby-red upper/center + white lower-inner reverse lens", "Full ruby-red crystal housings with dark-ruby center horizontal band (no amber or white lens)"],
+      ["Wheels & Cabin", "14\" 7-window Polo 6N wheels (4×100) · Classic green cluster, 4-spoke wheel, VW Beta IV & 3 heater dials", "14\" 8-petal Polo 6N2 wheels (4×100) · Lupo-style dual-pod blue/red cluster, 3-spoke wheel, VW Gamma V & Climatronic"],
+      ["Powertrain & Plate", "1.9 SDI (AGD, 64 PS, 4-cyl. NA + Bosch VP37) · WOB P6 198", "1.4 TDI PD (AMF, 75 PS, 3-cyl. Turbo + Balance Shaft + SMIC) · WOB P2 200"]
+    ],
     showcaseTitle: "Interactive Vehicle Showcases",
     showcaseSub: "Click any render to open fullscreen lightbox. Use Left/Right arrow keys to navigate.",
     catAll: "All (17)",
@@ -71,12 +88,12 @@ window.DRIVESIM_I18N = {
       "Rear Orthographic Verification — Taillights, Badges, Bumper & Exhaust",
       "Macro Close-up: Headlight Internals, Grille & Front Emblem",
       "Macro Close-up: Taillight Lenses, Reflectors, Badges & License Plate",
-      "Macro Close-up: Alloy Wheel, 5 Lug Bolts, Ventilated Disc & Caliper",
+      "Macro Close-up: Alloy Wheel, Lug Bolts, Ventilated Disc & Caliper",
       "Driver Cockpit — Cluster, Steering Wheel, Center Stack & Pedals",
       "Front Door Card & Jamb — Hinges, Check Strap, Trim & Controls",
       "Glass-Free Cabin — Front & Rear Seats, 5 Headrests & Door Seals",
-      "Open Trunk / Luggage Compartment — Weatherstrip, Gutter & Full Spare Wheel",
-      "Open Engine Bay — 1.9 TDI Powertrain, Piping, Battery & Coolant Tank",
+      "Open Trunk / Luggage Compartment — Weatherstrip, Gutter & Spare Wheel",
+      "Open Engine Bay — Diesel Powertrain, Piping, Battery & Coolant Tank",
       "Educational Engine Cutaway — Crankshaft, Pistons, Rods, Camshaft & Turbo",
       "Clutch & Gearbox Cutaway — Dual-Mass Flywheel, Shafts & Synchronizer Gears",
       "Complete Underbody — Subframe, Suspension, Exhaust, Fuel Tank & Heat Shields"
@@ -137,6 +154,34 @@ window.DRIVESIM_I18N = {
         plate: "WOB G4 199 (TÜV 01)",
         meshes: "1,175 meshes · 0 floating (BVH)",
         branding: "Hood, Front Doors, Rear Bumper + Roof Sign"
+      },
+      polo_6n2: {
+        shortName: "Polo III GP (6N2, 2000)",
+        title: "VW Polo III GP (6N2, 2000) 1.4 TDI PD",
+        tag: "Facelift · 6N2 · 2000",
+        summary: "Facelift A03 5-door hatchback with semicircular hood VW cutout, 4-slat white grille, clear crystal H7+H1 headlights, all-red taillights, bumper-mounted plate, dual-pod blue/red Lupo-style cluster, 14\" 8-petal wheels, and 3-cyl. 1.4 TDI PD (AMF) turbo + SMIC.",
+        body: "6N2 5-Door Hatch · A03 (3743 × 1655 × 1420 mm)",
+        engine: "1.4 TDI PD (AMF, 75 PS, 3-cyl. + Balance Shaft) · Transverse",
+        paint: "Candy White (LB9A) · Painted Moldings & Handles",
+        cabin: "Anthracite Cloth · Dual-Pod Blue/Red Cluster + Climatronic",
+        wheels: "14\" VW Polo 6N2 8-Petal (4×100) · 185/55 R14",
+        plate: "WOB P2 200 (TÜV 02)",
+        meshes: "1,012 meshes · 0 floating (BVH)",
+        branding: "Hood, Front Doors, Rear Bumper + Roof Sign"
+      },
+      polo_6n: {
+        shortName: "Polo III (6N, 1998)",
+        title: "VW Polo III (6N, 1998) 1.9 SDI",
+        tag: "Pre-facelift · 6N · 1998",
+        summary: "Classic pre-facelift A03 5-door hatchback featuring straight hood edge, black 3-slat grille in painted frame, 2-piece fluted H4 + amber turn headlights, tailgate-mounted plate, amber/ruby/clear taillights, classic green cluster + VW Beta IV, and 4-cyl. 1.9 SDI (AGD).",
+        body: "6N 5-Door Hatch · A03 (3715 × 1655 × 1420 mm)",
+        engine: "1.9 SDI (AGD, 64 PS, 4-cyl. NA + VP37) · Transverse",
+        paint: "Candy White (LB9A) · Black Rub Strips & Handles",
+        cabin: "Anthracite Cloth · Classic Green Cluster + VW Beta IV",
+        wheels: "14\" VW Polo 6N 7-Window (4×100) · 185/55 R14",
+        plate: "WOB P6 198 (TÜV 00)",
+        meshes: "1,008 meshes · 0 floating (BVH)",
+        branding: "Hood, Front Doors, Rear Bumper + Roof Sign"
       }
     }
   },
@@ -173,6 +218,23 @@ window.DRIVESIM_I18N = {
       ["Rückleuchten & Kofferraumfuge", "Gerade Fuge, tiefrotes Gehäuse, weißes Rückfahr-Rechteck innen unten + abgedunkelter Blinker", "Gewölbte 3BG-Rückleuchten mit Bogenfuge, markante Doppelkreise + Klarglas-Prismen"],
       ["Felgen & Innenraum", "16\" VW Wellington 7-Speichen · Stoff Anthrazit · VW Gamma + 6-fach CD", "16\" VW Road America Doppelspeichen · Sonnenbeige Leder/Alcantara + Vavona-Holz · VW MFD"],
       ["Schriftzug & Kennzeichen", "1.9 TDI (AFN, 110 PS, rotes 'I') · WOB B5 198", "1.9 TDI PD (AVF, 130 PS, rotes 'DI') · WOB BG 301"]
+    ],
+    comparePoloTitle: "Designvergleich: Polo III (6N, 1998) vs. Polo III GP (6N2, 2000)",
+    comparePoloSub: "Ziehen Sie den Schieberegler nach links oder rechts, um alle originalgetreuen Unterschiede zwischen Vorfacelift (6N) und Facelift (6N2) anhand der Wikipedia-Fotos zu vergleichen.",
+    comparePoloFrontTitle: "Frontpartie — Vorfacelift 6N vs. Facelift 6N2",
+    comparePoloRearTitle: "Heckpartie — Vorfacelift 6N vs. Facelift 6N2",
+    lbl6N: "Polo III (6N, 1998)",
+    lbl6N2: "Polo III GP (6N2, 2000)",
+    th6N: "VW Polo III (6N, 1998)",
+    th6N2: "VW Polo III GP (6N2, 2000)",
+    cmpPoloRows: [
+      ["Motorhaube & Kühlergrill", "Gerade Haubenkante ohne Ausschnitt, schmaler schwarzer 3-Lamellen-Grill in lackiertem Rahmen", "Halbkreisförmiger Haubenausschnitt für großes VW-Emblem, breiter lackierter 4-Lamellen-Grill"],
+      ["Scheinwerfer & Blinker", "Zweiteilige H4-Streuscheibe + großer separater gelboranger Eckblinker", "Klarglas-Scheinwerfer mit Doppelreflektor H7+H1 + glasklarer weißer Eckblinker"],
+      ["Stoßfänger & Seitenleisten", "Glatter Stoßfänger mit einteiligem Lufteinlass, schwarze Stoßleisten/Griffe & gelbe Seitenblinker", "Lackierte Stoßschutzleiste, breiter 3-teiliger Waben-Lufteinlass, lackierte Leisten/Griffe & weiße Blinker"],
+      ["Heckklappe & Kennzeichen", "Kennzeichen in der Heckklappe mit schwarzem Griff darunter, 'SDI' links / 'POLO' rechts", "Kennzeichen nach unten in die Stoßstange verlegt; cleane Klappe mit lackiertem Griff, 'POLO' links / 'TDI' rechts"],
+      ["Rückleuchten", "Vertikaler gelboranger Blinker außen + rubinrot oben/mitte + weißer Rückfahrscheinwerfer innen unten", "Komplett rote Klarglas-Rückleuchten mit dunkelrotem Mittelband (ohne Orange/Weiß)"],
+      ["Felgen & Cockpit", "14\" 7-Loch-Felgen Polo 6N (4×100) · Grüner Tacho, 4-Speichen-Lenkrad, VW Beta IV & 3 Drehregler", "14\" 8-Speichen-Design Polo 6N2 (4×100) · Blau-rote Lupo-Rundinstrumente, 3-Speichen-Lenkrad, Gamma V & Climatronic"],
+      ["Antrieb & Kennzeichen", "1.9 SDI (AGD, 64 PS, 4-Zyl. Saugdiesel + VP37) · WOB P6 198", "1.4 TDI PD (AMF, 75 PS, 3-Zyl. Turbo + Ausgleichswelle + LLK) · WOB P2 200"]
     ],
     showcaseTitle: "Interaktive Fahrzeug-Showcases",
     showcaseSub: "Klicken Sie auf ein Bild für die Vollbildansicht. Navigation mit den Pfeiltasten Links/Rechts.",
@@ -276,6 +338,34 @@ window.DRIVESIM_I18N = {
         plate: "WOB G4 199 (TÜV 01)",
         meshes: "1.175 Meshes · 0 schwebend (BVH)",
         branding: "Haube, Vordertüren, Heckstoßfänger + Dachschild"
+      },
+      polo_6n2: {
+        shortName: "Polo III GP (6N2, 2000)",
+        title: "VW Polo III GP (6N2, 2000) 1.4 TDI PD",
+        tag: "Facelift · 6N2 · 2000",
+        summary: "Facelift-5-Türer (A03) mit halbrundem Haubenausschnitt, lackiertem 4-Lamellen-Grill, Klarglas-Scheinwerfern H7+H1, komplett roten Rückleuchten, Kennzeichen im Heckstoßfänger, blau-roten Rundinstrumenten, 14\" 6N2-Felgen und 3-Zyl.-1.4 TDI PD (AMF) mit Turbo & LLK.",
+        body: "6N2 5-Türer · A03 (3743 × 1655 × 1420 mm)",
+        engine: "1.4 TDI PD (AMF, 75 PS, 3-Zyl. + Ausgleichswelle) · Quereinbau",
+        paint: "Candy-Weiß (LB9A) · Lackierte Leisten & Griffe",
+        cabin: "Stoff Anthrazit · Blau/Rote Rundinstrumente + Climatronic",
+        wheels: "14\" VW Polo 6N2 8-Fenster (4×100) · 185/55 R14",
+        plate: "WOB P2 200 (TÜV 02)",
+        meshes: "1.012 Meshes · 0 schwebend (BVH)",
+        branding: "Haube, Vordertüren, Heckstoßfänger + Dachschild"
+      },
+      polo_6n: {
+        shortName: "Polo III (6N, 1998)",
+        title: "VW Polo III (6N, 1998) 1.9 SDI",
+        tag: "Vorfacelift · 6N · 1998",
+        summary: "Klassischer 5-Türer (A03) mit gerader Haubenkante, schwarzem 3-Lamellen-Grill im lackierten Rahmen, zweiteiligen H4-Scheinwerfern + orangen Eckblinkern, Kennzeichen auf der Heckklappe, grünem Tacho + VW Beta IV und 4-Zyl. 1.9 SDI (AGD).",
+        body: "6N 5-Türer · A03 (3715 × 1655 × 1420 mm)",
+        engine: "1.9 SDI (AGD, 64 PS, 4-Zyl. Saugdiesel + VP37) · Quereinbau",
+        paint: "Candy-Weiß (LB9A) · Schwarze Leisten & Griffe",
+        cabin: "Stoff Anthrazit · Klassischer grüner Tacho + VW Beta IV",
+        wheels: "14\" VW Polo 6N 7-Fenster (4×100) · 185/55 R14",
+        plate: "WOB P6 198 (TÜV 00)",
+        meshes: "1.008 Meshes · 0 schwebend (BVH)",
+        branding: "Haube, Vordertüren, Heckstoßfänger + Dachschild"
       }
     }
   },
@@ -312,6 +402,23 @@ window.DRIVESIM_I18N = {
       ["Задние фонари и багажник", "Ровный стык крышки, рубиново-красный блок, белый прямоугольник ЗХ внизу внутри + дымчатый поворотник", "Купольно-арочные фонари в обхвате крышки, два больших красных круга и горизонтальные хрустальные призмы"],
       ["Диски и салон", "16\" VW Wellington (7 спиц) · Тканевый салон Антрацит · VW Gamma + 6-CD", "16\" VW Road America (7×2 спиц) · Светлая кожа/Alcantara Sonnenbeige + дерево Vavona · VW MFD"],
       ["Шильдик ДВС и номер", "1.9 TDI (AFN, 110 л.с., красная «I») · WOB B5 198", "1.9 TDI PD (AVF, 130 л.с., красные «DI») · WOB BG 301"]
+    ],
+    comparePoloTitle: "Сравнение дизайна: Polo III (6N, 1998) против Polo III GP (6N2, 2000)",
+    comparePoloSub: "Передвигайте ползунок влево и вправо, чтобы сравнить все отличия дорестайлингового Polo 6N и рестайлинга Polo 6N2, сверенные с фотографиями из Википедии.",
+    comparePoloFrontTitle: "Передок — дорестайл 6N vs рестайлинг 6N2",
+    comparePoloRearTitle: "Корма — дорестайл 6N vs рестайлинг 6N2",
+    lbl6N: "Polo III (6N, 1998)",
+    lbl6N2: "Polo III GP (6N2, 2000)",
+    th6N: "VW Polo III (6N, 1998)",
+    th6N2: "VW Polo III GP (6N2, 2000)",
+    cmpPoloRows: [
+      ["Капот и решётка радиатора", "Прямая передняя кромка капота без выреза, узкая чёрная 3-ламельная решётка в белой рамке", "Полукруглый вырез в капоте под крупный логотип VW, широкая 4-ламельная решётка в цвет кузова"],
+      ["Фары и поворотники", "Двухсоставные рифлёные фары H4 + крупный отдельный янтарно-оранжевый угловой поворотник", "Прозрачное хрустальное стекло с двойным отражателем H7+H1 + белый прозрачный угловой поворотник"],
+      ["Бампер и декор борта", "Гладкий бампер с узкой чёрной прорезью, чёрные молдинги, чёрные ручки и оранжевые повторители", "Окрашенный верхний молдинг бампера, широкая 3-секционная нижняя решётка, белые молдинги/ручки и белые повторители"],
+      ["5-я дверь и госномер", "Номер на 5-й двери между фонарями, чёрная ручка с замком под ним, «SDI» слева / «POLO» справа", "Номер перенесён вниз в глубокую нишу бампера; чистая 5-я дверь с белой ручкой, «POLO» слева / «TDI» (красная I) справа"],
+      ["Задние фонари", "Наружная вертикальная оранжевая секция + рубиновый центр + белый прямоугольник ЗХ снизу", "Полностью рубиново-красные хрустальные фонари с тёмно-вишнёвой средней полосой (без оранжевого и белого)"],
+      ["Диски и кокпит", "14\" 7-оконные диски Polo 6N (4×100) · Зелёная приборка, 4-спицевый руль, VW Beta IV и 3 ручки печки", "14\" 8-лепестковые диски Polo 6N2 (4×100) · 2 круглых колодца с сине-красной подсветкой, 3-спицевый руль, Gamma V + Climatronic"],
+      ["Двигатель и номер", "1.9 SDI (AGD, 64 л.с., 4-цил. атмосферный + ТНВД VP37) · WOB P6 198", "1.4 TDI PD (AMF, 75 л.с., 3-цил. турбо + балансирный вал + интеркулер SMIC) · WOB P2 200"]
     ],
     showcaseTitle: "Интерактивные шоукейсы автомобилей",
     showcaseSub: "Нажмите на любой кадр, чтобы открыть его во весь экран. Используйте стрелки ← / → для переключения.",
@@ -415,6 +522,34 @@ window.DRIVESIM_I18N = {
         plate: "WOB G4 199 (TÜV 01)",
         meshes: "1 175 мешей · 0 висящих (BVH)",
         branding: "Капот, передние двери, задний бампер + короб на крыше"
+      },
+      polo_6n2: {
+        shortName: "Polo III GP (6N2, 2000)",
+        title: "VW Polo III GP (6N2, 2000) 1.4 TDI PD",
+        tag: "Рестайлинг · 6N2 · 2000",
+        summary: "Рестайлинговый 5-дверный хэтчбек A03 с полукруглым вырезом капота под VW, белой 4-ламельной решёткой, хрустальными фарами H7+H1, полностью красными фонарями, номером в бампере, сине-красными колодцами приборов, 14\" 8-лепестковыми дисками и 3-цил. 1.4 TDI PD (AMF) с турбиной и SMIC.",
+        body: "5-дв. хэтчбек 6N2 · A03 (3743 × 1655 × 1420 мм)",
+        engine: "1.4 TDI PD (AMF, 75 л.с., 3-цил. + балансирный вал) · поперечный",
+        paint: "Candy White (LB9A) · Белые молдинги и ручки",
+        cabin: "Ткань Антрацит · 2 сине-красных колодца + Climatronic",
+        wheels: "14\" VW Polo 6N2 8-лепестковые (4×100) · 185/55 R14",
+        plate: "WOB P2 200 (TÜV 02)",
+        meshes: "1 012 мешей · 0 висящих (BVH)",
+        branding: "Капот, передние двери, задний бампер + короб на крыше"
+      },
+      polo_6n: {
+        shortName: "Polo III (6N, 1998)",
+        title: "VW Polo III (6N, 1998) 1.9 SDI",
+        tag: "Дорестайл · 6N · 1998",
+        summary: "Классический 5-дверный хэтчбек A03 с прямой кромкой капота, чёрной 3-ламельной решёткой в белой рамке, двухсоставными фарами с оранжевыми поворотниками, номером на 5-й двери, оранжево-красными фонарями, зелёной приборкой + VW Beta IV и 4-цил. 1.9 SDI (AGD).",
+        body: "5-дв. хэтчбек 6N · A03 (3715 × 1655 × 1420 мм)",
+        engine: "1.9 SDI (AGD, 64 л.с., 4-цил. атм. + VP37) · поперечный",
+        paint: "Candy White (LB9A) · Чёрные молдинги и ручки",
+        cabin: "Ткань Антрацит · Классическая зелёная приборка + VW Beta IV",
+        wheels: "14\" VW Polo 6N 7-оконные (4×100) · 185/55 R14",
+        plate: "WOB P6 198 (TÜV 00)",
+        meshes: "1 008 мешей · 0 висящих (BVH)",
+        branding: "Капот, передние двери, задний бампер + короб на крыше"
       }
     }
   },
@@ -451,6 +586,23 @@ window.DRIVESIM_I18N = {
       ["Pilotos traseros y maletero", "Corte recto, carcasa rojo rubí, rectángulo blanco inferior interior + banda ahumada", "Pilotos con cúpula arqueada abrazada por el portón, doble círculo rojo y prismas cristalinos"],
       ["Llantas e interior", "Llantas 16\" VW Wellington (7 radios) · Tela Antracita · VW Gamma + 6-CD", "Llantas 16\" VW Road America · Cuero/Alcantara Sonnenbeige + madera Vavona · VW MFD"],
       ["Emblema y matrícula", "1.9 TDI (AFN, 110 CV, 'I' roja) · WOB B5 198", "1.9 TDI PD (AVF, 130 CV, 'DI' rojas) · WOB BG 301"]
+    ],
+    comparePoloTitle: "Comparativa de diseño: Polo III (6N, 1998) vs Polo III GP (6N2, 2000)",
+    comparePoloSub: "Arrastre el deslizador para comparar todas las diferencias entre el Polo 6N (pre-restyling) y el Polo 6N2 (restyling), verificadas con fotografías de Wikipedia.",
+    comparePoloFrontTitle: "Frontal — Pre-restyling 6N vs Restyling 6N2",
+    comparePoloRearTitle: "Trasera — Pre-restyling 6N vs Restyling 6N2",
+    lbl6N: "Polo III (6N, 1998)",
+    lbl6N2: "Polo III GP (6N2, 2000)",
+    th6N: "VW Polo III (6N, 1998)",
+    th6N2: "VW Polo III GP (6N2, 2000)",
+    cmpPoloRows: [
+      ["Capó y parrilla", "Borde recto del capó sin muesca, parrilla negra estrecha de 3 lamas en marco blanco", "Escote semicircular en el capó para el gran logo VW, parrilla ancha de 4 lamas color carrocería"],
+      ["Faros e intermitentes", "Faro principal estriado H4 + gran intermitente lateral ámbar independiente", "Cristal transparente con doble reflector H7+H1 + intermitente lateral cristalino blanco"],
+      ["Paragolpes y lateral", "Paragolpes liso con toma inferior única negra, molduras/manetas negras e intermitentes ámbar", "Banda protectora pintada, gran toma inferior de 3 secciones, molduras/manetas blancas e intermitentes blancos"],
+      ["Portón y matrícula", "Matrícula en el portón con tirador negro debajo, 'SDI' a la izquierda / 'POLO' a la derecha", "Matrícula trasladada al hueco del paragolpes; portón liso con tirador pintado, 'POLO' izq. / 'TDI' (I roja) der."],
+      ["Pilotos traseros", "Intermitente vertical ámbar exterior + rojo rubí + luz de marcha atrás blanca interior", "Pilotos cristalinos completamente rojos con franja central rubí oscura (sin ámbar ni blanco)"],
+      ["Llantas e interior", "Llantas 14\" 7 ventanas Polo 6N (4×100) · Cuadro verde, volante 4 radios, VW Beta IV y 3 mandos", "Llantas 14\" 8 pétalos Polo 6N2 (4×100) · Doble esfera azul/rojo estilo Lupo, volante 3 radios, Gamma V y Climatronic"],
+      ["Motor y matrícula", "1.9 SDI (AGD, 64 CV, 4 cil. atmosférico + VP37) · WOB P6 198", "1.4 TDI PD (AMF, 75 CV, 3 cil. Turbo + eje equilibrado + SMIC) · WOB P2 200"]
     ],
     showcaseTitle: "Galerías interactivas de vehículos",
     showcaseSub: "Haga clic en cualquier imagen para abrir el visor a pantalla completa. Use las flechas Izquierda/Derecha.",
@@ -554,6 +706,34 @@ window.DRIVESIM_I18N = {
         plate: "WOB G4 199 (TÜV 01)",
         meshes: "1.175 mallas · 0 flotantes (BVH)",
         branding: "Capó, puertas delanteras, paragolpes trasero + cartel de techo"
+      },
+      polo_6n2: {
+        shortName: "Polo III GP (6N2, 2000)",
+        title: "VW Polo III GP (6N2, 2000) 1.4 TDI PD",
+        tag: "Restyling · 6N2 · 2000",
+        summary: "Compacto 5 puertas restyling (A03) con escote en capó para el emblema VW, parrilla blanca de 4 lamas, faros cristalinos H7+H1, pilotos totalmente rojos, matrícula en el paragolpes, cuadro azul/rojo de doble esfera, llantas 14\" 6N2 y 3 cil. 1.4 TDI PD (AMF) con turbo y SMIC.",
+        body: "5 puertas 6N2 · A03 (3743 × 1655 × 1420 mm)",
+        engine: "1.4 TDI PD (AMF, 75 CV, 3 cil. + eje equilibrado) · Transversal",
+        paint: "Candy White (LB9A) · Molduras y manetas pintadas",
+        cabin: "Tela Antracita · Doble esfera azul/rojo + Climatronic",
+        wheels: "14\" VW Polo 6N2 8 pétalos (4×100) · 185/55 R14",
+        plate: "WOB P2 200 (TÜV 02)",
+        meshes: "1.012 mallas · 0 flotantes (BVH)",
+        branding: "Capó, puertas delanteras, paragolpes trasero + cartel de techo"
+      },
+      polo_6n: {
+        shortName: "Polo III (6N, 1998)",
+        title: "VW Polo III (6N, 1998) 1.9 SDI",
+        tag: "Pre-restyling · 6N · 1998",
+        summary: "Clásico 5 puertas (A03) con capó recto, parrilla negra de 3 lamas en marco blanco, faros H4 estriados con intermitentes ámbar, matrícula en el portón, pilotos ámbar/rojo/blanco, cuadro verde clásico + VW Beta IV y 4 cil. 1.9 SDI (AGD).",
+        body: "5 puertas 6N · A03 (3715 × 1655 × 1420 mm)",
+        engine: "1.9 SDI (AGD, 64 CV, 4 cil. atmosférico + VP37) · Transversal",
+        paint: "Candy White (LB9A) · Molduras y manetas negras",
+        cabin: "Tela Antracita · Cuadro verde clásico + VW Beta IV",
+        wheels: "14\" VW Polo 6N 7 ventanas (4×100) · 185/55 R14",
+        plate: "WOB P6 198 (TÜV 00)",
+        meshes: "1.008 mallas · 0 flotantes (BVH)",
+        branding: "Capó, puertas delanteras, paragolpes trasero + cartel de techo"
       }
     }
   },
@@ -590,6 +770,23 @@ window.DRIVESIM_I18N = {
       ["Feux arrière & coffre", "Découpe droite, bloc rouge rubis, rectangle blanc de recul en bas intérieur + bandeau fumé", "Feux en dôme épousés par la malle, double cercle rouge emblématique et prismes cristal"],
       ["Jantes & habitacle", "16\" VW Wellington 7 branches · Tissu Anthracite · VW Gamma + 6-CD", "16\" VW Road America doubles branches · Cuir/Alcantara Sonnenbeige + bois Vavona · VW MFD"],
       ["Sigle moteur & plaque", "1.9 TDI (AFN, 110 ch, « I » rouge) · WOB B5 198", "1.9 TDI PD (AVF, 130 ch, « DI » rouges) · WOB BG 301"]
+    ],
+    comparePoloTitle: "Comparaison design : Polo III (6N, 1998) vs Polo III GP (6N2, 2000)",
+    comparePoloSub: "Faites glisser le curseur pour comparer chaque différence authentique entre la phase 1 (6N) et le restylage (6N2), vérifiées d'après les photos Wikipédia.",
+    comparePoloFrontTitle: "Face avant — Phase 1 (6N) vs Restylage (6N2)",
+    comparePoloRearTitle: "Face arrière — Phase 1 (6N) vs Restylage (6N2)",
+    lbl6N: "Polo III (6N, 1998)",
+    lbl6N2: "Polo III GP (6N2, 2000)",
+    th6N: "VW Polo III (6N, 1998)",
+    th6N2: "VW Polo III GP (6N2, 2000)",
+    cmpPoloRows: [
+      ["Capot & Calandre", "Bord de capot droit sans découpe, calandre noire étroite à 3 lamelles dans cadre peint", "Découpe semi-circulaire dans le capot pour le grand sigle VW, large calandre peinte à 4 lamelles"],
+      ["Phares & Clignotants", "Optique H4 striée + grand clignotant d'angle orange ambre séparé", "Glace cristal transparente à double réflecteur H7+H1 + clignotant d'angle blanc cristal"],
+      ["Bouclier & Flancs", "Bouclier lisse à prise d'air unique, baguettes/poignées noires & répétiteurs ambre", "Bandeau de protection peint, grande grille 3 sections, baguettes/poignées peintes & répétiteurs blancs"],
+      ["Hayon & Plaque", "Plaque sur le hayon avec poignée noire en dessous, « SDI » à gauche / « POLO » à droite", "Plaque déplacée dans le bouclier arrière ; hayon lisse à poignée peinte, « POLO » gauche / « TDI » (I rouge) droite"],
+      ["Feux arrière", "Clignotant vertical ambre extérieur + rubis + feu de recul blanc en bas intérieur", "Feux cristal intégralement rouge rubis à bande médiane foncée (sans ambre ni blanc)"],
+      ["Jantes & Habitacle", "14\" 7 ajours Polo 6N (4×100) · Compteurs verts, volant 4 branches, VW Beta IV & 3 molettes", "14\" 8 pétales Polo 6N2 (4×100) · Double fût bleu/rouge façon Lupo, volant 3 branches, Gamma V & Climatronic"],
+      ["Moteur & Plaque", "1.9 SDI (AGD, 64 ch, 4 cyl. atmo + VP37) · WOB P6 198", "1.4 TDI PD (AMF, 75 ch, 3 cyl. Turbo + arbre d'équilibrage + SMIC) · WOB P2 200"]
     ],
     showcaseTitle: "Vitrines interactives des véhicules",
     showcaseSub: "Cliquez sur un rendu pour l'ouvrir en plein écran. Utilisez les flèches Gauche/Droite pour naviguer.",
@@ -692,6 +889,34 @@ window.DRIVESIM_I18N = {
         wheels: "16\" VW Montreal II · 205/55 R16",
         plate: "WOB G4 199 (TÜV 01)",
         meshes: "1 175 maillages · 0 flottant (BVH)",
+        branding: "Capot, portes avant, bouclier arrière + panneau de toit"
+      },
+      polo_6n2: {
+        shortName: "Polo III GP (6N2, 2000)",
+        title: "VW Polo III GP (6N2, 2000) 1.4 TDI PD",
+        tag: "Restylage · 6N2 · 2000",
+        summary: "Citadine 5 portes restylée (A03) à découpe de capot VW, calandre blanche 4 lamelles, phares cristal H7+H1, feux tout-rouges, plaque dans le bouclier, combiné bleu/rouge à 2 fûts, jantes 14\" 8 pétales et 3 cyl. 1.4 TDI PD (AMF) turbo + SMIC.",
+        body: "5 portes 6N2 · A03 (3743 × 1655 × 1420 mm)",
+        engine: "1.4 TDI PD (AMF, 75 ch, 3 cyl. + arbre d'équilibrage) · Transversal",
+        paint: "Candy White (LB9A) · Baguettes & poignées peintes",
+        cabin: "Tissu Anthracite · Combiné bleu/rouge 2 fûts + Climatronic",
+        wheels: "14\" VW Polo 6N2 8 pétales (4×100) · 185/55 R14",
+        plate: "WOB P2 200 (TÜV 02)",
+        meshes: "1 012 maillages · 0 flottant (BVH)",
+        branding: "Capot, portes avant, bouclier arrière + panneau de toit"
+      },
+      polo_6n: {
+        shortName: "Polo III (6N, 1998)",
+        title: "VW Polo III (6N, 1998) 1.9 SDI",
+        tag: "Phase 1 · 6N · 1998",
+        summary: "Citadine 5 portes classique (A03) à capot droit, calandre noire 3 lamelles dans cadre peint, phares striés H4 + clignotants ambre, plaque sur le hayon, feux ambre/rubis/blanc, compteurs verts + VW Beta IV et 4 cyl. 1.9 SDI (AGD).",
+        body: "5 portes 6N · A03 (3715 × 1655 × 1420 mm)",
+        engine: "1.9 SDI (AGD, 64 ch, 4 cyl. atmo + VP37) · Transversal",
+        paint: "Candy White (LB9A) · Baguettes & poignées noires",
+        cabin: "Tissu Anthracite · Compteurs verts classiques + VW Beta IV",
+        wheels: "14\" VW Polo 6N 7 ajours (4×100) · 185/55 R14",
+        plate: "WOB P6 198 (TÜV 00)",
+        meshes: "1 008 maillages · 0 flottant (BVH)",
         branding: "Capot, portes avant, bouclier arrière + panneau de toit"
       }
     }

@@ -50,8 +50,24 @@
       blend: "VW_Golf_IV_Variant_1999_19TDI.blend",
       glb: "export/VW_Golf_IV_Variant_1999_19TDI.glb",
       fbx: "export/VW_Golf_IV_Variant_1999_19TDI.fbx"
+    },
+    polo_6n2: {
+      assetDir: "assets/polo_6n2",
+      dir: "models/vw_polo_iii_6n2",
+      blend: "VW_Polo_III_6N2_2000_14TDI.blend",
+      glb: "export/VW_Polo_III_6N2_2000_14TDI.glb",
+      fbx: "export/VW_Polo_III_6N2_2000_14TDI.fbx"
+    },
+    polo_6n: {
+      assetDir: "assets/polo_6n",
+      dir: "models/vw_polo_iii_6n",
+      blend: "VW_Polo_III_6N_1998_19SDI.blend",
+      glb: "export/VW_Polo_III_6N_1998_19SDI.glb",
+      fbx: "export/VW_Polo_III_6N_1998_19SDI.fbx"
     }
   };
+
+  const MODEL_ORDER = ["passat_3bg", "passat_3b", "bora_1j2", "golf4_variant", "polo_6n2", "polo_6n"];
 
   let currentLang = detectInitialLang();
   let currentModel = "passat_3bg";
@@ -116,7 +132,7 @@
     const dict = t();
     const grid = document.getElementById("fleet-grid");
     grid.innerHTML = "";
-    ["passat_3bg", "passat_3b", "bora_1j2", "golf4_variant"].forEach((key) => {
+    MODEL_ORDER.forEach((key) => {
       const m = dict.models[key];
       const mp = MODEL_PATHS[key];
       const card = document.createElement("article");
@@ -154,13 +170,19 @@
     tbody.innerHTML = dict.cmpRows.map(
       (r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`
     ).join("");
+    const poloTbody = document.getElementById("compare-polo-tbody");
+    if (poloTbody && dict.cmpPoloRows) {
+      poloTbody.innerHTML = dict.cmpPoloRows.map(
+        (r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`
+      ).join("");
+    }
   }
 
   function renderModelTabs() {
     const dict = t();
     const container = document.getElementById("model-tabs");
     container.innerHTML = "";
-    ["passat_3bg", "passat_3b", "bora_1j2", "golf4_variant"].forEach((key) => {
+    MODEL_ORDER.forEach((key) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tab-btn" + (key === currentModel ? " active" : "");
