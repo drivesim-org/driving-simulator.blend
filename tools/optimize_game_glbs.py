@@ -36,7 +36,7 @@ from mathutils import Vector
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.path.join(REPO, "models")
-OUT_DIR = os.path.join(REPO, "game_assets")
+OUT_DIR = os.path.join(REPO, "docs", "game_assets")
 
 ASSETS = [
     # 20 Base Passenger Cars (+ 5 paired aliases = all 25 carModels())

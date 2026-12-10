@@ -11,7 +11,7 @@ import struct
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(REPO, "game_assets")
+OUT_DIR = os.path.join(REPO, "docs", "game_assets")
 
 ASSETS = [
     ("passat3bg", "vw_passat_b5_gp_3bg/VW_Passat_B5_GP_3BG_19TDI_Highline.blend", "car"),
