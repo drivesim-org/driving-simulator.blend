@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.blend1
+*.blend2
+.DS_Store
+
+# Local scratch renders and third-party reference photos (showcase images live in docs/assets/)
+models/*/audit_renders/
+models/*/renders/
+models/*/references/
