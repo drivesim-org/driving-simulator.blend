@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DriveSim.org — Open-Source Blender 3D Vehicle Models</title>
-  <meta name="description" content="Open-source procedural Blender 3D vehicle models (VW Passat B5 3B, VW Passat B5 GP 3BG, VW Bora 1J2, VW Golf IV Variant 1J5, VW Polo III 6N & 6N2) for drivesim-org/driving-simulator.cpp (AGPL-3.0).">
-  <meta property="og:title" content="DriveSim.org — Open-Source Blender 3D Vehicle Models">
-  <meta property="og:description" content="VW Passat B5 (3B / 3BG), VW Bora (1J2), VW Golf IV Variant (1J5), and VW Polo III (6N / 6N2) — full interiors, 6 openable panels, TDI/SDI engines & underbodies.">
+  <title>DriveSim.org — Open-Source Blender 3D Vehicle Fleet (31 Models)</title>
+  <meta name="description" content="31 open-source procedural Blender 3D vehicle models (VW, Audi, BMW, Mercedes-Benz, Opel, Setra, DUEWAG trams, tractor, forklift, 50t crane, motorcycle & light aircraft) for drivesim-org/driving-simulator.cpp (AGPL-3.0).">
+  <meta property="og:title" content="DriveSim.org — 31 Open-Source Blender 3D Vehicle Models">
+  <meta property="og:description" content="Pre-2001 European road, transit, rail, heavy utility & aviation fleet with openable panels, glass-free cabins, mechanical cutaways, and 0 floating parts (BVH verified).">
   <meta property="og:image" content="assets/passat_3bg/01_front34.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -37,19 +37,21 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow" data-i18n="eyebrow">AGPL-3.0 Open-Source Procedural Blender Models</div>
-        <h1 data-i18n="heroTitle">Museum-Grade VW Vehicle Models for DriveSim.org</h1>
+        <div class="hero-eyebrow" data-i18n="eyebrow">AGPL-3.0 Open-Source Procedural Blender Fleet · 31 Vehicles</div>
+        <h1 data-i18n="heroTitle">Museum-Grade 3D Vehicle Fleet for DriveSim.org</h1>
         <p class="hero-lead" data-i18n="heroLead">
-          Procedurally sculpted in Blender 5.3+ for driving-simulator.cpp and automotive mechanics education.
+          31 procedurally sculpted vehicles in Blender 5.3+ for driving-simulator.cpp and mechanics education: pre-2001 VW, Audi, BMW, Mercedes-Benz, Opel, low-floor buses, Actros truck, DUEWAG trams, agricultural tractor, forklift, 50t mobile crane, motorcycle, and light aircraft.
         </p>
         <div class="hero-badges">
-          <span class="badge"><span class="dot"></span><span data-i18n="badgeLicense">GNU AGPL-3.0</span></span>
+          <span class="badge"><span class="dot"></span><span data-i18n="badgeFleet">31 Vehicles · 527 Studio Renders</span></span>
           <span class="badge"><span class="dot"></span><span data-i18n="badgeBvh">0 Floating Parts (BVH Verified)</span></span>
-          <span class="badge"><span class="dot"></span><span data-i18n="badgePanels">6 Openable Panels + Drivers</span></span>
+          <span class="badge"><span class="dot"></span><span data-i18n="badgePanels">Openable Panels &amp; Cutaway Engines</span></span>
           <span class="badge"><span class="dot"></span><span data-i18n="badgeGlass">Glass-Free Direct Cabin View</span></span>
+          <span class="badge"><span class="dot"></span><span data-i18n="badgeLicense">GNU AGPL-3.0-only</span></span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#showcases" data-i18n="btnJumpShowcase">Browse Vehicle Showcases</a>
+          <a class="btn btn-primary" href="#fleet" data-i18n="btnJumpFleet">Explore All 31 Vehicles</a>
+          <a class="btn" href="#showcases" data-i18n="btnJumpShowcase">Interactive Showcases</a>
           <a class="btn" href="https://github.com/drivesim-org/driving-simulator.cpp" target="_blank" rel="noopener" data-i18n="btnSimRepo">driving-simulator.cpp</a>
           <a class="btn" href="https://github.com/drivesim-org/driving-simulator.blend" target="_blank" rel="noopener" data-i18n="btnBlendRepo">View Source on GitHub</a>
         </div>
@@ -60,11 +62,48 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title" data-i18n="fleetTitle">Included Vehicle Fleet</h2>
+            <h2 class="section-title" data-i18n="fleetTitle">Complete 31-Vehicle Fleet</h2>
             <p class="section-sub" data-i18n="fleetSub"></p>
           </div>
         </div>
+        <div class="group-filters" id="fleet-filters" role="tablist" aria-label="Filter fleet by brand or class"></div>
         <div class="fleet-grid" id="fleet-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="showcases">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="showcaseTitle">Interactive Vehicle Showcases</h2>
+            <p class="section-sub" data-i18n="showcaseSub"></p>
+          </div>
+          <div class="showcase-jump">
+            <label for="model-select" class="sr-only" data-i18n="selectVehicleLabel">Quick jump to vehicle</label>
+            <select id="model-select" class="model-select"></select>
+          </div>
+        </div>
+
+        <div class="group-filters group-filters-compact" id="showcase-filters" role="tablist" aria-label="Filter showcase tabs"></div>
+        <div class="model-tabs" id="model-tabs"></div>
+
+        <div class="showcase-layout">
+          <div class="stage-card">
+            <div class="stage-view">
+              <img id="stage-img" src="assets/passat_3bg/01_front34.jpg" alt="Vehicle render">
+              <button type="button" class="stage-nav prev" id="stage-prev" aria-label="Previous">‹</button>
+              <button type="button" class="stage-nav next" id="stage-next" aria-label="Next">›</button>
+            </div>
+            <div class="stage-caption-bar">
+              <span class="stage-caption-text" id="stage-caption"></span>
+              <span class="stage-counter" id="stage-counter"></span>
+            </div>
+            <div class="cat-pills" id="cat-pills"></div>
+            <div class="thumb-strip" id="thumb-strip"></div>
+          </div>
+
+          <aside class="info-panel" id="info-panel"></aside>
+        </div>
       </div>
     </section>
 
@@ -184,42 +223,11 @@
       </div>
     </section>
 
-    <section class="section" id="showcases">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title" data-i18n="showcaseTitle">Interactive Vehicle Showcases</h2>
-            <p class="section-sub" data-i18n="showcaseSub"></p>
-          </div>
-        </div>
-
-        <div class="model-tabs" id="model-tabs"></div>
-
-        <div class="showcase-layout">
-          <div class="stage-card">
-            <div class="stage-view">
-              <img id="stage-img" src="assets/passat_3bg/01_front34.jpg" alt="Vehicle render">
-              <button type="button" class="stage-nav prev" id="stage-prev" aria-label="Previous">‹</button>
-              <button type="button" class="stage-nav next" id="stage-next" aria-label="Next">›</button>
-            </div>
-            <div class="stage-caption-bar">
-              <span class="stage-caption-text" id="stage-caption"></span>
-              <span class="stage-counter" id="stage-counter"></span>
-            </div>
-            <div class="cat-pills" id="cat-pills"></div>
-            <div class="thumb-strip" id="thumb-strip"></div>
-          </div>
-
-          <aside class="info-panel" id="info-panel"></aside>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="technical">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title" data-i18n="techTitle">Interactive Drivers & Headless Build Pipeline</h2>
+            <h2 class="section-title" data-i18n="techTitle">Interactive Drivers &amp; Headless Build Pipeline</h2>
             <p class="section-sub" data-i18n="techSub"></p>
           </div>
         </div>
@@ -228,28 +236,28 @@
           <div class="code-card">
             <h3 data-i18n="driversTitle">Animated Rig Custom Properties</h3>
             <p data-i18n="driversDesc"></p>
-            <pre>open_door_FL      : 0.0 .. 1.0   # Front-Left Door
-open_door_FR      : 0.0 .. 1.0   # Front-Right Door
-open_door_RL      : 0.0 .. 1.0   # Rear-Left Door
-open_door_RR      : 0.0 .. 1.0   # Rear-Right Door
-open_hood         : 0.0 .. 1.0   # Engine Hood
-open_trunk        : 0.0 .. 1.0   # Trunk / Variant Tailgate
-steer_angle_deg   : -35 .. +35   # Front Wheels + Steering Wheel (15:1)
-wheel_spin_deg    : -3600..3600  # All 4 Wheels & Brake Rotors
-engine_crank_deg  : -3600..3600  # Crankshaft, Flywheel (1:1), Cam (1:2)</pre>
+            <pre>open_door_FL      : 0.0 .. 1.0   # Front-Left Door / Side Stand / Cab Door
+open_door_FR      : 0.0 .. 1.0   # Front-Right Door / Sliding Door / Mast
+open_door_RL      : 0.0 .. 1.0   # Rear-Left Door / Crane Outriggers / Flaps
+open_door_RR      : 0.0 .. 1.0   # Rear-Right Door / Crane Boom / Ailerons
+open_hood         : 0.0 .. 1.0   # Engine Hood / Tilting Cab / Boxer Cowling
+open_trunk        : 0.0 .. 1.0   # Trunk / Tailgate / Trailer Tip / Ramp
+steer_angle_deg   : -35 .. +35   # Steered Wheels / Fork / Rudder &amp; Nose Gear
+wheel_spin_deg    : -3600..3600  # All Wheels, Rotors, Sprockets &amp; Bogies
+engine_crank_deg  : -3600..3600  # Crankshaft / Propeller / Traction Motor</pre>
           </div>
 
           <div class="code-card">
             <h3 data-i18n="buildTitle">Reproducible Headless Build (Blender 5.3+)</h3>
             <p data-i18n="buildDesc"></p>
-            <pre># Rebuild any vehicle from pure Python (textures + .blend + .glb + .fbx)
-cd models/vw_passat_b5_gp_3bg   # or vw_passat_b5_3b / vw_bora_1j2 / vw_golf_iv_variant_1j5 / vw_polo_iii_6n / vw_polo_iii_6n2
+            <pre># Rebuild any of the 31 models from pure Python (.blend + .glb + .fbx)
+cd models/&lt;vehicle_dir&gt;          # e.g. vw_passat_b5_gp_3bg, bmw_e38, duewag_n8c, generic_aircraft
 python3 generate_textures.py
 blender --background --python assemble.py
 
-# Render full studio & macro verification suites
-blender --background --python render_full_suite.py
-blender --background --python audit_render_macro.py</pre>
+# Verify 0 floating meshes (world-space BVH) &amp; render all 17 studio shots
+blender --background --python audit_bvh_and_macro.py
+blender --background --python render_full_suite.py</pre>
           </div>
         </div>
       </div>
@@ -262,7 +270,8 @@ blender --background --python audit_render_macro.py</pre>
       <span>
         <a href="https://drivesim.org" target="_blank" rel="noopener">DriveSim.org</a> ·
         <a href="https://github.com/drivesim-org/driving-simulator.cpp" target="_blank" rel="noopener">driving-simulator.cpp</a> ·
-        <a href="https://github.com/drivesim-org/driving-simulator.blend" target="_blank" rel="noopener">driving-simulator.blend</a>
+        <a href="https://github.com/drivesim-org/driving-simulator.blend" target="_blank" rel="noopener">driving-simulator.blend</a> ·
+        <a href="https://github.com/drivesim-org/driving-simulator.blend/blob/main/NOTICE.md" target="_blank" rel="noopener" data-i18n="footerNotice">Legal Notice &amp; Trademarks</a>
       </span>
     </div>
   </footer>
