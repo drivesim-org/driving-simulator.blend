@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveSim.org — Open-Source Blender 3D Vehicle Models</title>
+  <meta name="description" content="Open-source procedural Blender 3D vehicle models (VW Passat B5 3B, VW Passat B5 GP 3BG, VW Golf IV Variant 1J5) for drivesim-org/driving-simulator.cpp (AGPL-3.0).">
+  <meta property="og:title" content="DriveSim.org — Open-Source Blender 3D Vehicle Models">
+  <meta property="og:description" content="VW Passat B5 (3B), VW Passat B5 GP (3BG), and VW Golf IV Variant (1J5) — full interiors, 6 openable panels, 1.9 TDI engines & underbodies.">
+  <meta property="og:image" content="assets/passat_3bg/01_front34.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><span class="blue">DriveSim</span><span class="red">.org</span></span>
+        <span class="brand-sub" data-i18n="brandSub">3D Vehicle Asset Library for driving-simulator.cpp</span>
+      </a>
+      <div class="header-right">
+        <nav class="lang-switcher" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <span class="lang-sep">·</span>
+          <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+          <span class="lang-sep">·</span>
+          <button type="button" class="lang-btn" data-lang="ru">Русский</button>
+          <span class="lang-sep">·</span>
+          <button type="button" class="lang-btn" data-lang="es">Español</button>
+          <span class="lang-sep">·</span>
+          <button type="button" class="lang-btn" data-lang="fr">Français</button>
+        </nav>
+        <a class="btn btn-sm" href="https://github.com/drivesim-org/driving-simulator.blend" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow" data-i18n="eyebrow">AGPL-3.0 Open-Source Procedural Blender Models</div>
+        <h1 data-i18n="heroTitle">Museum-Grade VW Vehicle Models for DriveSim.org</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Procedurally sculpted in Blender 5.3+ for driving-simulator.cpp and automotive mechanics education.
+        </p>
+        <div class="hero-badges">
+          <span class="badge"><span class="dot"></span><span data-i18n="badgeLicense">GNU AGPL-3.0</span></span>
+          <span class="badge"><span class="dot"></span><span data-i18n="badgeBvh">0 Floating Parts (BVH Verified)</span></span>
+          <span class="badge"><span class="dot"></span><span data-i18n="badgePanels">6 Openable Panels + Drivers</span></span>
+          <span class="badge"><span class="dot"></span><span data-i18n="badgeGlass">Glass-Free Direct Cabin View</span></span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#showcases" data-i18n="btnJumpShowcase">Browse Vehicle Showcases</a>
+          <a class="btn" href="https://github.com/drivesim-org/driving-simulator.cpp" target="_blank" rel="noopener" data-i18n="btnSimRepo">driving-simulator.cpp</a>
+          <a class="btn" href="https://github.com/drivesim-org/driving-simulator.blend" target="_blank" rel="noopener" data-i18n="btnBlendRepo">View Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="fleetTitle">Included Vehicle Fleet</h2>
+            <p class="section-sub" data-i18n="fleetSub"></p>
+          </div>
+        </div>
+        <div class="fleet-grid" id="fleet-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="compareTitle">Design Comparison: Passat B5 (3B, 1998) vs Passat B5 GP (3BG, 2000)</h2>
+            <p class="section-sub" data-i18n="compareSub"></p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-widget">
+            <div class="compare-widget-head">
+              <span data-i18n="compareFrontTitle">Front Fascia — Pre-facelift 3B vs Facelift 3BG</span>
+            </div>
+            <div class="compare-slider-box">
+              <img src="assets/passat_3bg/05_front_ortho.jpg" alt="VW Passat B5 GP (3BG) Front">
+              <div class="compare-overlay">
+                <img src="assets/passat_3b/05_front_ortho.jpg" alt="VW Passat B5 (3B) Front">
+              </div>
+              <div class="compare-handle">⇄</div>
+              <span class="compare-label left" data-i18n="lbl3B">Passat B5 (3B, 1998)</span>
+              <span class="compare-label right" data-i18n="lbl3BG">Passat B5 GP (3BG, 2000)</span>
+              <input class="compare-range" type="range" min="5" max="95" value="50" aria-label="Compare front 3B vs 3BG">
+            </div>
+          </div>
+
+          <div class="compare-widget">
+            <div class="compare-widget-head">
+              <span data-i18n="compareRearTitle">Rear Fascia — Pre-facelift 3B vs Facelift 3BG</span>
+            </div>
+            <div class="compare-slider-box">
+              <img src="assets/passat_3bg/06_rear_ortho.jpg" alt="VW Passat B5 GP (3BG) Rear">
+              <div class="compare-overlay">
+                <img src="assets/passat_3b/06_rear_ortho.jpg" alt="VW Passat B5 (3B) Rear">
+              </div>
+              <div class="compare-handle">⇄</div>
+              <span class="compare-label left" data-i18n="lbl3B">Passat B5 (3B, 1998)</span>
+              <span class="compare-label right" data-i18n="lbl3BG">Passat B5 GP (3BG, 2000)</span>
+              <input class="compare-range" type="range" min="5" max="95" value="50" aria-label="Compare rear 3B vs 3BG">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thFeature">Design Element</th>
+                <th data-i18n="th3B">VW Passat B5 (3B, 1998)</th>
+                <th data-i18n="th3BG">VW Passat B5 GP (3BG, 2000)</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="showcases">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="showcaseTitle">Interactive Vehicle Showcases</h2>
+            <p class="section-sub" data-i18n="showcaseSub"></p>
+          </div>
+        </div>
+
+        <div class="model-tabs" id="model-tabs"></div>
+
+        <div class="showcase-layout">
+          <div class="stage-card">
+            <div class="stage-view">
+              <img id="stage-img" src="assets/passat_3bg/01_front34.jpg" alt="Vehicle render">
+              <button type="button" class="stage-nav prev" id="stage-prev" aria-label="Previous">‹</button>
+              <button type="button" class="stage-nav next" id="stage-next" aria-label="Next">›</button>
+            </div>
+            <div class="stage-caption-bar">
+              <span class="stage-caption-text" id="stage-caption"></span>
+              <span class="stage-counter" id="stage-counter"></span>
+            </div>
+            <div class="cat-pills" id="cat-pills"></div>
+            <div class="thumb-strip" id="thumb-strip"></div>
+          </div>
+
+          <aside class="info-panel" id="info-panel"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technical">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="techTitle">Interactive Drivers & Headless Build Pipeline</h2>
+            <p class="section-sub" data-i18n="techSub"></p>
+          </div>
+        </div>
+
+        <div class="info-grid-2">
+          <div class="code-card">
+            <h3 data-i18n="driversTitle">Animated Rig Custom Properties</h3>
+            <p data-i18n="driversDesc"></p>
+            <pre>open_door_FL      : 0.0 .. 1.0   # Front-Left Door
+open_door_FR      : 0.0 .. 1.0   # Front-Right Door
+open_door_RL      : 0.0 .. 1.0   # Rear-Left Door
+open_door_RR      : 0.0 .. 1.0   # Rear-Right Door
+open_hood         : 0.0 .. 1.0   # Engine Hood
+open_trunk        : 0.0 .. 1.0   # Trunk / Variant Tailgate
+steer_angle_deg   : -35 .. +35   # Front Wheels + Steering Wheel (15:1)
+wheel_spin_deg    : -3600..3600  # All 4 Wheels & Brake Rotors
+engine_crank_deg  : -3600..3600  # Crankshaft, Flywheel (1:1), Cam (1:2)</pre>
+          </div>
+
+          <div class="code-card">
+            <h3 data-i18n="buildTitle">Reproducible Headless Build (Blender 5.3+)</h3>
+            <p data-i18n="buildDesc"></p>
+            <pre># Rebuild any vehicle from pure Python (textures + .blend + .glb + .fbx)
+cd models/vw_passat_b5_gp_3bg   # or vw_passat_b5_3b / vw_golf_iv_variant_1j5
+python3 generate_textures.py
+blender --background --python assemble.py
+
+# Render full studio & macro verification suites
+blender --background --python render_full_suite.py
+blender --background --python audit_render_macro.py</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">Licensed under GNU AGPL-3.0-only · Built for drivesim-org/driving-simulator.cpp</span>
+      <span>
+        <a href="https://drivesim.org" target="_blank" rel="noopener">DriveSim.org</a> ·
+        <a href="https://github.com/drivesim-org/driving-simulator.cpp" target="_blank" rel="noopener">driving-simulator.cpp</a> ·
+        <a href="https://github.com/drivesim-org/driving-simulator.blend" target="_blank" rel="noopener">driving-simulator.blend</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <div class="lightbox-bar">
+      <button type="button" class="btn btn-sm" id="lightbox-prev">‹</button>
+      <span id="lightbox-caption"></span>
+      <button type="button" class="btn btn-sm" id="lightbox-next">›</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
