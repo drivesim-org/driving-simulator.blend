@@ -23,16 +23,22 @@ from geom_utils import (
 
 
 def _build_front_grille_3bg(col, parent):
-    """Фирменная трапециевидная решётка радиатора VW Passat 3BG с 4 хромированными планками и точно наклоненным VW-лого."""
+    """
+    Культовая трапециевидная U-образная решётка радиатора VW Passat B5 GP (3BG):
+    - глубоко спускается в вырез бампера (Z = 0.514..0.680, заметно ниже линии фар!);
+    - широкая перевёрнутая трапеция со скруглёнными нижними углами и жирной хром-рамкой;
+    - 4 чёткие горизонтальные хромированные планки + крупная 3D-эмблема VW по центру!
+    """
     objs = []
-    # Трапеция строго внутри проёма между бампером (Z=0.556), капотом (Z=0.680) и перемычками — НОЛЬ оверлапов!
-    z_g_bot, z_g_top = 0.564, 0.664
+    z_g_bot, z_g_top = 0.516, 0.676
+    xw_bot, xw_top = 0.278, 0.348
+
     # 1. Глубокая чёрная задняя стенка / воздуховод за решёткой
     g_back = []
-    for iz, (z, xw) in enumerate([(z_g_bot, 0.282), (z_g_top, 0.326)]):
+    for iz, (z, xw) in enumerate([(z_g_bot + 0.004, xw_bot - 0.004), (z_g_top - 0.002, xw_top - 0.004)]):
         row = []
-        for ix in range(12):
-            u = -1.0 + 2.0 * ix / 11.0
+        for ix in range(14):
+            u = -1.0 + 2.0 * ix / 13.0
             x = u * xw
             y = BS.eval_front_face_y(x, z) - 0.048
             row.append(Vector((x, y, z)))
@@ -40,39 +46,57 @@ def _build_front_grille_3bg(col, parent):
     objs.append(create_mesh_object("Grille_Backing_Black", build_grid_bmesh(g_back),
                                    mat_name="trim_black_matte", col=col, parent=parent, smooth=False))
 
-    # 2. Внешняя хромированная рамка решётки (замкнутый контур строго в проёме — НОЛЬ пересечений с бампером и капотом!)
+    # 2. Жирная внешняя хромированная U-рамка 3BG со скруглёнными нижними углами (1-в-1 по фото 3BG!)
+    r_c = 0.032
     frame_pts = []
-    for k in range(10):
-        x = -0.326 + 0.652 * k / 9.0
-        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z_g_top) + 0.001, z_g_top)))
+    # Верхняя горизонталь (-X -> +X)
+    for k in range(11):
+        x = -xw_top + 2.0 * xw_top * k / 10.0
+        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z_g_top) + 0.002, z_g_top)))
+    # Правый наклонный борт вниз к скруглению
     for k in range(1, 7):
         t = k / 6.0
-        z = z_g_top * (1.0 - t) + z_g_bot * t
-        x = 0.326 * (1.0 - t) + 0.282 * t
-        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z) + 0.001, z)))
+        z = z_g_top * (1.0 - t) + (z_g_bot + r_c) * t
+        x = xw_top * (1.0 - t) + (xw_bot + 0.006) * t
+        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z) + 0.002, z)))
+    # Скруглённый нижний правый угол
+    for k in range(1, 6):
+        a = -math.pi * 0.5 * k / 5.0
+        x = (xw_bot - r_c + 0.006) + r_c * math.cos(a)
+        z = (z_g_bot + r_c) + r_c * math.sin(a)
+        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z) + 0.002, z)))
+    # Нижняя хромовая губа (+X -> -X)
     for k in range(1, 10):
-        x = 0.282 - 0.564 * k / 9.0
-        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z_g_bot) + 0.001, z_g_bot)))
+        t = k / 10.0
+        x = (xw_bot - r_c) * (1.0 - 2.0 * t)
+        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z_g_bot) + 0.002, z_g_bot)))
+    # Скруглённый нижний левый угол
+    for k in range(0, 6):
+        a = -math.pi * 0.5 - math.pi * 0.5 * k / 5.0
+        x = -(xw_bot - r_c + 0.006) + r_c * math.cos(a)
+        z = (z_g_bot + r_c) + r_c * math.sin(a)
+        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z) + 0.002, z)))
+    # Левый наклонный борт вверх
     for k in range(1, 6):
         t = k / 6.0
-        z = z_g_bot * (1.0 - t) + z_g_top * t
-        x = -0.282 * (1.0 - t) + (-0.326) * t
-        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z) + 0.001, z)))
+        z = (z_g_bot + r_c) * (1.0 - t) + z_g_top * t
+        x = -(xw_bot + 0.006) * (1.0 - t) + (-xw_top) * t
+        frame_pts.append(Vector((x, BS.eval_front_face_y(x, z) + 0.002, z)))
 
-    objs.append(make_tube_along_points("Grille_Chrome_OuterFrame", frame_pts, radius=0.0058,
-                                       segments=10, samples=56, closed=True,
+    objs.append(make_tube_along_points("Grille_Chrome_OuterFrame", frame_pts, radius=0.0082,
+                                       segments=12, samples=len(frame_pts), closed=True,
                                        mat_name="chrome", col=col, parent=parent))
 
-    # 3. Четыре горизонтальные ламели (средние ламели 2 и 3 аккуратно прерываются у кольца эмблемы VW — НОЛЬ оверлапа!)
+    # 3. Четыре фирменные горизонтальные хромированные планки 3BG (2 средние обходят крупный значок VW!)
     for idx in range(4):
         frac = (idx + 1) / 5.0
         z_slat = z_g_bot + (z_g_top - z_g_bot) * frac
-        xw = 0.278 + 0.044 * frac
-        segs = [(-xw, -0.063, "L"), (0.063, xw, "R")] if idx in (1, 2) else [(-xw, xw, "")]
+        xw = (xw_bot - 0.006) + (xw_top - xw_bot) * frac
+        segs = [(-xw, -0.068, "L"), (0.068, xw, "R")] if idx in (1, 2) else [(-xw, xw, "")]
         for x0_s, x1_s, stag in segs:
             suf = f"_{stag}" if stag else ""
             g_bs = []
-            for dz, dy in [(-0.0044, -0.042), (-0.0044, -0.005), (0.0044, -0.005), (0.0044, -0.042)]:
+            for dz, dy in [(-0.0055, -0.044), (-0.0055, -0.004), (0.0055, -0.004), (0.0055, -0.044)]:
                 row = []
                 for ix in range(8):
                     x = x0_s + (x1_s - x0_s) * ix / 7.0
@@ -82,40 +106,36 @@ def _build_front_grille_3bg(col, parent):
                                            mat_name="trim_black_matte", col=col, parent=parent, smooth=False))
             slat_pts = [
                 Vector((x0_s + (x1_s - x0_s) * ix / 7.0,
-                        BS.eval_front_face_y(x0_s + (x1_s - x0_s) * ix / 7.0, z_slat) + 0.001,
+                        BS.eval_front_face_y(x0_s + (x1_s - x0_s) * ix / 7.0, z_slat) + 0.002,
                         z_slat))
                 for ix in range(8)
             ]
-            objs.append(make_tube_along_points(f"Grille_Slat_Chrome_{idx+1}{suf}", slat_pts, radius=0.0036,
+            objs.append(make_tube_along_points(f"Grille_Slat_Chrome_{idx+1}{suf}", slat_pts, radius=0.0045,
                                                segments=8, samples=12, mat_name="chrome", col=col, parent=parent))
 
-    # 4. Крупная круглая 3D-эмблема VW по центру решётки — СТРОГО ПАРАЛЛЕЛЬНО плоскости решётки (плюсовой угол tilt_x)!
+    # 4. Крупная круглая 3D-эмблема VW по центру решётки 3BG (Ø136 мм — 1-в-1 по фото 3BG!)
     from geom_utils import make_empty
-    z_em = 0.5 * (z_g_bot + z_g_top)
+    z_em = 0.5 * (z_g_bot + z_g_top) + 0.004
     y_bot_g = BS.eval_front_face_y(0.0, z_g_bot)
     y_top_g = BS.eval_front_face_y(0.0, z_g_top)
-    # Решётка уходит назад (-Y) при росте Z -> положительный поворот вокруг X (+tilt_x) наклоняет верх диска в -Y!
     tilt_x = math.atan2(y_bot_g - y_top_g, z_g_top - z_g_bot)
-    y_em = BS.eval_front_face_y(0.0, z_em) + 0.008
+    y_em = BS.eval_front_face_y(0.0, z_em) + 0.009
     em_piv = make_empty("Grille_VW_Emblem_Pivot", location=(0.0, y_em, z_em),
                         rotation=(tilt_x, 0.0, 0.0), col=col, parent=parent, size=0.03)
-    # Задний чёрный корпус-подложка (строго позади хром-кольца — без перекрытия!)
-    objs.append(make_cylinder("Grille_VW_Emblem_Backing", radius=0.056, depth=0.012, segments=36,
+    objs.append(make_cylinder("Grille_VW_Emblem_Backing", radius=0.061, depth=0.012, segments=36,
                               axis="Y", location=(0.0, -0.004, 0.0),
                               mat_name="gloss_black", col=col, parent=em_piv))
-    # Наружное хромированное кольцо (плотно охватывает подложку снаружи r_in=0.0562 — НОЛЬ Z-fighting!)
-    objs.append(make_hollow_cylinder("Grille_VW_Emblem_Ring", r_outer=0.062, r_inner=0.0562, depth=0.014,
+    objs.append(make_hollow_cylinder("Grille_VW_Emblem_Ring", r_outer=0.068, r_inner=0.0612, depth=0.015,
                                      segments=36, axis="Y", location=(0.0, -0.001, 0.0),
-                                     mat_name="chrome", col=col, parent=em_piv))
-    # Рельефные хромированные буквы VW строго на передней грани подложки (локальный y=+0.0045!)
+                                     mat_name="mirror_chrome", col=col, parent=em_piv))
     for (p1, p2) in [
-        ((-0.033, 0.041), (-0.013, -0.041)), ((-0.013, -0.041), (0.000, -0.004)),
-        ((0.000, -0.004), (0.013, -0.041)), ((0.013, -0.041), (0.033, 0.041)),
-        ((-0.020, 0.046), (0.000, 0.008)), ((0.000, 0.008), (0.020, 0.046)),
+        ((-0.036, 0.045), (-0.014, -0.045)), ((-0.014, -0.045), (0.000, -0.004)),
+        ((0.000, -0.004), (0.014, -0.045)), ((0.014, -0.045), (0.036, 0.045)),
+        ((-0.022, 0.050), (0.000, 0.009)), ((0.000, 0.009), (0.022, 0.050)),
     ]:
-        pts_s = [Vector((p1[0], 0.0045, p1[1])), Vector((p2[0], 0.0045, p2[1]))]
-        objs.append(make_tube_along_points("Grille_VW_Stroke", pts_s, radius=0.0050, segments=8,
-                                           samples=4, mat_name="chrome", col=col, parent=em_piv))
+        pts_s = [Vector((p1[0], 0.005, p1[1])), Vector((p2[0], 0.005, p2[1]))]
+        objs.append(make_tube_along_points("Grille_VW_Stroke", pts_s, radius=0.0054, segments=8,
+                                           samples=4, mat_name="mirror_chrome", col=col, parent=em_piv))
 
     # Передний госномер WOB BG 301 в объёмной 4-сторонней немецкой рамке Kennzeichenhalter с полосой "DriveSim.org"!
     from geom_utils import make_empty
@@ -183,26 +203,26 @@ def _build_headlights_3bg(col, parent):
 
             for ix in range(n_x):
                 tx = ix / (n_x - 1)
-                x_in = 0.370 + 0.010 * tz
+                # Сильный характерный наклон внутреннего края фары 3BG параллельно трапеции решётки!
+                x_in = 0.338 + 0.054 * tz
                 if tx <= 0.80:
-                    # Лицевая поверхность фары (от перемычки решётки до угла бампера)
                     u = tx / 0.80
-                    x_corner = min(0.735 - 0.015 * tz, x_out_lim - 0.018)
+                    x_corner = min(0.678 - 0.012 * (tz ** 1.2), x_out_lim - 0.024)
                     ax = x_in * (1.0 - u) + x_corner * u
                     z_bot = 0.558
                     z_top = BS.eval_headlight_top_z(ax)
                     z = z_bot * (1.0 - tz) + z_top * tz
                     y = BS.eval_front_face_y(ax, z) + 0.004
                 else:
-                    # Плавный боковой поворот фары точно к кромке переднего крыла y_cut (НОЛЬ дыр!)
                     u = (tx - 0.80) / 0.20
-                    x_corner = min(0.735 - 0.015 * tz, x_out_lim - 0.018)
+                    x_corner = min(0.678 - 0.012 * (tz ** 1.2), x_out_lim - 0.024)
                     z_top_c = BS.eval_headlight_top_z(x_corner)
                     z_c = 0.558 * (1.0 - tz) + z_top_c * tz
                     y_c = BS.eval_front_face_y(x_corner, z_c) + 0.004
+                    y_cut_eff = min(y_cut, y_c - 0.006)
                     ax = x_corner * (1.0 - u) + x_out_lim * u
                     z = z_c * (1.0 - u) + z_out * u
-                    y = y_c * (1.0 - u) + y_cut * u
+                    y = y_c * (1.0 - u) + y_cut_eff * u
                 row.append(Vector((side * ax, y, z)))
             g_lens.append(row)
 
@@ -211,29 +231,29 @@ def _build_headlights_3bg(col, parent):
                                       mat_name="glass_headlight", col=col, parent=parent, smooth=True)
         objs.append(lens_obj)
 
-        # Тонкий чёрный резиновый уплотнитель по всему периметру фары (как на оригинальном 3BG!)
+        # Тонкий аккуратный чёрный резиновый уплотнитель по периметру фары (утоплен на 2.5 мм — НОЛЬ торчащего канта!)
         seal_pts = (
-            g_lens[0]
-            + [g_lens[iz][-1] for iz in range(1, n_z)]
-            + list(reversed(g_lens[-1][:-1]))
-            + [g_lens[iz][0] for iz in range(n_z - 2, 0, -1)]
+            [Vector((p.x, p.y - 0.0025, p.z)) for p in g_lens[0]]
+            + [Vector((g_lens[iz][-1].x, g_lens[iz][-1].y - 0.0025, g_lens[iz][-1].z)) for iz in range(1, n_z)]
+            + [Vector((p.x, p.y - 0.0025, p.z)) for p in reversed(g_lens[-1][:-1])]
+            + [Vector((g_lens[iz][0].x, g_lens[iz][0].y - 0.0025, g_lens[iz][0].z)) for iz in range(n_z - 2, 0, -1)]
         )
         objs.append(make_tube_along_points(f"Headlight_Perimeter_Seal_{tag}", seal_pts,
-                                           radius=0.0042, segments=8, samples=len(seal_pts), closed=True,
+                                           radius=0.0026, segments=8, samples=len(seal_pts), closed=True,
                                            mat_name="rubber_black", col=col, parent=parent))
 
         # 2. Замкнутый герметичный 3D-короб фары (от периметра стекла вглубь на 13 см — 100% закрывает любые щели!)
         g_back_shell = []
         # 3 сечения: передний фланец за стеклом, средняя глубина, задняя стенка корпуса
         perim = seal_pts
-        for dep, shrink in [(0.006, 1.00), (0.048, 0.96), (0.145, 0.86)]:
+        for dep, shrink in [(0.008, 0.985), (0.048, 0.94), (0.145, 0.85)]:
             row_p = []
-            # Центр корпуса для аккуратного сужения к тыльной стороне
+            # Центр корпуса для аккуратного сужения к тыльной стороне (строго под крылом и капотом!)
             cx = side * 0.545
-            cz = 0.635
+            cz = 0.625
             for p in perim:
                 px = cx + (p.x - cx) * shrink
-                pz = cz + (p.z - cz) * shrink
+                pz = cz + (p.z - cz) * shrink - 0.003
                 py = p.y - dep
                 row_p.append(Vector((px, py, pz)))
             g_back_shell.append(row_p)
@@ -254,7 +274,7 @@ def _build_headlights_3bg(col, parent):
                                       location=(xc_rear + side * dx_cap, yc_rear + 0.002, 0.635),
                                       mat_name="rubber_black", col=col, parent=parent))
 
-        # 3. Сверкающая хромированная маска внутри фары (утоплена на 56 мм, чтобы все 3 модуля полностью выступали вперёд!)
+        # 3. Ослепительно светлая зеркально-хромированная маска внутри фары 3BG (1-в-1 светлый хрусталь по фото 3BG!)
         g_mask = []
         for iz in range(n_z):
             row_m = []
@@ -262,7 +282,7 @@ def _build_headlights_3bg(col, parent):
                 p = g_lens[iz][ix]
                 px = p.x - side * (0.005 if ix == 0 else (-0.005 if ix == n_x - 3 else 0.0))
                 pz = p.z + (0.006 if iz == 0 else (-0.006 if iz == n_z - 1 else 0.0))
-                row_m.append(Vector((px, p.y - 0.058, pz)))
+                row_m.append(Vector((px, p.y - 0.044, pz)))
             g_mask.append(row_m)
         objs.append(create_mesh_object(f"Headlight_Chrome_Bezel_{tag}", build_grid_bmesh(g_mask),
                                        mat_name="mirror_chrome", col=col, parent=parent, smooth=True))
@@ -321,7 +341,7 @@ def _build_headlights_3bg(col, parent):
         objs.append(make_hollow_cylinder(f"Headlight_Projector_InnerBezel_{tag}", r_outer=0.036, r_inner=0.031,
                                          depth=0.018, segments=28, axis="Y",
                                          location=(x_lo, y_lo + 0.005, z_lo), rotation=(0.0, 0.0, -side * 0.22),
-                                         mat_name="gloss_black", col=col, parent=parent))
+                                         mat_name="chrome", col=col, parent=parent))
         bm_pr = bmesh.new()
         bmesh.ops.create_uvsphere(bm_pr, u_segments=24, v_segments=14, radius=0.032)
         bmesh.ops.scale(bm_pr, vec=(1.0, 0.58, 1.0), verts=bm_pr.verts)
@@ -334,35 +354,38 @@ def _build_headlights_3bg(col, parent):
 
 def _build_taillights_3bg(col, parent):
     """
-    Высокодетализированные фирменные задние фонари седана VW Passat B5 GP (3BG):
-    - герметичная чёрная резиновая окантовка по всему периметру без единой щели с крылом, багажником и бампером;
-    - глубокий многосекционный зеркально-хромовый корпус с 3 изолированными оптическими камерами;
-    - ВЕРХНИЙ крупный круглый рубиновый блок Ø98 мм (двойное хромированное кольцо + параболический рифлёный отражатель + лампа стоп/габарит);
-    - СРЕДНЯЯ хрустальная полоса с 2 раздельными параболическими ячейками (внутри лампа заднего хода, снаружи янтарный поворотник PY21W);
-    - НИЖНИЙ крупный круглый рубиновый блок Ø98 мм + нижняя полоса призматического катафота во всю ширину фонаря;
-    - гладкий кристальный поликарбонатный рассеиватель с плавным заходом на боковину крыла!
+    Культовые КУПОЛЬНО-АРОЧНЫЕ задние фонари седана VW Passat B5 GP (3BG) — 1-в-1 по фото 2007/2009:
+    - верхняя часть фонаря (Z=0.765..0.916) плавно закругляется в ПОЛУКРУГЛЫЙ КУПОЛ вокруг верхнего
+      красного круга (крышка багажника точно обнимает эту же дугу BS.eval_taillight_3bg_in_x(z)!);
+    - два крупных рубиново-красных круга (Ø106 мм верхний и Ø110 мм нижний) с двойными хромовыми кольцами;
+    - светлая хрустально-белая средняя полоса, обнимающая оба красных круга знаменитой «восьмёркой» 3BG;
+    - герметичный замкнутый непрозрачный корпус внутрь кузова (0 дыр при открытом багажнике!).
     """
     objs = []
     for side, tag in [(-1, "L"), (1, "R")]:
-        y_side_cut = -2.1465  # Чистый зазор 1.5 мм до задней кромки Rear_Quarter (-2.145) — НОЛЬ оверлапа!
-        z_bot_tl, z_mid1, z_mid2, z_top_tl = 0.560, 0.684, 0.762, 0.912
+        y_side_cut = -2.1465
+        z_bot_tl, z_mid1, z_mid2, z_top_tl = 0.560, 0.695, 0.778, 0.916
 
         def _tl_surface_pt(tx, z, dy_off=0.0):
-            tf = max(0.0, min(1.0, (z - z_bot_tl) / (z_top_tl - z_bot_tl)))
-            x_in = 0.578 + 0.008 * (tf ** 1.2)
-            x_side = BS.eval_body_side_x(y_side_cut, min(z, BS.eval_z_belt(y_side_cut)), include_wheel_flare=False) - 0.002
-            x_corner = x_side - 0.034
+            # Внутренний край — плавная полукруглая арка 3BG, совпадающая с крышкой багажника!
+            # Внешний край идёт строго заподлицо с задним крылом (НОЛЬ щелей и торчащих углов!)
+            x_in = BS.eval_taillight_3bg_in_x(z)
+            z_belt_cut = BS.eval_z_belt(y_side_cut)
+            x_side = BS.eval_body_side_x(y_side_cut, min(z, z_belt_cut), include_wheel_flare=False) - 0.0015
+            x_corner = max(x_in + 0.04, x_side - 0.032)
+            # Верхняя линия фонаря плавно сходит к высоте заднего крыла z_belt_cut на внешнем углу
+            z_eff = min(z, z_belt_cut) if tx > 0.72 else z
             if tx <= 0.72:
                 u = tx / 0.72
                 ax = x_in * (1.0 - u) + x_corner * u
-                y = BS.eval_rear_face_y(ax, z) - 0.004 + dy_off
+                y = BS.eval_rear_face_y(ax, z_eff) - 0.004 + dy_off
             else:
                 u = (tx - 0.72) / 0.28
                 y_c = BS.eval_rear_face_y(x_corner, z) - 0.004 + dy_off
                 ax = x_corner * (1.0 - u) + x_side * u
-                # Плавное скругление внешнего угла фонаря
+                z_eff = z * (1.0 - u) + min(z, z_belt_cut) * u
                 y = y_c * (1.0 - u ** 1.15) + (y_side_cut + dy_off * 0.3) * (u ** 1.15)
-            return Vector((side * ax, y, z))
+            return Vector((side * ax, y, z_eff))
 
         # 1. Наружные гладкие линзы 3 секций + верхняя рубиновая крышка + нижний торец
         sections = [
@@ -392,9 +415,9 @@ def _build_taillights_3bg(col, parent):
                                    mat_name=mat, col=col, parent=parent, smooth=True)
             objs.append(o)
 
-        # Вспомогательная точка внутри кузова строго по +Y внутрь (0 срезания внешнего закруглённого угла линзы!)
+        # Вспомогательная точка внутри кузова строго по +Y внутрь (аккуратно 50 мм — 0 торчащего пластика в багажнике!)
         def _tl_back_pt(p, tx_frac):
-            dy_in = 0.068 * (1.0 - 0.55 * (tx_frac ** 1.5))
+            dy_in = 0.052 * (1.0 - 0.55 * (tx_frac ** 1.5))
             return Vector((p.x, p.y + dy_in, p.z))
 
         # ПОЛНОСТЬЮ ЗАМКНУТЫЙ НЕПРОЗРАЧНЫЙ ЧЁРНЫЙ КОРПУС ЗАДНЕГО ФОНАРЯ 3BG (0 пробития спереди, 0 дыр из багажника!)
@@ -445,46 +468,51 @@ def _build_taillights_3bg(col, parent):
             objs.append(create_mesh_object(f"Taillight_Shelf_{stag}_{tag}", build_grid_bmesh(g_sh),
                                            mat_name="mirror_chrome", col=col, parent=parent, smooth=False))
 
-        # 4. ДВА ФИРМЕННЫХ КРУГЛЫХ 3D-МОДУЛЯ 3BG (Ø98 мм):
-        #    наружное зеркальное кольцо + глубокая параболическая рифлёная чаша + внутреннее хромовое кольцо + лампа!
-        x_c = side * 0.662
-        ang_tl = side * 0.22
-        for z_ring, r_ring, rtag in [(0.836, 0.049, "Upper"), (0.630, 0.047, "Lower")]:
-            yr = BS.eval_rear_face_y(abs(x_c), z_ring) + 0.017
+        # 4. КУЛЬТОВАЯ «КРАСНАЯ ВОСЬМЁРКА 3BG» — два крупных перекрывающихся рубиновых круга (Ø114 мм верхний + Ø118 мм нижний)!
+        # Круги заходят в среднюю хрустальную зону, оставляя белые хрустальные «крылышки» слева и справа (1-в-1 с фото 2009!)
+        x_c = side * 0.664
+        ang_tl = side * 0.20
+        for z_ring, r_ring, rtag in [(0.830, 0.056, "Upper"), (0.646, 0.058, "Lower")]:
+            yr = BS.eval_rear_face_y(abs(x_c), z_ring) + 0.008
+            # Рубиново-красный наружный круглый рассеиватель-медальон (образует знаменитую красную «восьмёрку» сквозь белую полосу!)
+            objs.append(make_cylinder(f"Taillight_RedCircleMedallion_{rtag}_{tag}", radius=r_ring,
+                                      depth=0.006, segments=36, axis="Y",
+                                      location=(x_c, yr + 0.001, z_ring),
+                                      rotation=(0.0, 0.0, ang_tl),
+                                      mat_name="taillight_red", col=col, parent=parent))
             # Наружное широкое зеркальное хромированное кольцо 3BG
             objs.append(make_hollow_cylinder(f"Taillight_CircleOuter_{rtag}_{tag}", r_outer=r_ring,
-                                             r_inner=r_ring - 0.0075, depth=0.020, segments=36,
-                                             axis="Y", location=(x_c, yr + 0.009, z_ring),
+                                             r_inner=r_ring - 0.0065, depth=0.016, segments=36,
+                                             axis="Y", location=(x_c, yr + 0.012, z_ring),
                                              rotation=(0.0, 0.0, ang_tl),
                                              mat_name="mirror_chrome", col=col, parent=parent))
             # Глубокая параболическая гранёная чаша рубинового отражателя (реальная 3D-воронка!)
             g_par = []
             for ir in range(7):
                 tr = ir / 6.0
-                rr = 0.008 + (r_ring - 0.016) * tr
-                dy_p = 0.028 * (1.0 - tr ** 1.7)
+                rr = 0.008 + (r_ring - 0.014) * tr
+                dy_p = 0.026 * (1.0 - tr ** 1.7)
                 row_p = []
                 for k in range(28):
                     a = 2.0 * math.pi * k / 28.0
                     lx = rr * math.cos(a)
                     lz = rr * math.sin(a)
-                    # Поворот локальной плоскости на угол ang_tl вокруг Z
                     wx = x_c + lx * math.cos(ang_tl) - dy_p * math.sin(ang_tl)
-                    wy = (yr + 0.004) + lx * math.sin(ang_tl) + dy_p * math.cos(ang_tl)
+                    wy = (yr + 0.008) + lx * math.sin(ang_tl) + dy_p * math.cos(ang_tl)
                     row_p.append(Vector((wx, wy, z_ring + lz)))
                 g_par.append(row_p)
             objs.append(create_mesh_object(f"Taillight_RedReflectorBowl_{rtag}_{tag}",
                                            build_grid_bmesh(g_par, closed_v=True),
                                            mat_name="taillight_reflector_red", col=col, parent=parent, smooth=True))
             # Внутреннее второе тонкое хром-кольцо (фирменный двойной световод B5.5!)
-            objs.append(make_hollow_cylinder(f"Taillight_CircleInner_{rtag}_{tag}", r_outer=r_ring * 0.64,
-                                             r_inner=r_ring * 0.56, depth=0.012, segments=28,
-                                             axis="Y", location=(x_c, yr + 0.014, z_ring),
+            objs.append(make_hollow_cylinder(f"Taillight_CircleInner_{rtag}_{tag}", r_outer=r_ring * 0.62,
+                                             r_inner=r_ring * 0.54, depth=0.012, segments=28,
+                                             axis="Y", location=(x_c, yr + 0.018, z_ring),
                                              rotation=(0.0, 0.0, ang_tl),
                                              mat_name="mirror_chrome", col=col, parent=parent))
             # Центральная лампа накаливания P21/5W с хромированным цоколем
             objs.append(make_cylinder(f"Taillight_Bulb_{rtag}_{tag}", radius=0.009, depth=0.016,
-                                      segments=16, axis="Y", location=(x_c, yr + 0.020, z_ring),
+                                      segments=16, axis="Y", location=(x_c, yr + 0.022, z_ring),
                                       rotation=(0.0, 0.0, ang_tl),
                                       mat_name="chrome", col=col, parent=parent))
 
@@ -496,25 +524,32 @@ def _build_taillights_3bg(col, parent):
         objs.append(create_mesh_object(f"Taillight_LowerCataphote_{tag}", build_grid_bmesh(g_cat),
                                        mat_name="taillight_reflector_red", col=col, parent=parent, smooth=False))
 
-        # 6. Средняя хрустальная полоса: 2 раздельных параболических отражателя + перегородка + лампа ЗХ + оранжевый поворотник!
+        # 6. Средняя хрустальная полоса: горизонтальные призматические рёбра + лампа ЗХ и поворотник по бокам талии «восьмёрки»!
+        for il_r, z_rib in enumerate([0.706, 0.722, 0.738, 0.754, 0.768]):
+            g_rib = [
+                [_tl_surface_pt(0.03 + 0.90 * ix / 11.0, z_rib - 0.002, dy_off=0.011) for ix in range(12)],
+                [_tl_surface_pt(0.03 + 0.90 * ix / 11.0, z_rib + 0.002, dy_off=0.011) for ix in range(12)],
+            ]
+            objs.append(create_mesh_object(f"Taillight_MidPrismRib_{il_r+1}_{tag}", build_grid_bmesh(g_rib),
+                                           mat_name="mirror_chrome", col=col, parent=parent, smooth=False))
         for (ax_m, r_m, m_bulb, mtag) in [
-            (0.620, 0.027, "chrome",     "Reverse"),
-            (0.696, 0.027, "amber_bulb", "Turn"),
+            (0.606, 0.024, "chrome",     "Reverse"),
+            (0.716, 0.024, "amber_bulb", "Turn"),
         ]:
             xm = side * ax_m
-            ym = BS.eval_rear_face_y(ax_m, 0.723) + 0.014
+            ym = BS.eval_rear_face_y(ax_m, 0.738) + 0.014
             objs.append(make_hollow_cylinder(f"Taillight_MidBezel_{mtag}_{tag}", r_outer=r_m,
-                                             r_inner=r_m - 0.005, depth=0.022, segments=28,
-                                             axis="Y", location=(xm, ym + 0.010, 0.723),
+                                             r_inner=r_m - 0.0045, depth=0.020, segments=28,
+                                             axis="Y", location=(xm, ym + 0.010, 0.738),
                                              rotation=(0.0, 0.0, ang_tl),
                                              mat_name="mirror_chrome", col=col, parent=parent))
-            objs.append(make_cylinder(f"Taillight_MidReflector_{mtag}_{tag}", radius=r_m - 0.005,
+            objs.append(make_cylinder(f"Taillight_MidReflector_{mtag}_{tag}", radius=r_m - 0.0045,
                                       depth=0.010, segments=24, axis="Y",
-                                      location=(xm, ym + 0.022, 0.723),
+                                      location=(xm, ym + 0.020, 0.738),
                                       rotation=(0.0, 0.0, ang_tl),
                                       mat_name="mirror_chrome", col=col, parent=parent))
-            objs.append(make_cylinder(f"Taillight_MidBulb_{mtag}_{tag}", radius=0.012, depth=0.018,
-                                      segments=20, axis="Y", location=(xm, ym + 0.012, 0.723),
+            objs.append(make_cylinder(f"Taillight_MidBulb_{mtag}_{tag}", radius=0.011, depth=0.016,
+                                      segments=20, axis="Y", location=(xm, ym + 0.011, 0.738),
                                       rotation=(0.0, 0.0, ang_tl),
                                       mat_name=m_bulb, col=col, parent=parent))
 
@@ -562,14 +597,14 @@ def _build_windshields_wipers_antenna(col, parent):
                                        samples=len(ws_ring), closed=True, mat_name="rubber_black",
                                        col=col, parent=parent))
 
-    # 2. Периметральный уплотнитель проёма заднего стекла (плотно по C-стойкам, крыше и водостоку багажника!)
+    # 2. Периметральный уплотнитель проёма заднего стекла (плотно по C-стойкам, крыше Y=-0.915 и водостоку багажника!)
     rw_ring = []
     for k in range(10):
-        x = -0.565 + 1.130 * k / 9.0
-        rw_ring.append(Vector((x, -0.818, BS.eval_roof_z(x, -0.818) - 0.006)))
+        x = -0.578 + 1.156 * k / 9.0
+        rw_ring.append(Vector((x, -0.915, BS.eval_roof_z(x, -0.915) - 0.006)))
     for k in range(1, 14):
         t = k / 13.0
-        y = -0.818 + (-1.608 - (-0.818)) * t
+        y = -0.915 + (-1.608 - (-0.915)) * t
         xr, zr, _ = BS.eval_greenhouse_rail(y)
         rw_ring.append(Vector((xr - 0.038, y, zr - 0.006)))
     for k in range(1, 10):
@@ -577,7 +612,7 @@ def _build_windshields_wipers_antenna(col, parent):
         rw_ring.append(Vector((x, -1.608, BS.eval_roof_z(x, -1.608) - 0.004)))
     for k in range(1, 13):
         t = k / 13.0
-        y = -1.608 + (-0.818 - (-1.608)) * t
+        y = -1.608 + (-0.915 - (-1.608)) * t
         xr, zr, _ = BS.eval_greenhouse_rail(y)
         rw_ring.append(Vector((-(xr - 0.038), y, zr - 0.006)))
     objs.append(make_tube_along_points("RearWindow_Opening_Seal", rw_ring, radius=0.0065, segments=8,
@@ -623,8 +658,8 @@ def _build_windshields_wipers_antenna(col, parent):
                                            radius=0.007, segments=6, samples=8,
                                            mat_name="rubber_black", col=col, parent=parent))
 
-    # 5. Фирменная задняя антенна на крыше (как на ref_rear_34.jpg и ref_sedan_03.jpg!)
-    y_ant = -0.715
+    # 5. Фирменная задняя антенна на крыше (вплотную к заднему стеклу Y=-0.790!)
+    y_ant = -0.790
     z_ant = BS.eval_roof_z(0.0, y_ant)
     objs.append(make_box("Roof_Antenna_Base", size=(0.036, 0.068, 0.024),
                          location=(0.0, y_ant, z_ant + 0.010), bevel=0.008,
@@ -635,9 +670,9 @@ def _build_windshields_wipers_antenna(col, parent):
                                        mat_name="trim_black_matte", col=col, parent=parent))
 
     # 6. КРЫШНЫЙ СВЕТОВОЙ КОРОБ АВТОШКОЛЫ ВО ВСЮ ШИРИНУ КРЫШИ — "Driving School"!
-    # Расположен ровно между задней кромкой люка (Y=-0.382) и антенной (Y=-0.715) -> Y=-0.550!
+    # Расположен ровно между задней кромкой люка (Y=-0.382) и антенной (Y=-0.790) -> Y=-0.585!
     from build_body import _make_conformal_decal
-    y_sign = -0.550
+    y_sign = -0.585
     xr_s, _, _ = BS.eval_greenhouse_rail(y_sign)
     hw_sign = xr_s - 0.056  # Строго во всю ширину панели крыши (~1.04 м, от края до края!)
     z_roof_c = BS.eval_roof_z(0.0, y_sign)

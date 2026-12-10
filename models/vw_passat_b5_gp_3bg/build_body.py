@@ -159,7 +159,7 @@ def _build_radial_fender(name, side, y_front_limit, y_rear_limit, is_front,
                     if not is_front:
                         # Передний край заднего крыла повторяет дугу и вертикальный шов задней двери (тонкий шов 3 мм!)
                         s_door_arc = r_arch + 0.0115
-                        s_door_vert = (-1.160 - 0.0015 - y_ax) / cy
+                        s_door_vert = (-1.275 - 0.0015 - y_ax) / cy
                         s_max = min(s_max, max(s_door_arc, s_door_vert))
                 elif cy < -1e-4:
                     s_max = min(s_max, (y_min_b - y_ax) / cy)
@@ -201,7 +201,7 @@ def _build_radial_fender(name, side, y_front_limit, y_rear_limit, is_front,
                 z_p = z0 * (1.0 - u_s) + z_edge * u_s
                 x_p = BS.eval_body_side_x(y_p, z_p)
                 if ir == n_rad - 1 and (not on_vertical_lamp_edge) and cz > 0.35 and (
-                    (is_front and y_p < 2.085) or ((not is_front) and y_p < -1.163 and y_p > y_rear_limit + 0.005)
+                    (is_front and y_p < 2.085) or ((not is_front) and y_p < -1.278 and y_p > y_rear_limit + 0.005)
                 ):
                     z_p = BS.eval_z_belt(y_p)
                     x_p = BS.eval_x_belt(y_p)
@@ -314,17 +314,22 @@ def _build_front_bumper(col, parent=None):
                 x = x_c * (1.0 - k) + x * k
         return Vector((x, y, z))
 
-    # 1. Белая основная скорлупа бампера (Z от 0.226 до 0.556 — чистые швы с губой и крыльями!)
-    z_levels_white = [0.226, 0.246, 0.354, 0.376, 0.415, 0.460, 0.505, 0.544, 0.556]
+    # 1. Белая основная скорлупа бампера 3BG (с центральной трапециевидной нишей под глубокую U-решётку 3BG!)
+    z_levels_white = [0.226, 0.246, 0.354, 0.376, 0.415, 0.460, 0.506, 0.544, 0.556]
     grid_w = []
     for iz, z in enumerate(z_levels_white):
         row = []
         for i in range(n_s):
             s = -1.0 + 2.0 * i / (n_s - 1)
             p = bumper_pt(s, z)
-            # Углубление для нижней 3-секционной решётки (Z in [0.246..0.354], |X| < 0.66)
-            if iz in (1, 2) and abs(p.x) < 0.66 and p.y > 2.06:
-                p.y -= 0.038
+            # Углубление для нижней 3-секционной чёрной решётки (Z in [0.246..0.354], |X| < 0.70)
+            if iz in (1, 2) and abs(p.x) < 0.70 and p.y > 2.02:
+                p.y -= 0.044
+            # Фирменный вырез в верхней губе бампера 3BG под глубокую хромированную решётку (Z > 0.506, |x| < 0.315)
+            if iz >= 7 and abs(p.x) < 0.315 and p.y > 2.15:
+                k_gr = max(0.0, min(1.0, (0.315 - abs(p.x)) / 0.045))
+                p.z = min(p.z, 0.514 + (p.z - 0.514) * (1.0 - k_gr))
+                p.y -= 0.022 * k_gr
             row.append(p)
         grid_w.append(row)
     # Завернём верхнюю полку бампера внутрь под фары и решётку (плавно сходит на боковинах — НОЛЬ оверлапа!)
@@ -340,7 +345,7 @@ def _build_front_bumper(col, parent=None):
     add_subsurf(fb_obj, levels=1, render_levels=1)
     objs.append(fb_obj)
 
-    # 2. Две характерные белые перемычки бампера между хромированной решёткой и фарами (строго выше Z=0.557!)
+    # 2. Две характерные наклонные белые перемычки бампера между U-решёткой 3BG и каплевидными фарами!
     for side, tag in [(-1, "L"), (1, "R")]:
         grid_br = []
         for iz in range(7):
@@ -348,11 +353,11 @@ def _build_front_bumper(col, parent=None):
             row = []
             for ix in range(5):
                 u = ix / 4.0
-                x_in = side * (0.295 + 0.048 * t)
-                x_out = side * (0.370 + 0.010 * t)
+                x_in = side * (0.296 + 0.058 * t)
+                x_out = side * (0.336 + 0.054 * t)
                 xx = x_in * (1.0 - u) + x_out * u
                 z_top_br = BS.eval_headlight_top_z(xx) + 0.001
-                z = 0.558 * (1.0 - t) + z_top_br * t
+                z = 0.540 * (1.0 - t) + z_top_br * t
                 yy = BS.eval_front_face_y(xx, z) + 0.002
                 row.append(Vector((xx, yy, z)))
             grid_br.append(row)
@@ -421,33 +426,47 @@ def _build_front_bumper(col, parent=None):
         objs.append(create_mesh_object(f"Front_Headlight_WasherCap_{tag}", bm_wsh,
                                        mat_name="paint_candy_white", col=col, parent=parent, smooth=False))
 
-    # 5. Нижние чёрные решётки бампера (3 раздельные секции с перегородками + чистые колодцы ПТФ без пересечений!)
-    # Задняя чёрная стенка воздухозаборника
+    # 5. Нижняя 3-секционная ЧЁРНАЯ решётка переднего бампера 3BG (1-в-1 с фото: сплошная тёмная ниша + 4 ламели + ПТФ!)
+    # Чёрная подложка ВПЕРЕДИ утопленной белой ниши (-0.033 vs -0.044 — никаких белых просветов вокруг ламелей и ПТФ!)
     g_bg = []
-    for z in [0.238, 0.356]:
+    for z in [0.240, 0.354]:
         row = []
-        for i in range(28):
-            s = -0.56 + 1.12 * i / 27.0
+        for i in range(36):
+            s = -0.52 + 1.04 * i / 35.0
             p = bumper_pt(s, z)
-            p.y -= 0.042
+            p.y -= 0.033
             row.append(p)
         g_bg.append(row)
     objs.append(create_mesh_object("Front_Lower_Intake_Backing", build_grid_bmesh(g_bg),
                                    mat_name="trim_black_matte", col=col, parent=parent, smooth=True))
 
-    # Центральная секция (|s|<=0.18 -> |x|<=0.335), затем белая перемычка на |s|=0.195,
-    # затем боковые решётки ДО (0.21..0.268) и ПОСЛЕ (0.362..0.445) колодцев ПТФ (ПТФ ровно на |s|=0.312)!
+    # Верхняя и нижняя тёмные полки-окантовки нижней решётки (закрывают белый переход в проём!)
+    for z_lip, ltag in [(0.354, "Top"), (0.242, "Bot")]:
+        g_lp = []
+        for dy_l in [-0.008, -0.034]:
+            row = []
+            for i in range(32):
+                s = -0.51 + 1.02 * i / 31.0
+                p = bumper_pt(s, z_lip)
+                p.y += dy_l
+                row.append(p)
+            g_lp.append(row)
+        objs.append(create_mesh_object(f"Front_Lower_Intake_Lip_{ltag}", build_grid_bmesh(g_lp),
+                                       mat_name="trim_black_matte", col=col, parent=parent, smooth=True))
+
+    # Центральная секция (|s|<=0.185), белые вертикальные стойки на |s|=0.200,
+    # боковые чёрные секции до (0.215..0.268) и после (0.362..0.505) круглых колодцев ПТФ (ПТФ на |s|=0.312)!
     slat_ranges = [
-        ("Center", -0.180,  0.180, 14),
-        ("SideL1", -0.268, -0.210,  6),
-        ("SideL2", -0.450, -0.362,  6),
-        ("SideR1",  0.210,  0.268,  6),
-        ("SideR2",  0.362,  0.450,  6),
+        ("Center", -0.185,  0.185, 16),
+        ("SideL1", -0.268, -0.215,  6),
+        ("SideL2", -0.505, -0.362,  8),
+        ("SideR1",  0.215,  0.268,  6),
+        ("SideR2",  0.362,  0.505,  8),
     ]
     for sec_tag, s0, s1, n_pts in slat_ranges:
-        for il, z_lam in enumerate([0.290, 0.310, 0.330]):
+        for il, z_lam in enumerate([0.264, 0.286, 0.308, 0.330]):
             g_lam = []
-            for dz, dy in [(-0.0034, -0.036), (-0.0034, -0.022), (0.0034, -0.022), (0.0034, -0.036)]:
+            for dz, dy in [(-0.0032, -0.032), (-0.0032, -0.011), (0.0032, -0.011), (0.0032, -0.032)]:
                 row = []
                 for i in range(n_pts):
                     s = s0 + (s1 - s0) * i / (n_pts - 1)
@@ -458,19 +477,19 @@ def _build_front_bumper(col, parent=None):
             objs.append(create_mesh_object(f"Front_Lower_Slat_{sec_tag}_{il+1}", build_grid_bmesh(g_lam, closed_u=True),
                                            mat_name="trim_black_matte", col=col, parent=parent, smooth=False))
 
-    # Две вертикальные разделительные перемычки строго внутри проёма между секциями (|s|=0.195, без оверлапа!)
+    # Две аккуратные белые вертикальные перемычки между центральной и боковыми чёрными решётками (|s|=0.200)
     for side, tag in [(-1, "L"), (1, "R")]:
         g_div = []
         for iz in range(5):
-            z = 0.252 + 0.096 * iz / 4.0
+            z = 0.244 + 0.108 * iz / 4.0
             row = []
-            for ds in [-0.010, 0.010]:
-                p = bumper_pt(side * 0.195 + ds, z)
-                p.y -= 0.010
+            for ds in [-0.011, 0.011]:
+                p = bumper_pt(side * 0.200 + ds, z)
+                p.y -= 0.006
                 row.append(p)
             g_div.append(row)
         objs.append(create_mesh_object(f"Front_Lower_Divider_{tag}",
-                                       build_grid_bmesh(g_div, flange_depth=0.024, flange_dir=(0, -1, 0)),
+                                       build_grid_bmesh(g_div, flange_depth=0.026, flange_dir=(0, -1, 0)),
                                        mat_name="paint_candy_white", col=col, parent=parent, smooth=True))
 
     # Круглые линзованные противотуманные фары (|x|=0.545 -> |s|=0.312, чистое окно между Side1 и Side2!)
@@ -652,8 +671,8 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
 
     # Передняя полоса крыши (от лобового Y=0.175 до передней кромки люка Y=0.042 — зазор 2 мм!)
     objs.append(make_roof_patch("Roof_Front_Header", -0.60, 0.60, 0.042, 0.175, nx=20, ny=6))
-    # Задняя полоса крыши (от задней кромки люка Y=-0.382 до заднего стекла Y=-0.818)
-    objs.append(make_roof_patch("Roof_Rear_Panel", -0.61, 0.61, -0.818, -0.382, nx=20, ny=10))
+    # Задняя полоса крыши (от задней кромки люка Y=-0.382 до заднего стекла Y=-0.915 — плавный купол B5!)
+    objs.append(make_roof_patch("Roof_Rear_Panel", -0.61, 0.61, -0.915, -0.382, nx=20, ny=12))
     # Левая и правая продольные полосы рядом с люком (компактный проём 70x42 см, НОЛЬ оверлапа с патчами!)
     objs.append(make_roof_patch("Roof_Side_Strip_L", -0.60, -0.352, -0.380, 0.040, nx=6, ny=12))
     objs.append(make_roof_patch("Roof_Side_Strip_R",  0.352,  0.60, -0.380, 0.040, nx=6, ny=12))
@@ -710,8 +729,8 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
                                  location=(side * 0.728, y_sc, 0.257), bevel=0.001,
                                  mat_name="chrome", col=col, parent=parent))
 
-        # 3. Силовая стойка A + верхняя дуга крыши (строго до Y=-0.805, компактный профиль — НОЛЬ оверлапа с окном и крышей!)
-        n_arc = 28
+        # 3. Силовая стойка A + верхняя дуга крыши (строго до Y=-0.918 — плавная арка крыши B5!)
+        n_arc = 30
         g_frame = []
         sec_offsets = [
             (-0.002,  0.000),
@@ -723,7 +742,7 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
         for so_x, so_z in sec_offsets:
             row = []
             for k in range(n_arc):
-                y = 0.865 - (0.865 - (-0.805)) * k / (n_arc - 1)
+                y = 0.865 - (0.865 - (-0.918)) * k / (n_arc - 1)
                 xr, zr, _ = BS.eval_greenhouse_rail(y)
                 px = side * (xr + so_x)
                 pz = max(BS.eval_z_belt(y) - 0.002, zr + so_z)
@@ -734,13 +753,13 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
                                        mat_name="paint_candy_white", col=col, parent=parent,
                                        smooth=True, edge_split_deg=50.0))
 
-        # Единая монолитная скульптурная C-стойка (чистый шов с дугой крыши Y=-0.808 и задней дверью Y=-1.158!)
+        # Изящная скульптурная C-стойка Passat B5 (реальная ширина ~34 см, задняя форточка над задним колесом!)
         g_cp = []
         for iz in range(14):
             tz = iz / 13.0
-            y_fc = -1.158 * (1.0 - tz) + (-0.808) * tz
-            y_rc = -1.622 * (1.0 - tz) + (-0.822) * tz
-            _, zr_fc_top, _ = BS.eval_greenhouse_rail(-0.808)
+            y_fc = -1.280 * (1.0 - tz) + (-0.922) * tz
+            y_rc = -1.622 * (1.0 - tz) + (-0.936) * tz
+            _, zr_fc_top, _ = BS.eval_greenhouse_rail(-0.922)
             z0 = (BS.eval_z_belt(y_fc) + 0.002) * (1.0 - tz) + zr_fc_top * tz
             _, z1, _ = BS.eval_greenhouse_rail(y_rc)
             row = []
@@ -785,13 +804,24 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
                                        mat_name="paint_white_inner", col=col, parent=parent,
                                        smooth=False))
 
-        # Задняя стойка-арка проёма задней двери (C-jamb, со скобой замка задней двери!)
+        # Задняя стойка-арка проёма задней двери (C-jamb от порога по арке + вертикаль до поясной линии у C-стойки!)
         g_cj = []
-        for k in range(12):
-            ang = math.radians(5 + 88 * k / 11.0)
+        for k in range(11):
+            ang = math.radians(5 + 73.5 * k / 10.0)
             y_j = S.Y_REAR_AXLE + (S.ARCH_RADIUS_R + 0.015) * math.cos(ang)
             z_j = S.TIRE_RADIUS + (S.ARCH_RADIUS_R + 0.015) * math.sin(ang)
             z_j = max(0.255, min(0.940, z_j))
+            x_o = BS.eval_body_side_x(y_j, z_j) - 0.012
+            g_cj.append([
+                Vector((side * x_o, y_j, z_j)),
+                Vector((side * (x_o - 0.085), y_j, z_j)),
+                Vector((side * (x_o - 0.085), y_j - 0.055, z_j)),
+                Vector((side * x_o, y_j - 0.055, z_j)),
+            ])
+        for k in range(1, 5):
+            t_v = k / 4.0
+            y_j = -1.278
+            z_j = 0.672 * (1.0 - t_v) + BS.eval_z_belt(y_j) * t_v
             x_o = BS.eval_body_side_x(y_j, z_j) - 0.012
             g_cj.append([
                 Vector((side * x_o, y_j, z_j)),
@@ -860,23 +890,29 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
             z_p = 0.915 * (1.0 - t) + (zr_br - 0.021) * t
             x_p = BS.eval_greenhouse_side_x(y_b_rear, z_p) - 0.038
             r_seal_pts.append(Vector((side * x_p, y_b_rear, z_p)))
-        # Дуга крыши назад строго до стыка с C-стойкой (Y = -0.808)!
-        for k in range(1, 11):
-            t = k / 10.0
-            y_p = y_b_rear * (1.0 - t) + (-0.808) * t
+        # Дуга крыши назад строго до стыка с C-стойкой (Y = -0.922)!
+        for k in range(1, 12):
+            t = k / 11.0
+            y_p = y_b_rear * (1.0 - t) + (-0.922) * t
             xr, zr, _ = BS.eval_greenhouse_rail(y_p)
             r_seal_pts.append(Vector((side * (xr - 0.036), y_p, zr - 0.021)))
         # Передний край C-стойки вниз строго по точному фланцу Body_Pillar_C_Panel (tz: 1 -> 0)!
-        _, zr_fc_top, _ = BS.eval_greenhouse_rail(-0.808)
+        _, zr_fc_top, _ = BS.eval_greenhouse_rail(-0.922)
         for k in range(1, 11):
             tz = 1.0 - k / 10.0
-            y_p = -1.158 * (1.0 - tz) + (-0.808) * tz
+            y_p = -1.280 * (1.0 - tz) + (-0.922) * tz
             z_p = (BS.eval_z_belt(y_p) + 0.002) * (1.0 - tz) + (zr_fc_top - 0.020) * tz
             x_p = BS.eval_greenhouse_side_x(y_p, z_p) - 0.034
             r_seal_pts.append(Vector((side * x_p, y_p, z_p)))
-        # Нижняя задняя арка проёма: строго по внутреннему канту Body_Pillar_C_Lower_Jamb (без пересечения скобы замка!)
-        for k in range(1, 12):
-            ang = math.radians(93.0 - 88.0 * k / 11.0)
+        # Вертикальный участок вдоль заднего проёма двери от поясной линии вниз к верху арки колеса (Y = -1.278)
+        for k in range(1, 5):
+            t_v = k / 4.0
+            z_j = BS.eval_z_belt(-1.278) * (1.0 - t_v) + 0.672 * t_v
+            x_j = BS.eval_body_side_x(-1.278, z_j, include_wheel_flare=False) - 0.056
+            r_seal_pts.append(Vector((side * x_j, -1.278, z_j)))
+        # Нижняя задняя арка проёма: строго по внутреннему канту Body_Pillar_C_Lower_Jamb
+        for k in range(1, 11):
+            ang = math.radians(78.5 - 73.5 * k / 10.0)
             y_j = S.Y_REAR_AXLE + (S.ARCH_RADIUS_R + 0.015) * math.cos(ang)
             z_j = max(0.261, min(0.940, S.TIRE_RADIUS + (S.ARCH_RADIUS_R + 0.015) * math.sin(ang)))
             x_j = BS.eval_body_side_x(y_j, z_j, include_wheel_flare=False) - 0.056
@@ -922,17 +958,17 @@ def _build_roof_pillars_sills_jambs(col, parent=None):
         objs.append(create_mesh_object(f"Trunk_Gutter_Channel_{tag}", build_grid_bmesh(g_gut),
                                        mat_name="paint_white_inner", col=col, parent=parent,
                                        smooth=True, edge_split_deg=42.0))
-        # Задняя вертикальная металлическая стенка-отбортовка между задним фонарём (X=0.580) и проёмом багажника (X=0.536)!
+        # Задняя вертикальная металлическая стенка-отбортовка между купольным задним фонарём 3BG и проёмом багажника!
         g_vgut = []
         for iz in range(10):
             tz = iz / 9.0
             z_g = 0.562 * (1.0 - tz) + 0.885 * tz
             x_fl = 0.536
-            x_tl = 0.584 + 0.008 * (tz ** 1.2)
+            x_tl = BS.eval_taillight_3bg_in_x(z_g) + 0.004
             y_tl_front = BS.eval_rear_face_y(x_tl, z_g) + 0.048
             y_seal = BS.eval_rear_face_y(x_fl, z_g) + 0.032
             g_vgut.append([
-                Vector((side * (x_tl + 0.016), y_tl_front, z_g)),
+                Vector((side * (x_tl + 0.010), y_tl_front, z_g)),
                 Vector((side * (x_fl + 0.020), y_tl_front, z_g)),
                 Vector((side * (x_fl + 0.012), y_seal + 0.014, z_g)),
                 Vector((side * x_fl,           y_seal, z_g)),
@@ -1048,7 +1084,7 @@ def _build_side_door(side, is_front, col, root_parent):
     else:
         pivot = S.PIVOT_DOOR_RL if side < 0 else S.PIVOT_DOOR_RR
         y_f = S.Y_B_PILLAR - S.PANEL_GAP * 0.5
-        y_r = -1.160  # Задняя граница по верху двери (по низу точно подрезается дугой арки!)
+        y_r = -1.275  # Задняя граница по верху двери над задним колесом (как на реальном Passat B5!)
 
     piv_emp = make_empty(f"{d_name}_Pivot", location=pivot, col=col, parent=root_parent, size=0.03)
     pv = Vector(pivot)
@@ -1194,8 +1230,8 @@ def _build_side_door(side, is_front, col, root_parent):
             is_bpillar_seg.append(True)
     else:
         y_b0 = y_f - 0.003
-        y_c_top = -0.803
-        y_c_bot = -1.150
+        y_c_top = -0.916
+        y_c_bot = -1.268
         z_b_bot = BS.eval_z_belt(y_b0) + 0.006
         z_b_top = _eval_frame_z_out(y_b0)
         z_c_top = _eval_frame_z_out(y_c_top)
@@ -1341,7 +1377,7 @@ def _build_side_door(side, is_front, col, root_parent):
 
     # 3d. Нижний подоконный чёрный уплотнитель-бархотка + плоская хромовая подоконная планка Highline!
     y_sill_f = y_f - 0.004
-    y_sill_r = (y_r + 0.003) if is_front else -1.152
+    y_sill_r = (y_r + 0.003) if is_front else -1.270
     g_bsl = []
     g_chr_sill = []
     for k in range(16):
@@ -1373,11 +1409,11 @@ def _build_side_door(side, is_front, col, root_parent):
     # 4. Остекление дверей убрано по запросу пользователя (салон виден напрямую без стёкол!)
     # Профилированная глянцево-чёрная перегородка задней форточки на задней двери (соединяет подоконник с верхней рамой!)
     if not is_front:
-        y_div = -0.885
+        y_div = -1.035
         z_div_bot = BS.eval_z_belt(y_div) + 0.014
         # Вычислим точную высоту внутренней кромки наклонной рамы при y = y_div
-        t_div = (y_div - (-0.803)) / (-1.150 - (-0.803))
-        z_div_top = (_eval_frame_z_out(-0.803) * (1.0 - t_div) + (BS.eval_z_belt(-1.150) + 0.006) * t_div
+        t_div = (y_div - (-0.916)) / (-1.268 - (-0.916))
+        z_div_top = (_eval_frame_z_out(-0.916) * (1.0 - t_div) + (BS.eval_z_belt(-1.268) + 0.006) * t_div
                      + 0.014 * math.sin(t_div * math.pi)) - 0.022
         g_qbar = []
         for iz in range(8):
@@ -1721,11 +1757,11 @@ def _build_trunk_lid(col, root_parent):
             row.append(Vector((x, y, z)) - pv)
         grid_t.append(row)
 
-    # Задняя вертикальная плоскость крышки багажника (плавно без ступеньки, без торчащих боковых ушек!)
-    for iz in range(1, 11):
-        tz = iz / 10.0
-        z = 0.915 * (1.0 - tz) + 0.564 * tz
-        x_lim = 0.574 - 0.010 * tz
+    # Задняя вертикальная плоскость крышки багажника 3BG — ОБНИМАЕТ полукруглую арку задних фонарей 3BG!
+    for iz in range(1, 13):
+        tz = iz / 12.0
+        z = 0.916 * (1.0 - tz) + 0.564 * tz
+        x_lim = BS.eval_taillight_3bg_in_x(z) - S.PANEL_GAP
         row = []
         for ix in range(nx):
             u = -1.0 + 2.0 * ix / (nx - 1)
@@ -1747,17 +1783,18 @@ def _build_trunk_lid(col, root_parent):
     add_subsurf(trunk_obj, levels=1, render_levels=2)
     objs.append(trunk_obj)
 
-    # Внутренняя ворсовая обивка крышки багажника (видна при открытии крышки!)
+    # Внутренняя ворсовая обивка крышки багажника (плавный сдвиг внутрь на сгибе — НОЛЬ пробития внешней панели!)
     g_ti = []
-    for row in grid_t[1:-1:2]:
+    n_gt = len(grid_t)
+    for ir_idx in range(1, n_gt - 1):
+        row = grid_t[ir_idx]
         r_in = []
+        # Верхняя дека (ir < 9): смещаем вниз по Z; задняя стенка (ir >= 10): смещаем внутрь по +Y; на перегибе — оба!
+        k_vert = max(0.0, min(1.0, (ir_idx - 7.5) / 3.0))
+        dz_in = -0.032 * (1.0 - k_vert) - 0.014 * k_vert
+        dy_in = 0.016 * (1.0 - k_vert) + 0.042 * k_vert
         for p in row[2:-2:2]:
-            # Смещаем внутрь багажника
-            w_pt = p + pv
-            if w_pt.z > 0.90:
-                r_in.append(p + Vector((0.0, 0.0, -0.028)))
-            else:
-                r_in.append(p + Vector((0.0, 0.036, 0.0)))
+            r_in.append(Vector((p.x * 0.94, p.y + dy_in, p.z + dz_in)))
         g_ti.append(r_in)
     objs.append(create_mesh_object("Trunk_Lid_Inner_Liner", build_grid_bmesh(g_ti),
                                    mat_name="trunk_carpet", col=col, parent=piv_emp, smooth=True))
