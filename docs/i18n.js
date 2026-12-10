@@ -71,7 +71,7 @@ window.DRIVESIM_I18N = {
       "Rear Orthographic Verification — Taillights, Badges, Bumper & Exhaust",
       "Macro Close-up: Headlight Internals, Grille & Front Emblem",
       "Macro Close-up: Taillight Lenses, Reflectors, Badges & License Plate",
-      "Macro Close-up: Alloy Wheel, 5x112 Lug Bolts, Ventilated Disc & Caliper",
+      "Macro Close-up: Alloy Wheel, 5 Lug Bolts, Ventilated Disc & Caliper",
       "Driver Cockpit — Cluster, Steering Wheel, Center Stack & Pedals",
       "Front Door Card & Jamb — Hinges, Check Strap, Trim & Controls",
       "Glass-Free Cabin — Front & Rear Seats, 5 Headrests & Door Seals",
@@ -108,6 +108,20 @@ window.DRIVESIM_I18N = {
         wheels: "16\" VW Wellington 7-Spoke · 205/55 R16",
         plate: "WOB B5 198 (TÜV 00)",
         meshes: "1,388 meshes · 0 floating (BVH)",
+        branding: "Hood, Front Doors, Rear Bumper + Roof Sign"
+      },
+      bora_1j2: {
+        shortName: "Bora (1J2, 1999)",
+        title: "VW Bora (1J2, 1999) 1.9 TDI Sedan",
+        tag: "Sedan · 1J2 · 1999",
+        summary: "Compact PQ34 4-door sedan featuring Bora's 3-slat body-colored grille, rectangular crystal headlights, wraparound trapezoidal ruby/clear taillights, matte-black moldings & handles, 16\" Avus II alloys, and transverse 1.9 TDI (AHF) + 02J gearbox.",
+        body: "1J2 Sedan · PQ34 (4376 × 1735 × 1460 mm)",
+        engine: "1.9 TDI (AHF, 110 PS, red 'I') · 5-sp. 02J (Transverse)",
+        paint: "Candy White (LB9A) · Matte Black Moldings & Handles",
+        cabin: "Anthracite Velour · Blue/Red Cluster + VW Gamma/Climatronic",
+        wheels: "16\" VW Avus II 6-Spoke · 205/55 R16",
+        plate: "WOB BO 199 (TÜV 01)",
+        meshes: "1,102 meshes · 0 floating (BVH)",
         branding: "Hood, Front Doors, Rear Bumper + Roof Sign"
       },
       golf4_variant: {
@@ -196,7 +210,7 @@ window.DRIVESIM_I18N = {
       "Heckansicht Orthografisch — Rückleuchten, Embleme, Stoßfänger & Doppelendrohr",
       "Makro-Nahaufnahme: Scheinwerfer-Innenleben, Kühlergrill & VW-Emblem",
       "Makro-Nahaufnahme: Rückleuchten, Reflektoren, Schriftzüge & Kennzeichen",
-      "Makro-Nahaufnahme: Alufelge, 5x112 Radschrauben, Bremsscheibe & Bremssattel",
+      "Makro-Nahaufnahme: Alufelge, 5 Radschrauben, Bremsscheibe & Bremssattel",
       "Cockpit — Kombiinstrument, Lenkrad, Mittelkonsole & Pedalerie",
       "Türverkleidung & Türrahmen — Scharniere, Fangband & Bedienelemente",
       "Innenraum ohne Glas — Vorder-/Rücksitze, 5 Kopfstützen & Dichtungen",
@@ -233,6 +247,20 @@ window.DRIVESIM_I18N = {
         wheels: "16\" VW Wellington 7-Speichen · 205/55 R16",
         plate: "WOB B5 198 (TÜV 00)",
         meshes: "1.388 Meshes · 0 schwebend (BVH)",
+        branding: "Haube, Vordertüren, Heckstoßfänger + Dachschild"
+      },
+      bora_1j2: {
+        shortName: "Bora (1J2, 1999)",
+        title: "VW Bora (1J2, 1999) 1.9 TDI Limousine",
+        tag: "Limousine · 1J2 · 1999",
+        summary: "Kompakte PQ34-Stufenhecklimousine mit lackiertem 3-Lamellen-Grill, rechteckigen Klarglas-Scheinwerfern, trapezförmigen Rückleuchten mit weißer Rückfahrleiste, mattschwarzen Schutzleisten & Griffen, 16\" Avus-II-Felgen und quer eingebautem 1.9 TDI (AHF) + 02J-Getriebe.",
+        body: "1J2 Limousine · PQ34 (4376 × 1735 × 1460 mm)",
+        engine: "1.9 TDI (AHF, 110 PS, rotes 'I') · 5-Gang 02J (Quereinbau)",
+        paint: "Candy-Weiß (LB9A) · Mattschwarze Leisten & Griffe",
+        cabin: "Velours Anthrazit · Blau/Roter Tacho + VW Gamma/Climatronic",
+        wheels: "16\" VW Avus II 6-Speichen · 205/55 R16",
+        plate: "WOB BO 199 (TÜV 01)",
+        meshes: "1.102 Meshes · 0 schwebend (BVH)",
         branding: "Haube, Vordertüren, Heckstoßfänger + Dachschild"
       },
       golf4_variant: {
@@ -321,7 +349,7 @@ window.DRIVESIM_I18N = {
       "Вид строго сзади — фонари, шильдики, задний бампер и выхлоп",
       "Макро-аудит: внутренняя оптика фары, решётка и логотип VW",
       "Макро-аудит: задний фонарь, отражатели, шильдики и немецкий номер",
-      "Макро-аудит: литой диск, 5 болтов 5×112, тормозной диск и суппорт",
+      "Макро-аудит: литой диск, 5 болтов, тормозной диск и суппорт",
       "Кокпит водителя — приборка, руль, центральная консоль и педали",
       "Дверная карта и проём — петли, ограничитель, декор и органы управления",
       "Салон без стёкол — сиденья, 5 подголовников и уплотнители проёмов",
@@ -358,6 +386,20 @@ window.DRIVESIM_I18N = {
         wheels: "16\" VW Wellington (7 спиц) · 205/55 R16",
         plate: "WOB B5 198 (TÜV 00)",
         meshes: "1 388 мешей · 0 висящих (BVH)",
+        branding: "Капот, передние двери, задний бампер + короб на крыше"
+      },
+      bora_1j2: {
+        shortName: "Bora (1J2, 1999)",
+        title: "VW Bora (1J2, 1999) 1.9 TDI Седан",
+        tag: "Седан · 1J2 · 1999",
+        summary: "Компактный 4-дверный седан PQ34 с фирменной 3-ламельной белой решёткой, прямоугольными хрустальными фарами, огибающими трапециевидными фонарями с белой полосой ЗХ, чёрными молдингами и ручками, дисками Avus II 16\" и поперечным 1.9 TDI (AHF) с 5-МКПП 02J.",
+        body: "Седан 1J2 · PQ34 (4376 × 1735 × 1460 мм)",
+        engine: "1.9 TDI (AHF, 110 л.с., красная «I») · 5-МКПП 02J (поперечный)",
+        paint: "Candy White (LB9A) · Чёрные молдинги и ручки",
+        cabin: "Велюр Антрацит · Сине-красная приборка + VW Gamma/Climatronic",
+        wheels: "16\" VW Avus II (6 спиц) · 205/55 R16",
+        plate: "WOB BO 199 (TÜV 01)",
+        meshes: "1 102 меша · 0 висящих (BVH)",
         branding: "Капот, передние двери, задний бампер + короб на крыше"
       },
       golf4_variant: {
@@ -446,7 +488,7 @@ window.DRIVESIM_I18N = {
       "Vista trasera ortográfica — pilotos, insignias, paragolpes y escape",
       "Detalle macro: óptica interior del faro, parrilla y logotipo VW",
       "Detalle macro: piloto trasero, reflectores, emblemas y matrícula",
-      "Detalle macro: llanta de aleación, 5 tornillos 5×112, disco y pinza de freno",
+      "Detalle macro: llanta de aleación, 5 tornillos, disco y pinza de freno",
       "Puesto de conducción — cuadro, volante, consola central y pedales",
       "Panel de puerta y marco — bisagras, tirante y mandos",
       "Habitáculo sin cristales — asientos, 5 reposacabezas y juntas",
@@ -483,6 +525,20 @@ window.DRIVESIM_I18N = {
         wheels: "16\" VW Wellington 7 radios · 205/55 R16",
         plate: "WOB B5 198 (TÜV 00)",
         meshes: "1.388 mallas · 0 flotantes (BVH)",
+        branding: "Capó, puertas delanteras, paragolpes trasero + cartel de techo"
+      },
+      bora_1j2: {
+        shortName: "Bora (1J2, 1999)",
+        title: "VW Bora (1J2, 1999) 1.9 TDI Berlina",
+        tag: "Berlina · 1J2 · 1999",
+        summary: "Berlina compacta PQ34 de 4 puertas con parrilla de 3 lamas color carrocería, faros rectangulares cristalinos, pilotos trapezoidales envolventes con banda blanca inferior, molduras y manetas negro mate, llantas Avus II 16\" y 1.9 TDI (AHF) transversal + 02J.",
+        body: "Berlina 1J2 · PQ34 (4376 × 1735 × 1460 mm)",
+        engine: "1.9 TDI (AHF, 110 CV, 'I' roja) · 5 vel. 02J (Transversal)",
+        paint: "Candy White (LB9A) · Molduras y manetas negras",
+        cabin: "Terciopelo Antracita · Cuadro azul/rojo + VW Gamma/Climatronic",
+        wheels: "16\" VW Avus II (6 radios) · 205/55 R16",
+        plate: "WOB BO 199 (TÜV 01)",
+        meshes: "1.102 mallas · 0 flotantes (BVH)",
         branding: "Capó, puertas delanteras, paragolpes trasero + cartel de techo"
       },
       golf4_variant: {
@@ -571,7 +627,7 @@ window.DRIVESIM_I18N = {
       "Vue arrière orthographique — feux, badges, bouclier et échappement",
       "Gros plan macro : optique interne du phare, calandre et logo VW",
       "Gros plan macro : feu arrière, réflecteurs, sigles et plaque allemande",
-      "Gros plan macro : jante alliage, 5 goujons 5×112, disque ventilé et étrier",
+      "Gros plan macro : jante alliage, 5 goujons, disque ventilé et étrier",
       "Poste de conduite — combiné, volant, console centrale et pédalier",
       "Contre-porte & encadrement — charnières, tirant et commandes",
       "Habitacle sans vitres — sièges, 5 appuie-tête et joints de portes",
@@ -608,6 +664,20 @@ window.DRIVESIM_I18N = {
         wheels: "16\" VW Wellington 7 branches · 205/55 R16",
         plate: "WOB B5 198 (TÜV 00)",
         meshes: "1 388 maillages · 0 flottant (BVH)",
+        branding: "Capot, portes avant, bouclier arrière + panneau de toit"
+      },
+      bora_1j2: {
+        shortName: "Bora (1J2, 1999)",
+        title: "VW Bora (1J2, 1999) 1.9 TDI Berline",
+        tag: "Berline · 1J2 · 1999",
+        summary: "Berline tricorps PQ34 à calandre 3 lamelles ton caisse, phares rectangulaires cristal, feux trapézoïdaux enveloppants à bandeau inférieur clair, baguettes et poignées noir mat, jantes Avus II 16\" et 1.9 TDI (AHF) transversal + boîte 02J.",
+        body: "Berline 1J2 · PQ34 (4376 × 1735 × 1460 mm)",
+        engine: "1.9 TDI (AHF, 110 ch, « I » rouge) · BVM5 02J (Transversal)",
+        paint: "Candy White (LB9A) · Baguettes & poignées noires",
+        cabin: "Velours Anthracite · Compteurs bleu/rouge + VW Gamma/Climatronic",
+        wheels: "16\" VW Avus II (6 branches) · 205/55 R16",
+        plate: "WOB BO 199 (TÜV 01)",
+        meshes: "1 102 maillages · 0 flottant (BVH)",
         branding: "Capot, portes avant, bouclier arrière + panneau de toit"
       },
       golf4_variant: {

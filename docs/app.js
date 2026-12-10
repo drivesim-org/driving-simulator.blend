@@ -37,6 +37,13 @@
       glb: "export/VW_Passat_B5_3B_1998_19TDI.glb",
       fbx: "export/VW_Passat_B5_3B_1998_19TDI.fbx"
     },
+    bora_1j2: {
+      assetDir: "assets/bora_1j2",
+      dir: "models/vw_bora_1j2",
+      blend: "VW_Bora_1J2_1999_19TDI.blend",
+      glb: "export/VW_Bora_1J2_1999_19TDI.glb",
+      fbx: "export/VW_Bora_1J2_1999_19TDI.fbx"
+    },
     golf4_variant: {
       assetDir: "assets/golf4_variant",
       dir: "models/vw_golf_iv_variant_1j5",
@@ -109,7 +116,7 @@
     const dict = t();
     const grid = document.getElementById("fleet-grid");
     grid.innerHTML = "";
-    ["passat_3bg", "passat_3b", "golf4_variant"].forEach((key) => {
+    ["passat_3bg", "passat_3b", "bora_1j2", "golf4_variant"].forEach((key) => {
       const m = dict.models[key];
       const mp = MODEL_PATHS[key];
       const card = document.createElement("article");
@@ -153,7 +160,7 @@
     const dict = t();
     const container = document.getElementById("model-tabs");
     container.innerHTML = "";
-    ["passat_3bg", "passat_3b", "golf4_variant"].forEach((key) => {
+    ["passat_3bg", "passat_3b", "bora_1j2", "golf4_variant"].forEach((key) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tab-btn" + (key === currentModel ? " active" : "");

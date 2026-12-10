@@ -26,6 +26,7 @@ All models share the core **DriveSim.org** specification:
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **VW Passat B5 GP (`3BG`) Highline** | Facelift `3B3` Sedan (10/2000) | 1.9 TDI PD (`AVF`, 130 PS) · 6-sp. `01E` | Sonnenbeige Leather/Alcantara + Vavona Wood · 16" `Road America` | `WOB BG 301` | `1,511` (`0` floating) | [`.blend`](models/vw_passat_b5_gp_3bg/VW_Passat_B5_GP_3BG_19TDI_Highline.blend) · [`.glb`](models/vw_passat_b5_gp_3bg/export/VW_Passat_B5_GP_3BG_19TDI_Highline.glb) · [`.fbx`](models/vw_passat_b5_gp_3bg/export/VW_Passat_B5_GP_3BG_19TDI_Highline.fbx) |
 | **VW Passat B5 (`3B`) Comfortline** | Pre-facelift `3B2` Sedan (1998) | 1.9 TDI (`AFN`, 110 PS, red `I`) · Longitudinal | Anthracite Cloth + Satin Graphite + `VW Gamma` · 16" `Wellington` | `WOB B5 198` | `1,388` (`0` floating) | [`.blend`](models/vw_passat_b5_3b/VW_Passat_B5_3B_1998_19TDI.blend) · [`.glb`](models/vw_passat_b5_3b/export/VW_Passat_B5_3B_1998_19TDI.glb) · [`.fbx`](models/vw_passat_b5_3b/export/VW_Passat_B5_3B_1998_19TDI.fbx) |
+| **VW Bora (`1J2`) Sedan** | `PQ34` 4-Door Sedan (1999) | 1.9 TDI (`AHF`, 110 PS, red `I`) · 5-sp. `02J` (Transverse) | Anthracite Velour + Blue/Red Cluster · 16" `Avus II` | `WOB BO 199` | `1,102` (`0` floating) | [`.blend`](models/vw_bora_1j2/VW_Bora_1J2_1999_19TDI.blend) · [`.glb`](models/vw_bora_1j2/export/VW_Bora_1J2_1999_19TDI.glb) · [`.fbx`](models/vw_bora_1j2/export/VW_Bora_1J2_1999_19TDI.fbx) |
 | **VW Golf IV (`1J5`) Variant** | `PQ34` Station Wagon (1999) | 1.9 TDI (`AHF`, 110 PS) · 5-sp. `02J` (Transverse) | Anthracite Velour + Blue/Red Cluster · 16" `Montreal II` | `WOB G4 199` | `1,175` (`0` floating) | [`.blend`](models/vw_golf_iv_variant_1j5/VW_Golf_IV_Variant_1999_19TDI.blend) · [`.glb`](models/vw_golf_iv_variant_1j5/export/VW_Golf_IV_Variant_1999_19TDI.glb) · [`.fbx`](models/vw_golf_iv_variant_1j5/export/VW_Golf_IV_Variant_1999_19TDI.fbx) |
 
 ---
@@ -70,7 +71,21 @@ Both Passat generations share the sculpted PL45 sedan body and arched roofline, 
 | :---: | :---: |
 | ![Passat 3B Cockpit](docs/assets/passat_3b/10_cockpit.jpg) | ![Passat 3B Wheel](docs/assets/passat_3b/09_wheel_brake.jpg) |
 
-### 3. VW Golf IV (`1J5`) Variant (1999) · 1.9 TDI
+### 3. VW Bora (`1J2`, 1999) · 1.9 TDI Sedan
+
+| Exterior Front 3/4 | Exterior Rear 3/4 |
+| :---: | :---: |
+| ![Bora 1J2 Front 3/4](docs/assets/bora_1j2/01_front34.jpg) | ![Bora 1J2 Rear 3/4](docs/assets/bora_1j2/02_rear34.jpg) |
+
+| All 6 Panels Open | Open Sedan Trunk (`Avus II` 16" Spare) |
+| :---: | :---: |
+| ![Bora 1J2 All 6 Open](docs/assets/bora_1j2/04_all_6_open.jpg) | ![Bora 1J2 Open Trunk](docs/assets/bora_1j2/13_trunk_open.jpg) |
+
+| Bora Crystal Headlight & 3-Slat Grille | 16" `VW Avus II` Alloy & Brake |
+| :---: | :---: |
+| ![Bora 1J2 Headlight](docs/assets/bora_1j2/07_headlight.jpg) | ![Bora 1J2 Wheel](docs/assets/bora_1j2/09_wheel_brake.jpg) |
+
+### 4. VW Golf IV (`1J5`) Variant (1999) · 1.9 TDI
 
 | Exterior Front 3/4 | Exterior Rear 3/4 |
 | :---: | :---: |
@@ -84,13 +99,13 @@ Both Passat generations share the sculpted PL45 sedan body and arched roofline, 
 | :---: | :---: |
 | ![Golf IV Engine Cutaway](docs/assets/golf4_variant/15_engine_cutaway.jpg) | ![Golf IV Underbody](docs/assets/golf4_variant/17_underbody.jpg) |
 
-See all **51 high-resolution renders** (including door cards, open trunks, gearbox cutaways, and wheel/brake close-ups) on the **[interactive GitHub Pages showcase](https://drivesim-org.github.io/driving-simulator.blend/)**.
+See all **68 high-resolution renders** (including door cards, open trunks, gearbox cutaways, and wheel/brake close-ups) on the **[interactive GitHub Pages showcase](https://drivesim-org.github.io/driving-simulator.blend/)**.
 
 ---
 
 ## Interactive Rig & Custom Properties
 
-Each `.blend` file opens directly in **Studio Rendered Viewport (EEVEE + AgX)** with live **Custom Properties** on the vehicle Root Empty (`VW_Passat_B5_GP_Root`, `VW_Passat_B5_3B_Root`, or `VW_Golf_IV_Variant_Root`):
+Each `.blend` file opens directly in **Studio Rendered Viewport (EEVEE + AgX)** with live **Custom Properties** on the vehicle Root Empty (`VW_Passat_B5_GP_Root`, `VW_Passat_B5_3B_Root`, `VW_Bora_1J2_Root`, or `VW_Golf_IV_Variant_Root`):
 
 ```text
 open_door_FL      : 0.0 .. 1.0    # Front-Left Door hinge
@@ -121,7 +136,7 @@ blender --background --python render_full_suite.py
 blender --background --python audit_render_macro.py
 ```
 
-The same three commands work inside `models/vw_passat_b5_gp_3bg` and `models/vw_golf_iv_variant_1j5`.
+The same three commands work inside `models/vw_passat_b5_gp_3bg`, `models/vw_bora_1j2`, and `models/vw_golf_iv_variant_1j5`.
 
 ---
 
@@ -136,10 +151,11 @@ driving-simulator.blend/
 │   ├── style.css
 │   ├── i18n.js
 │   ├── app.js
-│   └── assets/                     # Web-optimized showcase renders (53 JPEGs)
+│   └── assets/                     # Web-optimized showcase renders (70 JPEGs)
 └── models/
     ├── vw_passat_b5_3b/            # Pre-facelift VW Passat B5 (3B, 1998) 1.9 TDI
     ├── vw_passat_b5_gp_3bg/        # Facelift VW Passat B5 GP (3BG, 2000) 1.9 TDI Highline
+    ├── vw_bora_1j2/                # VW Bora (1J2, 1999) 1.9 TDI Sedan (PQ34)
     └── vw_golf_iv_variant_1j5/     # VW Golf IV (1J5) Variant (1999) 1.9 TDI
 ```
 
