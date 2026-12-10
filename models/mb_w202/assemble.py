@@ -1,0 +1,274 @@
+# -*- coding: utf-8 -*-
+"""
+Главный сборщик Mercedes-Benz C-Class W202 (1997 Facelift / Mopf) · C 220 CDI (OM 611, 125 л.с., RWD)
+в белом цвете Polarweiß (149) + брендинг DriveSim.org + световой короб Driving School:
+1. Собирает все 9 инженерных модулей (кузов Class-A, детали экстерьера Mopf, колёса 8-Loch и тормоза,
+   шасси и 2-/5-рычажная подвеска RWD, продольный OM 611 16V Common Rail, подкапотка с крышкой CDI 16V,
+   5-МКПП Mercedes 717.4 + кардан + задний редуктор, дверные карты и классический салон W202);
+2. Настраивает драйверы всех 6 открываний / руля / колёс / продольного коленвала и распредвалов DOHC;
+3. Конвертирует 3D-шильдик 'C 220 CDI' (FONT) в Mesh для идеального экспорта;
+4. Экспортирует чистые игровые .glb и .fbx (БЕЗ студии!);
+5. Встраивает студию освещения, односторонний пол, 5 камер и MATERIAL-вьюпорт и сохраняет
+   мастер-файл MB_W202_1997_C220CDI.blend.
+"""
+
+import os
+import sys
+import bpy
+from mathutils import Vector
+
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_DIR not in sys.path:
+    sys.path.insert(0, PROJECT_DIR)
+
+import specs as S
+from geom_utils import get_or_create_collection, make_empty
+from build_body import build_body_and_closures
+from build_exterior_details import build_exterior_details
+from build_wheels_brakes import build_wheels_and_brakes
+from build_chassis_suspension import build_chassis_and_suspension
+from build_engine_internals import build_engine_internals
+from build_engine_bay import build_engine_bay
+from build_drivetrain_gearbox import build_drivetrain_and_gearbox
+from build_door_cards import build_all_door_cards
+from build_interior import build_interior
+
+
+def _add_driver(obj, prop_path, index, root_obj, custom_prop, expr):
+    """Привязывает анимируемый драйвер к объекту от пользовательского свойства на MB_W202_Root."""
+    d = obj.driver_add(prop_path, index).driver
+    d.type = "SCRIPTED"
+    v = d.variables.new()
+    v.name = "val"
+    v.type = "SINGLE_PROP"
+    v.targets[0].id = root_obj
+    v.targets[0].data_path = f'["{custom_prop}"]'
+    d.expression = expr
+
+
+def _setup_drivers(root, body_pivots, wheel_pivots, sw_piv, crank_piv, cam_pivs, cl_piv):
+    """Настраивает пользовательские параметры на MB_W202_Root и драйверы всех подвижных узлов."""
+    props = {
+        "open_door_FL":     (0.0, 0.0, 1.0),
+        "open_door_FR":     (0.0, 0.0, 1.0),
+        "open_door_RL":     (0.0, 0.0, 1.0),
+        "open_door_RR":     (0.0, 0.0, 1.0),
+        "open_hood":        (0.0, 0.0, 1.0),
+        "open_trunk":       (0.0, 0.0, 1.0),
+        "steer_angle_deg":  (0.0, -34.0, 34.0),
+        "wheel_spin_deg":   (0.0, -36000.0, 36000.0),
+        "engine_crank_deg": (0.0, -36000.0, 36000.0),
+    }
+    for pname, (default, vmin, vmax) in props.items():
+        root[pname] = default
+        ui = root.id_properties_ui(pname)
+        ui.update(min=vmin, max=vmax, soft_min=vmin, soft_max=vmax)
+
+    # 6 открываемых панелей
+    _add_driver(body_pivots["Door_FL"], "rotation_euler", 2, root, "open_door_FL", "-val * 1.15")
+    _add_driver(body_pivots["Door_FR"], "rotation_euler", 2, root, "open_door_FR", "val * 1.15")
+    _add_driver(body_pivots["Door_RL"], "rotation_euler", 2, root, "open_door_RL", "-val * 1.15")
+    _add_driver(body_pivots["Door_RR"], "rotation_euler", 2, root, "open_door_RR", "val * 1.15")
+    _add_driver(body_pivots["Hood"],    "rotation_euler", 0, root, "open_hood",    "val * 0.88")
+    _add_driver(body_pivots["Trunk"],   "rotation_euler", 0, root, "open_trunk",   "-val * 1.38")
+
+    # Поворот передних колёс и 4-спицевого руля Mercedes W202
+    _add_driver(wheel_pivots["Wheel_FL_Steer"], "rotation_euler", 2, root, "steer_angle_deg", "radians(val)")
+    _add_driver(wheel_pivots["Wheel_FR_Steer"], "rotation_euler", 2, root, "steer_angle_deg", "radians(val)")
+    _add_driver(sw_piv, "rotation_euler", 1, root, "steer_angle_deg", "radians(val) * 15.0")
+
+    # Вращение всех 4 колёс + тормозных дисков
+    for wtag in ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]:
+        _add_driver(wheel_pivots[f"{wtag}_Spin"], "rotation_euler", 0, root, "wheel_spin_deg", "-radians(val)")
+
+    # Вращение продольного коленвала OM 611, маховика DMF и обоих распредвалов DOHC (ось Y!)
+    _add_driver(crank_piv, "rotation_euler", 1, root, "engine_crank_deg", "radians(val)")
+    _add_driver(cl_piv,    "rotation_euler", 1, root, "engine_crank_deg", "radians(val)")
+    for cp in cam_pivs:
+        _add_driver(cp, "rotation_euler", 1, root, "engine_crank_deg", "0.5 * radians(val)")
+
+
+def _convert_font_objects_to_mesh():
+    """Конвертирует 3D-шильдики (FONT) в Mesh для безупречного экспорта в glTF/FBX."""
+    font_objs = [o for o in bpy.data.objects if o.type == "FONT"]
+    if not font_objs:
+        return
+    bpy.ops.object.select_all(action="DESELECT")
+    for fo in font_objs:
+        fo.select_set(True)
+    bpy.context.view_layer.objects.active = font_objs[0]
+    bpy.ops.object.convert(target="MESH")
+    bpy.ops.object.select_all(action="DESELECT")
+
+
+def _export_game_formats():
+    """Экспортирует чистую модель автомобиля (БЕЗ студии и камер!) в .glb и .fbx."""
+    os.makedirs(S.EXPORT_DIR, exist_ok=True)
+    glb_path = os.path.join(S.EXPORT_DIR, "MB_W202_1997_C220CDI.glb")
+    fbx_path = os.path.join(S.EXPORT_DIR, "MB_W202_1997_C220CDI.fbx")
+    bpy.ops.export_scene.gltf(
+        filepath=glb_path, export_format="GLB", export_apply=True,
+        export_texcoords=True, export_normals=True, export_materials="EXPORT",
+    )
+    bpy.ops.export_scene.fbx(
+        filepath=fbx_path, use_mesh_modifiers=True, path_mode="COPY", embed_textures=True,
+        bake_anim=False, add_leaf_bones=False,
+    )
+    print(f"[EXPORT] GLB: {glb_path} ({os.path.getsize(glb_path)/1024/1024:.2f} MB)")
+    print(f"[EXPORT] FBX: {fbx_path} ({os.path.getsize(fbx_path)/1024/1024:.2f} MB)")
+
+
+def _setup_embedded_studio_viewport():
+    """Встраивает студийное освещение, StudioWorld, односторонний пол, 5 камер и MATERIAL-вьюпорт."""
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.view_settings.view_transform = "AgX"
+    try:
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except Exception:
+        scene.view_settings.look = "None"
+    scene.view_settings.exposure = -0.58
+
+    world = bpy.data.worlds.new("StudioWorld")
+    scene.world = world
+    nt = world.node_tree
+    nt.nodes.clear()
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (0.14, 0.16, 0.20, 1.0)
+    ramp.color_ramp.elements[1].position = 0.45
+    ramp.color_ramp.elements[1].color = (0.48, 0.52, 0.58, 1.0)
+    e2 = ramp.color_ramp.elements.new(0.88)
+    e2.color = (0.76, 0.80, 0.86, 1.0)
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Strength"].default_value = 0.86
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    col_st = get_or_create_collection("00_Studio_Lighting_Cameras")
+
+    bpy.ops.mesh.primitive_plane_add(size=40.0, location=(0.0, 0.0, -0.002))
+    floor = bpy.context.active_object
+    floor.name = "Studio_Floor"
+    for c in list(floor.users_collection):
+        c.objects.unlink(floor)
+    col_st.objects.link(floor)
+    fmat = bpy.data.materials.new("StudioFloor_Mat")
+    fmat.use_backface_culling = True
+    fbsdf = fmat.node_tree.nodes.get("Principled BSDF")
+    fbsdf.inputs["Base Color"].default_value = (0.12, 0.13, 0.15, 1.0)
+    fbsdf.inputs["Roughness"].default_value = 0.36
+    fbsdf.inputs["Specular IOR Level"].default_value = 0.35
+    floor.data.materials.append(fmat)
+
+    def add_area(name, loc, tgt, energy, sx, sy, color=(1, 1, 1), hidden=False):
+        ld = bpy.data.lights.new(name, type="AREA")
+        ld.energy = energy
+        ld.shape = "RECTANGLE"
+        ld.size = sx
+        ld.size_y = sy
+        ld.color = color
+        lo = bpy.data.objects.new(name, ld)
+        lo.location = loc
+        lo.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        col_st.objects.link(lo)
+        if hidden:
+            lo.hide_viewport = True
+            lo.hide_render = True
+        return lo
+
+    add_area("Studio_Overhead",   ( 0.0,  0.0, 4.8), (0.0,  0.0, 0.7), 560, 2.4, 5.8, (0.99, 0.995, 1.00))
+    add_area("Studio_KeyFrontL",  (-4.2,  4.4, 3.0), (0.0,  0.0, 0.65), 880, 4.0, 2.2, (1.00, 0.98, 0.95))
+    add_area("Studio_FillFrontR", ( 4.4,  3.4, 2.6), (0.0,  0.0, 0.65), 760, 4.0, 2.0, (0.92, 0.96, 1.00))
+    add_area("Studio_RimRear",    ( 3.2, -5.0, 3.0), (0.0, -0.2, 0.65), 880, 4.4, 1.8, (0.96, 0.98, 1.00))
+    add_area("Studio_FillRearL",  (-3.8, -4.4, 2.4), (0.0, -0.2, 0.65), 680, 3.8, 1.8, (0.96, 0.98, 1.00))
+    add_area("Studio_UnderFront", ( 0.0,  1.1, -1.6), (0.0, 1.1, 0.3), 580, 2.8, 2.8, (0.96, 0.98, 1.0), hidden=True)
+    add_area("Studio_UnderRear",  ( 0.0, -1.2, -1.6), (0.0,-1.2, 0.3), 580, 2.8, 2.8, (0.96, 0.98, 1.0), hidden=True)
+
+    cams = [
+        ("Cam_Hero_Front34", (-4.10,  4.65, 1.44), (0.0, -0.08, 0.68), 48.0),
+        ("Cam_Rear34",       ( 4.10, -4.75, 1.46), (0.0, -0.14, 0.68), 48.0),
+        ("Cam_Side_Profile", (-6.50, -0.10, 0.76), (0.0, -0.10, 0.76), 55.0),
+        ("Cam_EngineBay",    (-1.05,  2.42, 1.62), (0.0,  1.42, 0.54), 34.0),
+        ("Cam_Cockpit",      ( 0.06, -0.40, 1.02), (-0.12, 0.48, 0.70), 22.0),
+    ]
+    hero_cam = None
+    for cname, cloc, ctgt, lens in cams:
+        cd = bpy.data.cameras.new(cname)
+        cd.lens = lens
+        cd.clip_start = 0.04
+        cd.clip_end = 120.0
+        co = bpy.data.objects.new(cname, cd)
+        co.location = cloc
+        co.rotation_euler = (Vector(ctgt) - Vector(cloc)).to_track_quat("-Z", "Y").to_euler()
+        col_st.objects.link(co)
+        if hero_cam is None:
+            hero_cam = co
+    scene.camera = hero_cam
+
+    for scr in bpy.data.screens:
+        for area in scr.areas:
+            if area.type == "VIEW_3D":
+                for sp in area.spaces:
+                    if sp.type == "VIEW_3D":
+                        sp.shading.type = "MATERIAL"
+                        sp.shading.use_scene_lights = True
+                        sp.shading.use_scene_world = True
+                        sp.overlay.show_floor = False
+                        sp.overlay.show_axis_x = False
+                        sp.overlay.show_axis_y = False
+                        sp.overlay.show_relationship_lines = False
+                        sp.overlay.show_extras = False
+                        if sp.region_3d:
+                            sp.region_3d.view_perspective = "CAMERA"
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=False)
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    for m in list(bpy.data.meshes):
+        bpy.data.meshes.remove(m, do_unlink=True)
+    for l in list(bpy.data.lights):
+        bpy.data.lights.remove(l, do_unlink=True)
+    for c in list(bpy.data.cameras):
+        bpy.data.cameras.remove(c, do_unlink=True)
+    for col in list(bpy.data.collections):
+        bpy.data.collections.remove(col)
+
+    col_root = get_or_create_collection("MB_W202_1997_C220CDI")
+    root = make_empty("MB_W202_Root", location=(0.0, 0.0, 0.0), col=col_root, size=0.05)
+
+    body_pivots = build_body_and_closures(root)
+    build_exterior_details(root)
+    wheel_pivots = build_wheels_and_brakes(root)
+    build_chassis_and_suspension(root)
+    eng_root, crank_piv, cam_pivs = build_engine_internals(root)
+    build_engine_bay(root, eng_root)
+    cl_piv = build_drivetrain_and_gearbox(root, eng_root, crank_piv)
+    build_all_door_cards(body_pivots)
+    sw_piv = build_interior(root)
+
+    _setup_drivers(root, body_pivots, wheel_pivots, sw_piv, crank_piv, cam_pivs, cl_piv)
+    _convert_font_objects_to_mesh()
+    bpy.context.view_layer.update()
+
+    mesh_objs = [o for o in bpy.data.objects if o.type == "MESH"]
+    total_polys = sum(len(o.data.polygons) for o in mesh_objs)
+    total_verts = sum(len(o.data.vertices) for o in mesh_objs)
+    print(f"[MB W202 1997 C 220 CDI] Mesh objects: {len(mesh_objs)}, Verts: {total_verts:,}, Polys: {total_polys:,}")
+
+    _export_game_formats()
+    _setup_embedded_studio_viewport()
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=S.BLEND_PATH)
+    print(f"[SAVED] {S.BLEND_PATH} ({os.path.getsize(S.BLEND_PATH)/1024/1024:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()
