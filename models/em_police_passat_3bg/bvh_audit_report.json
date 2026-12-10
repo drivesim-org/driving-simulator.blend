@@ -1,0 +1,751 @@
+{
+  "max_allowed_clearance_mm": 5.0,
+  "parts_audited": 60,
+  "floating_parts_count": 0,
+  "worst_clearance_mm": 2.416,
+  "passed": true,
+  "details": [
+    {
+      "part": "Lightbar_Foot_L",
+      "supports": [
+        "Roof_Rear_Panel",
+        "Body_CantRail_PillarA_L"
+      ],
+      "mode": "min",
+      "overlaps": 62,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 53.265,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Foot_R",
+      "supports": [
+        "Roof_Rear_Panel",
+        "Body_CantRail_PillarA_R"
+      ],
+      "mode": "min",
+      "overlaps": 62,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 53.269,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_RailClamp_L",
+      "supports": [
+        "Body_CantRail_PillarA_L",
+        "Lightbar_Foot_L"
+      ],
+      "mode": "min",
+      "overlaps": 49,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 30.937,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_RailClamp_R",
+      "supports": [
+        "Body_CantRail_PillarA_R",
+        "Lightbar_Foot_R"
+      ],
+      "mode": "min",
+      "overlaps": 50,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 30.933,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_ClampBolt_L_F",
+      "supports": [
+        "Lightbar_RailClamp_L"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 10.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_ClampBolt_L_R",
+      "supports": [
+        "Lightbar_RailClamp_L"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 10.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_ClampBolt_R_F",
+      "supports": [
+        "Lightbar_RailClamp_R"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 10.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_ClampBolt_R_R",
+      "supports": [
+        "Lightbar_RailClamp_R"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 10.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_CableGrommet",
+      "supports": [
+        "Roof_Rear_Panel"
+      ],
+      "mode": "min",
+      "overlaps": 20,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 27.586,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Aluminum_Chassis",
+      "supports": [
+        "Lightbar_Foot_L",
+        "Lightbar_Foot_R"
+      ],
+      "mode": "min",
+      "overlaps": 52,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 30.326,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_BaseGasket",
+      "supports": [
+        "Lightbar_Aluminum_Chassis"
+      ],
+      "mode": "min",
+      "overlaps": 26,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 5.396,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_CenterBox_Body",
+      "supports": [
+        "Lightbar_BaseGasket",
+        "Lightbar_Aluminum_Chassis"
+      ],
+      "mode": "min",
+      "overlaps": 4,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 75.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_TopCap_Center",
+      "supports": [
+        "Lightbar_CenterBox_Body"
+      ],
+      "mode": "min",
+      "overlaps": 14,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 6.626,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_SirenGrille_1",
+      "supports": [
+        "Lightbar_TopCap_Center"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 2.5,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_SirenGrille_3",
+      "supports": [
+        "Lightbar_TopCap_Center"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 2.5,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_SirenGrille_5",
+      "supports": [
+        "Lightbar_TopCap_Center"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 2.5,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Divider_L",
+      "supports": [
+        "Lightbar_Aluminum_Chassis",
+        "Lightbar_CenterBox_Body"
+      ],
+      "mode": "min",
+      "overlaps": 10,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 9.386,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Divider_R",
+      "supports": [
+        "Lightbar_Aluminum_Chassis",
+        "Lightbar_CenterBox_Body"
+      ],
+      "mode": "min",
+      "overlaps": 10,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 9.386,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Dome_L",
+      "supports": [
+        "Lightbar_BaseGasket",
+        "Lightbar_Divider_L"
+      ],
+      "mode": "min",
+      "overlaps": 20,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 75.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Dome_R",
+      "supports": [
+        "Lightbar_BaseGasket",
+        "Lightbar_Divider_R"
+      ],
+      "mode": "min",
+      "overlaps": 20,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 75.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_ModuleBase_L",
+      "supports": [
+        "Lightbar_Aluminum_Chassis",
+        "Lightbar_BaseGasket"
+      ],
+      "mode": "min",
+      "overlaps": 48,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 11.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_ModuleBase_R",
+      "supports": [
+        "Lightbar_Aluminum_Chassis",
+        "Lightbar_BaseGasket"
+      ],
+      "mode": "min",
+      "overlaps": 48,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 11.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Reflector_L",
+      "supports": [
+        "Lightbar_ModuleBase_L"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 72.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Reflector_R",
+      "supports": [
+        "Lightbar_ModuleBase_R"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 72.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Bulb_L",
+      "supports": [
+        "Lightbar_ModuleBase_L"
+      ],
+      "mode": "min",
+      "overlaps": 16,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 44.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_Bulb_R",
+      "supports": [
+        "Lightbar_ModuleBase_R"
+      ],
+      "mode": "min",
+      "overlaps": 16,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 44.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_CornerOptic_L",
+      "supports": [
+        "Lightbar_Aluminum_Chassis",
+        "Lightbar_BaseGasket"
+      ],
+      "mode": "min",
+      "overlaps": 20,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 41.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_CornerOptic_R",
+      "supports": [
+        "Lightbar_Aluminum_Chassis",
+        "Lightbar_BaseGasket"
+      ],
+      "mode": "min",
+      "overlaps": 20,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 41.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_CenterPanel_Front",
+      "supports": [
+        "Lightbar_CenterBox_Body"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.455,
+      "max_dist_mm": 1.489,
+      "audited_clearance_mm": 1.489,
+      "passed": true
+    },
+    {
+      "part": "Lightbar_CenterPanel_Rear",
+      "supports": [
+        "Lightbar_CenterBox_Body"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.455,
+      "max_dist_mm": 1.489,
+      "audited_clearance_mm": 1.489,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_Housing_L",
+      "supports": [
+        "Grille_Backing_Black",
+        "Grille_Slat_Black_2_L",
+        "Grille_Slat_Black_3_L"
+      ],
+      "mode": "min",
+      "overlaps": 47,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 8.529,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_Housing_R",
+      "supports": [
+        "Grille_Backing_Black",
+        "Grille_Slat_Black_2_R",
+        "Grille_Slat_Black_3_R"
+      ],
+      "mode": "min",
+      "overlaps": 46,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 8.529,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_Bracket_L",
+      "supports": [
+        "Grille_Slat_Black_2_L",
+        "Grille_Slat_Black_3_L"
+      ],
+      "mode": "min",
+      "overlaps": 76,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 2.536,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_Bracket_R",
+      "supports": [
+        "Grille_Slat_Black_2_R",
+        "Grille_Slat_Black_3_R"
+      ],
+      "mode": "min",
+      "overlaps": 76,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 2.536,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_Optics_L",
+      "supports": [
+        "GrilleFlash_Housing_L"
+      ],
+      "mode": "min",
+      "overlaps": 14,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 9.108,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_Optics_R",
+      "supports": [
+        "GrilleFlash_Housing_R"
+      ],
+      "mode": "min",
+      "overlaps": 14,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 9.108,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_L",
+      "supports": [
+        "GrilleFlash_Housing_L"
+      ],
+      "mode": "min",
+      "overlaps": 21,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 5.714,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "GrilleFlash_R",
+      "supports": [
+        "GrilleFlash_Housing_R"
+      ],
+      "mode": "min",
+      "overlaps": 21,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 5.714,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Antenna_Base",
+      "supports": [
+        "Roof_Rear_Panel"
+      ],
+      "mode": "min",
+      "overlaps": 14,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 30.555,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Antenna_Coil",
+      "supports": [
+        "Police_Antenna_Base"
+      ],
+      "mode": "min",
+      "overlaps": 18,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 37.07,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Antenna_Whip",
+      "supports": [
+        "Police_Antenna_Coil"
+      ],
+      "mode": "min",
+      "overlaps": 6,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 417.589,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Antenna_Tip",
+      "supports": [
+        "Police_Antenna_Whip"
+      ],
+      "mode": "min",
+      "overlaps": 22,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 3.169,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_ControlPanel_Housing",
+      "supports": [
+        "Interior_Dashboard_Sculpted"
+      ],
+      "mode": "min",
+      "overlaps": 38,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 75.976,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_ControlPanel_Face",
+      "supports": [
+        "Police_ControlPanel_Housing"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 0.674,
+      "max_dist_mm": 2.416,
+      "audited_clearance_mm": 2.416,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_BaseUnit",
+      "supports": [
+        "Interior_Shifter_WoodSurround"
+      ],
+      "mode": "min",
+      "overlaps": 12,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 26.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_BaseLED",
+      "supports": [
+        "Police_Radio_BaseUnit"
+      ],
+      "mode": "min",
+      "overlaps": 24,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 3.0,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_MountBracket",
+      "supports": [
+        "Interior_CenterStack_WoodBezel"
+      ],
+      "mode": "min",
+      "overlaps": 14,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 42.326,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_Cradle",
+      "supports": [
+        "Police_Radio_MountBracket"
+      ],
+      "mode": "min",
+      "overlaps": 18,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 21.374,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_Handset",
+      "supports": [
+        "Police_Radio_Cradle"
+      ],
+      "mode": "min",
+      "overlaps": 36,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 28.628,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_Handset_Ear",
+      "supports": [
+        "Police_Radio_Handset"
+      ],
+      "mode": "min",
+      "overlaps": 18,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 22.032,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_Handset_Mic",
+      "supports": [
+        "Police_Radio_Handset"
+      ],
+      "mode": "min",
+      "overlaps": 18,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 22.032,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_PTT_Button",
+      "supports": [
+        "Police_Radio_Handset"
+      ],
+      "mode": "min",
+      "overlaps": 24,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 6.367,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_HandsetStud",
+      "supports": [
+        "Police_Radio_Handset",
+        "Police_Radio_Cradle"
+      ],
+      "mode": "min",
+      "overlaps": 17,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 8.411,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Police_Radio_SpiralCord",
+      "supports": [
+        "Police_Radio_Handset",
+        "Police_Radio_BaseUnit"
+      ],
+      "mode": "min",
+      "overlaps": 20,
+      "min_dist_mm": 0.0,
+      "max_dist_mm": 62.208,
+      "audited_clearance_mm": 0.0,
+      "passed": true
+    },
+    {
+      "part": "Hood_Decal_Polizei",
+      "supports": [
+        "Hood_Outer_Skin"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.8,
+      "max_dist_mm": 1.8,
+      "audited_clearance_mm": 1.8,
+      "passed": true
+    },
+    {
+      "part": "Door_FL_Decal_Polizei",
+      "supports": [
+        "Door_FL_Outer_Skin"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.8,
+      "max_dist_mm": 1.8,
+      "audited_clearance_mm": 1.8,
+      "passed": true
+    },
+    {
+      "part": "Door_FR_Decal_Polizei",
+      "supports": [
+        "Door_FR_Outer_Skin"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.8,
+      "max_dist_mm": 1.8,
+      "audited_clearance_mm": 1.8,
+      "passed": true
+    },
+    {
+      "part": "Trunk_Decal_Polizei",
+      "supports": [
+        "Trunk_Lid_Outer_Skin"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.8,
+      "max_dist_mm": 1.8,
+      "audited_clearance_mm": 1.8,
+      "passed": true
+    },
+    {
+      "part": "Front_PlateHolder_Text",
+      "supports": [
+        "Front_License_Plate_RimBot"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.044,
+      "max_dist_mm": 1.044,
+      "audited_clearance_mm": 1.044,
+      "passed": true
+    },
+    {
+      "part": "Rear_PlateHolder_Text",
+      "supports": [
+        "Rear_License_Plate_RimBot"
+      ],
+      "mode": "all_verts",
+      "overlaps": 0,
+      "min_dist_mm": 1.044,
+      "max_dist_mm": 1.044,
+      "audited_clearance_mm": 1.044,
+      "passed": true
+    }
+  ]
+}
