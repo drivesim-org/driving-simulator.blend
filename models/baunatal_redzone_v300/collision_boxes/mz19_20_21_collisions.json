@@ -1,0 +1,979 @@
+{
+  "zone": "mz_19_20_21",
+  "zone_id": "bz_mz19_20_21_altenbauna",
+  "count": 27,
+  "boxes": [
+    {
+      "id": "mz19_dark_annex_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 814.75,
+      "cz": -505.1,
+      "length": 11.8,
+      "width": 7.5,
+      "yawDeg": 90.0,
+      "baseY": 206.726,
+      "height": 8.75,
+      "aabb": [
+        811.0,
+        818.5,
+        -511.0,
+        -499.2
+      ],
+      "footprint_xz": [
+        [
+          811.0,
+          -499.2
+        ],
+        [
+          818.5,
+          -499.2
+        ],
+        [
+          818.5,
+          -511.0
+        ],
+        [
+          811.0,
+          -511.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_west_a_gartenhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 792.0,
+      "cz": -473.0,
+      "length": 12.0,
+      "width": 12.0,
+      "yawDeg": 0.0,
+      "baseY": 206.882,
+      "height": 10.2,
+      "aabb": [
+        786.0,
+        798.0,
+        -479.0,
+        -467.0
+      ],
+      "footprint_xz": [
+        [
+          786.0,
+          -467.0
+        ],
+        [
+          798.0,
+          -467.0
+        ],
+        [
+          798.0,
+          -479.0
+        ],
+        [
+          786.0,
+          -479.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_west_b_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 792.0,
+      "cz": -457.5,
+      "length": 13.0,
+      "width": 12.0,
+      "yawDeg": 90.0,
+      "baseY": 207.333,
+      "height": 13.0,
+      "aabb": [
+        786.0,
+        798.0,
+        -464.0,
+        -451.0
+      ],
+      "footprint_xz": [
+        [
+          786.0,
+          -451.0
+        ],
+        [
+          798.0,
+          -451.0
+        ],
+        [
+          798.0,
+          -464.0
+        ],
+        [
+          786.0,
+          -464.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_west_c_eckhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 792.0,
+      "cz": -442.0,
+      "length": 12.0,
+      "width": 12.0,
+      "yawDeg": 0.0,
+      "baseY": 208.019,
+      "height": 10.11,
+      "aabb": [
+        786.0,
+        798.0,
+        -448.0,
+        -436.0
+      ],
+      "footprint_xz": [
+        [
+          786.0,
+          -436.0
+        ],
+        [
+          798.0,
+          -436.0
+        ],
+        [
+          798.0,
+          -448.0
+        ],
+        [
+          786.0,
+          -448.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_north_a_stadthaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 867.75,
+      "cz": -468.75,
+      "length": 13.5,
+      "width": 12.5,
+      "yawDeg": 0.0,
+      "baseY": 206.495,
+      "height": 13.15,
+      "aabb": [
+        861.0,
+        874.5,
+        -475.0,
+        -462.5
+      ],
+      "footprint_xz": [
+        [
+          861.0,
+          -462.5
+        ],
+        [
+          874.5,
+          -462.5
+        ],
+        [
+          874.5,
+          -475.0
+        ],
+        [
+          861.0,
+          -475.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_north_b_mehrfamilienhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 882.75,
+      "cz": -469.25,
+      "length": 11.5,
+      "width": 11.5,
+      "yawDeg": 0.0,
+      "baseY": 206.326,
+      "height": 10.2,
+      "aabb": [
+        877.0,
+        888.5,
+        -475.0,
+        -463.5
+      ],
+      "footprint_xz": [
+        [
+          877.0,
+          -463.5
+        ],
+        [
+          888.5,
+          -463.5
+        ],
+        [
+          888.5,
+          -475.0
+        ],
+        [
+          877.0,
+          -475.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_south_a_gartenhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 862.25,
+      "cz": -412.75,
+      "length": 16.5,
+      "width": 11.5,
+      "yawDeg": 90.0,
+      "baseY": 208.04,
+      "height": 10.05,
+      "aabb": [
+        856.5,
+        868.0,
+        -421.0,
+        -404.5
+      ],
+      "footprint_xz": [
+        [
+          856.5,
+          -404.5
+        ],
+        [
+          868.0,
+          -404.5
+        ],
+        [
+          868.0,
+          -421.0
+        ],
+        [
+          856.5,
+          -421.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_south_b_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 876.25,
+      "cz": -412.75,
+      "length": 16.5,
+      "width": 11.5,
+      "yawDeg": 90.0,
+      "baseY": 207.806,
+      "height": 9.97,
+      "aabb": [
+        870.5,
+        882.0,
+        -421.0,
+        -404.5
+      ],
+      "footprint_xz": [
+        [
+          870.5,
+          -404.5
+        ],
+        [
+          882.0,
+          -404.5
+        ],
+        [
+          882.0,
+          -421.0
+        ],
+        [
+          870.5,
+          -421.0
+        ]
+      ]
+    },
+    {
+      "id": "mz19_south_c_zeilenwohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 869.0,
+      "cz": -397.25,
+      "length": 24.0,
+      "width": 8.5,
+      "yawDeg": 0.0,
+      "baseY": 207.914,
+      "height": 9.3,
+      "aabb": [
+        857.0,
+        881.0,
+        -401.5,
+        -393.0
+      ],
+      "footprint_xz": [
+        [
+          857.0,
+          -393.0
+        ],
+        [
+          881.0,
+          -393.0
+        ],
+        [
+          881.0,
+          -401.5
+        ],
+        [
+          857.0,
+          -401.5
+        ]
+      ]
+    },
+    {
+      "id": "mz20_w_a_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 806.5,
+      "cz": -611.0,
+      "length": 12.0,
+      "width": 12.0,
+      "yawDeg": 0.0,
+      "baseY": 207.719,
+      "height": 10.2,
+      "aabb": [
+        800.5,
+        812.5,
+        -617.0,
+        -605.0
+      ],
+      "footprint_xz": [
+        [
+          800.5,
+          -605.0
+        ],
+        [
+          812.5,
+          -605.0
+        ],
+        [
+          812.5,
+          -617.0
+        ],
+        [
+          800.5,
+          -617.0
+        ]
+      ]
+    },
+    {
+      "id": "mz20_ne_a_stadthaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 951.0,
+      "cz": -707.5,
+      "length": 13.0,
+      "width": 12.0,
+      "yawDeg": 90.0,
+      "baseY": 213.778,
+      "height": 13.0,
+      "aabb": [
+        945.0,
+        957.0,
+        -714.0,
+        -701.0
+      ],
+      "footprint_xz": [
+        [
+          945.0,
+          -701.0
+        ],
+        [
+          957.0,
+          -701.0
+        ],
+        [
+          957.0,
+          -714.0
+        ],
+        [
+          945.0,
+          -714.0
+        ]
+      ]
+    },
+    {
+      "id": "mz20_ne_b_mehrfamilienhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 965.75,
+      "cz": -707.5,
+      "length": 13.0,
+      "width": 11.5,
+      "yawDeg": 90.0,
+      "baseY": 213.414,
+      "height": 9.97,
+      "aabb": [
+        960.0,
+        971.5,
+        -714.0,
+        -701.0
+      ],
+      "footprint_xz": [
+        [
+          960.0,
+          -701.0
+        ],
+        [
+          971.5,
+          -701.0
+        ],
+        [
+          971.5,
+          -714.0
+        ],
+        [
+          960.0,
+          -714.0
+        ]
+      ]
+    },
+    {
+      "id": "mz20_ne_c_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 951.25,
+      "cz": -693.5,
+      "length": 11.5,
+      "width": 10.0,
+      "yawDeg": 0.0,
+      "baseY": 211.552,
+      "height": 9.65,
+      "aabb": [
+        945.5,
+        957.0,
+        -698.5,
+        -688.5
+      ],
+      "footprint_xz": [
+        [
+          945.5,
+          -688.5
+        ],
+        [
+          957.0,
+          -688.5
+        ],
+        [
+          957.0,
+          -698.5
+        ],
+        [
+          945.5,
+          -698.5
+        ]
+      ]
+    },
+    {
+      "id": "mz20_ne_d_eckhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 965.75,
+      "cz": -693.0,
+      "length": 11.5,
+      "width": 11.0,
+      "yawDeg": 0.0,
+      "baseY": 211.457,
+      "height": 10.05,
+      "aabb": [
+        960.0,
+        971.5,
+        -698.5,
+        -687.5
+      ],
+      "footprint_xz": [
+        [
+          960.0,
+          -687.5
+        ],
+        [
+          971.5,
+          -687.5
+        ],
+        [
+          971.5,
+          -698.5
+        ],
+        [
+          960.0,
+          -698.5
+        ]
+      ]
+    },
+    {
+      "id": "mz20_s_a_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 932.25,
+      "cz": -610.75,
+      "length": 15.5,
+      "width": 10.5,
+      "yawDeg": 0.0,
+      "baseY": 207.253,
+      "height": 9.75,
+      "aabb": [
+        924.5,
+        940.0,
+        -616.0,
+        -605.5
+      ],
+      "footprint_xz": [
+        [
+          924.5,
+          -605.5
+        ],
+        [
+          940.0,
+          -605.5
+        ],
+        [
+          940.0,
+          -616.0
+        ],
+        [
+          924.5,
+          -616.0
+        ]
+      ]
+    },
+    {
+      "id": "mz20_s_b_stadthaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 950.5,
+      "cz": -610.75,
+      "length": 16.0,
+      "width": 10.5,
+      "yawDeg": 0.0,
+      "baseY": 206.961,
+      "height": 12.55,
+      "aabb": [
+        942.5,
+        958.5,
+        -616.0,
+        -605.5
+      ],
+      "footprint_xz": [
+        [
+          942.5,
+          -605.5
+        ],
+        [
+          958.5,
+          -605.5
+        ],
+        [
+          958.5,
+          -616.0
+        ],
+        [
+          942.5,
+          -616.0
+        ]
+      ]
+    },
+    {
+      "id": "mz20_s_c_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 932.25,
+      "cz": -599.25,
+      "length": 15.5,
+      "width": 9.5,
+      "yawDeg": 0.0,
+      "baseY": 207.242,
+      "height": 9.41,
+      "aabb": [
+        924.5,
+        940.0,
+        -604.0,
+        -594.5
+      ],
+      "footprint_xz": [
+        [
+          924.5,
+          -594.5
+        ],
+        [
+          940.0,
+          -594.5
+        ],
+        [
+          940.0,
+          -604.0
+        ],
+        [
+          924.5,
+          -604.0
+        ]
+      ]
+    },
+    {
+      "id": "mz20_s_d_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 950.5,
+      "cz": -599.25,
+      "length": 16.0,
+      "width": 9.5,
+      "yawDeg": 0.0,
+      "baseY": 206.924,
+      "height": 9.5,
+      "aabb": [
+        942.5,
+        958.5,
+        -604.0,
+        -594.5
+      ],
+      "footprint_xz": [
+        [
+          942.5,
+          -594.5
+        ],
+        [
+          958.5,
+          -594.5
+        ],
+        [
+          958.5,
+          -604.0
+        ],
+        [
+          942.5,
+          -604.0
+        ]
+      ]
+    },
+    {
+      "id": "mz21_n_a_stadthaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 947.5,
+      "cz": -441.5,
+      "length": 14.0,
+      "width": 11.0,
+      "yawDeg": 0.0,
+      "baseY": 206.267,
+      "height": 12.7,
+      "aabb": [
+        940.5,
+        954.5,
+        -447.0,
+        -436.0
+      ],
+      "footprint_xz": [
+        [
+          940.5,
+          -436.0
+        ],
+        [
+          954.5,
+          -436.0
+        ],
+        [
+          954.5,
+          -447.0
+        ],
+        [
+          940.5,
+          -447.0
+        ]
+      ]
+    },
+    {
+      "id": "mz21_n_b_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 962.75,
+      "cz": -441.5,
+      "length": 11.5,
+      "width": 11.0,
+      "yawDeg": 0.0,
+      "baseY": 206.074,
+      "height": 10.05,
+      "aabb": [
+        957.0,
+        968.5,
+        -447.0,
+        -436.0
+      ],
+      "footprint_xz": [
+        [
+          957.0,
+          -436.0
+        ],
+        [
+          968.5,
+          -436.0
+        ],
+        [
+          968.5,
+          -447.0
+        ],
+        [
+          957.0,
+          -447.0
+        ]
+      ]
+    },
+    {
+      "id": "mz21_w_b_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 855.0,
+      "cz": -332.5,
+      "length": 13.0,
+      "width": 12.0,
+      "yawDeg": 90.0,
+      "baseY": 208.498,
+      "height": 10.2,
+      "aabb": [
+        849.0,
+        861.0,
+        -339.0,
+        -326.0
+      ],
+      "footprint_xz": [
+        [
+          849.0,
+          -326.0
+        ],
+        [
+          861.0,
+          -326.0
+        ],
+        [
+          861.0,
+          -339.0
+        ],
+        [
+          849.0,
+          -339.0
+        ]
+      ]
+    },
+    {
+      "id": "mz21_w_c_mehrfamilienhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 855.0,
+      "cz": -317.25,
+      "length": 12.5,
+      "width": 12.0,
+      "yawDeg": 90.0,
+      "baseY": 208.183,
+      "height": 12.76,
+      "aabb": [
+        849.0,
+        861.0,
+        -323.5,
+        -311.0
+      ],
+      "footprint_xz": [
+        [
+          849.0,
+          -311.0
+        ],
+        [
+          861.0,
+          -311.0
+        ],
+        [
+          861.0,
+          -323.5
+        ],
+        [
+          849.0,
+          -323.5
+        ]
+      ]
+    },
+    {
+      "id": "mz21_w_d_eckhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 855.0,
+      "cz": -303.5,
+      "length": 12.0,
+      "width": 11.0,
+      "yawDeg": 0.0,
+      "baseY": 207.982,
+      "height": 10.05,
+      "aabb": [
+        849.0,
+        861.0,
+        -309.0,
+        -298.0
+      ],
+      "footprint_xz": [
+        [
+          849.0,
+          -298.0
+        ],
+        [
+          861.0,
+          -298.0
+        ],
+        [
+          861.0,
+          -309.0
+        ],
+        [
+          849.0,
+          -309.0
+        ]
+      ]
+    },
+    {
+      "id": "mz21_e_a_zeilenwohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 1031.25,
+      "cz": -327.5,
+      "length": 14.5,
+      "width": 6.0,
+      "yawDeg": 0.0,
+      "baseY": 204.887,
+      "height": 8.4,
+      "aabb": [
+        1024.0,
+        1038.5,
+        -330.5,
+        -324.5
+      ],
+      "footprint_xz": [
+        [
+          1024.0,
+          -324.5
+        ],
+        [
+          1038.5,
+          -324.5
+        ],
+        [
+          1038.5,
+          -330.5
+        ],
+        [
+          1024.0,
+          -330.5
+        ]
+      ]
+    },
+    {
+      "id": "mz21_e_b_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 1023.5,
+      "cz": -312.0,
+      "length": 15.0,
+      "width": 5.0,
+      "yawDeg": 0.0,
+      "baseY": 204.566,
+      "height": 8.1,
+      "aabb": [
+        1016.0,
+        1031.0,
+        -314.5,
+        -309.5
+      ],
+      "footprint_xz": [
+        [
+          1016.0,
+          -309.5
+        ],
+        [
+          1031.0,
+          -309.5
+        ],
+        [
+          1031.0,
+          -314.5
+        ],
+        [
+          1016.0,
+          -314.5
+        ]
+      ]
+    },
+    {
+      "id": "mz21_s_a_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 996.25,
+      "cz": -280.5,
+      "length": 11.5,
+      "width": 8.0,
+      "yawDeg": 0.0,
+      "baseY": 204.477,
+      "height": 9.0,
+      "aabb": [
+        990.5,
+        1002.0,
+        -284.5,
+        -276.5
+      ],
+      "footprint_xz": [
+        [
+          990.5,
+          -276.5
+        ],
+        [
+          1002.0,
+          -276.5
+        ],
+        [
+          1002.0,
+          -284.5
+        ],
+        [
+          990.5,
+          -284.5
+        ]
+      ]
+    },
+    {
+      "id": "mz21_s_b_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz19_20_21_altenbauna",
+      "cx": 1009.5,
+      "cz": -280.0,
+      "length": 11.0,
+      "width": 7.0,
+      "yawDeg": 0.0,
+      "baseY": 204.333,
+      "height": 8.56,
+      "aabb": [
+        1004.0,
+        1015.0,
+        -283.5,
+        -276.5
+      ],
+      "footprint_xz": [
+        [
+          1004.0,
+          -276.5
+        ],
+        [
+          1015.0,
+          -276.5
+        ],
+        [
+          1015.0,
+          -283.5
+        ],
+        [
+          1004.0,
+          -283.5
+        ]
+      ]
+    }
+  ]
+}

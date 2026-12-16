@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz37_max_kolbe_detail",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_37/exports/bz_mz37_max_kolbe_detail.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz37_max_kolbe_detail.glb",
+  "size_mib": 2.3708,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    936.81,
+    1099.35,
+    -6.76,
+    157.89
+  ],
+  "strict_bbox_clip_ok": true,
+  "forbidden_hits": [],
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "collision_boxes": 14,
+  "collision_road_hits": 0,
+  "collision_oob": 0,
+  "mask_count": 0,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "mask_note": "MZ-37 bbox fully covered by legacy Z5 sector masks; masks=[] preserves mask_overlaps=0",
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 4,
+    "normal_mats": 12,
+    "baked_trees": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "K1A_MainWest_N",
+      "max_curv_fine": 0.00809,
+      "max_curv_1m": 0.0025,
+      "max_step_1m": 0.0134,
+      "min_gap_vs_fsb_kerb_m": 0.0882,
+      "max_gap_vs_fsb_kerb_m": 0.3637,
+      "max_curb_h_m": 0.1424,
+      "curb_top_above_road_max_m": 0.1424,
+      "curb_top_max_y_m": 203.372
+    },
+    {
+      "name": "K1B_MainWest_S",
+      "max_curv_fine": 0.00461,
+      "max_curv_1m": 0.00191,
+      "max_step_1m": 0.0087,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.3251,
+      "max_curb_h_m": 0.153,
+      "curb_top_above_road_max_m": 0.153,
+      "curb_top_max_y_m": 203.058
+    },
+    {
+      "name": "K2A_MainEast_M",
+      "max_curv_fine": 0.01004,
+      "max_curv_1m": 0.00413,
+      "max_step_1m": 0.0171,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.0981,
+      "max_curb_h_m": 0.2658,
+      "curb_top_above_road_max_m": 0.2658,
+      "curb_top_max_y_m": 202.874
+    },
+    {
+      "name": "K2B_MainEast_S",
+      "max_curv_fine": 0.01346,
+      "max_curv_1m": 0.00258,
+      "max_step_1m": 0.0189,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.0855,
+      "max_curb_h_m": 0.2992,
+      "curb_top_above_road_max_m": 0.2992,
+      "curb_top_max_y_m": 202.3
+    },
+    {
+      "name": "K_GalleriaW",
+      "max_curv_fine": 0.00225,
+      "max_curv_1m": 0.00051,
+      "max_step_1m": 0.0026,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.0346,
+      "max_curb_h_m": 0.1589,
+      "curb_top_above_road_max_m": 0.1589,
+      "curb_top_max_y_m": 202.781
+    },
+    {
+      "name": "K_EastLaneW",
+      "max_curv_fine": 0.01173,
+      "max_curv_1m": 0.00335,
+      "max_step_1m": 0.012,
+      "min_gap_vs_fsb_kerb_m": 0.1344,
+      "max_gap_vs_fsb_kerb_m": 0.2412,
+      "max_curb_h_m": 0.1614,
+      "curb_top_above_road_max_m": 0.1614,
+      "curb_top_max_y_m": 201.081
+    },
+    {
+      "name": "K_EastLaneE",
+      "max_curv_fine": 0.00433,
+      "max_curv_1m": 0.00125,
+      "max_step_1m": 0.0077,
+      "min_gap_vs_fsb_kerb_m": 0.0945,
+      "max_gap_vs_fsb_kerb_m": 0.2529,
+      "max_curb_h_m": 0.1368,
+      "curb_top_above_road_max_m": 0.1368,
+      "curb_top_max_y_m": 201.018
+    },
+    {
+      "name": "K_SouthLaneW",
+      "max_curv_fine": 0.00322,
+      "max_curv_1m": 0.00094,
+      "max_step_1m": 0.0049,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.0462,
+      "max_curb_h_m": 0.1809,
+      "curb_top_above_road_max_m": 0.1809,
+      "curb_top_max_y_m": 202.731
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.3708,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00413,
+    "max_parking_above_fsb_m": 0.022,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 12.65,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 4,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz37_max_kolbe_detail",
+  "registered_tree_ids": [
+    "mz37_tree_01_linden",
+    "mz37_tree_02_oak",
+    "mz37_tree_03_linden",
+    "mz37_tree_04_birch",
+    "mz37_tree_05_broadleaf",
+    "mz37_tree_06_linden",
+    "mz37_tree_07_oak",
+    "mz37_tree_08_birch"
+  ],
+  "anchor_xz": [
+    1004.6,
+    84.4
+  ],
+  "anchor_y": 202.528
+}

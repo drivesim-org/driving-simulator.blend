@@ -1,0 +1,1724 @@
+{
+  "zone": "Z7",
+  "zone_id": "bz_theodor_heuss_south_loop",
+  "count": 101,
+  "boxes": [
+    {
+      "id": "z7_b_002_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 910.02,
+      "cz": 250.29,
+      "length": 5.38,
+      "width": 2.72,
+      "yawDeg": -55.6,
+      "baseY": 205.15,
+      "height": 2.65,
+      "aabb": [
+        907.38,
+        912.66,
+        247.3,
+        253.28
+      ]
+    },
+    {
+      "id": "z7_b_003_praxis_klingmann_tower",
+      "kind": "building",
+      "cx": 887.76,
+      "cz": 207.8,
+      "length": 26.78,
+      "width": 23.75,
+      "yawDeg": -143.53,
+      "baseY": 205.79,
+      "height": 29.2,
+      "aabb": [
+        869.93,
+        905.59,
+        190.29,
+        225.31
+      ]
+    },
+    {
+      "id": "z7_b_004_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 898.71,
+      "cz": 247.68,
+      "length": 5.42,
+      "width": 2.7,
+      "yawDeg": 124.64,
+      "baseY": 205.36,
+      "height": 2.65,
+      "aabb": [
+        896.06,
+        901.36,
+        244.68,
+        250.68
+      ]
+    },
+    {
+      "id": "z7_b_005_praxis_klingmann_annex",
+      "kind": "building",
+      "cx": 912.81,
+      "cz": 199.47,
+      "length": 16.1,
+      "width": 11.14,
+      "yawDeg": -145.84,
+      "baseY": 205.1,
+      "height": 3.76,
+      "aabb": [
+        903.02,
+        922.6,
+        190.34,
+        208.6
+      ]
+    },
+    {
+      "id": "z7_b_023_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 904.36,
+      "cz": 248.99,
+      "length": 5.38,
+      "width": 2.72,
+      "yawDeg": 124.43,
+      "baseY": 205.27,
+      "height": 2.65,
+      "aabb": [
+        901.72,
+        907.0,
+        246.0,
+        251.98
+      ]
+    },
+    {
+      "id": "z7_b_025_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 901.52,
+      "cz": 248.33,
+      "length": 5.38,
+      "width": 2.72,
+      "yawDeg": -55.57,
+      "baseY": 205.33,
+      "height": 2.65,
+      "aabb": [
+        898.88,
+        904.16,
+        245.34,
+        251.32
+      ]
+    },
+    {
+      "id": "z7_b_055_mozart_garage_diag_se",
+      "kind": "garage",
+      "cx": 933.76,
+      "cz": 210.7,
+      "length": 23.990000000000002,
+      "width": 5.39,
+      "yawDeg": -55.21,
+      "baseY": 204.53,
+      "height": 2.7,
+      "aabb": [
+        924.7,
+        942.82,
+        199.31,
+        222.09
+      ]
+    },
+    {
+      "id": "z7_b_058_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 907.19,
+      "cz": 249.65,
+      "length": 5.4,
+      "width": 2.72,
+      "yawDeg": 124.64,
+      "baseY": 205.23,
+      "height": 2.65,
+      "aabb": [
+        904.54,
+        909.84,
+        246.66,
+        252.64
+      ]
+    },
+    {
+      "id": "z7_b_061_mozart_garage_se_aisle",
+      "kind": "garage",
+      "cx": 931.08,
+      "cz": 246.2,
+      "length": 18.9,
+      "width": 5.35,
+      "yawDeg": -55.44,
+      "baseY": 204.62,
+      "height": 2.7,
+      "aabb": [
+        923.52,
+        938.64,
+        236.9,
+        255.5
+      ]
+    },
+    {
+      "id": "z7_b_067_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 895.88,
+      "cz": 247.03,
+      "length": 5.39,
+      "width": 2.71,
+      "yawDeg": -55.36,
+      "baseY": 205.39,
+      "height": 2.65,
+      "aabb": [
+        893.23,
+        898.53,
+        244.04,
+        250.02
+      ]
+    },
+    {
+      "id": "z7_b_068_mozart_garage_diag_nw",
+      "kind": "garage",
+      "cx": 916.5,
+      "cz": 226.87,
+      "length": 16.13,
+      "width": 4.43,
+      "yawDeg": 124.79,
+      "baseY": 204.81,
+      "height": 2.7,
+      "aabb": [
+        910.08,
+        922.92,
+        218.98,
+        234.76
+      ]
+    },
+    {
+      "id": "z7_b_072_mozart_garage_diag_nw",
+      "kind": "garage",
+      "cx": 927.43,
+      "cz": 211.26,
+      "length": 14.66,
+      "width": 4.19,
+      "yawDeg": 124.7,
+      "baseY": 204.7,
+      "height": 2.7,
+      "aabb": [
+        921.53,
+        933.33,
+        204.04,
+        218.48
+      ]
+    },
+    {
+      "id": "z7_b_074_mozart_garage_echelon",
+      "kind": "garage",
+      "cx": 893.05,
+      "cz": 246.39,
+      "length": 5.39,
+      "width": 2.7,
+      "yawDeg": -55.25,
+      "baseY": 205.39,
+      "height": 2.65,
+      "aabb": [
+        890.4,
+        895.7,
+        243.41,
+        249.37
+      ]
+    },
+    {
+      "id": "z7_b_076_widelot_garage_south_2bay",
+      "kind": "garage",
+      "cx": 986.84,
+      "cz": 219.27,
+      "length": 8.31,
+      "width": 5.25,
+      "yawDeg": 124.57,
+      "baseY": 203.53,
+      "height": 2.72,
+      "aabb": [
+        982.32,
+        991.36,
+        214.36,
+        224.18
+      ]
+    },
+    {
+      "id": "z7_b_080_widelot_garage_west",
+      "kind": "garage",
+      "cx": 976.07,
+      "cz": 202.49,
+      "length": 16.21,
+      "width": 5.4,
+      "yawDeg": -55.86,
+      "baseY": 203.53,
+      "height": 2.72,
+      "aabb": [
+        969.29,
+        982.85,
+        194.27,
+        210.71
+      ]
+    },
+    {
+      "id": "z7_b_092_widelot_garage_east",
+      "kind": "garage",
+      "cx": 998.04,
+      "cz": 202.27,
+      "length": 20.23,
+      "width": 5.01,
+      "yawDeg": -55.76,
+      "baseY": 202.82,
+      "height": 2.72,
+      "aabb": [
+        990.28,
+        1005.8,
+        192.5,
+        212.04
+      ]
+    },
+    {
+      "id": "z7_b_100_mozart_garage_diag_se",
+      "kind": "garage",
+      "cx": 920.54,
+      "cz": 229.64,
+      "length": 16.09,
+      "width": 5.19,
+      "yawDeg": 124.69,
+      "baseY": 204.54,
+      "height": 2.7,
+      "aabb": [
+        913.83,
+        927.25,
+        221.55,
+        237.73
+      ]
+    },
+    {
+      "id": "z7_b_112_widelot_curved_carport",
+      "kind": "carport",
+      "cx": 1031.86,
+      "cz": 194.76,
+      "length": 35.53,
+      "width": 4.52,
+      "yawDeg": -145.13,
+      "baseY": 201.37,
+      "height": 2.8,
+      "aabb": [
+        1015.99,
+        1047.73,
+        182.75,
+        206.77
+      ]
+    },
+    {
+      "id": "z7_widelot_carport_north_e",
+      "kind": "carport",
+      "cx": 992.5,
+      "cz": 176.2,
+      "length": 22.0,
+      "width": 5.2,
+      "yawDeg": -10.5,
+      "baseY": 203.38,
+      "height": 2.55,
+      "aabb": [
+        981.21,
+        1003.79,
+        171.64,
+        180.76
+      ]
+    },
+    {
+      "id": "z7_b_046_mozart_3_yellow_tower",
+      "kind": "building",
+      "cx": 959.8,
+      "cz": 227.92,
+      "length": 27.29,
+      "width": 23.89,
+      "yawDeg": -145.3,
+      "baseY": 203.74,
+      "height": 27.45,
+      "aabb": [
+        941.78,
+        977.82,
+        210.33,
+        245.51
+      ]
+    },
+    {
+      "id": "z7_b_108_mozart_east_garage_row",
+      "kind": "garage",
+      "cx": 1088.07,
+      "cz": 298.62,
+      "length": 21.45,
+      "width": 5.56,
+      "yawDeg": 124.26,
+      "baseY": 199.73,
+      "height": 2.7,
+      "aabb": [
+        1079.73,
+        1096.41,
+        288.19,
+        309.05
+      ]
+    },
+    {
+      "id": "z7_b_109_mozart_9_tower",
+      "kind": "building",
+      "cx": 1039.77,
+      "cz": 322.37,
+      "length": 26.62,
+      "width": 23.5,
+      "yawDeg": 36.87,
+      "baseY": 199.98,
+      "height": 27.55,
+      "aabb": [
+        1022.07,
+        1057.47,
+        304.98,
+        339.76
+      ]
+    },
+    {
+      "id": "z7_b_110_mozart_7_tower",
+      "kind": "building",
+      "cx": 1041.53,
+      "cz": 261.44,
+      "length": 26.9,
+      "width": 23.93,
+      "yawDeg": 35.77,
+      "baseY": 200.3,
+      "height": 27.55,
+      "aabb": [
+        1023.62,
+        1059.44,
+        243.87,
+        279.01
+      ]
+    },
+    {
+      "id": "z7_b_111_mozart_east_garage_row",
+      "kind": "garage",
+      "cx": 1061.14,
+      "cz": 305.81,
+      "length": 16.44,
+      "width": 5.52,
+      "yawDeg": -55.36,
+      "baseY": 199.9,
+      "height": 2.7,
+      "aabb": [
+        1054.2,
+        1068.08,
+        297.48,
+        314.14
+      ]
+    },
+    {
+      "id": "z7_b_113_mozart_east_garage_row",
+      "kind": "garage",
+      "cx": 1071.54,
+      "cz": 290.66,
+      "length": 16.14,
+      "width": 5.49,
+      "yawDeg": 123.47,
+      "baseY": 199.83,
+      "height": 2.7,
+      "aabb": [
+        1064.8,
+        1078.28,
+        282.41,
+        298.91
+      ]
+    },
+    {
+      "id": "z7_b_114_mozart_east_garage_row",
+      "kind": "garage",
+      "cx": 1075.32,
+      "cz": 294.82,
+      "length": 13.36,
+      "width": 5.44,
+      "yawDeg": 123.57,
+      "baseY": 199.66,
+      "height": 2.7,
+      "aabb": [
+        1069.36,
+        1081.28,
+        287.75,
+        301.89
+      ]
+    },
+    {
+      "id": "z7_b_115_mozart_5_white_tower",
+      "kind": "building",
+      "cx": 1015.57,
+      "cz": 215.58,
+      "length": 27.03,
+      "width": 24.06,
+      "yawDeg": -145.18,
+      "baseY": 201.48,
+      "height": 27.55,
+      "aabb": [
+        997.61,
+        1033.53,
+        197.99,
+        233.17
+      ]
+    },
+    {
+      "id": "z7_b_116_mozart_east_garage_row",
+      "kind": "garage",
+      "cx": 1065.66,
+      "cz": 308.94,
+      "length": 16.44,
+      "width": 5.48,
+      "yawDeg": 124.64,
+      "baseY": 199.75,
+      "height": 2.7,
+      "aabb": [
+        1058.73,
+        1072.59,
+        300.62,
+        317.26
+      ]
+    },
+    {
+      "id": "z7_b_117_mozart_east_garage_row",
+      "kind": "garage",
+      "cx": 1076.29,
+      "cz": 316.07,
+      "length": 16.21,
+      "width": 5.7,
+      "yawDeg": -55.86,
+      "baseY": 199.75,
+      "height": 2.7,
+      "aabb": [
+        1069.38,
+        1083.2,
+        307.76,
+        324.38
+      ]
+    },
+    {
+      "id": "z7_b_009_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 633.25,
+      "cz": 249.1,
+      "length": 5.71,
+      "width": 2.98,
+      "yawDeg": -117.37,
+      "baseY": 212.53,
+      "height": 2.65,
+      "aabb": [
+        630.61,
+        635.89,
+        245.88,
+        252.32
+      ]
+    },
+    {
+      "id": "z7_b_019_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 628.0,
+      "cz": 251.84,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -117.37,
+      "baseY": 212.58,
+      "height": 2.65,
+      "aabb": [
+        625.37,
+        630.63,
+        248.62,
+        255.06
+      ]
+    },
+    {
+      "id": "z7_b_020_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 622.73,
+      "cz": 254.57,
+      "length": 5.73,
+      "width": 2.98,
+      "yawDeg": -117.28,
+      "baseY": 212.65,
+      "height": 2.65,
+      "aabb": [
+        620.09,
+        625.37,
+        251.34,
+        257.8
+      ]
+    },
+    {
+      "id": "z7_b_021_tha_17_21_arched",
+      "kind": "building",
+      "cx": 682.61,
+      "cz": 205.25,
+      "length": 18.07,
+      "width": 12.54,
+      "yawDeg": 154.73,
+      "baseY": 211.51,
+      "height": 14.96,
+      "aabb": [
+        671.76,
+        693.46,
+        195.72,
+        214.78
+      ]
+    },
+    {
+      "id": "z7_b_026_tha_23_25_block",
+      "kind": "building",
+      "cx": 623.13,
+      "cz": 233.15,
+      "length": 16.57,
+      "width": 13.33,
+      "yawDeg": 154.61,
+      "baseY": 212.91,
+      "height": 13.1,
+      "aabb": [
+        612.79,
+        633.47,
+        223.58,
+        242.72
+      ]
+    },
+    {
+      "id": "z7_b_032_tha_23_25_block",
+      "kind": "building",
+      "cx": 608.16,
+      "cz": 235.1,
+      "length": 10.72,
+      "width": 6.96,
+      "yawDeg": 64.41,
+      "baseY": 213.32,
+      "height": 13.1,
+      "aabb": [
+        602.71,
+        613.61,
+        228.76,
+        241.44
+      ]
+    },
+    {
+      "id": "z7_b_035_tha_23_25_block",
+      "kind": "building",
+      "cx": 637.79,
+      "cz": 231.97,
+      "length": 11.5,
+      "width": 5.31,
+      "yawDeg": 64.72,
+      "baseY": 212.51,
+      "height": 13.1,
+      "aabb": [
+        632.93,
+        642.65,
+        225.64,
+        238.3
+      ]
+    },
+    {
+      "id": "z7_b_036_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 638.51,
+      "cz": 246.37,
+      "length": 5.72,
+      "width": 2.93,
+      "yawDeg": 62.72,
+      "baseY": 212.5,
+      "height": 2.65,
+      "aabb": [
+        635.9,
+        641.12,
+        243.16,
+        249.58
+      ]
+    },
+    {
+      "id": "z7_b_042_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 635.89,
+      "cz": 247.72,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": -117.28,
+      "baseY": 212.52,
+      "height": 2.65,
+      "aabb": [
+        633.25,
+        638.53,
+        244.5,
+        250.94
+      ]
+    },
+    {
+      "id": "z7_b_052_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 620.1,
+      "cz": 255.94,
+      "length": 5.72,
+      "width": 2.95,
+      "yawDeg": 62.72,
+      "baseY": 212.72,
+      "height": 2.65,
+      "aabb": [
+        617.48,
+        622.72,
+        252.72,
+        259.16
+      ]
+    },
+    {
+      "id": "z7_b_069_tha_27_29_fahrschule",
+      "kind": "building",
+      "cx": 586.56,
+      "cz": 263.11,
+      "length": 19.38,
+      "width": 15.77,
+      "yawDeg": -115.54,
+      "baseY": 212.96,
+      "height": 10.4,
+      "aabb": [
+        575.27,
+        597.85,
+        250.97,
+        275.25
+      ]
+    },
+    {
+      "id": "z7_b_070_tha_17_21_arched",
+      "kind": "building",
+      "cx": 697.77,
+      "cz": 201.2,
+      "length": 12.97,
+      "width": 12.12,
+      "yawDeg": -25.15,
+      "baseY": 211.23,
+      "height": 14.96,
+      "aabb": [
+        689.32,
+        706.22,
+        192.96,
+        209.44
+      ]
+    },
+    {
+      "id": "z7_b_081_wagner_8_house",
+      "kind": "building",
+      "cx": 565.76,
+      "cz": 337.38,
+      "length": 10.55,
+      "width": 6.8,
+      "yawDeg": 115.73,
+      "baseY": 212.51,
+      "height": 9.4,
+      "aabb": [
+        560.41,
+        571.11,
+        331.15,
+        343.61
+      ]
+    },
+    {
+      "id": "z7_b_082_wagner_8_house",
+      "kind": "building",
+      "cx": 569.63,
+      "cz": 341.99,
+      "length": 12.66,
+      "width": 6.4,
+      "yawDeg": -64.05,
+      "baseY": 212.36,
+      "height": 9.4,
+      "aabb": [
+        563.98,
+        575.28,
+        334.9,
+        349.08
+      ]
+    },
+    {
+      "id": "z7_b_083_tha_27_29_fahrschule",
+      "kind": "building",
+      "cx": 593.01,
+      "cz": 246.18,
+      "length": 20.0,
+      "width": 11.28,
+      "yawDeg": -115.14,
+      "baseY": 213.2,
+      "height": 10.26,
+      "aabb": [
+        583.66,
+        602.36,
+        234.73,
+        257.63
+      ]
+    },
+    {
+      "id": "z7_b_084_tha_27_29_fahrschule",
+      "kind": "building",
+      "cx": 567.61,
+      "cz": 258.47,
+      "length": 10.52,
+      "width": 8.53,
+      "yawDeg": 64.87,
+      "baseY": 213.89,
+      "height": 11.8,
+      "aabb": [
+        561.51,
+        573.71,
+        251.9,
+        265.04
+      ]
+    },
+    {
+      "id": "z7_b_085_tha_27_29_fahrschule",
+      "kind": "building",
+      "cx": 573.52,
+      "cz": 267.28,
+      "length": 12.14,
+      "width": 10.52,
+      "yawDeg": 154.51,
+      "baseY": 213.51,
+      "height": 11.8,
+      "aabb": [
+        565.78,
+        581.26,
+        259.92,
+        274.64
+      ]
+    },
+    {
+      "id": "z7_b_086_tha_27_29_fahrschule",
+      "kind": "building",
+      "cx": 578.14,
+      "cz": 253.19,
+      "length": 15.05,
+      "width": 12.97,
+      "yawDeg": 154.7,
+      "baseY": 213.89,
+      "height": 12.08,
+      "aabb": [
+        568.57,
+        587.71,
+        244.11,
+        262.27
+      ]
+    },
+    {
+      "id": "z7_b_089_tha_27_29_fahrschule",
+      "kind": "building",
+      "cx": 578.78,
+      "cz": 275.29,
+      "length": 9.46,
+      "width": 8.53,
+      "yawDeg": -25.3,
+      "baseY": 213.32,
+      "height": 11.8,
+      "aabb": [
+        572.68,
+        584.88,
+        269.41,
+        281.17
+      ]
+    },
+    {
+      "id": "z7_b_099_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 630.62,
+      "cz": 250.47,
+      "length": 5.7,
+      "width": 2.95,
+      "yawDeg": 62.63,
+      "baseY": 212.55,
+      "height": 2.65,
+      "aabb": [
+        628.0,
+        633.24,
+        247.26,
+        253.68
+      ]
+    },
+    {
+      "id": "z7_b_105_tha_23_25_garage",
+      "kind": "garage",
+      "cx": 625.37,
+      "cz": 253.2,
+      "length": 5.72,
+      "width": 2.97,
+      "yawDeg": 62.72,
+      "baseY": 212.6,
+      "height": 2.65,
+      "aabb": [
+        622.74,
+        628.0,
+        249.98,
+        256.42
+      ]
+    },
+    {
+      "id": "z7_b_106_tha_17_21_arched",
+      "kind": "building",
+      "cx": 664.99,
+      "cz": 212.85,
+      "length": 20.33,
+      "width": 14.19,
+      "yawDeg": 154.71,
+      "baseY": 211.96,
+      "height": 14.96,
+      "aabb": [
+        652.77,
+        677.21,
+        202.09,
+        223.61
+      ]
+    },
+    {
+      "id": "z7_b_077_tha_11_15_stucco",
+      "kind": "building",
+      "cx": 728.99,
+      "cz": 195.52,
+      "length": 13.13,
+      "width": 10.24,
+      "yawDeg": -100.93,
+      "baseY": 210.5,
+      "height": 14.0,
+      "aabb": [
+        722.72,
+        735.26,
+        188.1,
+        202.94
+      ]
+    },
+    {
+      "id": "z7_b_078_tha_11_15_stucco",
+      "kind": "building",
+      "cx": 720.76,
+      "cz": 196.54,
+      "length": 10.79,
+      "width": 6.39,
+      "yawDeg": -101.14,
+      "baseY": 211.06,
+      "height": 14.0,
+      "aabb": [
+        716.58,
+        724.94,
+        190.63,
+        202.45
+      ]
+    },
+    {
+      "id": "z7_b_093_tha_11_15_stucco",
+      "kind": "building",
+      "cx": 743.12,
+      "cz": 192.92,
+      "length": 18.58,
+      "width": 12.75,
+      "yawDeg": 168.98,
+      "baseY": 210.0,
+      "height": 14.0,
+      "aabb": [
+        732.78,
+        753.46,
+        184.89,
+        200.95
+      ]
+    },
+    {
+      "id": "z7_b_094_schubert_2_brick_corner",
+      "kind": "building",
+      "cx": 769.78,
+      "cz": 187.42,
+      "length": 10.89,
+      "width": 7.19,
+      "yawDeg": -101.16,
+      "baseY": 209.2,
+      "height": 14.4,
+      "aabb": [
+        765.2,
+        774.36,
+        181.38,
+        193.46
+      ]
+    },
+    {
+      "id": "z7_b_095_schubert_2_brick_corner",
+      "kind": "building",
+      "cx": 764.45,
+      "cz": 188.43,
+      "length": 10.82,
+      "width": 3.93,
+      "yawDeg": 79.32,
+      "baseY": 209.66,
+      "height": 14.4,
+      "aabb": [
+        761.52,
+        767.38,
+        182.75,
+        194.11
+      ]
+    },
+    {
+      "id": "z7_b_096_schubert_2_brick_corner",
+      "kind": "building",
+      "cx": 767.51,
+      "cz": 197.69,
+      "length": 10.91,
+      "width": 8.55,
+      "yawDeg": 169.29,
+      "baseY": 208.96,
+      "height": 14.4,
+      "aabb": [
+        761.36,
+        773.66,
+        192.48,
+        202.9
+      ]
+    },
+    {
+      "id": "z7_b_097_tha_11_15_stucco",
+      "kind": "building",
+      "cx": 759.38,
+      "cz": 189.83,
+      "length": 11.75,
+      "width": 6.68,
+      "yawDeg": -100.02,
+      "baseY": 209.95,
+      "height": 14.0,
+      "aabb": [
+        755.07,
+        763.69,
+        183.46,
+        196.2
+      ]
+    },
+    {
+      "id": "z7_b_098_tha_11_15_stucco",
+      "kind": "building",
+      "cx": 753.99,
+      "cz": 189.47,
+      "length": 9.89,
+      "width": 4.2,
+      "yawDeg": 79.15,
+      "baseY": 210.08,
+      "height": 14.0,
+      "aabb": [
+        751.0,
+        756.98,
+        184.22,
+        194.72
+      ]
+    },
+    {
+      "id": "z7_b_103_schubert_2_brick_corner",
+      "kind": "building",
+      "cx": 767.67,
+      "cz": 215.61,
+      "length": 18.61,
+      "width": 12.73,
+      "yawDeg": -101.21,
+      "baseY": 208.76,
+      "height": 14.4,
+      "aabb": [
+        759.62,
+        775.72,
+        205.25,
+        225.97
+      ]
+    },
+    {
+      "id": "z7_b_104_schubert_2_brick_corner",
+      "kind": "building",
+      "cx": 766.08,
+      "cz": 204.39,
+      "length": 11.25,
+      "width": 4.19,
+      "yawDeg": 168.85,
+      "baseY": 209.02,
+      "height": 14.4,
+      "aabb": [
+        760.16,
+        772.0,
+        201.25,
+        207.53
+      ]
+    },
+    {
+      "id": "z7_b_011_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 604.58,
+      "cz": 164.22,
+      "length": 12.92,
+      "width": 11.88,
+      "yawDeg": -0.41,
+      "baseY": 213.78784,
+      "height": 13.6,
+      "aabb": [
+        598.08,
+        611.08,
+        158.23,
+        170.21
+      ]
+    },
+    {
+      "id": "z7_b_012_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 617.75,
+      "cz": 169.96,
+      "length": 13.48,
+      "width": 2.42,
+      "yawDeg": 66.78,
+      "baseY": 213.7884,
+      "height": 13.6,
+      "aabb": [
+        613.98,
+        621.52,
+        163.29,
+        176.63
+      ]
+    },
+    {
+      "id": "z7_b_013_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 610.63,
+      "cz": 169.71,
+      "length": 12.27,
+      "width": 7.14,
+      "yawDeg": 89.62,
+      "baseY": 213.94711999999998,
+      "height": 13.6,
+      "aabb": [
+        607.02,
+        614.24,
+        163.55,
+        175.87
+      ]
+    },
+    {
+      "id": "z7_b_014_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 614.3,
+      "cz": 170.45,
+      "length": 13.48,
+      "width": 4.35,
+      "yawDeg": -113.29,
+      "baseY": 213.94479999999996,
+      "height": 13.6,
+      "aabb": [
+        609.64,
+        618.96,
+        163.4,
+        177.5
+      ]
+    },
+    {
+      "id": "z7_b_015_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 621.98,
+      "cz": 164.24,
+      "length": 13.63,
+      "width": 7.18,
+      "yawDeg": 44.55,
+      "baseY": 213.80855999999997,
+      "height": 13.6,
+      "aabb": [
+        614.6,
+        629.36,
+        156.9,
+        171.58
+      ]
+    },
+    {
+      "id": "z7_b_016_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 620.41,
+      "cz": 167.81,
+      "length": 13.65,
+      "width": 4.33,
+      "yawDeg": 67.51,
+      "baseY": 213.73775999999998,
+      "height": 13.6,
+      "aabb": [
+        615.8,
+        625.02,
+        160.68,
+        174.94
+      ]
+    },
+    {
+      "id": "z7_b_024_duerer_1_5_green_coping",
+      "kind": "building",
+      "cx": 867.34,
+      "cz": 139.68,
+      "length": 17.03,
+      "width": 12.9,
+      "yawDeg": 8.38,
+      "baseY": 207.54191999999998,
+      "height": 13.28,
+      "aabb": [
+        857.98,
+        876.7,
+        132.06,
+        147.3
+      ]
+    },
+    {
+      "id": "z7_b_041_duerer_1_5_green_coping",
+      "kind": "building",
+      "cx": 850.24,
+      "cz": 139.2,
+      "length": 16.96,
+      "width": 12.9,
+      "yawDeg": 8.27,
+      "baseY": 208.42079999999996,
+      "height": 13.28,
+      "aabb": [
+        840.92,
+        859.56,
+        131.6,
+        146.8
+      ]
+    },
+    {
+      "id": "z7_b_043_tha_north_19_l_garage",
+      "kind": "garage",
+      "cx": 667.95,
+      "cz": 150.48,
+      "length": 38.52,
+      "width": 23.53,
+      "yawDeg": -15.42,
+      "baseY": 210.13135999999997,
+      "height": 3.0,
+      "aabb": [
+        646.26,
+        689.64,
+        134.02,
+        166.94
+      ]
+    },
+    {
+      "id": "z7_b_056_kaethe_kollwitz_south",
+      "kind": "building",
+      "cx": 628.87,
+      "cz": 156.53,
+      "length": 14.62,
+      "width": 13.51,
+      "yawDeg": 44.51,
+      "baseY": 213.12351999999998,
+      "height": 13.6,
+      "aabb": [
+        618.92,
+        638.82,
+        146.59,
+        166.47
+      ]
+    },
+    {
+      "id": "z7_b_063_duerer_1_5_green_coping",
+      "kind": "building",
+      "cx": 819.32,
+      "cz": 129.69,
+      "length": 16.95,
+      "width": 12.87,
+      "yawDeg": 90.47,
+      "baseY": 209.50351999999998,
+      "height": 13.28,
+      "aabb": [
+        812.82,
+        825.82,
+        121.16,
+        138.22
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_00",
+      "kind": "median_island",
+      "cx": 613.67,
+      "cz": 210.96,
+      "length": 14.0,
+      "width": 5.85,
+      "yawDeg": -10.0,
+      "baseY": 213.33,
+      "height": 0.12,
+      "aabb": [
+        606.27,
+        621.07,
+        206.86,
+        215.06
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_01",
+      "kind": "median_island",
+      "cx": 619.0,
+      "cz": 209.42,
+      "length": 14.0,
+      "width": 5.9,
+      "yawDeg": -10.0,
+      "baseY": 213.09,
+      "height": 0.12,
+      "aabb": [
+        611.59,
+        626.41,
+        205.3,
+        213.54
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_02",
+      "kind": "median_island",
+      "cx": 624.33,
+      "cz": 207.06,
+      "length": 14.0,
+      "width": 5.88,
+      "yawDeg": -10.0,
+      "baseY": 213.05,
+      "height": 0.12,
+      "aabb": [
+        616.93,
+        631.73,
+        202.95,
+        211.17
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_03",
+      "kind": "median_island",
+      "cx": 629.67,
+      "cz": 204.71,
+      "length": 14.0,
+      "width": 5.83,
+      "yawDeg": -10.0,
+      "baseY": 212.83,
+      "height": 0.12,
+      "aabb": [
+        622.27,
+        637.07,
+        200.62,
+        208.8
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_04",
+      "kind": "median_island",
+      "cx": 635.0,
+      "cz": 202.34,
+      "length": 14.0,
+      "width": 5.83,
+      "yawDeg": -10.0,
+      "baseY": 212.83,
+      "height": 0.12,
+      "aabb": [
+        627.6,
+        642.4,
+        198.25,
+        206.43
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_05",
+      "kind": "median_island",
+      "cx": 640.33,
+      "cz": 199.98,
+      "length": 14.0,
+      "width": 5.81,
+      "yawDeg": -10.0,
+      "baseY": 212.64,
+      "height": 0.12,
+      "aabb": [
+        632.93,
+        647.73,
+        195.9,
+        204.06
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_06",
+      "kind": "median_island",
+      "cx": 911.0,
+      "cz": 170.68,
+      "length": 14.0,
+      "width": 4.15,
+      "yawDeg": -10.0,
+      "baseY": 206.14,
+      "height": 0.12,
+      "aabb": [
+        903.75,
+        918.25,
+        167.42,
+        173.94
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_07",
+      "kind": "median_island",
+      "cx": 916.1,
+      "cz": 170.51,
+      "length": 14.0,
+      "width": 3.98,
+      "yawDeg": -10.0,
+      "baseY": 206.02,
+      "height": 0.12,
+      "aabb": [
+        908.86,
+        923.34,
+        167.33,
+        173.69
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_08",
+      "kind": "median_island",
+      "cx": 921.0,
+      "cz": 170.49,
+      "length": 14.0,
+      "width": 4.03,
+      "yawDeg": -10.0,
+      "baseY": 205.81,
+      "height": 0.12,
+      "aabb": [
+        913.76,
+        928.24,
+        167.29,
+        173.69
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_09",
+      "kind": "median_island",
+      "cx": 926.33,
+      "cz": 170.33,
+      "length": 14.0,
+      "width": 4.35,
+      "yawDeg": -10.0,
+      "baseY": 205.61,
+      "height": 0.12,
+      "aabb": [
+        919.06,
+        933.6,
+        166.97,
+        173.69
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_10",
+      "kind": "median_island",
+      "cx": 931.67,
+      "cz": 169.98,
+      "length": 14.0,
+      "width": 4.3,
+      "yawDeg": -10.0,
+      "baseY": 205.44,
+      "height": 0.12,
+      "aabb": [
+        924.4,
+        938.94,
+        166.65,
+        173.31
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_11",
+      "kind": "median_island",
+      "cx": 937.0,
+      "cz": 169.63,
+      "length": 14.0,
+      "width": 4.25,
+      "yawDeg": -10.0,
+      "baseY": 205.26,
+      "height": 0.12,
+      "aabb": [
+        929.74,
+        944.26,
+        166.32,
+        172.94
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_12",
+      "kind": "median_island",
+      "cx": 942.33,
+      "cz": 169.22,
+      "length": 14.0,
+      "width": 4.33,
+      "yawDeg": -10.0,
+      "baseY": 205.0,
+      "height": 0.12,
+      "aabb": [
+        935.06,
+        949.6,
+        165.87,
+        172.57
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_13",
+      "kind": "median_island",
+      "cx": 947.67,
+      "cz": 168.61,
+      "length": 14.0,
+      "width": 4.05,
+      "yawDeg": -10.0,
+      "baseY": 204.96,
+      "height": 0.12,
+      "aabb": [
+        940.42,
+        954.92,
+        165.4,
+        171.82
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_14",
+      "kind": "median_island",
+      "cx": 963.67,
+      "cz": 167.62,
+      "length": 14.0,
+      "width": 1.52,
+      "yawDeg": -10.0,
+      "baseY": 204.63,
+      "height": 0.12,
+      "aabb": [
+        956.64,
+        970.7,
+        165.66,
+        169.58
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_15",
+      "kind": "median_island",
+      "cx": 969.0,
+      "cz": 166.88,
+      "length": 14.0,
+      "width": 1.74,
+      "yawDeg": -10.0,
+      "baseY": 204.47,
+      "height": 0.12,
+      "aabb": [
+        961.96,
+        976.04,
+        164.81,
+        168.95
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_16",
+      "kind": "median_island",
+      "cx": 974.33,
+      "cz": 166.04,
+      "length": 14.0,
+      "width": 1.68,
+      "yawDeg": -10.0,
+      "baseY": 204.29,
+      "height": 0.12,
+      "aabb": [
+        967.29,
+        981.37,
+        164.0,
+        168.08
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_17",
+      "kind": "median_island",
+      "cx": 979.67,
+      "cz": 165.1,
+      "length": 14.0,
+      "width": 1.56,
+      "yawDeg": -10.0,
+      "baseY": 204.11,
+      "height": 0.12,
+      "aabb": [
+        972.64,
+        986.7,
+        163.12,
+        167.08
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_18",
+      "kind": "median_island",
+      "cx": 985.0,
+      "cz": 164.14,
+      "length": 14.0,
+      "width": 1.48,
+      "yawDeg": -10.0,
+      "baseY": 203.93,
+      "height": 0.12,
+      "aabb": [
+        977.98,
+        992.02,
+        162.2,
+        166.08
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_19",
+      "kind": "median_island",
+      "cx": 990.33,
+      "cz": 163.04,
+      "length": 14.0,
+      "width": 1.42,
+      "yawDeg": -10.0,
+      "baseY": 203.75,
+      "height": 0.12,
+      "aabb": [
+        983.31,
+        997.35,
+        161.13,
+        164.95
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_20",
+      "kind": "median_island",
+      "cx": 995.67,
+      "cz": 161.91,
+      "length": 14.0,
+      "width": 1.44,
+      "yawDeg": -10.0,
+      "baseY": 203.56,
+      "height": 0.12,
+      "aabb": [
+        988.65,
+        1002.69,
+        159.99,
+        163.83
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_21",
+      "kind": "median_island",
+      "cx": 1001.0,
+      "cz": 160.59,
+      "length": 14.0,
+      "width": 1.09,
+      "yawDeg": -10.0,
+      "baseY": 203.38,
+      "height": 0.12,
+      "aabb": [
+        994.01,
+        1007.99,
+        158.84,
+        162.34
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_22",
+      "kind": "median_island",
+      "cx": 1006.33,
+      "cz": 159.23,
+      "length": 14.0,
+      "width": 0.8,
+      "yawDeg": -10.0,
+      "baseY": 203.19,
+      "height": 0.12,
+      "aabb": [
+        999.37,
+        1013.29,
+        157.62,
+        160.84
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_23",
+      "kind": "median_island",
+      "cx": 1011.67,
+      "cz": 157.32,
+      "length": 14.0,
+      "width": 1.63,
+      "yawDeg": -10.0,
+      "baseY": 203.01,
+      "height": 0.12,
+      "aabb": [
+        1004.63,
+        1018.71,
+        155.3,
+        159.34
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_24",
+      "kind": "median_island",
+      "cx": 1017.0,
+      "cz": 155.46,
+      "length": 14.0,
+      "width": 2.58,
+      "yawDeg": -10.0,
+      "baseY": 202.83,
+      "height": 0.12,
+      "aabb": [
+        1009.88,
+        1024.12,
+        152.97,
+        157.95
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_25",
+      "kind": "median_island",
+      "cx": 1022.33,
+      "cz": 153.34,
+      "length": 14.0,
+      "width": 3.57,
+      "yawDeg": -10.0,
+      "baseY": 202.66,
+      "height": 0.12,
+      "aabb": [
+        1015.13,
+        1029.53,
+        150.37,
+        156.31
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_26",
+      "kind": "median_island",
+      "cx": 1027.67,
+      "cz": 151.79,
+      "length": 14.0,
+      "width": 3.67,
+      "yawDeg": -10.0,
+      "baseY": 202.54,
+      "height": 0.12,
+      "aabb": [
+        1020.46,
+        1034.88,
+        148.77,
+        154.81
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_27",
+      "kind": "median_island",
+      "cx": 1033.0,
+      "cz": 150.05,
+      "length": 14.0,
+      "width": 3.41,
+      "yawDeg": -10.0,
+      "baseY": 202.35,
+      "height": 0.12,
+      "aabb": [
+        1025.81,
+        1040.19,
+        147.16,
+        152.94
+      ]
+    },
+    {
+      "id": "z7_tha_east_median_28",
+      "kind": "median_island",
+      "cx": 1038.33,
+      "cz": 149.16,
+      "length": 14.0,
+      "width": 4.08,
+      "yawDeg": -10.0,
+      "baseY": 201.83,
+      "height": 0.12,
+      "aabb": [
+        1031.08,
+        1045.58,
+        145.94,
+        152.38
+      ]
+    }
+  ]
+}

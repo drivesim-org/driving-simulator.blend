@@ -1,0 +1,112 @@
+{
+  "zone": "Z4",
+  "zone_id": "bz_altenritter_ne_nordhoff",
+  "collision_boxes_path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/collision_boxes/z4_collisions.json",
+  "collision_boxes_count": 188,
+  "glbs": [
+    {
+      "id": "bz_z4_altenritter_altenbauna",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
+      "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_altenritter_altenbauna.blend",
+      "size_mib": 2.588,
+      "verts": 47382,
+      "polys": 11869,
+      "materials": 26,
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
+        "errors": [],
+        "size_mib": 2.588,
+        "image_count": 10,
+        "mesh_count": 1,
+        "material_count": 25
+      },
+      "buildings": 56
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_nordhoff_scirocco.glb",
+      "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_nordhoff_scirocco.blend",
+      "size_mib": 2.32,
+      "verts": 21031,
+      "polys": 9881,
+      "materials": 31,
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_nordhoff_scirocco.glb",
+        "errors": [],
+        "size_mib": 2.32,
+        "image_count": 7,
+        "mesh_count": 1,
+        "material_count": 20
+      },
+      "buildings": 34
+    },
+    {
+      "id": "bz_z4_europaplatz_cineplex_aral",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_europaplatz_cineplex_aral.glb",
+      "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_europaplatz_cineplex_aral.blend",
+      "size_mib": 3.405,
+      "verts": 36684,
+      "polys": 17690,
+      "materials": 37,
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_europaplatz_cineplex_aral.glb",
+        "errors": [],
+        "size_mib": 3.405,
+        "image_count": 23,
+        "mesh_count": 1,
+        "material_count": 29
+      },
+      "buildings": 11
+    },
+    {
+      "id": "bz_z4_rathaus_shell_kirchbaunaer",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_rathaus_shell_kirchbaunaer.glb",
+      "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_rathaus_shell_kirchbaunaer.blend",
+      "size_mib": 2.887,
+      "verts": 23110,
+      "polys": 10531,
+      "materials": 30,
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_rathaus_shell_kirchbaunaer.glb",
+        "errors": [],
+        "size_mib": 2.887,
+        "image_count": 21,
+        "mesh_count": 1,
+        "material_count": 27
+      },
+      "buildings": 20
+    },
+    {
+      "id": "bz_z4_streetscape_roundabouts",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
+      "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_streetscape_roundabouts.blend",
+      "size_mib": 3.388,
+      "verts": 30886,
+      "polys": 19403,
+      "materials": 35,
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
+        "errors": [],
+        "size_mib": 3.388,
+        "image_count": 19,
+        "mesh_count": 1,
+        "material_count": 29
+      },
+      "medians": 325,
+      "shelters": 3,
+      "walls": 51,
+      "guardrails": 24,
+      "lamps": 25,
+      "signs": 7,
+      "bollards": 57,
+      "clear_trees": [
+        {
+          "minX": 1199.78,
+          "maxX": 1217.78,
+          "minZ": -590.16,
+          "maxZ": -576.16
+        }
+      ]
+    }
+  ]
+}

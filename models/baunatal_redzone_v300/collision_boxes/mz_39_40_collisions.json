@@ -1,0 +1,205 @@
+{
+  "zone": "mz_39_40",
+  "zone_id": "bz_mz39_40_south_tram",
+  "count": 7,
+  "boxes": [
+    {
+      "id": "bz_mz39_40_south_tram_W2_north_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 573.04,
+      "cz": 296.85,
+      "length": 5.29,
+      "width": 0.34,
+      "yawDeg": 24.92,
+      "baseY": 213.035,
+      "height": 1.067,
+      "aabb": [
+        570.57,
+        575.52,
+        295.58,
+        298.12
+      ]
+    },
+    {
+      "id": "bz_mz39_40_south_tram_W2_mid_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 576.09,
+      "cz": 303.4,
+      "length": 3.64,
+      "width": 0.34,
+      "yawDeg": 24.87,
+      "baseY": 212.896,
+      "height": 0.95,
+      "aabb": [
+        574.36,
+        577.81,
+        302.48,
+        304.32
+      ]
+    },
+    {
+      "id": "bz_mz39_40_south_tram_W2_south_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 579.49,
+      "cz": 310.75,
+      "length": 4.85,
+      "width": 0.34,
+      "yawDeg": 24.87,
+      "baseY": 212.761,
+      "height": 0.95,
+      "aabb": [
+        577.22,
+        581.76,
+        309.58,
+        311.92
+      ]
+    },
+    {
+      "id": "mz3940_rd_west_annex_113",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 454.38,
+      "cz": 115.12,
+      "length": 4.35,
+      "width": 1.95,
+      "yawDeg": 0.0,
+      "baseY": 215.614,
+      "height": 7.89,
+      "aabb": [
+        452.2,
+        456.55,
+        114.15,
+        116.1
+      ],
+      "footprint_xz": [
+        [
+          452.2,
+          116.1
+        ],
+        [
+          456.55,
+          116.1
+        ],
+        [
+          456.55,
+          114.15
+        ],
+        [
+          452.2,
+          114.15
+        ]
+      ]
+    },
+    {
+      "id": "mz3940_rd_west_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 460.0,
+      "cz": 119.28,
+      "length": 2.4,
+      "width": 1.75,
+      "yawDeg": 0.0,
+      "baseY": 215.594,
+      "height": 3.5,
+      "aabb": [
+        458.8,
+        461.2,
+        118.4,
+        120.15
+      ],
+      "footprint_xz": [
+        [
+          458.8,
+          120.15
+        ],
+        [
+          461.2,
+          120.15
+        ],
+        [
+          461.2,
+          118.4
+        ],
+        [
+          458.8,
+          118.4
+        ]
+      ]
+    },
+    {
+      "id": "mz3940_tha_south_garden_apt",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 582.85,
+      "cz": 300.4,
+      "length": 6.4,
+      "width": 4.5,
+      "yawDeg": 90.0,
+      "baseY": 212.66,
+      "height": 10.81,
+      "aabb": [
+        580.6,
+        585.1,
+        297.2,
+        303.6
+      ],
+      "footprint_xz": [
+        [
+          580.6,
+          303.6
+        ],
+        [
+          585.1,
+          303.6
+        ],
+        [
+          585.1,
+          297.2
+        ],
+        [
+          580.6,
+          297.2
+        ]
+      ]
+    },
+    {
+      "id": "mz3940_tha_south_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 582.15,
+      "cz": 306.7,
+      "length": 2.6,
+      "width": 2.3,
+      "yawDeg": 90.0,
+      "baseY": 212.669,
+      "height": 3.45,
+      "aabb": [
+        581.0,
+        583.3,
+        305.4,
+        308.0
+      ],
+      "footprint_xz": [
+        [
+          581.0,
+          308.0
+        ],
+        [
+          583.3,
+          308.0
+        ],
+        [
+          583.3,
+          305.4
+        ],
+        [
+          581.0,
+          305.4
+        ]
+      ]
+    }
+  ]
+}

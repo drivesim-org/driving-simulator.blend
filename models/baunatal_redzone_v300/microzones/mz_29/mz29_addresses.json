@@ -1,0 +1,116 @@
+[
+  {
+    "street": "Altenritter Stra\u00dfe",
+    "num": "3",
+    "wx": 1120.0,
+    "wz": -588.0
+  },
+  {
+    "street": "Altenritter Stra\u00dfe",
+    "num": "1",
+    "wx": 1128.0,
+    "wz": -588.0
+  },
+  {
+    "street": "Altenritter Stra\u00dfe",
+    "num": "1b",
+    "wx": 1130.0,
+    "wz": -564.0
+  },
+  {
+    "street": "Altenritter Stra\u00dfe",
+    "num": "1a",
+    "wx": 1158.0,
+    "wz": -568.0
+  },
+  {
+    "street": "Am Erlenbach",
+    "num": "1",
+    "wx": 1090.0,
+    "wz": -589.0
+  },
+  {
+    "street": "Am Erlenbach",
+    "num": "9",
+    "wx": 1086.0,
+    "wz": -513.0
+  },
+  {
+    "street": "Am Erlenbach",
+    "num": "11",
+    "wx": 1115.0,
+    "wz": -490.0
+  },
+  {
+    "street": "Aueweg",
+    "num": "2",
+    "wx": 1274.0,
+    "wz": -518.0
+  },
+  {
+    "street": "Aueweg",
+    "num": "1",
+    "wx": 1253.0,
+    "wz": -550.0
+  },
+  {
+    "street": "Bingeweg",
+    "num": "11",
+    "wx": 1216.0,
+    "wz": -411.0
+  },
+  {
+    "street": "Bingeweg",
+    "num": "7",
+    "wx": 1225.0,
+    "wz": -451.0
+  },
+  {
+    "street": "Bingeweg",
+    "num": "9",
+    "wx": 1214.0,
+    "wz": -431.0
+  },
+  {
+    "street": "Bingeweg",
+    "num": "3",
+    "wx": 1241.0,
+    "wz": -494.0
+  },
+  {
+    "street": "Bingeweg",
+    "num": "5",
+    "wx": 1273.0,
+    "wz": -487.0
+  },
+  {
+    "street": "Bingeweg",
+    "num": "2",
+    "wx": 1220.0,
+    "wz": -516.0
+  },
+  {
+    "street": "Heinrich-Nordhoff-Stra\u00dfe",
+    "num": "7",
+    "wx": 1155.0,
+    "wz": -426.0
+  },
+  {
+    "street": "Heinrich-Nordhoff-Stra\u00dfe",
+    "num": "3",
+    "wx": 1173.0,
+    "wz": -471.0
+  },
+  {
+    "street": "Heinrich-Nordhoff-Stra\u00dfe",
+    "num": "9",
+    "wx": 1152.0,
+    "wz": -401.0
+  },
+  {
+    "street": "Heinrich-Nordhoff-Stra\u00dfe",
+    "num": "1",
+    "wx": 1223.0,
+    "wz": -569.0
+  }
+]

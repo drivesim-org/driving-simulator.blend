@@ -1,0 +1,2588 @@
+{
+ "id": "bz_redzone_nvv_bus_stops",
+ "module": "mz_bus_stops",
+ "title": "Baunatal 1:1 NVV Bus Stops, Red Glass Shelters, H-Pylons & Benches",
+ "anchor_xz": [
+  389.25,
+  -222.55
+ ],
+ "anchor_y": 213.5804,
+ "radius": 2500.0,
+ "glb": "landmarks/bz_redzone_nvv_bus_stops.glb",
+ "glb_size_mib": 2.3854,
+ "raw_size_mib": 2.8502,
+ "counts": {
+  "bus_shelter": 12,
+  "nvv_stop_pylon": 24,
+  "german_park_bench": 8
+ },
+ "total_items": 44,
+ "total_verts": 66192,
+ "total_tris": 31888,
+ "normal_materials": 3,
+ "materials_count": 54,
+ "images_count": 56,
+ "glass_material": {
+  "alphaMode": "BLEND",
+  "doubleSided": true,
+  "baseColorFactor": [
+   0.6800000071525574,
+   0.7799999713897705,
+   0.8500000238418579,
+   0.2800000011920929
+  ],
+  "roughnessFactor": 0.07999999821186066
+ },
+ "stops": [
+  {
+   "id": "altenzentrum",
+   "name": "Altenzentrum",
+   "display": "Altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ],
+   "poles": [
+    [
+     735.4,
+     -747.9,
+     128
+    ],
+    [
+     726.8,
+     -776.4,
+     129
+    ]
+   ]
+  },
+  {
+   "id": "am_goldacker",
+   "name": "Am Goldacker",
+   "display": "Am Goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ],
+   "poles": [
+    [
+     793.0,
+     -659.9,
+     148
+    ],
+    [
+     803.7,
+     -671.3,
+     148
+    ]
+   ]
+  },
+  {
+   "id": "aqua_park",
+   "name": "Aqua-Park",
+   "display": "Aqua-Park",
+   "lines": [
+    "51",
+    "66",
+    "67",
+    "159"
+   ],
+   "poles": [
+    [
+     514.3,
+     -744.8,
+     135
+    ],
+    [
+     585.7,
+     -705.8,
+     129
+    ]
+   ]
+  },
+  {
+   "id": "baunataler_werkstaetten",
+   "name": "Baunataler Werkstaetten",
+   "display": "Baunataler Werkst.",
+   "lines": [
+    "61",
+    "63",
+    "64",
+    "66",
+    "67"
+   ],
+   "poles": [
+    [
+     1088.6,
+     211.3,
+     183
+    ]
+   ]
+  },
+  {
+   "id": "erich_kaestner_schule",
+   "name": "Erich Kaestner Schule",
+   "display": "Erich-Kaestner-Schule",
+   "lines": [
+    "67",
+    "159"
+   ],
+   "poles": [
+    [
+     -230.6,
+     -324.2,
+     640
+    ]
+   ]
+  },
+  {
+   "id": "friedhof",
+   "name": "Friedhof",
+   "display": "Friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ],
+   "poles": [
+    [
+     996.4,
+     -191.2,
+     137
+    ],
+    [
+     1038.9,
+     -231.7,
+     137
+    ]
+   ]
+  },
+  {
+   "id": "jugendzentrum",
+   "name": "Jugendzentrum",
+   "display": "Jugendzentrum",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "poles": [
+    [
+     214.9,
+     -315.0,
+     183
+    ],
+    [
+     208.0,
+     -325.4,
+     151
+    ]
+   ]
+  },
+  {
+   "id": "langenbergstrasse",
+   "name": "Langenbergstrasse",
+   "display": "Langenbergstrasse",
+   "lines": [
+    "60"
+   ],
+   "poles": [
+    [
+     821.9,
+     -420.5,
+     134
+    ]
+   ]
+  },
+  {
+   "id": "laerchenweg",
+   "name": "Laerchenweg",
+   "display": "Laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ],
+   "poles": [
+    [
+     996.9,
+     -640.0,
+     128
+    ],
+    [
+     1046.0,
+     -652.6,
+     129
+    ]
+   ]
+  },
+  {
+   "id": "parkstadion",
+   "name": "Parkstadion",
+   "display": "Parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "poles": [
+    [
+     -75.8,
+     -347.6,
+     131
+    ],
+    [
+     -80.4,
+     -362.6,
+     129
+    ]
+   ]
+  },
+  {
+   "id": "rathaus",
+   "name": "Rathaus",
+   "display": "Rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ],
+   "poles": [
+    [
+     962.4,
+     -369.1,
+     129
+    ],
+    [
+     949.5,
+     -352.4,
+     129
+    ]
+   ]
+  },
+  {
+   "id": "rudolf_diesel_strasse",
+   "name": "Rudolf-Diesel-Strasse",
+   "display": "Rudolf-Diesel-Str.",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ],
+   "poles": [
+    [
+     542.4,
+     -272.0,
+     132
+    ],
+    [
+     527.4,
+     -267.8,
+     132
+    ]
+   ]
+  },
+  {
+   "id": "rundsporthalle",
+   "name": "Rundsporthalle",
+   "display": "Rundsporthalle",
+   "lines": [
+    "67"
+   ],
+   "poles": [
+    [
+     641.7,
+     -334.7,
+     640
+    ]
+   ]
+  },
+  {
+   "id": "schulungszentrum",
+   "name": "Schulungszentrum",
+   "display": "Schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ],
+   "poles": [
+    [
+     -408.9,
+     -335.1,
+     135
+    ],
+    [
+     -422.5,
+     -348.3,
+     135
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "idx": 0,
+   "kind": "bus_shelter",
+   "stop": "altenzentrum",
+   "stop_name": "Altenzentrum",
+   "display": "Altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ],
+   "wx": 728.65,
+   "wz": -775.1,
+   "yaw": 225.0,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": 726.8,
+   "pole_wz": -776.4,
+   "ky": 216.927,
+   "base_y": 216.952,
+   "gmin": 216.776,
+   "foot_bot": 215.926,
+   "face_start": 0,
+   "face_end": 752,
+   "vert_start": 0,
+   "vert_end": 2706,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_01"
+  },
+  {
+   "idx": 1,
+   "kind": "nvv_stop_pylon",
+   "stop": "altenzentrum",
+   "stop_name": "Altenzentrum",
+   "display": "Altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ],
+   "wx": 736.4,
+   "wz": -748.4,
+   "yaw": 119.98,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 735.4,
+   "pole_wz": -747.9,
+   "ky": 214.457,
+   "base_y": 214.482,
+   "gmin": 214.44,
+   "foot_bot": 213.59,
+   "face_start": 752,
+   "face_end": 1029,
+   "vert_start": 2706,
+   "vert_end": 3640,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_02"
+  },
+  {
+   "idx": 2,
+   "kind": "nvv_stop_pylon",
+   "stop": "altenzentrum",
+   "stop_name": "Altenzentrum",
+   "display": "Altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ],
+   "wx": 726.8,
+   "wz": -776.4,
+   "yaw": 225.0,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 726.8,
+   "pole_wz": -776.4,
+   "ky": 217.162,
+   "base_y": 217.187,
+   "gmin": 217.154,
+   "foot_bot": 216.304,
+   "face_start": 1029,
+   "face_end": 1311,
+   "vert_start": 3640,
+   "vert_end": 4576,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_03"
+  },
+  {
+   "idx": 3,
+   "kind": "german_park_bench",
+   "stop": "altenzentrum",
+   "stop_name": "Altenzentrum",
+   "display": "Altenzentrum",
+   "lines": [],
+   "wx": 735.4,
+   "wz": -750.4,
+   "yaw": 112.38,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 735.4,
+   "pole_wz": -747.9,
+   "ky": 214.678,
+   "base_y": 214.703,
+   "gmin": 214.545,
+   "foot_bot": 213.695,
+   "face_start": 1311,
+   "face_end": 1689,
+   "vert_start": 4576,
+   "vert_end": 5986,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_04"
+  },
+  {
+   "idx": 4,
+   "kind": "bus_shelter",
+   "stop": "am_goldacker",
+   "stop_name": "Am Goldacker",
+   "display": "Am Goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 803.9,
+   "wz": -673.85,
+   "yaw": 163.36,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": 803.7,
+   "pole_wz": -671.3,
+   "ky": 209.0,
+   "base_y": 209.025,
+   "gmin": 208.989,
+   "foot_bot": 208.139,
+   "face_start": 1689,
+   "face_end": 2429,
+   "vert_start": 5986,
+   "vert_end": 8688,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_05"
+  },
+  {
+   "idx": 5,
+   "kind": "nvv_stop_pylon",
+   "stop": "am_goldacker",
+   "stop_name": "Am Goldacker",
+   "display": "Am Goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 793.0,
+   "wz": -659.9,
+   "yaw": 339.54,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 793.0,
+   "pole_wz": -659.9,
+   "ky": 209.016,
+   "base_y": 209.041,
+   "gmin": 209.014,
+   "foot_bot": 208.164,
+   "face_start": 2429,
+   "face_end": 2711,
+   "vert_start": 8688,
+   "vert_end": 9624,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_06"
+  },
+  {
+   "idx": 6,
+   "kind": "nvv_stop_pylon",
+   "stop": "am_goldacker",
+   "stop_name": "Am Goldacker",
+   "display": "Am Goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 803.2,
+   "wz": -669.8,
+   "yaw": 162.21,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 803.7,
+   "pole_wz": -671.3,
+   "ky": 208.784,
+   "base_y": 208.809,
+   "gmin": 208.782,
+   "foot_bot": 207.932,
+   "face_start": 2711,
+   "face_end": 2993,
+   "vert_start": 9624,
+   "vert_end": 10560,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_07"
+  },
+  {
+   "idx": 7,
+   "kind": "german_park_bench",
+   "stop": "am_goldacker",
+   "stop_name": "Am Goldacker",
+   "display": "Am Goldacker",
+   "lines": [],
+   "wx": 794.0,
+   "wz": -662.4,
+   "yaw": 342.21,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 793.0,
+   "pole_wz": -659.9,
+   "ky": 208.838,
+   "base_y": 208.863,
+   "gmin": 208.819,
+   "foot_bot": 207.969,
+   "face_start": 2993,
+   "face_end": 3370,
+   "vert_start": 10560,
+   "vert_end": 11970,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_08"
+  },
+  {
+   "idx": 8,
+   "kind": "nvv_stop_pylon",
+   "stop": "aqua_park",
+   "stop_name": "Aqua-Park",
+   "display": "Aqua-Park",
+   "lines": [
+    "51",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 513.3,
+   "wz": -742.3,
+   "yaw": 152.99,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 514.3,
+   "pole_wz": -744.8,
+   "ky": 211.263,
+   "base_y": 211.288,
+   "gmin": 211.263,
+   "foot_bot": 210.413,
+   "face_start": 3370,
+   "face_end": 3652,
+   "vert_start": 11970,
+   "vert_end": 12906,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_09"
+  },
+  {
+   "idx": 9,
+   "kind": "nvv_stop_pylon",
+   "stop": "aqua_park",
+   "stop_name": "Aqua-Park",
+   "display": "Aqua-Park",
+   "lines": [
+    "51",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 586.7,
+   "wz": -707.3,
+   "yaw": 318.66,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 585.7,
+   "pole_wz": -705.8,
+   "ky": 210.426,
+   "base_y": 210.451,
+   "gmin": 210.425,
+   "foot_bot": 209.575,
+   "face_start": 3652,
+   "face_end": 3934,
+   "vert_start": 12906,
+   "vert_end": 13842,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_10"
+  },
+  {
+   "idx": 10,
+   "kind": "german_park_bench",
+   "stop": "aqua_park",
+   "stop_name": "Aqua-Park",
+   "display": "Aqua-Park",
+   "lines": [],
+   "wx": 585.7,
+   "wz": -709.3,
+   "yaw": 348.74,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 585.7,
+   "pole_wz": -705.8,
+   "ky": 210.434,
+   "base_y": 210.459,
+   "gmin": 210.427,
+   "foot_bot": 209.577,
+   "face_start": 3934,
+   "face_end": 4311,
+   "vert_start": 13842,
+   "vert_end": 15252,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_11"
+  },
+  {
+   "idx": 11,
+   "kind": "bus_shelter",
+   "stop": "baunataler_werkstaetten",
+   "stop_name": "Baunataler Werkstaetten",
+   "display": "Baunataler Werkstaetten",
+   "lines": [
+    "61",
+    "63",
+    "64",
+    "66",
+    "67"
+   ],
+   "wx": 1088.8,
+   "wz": 210.4,
+   "yaw": 297.82,
+   "bays": 2,
+   "pole_idx": 0,
+   "pole_wx": 1088.6,
+   "pole_wz": 211.3,
+   "ky": 201.034,
+   "base_y": 201.059,
+   "gmin": 200.405,
+   "foot_bot": 199.555,
+   "face_start": 4311,
+   "face_end": 5062,
+   "vert_start": 15252,
+   "vert_end": 17958,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_12"
+  },
+  {
+   "idx": 12,
+   "kind": "nvv_stop_pylon",
+   "stop": "baunataler_werkstaetten",
+   "stop_name": "Baunataler Werkstaetten",
+   "display": "Baunataler Werkst.",
+   "lines": [
+    "61",
+    "63",
+    "64",
+    "66",
+    "67"
+   ],
+   "wx": 1086.1,
+   "wz": 212.3,
+   "yaw": 123.59,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 1088.6,
+   "pole_wz": 211.3,
+   "ky": 201.099,
+   "base_y": 201.124,
+   "gmin": 201.097,
+   "foot_bot": 200.247,
+   "face_start": 5062,
+   "face_end": 5344,
+   "vert_start": 17958,
+   "vert_end": 18894,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_13"
+  },
+  {
+   "idx": 13,
+   "kind": "bus_shelter",
+   "stop": "erich_kaestner_schule",
+   "stop_name": "Erich Kaestner Schule",
+   "display": "Erich Kaestner Schule",
+   "lines": [
+    "67",
+    "159"
+   ],
+   "wx": -234.8,
+   "wz": -321.25,
+   "yaw": 270.0,
+   "bays": 2,
+   "pole_idx": 0,
+   "pole_wx": -230.6,
+   "pole_wz": -324.2,
+   "ky": 223.378,
+   "base_y": 223.403,
+   "gmin": 223.146,
+   "foot_bot": 222.296,
+   "face_start": 5344,
+   "face_end": 6096,
+   "vert_start": 18894,
+   "vert_end": 21600,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_14"
+  },
+  {
+   "idx": 14,
+   "kind": "nvv_stop_pylon",
+   "stop": "erich_kaestner_schule",
+   "stop_name": "Erich Kaestner Schule",
+   "display": "Erich-Kaestner-Schule",
+   "lines": [
+    "67",
+    "159"
+   ],
+   "wx": -233.6,
+   "wz": -325.2,
+   "yaw": 342.83,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": -230.6,
+   "pole_wz": -324.2,
+   "ky": 223.481,
+   "base_y": 223.506,
+   "gmin": 223.446,
+   "foot_bot": 222.596,
+   "face_start": 6096,
+   "face_end": 6378,
+   "vert_start": 21600,
+   "vert_end": 22536,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_15"
+  },
+  {
+   "idx": 15,
+   "kind": "bus_shelter",
+   "stop": "friedhof",
+   "stop_name": "Friedhof",
+   "display": "Friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ],
+   "wx": 1036.9,
+   "wz": -228.75,
+   "yaw": 64.12,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": 1038.9,
+   "pole_wz": -231.7,
+   "ky": 203.195,
+   "base_y": 203.22,
+   "gmin": 203.152,
+   "foot_bot": 202.302,
+   "face_start": 6378,
+   "face_end": 7118,
+   "vert_start": 22536,
+   "vert_end": 25238,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_16"
+  },
+  {
+   "idx": 16,
+   "kind": "nvv_stop_pylon",
+   "stop": "friedhof",
+   "stop_name": "Friedhof",
+   "display": "Friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ],
+   "wx": 999.4,
+   "wz": -184.7,
+   "yaw": 251.4,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 996.4,
+   "pole_wz": -191.2,
+   "ky": 202.666,
+   "base_y": 202.691,
+   "gmin": 202.665,
+   "foot_bot": 201.815,
+   "face_start": 7118,
+   "face_end": 7400,
+   "vert_start": 25238,
+   "vert_end": 26174,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_17"
+  },
+  {
+   "idx": 17,
+   "kind": "nvv_stop_pylon",
+   "stop": "friedhof",
+   "stop_name": "Friedhof",
+   "display": "Friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ],
+   "wx": 1038.4,
+   "wz": -232.2,
+   "yaw": 62.69,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 1038.9,
+   "pole_wz": -231.7,
+   "ky": 203.262,
+   "base_y": 203.287,
+   "gmin": 203.26,
+   "foot_bot": 202.41,
+   "face_start": 7400,
+   "face_end": 7682,
+   "vert_start": 26174,
+   "vert_end": 27110,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_18"
+  },
+  {
+   "idx": 18,
+   "kind": "german_park_bench",
+   "stop": "friedhof",
+   "stop_name": "Friedhof",
+   "display": "Friedhof",
+   "lines": [],
+   "wx": 1000.9,
+   "wz": -184.2,
+   "yaw": 251.1,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 996.4,
+   "pole_wz": -191.2,
+   "ky": 202.662,
+   "base_y": 202.687,
+   "gmin": 202.6,
+   "foot_bot": 201.75,
+   "face_start": 7682,
+   "face_end": 8059,
+   "vert_start": 27110,
+   "vert_end": 28520,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_19"
+  },
+  {
+   "idx": 19,
+   "kind": "nvv_stop_pylon",
+   "stop": "jugendzentrum",
+   "stop_name": "Jugendzentrum",
+   "display": "Jugendzentrum",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 217.4,
+   "wz": -315.0,
+   "yaw": 342.21,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 214.9,
+   "pole_wz": -315.0,
+   "ky": 215.794,
+   "base_y": 215.819,
+   "gmin": 215.741,
+   "foot_bot": 214.891,
+   "face_start": 8059,
+   "face_end": 8341,
+   "vert_start": 28520,
+   "vert_end": 29456,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_20"
+  },
+  {
+   "idx": 20,
+   "kind": "nvv_stop_pylon",
+   "stop": "jugendzentrum",
+   "stop_name": "Jugendzentrum",
+   "display": "Jugendzentrum",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 206.0,
+   "wz": -325.9,
+   "yaw": 180.0,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 208.0,
+   "pole_wz": -325.4,
+   "ky": 216.013,
+   "base_y": 216.038,
+   "gmin": 215.957,
+   "foot_bot": 215.107,
+   "face_start": 8341,
+   "face_end": 8623,
+   "vert_start": 29456,
+   "vert_end": 30392,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_21"
+  },
+  {
+   "idx": 21,
+   "kind": "bus_shelter",
+   "stop": "langenbergstrasse",
+   "stop_name": "Langenbergstrasse",
+   "display": "Langenbergstrasse",
+   "lines": [
+    "60"
+   ],
+   "wx": 822.65,
+   "wz": -420.3,
+   "yaw": 103.7,
+   "bays": 2,
+   "pole_idx": 0,
+   "pole_wx": 821.9,
+   "pole_wz": -420.5,
+   "ky": 208.361,
+   "base_y": 208.386,
+   "gmin": 208.273,
+   "foot_bot": 207.423,
+   "face_start": 8623,
+   "face_end": 9363,
+   "vert_start": 30392,
+   "vert_end": 33094,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_22"
+  },
+  {
+   "idx": 22,
+   "kind": "nvv_stop_pylon",
+   "stop": "langenbergstrasse",
+   "stop_name": "Langenbergstrasse",
+   "display": "Langenbergstrasse",
+   "lines": [
+    "60"
+   ],
+   "wx": 820.9,
+   "wz": -424.0,
+   "yaw": 85.1,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 821.9,
+   "pole_wz": -420.5,
+   "ky": 208.715,
+   "base_y": 208.74,
+   "gmin": 208.384,
+   "foot_bot": 207.534,
+   "face_start": 9363,
+   "face_end": 9645,
+   "vert_start": 33094,
+   "vert_end": 34030,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_23"
+  },
+  {
+   "idx": 23,
+   "kind": "bus_shelter",
+   "stop": "laerchenweg",
+   "stop_name": "Laerchenweg",
+   "display": "Laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ],
+   "wx": 1046.2,
+   "wz": -652.4,
+   "yaw": 180.0,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": 1046.0,
+   "pole_wz": -652.6,
+   "ky": 207.421,
+   "base_y": 207.446,
+   "gmin": 207.186,
+   "foot_bot": 206.336,
+   "face_start": 9645,
+   "face_end": 10391,
+   "vert_start": 34030,
+   "vert_end": 36734,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_24"
+  },
+  {
+   "idx": 24,
+   "kind": "nvv_stop_pylon",
+   "stop": "laerchenweg",
+   "stop_name": "Laerchenweg",
+   "display": "Laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ],
+   "wx": 996.9,
+   "wz": -639.5,
+   "yaw": 0.0,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 996.9,
+   "pole_wz": -640.0,
+   "ky": 208.038,
+   "base_y": 208.063,
+   "gmin": 207.983,
+   "foot_bot": 207.133,
+   "face_start": 10391,
+   "face_end": 10673,
+   "vert_start": 36734,
+   "vert_end": 37670,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_25"
+  },
+  {
+   "idx": 25,
+   "kind": "nvv_stop_pylon",
+   "stop": "laerchenweg",
+   "stop_name": "Laerchenweg",
+   "display": "Laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ],
+   "wx": 1042.5,
+   "wz": -652.1,
+   "yaw": 162.21,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 1046.0,
+   "pole_wz": -652.6,
+   "ky": 207.331,
+   "base_y": 207.356,
+   "gmin": 207.284,
+   "foot_bot": 206.434,
+   "face_start": 10673,
+   "face_end": 10955,
+   "vert_start": 37670,
+   "vert_end": 38606,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_26"
+  },
+  {
+   "idx": 26,
+   "kind": "german_park_bench",
+   "stop": "laerchenweg",
+   "stop_name": "Laerchenweg",
+   "display": "Laerchenweg",
+   "lines": [],
+   "wx": 999.4,
+   "wz": -639.0,
+   "yaw": 350.52,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 996.9,
+   "pole_wz": -640.0,
+   "ky": 207.913,
+   "base_y": 207.938,
+   "gmin": 207.895,
+   "foot_bot": 207.045,
+   "face_start": 10955,
+   "face_end": 11333,
+   "vert_start": 38606,
+   "vert_end": 40016,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_27"
+  },
+  {
+   "idx": 27,
+   "kind": "bus_shelter",
+   "stop": "parkstadion",
+   "stop_name": "Parkstadion",
+   "display": "Parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": -80.2,
+   "wz": -362.4,
+   "yaw": 180.0,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": -80.4,
+   "pole_wz": -362.6,
+   "ky": 222.245,
+   "base_y": 222.27,
+   "gmin": 222.17,
+   "foot_bot": 221.32,
+   "face_start": 11333,
+   "face_end": 12085,
+   "vert_start": 40016,
+   "vert_end": 42722,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_28"
+  },
+  {
+   "idx": 28,
+   "kind": "nvv_stop_pylon",
+   "stop": "parkstadion",
+   "stop_name": "Parkstadion",
+   "display": "Parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": -75.8,
+   "wz": -347.6,
+   "yaw": 0.0,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": -75.8,
+   "pole_wz": -347.6,
+   "ky": 222.099,
+   "base_y": 222.124,
+   "gmin": 222.095,
+   "foot_bot": 221.245,
+   "face_start": 12085,
+   "face_end": 12367,
+   "vert_start": 42722,
+   "vert_end": 43658,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_29"
+  },
+  {
+   "idx": 29,
+   "kind": "nvv_stop_pylon",
+   "stop": "parkstadion",
+   "stop_name": "Parkstadion",
+   "display": "Parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": -80.4,
+   "wz": -359.1,
+   "yaw": 180.0,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": -80.4,
+   "pole_wz": -362.6,
+   "ky": 222.077,
+   "base_y": 222.102,
+   "gmin": 222.024,
+   "foot_bot": 221.174,
+   "face_start": 12367,
+   "face_end": 12649,
+   "vert_start": 43658,
+   "vert_end": 44594,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_30"
+  },
+  {
+   "idx": 30,
+   "kind": "german_park_bench",
+   "stop": "parkstadion",
+   "stop_name": "Parkstadion",
+   "display": "Parkstadion",
+   "lines": [],
+   "wx": -75.8,
+   "wz": -350.1,
+   "yaw": 0.0,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": -75.8,
+   "pole_wz": -347.6,
+   "ky": 221.992,
+   "base_y": 222.017,
+   "gmin": 221.884,
+   "foot_bot": 221.034,
+   "face_start": 12649,
+   "face_end": 13032,
+   "vert_start": 44594,
+   "vert_end": 46006,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_31"
+  },
+  {
+   "idx": 31,
+   "kind": "bus_shelter",
+   "stop": "rathaus",
+   "stop_name": "Rathaus",
+   "display": "Rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ],
+   "wx": 949.15,
+   "wz": -355.5,
+   "yaw": 0.0,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": 949.5,
+   "pole_wz": -352.4,
+   "ky": 207.221,
+   "base_y": 207.246,
+   "gmin": 207.195,
+   "foot_bot": 206.345,
+   "face_start": 13032,
+   "face_end": 13779,
+   "vert_start": 46006,
+   "vert_end": 48710,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_32"
+  },
+  {
+   "idx": 32,
+   "kind": "nvv_stop_pylon",
+   "stop": "rathaus",
+   "stop_name": "Rathaus",
+   "display": "Rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ],
+   "wx": 962.4,
+   "wz": -370.1,
+   "yaw": 180.0,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 962.4,
+   "pole_wz": -369.1,
+   "ky": 206.604,
+   "base_y": 206.629,
+   "gmin": 206.818,
+   "foot_bot": 205.754,
+   "face_start": 13779,
+   "face_end": 14067,
+   "vert_start": 48710,
+   "vert_end": 49648,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_33"
+  },
+  {
+   "idx": 33,
+   "kind": "nvv_stop_pylon",
+   "stop": "rathaus",
+   "stop_name": "Rathaus",
+   "display": "Rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ],
+   "wx": 949.5,
+   "wz": -352.4,
+   "yaw": 0.0,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 949.5,
+   "pole_wz": -352.4,
+   "ky": 207.218,
+   "base_y": 207.243,
+   "gmin": 207.216,
+   "foot_bot": 206.366,
+   "face_start": 14067,
+   "face_end": 14349,
+   "vert_start": 49648,
+   "vert_end": 50584,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_34"
+  },
+  {
+   "idx": 34,
+   "kind": "german_park_bench",
+   "stop": "rathaus",
+   "stop_name": "Rathaus",
+   "display": "Rathaus",
+   "lines": [],
+   "wx": 964.9,
+   "wz": -370.1,
+   "yaw": 168.84,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 962.4,
+   "pole_wz": -369.1,
+   "ky": 206.535,
+   "base_y": 206.56,
+   "gmin": 206.76,
+   "foot_bot": 205.685,
+   "face_start": 14349,
+   "face_end": 14726,
+   "vert_start": 50584,
+   "vert_end": 51994,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_35"
+  },
+  {
+   "idx": 35,
+   "kind": "bus_shelter",
+   "stop": "rudolf_diesel_strasse",
+   "stop_name": "Rudolf-Diesel-Strasse",
+   "display": "Rudolf-Diesel-Strasse",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 542.6,
+   "wz": -271.8,
+   "yaw": 135.0,
+   "bays": 2,
+   "pole_idx": 0,
+   "pole_wx": 542.4,
+   "pole_wz": -272.0,
+   "ky": 212.657,
+   "base_y": 212.682,
+   "gmin": 212.608,
+   "foot_bot": 211.758,
+   "face_start": 14726,
+   "face_end": 15466,
+   "vert_start": 51994,
+   "vert_end": 54696,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_36"
+  },
+  {
+   "idx": 36,
+   "kind": "nvv_stop_pylon",
+   "stop": "rudolf_diesel_strasse",
+   "stop_name": "Rudolf-Diesel-Strasse",
+   "display": "Rudolf-Diesel-Str.",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 542.4,
+   "wz": -268.5,
+   "yaw": 94.9,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 542.4,
+   "pole_wz": -272.0,
+   "ky": 212.595,
+   "base_y": 212.62,
+   "gmin": 212.591,
+   "foot_bot": 211.741,
+   "face_start": 15466,
+   "face_end": 15748,
+   "vert_start": 54696,
+   "vert_end": 55632,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_37"
+  },
+  {
+   "idx": 37,
+   "kind": "nvv_stop_pylon",
+   "stop": "rudolf_diesel_strasse",
+   "stop_name": "Rudolf-Diesel-Strasse",
+   "display": "Rudolf-Diesel-Str.",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ],
+   "wx": 527.9,
+   "wz": -268.3,
+   "yaw": 256.3,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 527.4,
+   "pole_wz": -267.8,
+   "ky": 212.52,
+   "base_y": 212.545,
+   "gmin": 212.298,
+   "foot_bot": 211.448,
+   "face_start": 15748,
+   "face_end": 16030,
+   "vert_start": 55632,
+   "vert_end": 56568,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_38"
+  },
+  {
+   "idx": 38,
+   "kind": "german_park_bench",
+   "stop": "rudolf_diesel_strasse",
+   "stop_name": "Rudolf-Diesel-Strasse",
+   "display": "Rudolf-Diesel-Strasse",
+   "lines": [],
+   "wx": 527.9,
+   "wz": -265.8,
+   "yaw": 306.72,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": 527.4,
+   "pole_wz": -267.8,
+   "ky": 212.492,
+   "base_y": 212.517,
+   "gmin": 212.056,
+   "foot_bot": 211.206,
+   "face_start": 16030,
+   "face_end": 16407,
+   "vert_start": 56568,
+   "vert_end": 57978,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_german_park_bench_39"
+  },
+  {
+   "idx": 39,
+   "kind": "bus_shelter",
+   "stop": "rundsporthalle",
+   "stop_name": "Rundsporthalle",
+   "display": "Rundsporthalle",
+   "lines": [
+    "67"
+   ],
+   "wx": 641.9,
+   "wz": -338.9,
+   "yaw": 193.7,
+   "bays": 2,
+   "pole_idx": 0,
+   "pole_wx": 641.7,
+   "pole_wz": -334.7,
+   "ky": 212.6,
+   "base_y": 212.625,
+   "gmin": 212.486,
+   "foot_bot": 211.636,
+   "face_start": 16407,
+   "face_end": 17149,
+   "vert_start": 57978,
+   "vert_end": 60680,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_40"
+  },
+  {
+   "idx": 40,
+   "kind": "nvv_stop_pylon",
+   "stop": "rundsporthalle",
+   "stop_name": "Rundsporthalle",
+   "display": "Rundsporthalle",
+   "lines": [
+    "67"
+   ],
+   "wx": 642.2,
+   "wz": -331.7,
+   "yaw": 25.45,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": 641.7,
+   "pole_wz": -334.7,
+   "ky": 212.164,
+   "base_y": 212.189,
+   "gmin": 212.584,
+   "foot_bot": 211.314,
+   "face_start": 17149,
+   "face_end": 17431,
+   "vert_start": 60680,
+   "vert_end": 61616,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_41"
+  },
+  {
+   "idx": 41,
+   "kind": "bus_shelter",
+   "stop": "schulungszentrum",
+   "stop_name": "Schulungszentrum",
+   "display": "Schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ],
+   "wx": -422.3,
+   "wz": -348.1,
+   "yaw": 187.31,
+   "bays": 2,
+   "pole_idx": 1,
+   "pole_wx": -422.5,
+   "pole_wz": -348.3,
+   "ky": 225.582,
+   "base_y": 225.607,
+   "gmin": 225.558,
+   "foot_bot": 224.708,
+   "face_start": 17431,
+   "face_end": 18178,
+   "vert_start": 61616,
+   "vert_end": 64320,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_bus_shelter_42"
+  },
+  {
+   "idx": 42,
+   "kind": "nvv_stop_pylon",
+   "stop": "schulungszentrum",
+   "stop_name": "Schulungszentrum",
+   "display": "Schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ],
+   "wx": -408.9,
+   "wz": -334.1,
+   "yaw": 18.36,
+   "bays": 1,
+   "pole_idx": 0,
+   "pole_wx": -408.9,
+   "pole_wz": -335.1,
+   "ky": 225.52,
+   "base_y": 225.545,
+   "gmin": 225.52,
+   "foot_bot": 224.67,
+   "face_start": 18178,
+   "face_end": 18460,
+   "vert_start": 64320,
+   "vert_end": 65256,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_43"
+  },
+  {
+   "idx": 43,
+   "kind": "nvv_stop_pylon",
+   "stop": "schulungszentrum",
+   "stop_name": "Schulungszentrum",
+   "display": "Schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ],
+   "wx": -422.0,
+   "wz": -345.8,
+   "yaw": 200.71,
+   "bays": 1,
+   "pole_idx": 1,
+   "pole_wx": -422.5,
+   "pole_wz": -348.3,
+   "ky": 225.576,
+   "base_y": 225.601,
+   "gmin": 225.574,
+   "foot_bot": 224.724,
+   "face_start": 18460,
+   "face_end": 18742,
+   "vert_start": 65256,
+   "vert_end": 66192,
+   "collision_box_id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_44"
+  }
+ ],
+ "collision_boxes": [
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_01",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 728.65,
+   "cz": -775.1,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 225.0,
+   "baseY": 216.952,
+   "height": 2.8,
+   "aabb": [
+    726.21,
+    731.09,
+    -777.54,
+    -772.66
+   ],
+   "stop": "altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_02",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 736.4,
+   "cz": -748.4,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 119.98,
+   "baseY": 214.482,
+   "height": 3.56,
+   "aabb": [
+    736.1,
+    736.7,
+    -748.74,
+    -748.06
+   ],
+   "stop": "altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_03",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 726.8,
+   "cz": -776.4,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 225.0,
+   "baseY": 217.187,
+   "height": 3.56,
+   "aabb": [
+    726.47,
+    727.13,
+    -776.73,
+    -776.07
+   ],
+   "stop": "altenzentrum",
+   "lines": [
+    "60",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_04",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 735.4,
+   "cz": -750.4,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 112.38,
+   "baseY": 214.703,
+   "height": 0.94,
+   "aabb": [
+    734.77,
+    736.03,
+    -751.35,
+    -749.45
+   ],
+   "stop": "altenzentrum"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_05",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 803.9,
+   "cz": -673.85,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 163.36,
+   "baseY": 209.025,
+   "height": 2.8,
+   "aabb": [
+    801.28,
+    806.52,
+    -675.53,
+    -672.17
+   ],
+   "stop": "am_goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_06",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 793.0,
+   "cz": -659.9,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 339.54,
+   "baseY": 209.041,
+   "height": 3.56,
+   "aabb": [
+    792.67,
+    793.33,
+    -660.18,
+    -659.62
+   ],
+   "stop": "am_goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_07",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 803.2,
+   "cz": -669.8,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 162.21,
+   "baseY": 208.809,
+   "height": 3.56,
+   "aabb": [
+    802.88,
+    803.52,
+    -670.07,
+    -669.53
+   ],
+   "stop": "am_goldacker",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_08",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 794.0,
+   "cz": -662.4,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 342.21,
+   "baseY": 208.863,
+   "height": 0.94,
+   "aabb": [
+    793.05,
+    794.95,
+    -662.97,
+    -661.83
+   ],
+   "stop": "am_goldacker"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_09",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 513.3,
+   "cz": -742.3,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 152.99,
+   "baseY": 211.288,
+   "height": 3.56,
+   "aabb": [
+    512.96,
+    513.64,
+    -742.6,
+    -742.0
+   ],
+   "stop": "aqua_park",
+   "lines": [
+    "51",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_10",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 586.7,
+   "cz": -707.3,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 318.66,
+   "baseY": 210.451,
+   "height": 3.56,
+   "aabb": [
+    586.36,
+    587.04,
+    -707.63,
+    -706.97
+   ],
+   "stop": "aqua_park",
+   "lines": [
+    "51",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_11",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 585.7,
+   "cz": -709.3,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 348.74,
+   "baseY": 210.459,
+   "height": 0.94,
+   "aabb": [
+    584.76,
+    586.64,
+    -709.78,
+    -708.82
+   ],
+   "stop": "aqua_park"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_12",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1088.8,
+   "cz": 210.4,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 297.82,
+   "baseY": 201.059,
+   "height": 2.8,
+   "aabb": [
+    1086.76,
+    1090.84,
+    207.78,
+    213.02
+   ],
+   "stop": "baunataler_werkstaetten",
+   "lines": [
+    "61",
+    "63",
+    "64",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_13",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1086.1,
+   "cz": 212.3,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 123.59,
+   "baseY": 201.124,
+   "height": 3.56,
+   "aabb": [
+    1085.79,
+    1086.41,
+    211.96,
+    212.64
+   ],
+   "stop": "baunataler_werkstaetten",
+   "lines": [
+    "61",
+    "63",
+    "64",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_14",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -234.8,
+   "cz": -321.25,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 270.0,
+   "baseY": 223.403,
+   "height": 2.8,
+   "aabb": [
+    -235.83,
+    -233.78,
+    -323.68,
+    -318.82
+   ],
+   "stop": "erich_kaestner_schule",
+   "lines": [
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_15",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -233.6,
+   "cz": -325.2,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 342.83,
+   "baseY": 223.506,
+   "height": 3.56,
+   "aabb": [
+    -233.92,
+    -233.28,
+    -325.46,
+    -324.94
+   ],
+   "stop": "erich_kaestner_schule",
+   "lines": [
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_16",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1036.9,
+   "cz": -228.75,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 64.12,
+   "baseY": 203.22,
+   "height": 2.8,
+   "aabb": [
+    1034.92,
+    1038.88,
+    -231.38,
+    -226.12
+   ],
+   "stop": "friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_17",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 999.4,
+   "cz": -184.7,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 251.4,
+   "baseY": 202.691,
+   "height": 3.56,
+   "aabb": [
+    999.13,
+    999.67,
+    -185.03,
+    -184.37
+   ],
+   "stop": "friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_18",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1038.4,
+   "cz": -232.2,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 62.69,
+   "baseY": 203.287,
+   "height": 3.56,
+   "aabb": [
+    1038.1,
+    1038.7,
+    -232.54,
+    -231.86
+   ],
+   "stop": "friedhof",
+   "lines": [
+    "51",
+    "60",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_19",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1000.9,
+   "cz": -184.2,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 251.1,
+   "baseY": 202.687,
+   "height": 0.94,
+   "aabb": [
+    1000.32,
+    1001.48,
+    -185.15,
+    -183.25
+   ],
+   "stop": "friedhof"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_20",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 217.4,
+   "cz": -315.0,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 342.21,
+   "baseY": 215.819,
+   "height": 3.56,
+   "aabb": [
+    217.08,
+    217.72,
+    -315.27,
+    -314.73
+   ],
+   "stop": "jugendzentrum",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_21",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 206.0,
+   "cz": -325.9,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 180.0,
+   "baseY": 216.038,
+   "height": 3.56,
+   "aabb": [
+    205.72,
+    206.28,
+    -326.09,
+    -325.71
+   ],
+   "stop": "jugendzentrum",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_22",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 822.65,
+   "cz": -420.3,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 103.7,
+   "baseY": 208.386,
+   "height": 2.8,
+   "aabb": [
+    821.08,
+    824.22,
+    -422.9,
+    -417.7
+   ],
+   "stop": "langenbergstrasse",
+   "lines": [
+    "60"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_23",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 820.9,
+   "cz": -424.0,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 85.1,
+   "baseY": 208.74,
+   "height": 3.56,
+   "aabb": [
+    820.69,
+    821.11,
+    -424.3,
+    -423.7
+   ],
+   "stop": "langenbergstrasse",
+   "lines": [
+    "60"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_24",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1046.2,
+   "cz": -652.4,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 180.0,
+   "baseY": 207.446,
+   "height": 2.8,
+   "aabb": [
+    1043.78,
+    1048.62,
+    -653.42,
+    -651.38
+   ],
+   "stop": "laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_25",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 996.9,
+   "cz": -639.5,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 0.0,
+   "baseY": 208.063,
+   "height": 3.56,
+   "aabb": [
+    996.62,
+    997.18,
+    -639.69,
+    -639.31
+   ],
+   "stop": "laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_26",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 1042.5,
+   "cz": -652.1,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 162.21,
+   "baseY": 207.356,
+   "height": 3.56,
+   "aabb": [
+    1042.18,
+    1042.82,
+    -652.37,
+    -651.83
+   ],
+   "stop": "laerchenweg",
+   "lines": [
+    "51",
+    "66",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_27",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 999.4,
+   "cz": -639.0,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 350.52,
+   "baseY": 207.938,
+   "height": 0.94,
+   "aabb": [
+    998.46,
+    1000.34,
+    -639.45,
+    -638.55
+   ],
+   "stop": "laerchenweg"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_28",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -80.2,
+   "cz": -362.4,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 180.0,
+   "baseY": 222.27,
+   "height": 2.8,
+   "aabb": [
+    -82.62,
+    -77.78,
+    -363.42,
+    -361.38
+   ],
+   "stop": "parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_29",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -75.8,
+   "cz": -347.6,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 0.0,
+   "baseY": 222.124,
+   "height": 3.56,
+   "aabb": [
+    -76.08,
+    -75.52,
+    -347.79,
+    -347.41
+   ],
+   "stop": "parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_30",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -80.4,
+   "cz": -359.1,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 180.0,
+   "baseY": 222.102,
+   "height": 3.56,
+   "aabb": [
+    -80.68,
+    -80.12,
+    -359.29,
+    -358.91
+   ],
+   "stop": "parkstadion",
+   "lines": [
+    "54",
+    "61",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_31",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -75.8,
+   "cz": -350.1,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 0.0,
+   "baseY": 222.017,
+   "height": 0.94,
+   "aabb": [
+    -76.7,
+    -74.9,
+    -350.41,
+    -349.79
+   ],
+   "stop": "parkstadion"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_32",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 949.15,
+   "cz": -355.5,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 0.0,
+   "baseY": 207.246,
+   "height": 2.8,
+   "aabb": [
+    946.73,
+    951.57,
+    -356.52,
+    -354.48
+   ],
+   "stop": "rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_33",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 962.4,
+   "cz": -370.1,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 180.0,
+   "baseY": 206.629,
+   "height": 3.56,
+   "aabb": [
+    962.12,
+    962.68,
+    -370.29,
+    -369.91
+   ],
+   "stop": "rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_34",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 949.5,
+   "cz": -352.4,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 0.0,
+   "baseY": 207.243,
+   "height": 3.56,
+   "aabb": [
+    949.22,
+    949.78,
+    -352.59,
+    -352.21
+   ],
+   "stop": "rathaus",
+   "lines": [
+    "60",
+    "63",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_35",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 964.9,
+   "cz": -370.1,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 168.84,
+   "baseY": 206.56,
+   "height": 0.94,
+   "aabb": [
+    963.96,
+    965.84,
+    -370.58,
+    -369.62
+   ],
+   "stop": "rathaus"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_36",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 542.6,
+   "cz": -271.8,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 135.0,
+   "baseY": 212.682,
+   "height": 2.8,
+   "aabb": [
+    540.16,
+    545.04,
+    -274.24,
+    -269.36
+   ],
+   "stop": "rudolf_diesel_strasse",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_37",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 542.4,
+   "cz": -268.5,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 94.9,
+   "baseY": 212.62,
+   "height": 3.56,
+   "aabb": [
+    542.19,
+    542.61,
+    -268.8,
+    -268.2
+   ],
+   "stop": "rudolf_diesel_strasse",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_38",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 527.9,
+   "cz": -268.3,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 256.3,
+   "baseY": 212.545,
+   "height": 3.56,
+   "aabb": [
+    527.65,
+    528.15,
+    -268.62,
+    -267.98
+   ],
+   "stop": "rudolf_diesel_strasse",
+   "lines": [
+    "54",
+    "61",
+    "63",
+    "66",
+    "67",
+    "159"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_german_park_bench_39",
+   "kind": "german_park_bench",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 527.9,
+   "cz": -265.8,
+   "length": 1.8,
+   "width": 0.62,
+   "yawDeg": 306.72,
+   "baseY": 212.517,
+   "height": 0.94,
+   "aabb": [
+    527.11,
+    528.69,
+    -266.71,
+    -264.89
+   ],
+   "stop": "rudolf_diesel_strasse"
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_40",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 641.9,
+   "cz": -338.9,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 193.7,
+   "baseY": 212.625,
+   "height": 2.8,
+   "aabb": [
+    639.3,
+    644.5,
+    -340.47,
+    -337.33
+   ],
+   "stop": "rundsporthalle",
+   "lines": [
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_41",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": 642.2,
+   "cz": -331.7,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 25.45,
+   "baseY": 212.189,
+   "height": 3.56,
+   "aabb": [
+    641.87,
+    642.53,
+    -331.99,
+    -331.41
+   ],
+   "stop": "rundsporthalle",
+   "lines": [
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_bus_shelter_42",
+   "kind": "bus_shelter",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -422.3,
+   "cz": -348.1,
+   "length": 4.85,
+   "width": 2.05,
+   "yawDeg": 187.31,
+   "baseY": 225.607,
+   "height": 2.8,
+   "aabb": [
+    -424.84,
+    -419.76,
+    -349.43,
+    -346.77
+   ],
+   "stop": "schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_43",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -408.9,
+   "cz": -334.1,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 18.36,
+   "baseY": 225.545,
+   "height": 3.56,
+   "aabb": [
+    -409.23,
+    -408.57,
+    -334.37,
+    -333.83
+   ],
+   "stop": "schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ]
+  },
+  {
+   "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_44",
+   "kind": "nvv_stop_pylon",
+   "landmark_id": "bz_redzone_nvv_bus_stops",
+   "cx": -422.0,
+   "cz": -345.8,
+   "length": 0.56,
+   "width": 0.38,
+   "yawDeg": 200.71,
+   "baseY": 225.601,
+   "height": 3.56,
+   "aabb": [
+    -422.33,
+    -421.67,
+    -346.08,
+    -345.52
+   ],
+   "stop": "schulungszentrum",
+   "lines": [
+    "61",
+    "67"
+   ]
+  }
+ ]
+}

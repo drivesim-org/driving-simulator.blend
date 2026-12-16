@@ -1,0 +1,333 @@
+{
+  "id": "uf1_hotel_scirocco_corners",
+  "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_hotel_scirocco_corners.glb",
+  "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/uf1_scirocco_roundabout/exports/uf1_hotel_scirocco_corners.blend",
+  "size_mib": 3.334,
+  "verts": 68921,
+  "polys": 18232,
+  "materials": 43,
+  "hard_gates": {
+    "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_hotel_scirocco_corners.glb",
+    "errors": [],
+    "size_mib": 3.334,
+    "image_count": 27,
+    "mesh_count": 1,
+    "material_count": 42
+  },
+  "buildings": 17,
+  "masks": [
+    {
+      "minX": 1069.66,
+      "maxX": 1095.52,
+      "minZ": -291.44,
+      "maxZ": -255.58
+    },
+    {
+      "minX": 1087.02,
+      "maxX": 1099.22,
+      "minZ": -276.26,
+      "maxZ": -266.12
+    },
+    {
+      "minX": 1083.42,
+      "maxX": 1104.16,
+      "minZ": -313.7,
+      "maxZ": -286.86
+    },
+    {
+      "minX": 1145.7,
+      "maxX": 1162.6,
+      "minZ": -435.92,
+      "maxZ": -411.98
+    },
+    {
+      "minX": 1129.74,
+      "maxX": 1154.54,
+      "minZ": -361.06,
+      "maxZ": -340.56
+    },
+    {
+      "minX": 1089.92,
+      "maxX": 1106.84,
+      "minZ": -336.56,
+      "maxZ": -319.6
+    },
+    {
+      "minX": 1130.26,
+      "maxX": 1149.94,
+      "minZ": -397.88,
+      "maxZ": -375.98
+    },
+    {
+      "minX": 1111.16,
+      "maxX": 1120.56,
+      "minZ": -307.88,
+      "maxZ": -297.36
+    },
+    {
+      "minX": 1065.52,
+      "maxX": 1082.06,
+      "minZ": -401.7,
+      "maxZ": -378.22
+    },
+    {
+      "minX": 1028.42,
+      "maxX": 1061.72,
+      "minZ": -393.98,
+      "maxZ": -364.32
+    },
+    {
+      "minX": 1140.68,
+      "maxX": 1160.42,
+      "minZ": -413.94,
+      "maxZ": -390.52
+    },
+    {
+      "minX": 1120.7,
+      "maxX": 1140.18,
+      "minZ": -383.48,
+      "maxZ": -361.96
+    },
+    {
+      "minX": 1151.4,
+      "maxX": 1172.16,
+      "minZ": -433.14,
+      "maxZ": -407.14
+    },
+    {
+      "minX": 1109.7,
+      "maxX": 1144.6,
+      "minZ": -335.3,
+      "maxZ": -312.94
+    },
+    {
+      "minX": 1098.68,
+      "maxX": 1120.32,
+      "minZ": -341.0,
+      "maxZ": -316.02
+    },
+    {
+      "minX": 1056.9,
+      "maxX": 1066.4,
+      "minZ": -389.06,
+      "maxZ": -379.68
+    },
+    {
+      "minX": 1099.02,
+      "maxX": 1110.02,
+      "minZ": -281.64,
+      "maxZ": -269.0
+    }
+  ],
+  "collisions": [
+    {
+      "id": "uf1_z4_b092_w0",
+      "kind": "building",
+      "cx": 1082.59,
+      "cz": -273.5,
+      "length": 33.91,
+      "width": 10.44,
+      "yawDeg": 117.75,
+      "baseY": 205.37,
+      "height": 15.55
+    },
+    {
+      "id": "uf1_z4_b096_w0",
+      "kind": "building",
+      "cx": 1092.97,
+      "cz": -271.47,
+      "length": 9.97,
+      "width": 5.81,
+      "yawDeg": 27.25,
+      "baseY": 205.46,
+      "height": 5.7
+    },
+    {
+      "id": "uf1_z4_b097_w0",
+      "kind": "building",
+      "cx": 1094.07,
+      "cz": -300.18,
+      "length": 24.1,
+      "width": 10.31,
+      "yawDeg": 117.75,
+      "baseY": 205.47,
+      "height": 15.21
+    },
+    {
+      "id": "uf1_z4_b099_w0",
+      "kind": "building",
+      "cx": 1153.31,
+      "cz": -424.42,
+      "length": 22.64,
+      "width": 8.29,
+      "yawDeg": 116.75,
+      "baseY": 205.98,
+      "height": 14.5
+    },
+    {
+      "id": "uf1_z4_b102_w0",
+      "kind": "building",
+      "cx": 1142.22,
+      "cz": -350.99,
+      "length": 20.66,
+      "width": 12.3,
+      "yawDeg": 26.25,
+      "baseY": 206.57,
+      "height": 16.9
+    },
+    {
+      "id": "uf1_z4_b103_w0",
+      "kind": "building",
+      "cx": 1098.39,
+      "cz": -327.75,
+      "length": 12.27,
+      "width": 10.62,
+      "yawDeg": 116.75,
+      "baseY": 205.13,
+      "height": 7.6
+    },
+    {
+      "id": "uf1_z4_b104_w0",
+      "kind": "building",
+      "cx": 1140.09,
+      "cz": -386.92,
+      "length": 17.3,
+      "width": 12.25,
+      "yawDeg": 116.75,
+      "baseY": 206.13,
+      "height": 14.5
+    },
+    {
+      "id": "uf1_z4_b107_w0",
+      "kind": "building",
+      "cx": 1115.87,
+      "cz": -302.62,
+      "length": 5.73,
+      "width": 3.29,
+      "yawDeg": 118.75,
+      "baseY": 205.94,
+      "height": 4.47
+    },
+    {
+      "id": "uf1_z4_b109_w0",
+      "kind": "building",
+      "cx": 1076.92,
+      "cz": -393.68,
+      "length": 14.0,
+      "width": 6.57,
+      "yawDeg": 102.25,
+      "baseY": 206.49,
+      "height": 6.15
+    },
+    {
+      "id": "uf1_z4_b109_w1",
+      "kind": "building",
+      "cx": 1070.09,
+      "cz": -383.59,
+      "length": 8.63,
+      "width": 6.5,
+      "yawDeg": 102.25,
+      "baseY": 206.64,
+      "height": 6.15
+    },
+    {
+      "id": "uf1_z4_b113_main",
+      "kind": "building",
+      "cx": 1045.0,
+      "cz": -378.0,
+      "length": 30.0,
+      "width": 22.0,
+      "yawDeg": 11.4,
+      "baseY": 206.54,
+      "height": 34.0
+    },
+    {
+      "id": "uf1_z4_b119_w0",
+      "kind": "building",
+      "cx": 1150.55,
+      "cz": -402.23,
+      "length": 19.52,
+      "width": 11.17,
+      "yawDeg": 116.75,
+      "baseY": 205.94,
+      "height": 14.5
+    },
+    {
+      "id": "uf1_z4_b120_w0",
+      "kind": "building",
+      "cx": 1130.45,
+      "cz": -372.72,
+      "length": 16.91,
+      "width": 12.19,
+      "yawDeg": 117.25,
+      "baseY": 206.32,
+      "height": 14.5
+    },
+    {
+      "id": "uf1_z4_b125_w0",
+      "kind": "building",
+      "cx": 1161.77,
+      "cz": -420.14,
+      "length": 22.65,
+      "width": 10.73,
+      "yawDeg": 116.75,
+      "baseY": 205.33,
+      "height": 14.5
+    },
+    {
+      "id": "uf1_z4_b128_w0",
+      "kind": "building",
+      "cx": 1129.25,
+      "cz": -323.97,
+      "length": 25.46,
+      "width": 9.31,
+      "yawDeg": 26.25,
+      "baseY": 206.36,
+      "height": 13.1
+    },
+    {
+      "id": "uf1_z4_b128_w1",
+      "kind": "building",
+      "cx": 1114.96,
+      "cz": -319.93,
+      "length": 9.39,
+      "width": 6.0,
+      "yawDeg": 116.25,
+      "baseY": 205.8,
+      "height": 12.7
+    },
+    {
+      "id": "uf1_z4_b129_w0",
+      "kind": "building",
+      "cx": 1109.51,
+      "cz": -328.12,
+      "length": 22.01,
+      "width": 9.62,
+      "yawDeg": 116.75,
+      "baseY": 205.8,
+      "height": 14.25
+    },
+    {
+      "id": "uf1_z4_b133_w0",
+      "kind": "building",
+      "cx": 1061.65,
+      "cz": -384.37,
+      "length": 7.32,
+      "width": 7.15,
+      "yawDeg": 10.75,
+      "baseY": 206.58,
+      "height": 6.8
+    },
+    {
+      "id": "uf1_z4_b138_w0",
+      "kind": "building",
+      "cx": 1104.52,
+      "cz": -275.32,
+      "length": 10.02,
+      "width": 6.0,
+      "yawDeg": 118.25,
+      "baseY": 205.8,
+      "height": 4.22
+    }
+  ]
+}

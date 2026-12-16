@@ -1,0 +1,40 @@
+{
+  "car": "polo3",
+  "before_tris": 53949,
+  "after_tris": 31410,
+  "delta_tris": -22539,
+  "glb_path": "/home/user/Documents/driving-simulator.blend/models/vw_fleet_v300_upgrade/polo3_lod0_v300.glb",
+  "glb_bytes": 4067948,
+  "blend_path": "/home/user/Documents/driving-simulator.blend/models/vw_fleet_v300_upgrade/VW_Polo_III_6N2_v300.blend",
+  "empties_preserved": [
+    "Door_FL_Pivot",
+    "Door_FR_Pivot",
+    "Door_RL_Pivot",
+    "Door_RR_Pivot",
+    "Engine_14TDI_AMF_Root",
+    "Engine_Crank_Pivot",
+    "Front_License_Plate_Pivot",
+    "Front_VW_Emblem_Pivot",
+    "Hood_Pivot",
+    "Rear_License_Plate_Pivot",
+    "Spare_Wheel_Polo6N214_Pivot",
+    "SteeringWheel_Pivot",
+    "Tailgate_Pivot",
+    "Tailgate_VW_Emblem_Pivot",
+    "VW_Polo_III_6N2_Root",
+    "Wheel_FL_SpinPivot",
+    "Wheel_FL_SteerPivot",
+    "Wheel_FR_SpinPivot",
+    "Wheel_FR_SteerPivot",
+    "Wheel_RL_SpinPivot",
+    "Wheel_RL_SteerPivot",
+    "Wheel_RR_SpinPivot",
+    "Wheel_RR_SteerPivot"
+  ],
+  "separate_mirror_nodes": [
+    "Interior_Mirror_Glass",
+    "Interior_Mirror_Housing",
+    "Door_FL_Mirror_Glass",
+    "Door_FR_Mirror_Glass"
+  ]
+}

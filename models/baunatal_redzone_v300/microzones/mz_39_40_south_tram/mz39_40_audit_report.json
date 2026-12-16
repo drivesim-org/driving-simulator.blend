@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz39_40_south_tram",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_39_40_south_tram/exports/bz_mz39_40_south_tram.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz39_40_south_tram.glb",
+  "size_mib": 1.9995,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    451.09,
+    625.07,
+    6.95,
+    313.06
+  ],
+  "strict_bbox_clip_ok": true,
+  "forbidden_hits": [],
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "collision_boxes": 7,
+  "collision_road_hits": 0,
+  "collision_oob": 0,
+  "mask_count": 4,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 3,
+    "normal_mats": 13,
+    "baked_trees": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "K1_TramEast_A",
+      "max_curv_fine": 0.0043,
+      "max_curv_1m": 0.00088,
+      "max_step_1m": 0.0063,
+      "min_gap_vs_fsb_kerb_m": 0.0883,
+      "max_gap_vs_fsb_kerb_m": 0.1648,
+      "max_curb_h_m": 0.1357,
+      "curb_top_above_road_max_m": 0.1357,
+      "curb_top_max_y_m": 211.11
+    },
+    {
+      "name": "K2_TramEast_B",
+      "max_curv_fine": 0.00857,
+      "max_curv_1m": 0.00209,
+      "max_step_1m": 0.0154,
+      "min_gap_vs_fsb_kerb_m": 0.0448,
+      "max_gap_vs_fsb_kerb_m": 0.1507,
+      "max_curb_h_m": 0.1575,
+      "curb_top_above_road_max_m": 0.1575,
+      "curb_top_max_y_m": 210.833
+    },
+    {
+      "name": "K3a_THA_North",
+      "max_curv_fine": 0.0118,
+      "max_curv_1m": 0.00328,
+      "max_step_1m": 0.0199,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.149,
+      "max_curb_h_m": 0.2825,
+      "curb_top_above_road_max_m": 0.2825,
+      "curb_top_max_y_m": 213.666
+    },
+    {
+      "name": "K3b_THA_South",
+      "max_curv_fine": 0.00093,
+      "max_curv_1m": 0.00023,
+      "max_step_1m": 0.0059,
+      "min_gap_vs_fsb_kerb_m": 0.0261,
+      "max_gap_vs_fsb_kerb_m": 0.0846,
+      "max_curb_h_m": 0.3088,
+      "curb_top_above_road_max_m": 0.3088,
+      "curb_top_max_y_m": 213.293
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 1.9995,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00328,
+    "max_parking_above_fsb_m": 0.022,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 22.62,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz39_40_south_tram",
+  "registered_tree_ids": [
+    "mz39_40_tree_01_linden",
+    "mz39_40_tree_02_broadleaf",
+    "mz39_40_tree_03_linden",
+    "mz39_40_tree_04_birch",
+    "mz39_40_tree_05_linden",
+    "mz39_40_tree_06_broadleaf"
+  ],
+  "anchor_xz": [
+    555.0,
+    150.0
+  ],
+  "anchor_y": 214.08
+}

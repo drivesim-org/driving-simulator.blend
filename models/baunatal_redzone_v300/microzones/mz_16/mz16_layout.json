@@ -1,0 +1,940 @@
+{
+  "bbox": [
+    645.0,
+    900.0,
+    -805.0,
+    -640.0
+  ],
+  "anchor_xz": [
+    777.5,
+    -721.7
+  ],
+  "curb_chains": [
+    {
+      "name": "K1_north_winding",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 27.8,
+      "pts_xz": [
+        [
+          753.92,
+          -772.79
+        ],
+        [
+          751.86,
+          -773.56
+        ],
+        [
+          747.46,
+          -773.75
+        ],
+        [
+          737.34,
+          -772.01
+        ],
+        [
+          734.13,
+          -770.27
+        ],
+        [
+          729.18,
+          -764.87
+        ]
+      ]
+    },
+    {
+      "name": "K2_central_lane",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 30.2,
+      "pts_xz": [
+        [
+          742.92,
+          -706.79
+        ],
+        [
+          739.38,
+          -707.74
+        ],
+        [
+          717.97,
+          -707.81
+        ],
+        [
+          712.93,
+          -708.79
+        ]
+      ]
+    },
+    {
+      "name": "K3_east_slope",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 25.3,
+      "pts_xz": [
+        [
+          671.11,
+          -764.81
+        ],
+        [
+          668.48,
+          -763.38
+        ],
+        [
+          662.16,
+          -758.24
+        ],
+        [
+          648.0,
+          -757.78
+        ]
+      ]
+    },
+    {
+      "name": "K4_east_main",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 18.3,
+      "pts_xz": [
+        [
+          752.21,
+          -702.07
+        ],
+        [
+          752.89,
+          -699.97
+        ],
+        [
+          753.21,
+          -695.58
+        ],
+        [
+          751.7,
+          -686.18
+        ],
+        [
+          752.21,
+          -684.07
+        ]
+      ]
+    },
+    {
+      "name": "K5_north_east_link",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 17.0,
+      "pts_xz": [
+        [
+          723.21,
+          -657.93
+        ],
+        [
+          718.8,
+          -641.52
+        ]
+      ]
+    },
+    {
+      "name": "K6_south_connector",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 15.4,
+      "pts_xz": [
+        [
+          860.21,
+          -683.95
+        ],
+        [
+          859.31,
+          -680.38
+        ],
+        [
+          859.12,
+          -674.5
+        ],
+        [
+          857.67,
+          -668.82
+        ]
+      ]
+    },
+    {
+      "name": "K7_central_link",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 16.2,
+      "pts_xz": [
+        [
+          745.06,
+          -713.21
+        ],
+        [
+          743.49,
+          -714.65
+        ],
+        [
+          732.42,
+          -714.95
+        ],
+        [
+          729.55,
+          -715.65
+        ]
+      ]
+    },
+    {
+      "name": "K8_ne_diagonal",
+      "side": -1,
+      "foot_w": 1.45,
+      "curb_w": 0.18,
+      "curb_h": 0.13,
+      "length_m": 12.6,
+      "pts_xz": [
+        [
+          740.86,
+          -729.44
+        ],
+        [
+          738.22,
+          -730.0
+        ],
+        [
+          728.97,
+          -726.42
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "name": "mz16_nordterrace_wohnhaus",
+      "x0": 668.0,
+      "x1": 680.0,
+      "z0": -760.5,
+      "z1": -752.5,
+      "floors": 2,
+      "floor_h": 2.9,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "W",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 5.6,
+        "chim": [
+          673.4,
+          -756.4
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 2.02
+    },
+    {
+      "name": "mz16_nordmid_wohnhaus",
+      "x0": 744.0,
+      "x1": 754.0,
+      "z0": -750.0,
+      "z1": -742.5,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "hip",
+      "roof_mat": "roof_slate_de",
+      "wall_mat": "plaster_warm_de",
+      "front_face": "W",
+      "features": {
+        "bays_up": 2,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 4.6,
+        "chim": [
+          749.2,
+          -746.2
+        ],
+        "balcony": false,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 1.87
+    },
+    {
+      "name": "mz16_ne_villa",
+      "x0": 797.5,
+      "x1": 809.0,
+      "z0": -746.0,
+      "z1": -740.0,
+      "floors": 2,
+      "floor_h": 2.95,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "brick_red_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 3.2,
+        "chim": [
+          803.0,
+          -743.0
+        ],
+        "balcony": false,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 0.87
+    },
+    {
+      "name": "mz16_upper_villa",
+      "x0": 812.0,
+      "x1": 825.0,
+      "z0": -723.5,
+      "z1": -715.5,
+      "floors": 2,
+      "floor_h": 2.95,
+      "roof": "hip",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "S",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 8.8,
+        "chim": [
+          818.4,
+          -719.4
+        ],
+        "balcony": true,
+        "gutter": [
+          "W",
+          "E"
+        ]
+      },
+      "y_spread": 3.14
+    },
+    {
+      "name": "mz16_central_courtyard_house",
+      "x0": 763.0,
+      "x1": 778.0,
+      "z0": -704.0,
+      "z1": -694.0,
+      "floors": 2,
+      "floor_h": 2.9,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "W",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 3,
+        "door_u": 6.8,
+        "chim": [
+          770.2,
+          -699.0
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 1.58
+    },
+    {
+      "name": "mz16_central_mid_row",
+      "x0": 757.0,
+      "x1": 770.0,
+      "z0": -693.0,
+      "z1": -683.0,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "gable",
+      "roof_mat": "roof_slate_de",
+      "wall_mat": "brick_sand_de",
+      "front_face": "W",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 6.2,
+        "chim": [
+          763.4,
+          -688.0
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 0.88
+    },
+    {
+      "name": "mz16_east_high_house",
+      "x0": 864.0,
+      "x1": 877.0,
+      "z0": -704.0,
+      "z1": -694.5,
+      "floors": 2,
+      "floor_h": 2.95,
+      "roof": "hip",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_warm_de",
+      "front_face": "W",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 5.8,
+        "chim": [
+          870.4,
+          -699.2
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 1.84
+    },
+    {
+      "name": "mz16_east_garden_row",
+      "x0": 836.5,
+      "x1": 850.0,
+      "z0": -678.5,
+      "z1": -668.5,
+      "floors": 2,
+      "floor_h": 2.9,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_grey_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 3,
+        "door_u": 6.4,
+        "chim": [
+          843.2,
+          -673.5
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 2.66
+    },
+    {
+      "name": "mz16_east_south_row",
+      "x0": 869.0,
+      "x1": 882.0,
+      "z0": -668.5,
+      "z1": -659.5,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "gable",
+      "roof_mat": "roof_slate_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "S",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 7.4,
+        "chim": [
+          875.4,
+          -664.0
+        ],
+        "balcony": false,
+        "gutter": [
+          "W",
+          "E"
+        ]
+      },
+      "y_spread": 2.41
+    },
+    {
+      "name": "mz16_east_far_south",
+      "x0": 884.5,
+      "x1": 896.5,
+      "z0": -668.0,
+      "z1": -659.5,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "hip",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "brick_red_de",
+      "front_face": "S",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 3.2,
+        "chim": [
+          890.5,
+          -663.7
+        ],
+        "balcony": false,
+        "gutter": [
+          "W",
+          "E"
+        ]
+      },
+      "y_spread": 1.92
+    },
+    {
+      "name": "mz16_south_central_A",
+      "x0": 757.0,
+      "x1": 770.0,
+      "z0": -651.5,
+      "z1": -643.5,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 4.4,
+        "chim": [
+          763.4,
+          -647.5
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 0.38
+    },
+    {
+      "name": "mz16_south_central_B",
+      "x0": 757.0,
+      "x1": 769.0,
+      "z0": -663.5,
+      "z1": -654.5,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "gable",
+      "roof_mat": "roof_slate_de",
+      "wall_mat": "plaster_warm_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 4.8,
+        "chim": [
+          763.0,
+          -659.0
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 0.91
+    },
+    {
+      "name": "mz16_west_south_A",
+      "x0": 656.0,
+      "x1": 669.0,
+      "z0": -722.0,
+      "z1": -714.5,
+      "floors": 2,
+      "floor_h": 2.9,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 4.0,
+        "chim": [
+          662.4,
+          -718.2
+        ],
+        "balcony": true,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 3.22
+    },
+    {
+      "name": "mz16_west_south_B",
+      "x0": 682.0,
+      "x1": 695.0,
+      "z0": -718.5,
+      "z1": -710.0,
+      "floors": 2,
+      "floor_h": 2.9,
+      "roof": "hip",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "brick_sand_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 4.4,
+        "chim": [
+          688.4,
+          -714.2
+        ],
+        "balcony": false,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 2.85
+    },
+    {
+      "name": "mz16_west_south_C",
+      "x0": 727.0,
+      "x1": 741.0,
+      "z0": -706.5,
+      "z1": -697.5,
+      "floors": 2,
+      "floor_h": 2.9,
+      "roof": "gable",
+      "roof_mat": "roof_clay_de",
+      "wall_mat": "plaster_warm_de",
+      "front_face": "N",
+      "features": {
+        "bays_up": 4,
+        "bays_gnd": 3,
+        "side_bays": 2,
+        "door_u": 10.6,
+        "chim": [
+          734.0,
+          -702.0
+        ],
+        "balcony": true,
+        "gutter": [
+          "W",
+          "E"
+        ]
+      },
+      "y_spread": 1.48
+    },
+    {
+      "name": "mz16_west_south_D",
+      "x0": 696.0,
+      "x1": 709.0,
+      "z0": -677.5,
+      "z1": -668.5,
+      "floors": 2,
+      "floor_h": 2.85,
+      "roof": "gable",
+      "roof_mat": "roof_slate_de",
+      "wall_mat": "plaster_cream_de",
+      "front_face": "E",
+      "features": {
+        "bays_up": 3,
+        "bays_gnd": 2,
+        "side_bays": 2,
+        "door_u": 4.6,
+        "chim": [
+          702.4,
+          -673.0
+        ],
+        "balcony": false,
+        "gutter": [
+          "N",
+          "S"
+        ]
+      },
+      "y_spread": 0.87
+    },
+    {
+      "name": "mz16_garage_nordwest",
+      "x0": 708.0,
+      "x1": 714.5,
+      "z0": -784.5,
+      "z1": -780.5,
+      "floors": 1,
+      "floor_h": 2.35,
+      "roof": "flat",
+      "roof_mat": "roof_metal_de",
+      "wall_mat": "plaster_grey_de",
+      "front_face": "S",
+      "features": {
+        "door_u": 3.25
+      },
+      "y_spread": 0.5
+    },
+    {
+      "name": "mz16_garage_central",
+      "x0": 784.0,
+      "x1": 791.0,
+      "z0": -734.0,
+      "z1": -730.0,
+      "floors": 1,
+      "floor_h": 2.35,
+      "roof": "flat",
+      "roof_mat": "roof_metal_de",
+      "wall_mat": "brick_sand_de",
+      "front_face": "W",
+      "features": {
+        "door_u": 2.0
+      },
+      "y_spread": 0.62
+    },
+    {
+      "name": "mz16_garage_east",
+      "x0": 888.0,
+      "x1": 895.0,
+      "z0": -694.0,
+      "z1": -689.5,
+      "floors": 1,
+      "floor_h": 2.35,
+      "roof": "flat",
+      "roof_mat": "roof_metal_de",
+      "wall_mat": "plaster_grey_de",
+      "front_face": "E",
+      "features": {
+        "door_u": 2.25
+      },
+      "y_spread": 0.5
+    },
+    {
+      "name": "mz16_garage_south",
+      "x0": 732.0,
+      "x1": 738.0,
+      "z0": -675.5,
+      "z1": -671.5,
+      "floors": 1,
+      "floor_h": 2.35,
+      "roof": "flat",
+      "roof_mat": "roof_metal_de",
+      "wall_mat": "brick_sand_de",
+      "front_face": "S",
+      "features": {
+        "door_u": 3.0
+      },
+      "y_spread": 0.24
+    }
+  ],
+  "lamps": [
+    [
+      706.0,
+      -770.0
+    ],
+    [
+      780.0,
+      -764.0
+    ],
+    [
+      730.0,
+      -746.0
+    ],
+    [
+      834.0,
+      -742.0
+    ],
+    [
+      806.0,
+      -710.0
+    ],
+    [
+      746.0,
+      -690.0
+    ],
+    [
+      836.0,
+      -700.0
+    ],
+    [
+      720.0,
+      -692.0
+    ],
+    [
+      766.0,
+      -670.0
+    ],
+    [
+      814.0,
+      -666.0
+    ],
+    [
+      872.0,
+      -656.0
+    ],
+    [
+      656.0,
+      -696.0
+    ],
+    [
+      680.0,
+      -648.0
+    ]
+  ],
+  "signs": [
+    [
+      706.0,
+      -778.0,
+      170.0,
+      "Z274-30"
+    ],
+    [
+      728.0,
+      -762.0,
+      250.0,
+      "Z205"
+    ],
+    [
+      758.0,
+      -736.0,
+      95.0,
+      "Z274-30"
+    ],
+    [
+      734.0,
+      -736.0,
+      270.0,
+      "Z101"
+    ],
+    [
+      700.0,
+      -734.0,
+      180.0,
+      "Z274-30"
+    ],
+    [
+      868.0,
+      -724.0,
+      85.0,
+      "Z274-30"
+    ]
+  ],
+  "trees": [
+    {
+      "id": "mz16_tree_01_linden",
+      "x": 786.0,
+      "z": -688.0,
+      "species": "linden",
+      "scale": 0.78,
+      "yawDeg": 25.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_02_broadleaf",
+      "x": 822.0,
+      "z": -702.0,
+      "species": "broadleaf",
+      "scale": 0.74,
+      "yawDeg": 130.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_03_linden",
+      "x": 852.0,
+      "z": -692.0,
+      "species": "linden",
+      "scale": 0.76,
+      "yawDeg": 240.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_04_broadleaf",
+      "x": 806.0,
+      "z": -748.0,
+      "species": "broadleaf",
+      "scale": 0.76,
+      "yawDeg": 295.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_05_linden",
+      "x": 832.0,
+      "z": -662.0,
+      "species": "linden",
+      "scale": 0.74,
+      "yawDeg": 210.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_06_linden",
+      "x": 732.0,
+      "z": -765.0,
+      "species": "linden",
+      "scale": 0.74,
+      "yawDeg": 65.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_07_oak",
+      "x": 707.0,
+      "z": -767.0,
+      "species": "oak",
+      "scale": 0.72,
+      "yawDeg": 185.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_08_conifer",
+      "x": 664.0,
+      "z": -690.0,
+      "species": "conifer",
+      "scale": 0.68,
+      "yawDeg": 155.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_09_birch",
+      "x": 701.0,
+      "z": -652.0,
+      "species": "birch",
+      "scale": 0.7,
+      "yawDeg": 40.0,
+      "yOffset": -0.06
+    },
+    {
+      "id": "mz16_tree_10_broadleaf",
+      "x": 774.0,
+      "z": -651.0,
+      "species": "broadleaf",
+      "scale": 0.72,
+      "yawDeg": 275.0,
+      "yOffset": -0.06
+    }
+  ]
+}

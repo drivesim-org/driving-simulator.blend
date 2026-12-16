@@ -1,0 +1,171 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz22_birkenallee_west",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_22/exports/bz_mz22_birkenallee_west.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz22_birkenallee_west.glb",
+  "size_mib": 2.3961,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    969.93,
+    1074.22,
+    -284.65,
+    -169.71
+  ],
+  "strict_bbox_clip_ok": true,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "forbidden_point_hits": 0,
+  "mask_count": 10,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 3,
+    "normal_mats": 15,
+    "baked_trees": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "chain34_a",
+      "length_m": 45.25,
+      "max_curv_fine": 0.00227,
+      "max_curv_1m": 0.00209,
+      "max_step_1m": 0.0149,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0632
+    },
+    {
+      "name": "chain50_a",
+      "length_m": 25.14,
+      "max_curv_fine": 0.00251,
+      "max_curv_1m": 0.00229,
+      "max_step_1m": 0.0149,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0749
+    },
+    {
+      "name": "chain50_b",
+      "length_m": 24.2,
+      "max_curv_fine": 0.00237,
+      "max_curv_1m": 0.00296,
+      "max_step_1m": 0.0157,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0635
+    },
+    {
+      "name": "chain34_b",
+      "length_m": 22.2,
+      "max_curv_fine": 0.00211,
+      "max_curv_1m": 0.00195,
+      "max_step_1m": 0.0124,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0675
+    },
+    {
+      "name": "chain34_c",
+      "length_m": 21.88,
+      "max_curv_fine": 0.00217,
+      "max_curv_1m": 0.00207,
+      "max_step_1m": 0.0136,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0721
+    },
+    {
+      "name": "chain50_c",
+      "length_m": 21.66,
+      "max_curv_fine": 0.00252,
+      "max_curv_1m": 0.0023,
+      "max_step_1m": 0.0151,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0717
+    },
+    {
+      "name": "chain12",
+      "length_m": 16.95,
+      "max_curv_fine": 0.00363,
+      "max_curv_1m": 0.00346,
+      "max_step_1m": 0.022,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.1575
+    },
+    {
+      "name": "chain17",
+      "length_m": 15.96,
+      "max_curv_fine": 0.00262,
+      "max_curv_1m": 0.00248,
+      "max_step_1m": 0.0178,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.074
+    },
+    {
+      "name": "chain50_d",
+      "length_m": 13.82,
+      "max_curv_fine": 0.00226,
+      "max_curv_1m": 0.00209,
+      "max_step_1m": 0.0143,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0732
+    },
+    {
+      "name": "chain28_a",
+      "length_m": 13.6,
+      "max_curv_fine": 0.00198,
+      "max_curv_1m": 0.00184,
+      "max_step_1m": 0.0122,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0693
+    },
+    {
+      "name": "chain15",
+      "length_m": 9.25,
+      "max_curv_fine": 0.00359,
+      "max_curv_1m": 0.0038,
+      "max_step_1m": 0.026,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.1619
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.3961,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00363,
+    "max_parking_above_fsb_m": 0.036,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 13.93,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz22_birkenallee_west",
+  "registered_tree_ids": [
+    "mz22_tree_01_linden",
+    "mz22_tree_02_linden",
+    "mz22_tree_03_oak",
+    "mz22_tree_04_birch",
+    "mz22_tree_05_linden",
+    "mz22_tree_06_oak",
+    "mz22_tree_07_linden",
+    "mz22_tree_08_linden",
+    "mz22_tree_09_linden",
+    "mz22_tree_10_linden"
+  ]
+}

@@ -1,0 +1,2124 @@
+{
+ "streets": [
+  {
+   "id": "wf_st_fea_mid",
+   "kind": "street_plaque",
+   "street_name": "Friedrich-Ebert-Allee",
+   "junction_xy": [
+    393.3,
+    -303.1
+   ],
+   "x": 391.371,
+   "z": -308.782,
+   "r_from_junc": 6.0,
+   "fx": 0.32144,
+   "fz": 0.94693,
+   "tx": -0.94693,
+   "tz": 0.32144,
+   "yaw_from_north_deg": 161.25,
+   "ky": 213.9588,
+   "gy": 213.9588,
+   "mats": [
+    10
+   ],
+   "d_furn": 11.0
+  },
+  {
+   "id": "wf_st_fea_stadt",
+   "kind": "street_plaque",
+   "street_name": "Friedrich-Ebert-Allee",
+   "junction_xy": [
+    717.7,
+    -265.1
+   ],
+   "x": 714.527,
+   "z": -267.535,
+   "r_from_junc": 4.0,
+   "fx": 0.79335,
+   "fz": 0.60876,
+   "tx": -0.60876,
+   "tz": 0.79335,
+   "yaw_from_north_deg": 127.5,
+   "ky": 210.7959,
+   "gy": 210.7959,
+   "mats": [
+    7
+   ],
+   "d_furn": 33.24
+  },
+  {
+   "id": "wf_st_fea_europa",
+   "kind": "street_plaque",
+   "street_name": "Friedrich-Ebert-Allee",
+   "junction_xy": [
+    830.8,
+    -353.4
+   ],
+   "x": 833.844,
+   "z": -349.433,
+   "r_from_junc": 5.0,
+   "fx": -0.60876,
+   "fz": -0.79335,
+   "tx": 0.79335,
+   "tz": -0.60876,
+   "yaw_from_north_deg": -37.5,
+   "ky": 209.6613,
+   "gy": 209.6613,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.51
+  },
+  {
+   "id": "wf_st_tha_west",
+   "kind": "street_plaque",
+   "street_name": "Theodor-Heuss-Allee",
+   "junction_xy": [
+    655.7,
+    193.1
+   ],
+   "x": 649.88,
+   "z": 196.989,
+   "r_from_junc": 7.0,
+   "fx": 0.83147,
+   "fz": -0.55557,
+   "tx": 0.55557,
+   "tz": 0.83147,
+   "yaw_from_north_deg": 56.25,
+   "ky": 212.4413,
+   "gy": 212.4413,
+   "mats": [
+    9
+   ],
+   "d_furn": 42.88
+  },
+  {
+   "id": "wf_st_tha_curve",
+   "kind": "street_plaque",
+   "street_name": "Theodor-Heuss-Allee",
+   "junction_xy": [
+    603.4,
+    215.1
+   ],
+   "x": 606.444,
+   "z": 219.067,
+   "r_from_junc": 5.0,
+   "fx": -0.60876,
+   "fz": -0.79335,
+   "tx": 0.79335,
+   "tz": -0.60876,
+   "yaw_from_north_deg": -37.5,
+   "ky": 213.3444,
+   "gy": 213.3444,
+   "mats": [
+    10
+   ],
+   "d_furn": 8.27
+  },
+  {
+   "id": "wf_st_tha_sw",
+   "kind": "street_plaque",
+   "street_name": "Theodor-Heuss-Allee",
+   "junction_xy": [
+    595.3,
+    223.6
+   ],
+   "x": 592.118,
+   "z": 220.418,
+   "r_from_junc": 4.5,
+   "fx": 0.70711,
+   "fz": 0.70711,
+   "tx": -0.70711,
+   "tz": 0.70711,
+   "yaw_from_north_deg": 135.0,
+   "ky": 213.5615,
+   "gy": 213.5615,
+   "mats": [
+    9
+   ],
+   "d_furn": 7.34
+  },
+  {
+   "id": "wf_st_alt_aqua",
+   "kind": "street_plaque",
+   "street_name": "Altenritter Stra\u00dfe",
+   "junction_xy": [
+    614.4,
+    -711.0
+   ],
+   "x": 614.727,
+   "z": -715.989,
+   "r_from_junc": 5.0,
+   "fx": -0.0654,
+   "fz": 0.99786,
+   "tx": -0.99786,
+   "tz": -0.0654,
+   "yaw_from_north_deg": -176.25,
+   "ky": 210.0233,
+   "gy": 210.0233,
+   "mats": [
+    9
+   ],
+   "d_furn": 10.8
+  },
+  {
+   "id": "wf_st_alt_park",
+   "kind": "street_plaque",
+   "street_name": "Altenritter Stra\u00dfe",
+   "junction_xy": [
+    747.0,
+    -679.5
+   ],
+   "x": 746.347,
+   "z": -674.543,
+   "r_from_junc": 5.0,
+   "fx": 0.13053,
+   "fz": -0.99144,
+   "tx": 0.99144,
+   "tz": 0.13053,
+   "yaw_from_north_deg": 7.5,
+   "ky": 208.88,
+   "gy": 208.88,
+   "mats": [
+    9
+   ],
+   "d_furn": 11.58
+  },
+  {
+   "id": "wf_st_alt_rathaus",
+   "kind": "street_plaque",
+   "street_name": "Altenritter Stra\u00dfe",
+   "junction_xy": [
+    886.7,
+    -648.0
+   ],
+   "x": 886.308,
+   "z": -653.987,
+   "r_from_junc": 6.0,
+   "fx": 0.0654,
+   "fz": 0.99786,
+   "tx": -0.99786,
+   "tz": 0.0654,
+   "yaw_from_north_deg": 176.25,
+   "ky": 208.5842,
+   "gy": 208.5842,
+   "mats": [
+    9
+   ],
+   "d_furn": 10.95
+  },
+  {
+   "id": "wf_st_alt_west",
+   "kind": "street_plaque",
+   "street_name": "Altenritter Stra\u00dfe",
+   "junction_xy": [
+    497.1,
+    -738.8
+   ],
+   "x": 496.708,
+   "z": -744.787,
+   "r_from_junc": 6.0,
+   "fx": 0.0654,
+   "fz": 0.99786,
+   "tx": -0.99786,
+   "tz": 0.0654,
+   "yaw_from_north_deg": 176.25,
+   "ky": 211.6422,
+   "gy": 211.6422,
+   "mats": [
+    9
+   ],
+   "d_furn": 18.58
+  },
+  {
+   "id": "wf_st_alt_baun_ne",
+   "kind": "street_plaque",
+   "street_name": "Altenritter Stra\u00dfe",
+   "junction_xy": [
+    1180.0,
+    -578.2
+   ],
+   "x": 1176.818,
+   "z": -575.018,
+   "r_from_junc": 4.5,
+   "fx": 0.70711,
+   "fz": -0.70711,
+   "tx": 0.70711,
+   "tz": 0.70711,
+   "yaw_from_north_deg": 45.0,
+   "ky": 204.4836,
+   "gy": 204.4836,
+   "mats": [
+    9
+   ],
+   "d_furn": 4.96
+  },
+  {
+   "id": "wf_st_kirch_round",
+   "kind": "street_plaque",
+   "street_name": "Kirchbaunaer Stra\u00dfe",
+   "junction_xy": [
+    1076.0,
+    -331.5
+   ],
+   "x": 1073.75,
+   "z": -335.397,
+   "r_from_junc": 4.5,
+   "fx": 0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": 0.5,
+   "yaw_from_north_deg": 150.0,
+   "ky": 204.7592,
+   "gy": 204.7592,
+   "mats": [
+    9
+   ],
+   "d_furn": 8.98
+  },
+  {
+   "id": "wf_st_kirch_mozart",
+   "kind": "street_plaque",
+   "street_name": "Kirchbaunaer Stra\u00dfe",
+   "junction_xy": [
+    1049.6,
+    140.9
+   ],
+   "x": 1052.6,
+   "z": 135.704,
+   "r_from_junc": 6.0,
+   "fx": -0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": -0.5,
+   "yaw_from_north_deg": -150.0,
+   "ky": 201.5376,
+   "gy": 201.5376,
+   "mats": [
+    10
+   ],
+   "d_furn": 8.79
+  },
+  {
+   "id": "wf_st_kirch_markt",
+   "kind": "street_plaque",
+   "street_name": "Kirchbaunaer Stra\u00dfe",
+   "junction_xy": [
+    998.1,
+    -149.9
+   ],
+   "x": 1002.267,
+   "z": -143.664,
+   "r_from_junc": 7.5,
+   "fx": -0.55557,
+   "fz": -0.83147,
+   "tx": 0.83147,
+   "tz": -0.55557,
+   "yaw_from_north_deg": -33.75,
+   "ky": 202.6763,
+   "gy": 202.6763,
+   "mats": [
+    10
+   ],
+   "d_furn": 11.17
+  },
+  {
+   "id": "wf_st_kirch_mitte",
+   "kind": "street_plaque",
+   "street_name": "Kirchbaunaer Stra\u00dfe",
+   "junction_xy": [
+    990.7,
+    -47.0
+   ],
+   "x": 995.7,
+   "z": -47.0,
+   "r_from_junc": 5.0,
+   "fx": -1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": -1.0,
+   "yaw_from_north_deg": -90.0,
+   "ky": 202.9888,
+   "gy": 202.9888,
+   "mats": [
+    10
+   ],
+   "d_furn": 3.49
+  },
+  {
+   "id": "wf_st_nordhoff_ne",
+   "kind": "street_plaque",
+   "street_name": "Heinrich-Nordhoff-Stra\u00dfe",
+   "junction_xy": [
+    1241.5,
+    -586.2
+   ],
+   "x": 1242.671,
+   "z": -580.315,
+   "r_from_junc": 6.0,
+   "fx": -0.19509,
+   "fz": -0.98079,
+   "tx": 0.98079,
+   "tz": -0.19509,
+   "yaw_from_north_deg": -11.25,
+   "ky": 204.537,
+   "gy": 204.537,
+   "mats": [
+    9
+   ],
+   "d_furn": 11.06
+  },
+  {
+   "id": "wf_st_nordhoff_mid",
+   "kind": "street_plaque",
+   "street_name": "Heinrich-Nordhoff-Stra\u00dfe",
+   "junction_xy": [
+    1136.9,
+    -451.7
+   ],
+   "x": 1137.683,
+   "z": -445.751,
+   "r_from_junc": 6.0,
+   "fx": -0.13053,
+   "fz": -0.99144,
+   "tx": 0.99144,
+   "tz": -0.13053,
+   "yaw_from_north_deg": -7.5,
+   "ky": 204.9213,
+   "gy": 204.9213,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.97
+  },
+  {
+   "id": "wf_st_nordhoff_sw",
+   "kind": "street_plaque",
+   "street_name": "Heinrich-Nordhoff-Stra\u00dfe",
+   "junction_xy": [
+    1043.8,
+    -350.3
+   ],
+   "x": 1043.02,
+   "z": -346.377,
+   "r_from_junc": 4.0,
+   "fx": 0.19509,
+   "fz": -0.98079,
+   "tx": 0.98079,
+   "tz": 0.19509,
+   "yaw_from_north_deg": 11.25,
+   "ky": 205.2212,
+   "gy": 205.2212,
+   "mats": [
+    10
+   ],
+   "d_furn": 2.63
+  },
+  {
+   "id": "wf_st_rd_nord",
+   "kind": "street_plaque",
+   "street_name": "Rudolf-Diesel-Stra\u00dfe",
+   "junction_xy": [
+    556.4,
+    59.0
+   ],
+   "x": 562.4,
+   "z": 59.0,
+   "r_from_junc": 6.0,
+   "fx": -1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": -1.0,
+   "yaw_from_north_deg": -90.0,
+   "ky": 212.7404,
+   "gy": 212.7404,
+   "mats": [
+    7
+   ],
+   "d_furn": 11.61
+  },
+  {
+   "id": "wf_st_rd_mid",
+   "kind": "street_plaque",
+   "street_name": "Rudolf-Diesel-Stra\u00dfe",
+   "junction_xy": [
+    558.9,
+    -170.3
+   ],
+   "x": 557.347,
+   "z": -164.504,
+   "r_from_junc": 6.0,
+   "fx": 0.25882,
+   "fz": -0.96593,
+   "tx": 0.96593,
+   "tz": 0.25882,
+   "yaw_from_north_deg": 15.0,
+   "ky": 210.8345,
+   "gy": 210.8345,
+   "mats": [
+    2
+   ],
+   "d_furn": 21.05
+  },
+  {
+   "id": "wf_st_rd_south",
+   "kind": "street_plaque",
+   "street_name": "Rudolf-Diesel-Stra\u00dfe",
+   "junction_xy": [
+    525.7,
+    -310.5
+   ],
+   "x": 527.996,
+   "z": -316.043,
+   "r_from_junc": 6.0,
+   "fx": -0.38268,
+   "fz": 0.92388,
+   "tx": -0.92388,
+   "tz": -0.38268,
+   "yaw_from_north_deg": -157.5,
+   "ky": 213.0108,
+   "gy": 213.0108,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.18
+  },
+  {
+   "id": "wf_st_rd_tha",
+   "kind": "street_plaque",
+   "street_name": "Rudolf-Diesel-Stra\u00dfe",
+   "junction_xy": [
+    569.0,
+    135.3
+   ],
+   "x": 565.43,
+   "z": 132.561,
+   "r_from_junc": 4.5,
+   "fx": 0.79335,
+   "fz": 0.60876,
+   "tx": -0.60876,
+   "tz": 0.79335,
+   "yaw_from_north_deg": 127.5,
+   "ky": 214.2069,
+   "gy": 214.2069,
+   "mats": [
+    2
+   ],
+   "d_furn": 5.1
+  },
+  {
+   "id": "wf_st_birken_ne",
+   "kind": "street_plaque",
+   "street_name": "Birkenallee",
+   "junction_xy": [
+    1153.6,
+    -674.5
+   ],
+   "x": 1151.85,
+   "z": -677.531,
+   "r_from_junc": 3.5,
+   "fx": 0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": 0.5,
+   "yaw_from_north_deg": 150.0,
+   "ky": 207.9142,
+   "gy": 207.9142,
+   "mats": [
+    7
+   ],
+   "d_furn": 27.46
+  },
+  {
+   "id": "wf_st_birken_w",
+   "kind": "street_plaque",
+   "street_name": "Birkenallee",
+   "junction_xy": [
+    1121.2,
+    -694.7
+   ],
+   "x": 1124.633,
+   "z": -694.017,
+   "r_from_junc": 3.5,
+   "fx": -0.98079,
+   "fz": -0.19509,
+   "tx": 0.19509,
+   "tz": -0.98079,
+   "yaw_from_north_deg": -78.75,
+   "ky": 210.7575,
+   "gy": 210.7575,
+   "mats": [
+    7
+   ],
+   "d_furn": 18.21
+  },
+  {
+   "id": "wf_st_ulmen_mid",
+   "kind": "street_plaque",
+   "street_name": "Ulmenstra\u00dfe",
+   "junction_xy": [
+    1172.8,
+    -626.0
+   ],
+   "x": 1176.3,
+   "z": -626.0,
+   "r_from_junc": 3.5,
+   "fx": -1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": -1.0,
+   "yaw_from_north_deg": -90.0,
+   "ky": 205.1072,
+   "gy": 205.1072,
+   "mats": [
+    7
+   ],
+   "d_furn": 14.41
+  },
+  {
+   "id": "wf_st_ulmen_n",
+   "kind": "street_plaque",
+   "street_name": "Ulmenstra\u00dfe",
+   "junction_xy": [
+    1186.7,
+    -584.1
+   ],
+   "x": 1187.968,
+   "z": -590.475,
+   "r_from_junc": 6.5,
+   "fx": -0.19509,
+   "fz": 0.98079,
+   "tx": -0.98079,
+   "tz": -0.19509,
+   "yaw_from_north_deg": -168.75,
+   "ky": 204.6048,
+   "gy": 204.6048,
+   "mats": [
+    9
+   ],
+   "d_furn": 6.13
+  },
+  {
+   "id": "wf_st_mozart_tha",
+   "kind": "street_plaque",
+   "street_name": "Mozartstra\u00dfe",
+   "junction_xy": [
+    891.0,
+    170.2
+   ],
+   "x": 893.2,
+   "z": 178.41,
+   "r_from_junc": 8.5,
+   "fx": -0.25882,
+   "fz": -0.96593,
+   "tx": 0.96593,
+   "tz": -0.25882,
+   "yaw_from_north_deg": -15.0,
+   "ky": 206.4976,
+   "gy": 206.4976,
+   "mats": [
+    10
+   ],
+   "d_furn": 14.06
+  },
+  {
+   "id": "wf_st_mozart_mid",
+   "kind": "street_plaque",
+   "street_name": "Mozartstra\u00dfe",
+   "junction_xy": [
+    998.8,
+    184.9
+   ],
+   "x": 998.02,
+   "z": 180.977,
+   "r_from_junc": 4.0,
+   "fx": 0.19509,
+   "fz": 0.98079,
+   "tx": -0.98079,
+   "tz": 0.19509,
+   "yaw_from_north_deg": 168.75,
+   "ky": 203.4892,
+   "gy": 203.4892,
+   "mats": [
+    7
+   ],
+   "d_furn": 38.48
+  },
+  {
+   "id": "wf_st_mozart_e",
+   "kind": "street_plaque",
+   "street_name": "Mozartstra\u00dfe",
+   "junction_xy": [
+    1003.9,
+    154.9
+   ],
+   "x": 1001.15,
+   "z": 150.137,
+   "r_from_junc": 5.5,
+   "fx": 0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": 0.5,
+   "yaw_from_north_deg": 150.0,
+   "ky": 203.2257,
+   "gy": 203.2257,
+   "mats": [
+    9
+   ],
+   "d_furn": 36.68
+  },
+  {
+   "id": "wf_st_mozart_s",
+   "kind": "street_plaque",
+   "street_name": "Mozartstra\u00dfe",
+   "junction_xy": [
+    1070.1,
+    256.4
+   ],
+   "x": 1061.44,
+   "z": 251.4,
+   "r_from_junc": 10.0,
+   "fx": 0.86603,
+   "fz": 0.5,
+   "tx": -0.5,
+   "tz": 0.86603,
+   "yaw_from_north_deg": 120.0,
+   "ky": 200.2823,
+   "gy": 200.2823,
+   "mats": [
+    9
+   ],
+   "d_furn": 46.54
+  },
+  {
+   "id": "wf_st_cb_rd",
+   "kind": "street_plaque",
+   "street_name": "Carl-Bantzer-Stra\u00dfe",
+   "junction_xy": [
+    561.9,
+    104.5
+   ],
+   "x": 557.943,
+   "z": 99.343,
+   "r_from_junc": 6.5,
+   "fx": 0.60876,
+   "fz": 0.79335,
+   "tx": -0.79335,
+   "tz": 0.60876,
+   "yaw_from_north_deg": 142.5,
+   "ky": 213.6738,
+   "gy": 213.6738,
+   "mats": [
+    2
+   ],
+   "d_furn": 25.55
+  },
+  {
+   "id": "wf_st_cb_zob",
+   "kind": "street_plaque",
+   "street_name": "Carl-Bantzer-Stra\u00dfe",
+   "junction_xy": [
+    716.1,
+    45.6
+   ],
+   "x": 719.6,
+   "z": 45.6,
+   "r_from_junc": 3.5,
+   "fx": -1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": -1.0,
+   "yaw_from_north_deg": -90.0,
+   "ky": 209.0813,
+   "gy": 209.2344,
+   "mats": [
+    3,
+    9
+   ],
+   "d_furn": 56.73
+  },
+  {
+   "id": "wf_st_cb_mid",
+   "kind": "street_plaque",
+   "street_name": "Carl-Bantzer-Stra\u00dfe",
+   "junction_xy": [
+    636.7,
+    57.6
+   ],
+   "x": 636.7,
+   "z": 62.6,
+   "r_from_junc": 5.0,
+   "fx": 0.0,
+   "fz": -1.0,
+   "tx": 1.0,
+   "tz": 0.0,
+   "yaw_from_north_deg": 0.0,
+   "ky": 211.0067,
+   "gy": 211.0067,
+   "mats": [
+    7
+   ],
+   "d_furn": 6.69
+  },
+  {
+   "id": "wf_st_cb_sw",
+   "kind": "street_plaque",
+   "street_name": "Carl-Bantzer-Stra\u00dfe",
+   "junction_xy": [
+    558.7,
+    7.1
+   ],
+   "x": 554.439,
+   "z": 8.546,
+   "r_from_junc": 4.5,
+   "fx": 0.94693,
+   "fz": -0.32144,
+   "tx": 0.32144,
+   "tz": 0.94693,
+   "yaw_from_north_deg": 71.25,
+   "ky": 211.3495,
+   "gy": 211.3495,
+   "mats": [
+    7
+   ],
+   "d_furn": 9.02
+  },
+  {
+   "id": "wf_st_sds_west",
+   "kind": "street_plaque",
+   "street_name": "Schulze-Delitzsch-Stra\u00dfe",
+   "junction_xy": [
+    -389.0,
+    -454.0
+   ],
+   "x": -378.5,
+   "z": -454.0,
+   "r_from_junc": 10.5,
+   "fx": -1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": -1.0,
+   "yaw_from_north_deg": -90.0,
+   "ky": 227.5718,
+   "gy": 227.5718,
+   "mats": [
+    9
+   ],
+   "d_furn": 44.42
+  },
+  {
+   "id": "wf_st_sds_junc",
+   "kind": "street_plaque",
+   "street_name": "Schulze-Delitzsch-Stra\u00dfe",
+   "junction_xy": [
+    -355.3,
+    -446.9
+   ],
+   "x": -360.289,
+   "z": -446.573,
+   "r_from_junc": 5.0,
+   "fx": 0.99786,
+   "fz": -0.0654,
+   "tx": 0.0654,
+   "tz": 0.99786,
+   "yaw_from_north_deg": 86.25,
+   "ky": 227.1179,
+   "gy": 227.1179,
+   "mats": [
+    9
+   ],
+   "d_furn": 52.55
+  },
+  {
+   "id": "wf_st_markt_platz",
+   "kind": "street_plaque",
+   "street_name": "Marktstra\u00dfe",
+   "junction_xy": [
+    977.1,
+    -230.3
+   ],
+   "x": 972.143,
+   "z": -230.953,
+   "r_from_junc": 5.0,
+   "fx": 0.99144,
+   "fz": 0.13053,
+   "tx": -0.13053,
+   "tz": 0.99144,
+   "yaw_from_north_deg": 97.5,
+   "ky": 204.6173,
+   "gy": 204.6173,
+   "mats": [
+    7
+   ],
+   "d_furn": 12.79
+  },
+  {
+   "id": "wf_st_markt_nord",
+   "kind": "street_plaque",
+   "street_name": "Marktstra\u00dfe",
+   "junction_xy": [
+    956.4,
+    -155.8
+   ],
+   "x": 952.157,
+   "z": -151.557,
+   "r_from_junc": 6.0,
+   "fx": 0.70711,
+   "fz": -0.70711,
+   "tx": 0.70711,
+   "tz": 0.70711,
+   "yaw_from_north_deg": 45.0,
+   "ky": 203.4456,
+   "gy": 203.4456,
+   "mats": [
+    9
+   ],
+   "d_furn": 38.75
+  },
+  {
+   "id": "wf_st_markt_zob",
+   "kind": "street_plaque",
+   "street_name": "Marktstra\u00dfe",
+   "junction_xy": [
+    885.1,
+    -34.2
+   ],
+   "x": 886.075,
+   "z": -29.296,
+   "r_from_junc": 5.0,
+   "fx": -0.19509,
+   "fz": -0.98079,
+   "tx": 0.98079,
+   "tz": -0.19509,
+   "yaw_from_north_deg": -11.25,
+   "ky": 204.5875,
+   "gy": 204.5875,
+   "mats": [
+    7
+   ],
+   "d_furn": 92.62
+  },
+  {
+   "id": "wf_st_markt_east",
+   "kind": "street_plaque",
+   "street_name": "Marktstra\u00dfe",
+   "junction_xy": [
+    863.9,
+    -32.8
+   ],
+   "x": 864.227,
+   "z": -27.811,
+   "r_from_junc": 5.0,
+   "fx": -0.0654,
+   "fz": -0.99786,
+   "tx": 0.99786,
+   "tz": -0.0654,
+   "yaw_from_north_deg": -3.75,
+   "ky": 205.2462,
+   "gy": 205.2462,
+   "mats": [
+    7
+   ],
+   "d_furn": 82.24
+  },
+  {
+   "id": "wf_st_wiesen_west",
+   "kind": "street_plaque",
+   "street_name": "Im Wiesental",
+   "junction_xy": [
+    1033.6,
+    -143.2
+   ],
+   "x": 1034.478,
+   "z": -147.614,
+   "r_from_junc": 4.5,
+   "fx": -0.19509,
+   "fz": 0.98079,
+   "tx": -0.98079,
+   "tz": -0.19509,
+   "yaw_from_north_deg": -168.75,
+   "ky": 202.3831,
+   "gy": 202.3831,
+   "mats": [
+    2
+   ],
+   "d_furn": 37.39
+  },
+  {
+   "id": "wf_st_wiesen_mid",
+   "kind": "street_plaque",
+   "street_name": "Im Wiesental",
+   "junction_xy": [
+    1060.0,
+    -139.1
+   ],
+   "x": 1059.706,
+   "z": -134.61,
+   "r_from_junc": 4.5,
+   "fx": 0.0654,
+   "fz": -0.99786,
+   "tx": 0.99786,
+   "tz": 0.0654,
+   "yaw_from_north_deg": 3.75,
+   "ky": 202.402,
+   "gy": 202.402,
+   "mats": [
+    2
+   ],
+   "d_furn": 39.24
+  },
+  {
+   "id": "wf_st_wiesen_kirch",
+   "kind": "street_plaque",
+   "street_name": "Im Wiesental",
+   "junction_xy": [
+    1083.1,
+    -135.6
+   ],
+   "x": 1082.125,
+   "z": -140.504,
+   "r_from_junc": 5.0,
+   "fx": 0.19509,
+   "fz": 0.98079,
+   "tx": -0.98079,
+   "tz": 0.19509,
+   "yaw_from_north_deg": 168.75,
+   "ky": 202.7504,
+   "gy": 202.7504,
+   "mats": [
+    2
+   ],
+   "d_furn": 58.31
+  },
+  {
+   "id": "wf_st_einstein_j",
+   "kind": "street_plaque",
+   "street_name": "Albert-Einstein-Stra\u00dfe",
+   "junction_xy": [
+    66.1,
+    -344.2
+   ],
+   "x": 66.362,
+   "z": -348.191,
+   "r_from_junc": 4.0,
+   "fx": -0.0654,
+   "fz": 0.99786,
+   "tx": -0.99786,
+   "tz": -0.0654,
+   "yaw_from_north_deg": -176.25,
+   "ky": 218.7061,
+   "gy": 218.7061,
+   "mats": [
+    9
+   ],
+   "d_furn": 26.76
+  },
+  {
+   "id": "wf_st_einstein_m",
+   "kind": "street_plaque",
+   "street_name": "Albert-Einstein-Stra\u00dfe",
+   "junction_xy": [
+    61.7,
+    -272.6
+   ],
+   "x": 57.777,
+   "z": -271.82,
+   "r_from_junc": 4.0,
+   "fx": 0.98079,
+   "fz": -0.19509,
+   "tx": 0.19509,
+   "tz": 0.98079,
+   "yaw_from_north_deg": 78.75,
+   "ky": 219.5636,
+   "gy": 219.5636,
+   "mats": [
+    7
+   ],
+   "d_furn": 16.42
+  },
+  {
+   "id": "wf_st_einstein_n",
+   "kind": "street_plaque",
+   "street_name": "Albert-Einstein-Stra\u00dfe",
+   "junction_xy": [
+    59.9,
+    -249.7
+   ],
+   "x": 55.65,
+   "z": -257.061,
+   "r_from_junc": 8.5,
+   "fx": 0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": 0.5,
+   "yaw_from_north_deg": 150.0,
+   "ky": 219.4904,
+   "gy": 219.4904,
+   "mats": [
+    9
+   ],
+   "d_furn": 7.78
+  },
+  {
+   "id": "wf_st_kolbe_zob",
+   "kind": "street_plaque",
+   "street_name": "Maximilian-Kolbe-Stra\u00dfe",
+   "junction_xy": [
+    686.1,
+    -27.4
+   ],
+   "x": 687.439,
+   "z": -24.166,
+   "r_from_junc": 3.5,
+   "fx": -0.38268,
+   "fz": -0.92388,
+   "tx": 0.92388,
+   "tz": -0.38268,
+   "yaw_from_north_deg": -22.5,
+   "ky": 209.5065,
+   "gy": 209.5065,
+   "mats": [
+    7
+   ],
+   "d_furn": 22.17
+  },
+  {
+   "id": "wf_st_kolbe_w",
+   "kind": "street_plaque",
+   "street_name": "Maximilian-Kolbe-Stra\u00dfe",
+   "junction_xy": [
+    661.0,
+    -37.5
+   ],
+   "x": 664.381,
+   "z": -36.594,
+   "r_from_junc": 3.5,
+   "fx": -0.96593,
+   "fz": -0.25882,
+   "tx": 0.25882,
+   "tz": -0.96593,
+   "yaw_from_north_deg": -75.0,
+   "ky": 209.2373,
+   "gy": 209.2373,
+   "mats": [
+    9
+   ],
+   "d_furn": 9.11
+  },
+  {
+   "id": "wf_st_glatzer_sw",
+   "kind": "street_plaque",
+   "street_name": "Glatzer Stra\u00dfe",
+   "junction_xy": [
+    -441.8,
+    -330.8
+   ],
+   "x": -427.8,
+   "z": -330.8,
+   "r_from_junc": 14.0,
+   "fx": -1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": -1.0,
+   "yaw_from_north_deg": -90.0,
+   "ky": 225.9615,
+   "gy": 225.9615,
+   "mats": [
+    7
+   ],
+   "d_furn": 6.05
+  },
+  {
+   "id": "wf_st_glatzer_n",
+   "kind": "street_plaque",
+   "street_name": "Glatzer Stra\u00dfe",
+   "junction_xy": [
+    -354.5,
+    -129.1
+   ],
+   "x": -353.232,
+   "z": -135.475,
+   "r_from_junc": 6.5,
+   "fx": -0.19509,
+   "fz": 0.98079,
+   "tx": -0.98079,
+   "tz": -0.19509,
+   "yaw_from_north_deg": -168.75,
+   "ky": 224.9759,
+   "gy": 224.9759,
+   "mats": [
+    9
+   ],
+   "d_furn": 41.73
+  },
+  {
+   "id": "wf_st_glatzer_ne",
+   "kind": "street_plaque",
+   "street_name": "Glatzer Stra\u00dfe",
+   "junction_xy": [
+    -308.0,
+    -112.6
+   ],
+   "x": -304.75,
+   "z": -118.229,
+   "r_from_junc": 6.5,
+   "fx": -0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": -0.5,
+   "yaw_from_north_deg": -150.0,
+   "ky": 224.0236,
+   "gy": 224.0236,
+   "mats": [
+    7
+   ],
+   "d_furn": 16.21
+  },
+  {
+   "id": "wf_st_duerer_e",
+   "kind": "street_plaque",
+   "street_name": "D\u00fcrerstra\u00dfe",
+   "junction_xy": [
+    1016.0,
+    64.0
+   ],
+   "x": 1021.796,
+   "z": 65.553,
+   "r_from_junc": 6.0,
+   "fx": -0.96593,
+   "fz": -0.25882,
+   "tx": 0.25882,
+   "tz": -0.96593,
+   "yaw_from_north_deg": -75.0,
+   "ky": 202.4144,
+   "gy": 202.4144,
+   "mats": [
+    10
+   ],
+   "d_furn": 12.47
+  },
+  {
+   "id": "wf_st_duerer_w",
+   "kind": "street_plaque",
+   "street_name": "D\u00fcrerstra\u00dfe",
+   "junction_xy": [
+    953.4,
+    163.4
+   ],
+   "x": 950.356,
+   "z": 159.433,
+   "r_from_junc": 5.0,
+   "fx": 0.60876,
+   "fz": 0.79335,
+   "tx": -0.79335,
+   "tz": 0.60876,
+   "yaw_from_north_deg": 142.5,
+   "ky": 204.6703,
+   "gy": 204.6703,
+   "mats": [
+    10
+   ],
+   "d_furn": 20.13
+  },
+  {
+   "id": "wf_st_stadtpark",
+   "kind": "street_plaque",
+   "street_name": "Am Stadtpark",
+   "junction_xy": [
+    747.0,
+    -679.5
+   ],
+   "x": 752.553,
+   "z": -683.761,
+   "r_from_junc": 7.0,
+   "fx": -0.79335,
+   "fz": 0.60876,
+   "tx": -0.60876,
+   "tz": -0.79335,
+   "yaw_from_north_deg": -127.5,
+   "ky": 209.3026,
+   "gy": 209.3026,
+   "mats": [
+    9
+   ],
+   "d_furn": 6.31
+  },
+  {
+   "id": "wf_st_kollwitz",
+   "kind": "street_plaque",
+   "street_name": "K\u00e4the-Kollwitz-Weg",
+   "junction_xy": [
+    655.7,
+    193.1
+   ],
+   "x": 654.334,
+   "z": 186.235,
+   "r_from_junc": 7.0,
+   "fx": 0.19509,
+   "fz": 0.98079,
+   "tx": -0.98079,
+   "tz": 0.19509,
+   "yaw_from_north_deg": 168.75,
+   "ky": 212.7773,
+   "gy": 212.7773,
+   "mats": [
+    7
+   ],
+   "d_furn": 51.42
+  },
+  {
+   "id": "wf_st_zwehrener",
+   "kind": "street_plaque",
+   "street_name": "Zwehrener Weg",
+   "junction_xy": [
+    1197.0,
+    -637.0
+   ],
+   "x": 1180.535,
+   "z": -638.079,
+   "r_from_junc": 16.5,
+   "fx": 0.99786,
+   "fz": 0.0654,
+   "tx": -0.0654,
+   "tz": 0.99786,
+   "yaw_from_north_deg": 93.75,
+   "ky": 205.0645,
+   "gy": 205.0645,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.52
+  },
+  {
+   "id": "wf_st_neue_str",
+   "kind": "street_plaque",
+   "street_name": "Neue Stra\u00dfe",
+   "junction_xy": [
+    1180.0,
+    -578.2
+   ],
+   "x": 1183.981,
+   "z": -570.128,
+   "r_from_junc": 9.0,
+   "fx": -0.44229,
+   "fz": -0.89687,
+   "tx": 0.89687,
+   "tz": -0.44229,
+   "yaw_from_north_deg": -26.25,
+   "ky": 204.4088,
+   "gy": 204.4088,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.31
+  }
+ ],
+ "towers": [
+  {
+   "id": "ww_fea_kirch",
+   "junction_xy": [
+    393.3,
+    -303.1
+   ],
+   "title": "Friedrich-Ebert-Allee / Kirchbaunaer-Arc Arterial",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Stadtmitte",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Baunatal-Altenbauna",
+     "arrow": "right"
+    },
+    {
+     "kind": "white",
+     "text": "Cineplex",
+     "arrow": "right"
+    }
+   ],
+   "x": 388.126,
+   "z": -296.356,
+   "r_from_junc": 8.5,
+   "fx": 0.60876,
+   "fz": -0.79335,
+   "tx": 0.79335,
+   "tz": 0.60876,
+   "yaw_from_north_deg": 37.5,
+   "ky": 214.0841,
+   "gy": 214.0841,
+   "mats": [
+    10
+   ],
+   "d_furn": 3.99,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_fea_europa",
+   "junction_xy": [
+    830.8,
+    -353.4
+   ],
+   "title": "Friedrich-Ebert-Allee / Europaplatz Roundabout",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "VW-Werk",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "left"
+    },
+    {
+     "kind": "white",
+     "text": "Cineplex",
+     "arrow": "right"
+    },
+    {
+     "kind": "blue",
+     "text": "P Parkhaus",
+     "arrow": "left"
+    }
+   ],
+   "x": 823.733,
+   "z": -348.678,
+   "r_from_junc": 8.5,
+   "fx": 0.83147,
+   "fz": -0.55557,
+   "tx": 0.55557,
+   "tz": 0.83147,
+   "yaw_from_north_deg": 56.25,
+   "ky": 209.8769,
+   "gy": 209.8769,
+   "mats": [
+    2
+   ],
+   "d_furn": 4.07,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_rd_south",
+   "junction_xy": [
+    525.7,
+    -310.5
+   ],
+   "title": "Rudolf-Diesel / FEA / Carl-Benz 5-Arm Junction",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Baunatal-Altenbauna",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Parkstadion",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "VW-Werk",
+     "arrow": "up"
+    },
+    {
+     "kind": "blue",
+     "text": "P Parkstadion",
+     "arrow": "left"
+    }
+   ],
+   "x": 533.183,
+   "z": -305.5,
+   "r_from_junc": 9.0,
+   "fx": -0.83147,
+   "fz": -0.55557,
+   "tx": 0.55557,
+   "tz": -0.83147,
+   "yaw_from_north_deg": -56.25,
+   "ky": 213.0625,
+   "gy": 213.0625,
+   "mats": [
+    10
+   ],
+   "d_furn": 5.58,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_alt_aqua",
+   "junction_xy": [
+    614.4,
+    -711.0
+   ],
+   "title": "Altenritter / AquaPark / KSV Sportwelt Approach",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "AquaPark",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Rundsporthalle",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Baunatal-Altenbauna",
+     "arrow": "right"
+    },
+    {
+     "kind": "white",
+     "text": "KSV Sportwelt",
+     "arrow": "left"
+    },
+    {
+     "kind": "blue",
+     "text": "P AquaPark",
+     "arrow": "left"
+    }
+   ],
+   "x": 609.977,
+   "z": -702.031,
+   "r_from_junc": 10.0,
+   "fx": 0.44229,
+   "fz": -0.89687,
+   "tx": 0.89687,
+   "tz": 0.44229,
+   "yaw_from_north_deg": 26.25,
+   "ky": 209.939,
+   "gy": 209.939,
+   "mats": [
+    9
+   ],
+   "d_furn": 3.95,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_alt_park",
+   "junction_xy": [
+    747.0,
+    -679.5
+   ],
+   "title": "Altenritter / Am Stadtpark / AquaPark East",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "AquaPark",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Rundsporthalle",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "right"
+    },
+    {
+     "kind": "white",
+     "text": "KSV Sportwelt",
+     "arrow": "right"
+    }
+   ],
+   "x": 746.052,
+   "z": -693.969,
+   "r_from_junc": 14.5,
+   "fx": 0.0654,
+   "fz": 0.99786,
+   "tx": -0.99786,
+   "tz": 0.0654,
+   "yaw_from_north_deg": 176.25,
+   "ky": 209.6561,
+   "gy": 209.6561,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.25,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_alt_rathaus",
+   "junction_xy": [
+    886.7,
+    -648.0
+   ],
+   "title": "Altenritter / Rathaus / Gro\u00dfenritte West Corridor",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Baunatal-Altenbauna",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Hertingshausen",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Gro\u00dfenritte",
+     "arrow": "left"
+    },
+    {
+     "kind": "blue",
+     "text": "P Rathaus",
+     "arrow": "right"
+    }
+   ],
+   "x": 887.968,
+   "z": -641.625,
+   "r_from_junc": 6.5,
+   "fx": -0.19509,
+   "fz": -0.98079,
+   "tx": 0.98079,
+   "tz": -0.19509,
+   "yaw_from_north_deg": -11.25,
+   "ky": 208.5206,
+   "gy": 208.5206,
+   "mats": [
+    9
+   ],
+   "d_furn": 3.28,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_baun_ne",
+   "junction_xy": [
+    1241.5,
+    -586.2
+   ],
+   "title": "Altenritter / Heinrich-Nordhoff / L3219 Altenbauna Gate",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Baunatal-Altenbauna",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "VW-Werk",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Birkenallee",
+     "arrow": "left"
+    }
+   ],
+   "x": 1244.179,
+   "z": -592.667,
+   "r_from_junc": 7.0,
+   "fx": -0.38268,
+   "fz": 0.92388,
+   "tx": -0.92388,
+   "tz": -0.38268,
+   "yaw_from_north_deg": -157.5,
+   "ky": 204.3379,
+   "gy": 204.3379,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.5,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_kirch_round",
+   "junction_xy": [
+    1076.0,
+    -331.5
+   ],
+   "title": "Kirchbaunaer / Heinrich-Nordhoff Roundabout",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Baunatal-Altenbauna",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "VW-Werk",
+     "arrow": "left"
+    }
+   ],
+   "x": 1078.893,
+   "z": -322.978,
+   "r_from_junc": 9.0,
+   "fx": -0.32144,
+   "fz": -0.94693,
+   "tx": 0.94693,
+   "tz": -0.32144,
+   "yaw_from_north_deg": -18.75,
+   "ky": 204.6221,
+   "gy": 204.6221,
+   "mats": [
+    9
+   ],
+   "d_furn": 2.58,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_cb_zob",
+   "junction_xy": [
+    716.1,
+    45.6
+   ],
+   "title": "Carl-Bantzer / ZOB Stadtmitte Entry",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Stadtmitte",
+     "arrow": "up"
+    },
+    {
+     "kind": "blue",
+     "text": "P Parkhaus",
+     "arrow": "left"
+    },
+    {
+     "kind": "white",
+     "text": "Cineplex",
+     "arrow": "right"
+    }
+   ],
+   "x": 709.6,
+   "z": 45.6,
+   "r_from_junc": 6.5,
+   "fx": 1.0,
+   "fz": 0.0,
+   "tx": -0.0,
+   "tz": 1.0,
+   "yaw_from_north_deg": 90.0,
+   "ky": 209.285,
+   "gy": 209.285,
+   "mats": [
+    3,
+    9
+   ],
+   "d_furn": 54.72,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_tha_west",
+   "junction_xy": [
+    603.4,
+    215.1
+   ],
+   "title": "Theodor-Heuss-Allee / Carl-Bantzer West Curve",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Gro\u00dfenritte",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Hertingshausen",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Stadtmitte",
+     "arrow": "right"
+    },
+    {
+     "kind": "blue",
+     "text": "P Parkhaus",
+     "arrow": "right"
+    }
+   ],
+   "x": 599.65,
+   "z": 208.605,
+   "r_from_junc": 7.5,
+   "fx": 0.5,
+   "fz": 0.86603,
+   "tx": -0.86603,
+   "tz": 0.5,
+   "yaw_from_north_deg": 150.0,
+   "ky": 213.9039,
+   "gy": 213.9519,
+   "mats": [
+    7,
+    9
+   ],
+   "d_furn": 2.26,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_duerer_mozart",
+   "junction_xy": [
+    953.4,
+    163.4
+   ],
+   "title": "D\u00fcrerstra\u00dfe / Mozartstra\u00dfe / Stadtmitte North-East",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Stadtmitte",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Hertingshausen",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Gro\u00dfenritte",
+     "arrow": "up"
+    }
+   ],
+   "x": 947.009,
+   "z": 169.004,
+   "r_from_junc": 8.5,
+   "fx": 0.75184,
+   "fz": -0.65935,
+   "tx": 0.65935,
+   "tz": 0.75184,
+   "yaw_from_north_deg": 48.75,
+   "ky": 204.8505,
+   "gy": 204.8505,
+   "mats": [
+    9
+   ],
+   "d_furn": 15.15,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_rd_north",
+   "junction_xy": [
+    556.4,
+    59.0
+   ],
+   "title": "Rudolf-Diesel / Carl-Bantzer North-West Arterial",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Parkstadion",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "right"
+    },
+    {
+     "kind": "blue",
+     "text": "P Parkstadion",
+     "arrow": "left"
+    }
+   ],
+   "x": 553.941,
+   "z": 68.176,
+   "r_from_junc": 9.5,
+   "fx": 0.25882,
+   "fz": -0.96593,
+   "tx": 0.96593,
+   "tz": 0.25882,
+   "yaw_from_north_deg": 15.0,
+   "ky": 212.9404,
+   "gy": 212.9404,
+   "mats": [
+    2
+   ],
+   "d_furn": 6.09,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_markt_zob",
+   "junction_xy": [
+    885.1,
+    -34.2
+   ],
+   "title": "Marktstra\u00dfe / Carl-Bantzer Stadtmitte Core",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "ZOB / Rathaus",
+     "arrow": "left"
+    },
+    {
+     "kind": "yellow",
+     "text": "Stadtmitte",
+     "arrow": "up"
+    },
+    {
+     "kind": "white",
+     "text": "Parkhaus",
+     "arrow": "left"
+    },
+    {
+     "kind": "white",
+     "text": "Cineplex",
+     "arrow": "up"
+    },
+    {
+     "kind": "blue",
+     "text": "P Rathaus",
+     "arrow": "left"
+    }
+   ],
+   "x": 885.818,
+   "z": -39.653,
+   "r_from_junc": 5.5,
+   "fx": -0.13053,
+   "fz": 0.99144,
+   "tx": -0.99144,
+   "tz": -0.13053,
+   "yaw_from_north_deg": -172.5,
+   "ky": 204.5965,
+   "gy": 204.5965,
+   "mats": [
+    7
+   ],
+   "d_furn": 91.12,
+   "kind": "wegweiser_tower"
+  },
+  {
+   "id": "ww_glatzer_west",
+   "junction_xy": [
+    -441.8,
+    -330.8
+   ],
+   "title": "Glatzer / Hirschberger West Ring Parkstadion Approach",
+   "panels": [
+    {
+     "kind": "yellow",
+     "text": "Parkstadion",
+     "arrow": "up"
+    },
+    {
+     "kind": "yellow",
+     "text": "Kassel / L 3219",
+     "arrow": "right"
+    },
+    {
+     "kind": "yellow",
+     "text": "Stadtmitte",
+     "arrow": "right"
+    }
+   ],
+   "x": -418.005,
+   "z": -333.933,
+   "r_from_junc": 24.0,
+   "fx": -0.99144,
+   "fz": 0.13053,
+   "tx": -0.13053,
+   "tz": -0.99144,
+   "yaw_from_north_deg": -97.5,
+   "ky": 225.9396,
+   "gy": 225.9396,
+   "mats": [
+    7
+   ],
+   "d_furn": 4.57,
+   "kind": "wegweiser_tower"
+  }
+ ],
+ "parkleit": [
+  {
+   "id": "pk_parkhaus",
+   "text": "P Parkhaus",
+   "arrow": "left",
+   "junction_xy": [
+    716.1,
+    45.6
+   ],
+   "x": 715.642,
+   "z": 52.585,
+   "r_from_junc": 7.0,
+   "fx": 0.0654,
+   "fz": -0.99786,
+   "tx": 0.99786,
+   "tz": 0.0654,
+   "yaw_from_north_deg": 3.75,
+   "ky": 209.3406,
+   "gy": 209.3406,
+   "mats": [
+    3
+   ],
+   "d_furn": 62.56,
+   "kind": "parkleit_board"
+  },
+  {
+   "id": "pk_aquapark",
+   "text": "P AquaPark",
+   "arrow": "left",
+   "junction_xy": [
+    614.4,
+    -711.0
+   ],
+   "x": 605.224,
+   "z": -708.541,
+   "r_from_junc": 9.5,
+   "fx": 0.96593,
+   "fz": -0.25882,
+   "tx": 0.25882,
+   "tz": 0.96593,
+   "yaw_from_north_deg": 75.0,
+   "ky": 210.0234,
+   "gy": 210.0234,
+   "mats": [
+    9
+   ],
+   "d_furn": 6.41,
+   "kind": "parkleit_board"
+  },
+  {
+   "id": "pk_parkstad",
+   "text": "P Parkstadion",
+   "arrow": "left",
+   "junction_xy": [
+    525.7,
+    -310.5
+   ],
+   "x": 519.309,
+   "z": -316.104,
+   "r_from_junc": 8.5,
+   "fx": 0.75184,
+   "fz": 0.65935,
+   "tx": -0.65935,
+   "tz": 0.75184,
+   "yaw_from_north_deg": 131.25,
+   "ky": 213.2888,
+   "gy": 213.2888,
+   "mats": [
+    10
+   ],
+   "d_furn": 2.91,
+   "kind": "parkleit_board"
+  },
+  {
+   "id": "pk_rathaus",
+   "text": "P Rathaus",
+   "arrow": "right",
+   "junction_xy": [
+    977.1,
+    -230.3
+   ],
+   "x": 981.267,
+   "z": -224.064,
+   "r_from_junc": 7.5,
+   "fx": -0.55557,
+   "fz": -0.83147,
+   "tx": 0.83147,
+   "tz": -0.55557,
+   "yaw_from_north_deg": -33.75,
+   "ky": 204.3585,
+   "gy": 204.3585,
+   "mats": [
+    7
+   ],
+   "d_furn": 17.98,
+   "kind": "parkleit_board"
+  },
+  {
+   "id": "pk_cineplex",
+   "text": "P Cineplex",
+   "arrow": "right",
+   "junction_xy": [
+    830.8,
+    -353.4
+   ],
+   "x": 833.518,
+   "z": -363.542,
+   "r_from_junc": 10.5,
+   "fx": -0.25882,
+   "fz": 0.96593,
+   "tx": -0.96593,
+   "tz": -0.25882,
+   "yaw_from_north_deg": -165.0,
+   "ky": 209.1237,
+   "gy": 209.6821,
+   "mats": [
+    7,
+    9
+   ],
+   "d_furn": 5.96,
+   "kind": "parkleit_board"
+  },
+  {
+   "id": "pk_ksv",
+   "text": "P KSV Sportwelt",
+   "arrow": "left",
+   "junction_xy": [
+    747.0,
+    -679.5
+   ],
+   "x": 754.518,
+   "z": -672.907,
+   "r_from_junc": 10.0,
+   "fx": -0.75184,
+   "fz": -0.65935,
+   "tx": 0.65935,
+   "tz": -0.75184,
+   "yaw_from_north_deg": -48.75,
+   "ky": 208.7826,
+   "gy": 208.7826,
+   "mats": [
+    9
+   ],
+   "d_furn": 12.5,
+   "kind": "parkleit_board"
+  }
+ ],
+ "counts": {
+  "street_plaques": 57,
+  "wegweiser_towers": 14,
+  "parkleit_boards": 6,
+  "failed": 0
+ },
+ "failed": []
+}

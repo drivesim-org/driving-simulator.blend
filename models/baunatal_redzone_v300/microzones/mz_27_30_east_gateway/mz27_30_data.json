@@ -1,0 +1,1666 @@
+{
+ "microzone": "MZ-27_30",
+ "id": "bz_mz27_30_east_gateway",
+ "anchor_xz": [
+  1156.0,
+  -412.0
+ ],
+ "bbox": [
+  1060.0,
+  1250.0,
+  -505.0,
+  -310.0
+ ],
+ "fsb_tiles": [
+  [
+   401,
+   398
+  ],
+  [
+   402,
+   398
+  ],
+  [
+   401,
+   399
+  ],
+  [
+   402,
+   399
+  ]
+ ],
+ "existing_masks_near": [
+  {
+   "id": "baunatal_heinrich_nordhoff_corridor",
+   "minX": 1245.0,
+   "maxX": 1472.0,
+   "minZ": -880.0,
+   "maxZ": -245.0
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1047.08,
+   "maxX": 1075.12,
+   "minZ": -464.92,
+   "maxZ": -438.6
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1075.13,
+   "maxX": 1082.14,
+   "minZ": -475.86,
+   "maxZ": -459.9
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1066.4,
+   "maxX": 1075.13,
+   "minZ": -475.86,
+   "maxZ": -464.93
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1104.08,
+   "maxX": 1120.74,
+   "minZ": -499.68,
+   "maxZ": -483.04
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1079.46,
+   "maxX": 1095.2,
+   "minZ": -520.3,
+   "maxZ": -504.7
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1120.75,
+   "maxX": 1128.16,
+   "minZ": -489.52,
+   "maxZ": -477.94
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1117.6,
+   "maxX": 1120.75,
+   "minZ": -483.03,
+   "maxZ": -477.94
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1095.21,
+   "maxX": 1096.26,
+   "minZ": -509.34,
+   "maxZ": -500.1
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1087.34,
+   "maxX": 1095.21,
+   "minZ": -504.69,
+   "maxZ": -500.1
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1076.2,
+   "maxX": 1079.45,
+   "minZ": -522.0,
+   "maxZ": -514.0
+  },
+  {
+   "id": "baunatal_altenritter_erlenbach_courtyards",
+   "minX": 1120.75,
+   "maxX": 1122.36,
+   "minZ": -491.8,
+   "maxZ": -489.53
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "minX": 1123.13,
+   "maxX": 1134.07,
+   "minZ": -517.58,
+   "maxZ": -505.22
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "minX": 1135.13,
+   "maxX": 1146.07,
+   "minZ": -513.58,
+   "maxZ": -501.22
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "minX": 1211.52,
+   "maxX": 1222.48,
+   "minZ": -496.35,
+   "maxZ": -483.65
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "minX": 1206.74,
+   "maxX": 1217.26,
+   "minZ": -483.06,
+   "maxZ": -470.94
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "minX": 1200.82,
+   "maxX": 1211.18,
+   "minZ": -520.45,
+   "maxZ": -508.55
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "minX": 1188.96,
+   "maxX": 1199.04,
+   "minZ": -511.28,
+   "maxZ": -499.72
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1083.42,
+   "maxX": 1104.16,
+   "minZ": -313.7,
+   "maxZ": -291.5
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1145.7,
+   "maxX": 1162.6,
+   "minZ": -435.92,
+   "maxZ": -411.98
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1129.74,
+   "maxX": 1154.54,
+   "minZ": -361.06,
+   "maxZ": -340.56
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1089.92,
+   "maxX": 1106.84,
+   "minZ": -336.56,
+   "maxZ": -319.6
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1130.26,
+   "maxX": 1149.94,
+   "minZ": -397.88,
+   "maxZ": -375.98
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1111.16,
+   "maxX": 1120.56,
+   "minZ": -307.88,
+   "maxZ": -297.36
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1065.52,
+   "maxX": 1082.06,
+   "minZ": -401.7,
+   "maxZ": -378.22
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1028.42,
+   "maxX": 1061.72,
+   "minZ": -393.98,
+   "maxZ": -364.32
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1140.68,
+   "maxX": 1160.42,
+   "minZ": -411.92,
+   "maxZ": -397.94
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1120.7,
+   "maxX": 1140.18,
+   "minZ": -375.92,
+   "maxZ": -361.96
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1162.66,
+   "maxX": 1172.16,
+   "minZ": -433.14,
+   "maxZ": -407.14
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1109.7,
+   "maxX": 1144.6,
+   "minZ": -335.3,
+   "maxZ": -312.94
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1106.9,
+   "maxX": 1120.32,
+   "minZ": -341.0,
+   "maxZ": -335.36
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "minX": 1061.78,
+   "maxX": 1065.46,
+   "minZ": -389.06,
+   "maxZ": -379.68
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1212.58,
+   "maxX": 1228.02,
+   "minZ": -524.6,
+   "maxZ": -502.88
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1202.82,
+   "maxX": 1233.64,
+   "minZ": -395.94,
+   "maxZ": -374.84
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1212.24,
+   "maxX": 1234.12,
+   "minZ": -371.24,
+   "maxZ": -355.94
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1222.78,
+   "maxX": 1230.1,
+   "minZ": -433.14,
+   "maxZ": -425.12
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1224.04,
+   "maxX": 1233.96,
+   "minZ": -419.98,
+   "maxZ": -412.82
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1233.7,
+   "maxX": 1244.78,
+   "minZ": -411.92,
+   "maxZ": -374.86
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1220.24,
+   "maxX": 1244.7,
+   "minZ": -458.22,
+   "maxZ": -443.36
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1208.74,
+   "maxX": 1220.88,
+   "minZ": -437.6,
+   "maxZ": -422.32
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1174.46,
+   "maxX": 1179.04,
+   "minZ": -469.84,
+   "maxZ": -464.04
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1163.2,
+   "maxX": 1197.44,
+   "minZ": -493.24,
+   "maxZ": -469.9
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1230.16,
+   "maxX": 1238.86,
+   "minZ": -431.5,
+   "maxZ": -420.04
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1230.16,
+   "maxX": 1244.78,
+   "minZ": -443.3,
+   "maxZ": -431.56
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1160.48,
+   "maxX": 1170.92,
+   "minZ": -407.08,
+   "maxZ": -391.14
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1172.22,
+   "maxX": 1190.14,
+   "minZ": -433.76,
+   "maxZ": -412.56
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1152.82,
+   "maxX": 1174.3,
+   "minZ": -315.78,
+   "maxZ": -297.58
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1211.6,
+   "maxX": 1223.98,
+   "minZ": -418.28,
+   "maxZ": -402.72
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1135.64,
+   "maxX": 1152.76,
+   "minZ": -307.54,
+   "maxZ": -285.3
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1200.52,
+   "maxX": 1242.9,
+   "minZ": -350.24,
+   "maxZ": -316.3
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1235.52,
+   "maxX": 1244.78,
+   "minZ": -499.52,
+   "maxZ": -485.44
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1174.36,
+   "maxX": 1182.84,
+   "minZ": -305.54,
+   "maxZ": -291.06
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "minX": 1075.34,
+   "maxX": 1098.02,
+   "minZ": -442.32,
+   "maxZ": -408.18
+  },
+  {
+   "id": "bz_mz24_altenbauna_mid",
+   "minX": 1059.85,
+   "maxX": 1071.15,
+   "minZ": -486.15,
+   "maxZ": -476.85
+  },
+  {
+   "id": "bz_mz24_altenbauna_mid",
+   "minX": 1073.85,
+   "maxX": 1086.15,
+   "minZ": -486.15,
+   "maxZ": -476.85
+  },
+  {
+   "id": "bz_mz24_altenbauna_mid",
+   "minX": 1055.85,
+   "maxX": 1070.15,
+   "minZ": -436.15,
+   "maxZ": -422.85
+  },
+  {
+   "id": "bz_z4_altenritter_altenbauna",
+   "minX": 1161.5,
+   "maxX": 1196.5,
+   "minZ": -495.5,
+   "maxZ": -493.3
+  }
+ ],
+ "existing_trees_near": [
+  {
+   "id": "mz29_tree_03_linden",
+   "x": 1118.3,
+   "z": -508.5,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.8
+  },
+  {
+   "id": "mz29_tree_04_birch",
+   "x": 1142.5,
+   "z": -520.5,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "mz29_tree_06_oak",
+   "x": 1123.5,
+   "z": -495.5,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.8
+  },
+  {
+   "id": "z4_tree_nordhoff_e1",
+   "x": 1127.5,
+   "z": -403.5,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.62
+  },
+  {
+   "id": "z4_tree_nordhoff_e2",
+   "x": 1119.5,
+   "z": -386.5,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.66
+  },
+  {
+   "id": "z4_tree_nordhoff_e3",
+   "x": 1109.0,
+   "z": -366.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.7
+  },
+  {
+   "id": "z4_tree_nordhoff_w_fg1",
+   "x": 1096.2,
+   "z": -405.5,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.82
+  },
+  {
+   "id": "z4_tree_nordhoff_w_fg2",
+   "x": 1091.8,
+   "z": -396.5,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.8
+  },
+  {
+   "id": "z4_tree_nordhoff_w1",
+   "x": 1087.0,
+   "z": -387.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.82
+  },
+  {
+   "id": "z4_tree_nordhoff_w2",
+   "x": 1076.5,
+   "z": -372.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z4_tree_tower11f_1",
+   "x": 1060.5,
+   "z": -365.5,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z4_tree_p1_round_1",
+   "x": 1043.0,
+   "z": -325.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z4_tree_p1_screen_1",
+   "x": 1035.5,
+   "z": -324.5,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "uf1_tree_fea81_1",
+   "x": 1042.5,
+   "z": -363.2,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.18
+  },
+  {
+   "id": "uf1_tree_fea81_2",
+   "x": 1038.0,
+   "z": -359.5,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.2
+  },
+  {
+   "id": "uf1_tree_11f_oak_1",
+   "x": 1064.6,
+   "z": -363.2,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.34
+  },
+  {
+   "id": "uf1_tree_11f_oak_2",
+   "x": 1061.5,
+   "z": -360.5,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.22
+  },
+  {
+   "id": "uf1_tree_p1_80_3",
+   "x": 1035.0,
+   "z": -340.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.18
+  },
+  {
+   "id": "uf1_tree_nh_screen_1",
+   "x": 1097.6,
+   "z": -407.2,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.2
+  },
+  {
+   "id": "uf1_tree_nh_screen_2",
+   "x": 1098.4,
+   "z": -408.8,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.16
+  },
+  {
+   "id": "mz24_tree_06_birch",
+   "x": 1079.0,
+   "z": -526.0,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "mz24_tree_07_oak",
+   "x": 1077.5,
+   "z": -490.5,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.88
+  },
+  {
+   "id": "z4_ne_tree_nh_east_fg1",
+   "x": 1167.2,
+   "z": -497.2,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 1.24
+  },
+  {
+   "id": "z4_ne_tree_nh_east_fg2",
+   "x": 1161.8,
+   "z": -478.2,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.05
+  },
+  {
+   "id": "z4_ne_tree_nh_east_2b",
+   "x": 1157.5,
+   "z": -463.5,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.88
+  },
+  {
+   "id": "z4_ne_tree_nh_east_3",
+   "x": 1151.5,
+   "z": -444.1,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "z4_ne_tree_nh_east_4",
+   "x": 1147.8,
+   "z": -436.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.8
+  },
+  {
+   "id": "z4_ne_tree_nh_rath_fg1",
+   "x": 1093.4,
+   "z": -424.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.92
+  },
+  {
+   "id": "z4_ne_tree_nh_rath_fg2",
+   "x": 1084.0,
+   "z": -408.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.9
+  },
+  {
+   "id": "z4_ne_tree_nh_west_1",
+   "x": 1131.0,
+   "z": -496.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.88
+  },
+  {
+   "id": "z4_ne_tree_nh_west_2",
+   "x": 1123.0,
+   "z": -478.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "z4_ne_tree_nh_west_3",
+   "x": 1114.5,
+   "z": -460.0,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 0.82
+  }
+ ],
+ "existing_entries_near": [
+  {
+   "id": "bz_mz31_altenbauna_fne",
+   "glb": "landmarks/bz_mz31_altenbauna_fne.glb",
+   "x": 1185.1,
+   "z": -596.3,
+   "radius": 135.0
+  },
+  {
+   "id": "bz_mz29_altenbauna_east",
+   "glb": "landmarks/bz_mz29_altenbauna_east.glb",
+   "x": 1174.2,
+   "z": -499.8,
+   "radius": 165.0
+  },
+  {
+   "id": "uf1_hotel_scirocco_corners",
+   "glb": "landmarks/uf1_hotel_scirocco_corners.glb",
+   "x": 1098.0,
+   "z": -340.0,
+   "radius": 165.0
+  },
+  {
+   "id": "uf1_east_roundabout_streetscape",
+   "glb": "landmarks/uf1_east_roundabout_streetscape.glb",
+   "x": 1071.9,
+   "z": -341.35,
+   "radius": 130.0
+  },
+  {
+   "id": "bz_z4_nordhoff_scirocco",
+   "glb": "landmarks/bz_z4_nordhoff_scirocco.glb",
+   "x": 1135.0,
+   "z": -370.0,
+   "radius": 260.0
+  },
+  {
+   "id": "bz_z4_streetscape_roundabouts",
+   "glb": "landmarks/bz_z4_streetscape_roundabouts.glb",
+   "x": 1050.0,
+   "z": -490.0,
+   "radius": 460.0
+  },
+  {
+   "id": "bz_mz24_altenbauna_mid",
+   "glb": "landmarks/bz_mz24_altenbauna_mid.glb",
+   "x": 1051.5,
+   "z": -508.6,
+   "radius": 165.0
+  },
+  {
+   "id": "bz_z4_altenbauna_streetscape",
+   "glb": "landmarks/bz_z4_altenbauna_streetscape.glb",
+   "x": 1040.0,
+   "z": -260.0,
+   "radius": 495.0
+  },
+  {
+   "id": "bz_mz22_birkenallee_west",
+   "glb": "landmarks/bz_mz22_birkenallee_west.glb",
+   "x": 1010.0,
+   "z": -225.0,
+   "radius": 165.0
+  },
+  {
+   "id": "bz_redzone_arterial_edges",
+   "glb": "landmarks/bz_redzone_arterial_edges.glb",
+   "x": 1115.0,
+   "z": -441.0,
+   "radius": 2500.0
+  }
+ ],
+ "fsb_building_comps": [
+  {
+   "tile": "402_398",
+   "cx": 1091.8,
+   "cz": -504.72,
+   "bbox": [
+    1087.94,
+    1095.66,
+    -508.74,
+    -500.7
+   ],
+   "y_bot": 203.27,
+   "y_max": 207.38,
+   "h_tot": 4.11,
+   "n_tris": 14,
+   "overlap_ids": [
+    "baunatal_altenritter_erlenbach_courtyards"
+   ]
+  },
+  {
+   "tile": "402_398",
+   "cx": 1220.3,
+   "cz": -513.74,
+   "bbox": [
+    1213.08,
+    1227.52,
+    -524.1,
+    -503.38
+   ],
+   "y_bot": 201.69,
+   "y_max": 220.35,
+   "h_tot": 18.66,
+   "n_tris": 315,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1218.23,
+   "cz": -385.39,
+   "bbox": [
+    1203.32,
+    1233.14,
+    -395.44,
+    -375.34
+   ],
+   "y_bot": 203.52,
+   "y_max": 214.76,
+   "h_tot": 11.24,
+   "n_tris": 54,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1223.18,
+   "cz": -363.59,
+   "bbox": [
+    1212.74,
+    1233.62,
+    -370.74,
+    -356.44
+   ],
+   "y_bot": 203.51,
+   "y_max": 214.76,
+   "h_tot": 11.25,
+   "n_tris": 71,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1226.44,
+   "cz": -429.13,
+   "bbox": [
+    1223.28,
+    1229.6,
+    -432.64,
+    -425.62
+   ],
+   "y_bot": 201.86,
+   "y_max": 211.03,
+   "h_tot": 9.17,
+   "n_tris": 22,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1245.42,
+   "cz": -363.31,
+   "bbox": [
+    1230.3,
+    1260.54,
+    -378.82,
+    -347.8
+   ],
+   "y_bot": 203.09,
+   "y_max": 214.25,
+   "h_tot": 11.16,
+   "n_tris": 108,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1241.7,
+   "cz": -360.44,
+   "bbox": [
+    1240.24,
+    1243.16,
+    -361.18,
+    -359.7
+   ],
+   "y_bot": 203.4,
+   "y_max": 211.97,
+   "h_tot": 8.57,
+   "n_tris": 10,
+   "overlap_ids": []
+  },
+  {
+   "tile": "402_399",
+   "cx": 1229.0,
+   "cz": -416.4,
+   "bbox": [
+    1224.54,
+    1233.46,
+    -419.48,
+    -413.32
+   ],
+   "y_bot": 202.64,
+   "y_max": 207.34,
+   "h_tot": 4.7,
+   "n_tris": 14,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1093.79,
+   "cz": -300.28,
+   "bbox": [
+    1083.92,
+    1103.66,
+    -313.2,
+    -287.36
+   ],
+   "y_bot": 203.7,
+   "y_max": 217.58,
+   "h_tot": 13.88,
+   "n_tris": 31,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1238.37,
+   "cz": -393.39,
+   "bbox": [
+    1224.68,
+    1252.06,
+    -411.42,
+    -375.36
+   ],
+   "y_bot": 203.11,
+   "y_max": 216.57,
+   "h_tot": 13.46,
+   "n_tris": 81,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1122.88,
+   "cz": -483.73,
+   "bbox": [
+    1118.2,
+    1127.56,
+    -488.92,
+    -478.54
+   ],
+   "y_bot": 203.54,
+   "y_max": 207.92,
+   "h_tot": 4.38,
+   "n_tris": 16,
+   "overlap_ids": [
+    "baunatal_altenritter_erlenbach_courtyards"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1154.15,
+   "cz": -423.95,
+   "bbox": [
+    1146.2,
+    1162.1,
+    -435.42,
+    -412.48
+   ],
+   "y_bot": 203.78,
+   "y_max": 217.6,
+   "h_tot": 13.82,
+   "n_tris": 122,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1142.14,
+   "cz": -350.81,
+   "bbox": [
+    1130.24,
+    1154.04,
+    -360.56,
+    -341.06
+   ],
+   "y_bot": 205.0,
+   "y_max": 225.11,
+   "h_tot": 20.11,
+   "n_tris": 76,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1098.38,
+   "cz": -328.08,
+   "bbox": [
+    1090.42,
+    1106.34,
+    -336.06,
+    -320.1
+   ],
+   "y_bot": 203.98,
+   "y_max": 211.44,
+   "h_tot": 7.46,
+   "n_tris": 16,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1140.1,
+   "cz": -386.93,
+   "bbox": [
+    1130.76,
+    1149.44,
+    -397.38,
+    -376.48
+   ],
+   "y_bot": 204.42,
+   "y_max": 219.74,
+   "h_tot": 15.32,
+   "n_tris": 22,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1232.47,
+   "cz": -450.79,
+   "bbox": [
+    1220.74,
+    1244.2,
+    -457.72,
+    -443.86
+   ],
+   "y_bot": 201.11,
+   "y_max": 213.62,
+   "h_tot": 12.51,
+   "n_tris": 44,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1254.55,
+   "cz": -323.82,
+   "bbox": [
+    1248.24,
+    1260.86,
+    -329.86,
+    -317.78
+   ],
+   "y_bot": 203.23,
+   "y_max": 208.92,
+   "h_tot": 5.69,
+   "n_tris": 10,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1061.1,
+   "cz": -451.76,
+   "bbox": [
+    1047.68,
+    1074.52,
+    -464.32,
+    -439.2
+   ],
+   "y_bot": 204.62,
+   "y_max": 228.03,
+   "h_tot": 23.41,
+   "n_tris": 93,
+   "overlap_ids": [
+    "baunatal_altenritter_erlenbach_courtyards"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1248.99,
+   "cz": -474.5,
+   "bbox": [
+    1246.68,
+    1251.3,
+    -477.24,
+    -471.76
+   ],
+   "y_bot": 201.66,
+   "y_max": 206.48,
+   "h_tot": 4.82,
+   "n_tris": 10,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1214.81,
+   "cz": -429.96,
+   "bbox": [
+    1209.24,
+    1220.38,
+    -437.1,
+    -422.82
+   ],
+   "y_bot": 201.96,
+   "y_max": 212.96,
+   "h_tot": 11.0,
+   "n_tris": 22,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1073.79,
+   "cz": -389.96,
+   "bbox": [
+    1066.02,
+    1081.56,
+    -401.2,
+    -378.72
+   ],
+   "y_bot": 204.81,
+   "y_max": 209.76,
+   "h_tot": 4.95,
+   "n_tris": 22,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1176.75,
+   "cz": -466.94,
+   "bbox": [
+    1174.96,
+    1178.54,
+    -469.34,
+    -464.54
+   ],
+   "y_bot": 203.33,
+   "y_max": 210.15,
+   "h_tot": 6.82,
+   "n_tris": 10,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1045.07,
+   "cz": -379.15,
+   "bbox": [
+    1028.92,
+    1061.22,
+    -393.48,
+    -364.82
+   ],
+   "y_bot": 203.18,
+   "y_max": 246.4,
+   "h_tot": 43.22,
+   "n_tris": 139,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1180.32,
+   "cz": -473.03,
+   "bbox": [
+    1163.7,
+    1196.94,
+    -492.74,
+    -453.32
+   ],
+   "y_bot": 201.95,
+   "y_max": 222.34,
+   "h_tot": 20.39,
+   "n_tris": 111,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1231.77,
+   "cz": -423.72,
+   "bbox": [
+    1225.18,
+    1238.36,
+    -431.0,
+    -416.44
+   ],
+   "y_bot": 201.93,
+   "y_max": 213.19,
+   "h_tot": 11.26,
+   "n_tris": 32,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1238.51,
+   "cz": -437.01,
+   "bbox": [
+    1229.6,
+    1247.42,
+    -445.18,
+    -428.84
+   ],
+   "y_bot": 201.43,
+   "y_max": 214.19,
+   "h_tot": 12.76,
+   "n_tris": 69,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1164.99,
+   "cz": -403.78,
+   "bbox": [
+    1159.56,
+    1170.42,
+    -415.92,
+    -391.64
+   ],
+   "y_bot": 203.94,
+   "y_max": 211.07,
+   "h_tot": 7.13,
+   "n_tris": 30,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1178.08,
+   "cz": -423.16,
+   "bbox": [
+    1166.52,
+    1189.64,
+    -433.26,
+    -413.06
+   ],
+   "y_bot": 201.24,
+   "y_max": 211.63,
+   "h_tot": 10.39,
+   "n_tris": 105,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1150.55,
+   "cz": -402.23,
+   "bbox": [
+    1141.18,
+    1159.92,
+    -413.44,
+    -391.02
+   ],
+   "y_bot": 204.09,
+   "y_max": 218.69,
+   "h_tot": 14.6,
+   "n_tris": 22,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1242.41,
+   "cz": -498.85,
+   "bbox": [
+    1240.66,
+    1244.16,
+    -499.76,
+    -497.94
+   ],
+   "y_bot": 201.85,
+   "y_max": 204.83,
+   "h_tot": 2.98,
+   "n_tris": 10,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1130.44,
+   "cz": -372.72,
+   "bbox": [
+    1121.2,
+    1139.68,
+    -382.98,
+    -362.46
+   ],
+   "y_bot": 204.81,
+   "y_max": 219.68,
+   "h_tot": 14.87,
+   "n_tris": 19,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1225.12,
+   "cz": -447.15,
+   "bbox": [
+    1223.54,
+    1226.7,
+    -448.22,
+    -446.08
+   ],
+   "y_bot": 201.63,
+   "y_max": 209.12,
+   "h_tot": 7.49,
+   "n_tris": 14,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1163.56,
+   "cz": -306.68,
+   "bbox": [
+    1153.32,
+    1173.8,
+    -315.28,
+    -298.08
+   ],
+   "y_bot": 204.07,
+   "y_max": 218.83,
+   "h_tot": 14.76,
+   "n_tris": 19,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1220.28,
+   "cz": -410.5,
+   "bbox": [
+    1212.1,
+    1228.46,
+    -417.78,
+    -403.22
+   ],
+   "y_bot": 202.64,
+   "y_max": 217.09,
+   "h_tot": 14.45,
+   "n_tris": 19,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1091.49,
+   "cz": -442.05,
+   "bbox": [
+    1089.34,
+    1093.64,
+    -444.5,
+    -439.6
+   ],
+   "y_bot": 203.28,
+   "y_max": 207.07,
+   "h_tot": 3.79,
+   "n_tris": 10,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1074.27,
+   "cz": -467.88,
+   "bbox": [
+    1067.0,
+    1081.54,
+    -475.26,
+    -460.5
+   ],
+   "y_bot": 202.87,
+   "y_max": 210.12,
+   "h_tot": 7.25,
+   "n_tris": 13,
+   "overlap_ids": [
+    "baunatal_altenritter_erlenbach_courtyards"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1161.78,
+   "cz": -420.14,
+   "bbox": [
+    1151.9,
+    1171.66,
+    -432.64,
+    -407.64
+   ],
+   "y_bot": 203.49,
+   "y_max": 218.54,
+   "h_tot": 15.05,
+   "n_tris": 28,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1255.77,
+   "cz": -410.46,
+   "bbox": [
+    1241.32,
+    1270.22,
+    -419.92,
+    -401.0
+   ],
+   "y_bot": 202.48,
+   "y_max": 209.15,
+   "h_tot": 6.67,
+   "n_tris": 38,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1221.71,
+   "cz": -333.27,
+   "bbox": [
+    1201.02,
+    1242.4,
+    -349.74,
+    -316.8
+   ],
+   "y_bot": 203.77,
+   "y_max": 208.97,
+   "h_tot": 5.2,
+   "n_tris": 76,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1226.04,
+   "cz": -425.68,
+   "bbox": [
+    1225.02,
+    1227.06,
+    -426.46,
+    -424.9
+   ],
+   "y_bot": 202.31,
+   "y_max": 209.35,
+   "h_tot": 7.04,
+   "n_tris": 10,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1120.2,
+   "cz": -334.7,
+   "bbox": [
+    1119.14,
+    1121.26,
+    -335.48,
+    -333.92
+   ],
+   "y_bot": 204.9,
+   "y_max": 219.37,
+   "h_tot": 14.47,
+   "n_tris": 10,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1127.15,
+   "cz": -324.12,
+   "bbox": [
+    1110.2,
+    1144.1,
+    -334.8,
+    -313.44
+   ],
+   "y_bot": 204.51,
+   "y_max": 219.76,
+   "h_tot": 15.25,
+   "n_tris": 81,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1109.5,
+   "cz": -328.51,
+   "bbox": [
+    1099.18,
+    1119.82,
+    -340.5,
+    -316.52
+   ],
+   "y_bot": 204.21,
+   "y_max": 219.76,
+   "h_tot": 15.55,
+   "n_tris": 38,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1241.87,
+   "cz": -492.48,
+   "bbox": [
+    1236.02,
+    1247.72,
+    -499.02,
+    -485.94
+   ],
+   "y_bot": 201.58,
+   "y_max": 216.49,
+   "h_tot": 14.91,
+   "n_tris": 22,
+   "overlap_ids": [
+    "baunatal_heinrich_nordhoff_corridor",
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1218.27,
+   "cz": -427.1,
+   "bbox": [
+    1217.34,
+    1219.2,
+    -428.38,
+    -425.82
+   ],
+   "y_bot": 202.33,
+   "y_max": 210.0,
+   "h_tot": 7.67,
+   "n_tris": 10,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1113.22,
+   "cz": -491.36,
+   "bbox": [
+    1104.68,
+    1121.76,
+    -499.08,
+    -483.64
+   ],
+   "y_bot": 203.36,
+   "y_max": 216.05,
+   "h_tot": 12.69,
+   "n_tris": 71,
+   "overlap_ids": [
+    "baunatal_altenritter_erlenbach_courtyards"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1061.65,
+   "cz": -384.37,
+   "bbox": [
+    1057.4,
+    1065.9,
+    -388.56,
+    -380.18
+   ],
+   "y_bot": 201.91,
+   "y_max": 207.95,
+   "h_tot": 6.04,
+   "n_tris": 10,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1209.11,
+   "cz": -384.29,
+   "bbox": [
+    1205.52,
+    1212.7,
+    -387.04,
+    -381.54
+   ],
+   "y_bot": 203.86,
+   "y_max": 209.74,
+   "h_tot": 5.88,
+   "n_tris": 10,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1099.38,
+   "cz": -429.88,
+   "bbox": [
+    1092.82,
+    1105.94,
+    -446.48,
+    -413.28
+   ],
+   "y_bot": 203.3,
+   "y_max": 210.56,
+   "h_tot": 7.26,
+   "n_tris": 87,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1122.35,
+   "cz": -333.62,
+   "bbox": [
+    1120.94,
+    1123.76,
+    -334.58,
+    -332.66
+   ],
+   "y_bot": 204.94,
+   "y_max": 210.46,
+   "h_tot": 5.52,
+   "n_tris": 10,
+   "overlap_ids": [
+    "uf1_hotel_scirocco_corners"
+   ]
+  },
+  {
+   "tile": "402_399",
+   "cx": 1086.46,
+   "cz": -425.25,
+   "bbox": [
+    1075.4,
+    1097.52,
+    -441.82,
+    -408.68
+   ],
+   "y_bot": 202.38,
+   "y_max": 212.37,
+   "h_tot": 9.99,
+   "n_tris": 22,
+   "overlap_ids": [
+    "bz_z4_nordhoff_scirocco"
+   ]
+  }
+ ],
+ "mat_hist": {
+  "0": 2590,
+  "2": 293,
+  "3": 100,
+  "7": 951,
+  "8": 1014,
+  "9": 3042,
+  "10": 15,
+  "12": 97
+ }
+}

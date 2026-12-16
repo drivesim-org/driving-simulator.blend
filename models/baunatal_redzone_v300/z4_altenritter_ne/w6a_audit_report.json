@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "w6a_glbs": {
+    "bz_z4_altenritter_altenbauna": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
+      "errors": [],
+      "size_mib": 2.921,
+      "image_count": 19,
+      "mesh_count": 1,
+      "material_count": 43,
+      "tree_hits": [],
+      "emissive_mats": [],
+      "solid_road_hits": 0,
+      "road_hit_mats": {},
+      "road_hit_samples": [],
+      "has_tha7": true,
+      "has_spandrel": true,
+      "has_garage": true
+    },
+    "bz_z4_altenbauna_streetscape": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
+      "errors": [],
+      "size_mib": 3.264,
+      "image_count": 23,
+      "mesh_count": 1,
+      "material_count": 38,
+      "tree_hits": [],
+      "emissive_mats": [],
+      "solid_road_hits": 0,
+      "road_hit_mats": {},
+      "road_hit_samples": [],
+      "has_tha7": true,
+      "has_spandrel": true,
+      "has_garage": true
+    }
+  },
+  "w6a_masks_count": 56,
+  "boundary_violations": 0,
+  "mask_overlaps": 0,
+  "ne_trees_count": 62,
+  "tree_road_hits": 0,
+  "z4_collisions_total": 189
+}

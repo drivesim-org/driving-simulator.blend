@@ -1,0 +1,385 @@
+{
+  "zone": "mz_08",
+  "zone_id": "bz_mz08_altenritter_nw",
+  "count": 11,
+  "boxes": [
+    {
+      "id": "mz08_alt_str_33_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 110.2,
+      "cz": -805.5,
+      "length": 10.0,
+      "width": 6.7,
+      "yawDeg": 0.0,
+      "baseY": 219.535,
+      "height": 12.84,
+      "aabb": [
+        105.2,
+        115.2,
+        -808.85,
+        -802.15
+      ],
+      "footprint_xz": [
+        [
+          105.2,
+          -802.15
+        ],
+        [
+          115.2,
+          -802.15
+        ],
+        [
+          115.2,
+          -808.85
+        ],
+        [
+          105.2,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_37_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 145.12,
+      "cz": -802.62,
+      "length": 12.45,
+      "width": 9.15,
+      "yawDeg": 90.0,
+      "baseY": 218.414,
+      "height": 12.295,
+      "aabb": [
+        140.55,
+        149.7,
+        -808.85,
+        -796.4
+      ],
+      "footprint_xz": [
+        [
+          140.55,
+          -796.4
+        ],
+        [
+          149.7,
+          -796.4
+        ],
+        [
+          149.7,
+          -808.85
+        ],
+        [
+          140.55,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_39_doppelhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 157.88,
+      "cz": -801.8,
+      "length": 15.74,
+      "width": 14.1,
+      "yawDeg": 0.0,
+      "baseY": 217.948,
+      "height": 12.84,
+      "aabb": [
+        150.01,
+        165.75,
+        -808.85,
+        -794.75
+      ],
+      "footprint_xz": [
+        [
+          150.01,
+          -794.75
+        ],
+        [
+          165.75,
+          -794.75
+        ],
+        [
+          165.75,
+          -808.85
+        ],
+        [
+          150.01,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_39a_bungalow",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 183.11,
+      "cz": -802.45,
+      "length": 13.79,
+      "width": 12.8,
+      "yawDeg": 0.0,
+      "baseY": 217.39,
+      "height": 4.4,
+      "aabb": [
+        176.21,
+        190.0,
+        -808.85,
+        -796.05
+      ],
+      "footprint_xz": [
+        [
+          176.21,
+          -796.05
+        ],
+        [
+          190.0,
+          -796.05
+        ],
+        [
+          190.0,
+          -808.85
+        ],
+        [
+          176.21,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_39a_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 173.45,
+      "cz": -806.65,
+      "length": 4.9,
+      "width": 4.4,
+      "yawDeg": 0.0,
+      "baseY": 218.502,
+      "height": 2.95,
+      "aabb": [
+        171.0,
+        175.9,
+        -808.85,
+        -804.45
+      ],
+      "footprint_xz": [
+        [
+          171.0,
+          -804.45
+        ],
+        [
+          175.9,
+          -804.45
+        ],
+        [
+          175.9,
+          -808.85
+        ],
+        [
+          171.0,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_41_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 194.23,
+      "cz": -804.0,
+      "length": 8.5,
+      "width": 3.85,
+      "yawDeg": 90.0,
+      "baseY": 217.651,
+      "height": 4.0,
+      "aabb": [
+        192.3,
+        196.15,
+        -808.25,
+        -799.75
+      ],
+      "footprint_xz": [
+        [
+          192.3,
+          -799.75
+        ],
+        [
+          196.15,
+          -799.75
+        ],
+        [
+          196.15,
+          -808.25
+        ],
+        [
+          192.3,
+          -808.25
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_41a_annex",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 198.65,
+      "cz": -804.23,
+      "length": 9.25,
+      "width": 4.3,
+      "yawDeg": 90.0,
+      "baseY": 217.386,
+      "height": 3.87,
+      "aabb": [
+        196.5,
+        200.8,
+        -808.85,
+        -799.6
+      ],
+      "footprint_xz": [
+        [
+          196.5,
+          -799.6
+        ],
+        [
+          200.8,
+          -799.6
+        ],
+        [
+          200.8,
+          -808.85
+        ],
+        [
+          196.5,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_altenritter_strip_haus_02",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 153.5,
+      "cz": -685.6,
+      "length": 16.6,
+      "width": 10.0,
+      "yawDeg": 0.0,
+      "baseY": 215.059,
+      "height": 9.69,
+      "aabb": [
+        145.2,
+        161.8,
+        -690.6,
+        -680.6
+      ],
+      "footprint_xz": [
+        [
+          145.2,
+          -680.6
+        ],
+        [
+          161.8,
+          -680.6
+        ],
+        [
+          161.8,
+          -690.6
+        ],
+        [
+          145.2,
+          -690.6
+        ]
+      ]
+    },
+    {
+      "id": "mz08_altenritter_strip_haus_03",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 171.8,
+      "cz": -687.1,
+      "length": 16.0,
+      "width": 11.4,
+      "yawDeg": 0.0,
+      "baseY": 214.942,
+      "height": 9.692,
+      "aabb": [
+        163.8,
+        179.8,
+        -692.8,
+        -681.4
+      ],
+      "footprint_xz": [
+        [
+          163.8,
+          -681.4
+        ],
+        [
+          179.8,
+          -681.4
+        ],
+        [
+          179.8,
+          -692.8
+        ],
+        [
+          163.8,
+          -692.8
+        ]
+      ]
+    },
+    {
+      "id": "mz08_altenritter_strip_haus_04",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 189.1,
+      "cz": -686.9,
+      "length": 14.6,
+      "width": 11.4,
+      "yawDeg": 0.0,
+      "baseY": 214.937,
+      "height": 9.69,
+      "aabb": [
+        181.8,
+        196.4,
+        -692.6,
+        -681.2
+      ],
+      "footprint_xz": [
+        [
+          181.8,
+          -681.2
+        ],
+        [
+          196.4,
+          -681.2
+        ],
+        [
+          196.4,
+          -692.6
+        ],
+        [
+          181.8,
+          -692.6
+        ]
+      ]
+    },
+    {
+      "id": "bz_mz08_altenritter_nw_wall_strip_west_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 144.1,
+      "cz": -684.4,
+      "length": 12.0,
+      "width": 0.32,
+      "yawDeg": 90.0,
+      "baseY": 215.12,
+      "height": 1.574,
+      "aabb": [
+        143.94,
+        144.26,
+        -690.4,
+        -678.4
+      ]
+    }
+  ]
+}

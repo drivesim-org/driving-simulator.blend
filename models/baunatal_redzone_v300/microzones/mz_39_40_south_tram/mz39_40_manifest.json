@@ -1,0 +1,613 @@
+{
+  "id": "bz_mz39_40_south_tram",
+  "glb": "bz_mz39_40_south_tram.glb",
+  "anchor_xz": [
+    555.0,
+    150.0
+  ],
+  "anchor_y": 214.08,
+  "radius": 190.0,
+  "hard_gates": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 1.9995,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00328,
+    "max_parking_above_fsb_m": 0.022,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 22.62,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "collision_boxes": [
+    {
+      "id": "bz_mz39_40_south_tram_W2_north_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 573.04,
+      "cz": 296.85,
+      "length": 5.29,
+      "width": 0.34,
+      "yawDeg": 24.92,
+      "baseY": 213.035,
+      "height": 1.067,
+      "aabb": [
+        570.57,
+        575.52,
+        295.58,
+        298.12
+      ]
+    },
+    {
+      "id": "bz_mz39_40_south_tram_W2_mid_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 576.09,
+      "cz": 303.4,
+      "length": 3.64,
+      "width": 0.34,
+      "yawDeg": 24.87,
+      "baseY": 212.896,
+      "height": 0.95,
+      "aabb": [
+        574.36,
+        577.81,
+        302.48,
+        304.32
+      ]
+    },
+    {
+      "id": "bz_mz39_40_south_tram_W2_south_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 579.49,
+      "cz": 310.75,
+      "length": 4.85,
+      "width": 0.34,
+      "yawDeg": 24.87,
+      "baseY": 212.761,
+      "height": 0.95,
+      "aabb": [
+        577.22,
+        581.76,
+        309.58,
+        311.92
+      ]
+    },
+    {
+      "id": "mz3940_rd_west_annex_113",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 454.38,
+      "cz": 115.12,
+      "length": 4.35,
+      "width": 1.95,
+      "yawDeg": 0.0,
+      "baseY": 215.614,
+      "height": 7.89,
+      "aabb": [
+        452.2,
+        456.55,
+        114.15,
+        116.1
+      ],
+      "footprint_xz": [
+        [
+          452.2,
+          116.1
+        ],
+        [
+          456.55,
+          116.1
+        ],
+        [
+          456.55,
+          114.15
+        ],
+        [
+          452.2,
+          114.15
+        ]
+      ]
+    },
+    {
+      "id": "mz3940_rd_west_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 460.0,
+      "cz": 119.28,
+      "length": 2.4,
+      "width": 1.75,
+      "yawDeg": 0.0,
+      "baseY": 215.594,
+      "height": 3.5,
+      "aabb": [
+        458.8,
+        461.2,
+        118.4,
+        120.15
+      ],
+      "footprint_xz": [
+        [
+          458.8,
+          120.15
+        ],
+        [
+          461.2,
+          120.15
+        ],
+        [
+          461.2,
+          118.4
+        ],
+        [
+          458.8,
+          118.4
+        ]
+      ]
+    },
+    {
+      "id": "mz3940_tha_south_garden_apt",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 582.85,
+      "cz": 300.4,
+      "length": 6.4,
+      "width": 4.5,
+      "yawDeg": 90.0,
+      "baseY": 212.66,
+      "height": 10.81,
+      "aabb": [
+        580.6,
+        585.1,
+        297.2,
+        303.6
+      ],
+      "footprint_xz": [
+        [
+          580.6,
+          303.6
+        ],
+        [
+          585.1,
+          303.6
+        ],
+        [
+          585.1,
+          297.2
+        ],
+        [
+          580.6,
+          297.2
+        ]
+      ]
+    },
+    {
+      "id": "mz3940_tha_south_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz39_40_south_tram",
+      "cx": 582.15,
+      "cz": 306.7,
+      "length": 2.6,
+      "width": 2.3,
+      "yawDeg": 90.0,
+      "baseY": 212.669,
+      "height": 3.45,
+      "aabb": [
+        581.0,
+        583.3,
+        305.4,
+        308.0
+      ],
+      "footprint_xz": [
+        [
+          581.0,
+          308.0
+        ],
+        [
+          583.3,
+          308.0
+        ],
+        [
+          583.3,
+          305.4
+        ],
+        [
+          581.0,
+          305.4
+        ]
+      ]
+    }
+  ],
+  "masks": [
+    {
+      "minX": 451.86,
+      "maxX": 456.9,
+      "minZ": 114.06,
+      "maxZ": 116.42,
+      "label": "mz3940_rd_west_annex_113"
+    },
+    {
+      "minX": 458.6,
+      "maxX": 461.4,
+      "minZ": 118.2,
+      "maxZ": 120.35,
+      "label": "mz3940_rd_west_garage"
+    },
+    {
+      "minX": 580.1,
+      "maxX": 585.26,
+      "minZ": 297.04,
+      "maxZ": 303.76,
+      "label": "mz3940_tha_south_garden_apt"
+    },
+    {
+      "minX": 580.8,
+      "maxX": 583.5,
+      "minZ": 305.2,
+      "maxZ": 308.2,
+      "label": "mz3940_tha_south_garage"
+    }
+  ],
+  "tree_instances": [
+    {
+      "id": "mz39_40_tree_01_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 590.8,
+      "z": 11.6,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        590.8,
+        11.6
+      ],
+      "yawDeg": 25.0,
+      "scale": 0.78,
+      "radius": 190.0
+    },
+    {
+      "id": "mz39_40_tree_02_broadleaf",
+      "glb": "tree_broadleaf_lod1.glb",
+      "x": 607.5,
+      "z": 11.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        607.5,
+        11.5
+      ],
+      "yawDeg": 140.0,
+      "scale": 0.8,
+      "radius": 190.0
+    },
+    {
+      "id": "mz39_40_tree_03_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 621.0,
+      "z": 11.2,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        621.0,
+        11.2
+      ],
+      "yawDeg": 260.0,
+      "scale": 0.76,
+      "radius": 190.0
+    },
+    {
+      "id": "mz39_40_tree_04_birch",
+      "glb": "tree_birch_lod1.glb",
+      "x": 513.5,
+      "z": 154.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        513.5,
+        154.5
+      ],
+      "yawDeg": 80.0,
+      "scale": 0.78,
+      "radius": 190.0
+    },
+    {
+      "id": "mz39_40_tree_05_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 584.3,
+      "z": 309.3,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        584.3,
+        309.3
+      ],
+      "yawDeg": 170.0,
+      "scale": 0.76,
+      "radius": 190.0
+    },
+    {
+      "id": "mz39_40_tree_06_broadleaf",
+      "glb": "tree_broadleaf_lod1.glb",
+      "x": 455.6,
+      "z": 126.0,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        455.6,
+        126.0
+      ],
+      "yawDeg": 55.0,
+      "scale": 0.74,
+      "radius": 190.0
+    }
+  ],
+  "lamp_positions": [
+    [
+      587.9,
+      9.3
+    ],
+    [
+      610.5,
+      8.45
+    ],
+    [
+      572.55,
+      296.55
+    ],
+    [
+      512.8,
+      145.0
+    ]
+  ],
+  "mz39_40_telemetry": {
+    "kerb_profiles": [
+      {
+        "name": "K1_TramEast_A",
+        "max_curv_fine": 0.0043,
+        "max_curv_1m": 0.00088,
+        "max_step_1m": 0.0063,
+        "min_gap_vs_fsb_kerb_m": 0.0883,
+        "max_gap_vs_fsb_kerb_m": 0.1648,
+        "max_curb_h_m": 0.1357,
+        "curb_top_above_road_max_m": 0.1357,
+        "curb_top_max_y_m": 211.11
+      },
+      {
+        "name": "K2_TramEast_B",
+        "max_curv_fine": 0.00857,
+        "max_curv_1m": 0.00209,
+        "max_step_1m": 0.0154,
+        "min_gap_vs_fsb_kerb_m": 0.0448,
+        "max_gap_vs_fsb_kerb_m": 0.1507,
+        "max_curb_h_m": 0.1575,
+        "curb_top_above_road_max_m": 0.1575,
+        "curb_top_max_y_m": 210.833
+      },
+      {
+        "name": "K3a_THA_North",
+        "max_curv_fine": 0.0118,
+        "max_curv_1m": 0.00328,
+        "max_step_1m": 0.0199,
+        "min_gap_vs_fsb_kerb_m": 0.0261,
+        "max_gap_vs_fsb_kerb_m": 0.149,
+        "max_curb_h_m": 0.2825,
+        "curb_top_above_road_max_m": 0.2825,
+        "curb_top_max_y_m": 213.666
+      },
+      {
+        "name": "K3b_THA_South",
+        "max_curv_fine": 0.00093,
+        "max_curv_1m": 0.00023,
+        "max_step_1m": 0.0059,
+        "min_gap_vs_fsb_kerb_m": 0.0261,
+        "max_gap_vs_fsb_kerb_m": 0.0846,
+        "max_curb_h_m": 0.3088,
+        "curb_top_above_road_max_m": 0.3088,
+        "curb_top_max_y_m": 213.293
+      }
+    ],
+    "bldg_custom_details": [
+      {
+        "building": "mz3940_rd_west_annex_113",
+        "detail": "chimney",
+        "pos": [
+          454.4,
+          115.1
+        ]
+      },
+      {
+        "building": "mz3940_rd_west_garage",
+        "detail": "garage_door_proud",
+        "face": "S",
+        "u": 1.2
+      },
+      {
+        "building": "mz3940_tha_south_garden_apt",
+        "detail": "dormer",
+        "face": "W",
+        "u": 1.55
+      },
+      {
+        "building": "mz3940_tha_south_garden_apt",
+        "detail": "dormer",
+        "face": "W",
+        "u": 3.3
+      },
+      {
+        "building": "mz3940_tha_south_garden_apt",
+        "detail": "chimney",
+        "pos": [
+          582.9,
+          299.4
+        ]
+      },
+      {
+        "building": "mz3940_tha_south_garden_apt",
+        "detail": "chimney",
+        "pos": [
+          582.9,
+          301.6
+        ]
+      },
+      {
+        "building": "mz3940_tha_south_garage",
+        "detail": "garage_door_proud",
+        "face": "N",
+        "u": 1.15
+      },
+      {
+        "building": "lamp_01",
+        "detail": "streetlamp",
+        "pos": [
+          587.9,
+          9.3
+        ]
+      },
+      {
+        "building": "lamp_02",
+        "detail": "streetlamp",
+        "pos": [
+          610.5,
+          8.45
+        ]
+      },
+      {
+        "building": "lamp_03",
+        "detail": "streetlamp",
+        "pos": [
+          572.55,
+          296.55
+        ]
+      },
+      {
+        "building": "lamp_04",
+        "detail": "streetlamp",
+        "pos": [
+          512.8,
+          145.0
+        ]
+      }
+    ],
+    "parking_aprons": [
+      {
+        "name": "gate_tram1",
+        "rect": [
+          584.2,
+          585.6,
+          9.5,
+          13.2
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "gate_tram2",
+        "rect": [
+          613.6,
+          615.0,
+          8.5,
+          13.2
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "gate_south",
+        "rect": [
+          574.8,
+          578.2,
+          301.9,
+          303.7
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "apron_tha_north",
+        "rect": [
+          577.9,
+          584.85,
+          295.95,
+          297.2
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "tha_south_terrace",
+        "rect": [
+          578.2,
+          583.42,
+          303.75,
+          305.05
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "tha_garage_npad",
+        "rect": [
+          575.0,
+          583.42,
+          305.05,
+          305.4
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "apron_rd_entry",
+        "rect": [
+          456.62,
+          458.8,
+          114.3,
+          116.15
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "walkway_tha_door",
+        "kind": "walkway_strip",
+        "rect": [
+          573.94,
+          580.62,
+          299.55,
+          301.45
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "driveway_tha_garage",
+        "kind": "walkway_strip",
+        "rect": [
+          575.1,
+          581.02,
+          305.4,
+          308.55
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "apron_rd_courtyard",
+        "rect": [
+          452.0,
+          458.8,
+          116.15,
+          120.6
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "driveway_rd_garage",
+        "kind": "driveway_trap",
+        "rect": [
+          458.8,
+          461.5,
+          120.15,
+          135.05
+        ],
+        "max_above_fsb_m": 0.022
+      }
+    ]
+  }
+}

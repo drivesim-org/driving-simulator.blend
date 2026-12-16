@@ -1,0 +1,1026 @@
+{
+ "id": "bz_redzone_traffic_signals_de",
+ "module": "mz_traffic_signals",
+ "title": "Baunatal Red-Zone German Peitschenmast Traffic Signal Cantilevers & Pedestrian Signal Poles",
+ "anchor_xz": [
+  389.25,
+  -222.55
+ ],
+ "anchor_y": 213.5804,
+ "radius": 2500.0,
+ "glb": "landmarks/bz_redzone_traffic_signals_de.glb",
+ "glb_size_mib": 1.677,
+ "counts": {
+  "junctions": 19,
+  "cantilever_masts": 19,
+  "pedestrian_poles": 43,
+  "signal_heads": 57,
+  "ped_signal_heads": 43,
+  "anforderungstaster": 62,
+  "stvo_signs": 43
+ },
+ "vertices": 22428,
+ "vertices_unwelded": 67920,
+ "triangles": 30578,
+ "materials": [
+  "TS_ConcreteFootingDE",
+  "TS_GalvSteelDE",
+  "TS_SignalBlackDE",
+  "TS_SignWhiteDE",
+  "TS_LensRedLitDE",
+  "TS_LensAmberOffDE",
+  "TS_LensGreenOffDE",
+  "TS_SignalYellowDE",
+  "TS_SignsAtlasDE",
+  "TS_PedAtlasDE",
+  "TS_LensRedOffDE",
+  "TS_LensGreenLitDE"
+ ],
+ "construction": {
+  "footing_buried_below_min_ground_m": 1.05,
+  "boom_clearance_y_rel_m": 6.84,
+  "overhead_head_bottom_rel_m": 5.91,
+  "min_road_clearance_required_m": 5.35,
+  "peitschenmast_finial": "none (smooth continuous curved elbow)",
+  "anforderungstaster_center_rel_ground_m": 1.0,
+  "anforderungstaster_mount_offset_formula": "pole_radius + box_depth/2 - 0.01"
+ },
+ "junctions": [
+  {
+   "id": "alt_aquapark",
+   "name": "Altenritter Strasse / Am Stadtpark / AquaPark",
+   "center": [
+    614.4,
+    -711.0
+   ],
+   "mast": {
+    "x": 612.15,
+    "z": -716.2,
+    "y_ref": 210.2732,
+    "y_bot": 208.9722,
+    "boom_yaw_deg": 105.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.96593,
+     0.25882
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 210.3493,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.834
+   },
+   "peds": [
+    {
+     "x": 604.1,
+     "z": -718.5,
+     "y_ref": 210.2218,
+     "y_bot": 208.9147,
+     "yaw_deg": 105.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 620.9,
+     "z": -715.7,
+     "y_ref": 209.9993,
+     "y_bot": 208.6983,
+     "yaw_deg": 105.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 609.0,
+     "z": -707.65,
+     "y_ref": 210.466,
+     "y_bot": 208.8169,
+     "yaw_deg": 225.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "alt_rathaus",
+   "name": "Altenritter Strasse / Rathaus Crossing",
+   "center": [
+    886.7,
+    -648.0
+   ],
+   "mast": {
+    "x": 881.65,
+    "z": -642.75,
+    "y_ref": 208.8047,
+    "y_bot": 207.5003,
+    "boom_yaw_deg": 270.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     -1.0,
+     0.0
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 208.88,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.835
+   },
+   "peds": [
+    {
+     "x": 873.25,
+     "z": -642.9,
+     "y_ref": 208.64,
+     "y_bot": 207.3726,
+     "yaw_deg": 270.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 891.8,
+     "z": -640.8,
+     "y_ref": 208.6474,
+     "y_bot": 207.3451,
+     "yaw_deg": 270.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 881.3,
+     "z": -655.15,
+     "y_ref": 208.64,
+     "y_bot": 207.3373,
+     "yaw_deg": 90.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "birkenallee_altritter",
+   "name": "Birkenallee / Altenritter Strasse",
+   "center": [
+    1090.6,
+    -637.1
+   ],
+   "mast": {
+    "x": 1091.37,
+    "z": -642.575,
+    "y_ref": 206.3145,
+    "y_bot": 205.022,
+    "boom_yaw_deg": 45.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.70711,
+     -0.70711
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 206.3862,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.838
+   },
+   "peds": [
+    {
+     "x": 1083.1,
+     "z": -642.85,
+     "y_ref": 206.3437,
+     "y_bot": 205.0198,
+     "yaw_deg": 45.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1085.9,
+     "z": -635.5,
+     "y_ref": 206.3761,
+     "y_bot": 204.7675,
+     "yaw_deg": 30.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1099.55,
+     "z": -643.2,
+     "y_ref": 206.6687,
+     "y_bot": 205.25,
+     "yaw_deg": 225.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "fea_central_5arm",
+   "name": "Friedrich-Ebert-Allee / Rudolf-Diesel-Str. 5-Arm",
+   "center": [
+    525.7,
+    -310.5
+   ],
+   "mast": {
+    "x": 531.65,
+    "z": -303.3,
+    "y_ref": 213.4317,
+    "y_bot": 212.0032,
+    "boom_yaw_deg": 180.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.0,
+     1.0
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 213.3289,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.013
+   },
+   "peds": [
+    {
+     "x": 522.75,
+     "z": -298.4,
+     "y_ref": 213.4129,
+     "y_bot": 211.7474,
+     "yaw_deg": 0.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 538.85,
+     "z": -306.8,
+     "y_ref": 213.4407,
+     "y_bot": 212.0044,
+     "yaw_deg": 210.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "fea_kirch_arc",
+   "name": "Friedrich-Ebert-Allee / Kirchbaunaer-Arc Arterial Crossing",
+   "center": [
+    393.3,
+    -303.1
+   ],
+   "mast": {
+    "x": 386.5,
+    "z": -308.5,
+    "y_ref": 214.3718,
+    "y_bot": 212.95,
+    "boom_yaw_deg": 75.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.96593,
+     -0.25882
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 214.2781,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.004
+   },
+   "peds": [
+    {
+     "x": 379.85,
+     "z": -310.6,
+     "y_ref": 214.4158,
+     "y_bot": 212.9876,
+     "yaw_deg": 75.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "fea_langenberg_europaplatz",
+   "name": "Friedrich-Ebert-Allee / Langenbergstrasse / Europaplatz",
+   "center": [
+    830.5,
+    -358.8
+   ],
+   "mast": {
+    "x": 826.111,
+    "z": -362.595,
+    "y_ref": 209.8399,
+    "y_bot": 208.3944,
+    "boom_yaw_deg": 90.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     1.0,
+     0.0
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 209.7172,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.033
+   },
+   "peds": [
+    {
+     "x": 817.75,
+     "z": -363.85,
+     "y_ref": 210.0164,
+     "y_bot": 208.6044,
+     "yaw_deg": 90.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 832.8,
+     "z": -367.7,
+     "y_ref": 209.6899,
+     "y_bot": 208.2484,
+     "yaw_deg": 120.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 832.45,
+     "z": -372.6,
+     "y_ref": 209.6421,
+     "y_bot": 208.2092,
+     "yaw_deg": 120.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "fea_sds_west",
+   "name": "Friedrich-Ebert-Allee / Schulze-Delitzsch-Str. / Bahnhofstr.",
+   "center": [
+    -333.6,
+    -361.3
+   ],
+   "mast": {
+    "x": -337.95,
+    "z": -353.4,
+    "y_ref": 225.4573,
+    "y_bot": 224.1514,
+    "boom_yaw_deg": 75.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.96593,
+     -0.25882
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 225.4852,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.882
+   },
+   "peds": [
+    {
+     "x": -346.0,
+     "z": -354.1,
+     "y_ref": 225.3747,
+     "y_bot": 224.0035,
+     "yaw_deg": 75.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": -343.2,
+     "z": -362.85,
+     "y_ref": 225.4696,
+     "y_bot": 224.1576,
+     "yaw_deg": 75.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "fea_stadthalle",
+   "name": "Friedrich-Ebert-Allee / Stadthalle Signalized Crossing",
+   "center": [
+    708.1,
+    -346.0
+   ],
+   "mast": {
+    "x": 712.65,
+    "z": -343.0,
+    "y_ref": 211.7773,
+    "y_bot": 210.3967,
+    "boom_yaw_deg": 180.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.0,
+     1.0
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 211.8743,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.813
+   },
+   "peds": [
+    {
+     "x": 719.15,
+     "z": -337.75,
+     "y_ref": 211.4141,
+     "y_bot": 210.0549,
+     "yaw_deg": 105.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 715.65,
+     "z": -351.05,
+     "y_ref": 211.7368,
+     "y_bot": 210.4839,
+     "yaw_deg": 180.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "kirchbaunaer_markt",
+   "name": "Kirchbaunaer Str. / Marktstrasse",
+   "center": [
+    993.0,
+    -150.7
+   ],
+   "mast": {
+    "x": 982.0,
+    "z": -149.3,
+    "y_ref": 203.4882,
+    "y_bot": 202.054,
+    "boom_yaw_deg": 285.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     -0.96593,
+     -0.25882
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 203.3718,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.026
+   },
+   "peds": [
+    {
+     "x": 981.65,
+     "z": -157.85,
+     "y_ref": 203.56,
+     "y_bot": 202.0708,
+     "yaw_deg": 105.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 986.55,
+     "z": -156.8,
+     "y_ref": 203.4074,
+     "y_bot": 201.7435,
+     "yaw_deg": 105.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 986.2,
+     "z": -142.8,
+     "y_ref": 203.1712,
+     "y_bot": 202.0535,
+     "yaw_deg": 0.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "kirchbaunaer_mozart",
+   "name": "Kirchbaunaer Str. / Mozartstrasse",
+   "center": [
+    1079.0,
+    213.1
+   ],
+   "mast": {
+    "x": 1082.495,
+    "z": 208.361,
+    "y_ref": 201.1649,
+    "y_bot": 199.7432,
+    "boom_yaw_deg": 165.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.25882,
+     0.96593
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 201.0505,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.024
+   },
+   "peds": [
+    {
+     "x": 1090.4,
+     "z": 204.55,
+     "y_ref": 200.002,
+     "y_bot": 198.6671,
+     "yaw_deg": 345.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1072.55,
+     "z": 213.65,
+     "y_ref": 200.8452,
+     "y_bot": 199.7386,
+     "yaw_deg": 345.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "kirchbaunaer_stadtmitte",
+   "name": "Kirchbaunaer Str. / Stadtmitte East",
+   "center": [
+    990.7,
+    -27.8
+   ],
+   "mast": {
+    "x": 989.5,
+    "z": -21.3,
+    "y_ref": 203.235,
+    "y_bot": 201.934,
+    "boom_yaw_deg": 15.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     -0.25882,
+     0.96593
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 203.2623,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.883
+   },
+   "peds": [
+    {
+     "x": 987.05,
+     "z": -29.7,
+     "y_ref": 203.2421,
+     "y_bot": 201.9361,
+     "yaw_deg": 15.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 999.65,
+     "z": -21.3,
+     "y_ref": 203.3233,
+     "y_bot": 201.8832,
+     "yaw_deg": 195.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "kirchbaunaer_wiesental_markt",
+   "name": "Kirchbaunaer Str. / Im Wiesental / Marktstrasse",
+   "center": [
+    1038.4,
+    -261.1
+   ],
+   "mast": {
+    "x": 1040.0,
+    "z": -256.35,
+    "y_ref": 203.7302,
+    "y_bot": 202.4418,
+    "boom_yaw_deg": 15.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.25882,
+     -0.96593
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 203.8508,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.789
+   },
+   "peds": [
+    {
+     "x": 1048.4,
+     "z": -257.75,
+     "y_ref": 203.7091,
+     "y_bot": 202.5992,
+     "yaw_deg": 195.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1035.1,
+     "z": -263.7,
+     "y_ref": 203.7716,
+     "y_bot": 202.61,
+     "yaw_deg": 15.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "rd_lindenhof_north",
+   "name": "Rudolf-Diesel-Strasse / Lindenhof / Kaethe-Kollwitz-Weg",
+   "center": [
+    569.0,
+    135.3
+   ],
+   "mast": {
+    "x": 562.444,
+    "z": 133.994,
+    "y_ref": 214.3417,
+    "y_bot": 212.9126,
+    "boom_yaw_deg": 60.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.86603,
+     -0.5
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 214.1831,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.069
+   },
+   "peds": [
+    {
+     "x": 554.5,
+     "z": 131.65,
+     "y_ref": 214.2014,
+     "y_bot": 212.8999,
+     "yaw_deg": 240.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 567.1,
+     "z": 143.9,
+     "y_ref": 214.2674,
+     "y_bot": 212.8932,
+     "yaw_deg": 240.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "tha_beethoven_w",
+   "name": "Theodor-Heuss-Allee / Beethovenstrasse Crossing West",
+   "center": [
+    704.8,
+    177.8
+   ],
+   "mast": {
+    "x": 703.12,
+    "z": 183.875,
+    "y_ref": 211.7754,
+    "y_bot": 210.325,
+    "boom_yaw_deg": 45.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.70711,
+     -0.70711
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 211.6398,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.046
+   },
+   "peds": [
+    {
+     "x": 695.9,
+     "z": 188.15,
+     "y_ref": 211.885,
+     "y_bot": 210.4788,
+     "yaw_deg": 225.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 712.7,
+     "z": 185.0,
+     "y_ref": 211.611,
+     "y_bot": 209.9765,
+     "yaw_deg": 225.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "tha_kkw",
+   "name": "Theodor-Heuss-Allee / Kaethe-Kollwitz-Weg Crossing",
+   "center": [
+    655.7,
+    193.1
+   ],
+   "mast": {
+    "x": 659.05,
+    "z": 199.25,
+    "y_ref": 212.7976,
+    "y_bot": 211.3592,
+    "boom_yaw_deg": 225.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.70711,
+     -0.70711
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 212.6982,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.009
+   },
+   "peds": [
+    {
+     "x": 667.45,
+     "z": 197.85,
+     "y_ref": 212.6371,
+     "y_bot": 211.0625,
+     "yaw_deg": 225.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 652.05,
+     "z": 204.15,
+     "y_ref": 212.8934,
+     "y_bot": 211.4058,
+     "yaw_deg": 225.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "tha_rd_curve",
+   "name": "Theodor-Heuss-Allee / Rudolf-Diesel-Str. Curve Crossing",
+   "center": [
+    603.4,
+    215.1
+   ],
+   "mast": {
+    "x": 596.8,
+    "z": 217.4,
+    "y_ref": 213.9154,
+    "y_bot": 212.2998,
+    "boom_yaw_deg": 15.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.25882,
+     -0.96593
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 213.801,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.024
+   },
+   "peds": [
+    {
+     "x": 591.35,
+     "z": 211.1,
+     "y_ref": 214.0823,
+     "y_bot": 212.4759,
+     "yaw_deg": 300.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 602.55,
+     "z": 224.75,
+     "y_ref": 213.7922,
+     "y_bot": 212.3492,
+     "yaw_deg": 195.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 602.55,
+     "z": 229.3,
+     "y_ref": 213.4096,
+     "y_bot": 212.1397,
+     "yaw_deg": 195.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "ulmen_nordhoff_altritter",
+   "name": "Ulmenstrasse / Heinrich-Nordhoff-Str. / Altenritter Str.",
+   "center": [
+    1186.7,
+    -584.1
+   ],
+   "mast": {
+    "x": 1191.061,
+    "z": -589.295,
+    "y_ref": 204.8865,
+    "y_bot": 203.58,
+    "boom_yaw_deg": 105.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     -0.96593,
+     -0.25882
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 204.9548,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.842
+   },
+   "peds": [
+    {
+     "x": 1184.8,
+     "z": -595.1,
+     "y_ref": 204.6421,
+     "y_bot": 203.3457,
+     "yaw_deg": 105.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1195.3,
+     "z": -580.75,
+     "y_ref": 204.7291,
+     "y_bot": 203.4801,
+     "yaw_deg": 105.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1198.8,
+     "z": -590.9,
+     "y_ref": 204.7128,
+     "y_bot": 203.4076,
+     "yaw_deg": 105.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "alt_nordhoff_ne",
+   "name": "Altenritter Str. / Heinrich-Nordhoff-Str. NE Gate",
+   "center": [
+    1241.5,
+    -586.2
+   ],
+   "mast": {
+    "x": 1246.25,
+    "z": -591.6,
+    "y_ref": 204.8192,
+    "y_bot": 203.5141,
+    "boom_yaw_deg": 75.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     0.96593,
+     -0.25882
+    ],
+    "main_state": "green",
+    "mast_top_rel": 6.906,
+    "max_road_y": 204.8474,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 5.882
+   },
+   "peds": [
+    {
+     "x": 1240.3,
+     "z": -597.9,
+     "y_ref": 204.9658,
+     "y_bot": 203.7318,
+     "yaw_deg": 255.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    },
+    {
+     "x": 1253.7,
+     "z": -591.95,
+     "y_ref": 204.6375,
+     "y_bot": 203.3945,
+     "yaw_deg": 135.0,
+     "ped_state": "red",
+     "pole_top_rel": 3.545
+    }
+   ]
+  },
+  {
+   "id": "fea_rd_ped_crossing",
+   "name": "Friedrich-Ebert-Allee Pedestrian Signal Crossing East",
+   "center": [
+    561.5,
+    -319.5
+   ],
+   "mast": {
+    "x": 559.25,
+    "z": -315.1,
+    "y_ref": 213.3787,
+    "y_bot": 211.9289,
+    "boom_yaw_deg": 90.0,
+    "boom_len": 4.65,
+    "head_offsets": [
+     2.05,
+     3.85
+    ],
+    "face_dir": [
+     1.0,
+     0.0
+    ],
+    "main_state": "red",
+    "mast_top_rel": 6.906,
+    "max_road_y": 213.2537,
+    "overhead_head_bottom_rel": 5.91,
+    "overhead_min_clearance_m": 6.035
+   },
+   "peds": [
+    {
+     "x": 560.65,
+     "z": -323.5,
+     "y_ref": 213.3679,
+     "y_bot": 211.9448,
+     "yaw_deg": 90.0,
+     "ped_state": "green",
+     "pole_top_rel": 3.545
+    }
+   ]
+  }
+ ]
+}

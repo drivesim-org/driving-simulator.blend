@@ -1,0 +1,21 @@
+{
+  "id": "bus_citaro",
+  "raw_tris": 73489,
+  "lods": {
+    "0": {
+      "file": "bus_citaro_lod0.glb",
+      "tris": 73489,
+      "bytes": 4976844
+    },
+    "1": {
+      "file": "bus_citaro_lod1.glb",
+      "tris": 18458,
+      "bytes": 1566824
+    },
+    "2": {
+      "file": "bus_citaro_lod2.glb",
+      "tris": 6898,
+      "bytes": 454044
+    }
+  }
+}

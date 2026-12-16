@@ -1,0 +1,38 @@
+{
+  "collision_boxes": 324,
+  "collision_path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/collision_boxes/z1_collisions.json",
+  "reports": {
+    "bz_z1_parkstadion_tennis": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_parkstadion_tennis.glb",
+      "errors": [],
+      "size_mib": 1.17,
+      "image_count": 12,
+      "mesh_count": 1,
+      "material_count": 27
+    },
+    "bz_z1_eks_schools_south": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_eks_schools_south.glb",
+      "errors": [],
+      "size_mib": 2.876,
+      "image_count": 13,
+      "mesh_count": 1,
+      "material_count": 30
+    },
+    "bz_z1_genohotel_west_houses": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_genohotel_west_houses.glb",
+      "errors": [],
+      "size_mib": 3.307,
+      "image_count": 10,
+      "mesh_count": 1,
+      "material_count": 21
+    },
+    "bz_z1_streetscape_roundabouts": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_streetscape_roundabouts.glb",
+      "errors": [],
+      "size_mib": 1.465,
+      "image_count": 7,
+      "mesh_count": 1,
+      "material_count": 23
+    }
+  }
+}

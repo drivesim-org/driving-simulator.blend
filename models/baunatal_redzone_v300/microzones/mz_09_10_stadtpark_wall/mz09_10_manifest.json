@@ -1,0 +1,763 @@
+{
+  "id": "bz_mz09_10_stadtpark_wall",
+  "glb": "bz_mz09_10_stadtpark_wall.glb",
+  "anchor_xz": [
+    650.0,
+    -695.0
+  ],
+  "anchor_y": 209.6,
+  "radius": 190.0,
+  "hard_gates": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 1.8053,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.01489,
+    "max_parking_above_fsb_m": 0.0,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": null,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 2,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "collision_boxes": [
+    {
+      "id": "mz54_amstadtpark12_wingA",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 770.77,
+      "cz": -599.89,
+      "length": 23.6,
+      "width": 10.7,
+      "yawDeg": -75.0,
+      "baseY": 208.244,
+      "height": 14.946,
+      "aabb": [
+        762.55,
+        778.99,
+        -612.68,
+        -587.11
+      ],
+      "footprint_xz": [
+        [
+          772.89,
+          -587.11
+        ],
+        [
+          778.99,
+          -609.91
+        ],
+        [
+          768.66,
+          -612.68
+        ],
+        [
+          762.55,
+          -589.88
+        ]
+      ]
+    },
+    {
+      "id": "mz54_amstadtpark12_wingB",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 777.7,
+      "cz": -593.59,
+      "length": 7.6,
+      "width": 5.85,
+      "yawDeg": -75.0,
+      "baseY": 207.775,
+      "height": 13.488,
+      "aabb": [
+        773.89,
+        781.51,
+        -598.01,
+        -589.16
+      ],
+      "footprint_xz": [
+        [
+          779.54,
+          -589.16
+        ],
+        [
+          781.51,
+          -596.5
+        ],
+        [
+          775.86,
+          -598.01
+        ],
+        [
+          773.89,
+          -590.67
+        ]
+      ]
+    },
+    {
+      "id": "mz09_house_north_altenritter",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 513.4,
+      "cz": -754.0,
+      "length": 8.4,
+      "width": 4.4,
+      "yawDeg": 0.0,
+      "baseY": 212.082,
+      "height": 8.31,
+      "aabb": [
+        509.2,
+        517.6,
+        -756.2,
+        -751.8
+      ],
+      "footprint_xz": [
+        [
+          509.2,
+          -751.8
+        ],
+        [
+          517.6,
+          -751.8
+        ],
+        [
+          517.6,
+          -756.2
+        ],
+        [
+          509.2,
+          -756.2
+        ]
+      ]
+    },
+    {
+      "id": "mz10_east_garage_rowA",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 778.51,
+      "cz": -648.88,
+      "length": 10.65,
+      "width": 2.82,
+      "yawDeg": 90.0,
+      "baseY": 209.125,
+      "height": 4.8,
+      "aabb": [
+        777.1,
+        779.92,
+        -654.2,
+        -643.55
+      ],
+      "footprint_xz": [
+        [
+          777.1,
+          -643.55
+        ],
+        [
+          779.92,
+          -643.55
+        ],
+        [
+          779.92,
+          -654.2
+        ],
+        [
+          777.1,
+          -654.2
+        ]
+      ]
+    },
+    {
+      "id": "mz10_east_garage_rowB",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 777.53,
+      "cz": -623.58,
+      "length": 16.75,
+      "width": 4.77,
+      "yawDeg": 90.0,
+      "baseY": 208.234,
+      "height": 4.8,
+      "aabb": [
+        775.15,
+        779.92,
+        -631.95,
+        -615.2
+      ],
+      "footprint_xz": [
+        [
+          775.15,
+          -615.2
+        ],
+        [
+          779.92,
+          -615.2
+        ],
+        [
+          779.92,
+          -631.95
+        ],
+        [
+          775.15,
+          -631.95
+        ]
+      ]
+    },
+    {
+      "id": "mz10_awo_west_entrance_bay",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 724.45,
+      "cz": -637.0,
+      "length": 7.8,
+      "width": 1.34,
+      "yawDeg": 90.0,
+      "baseY": 208.69,
+      "height": 12.9,
+      "aabb": [
+        723.78,
+        725.12,
+        -640.9,
+        -633.1
+      ],
+      "footprint_xz": [
+        [
+          723.78,
+          -633.1
+        ],
+        [
+          725.12,
+          -633.1
+        ],
+        [
+          725.12,
+          -640.9
+        ],
+        [
+          723.78,
+          -640.9
+        ]
+      ]
+    },
+    {
+      "id": "mz10_awo_south_entrance_porch",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 735.9,
+      "cz": -630.38,
+      "length": 8.2,
+      "width": 1.05,
+      "yawDeg": 0.0,
+      "baseY": 208.434,
+      "height": 3.75,
+      "aabb": [
+        731.8,
+        740.0,
+        -630.9,
+        -629.85
+      ],
+      "footprint_xz": [
+        [
+          731.8,
+          -629.85
+        ],
+        [
+          740.0,
+          -629.85
+        ],
+        [
+          740.0,
+          -630.9
+        ],
+        [
+          731.8,
+          -630.9
+        ]
+      ]
+    },
+    {
+      "id": "mznorth_s1_house",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 724.93,
+      "cz": -801.95,
+      "length": 15.41,
+      "width": 7.4,
+      "yawDeg": 1.13,
+      "baseY": 221.146,
+      "height": 8.492,
+      "aabb": [
+        717.15,
+        732.71,
+        -805.8,
+        -798.1
+      ],
+      "footprint_xz": [
+        [
+          717.2,
+          -798.4
+        ],
+        [
+          732.4,
+          -798.1
+        ],
+        [
+          732.7,
+          -804.9
+        ],
+        [
+          717.3,
+          -805.8
+        ]
+      ]
+    },
+    {
+      "id": "mznorth_s5_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 725.8,
+      "cz": -795.45,
+      "length": 3.9,
+      "width": 3.2,
+      "yawDeg": 90.0,
+      "baseY": 220.261,
+      "height": 3.8,
+      "aabb": [
+        724.2,
+        727.4,
+        -797.4,
+        -793.5
+      ],
+      "footprint_xz": [
+        [
+          724.2,
+          -793.5
+        ],
+        [
+          727.4,
+          -793.5
+        ],
+        [
+          727.4,
+          -797.4
+        ],
+        [
+          724.2,
+          -797.4
+        ]
+      ]
+    },
+    {
+      "id": "mznorth_s2_garage_annex",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 704.35,
+      "cz": -791.28,
+      "length": 4.35,
+      "width": 3.4,
+      "yawDeg": 90.0,
+      "baseY": 218.555,
+      "height": 3.82,
+      "aabb": [
+        702.65,
+        706.05,
+        -793.45,
+        -789.1
+      ],
+      "footprint_xz": [
+        [
+          702.65,
+          -789.1
+        ],
+        [
+          706.05,
+          -789.1
+        ],
+        [
+          706.05,
+          -793.45
+        ],
+        [
+          702.65,
+          -793.45
+        ]
+      ]
+    },
+    {
+      "id": "mznorth_s3_annex_house",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 713.67,
+      "cz": -791.08,
+      "length": 4.95,
+      "width": 4.75,
+      "yawDeg": 0.0,
+      "baseY": 218.347,
+      "height": 7.45,
+      "aabb": [
+        711.2,
+        716.15,
+        -793.45,
+        -788.7
+      ],
+      "footprint_xz": [
+        [
+          711.2,
+          -788.7
+        ],
+        [
+          716.15,
+          -788.7
+        ],
+        [
+          716.15,
+          -793.45
+        ],
+        [
+          711.2,
+          -793.45
+        ]
+      ]
+    },
+    {
+      "id": "mznorth_s4_garden_shed",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 763.4,
+      "cz": -793.15,
+      "length": 4.2,
+      "width": 1.4,
+      "yawDeg": 0.0,
+      "baseY": 219.518,
+      "height": 3.45,
+      "aabb": [
+        761.3,
+        765.5,
+        -793.85,
+        -792.45
+      ],
+      "footprint_xz": [
+        [
+          761.3,
+          -792.45
+        ],
+        [
+          765.5,
+          -792.45
+        ],
+        [
+          765.5,
+          -793.85
+        ],
+        [
+          761.3,
+          -793.85
+        ]
+      ]
+    },
+    {
+      "id": "mznorth_c681_shed",
+      "kind": "building",
+      "landmark_id": "bz_mz09_10_stadtpark_wall",
+      "cx": 686.4,
+      "cz": -778.25,
+      "length": 4.0,
+      "width": 1.4,
+      "yawDeg": 0.0,
+      "baseY": 218.561,
+      "height": 3.65,
+      "aabb": [
+        684.4,
+        688.4,
+        -778.95,
+        -777.55
+      ],
+      "footprint_xz": [
+        [
+          684.4,
+          -777.55
+        ],
+        [
+          688.4,
+          -777.55
+        ],
+        [
+          688.4,
+          -778.95
+        ],
+        [
+          684.4,
+          -778.95
+        ]
+      ]
+    }
+  ],
+  "masks": [
+    {
+      "minX": 761.5,
+      "maxX": 779.92,
+      "minZ": -613.3,
+      "maxZ": -584.6,
+      "label": "mz54_amstadtpark12_wingA"
+    },
+    {
+      "minX": 779.94,
+      "maxX": 782.2,
+      "minZ": -610.75,
+      "maxZ": -584.6,
+      "label": "mz54_amstadtpark12_wingB"
+    },
+    {
+      "minX": 776.4,
+      "maxX": 779.98,
+      "minZ": -654.85,
+      "maxZ": -643.4,
+      "label": "mz66_east_garage_rowA"
+    },
+    {
+      "minX": 774.4,
+      "maxX": 779.98,
+      "minZ": -632.2,
+      "maxZ": -615.0,
+      "label": "mz22_east_garage_rowB"
+    },
+    {
+      "minX": 723.2,
+      "maxX": 726.58,
+      "minZ": -641.45,
+      "maxZ": -630.6,
+      "label": "mz39_awo_west_bay"
+    },
+    {
+      "minX": 731.5,
+      "maxX": 740.2,
+      "minZ": -630.49,
+      "maxZ": -629.2,
+      "label": "mz39_awo_south_porch"
+    },
+    {
+      "minX": 716.5,
+      "maxX": 733.3,
+      "minZ": -806.55,
+      "maxZ": -792.0,
+      "label": "mznorth_infill_row1"
+    },
+    {
+      "minX": 701.9,
+      "maxX": 706.05,
+      "minZ": -797.5,
+      "maxZ": -788.9,
+      "label": "mznorth_s2_garage_sliver"
+    },
+    {
+      "minX": 710.95,
+      "maxX": 716.4,
+      "minZ": -795.6,
+      "maxZ": -788.2,
+      "label": "mznorth_s3_annex_house"
+    },
+    {
+      "minX": 761.1,
+      "maxX": 765.8,
+      "minZ": -798.7,
+      "maxZ": -792.35,
+      "label": "mznorth_s4_garden_shed"
+    },
+    {
+      "minX": 683.0,
+      "maxX": 688.9,
+      "minZ": -779.1,
+      "maxZ": -777.42,
+      "label": "mznorth_c681_shed_sliver"
+    },
+    {
+      "minX": 611.8,
+      "maxX": 611.89,
+      "minZ": -668.45,
+      "maxZ": -668.05,
+      "label": "mz10_c611_riser_sliver"
+    },
+    {
+      "minX": 777.78,
+      "maxX": 777.79,
+      "minZ": -714.0,
+      "maxZ": -707.2,
+      "label": "mz10_c49_corner_sliver"
+    },
+    {
+      "minX": 795.79,
+      "maxX": 796.9,
+      "minZ": -632.49,
+      "maxZ": -631.35,
+      "label": "mz66_sk_corner_sliver"
+    }
+  ],
+  "tree_instances": [],
+  "lamp_positions": [],
+  "mz09_10_telemetry": {
+    "buildings": [
+      {
+        "name": "mz54_amstadtpark12_wingA",
+        "site": "COMP54_AmStadtpark12",
+        "face_w": "2",
+        "face_e": "0",
+        "face_s": "3",
+        "face_n": "1"
+      },
+      {
+        "name": "mz54_amstadtpark12_wingB",
+        "site": "COMP54_AmStadtpark12",
+        "face_e": "0",
+        "face_w": "2"
+      },
+      {
+        "name": "mz09_house_north_altenritter",
+        "site": "MZ09_COMP62_house"
+      },
+      {
+        "name": "mz10_east_garage_rowA",
+        "site": "COMP66_EastGarageA"
+      },
+      {
+        "name": "mz10_east_garage_rowB",
+        "site": "COMP22_EastGarageB"
+      },
+      {
+        "name": "mz10_awo_west_entrance_bay",
+        "site": "COMP39_AWO_WestBay"
+      },
+      {
+        "name": "mz10_awo_south_entrance_porch",
+        "site": "COMP39_AWO_SouthPorch"
+      },
+      {
+        "name": "mznorth_s1_house",
+        "site": "MZ16_north_S1"
+      },
+      {
+        "name": "mznorth_s5_garage",
+        "site": "MZ16_north_S5"
+      },
+      {
+        "name": "mznorth_s2_garage_annex",
+        "site": "MZ16_north_S2"
+      },
+      {
+        "name": "mznorth_s3_annex_house",
+        "site": "MZ16_north_S3"
+      },
+      {
+        "name": "mznorth_s4_garden_shed",
+        "site": "MZ16_north_S4"
+      },
+      {
+        "name": "mznorth_c681_shed",
+        "site": "MZ16_north_C681"
+      }
+    ],
+    "kerb_profiles": [
+      {
+        "name": "C_AmStadtpark12_front",
+        "n_pts": 4,
+        "max_curv": 0.01489,
+        "allowed": 0.015
+      },
+      {
+        "name": "C_EastGarageA_west",
+        "n_pts": 3,
+        "max_curv": 0.00049,
+        "allowed": 0.015
+      },
+      {
+        "name": "C_EastGarageB_west",
+        "n_pts": 3,
+        "max_curv": 0.00584,
+        "allowed": 0.015
+      }
+    ],
+    "hedges": [
+      {
+        "p0": [
+          774.5,
+          -631.9
+        ],
+        "p1": [
+          774.5,
+          -623.6
+        ]
+      },
+      {
+        "p0": [
+          774.5,
+          -623.2
+        ],
+        "p1": [
+          774.5,
+          -615.1
+        ]
+      },
+      {
+        "p0": [
+          776.4,
+          -654.3
+        ],
+        "p1": [
+          776.4,
+          -648.8
+        ]
+      },
+      {
+        "p0": [
+          509.4,
+          -751.5
+        ],
+        "p1": [
+          517.4,
+          -751.5
+        ]
+      },
+      {
+        "p0": [
+          717.5,
+          -798.1
+        ],
+        "p1": [
+          732.2,
+          -797.9
+        ]
+      }
+    ],
+    "accessories": [
+      {
+        "name": "c611_riser_downspout",
+        "pos": [
+          611.86,
+          -668.25
+        ]
+      },
+      {
+        "name": "m66_sk_vent_stack",
+        "pos": [
+          796.32,
+          -631.56
+        ]
+      },
+      {
+        "name": "c49_corner_downspout",
+        "pos": [
+          777.79,
+          -711.82
+        ]
+      }
+    ]
+  }
+}

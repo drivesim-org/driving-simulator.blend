@@ -1,0 +1,608 @@
+{
+  "e39": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "BMW_E39_Touring_Root",
+    "loc": [
+      -0.36,
+      0.34,
+      0.8
+    ],
+    "euler_deg": [
+      -21.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4088,
+      0.0614,
+      0.4139
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9336,
+      -0.3584
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9336,
+      0.3584
+    ],
+    "wheel_center": [
+      -0.361,
+      0.3362,
+      0.7805
+    ],
+    "root_meshes": [
+      "Merged_BMW_E39_Touring_Root",
+      "Merged_Engine_M57D30_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "e38": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "BMW_E38_Root",
+    "loc": [
+      -0.38,
+      0.378,
+      0.802
+    ],
+    "euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4135,
+      0.0601,
+      0.4161
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9359,
+      -0.3523
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9359,
+      0.3523
+    ],
+    "wheel_center": [
+      -0.3804,
+      0.3707,
+      0.7921
+    ],
+    "root_meshes": [
+      "Merged_BMW_E38_Root",
+      "Merged_Engine_V8_M62B44_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "w202": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "MB_W202_Root",
+    "loc": [
+      -0.36,
+      0.332,
+      0.79
+    ],
+    "euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4083,
+      0.0601,
+      0.4112
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9359,
+      -0.3523
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9359,
+      0.3523
+    ],
+    "wheel_center": [
+      -0.3597,
+      0.3245,
+      0.7776
+    ],
+    "root_meshes": [
+      "Merged_Engine_OM611_CDI_Root",
+      "Merged_MB_W202_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "w210": {
+    "pivot": "Steering_Wheel_Pivot",
+    "parent": "MB_W210_Root",
+    "loc": [
+      -0.365,
+      0.25,
+      0.778
+    ],
+    "euler_deg": [
+      -21.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4225,
+      0.0637,
+      0.4164
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9336,
+      -0.3584
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9336,
+      0.3584
+    ],
+    "wheel_center": [
+      -0.3648,
+      0.236,
+      0.772
+    ],
+    "root_meshes": [
+      "Merged_Engine_OM612_R5_Root",
+      "Merged_MB_W210_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "w140": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "MB_W140_Root",
+    "loc": [
+      -0.39,
+      0.432,
+      0.83
+    ],
+    "euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4331,
+      0.0625,
+      0.425
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9359,
+      -0.3523
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9359,
+      0.3523
+    ],
+    "wheel_center": [
+      -0.389,
+      0.4235,
+      0.8199
+    ],
+    "root_meshes": [
+      "Merged_Engine_V8_M119_Root",
+      "Merged_MB_W140_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "astrag": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "Opel_Astra_G_Root",
+    "loc": [
+      -0.335,
+      0.308,
+      0.792
+    ],
+    "euler_deg": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4024,
+      0.0593,
+      0.4017
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9272,
+      -0.3746
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9272,
+      0.3746
+    ],
+    "wheel_center": [
+      -0.3364,
+      0.3075,
+      0.7834
+    ],
+    "root_meshes": [
+      "Merged_Engine_20DTI_X20DTL_Root",
+      "Merged_Opel_Astra_G_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "zafira": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "Opel_Zafira_A_Root",
+    "loc": [
+      -0.355,
+      0.498,
+      0.9
+    ],
+    "euler_deg": [
+      -24.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4002,
+      0.0602,
+      0.403
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9135,
+      -0.4067
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9135,
+      0.4067
+    ],
+    "wheel_center": [
+      -0.3554,
+      0.4947,
+      0.8934
+    ],
+    "root_meshes": [
+      "Merged_Engine_20DTI_16V_Root",
+      "Merged_Opel_Zafira_A_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "vectrab": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "Opel_Vectra_B_Root",
+    "loc": [
+      -0.358,
+      0.318,
+      0.784
+    ],
+    "euler_deg": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4036,
+      0.065,
+      0.4051
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9272,
+      -0.3746
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9272,
+      0.3746
+    ],
+    "wheel_center": [
+      -0.3564,
+      0.3116,
+      0.7788
+    ],
+    "root_meshes": [
+      "Merged_Engine_20DTI_X20DTH_Root",
+      "Merged_Opel_Vectra_B_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "corsab": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "Opel_Corsa_B_Root",
+    "loc": [
+      -0.305,
+      0.125,
+      0.77
+    ],
+    "euler_deg": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.3862,
+      0.0522,
+      0.3898
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9272,
+      -0.3746
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9272,
+      0.3746
+    ],
+    "wheel_center": [
+      -0.3048,
+      0.119,
+      0.7588
+    ],
+    "root_meshes": [
+      "Merged_Engine_15TD_X15DT_Root",
+      "Merged_Opel_Corsa_B_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "omegab": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "Opel_Omega_B_Root",
+    "loc": [
+      -0.36,
+      0.354,
+      0.788
+    ],
+    "euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4136,
+      0.0629,
+      0.4119
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.9359,
+      -0.3523
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.9359,
+      0.3523
+    ],
+    "wheel_center": [
+      -0.3597,
+      0.3425,
+      0.7743
+    ],
+    "root_meshes": [
+      "Merged_Engine_V6_X25XE_Root",
+      "Merged_Opel_Omega_B_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "kastenwagen": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": null,
+    "loc": [
+      -0.46,
+      1.36,
+      1.28
+    ],
+    "euler_deg": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4045,
+      0.1597,
+      0.3947
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "driver_normal": [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    "wheel_center": [
+      -0.46,
+      1.36,
+      1.28
+    ],
+    "root_meshes": [
+      "Merged___ROOT__"
+    ],
+    "separate_col_objs": [
+      "SteeringWheel_Column"
+    ]
+  },
+  "semi_tractor": {
+    "pivot": "SteeringWheel_Pivot",
+    "parent": "SteeringWheel_TiltMount",
+    "loc": [
+      -0.6,
+      2.24,
+      2.13
+    ],
+    "euler_deg": [
+      -36.0,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.4932,
+      0.0851,
+      0.4915
+    ],
+    "thin_axis": "Y",
+    "world_thin": [
+      0.0,
+      0.809,
+      -0.5878
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.809,
+      0.5878
+    ],
+    "wheel_center": [
+      -0.6001,
+      2.2098,
+      2.1144
+    ],
+    "root_meshes": [
+      "Merged_Engine_OM501LA_Root",
+      "Merged_MB_Actros_MP1_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "bus_citaro": {
+    "pivot": "VDV_SteeringWheel_Pivot",
+    "parent": "MB_Citaro_O530_Root",
+    "loc": [
+      -0.74,
+      5.04,
+      1.03
+    ],
+    "euler_deg": [
+      -27.5,
+      0.0,
+      0.0
+    ],
+    "local_span": [
+      0.5219,
+      0.5088,
+      0.059
+    ],
+    "thin_axis": "Z",
+    "world_thin": [
+      0.0,
+      0.4618,
+      0.887
+    ],
+    "driver_normal": [
+      -0.0,
+      -0.4618,
+      -0.887
+    ],
+    "wheel_center": [
+      -0.7396,
+      5.0111,
+      1.0395
+    ],
+    "root_meshes": [
+      "Merged_Engine_OM906_Root",
+      "Merged_Gearbox_Auto_Root",
+      "Merged_MB_Citaro_O530_Root"
+    ],
+    "separate_col_objs": []
+  },
+  "bus_setra": {
+    "pivot": "Setra_SteeringWheel_Pivot",
+    "parent": "Setra_S315NF_Root",
+    "loc": [
+      -0.68,
+      5.05,
+      1.15
+    ],
+    "euler_deg": [
+      36.0,
+      -0.0,
+      0.0
+    ],
+    "local_span": [
+      0.5083,
+      0.5116,
+      0.077
+    ],
+    "thin_axis": "Z",
+    "world_thin": [
+      0.0,
+      -0.5878,
+      0.809
+    ],
+    "driver_normal": [
+      0.0,
+      -0.5878,
+      0.809
+    ],
+    "wheel_center": [
+      -0.6799,
+      5.0382,
+      1.1392
+    ],
+    "root_meshes": [
+      "Merged_Engine_OM457_Root",
+      "Merged_Gearbox_ZF_Root",
+      "Merged_Seat_01_LWin_Root",
+      "Merged_Seat_02_LAisle_Root",
+      "Merged_Seat_03_LWin_Root",
+      "Merged_Seat_04_LAisle_Root",
+      "Merged_Seat_05_LWin_Root",
+      "Merged_Seat_06_LAisle_Root",
+      "Merged_Seat_07_LWin_Root",
+      "Merged_Seat_08_LAisle_Root",
+      "Merged_Seat_09_LWin_Root",
+      "Merged_Seat_10_LAisle_Root",
+      "Merged_Seat_11_LWin_Root",
+      "Merged_Seat_12_LAisle_Root",
+      "Merged_Seat_13_LWin_Root",
+      "Merged_Seat_14_LAisle_Root",
+      "Merged_Seat_15_LWin_Root",
+      "Merged_Seat_16_LAisle_Root",
+      "Merged_Seat_17_LWin_Root",
+      "Merged_Seat_18_LAisle_Root",
+      "Merged_Seat_19_RAisle_Root",
+      "Merged_Seat_20_RWin_Root",
+      "Merged_Seat_21_RAisle_Root",
+      "Merged_Seat_22_RWin_Root",
+      "Merged_Seat_23_RAisle_Root",
+      "Merged_Seat_24_RWin_Root",
+      "Merged_Seat_25_RAisle_Root",
+      "Merged_Seat_26_RWin_Root",
+      "Merged_Seat_27_RAisle_Root",
+      "Merged_Seat_28_RWin_Root",
+      "Merged_Seat_29_RAisle_Root",
+      "Merged_Seat_30_RWin_Root",
+      "Merged_Seat_31_RAisle_Root",
+      "Merged_Seat_32_RWin_Root",
+      "Merged_Seat_33_RAisle_Root",
+      "Merged_Seat_34_RWin_Root",
+      "Merged_Seat_35_RAisle_Root",
+      "Merged_Seat_36_RWin_Root",
+      "Merged_Seat_37_Fold_0_Root",
+      "Merged_Seat_38_Fold_1_Root",
+      "Merged_Seat_39_RearBench_0_Root",
+      "Merged_Seat_40_RearBench_1_Root",
+      "Merged_Seat_41_RearBench_2_Root",
+      "Merged_Seat_42_RearBench_3_Root",
+      "Merged_Seat_43_RearBench_4_Root",
+      "Merged_Setra_S315NF_Root"
+    ],
+    "separate_col_objs": []
+  }
+}

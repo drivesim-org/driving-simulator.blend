@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz19_20_21_altenbauna",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_19_20_21_altenbauna/exports/bz_mz19_20_21_altenbauna.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz19_20_21_altenbauna.glb",
+  "size_mib": 2.1946,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    785.64,
+    1038.82,
+    -714.41,
+    -275.43
+  ],
+  "strict_bbox_clip_ok": true,
+  "vertices_checked": 47155,
+  "redzone_mask_outside_vertices": 0,
+  "redzone_mask_outside_samples": [],
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "mask_count": 27,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "collision_boxes": 27,
+  "collision_road_hits": 0,
+  "min_lamp_sep_m": 58.94,
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 3,
+    "normal_mats": 12,
+    "baked_trees": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.1946,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.0,
+    "max_parking_above_fsb_m": 0.022,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 58.94,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz19_20_21_altenbauna",
+  "registered_tree_ids": [
+    "mz19_20_21_tree_01_linden",
+    "mz19_20_21_tree_02_oak",
+    "mz19_20_21_tree_03_birch",
+    "mz19_20_21_tree_04_linden",
+    "mz19_20_21_tree_05_oak"
+  ],
+  "anchor_xz": [
+    900.0,
+    -510.0
+  ],
+  "anchor_y": 203.08
+}

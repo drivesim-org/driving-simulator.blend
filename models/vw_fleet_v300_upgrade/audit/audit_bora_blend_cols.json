@@ -1,0 +1,70 @@
+{
+  "blend": "/home/user/Documents/driving-simulator.blend/models/vw_bora_1j2/VW_Bora_1J2_1999_19TDI.blend",
+  "sw_loc": [
+    -0.34,
+    0.31,
+    0.798
+  ],
+  "collections": {
+    "00_Studio_Lighting_Cameras": {
+      "objs": 13,
+      "meshes": 1,
+      "tris": 2
+    },
+    "01_Exterior_Body": {
+      "objs": 80,
+      "meshes": 80,
+      "tris": 18484
+    },
+    "02_Closures_Openable": {
+      "objs": 136,
+      "meshes": 128,
+      "tris": 28500
+    },
+    "03_Exterior_Details_Optics": {
+      "objs": 101,
+      "meshes": 99,
+      "tris": 13604
+    },
+    "04_Wheels_Brakes": {
+      "objs": 182,
+      "meshes": 173,
+      "tris": 29776
+    },
+    "05_Chassis_Suspension_PQ34": {
+      "objs": 120,
+      "meshes": 120,
+      "tris": 19058
+    },
+    "06_Engine_19TDI_AHF_Internals": {
+      "objs": 126,
+      "meshes": 124,
+      "tris": 12456
+    },
+    "07_Engine_Bay_Components": {
+      "objs": 100,
+      "meshes": 100,
+      "tris": 10880
+    },
+    "08_Drivetrain_Clutch_02J": {
+      "objs": 71,
+      "meshes": 71,
+      "tris": 17508
+    },
+    "09_Interior_DoorCards": {
+      "objs": 52,
+      "meshes": 52,
+      "tris": 5400
+    },
+    "10_Interior_Cabin_Trunk": {
+      "objs": 156,
+      "meshes": 155,
+      "tris": 19684
+    },
+    "VW_Bora_1J2_1999_19TDI": {
+      "objs": 1,
+      "meshes": 0,
+      "tris": 0
+    }
+  }
+}

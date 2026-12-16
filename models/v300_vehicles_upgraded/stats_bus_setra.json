@@ -1,0 +1,21 @@
+{
+  "id": "bus_setra",
+  "raw_tris": 73329,
+  "lods": {
+    "0": {
+      "file": "bus_setra_lod0.glb",
+      "tris": 73329,
+      "bytes": 4821192
+    },
+    "1": {
+      "file": "bus_setra_lod1.glb",
+      "tris": 18497,
+      "bytes": 1532200
+    },
+    "2": {
+      "file": "bus_setra_lod2.glb",
+      "tris": 5339,
+      "bytes": 345784
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "glb": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_26/exports/bz_mz26_altenbauna_njunc.glb",
+  "verts": 45377,
+  "tris": 23312,
+  "components": 401,
+  "gate1_floating_count": 0,
+  "gate1_floating": [],
+  "gate1_excluded": [
+    {
+      "cid": 1,
+      "gap": 6.255,
+      "mats": [
+        "GalvSteelDE",
+        "plinth_dark_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 3,
+      "gap": 6.555,
+      "mats": [
+        "GalvSteelDE",
+        "plinth_dark_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 10,
+      "gap": 4.484,
+      "mats": [
+        "BotanicalLeafMaskDE",
+        "plinth_dark_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 11,
+      "gap": 3.253,
+      "mats": [
+        "WhiteFrameDE",
+        "plinth_dark_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 12,
+      "gap": 4.7,
+      "mats": [
+        "plinth_dark_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 15,
+      "gap": 5.938,
+      "mats": [
+        "roof_clay_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 16,
+      "gap": 6.031,
+      "mats": [
+        "roof_clay_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 17,
+      "gap": 7.278,
+      "mats": [
+        "plaster_cream_de"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 18,
+      "gap": 6.213,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 19,
+      "gap": 6.324,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 20,
+      "gap": 5.799,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 21,
+      "gap": 5.403,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 22,
+      "gap": 6.398,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 23,
+      "gap": 6.384,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 24,
+      "gap": 5.811,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 25,
+      "gap": 5.745,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 26,
+      "gap": 6.437,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 27,
+      "gap": 6.497,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 28,
+      "gap": 5.826,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 29,
+      "gap": 5.743,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 30,
+      "gap": 1.584,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 31,
+      "gap": 2.121,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 32,
+      "gap": 2.659,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 33,
+      "gap": 6.446,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 34,
+      "gap": 6.825,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 35,
+      "gap": 5.743,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 36,
+      "gap": 5.795,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 37,
+      "gap": 6.225,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 38,
+      "gap": 6.4,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    },
+    {
+      "cid": 39,
+      "gap": 5.319,
+      "mats": [
+        "GalvSteelDE"
+      ],
+      "reason": "wire/pole/attached"
+    }
+  ],
+  "gate1_near_candidates": [
+    {
+      "cid": 216,
+      "gap": 0.244,
+      "mats": [
+        "WhiteFrameDE"
+      ],
+      "lo": [
+        1057.23,
+        212.98,
+        -670.96
+      ],
+      "hi": [
+        1057.23,
+        218.88,
+        -670.89
+      ]
+    },
+    {
+      "cid": 217,
+      "gap": 0.237,
+      "mats": [
+        "WhiteFrameDE"
+      ],
+      "lo": [
+        1057.23,
+        212.98,
+        -671.71
+      ],
+      "hi": [
+        1057.23,
+        218.88,
+        -671.64
+      ]
+    }
+  ],
+  "gate2_wavy_count": 0,
+  "gate2_wavy": [],
+  "curb_ribbon_tris": 0,
+  "ok": true
+}

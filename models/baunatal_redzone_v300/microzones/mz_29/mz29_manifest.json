@@ -1,0 +1,1203 @@
+{
+  "id": "bz_mz29_altenbauna_east",
+  "glb": "bz_mz29_altenbauna_east.glb",
+  "anchor_xz": [
+    1174.2,
+    -499.8
+  ],
+  "anchor_y": 204.92,
+  "radius": 165.0,
+  "hard_gates": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 1.9152,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00216,
+    "max_parking_above_fsb_m": 0.022,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 15.7,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 2,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "collision_boxes": [
+    {
+      "id": "mz29_w1_altenbauna_nord",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1128.6,
+      "cz": -511.4,
+      "length": 10.0,
+      "width": 7.2,
+      "yawDeg": 114.0,
+      "baseY": 204.241,
+      "height": 8.91,
+      "aabb": [
+        1123.28,
+        1133.92,
+        -517.43,
+        -505.37
+      ],
+      "footprint_xz": [
+        [
+          1127.34,
+          -517.43
+        ],
+        [
+          1123.28,
+          -508.3
+        ],
+        [
+          1129.86,
+          -505.37
+        ],
+        [
+          1133.92,
+          -514.5
+        ]
+      ]
+    },
+    {
+      "id": "mz29_w2_altenbauna_mitte_w",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1122.2,
+      "cz": -524.2,
+      "length": 10.0,
+      "width": 7.2,
+      "yawDeg": 114.0,
+      "baseY": 204.073,
+      "height": 11.56,
+      "aabb": [
+        1116.88,
+        1127.52,
+        -530.23,
+        -518.17
+      ],
+      "footprint_xz": [
+        [
+          1120.94,
+          -530.23
+        ],
+        [
+          1116.88,
+          -521.1
+        ],
+        [
+          1123.46,
+          -518.17
+        ],
+        [
+          1127.52,
+          -527.3
+        ]
+      ]
+    },
+    {
+      "id": "mz29_w3_altenbauna_mitte_e",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1134.2,
+      "cz": -524.2,
+      "length": 10.0,
+      "width": 7.2,
+      "yawDeg": 114.0,
+      "baseY": 203.578,
+      "height": 11.416,
+      "aabb": [
+        1128.88,
+        1139.52,
+        -530.23,
+        -518.17
+      ],
+      "footprint_xz": [
+        [
+          1132.94,
+          -530.23
+        ],
+        [
+          1128.88,
+          -521.1
+        ],
+        [
+          1135.46,
+          -518.17
+        ],
+        [
+          1139.52,
+          -527.3
+        ]
+      ]
+    },
+    {
+      "id": "mz29_w4_altenbauna_ost",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1140.6,
+      "cz": -507.4,
+      "length": 10.0,
+      "width": 7.2,
+      "yawDeg": 114.0,
+      "baseY": 204.47,
+      "height": 9.11,
+      "aabb": [
+        1135.28,
+        1145.92,
+        -513.43,
+        -501.37
+      ],
+      "footprint_xz": [
+        [
+          1139.34,
+          -513.43
+        ],
+        [
+          1135.28,
+          -504.3
+        ],
+        [
+          1141.86,
+          -501.37
+        ],
+        [
+          1145.92,
+          -510.5
+        ]
+      ]
+    },
+    {
+      "id": "mz29_w5_altenbauna_sued_w",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1138.2,
+      "cz": -537.0,
+      "length": 9.2,
+      "width": 6.8,
+      "yawDeg": 114.0,
+      "baseY": 202.067,
+      "height": 8.79,
+      "aabb": [
+        1133.22,
+        1143.18,
+        -542.59,
+        -531.41
+      ],
+      "footprint_xz": [
+        [
+          1136.96,
+          -542.59
+        ],
+        [
+          1133.22,
+          -534.18
+        ],
+        [
+          1139.44,
+          -531.41
+        ],
+        [
+          1143.18,
+          -539.82
+        ]
+      ]
+    },
+    {
+      "id": "mz29_w6_altenbauna_sued_e",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1126.2,
+      "cz": -538.6,
+      "length": 10.0,
+      "width": 7.2,
+      "yawDeg": 114.0,
+      "baseY": 201.958,
+      "height": 9.01,
+      "aabb": [
+        1120.88,
+        1131.52,
+        -544.63,
+        -532.57
+      ],
+      "footprint_xz": [
+        [
+          1124.94,
+          -544.63
+        ],
+        [
+          1120.88,
+          -535.5
+        ],
+        [
+          1127.46,
+          -532.57
+        ],
+        [
+          1131.52,
+          -541.7
+        ]
+      ]
+    },
+    {
+      "id": "mz29_e1_bingeweg_nord",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1217.0,
+      "cz": -490.0,
+      "length": 10.5,
+      "width": 7.8,
+      "yawDeg": 108.0,
+      "baseY": 203.427,
+      "height": 9.19,
+      "aabb": [
+        1211.67,
+        1222.33,
+        -496.2,
+        -483.8
+      ],
+      "footprint_xz": [
+        [
+          1214.91,
+          -496.2
+        ],
+        [
+          1211.67,
+          -486.21
+        ],
+        [
+          1219.09,
+          -483.8
+        ],
+        [
+          1222.33,
+          -493.79
+        ]
+      ]
+    },
+    {
+      "id": "mz29_e7_bingeweg_nord2",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1212.0,
+      "cz": -477.0,
+      "length": 10.0,
+      "width": 7.5,
+      "yawDeg": 108.0,
+      "baseY": 203.301,
+      "height": 8.95,
+      "aabb": [
+        1206.89,
+        1217.11,
+        -482.91,
+        -471.09
+      ],
+      "footprint_xz": [
+        [
+          1209.98,
+          -482.91
+        ],
+        [
+          1206.89,
+          -473.4
+        ],
+        [
+          1214.02,
+          -471.09
+        ],
+        [
+          1217.11,
+          -480.6
+        ]
+      ]
+    },
+    {
+      "id": "mz29_e2_bingeweg_sued",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1210.5,
+      "cz": -534.0,
+      "length": 10.5,
+      "width": 7.8,
+      "yawDeg": 108.0,
+      "baseY": 203.811,
+      "height": 11.74,
+      "aabb": [
+        1205.17,
+        1215.83,
+        -540.2,
+        -527.8
+      ],
+      "footprint_xz": [
+        [
+          1208.41,
+          -540.2
+        ],
+        [
+          1205.17,
+          -530.21
+        ],
+        [
+          1212.59,
+          -527.8
+        ],
+        [
+          1215.83,
+          -537.79
+        ]
+      ]
+    },
+    {
+      "id": "mz29_e4_bingeweg_mitte",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1206.0,
+      "cz": -514.5,
+      "length": 9.8,
+      "width": 7.4,
+      "yawDeg": 108.0,
+      "baseY": 203.146,
+      "height": 9.07,
+      "aabb": [
+        1200.97,
+        1211.03,
+        -520.3,
+        -508.7
+      ],
+      "footprint_xz": [
+        [
+          1204.0,
+          -520.3
+        ],
+        [
+          1200.97,
+          -510.98
+        ],
+        [
+          1208.0,
+          -508.7
+        ],
+        [
+          1211.03,
+          -518.02
+        ]
+      ]
+    },
+    {
+      "id": "mz29_e8_bingeweg_west",
+      "kind": "building",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1194.0,
+      "cz": -505.5,
+      "length": 9.5,
+      "width": 7.2,
+      "yawDeg": 108.0,
+      "baseY": 201.888,
+      "height": 8.866,
+      "aabb": [
+        1189.11,
+        1198.89,
+        -511.13,
+        -499.87
+      ],
+      "footprint_xz": [
+        [
+          1192.04,
+          -511.13
+        ],
+        [
+          1189.11,
+          -502.09
+        ],
+        [
+          1195.96,
+          -499.87
+        ],
+        [
+          1198.89,
+          -508.91
+        ]
+      ]
+    },
+    {
+      "id": "bz_mz29_altenbauna_east_wall_S_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1131.25,
+      "cz": -551.0,
+      "length": 27.5,
+      "width": 0.34,
+      "yawDeg": 90.0,
+      "baseY": 203.733,
+      "height": 1.07,
+      "aabb": [
+        1131.08,
+        1131.42,
+        -564.75,
+        -537.25
+      ]
+    },
+    {
+      "id": "bz_mz29_altenbauna_east_wall_E8_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1194.25,
+      "cz": -512.7,
+      "length": 8.61,
+      "width": 0.34,
+      "yawDeg": 99.35,
+      "baseY": 202.741,
+      "height": 1.03,
+      "aabb": [
+        1193.38,
+        1195.12,
+        -516.98,
+        -508.42
+      ]
+    },
+    {
+      "id": "bz_mz29_altenbauna_east_wall_W56_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1119.0,
+      "cz": -534.25,
+      "length": 3.5,
+      "width": 0.34,
+      "yawDeg": 0.0,
+      "baseY": 202.848,
+      "height": 1.461,
+      "aabb": [
+        1117.25,
+        1120.75,
+        -534.42,
+        -534.08
+      ]
+    },
+    {
+      "id": "bz_mz29_altenbauna_east_wall_W12_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz29_altenbauna_east",
+      "cx": 1116.8,
+      "cz": -515.0,
+      "length": 8.0,
+      "width": 0.34,
+      "yawDeg": 0.0,
+      "baseY": 204.24,
+      "height": 1.03,
+      "aabb": [
+        1112.8,
+        1120.8,
+        -515.17,
+        -514.83
+      ]
+    }
+  ],
+  "masks": [
+    {
+      "minX": 1123.13,
+      "maxX": 1134.07,
+      "minZ": -517.58,
+      "maxZ": -505.22,
+      "label": "mz29_w1_altenbauna_nord"
+    },
+    {
+      "minX": 1116.73,
+      "maxX": 1127.67,
+      "minZ": -530.38,
+      "maxZ": -518.02,
+      "label": "mz29_w2_altenbauna_mitte_w"
+    },
+    {
+      "minX": 1128.73,
+      "maxX": 1139.67,
+      "minZ": -530.38,
+      "maxZ": -518.02,
+      "label": "mz29_w3_altenbauna_mitte_e"
+    },
+    {
+      "minX": 1135.13,
+      "maxX": 1146.07,
+      "minZ": -513.58,
+      "maxZ": -501.22,
+      "label": "mz29_w4_altenbauna_ost"
+    },
+    {
+      "minX": 1133.07,
+      "maxX": 1143.33,
+      "minZ": -542.74,
+      "maxZ": -531.26,
+      "label": "mz29_w5_altenbauna_sued_w"
+    },
+    {
+      "minX": 1120.73,
+      "maxX": 1131.67,
+      "minZ": -544.78,
+      "maxZ": -532.42,
+      "label": "mz29_w6_altenbauna_sued_e"
+    },
+    {
+      "minX": 1211.52,
+      "maxX": 1222.48,
+      "minZ": -496.35,
+      "maxZ": -483.65,
+      "label": "mz29_e1_bingeweg_nord"
+    },
+    {
+      "minX": 1206.74,
+      "maxX": 1217.26,
+      "minZ": -483.06,
+      "maxZ": -470.94,
+      "label": "mz29_e7_bingeweg_nord2"
+    },
+    {
+      "minX": 1205.02,
+      "maxX": 1215.98,
+      "minZ": -540.35,
+      "maxZ": -527.65,
+      "label": "mz29_e2_bingeweg_sued"
+    },
+    {
+      "minX": 1200.82,
+      "maxX": 1211.18,
+      "minZ": -520.45,
+      "maxZ": -508.55,
+      "label": "mz29_e4_bingeweg_mitte"
+    },
+    {
+      "minX": 1188.96,
+      "maxX": 1199.04,
+      "minZ": -511.28,
+      "maxZ": -499.72,
+      "label": "mz29_e8_bingeweg_west"
+    }
+  ],
+  "tree_instances": [
+    {
+      "id": "mz29_tree_01_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1120.0,
+      "z": -548.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        1120.0,
+        -548.5
+      ],
+      "yawDeg": 25.0,
+      "scale": 0.84,
+      "radius": 165.0
+    },
+    {
+      "id": "mz29_tree_02_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 1132.5,
+      "z": -548.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        1132.5,
+        -548.5
+      ],
+      "yawDeg": 115.0,
+      "scale": 0.82,
+      "radius": 165.0
+    },
+    {
+      "id": "mz29_tree_03_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1118.3,
+      "z": -508.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        1118.3,
+        -508.5
+      ],
+      "yawDeg": 210.0,
+      "scale": 0.8,
+      "radius": 165.0
+    },
+    {
+      "id": "mz29_tree_04_birch",
+      "glb": "tree_birch_lod1.glb",
+      "x": 1142.5,
+      "z": -520.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        1142.5,
+        -520.5
+      ],
+      "yawDeg": 310.0,
+      "scale": 0.84,
+      "radius": 165.0
+    },
+    {
+      "id": "mz29_tree_05_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1144.5,
+      "z": -547.0,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        1144.5,
+        -547.0
+      ],
+      "yawDeg": 65.0,
+      "scale": 0.82,
+      "radius": 165.0
+    },
+    {
+      "id": "mz29_tree_06_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 1123.5,
+      "z": -495.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        1123.5,
+        -495.5
+      ],
+      "yawDeg": 160.0,
+      "scale": 0.8,
+      "radius": 165.0
+    }
+  ],
+  "lamp_positions": [
+    [
+      1228.8,
+      -536.0
+    ],
+    [
+      1216.2,
+      -482.0
+    ],
+    [
+      1147.5,
+      -548.0
+    ],
+    [
+      1234.0,
+      -507.0
+    ],
+    [
+      1147.0,
+      -525.0
+    ],
+    [
+      1132.0,
+      -545.5
+    ]
+  ],
+  "mz29_telemetry": {
+    "kerb_profiles": [
+      {
+        "name": "K1_Bingeweg_west",
+        "max_curv_fine": 0.00216,
+        "max_curv_1m": 0.004,
+        "max_step_1m": 0.0107,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "curb_above_road_m_min": 0.13,
+        "curb_above_road_m_max": 0.171
+      }
+    ],
+    "bldg_custom_details": [
+      {
+        "building": "mz29_w1_altenbauna_nord",
+        "detail": "garage_door",
+        "face": "N",
+        "u": 3.6
+      },
+      {
+        "building": "mz29_w1_altenbauna_nord",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.0,
+        "style": "timber"
+      },
+      {
+        "building": "mz29_w1_altenbauna_nord",
+        "detail": "chimney",
+        "pos": [
+          1128.0,
+          -510.1
+        ]
+      },
+      {
+        "building": "mz29_w2_altenbauna_mitte_w",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 3.6
+      },
+      {
+        "building": "mz29_w2_altenbauna_mitte_w",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.0,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_w2_altenbauna_mitte_w",
+        "detail": "chimney",
+        "pos": [
+          1121.6,
+          -522.9
+        ]
+      },
+      {
+        "building": "mz29_w3_altenbauna_mitte_e",
+        "detail": "garage_door",
+        "face": "N",
+        "u": 3.6
+      },
+      {
+        "building": "mz29_w3_altenbauna_mitte_e",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.0,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_w3_altenbauna_mitte_e",
+        "detail": "chimney",
+        "pos": [
+          1133.6,
+          -522.9
+        ]
+      },
+      {
+        "building": "mz29_w4_altenbauna_ost",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 3.6
+      },
+      {
+        "building": "mz29_w4_altenbauna_ost",
+        "detail": "recessed_door",
+        "face": "W",
+        "u": 5.0,
+        "style": "timber"
+      },
+      {
+        "building": "mz29_w4_altenbauna_ost",
+        "detail": "chimney",
+        "pos": [
+          1140.0,
+          -506.1
+        ]
+      },
+      {
+        "building": "mz29_w5_altenbauna_sued_w",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 3.3
+      },
+      {
+        "building": "mz29_w5_altenbauna_sued_w",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 4.6,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_w5_altenbauna_sued_w",
+        "detail": "chimney",
+        "pos": [
+          1137.6,
+          -535.7
+        ]
+      },
+      {
+        "building": "mz29_w6_altenbauna_sued_e",
+        "detail": "garage_door",
+        "face": "N",
+        "u": 3.6
+      },
+      {
+        "building": "mz29_w6_altenbauna_sued_e",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.0,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_w6_altenbauna_sued_e",
+        "detail": "chimney",
+        "pos": [
+          1125.6,
+          -537.3
+        ]
+      },
+      {
+        "building": "mz29_e1_bingeweg_nord",
+        "detail": "garage_door",
+        "face": "N",
+        "u": 3.9
+      },
+      {
+        "building": "mz29_e1_bingeweg_nord",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.25,
+        "style": "timber"
+      },
+      {
+        "building": "mz29_e1_bingeweg_nord",
+        "detail": "chimney",
+        "pos": [
+          1216.6,
+          -488.7
+        ]
+      },
+      {
+        "building": "mz29_e7_bingeweg_nord2",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 3.75
+      },
+      {
+        "building": "mz29_e7_bingeweg_nord2",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.0,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_e7_bingeweg_nord2",
+        "detail": "chimney",
+        "pos": [
+          1211.6,
+          -475.7
+        ]
+      },
+      {
+        "building": "mz29_e2_bingeweg_sued",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 3.9
+      },
+      {
+        "building": "mz29_e2_bingeweg_sued",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 5.25,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_e2_bingeweg_sued",
+        "detail": "chimney",
+        "pos": [
+          1210.1,
+          -532.7
+        ]
+      },
+      {
+        "building": "mz29_e4_bingeweg_mitte",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 3.7
+      },
+      {
+        "building": "mz29_e4_bingeweg_mitte",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 4.9,
+        "style": "timber"
+      },
+      {
+        "building": "mz29_e4_bingeweg_mitte",
+        "detail": "chimney",
+        "pos": [
+          1205.6,
+          -513.2
+        ]
+      },
+      {
+        "building": "mz29_e8_bingeweg_west",
+        "detail": "garage_door",
+        "face": "N",
+        "u": 3.6
+      },
+      {
+        "building": "mz29_e8_bingeweg_west",
+        "detail": "recessed_door",
+        "face": "E",
+        "u": 4.75,
+        "style": "anthracite"
+      },
+      {
+        "building": "mz29_e8_bingeweg_west",
+        "detail": "chimney",
+        "pos": [
+          1193.6,
+          -504.2
+        ]
+      }
+    ],
+    "parking_aprons": [
+      {
+        "name": "COURT_W14",
+        "rect": [
+          1130.35,
+          1138.37,
+          -513.48,
+          -504.19
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "COURT_W23",
+        "rect": [
+          1124.03,
+          1130.36,
+          -526.1,
+          -517.86
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "COURT_W56",
+        "rect": [
+          1128.03,
+          1135.12,
+          -540.5,
+          -531.92
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "LANE_W_core",
+        "rect": [
+          1141.8,
+          1143.9,
+          -535.42,
+          -514.78
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_W1",
+        "rect": [
+          1131.53,
+          1136.97,
+          -510.61,
+          -507.16
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_W2",
+        "rect": [
+          1125.13,
+          1129.04,
+          -523.41,
+          -520.64
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_W3",
+        "rect": [
+          1137.13,
+          1142.84,
+          -523.41,
+          -519.84
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_W4",
+        "rect": [
+          1132.23,
+          1137.67,
+          -511.64,
+          -508.19
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_W5",
+        "rect": [
+          1140.95,
+          1144.1,
+          -536.29,
+          -533.86
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_W6",
+        "rect": [
+          1129.13,
+          1133.79,
+          -537.81,
+          -534.71
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_E1",
+        "rect": [
+          1220.41,
+          1222.93,
+          -489.51,
+          -487.46
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_E7",
+        "rect": [
+          1215.27,
+          1217.26,
+          -476.56,
+          -474.67
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_E2",
+        "rect": [
+          1213.91,
+          1231.31,
+          -533.51,
+          -526.62
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_E4",
+        "rect": [
+          1209.22,
+          1211.79,
+          -514.07,
+          -512.0
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "WK_E8",
+        "rect": [
+          1197.12,
+          1224.04,
+          -505.1,
+          -495.12
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_W1_N",
+        "rect": [
+          1129.29,
+          1133.24,
+          -519.47,
+          -515.3
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_W2_S",
+        "rect": [
+          1117.56,
+          1121.51,
+          -520.3,
+          -516.13
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_W3_N",
+        "rect": [
+          1134.89,
+          1138.84,
+          -532.27,
+          -528.1
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_W4_S",
+        "rect": [
+          1136.21,
+          1139.91,
+          -503.5,
+          -499.88
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_W5_S",
+        "rect": [
+          1133.66,
+          1137.56,
+          -533.5,
+          -529.35
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_W6_N",
+        "rect": [
+          1126.89,
+          1130.84,
+          -546.67,
+          -542.5
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_E1_N",
+        "rect": [
+          1217.24,
+          1220.9,
+          -498.29,
+          -494.46
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_E7_S",
+        "rect": [
+          1208.11,
+          1211.84,
+          -472.78,
+          -468.76
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_E2_S",
+        "rect": [
+          1206.63,
+          1210.26,
+          -529.54,
+          -525.81
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_E4_S",
+        "rect": [
+          1202.2,
+          1205.85,
+          -510.37,
+          -506.46
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_E8_N",
+        "rect": [
+          1194.11,
+          1197.88,
+          -513.78,
+          -509.49
+        ],
+        "max_above_fsb_m": 0.022
+      }
+    ]
+  }
+}

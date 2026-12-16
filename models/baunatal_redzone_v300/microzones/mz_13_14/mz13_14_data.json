@@ -1,0 +1,2459 @@
+{
+ "microzone": "MZ-13_14",
+ "id": "bz_mz13_14_rd_fea_detail",
+ "anchor_xz": [
+  490.0,
+  -300.0
+ ],
+ "bbox": [
+  316.0,
+  663.0,
+  -442.0,
+  -160.0
+ ],
+ "fsb_tiles": [
+  [
+   400,
+   399
+  ],
+  [
+   401,
+   399
+  ],
+  [
+   400,
+   398
+  ],
+  [
+   401,
+   398
+  ]
+ ],
+ "existing_masks_near": [
+  {
+   "id": "zob_sector_north_carl_bantzer",
+   "minX": 568.0,
+   "maxX": 573.99,
+   "minZ": -238.0,
+   "maxZ": 148.0
+  },
+  {
+   "id": "zob_sector_north_carl_bantzer",
+   "minX": 585.01,
+   "maxX": 644.49,
+   "minZ": -238.0,
+   "maxZ": -118.01
+  },
+  {
+   "id": "zob_sector_north_carl_bantzer",
+   "minX": 644.49,
+   "maxX": 682.51,
+   "minZ": -238.0,
+   "maxZ": -118.01
+  },
+  {
+   "id": "zob_sector_north_carl_bantzer",
+   "minX": 573.99,
+   "maxX": 584.49,
+   "minZ": -238.0,
+   "maxZ": -27.01
+  },
+  {
+   "id": "zob_sector_north_carl_bantzer",
+   "minX": 584.49,
+   "maxX": 585.01,
+   "minZ": -238.0,
+   "maxZ": -118.01
+  },
+  {
+   "id": "rudolf_diesel_strasse_1c",
+   "minX": 429.8,
+   "maxX": 444.2,
+   "minZ": -275.2,
+   "maxZ": -256.8
+  },
+  {
+   "id": "rudolf_diesel_strasse_1b",
+   "minX": 469.4,
+   "maxX": 484.6,
+   "minZ": -283.6,
+   "maxZ": -262.4
+  },
+  {
+   "id": "rudolf_diesel_strasse_1a",
+   "minX": 493.9,
+   "maxX": 510.1,
+   "minZ": -269.2,
+   "maxZ": -246.8
+  },
+  {
+   "id": "rudolf_diesel_strasse_1d",
+   "minX": 500.1,
+   "maxX": 515.9,
+   "minZ": -189.9,
+   "maxZ": -168.1
+  },
+  {
+   "id": "rudolf_diesel_strasse_1",
+   "minX": 511.2,
+   "maxX": 528.8,
+   "minZ": -222.6,
+   "maxZ": -195.4
+  },
+  {
+   "id": "rudolf_diesel_strasse_3_9",
+   "minX": 535.9,
+   "maxX": 548.1,
+   "minZ": -161.9,
+   "maxZ": -134.5
+  },
+  {
+   "id": "rudolf_diesel_strasse_2",
+   "minX": 607.4,
+   "maxX": 624.6,
+   "minZ": -282.4,
+   "maxZ": -253.6
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 391.28,
+   "maxX": 408.04,
+   "minZ": -175.66,
+   "maxZ": -162.84
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 366.72,
+   "maxX": 380.74,
+   "minZ": -167.0,
+   "maxZ": -154.08
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 458.34,
+   "maxX": 470.62,
+   "minZ": -180.72,
+   "maxZ": -166.4
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 459.86,
+   "maxX": 476.94,
+   "minZ": -154.5,
+   "maxZ": -144.26
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 405.66,
+   "maxX": 416.72,
+   "minZ": -154.62,
+   "maxZ": -140.86
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 417.2,
+   "maxX": 424.02,
+   "minZ": -147.16,
+   "maxZ": -132.86
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 432.2,
+   "maxX": 439.44,
+   "minZ": -164.6,
+   "maxZ": -150.3
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 416.73,
+   "maxX": 417.19,
+   "minZ": -149.38,
+   "maxZ": -136.44
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 417.19,
+   "maxX": 418.42,
+   "minZ": -149.38,
+   "maxZ": -147.17
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 439.45,
+   "maxX": 444.58,
+   "minZ": -164.72,
+   "maxZ": -152.82
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 458.14,
+   "maxX": 458.33,
+   "minZ": -186.82,
+   "maxZ": -179.18
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 458.33,
+   "maxX": 466.98,
+   "minZ": -186.82,
+   "maxZ": -180.73
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 415.28,
+   "maxX": 422.8,
+   "minZ": -189.74,
+   "maxZ": -181.9
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 406.6,
+   "maxX": 413.54,
+   "minZ": -185.04,
+   "maxZ": -176.62
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 496.28,
+   "maxX": 504.88,
+   "minZ": -162.44,
+   "maxZ": -157.44
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 467.24,
+   "maxX": 475.12,
+   "minZ": -162.06,
+   "maxZ": -157.46
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 396.6,
+   "maxX": 404.12,
+   "minZ": -185.66,
+   "maxZ": -178.06
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 429.36,
+   "maxX": 432.19,
+   "minZ": -163.24,
+   "maxZ": -155.04
+  },
+  {
+   "id": "baunatal_rudolf_diesel_west_courtyards",
+   "minX": 459.85,
+   "maxX": 470.74,
+   "minZ": -156.14,
+   "maxZ": -154.51
+  },
+  {
+   "id": "baunatal_stadtmitte_west_courtyards",
+   "minX": 339.7,
+   "maxX": 364.6,
+   "minZ": -162.1,
+   "maxZ": -143.3
+  },
+  {
+   "id": "baunatal_stadtmitte_west_courtyards",
+   "minX": 323.4,
+   "maxX": 337.2,
+   "minZ": -183.1,
+   "maxZ": -172.8
+  },
+  {
+   "id": "baunatal_stadtmitte_west_courtyards",
+   "minX": 314.6,
+   "maxX": 336.1,
+   "minZ": -146.6,
+   "maxZ": -134.3
+  },
+  {
+   "id": "bz_z2_rundsporthalle_ths_schools",
+   "minX": 544.8,
+   "maxX": 605.5,
+   "minZ": -429.2,
+   "maxZ": -369.62
+  },
+  {
+   "id": "bz_z2_rundsporthalle_ths_schools",
+   "minX": 570.0,
+   "maxX": 698.0,
+   "minZ": -551.5,
+   "maxZ": -440.5
+  },
+  {
+   "id": "bz_z2_rundsporthalle_ths_schools",
+   "minX": 482.5,
+   "maxX": 501.0,
+   "minZ": -497.5,
+   "maxZ": -440.2
+  },
+  {
+   "id": "uf2_fea_west_heroes",
+   "minX": 301.72,
+   "maxX": 323.92,
+   "minZ": -291.58,
+   "maxZ": -273.32
+  },
+  {
+   "id": "uf2_fea_west_heroes",
+   "minX": 335.92,
+   "maxX": 378.04,
+   "minZ": -287.72,
+   "maxZ": -246.28
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 322.96,
+   "maxX": 328.28,
+   "minZ": -260.9,
+   "maxZ": -252.64
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 328.62,
+   "maxX": 349.4,
+   "minZ": -226.32,
+   "maxZ": -210.16
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 303.98,
+   "maxX": 318.04,
+   "minZ": -193.62,
+   "maxZ": -175.0
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 358.64,
+   "maxX": 382.34,
+   "minZ": -228.78,
+   "maxZ": -195.84
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 335.16,
+   "maxX": 349.24,
+   "minZ": -199.44,
+   "maxZ": -185.06
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 304.1,
+   "maxX": 318.88,
+   "minZ": -221.5,
+   "maxZ": -205.02
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 447.16,
+   "maxX": 459.36,
+   "minZ": -204.84,
+   "maxZ": -194.86
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 430.46,
+   "maxX": 439.58,
+   "minZ": -201.56,
+   "maxZ": -192.44
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "minX": 302.24,
+   "maxX": 320.48,
+   "minZ": -261.58,
+   "maxZ": -240.78
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 665.2,
+   "maxX": 706.8,
+   "minZ": -266.8,
+   "maxZ": -238.5
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 645.02,
+   "maxX": 700.14,
+   "minZ": -391.3,
+   "maxZ": -355.96
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 563.3,
+   "maxX": 633.48,
+   "minZ": -369.36,
+   "maxZ": -343.5
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 497.8,
+   "maxX": 504.88,
+   "minZ": -274.78,
+   "maxZ": -269.78
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 577.0,
+   "maxX": 659.0,
+   "minZ": -306.5,
+   "maxZ": -284.5
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 559.0,
+   "maxX": 586.0,
+   "minZ": -294.0,
+   "maxZ": -238.5
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "minX": 559.0,
+   "maxX": 567.6,
+   "minZ": -238.5,
+   "maxZ": -224.8
+  }
+ ],
+ "existing_trees_near": [
+  {
+   "id": "z6_tree_north_ave_w01",
+   "x": 562.02,
+   "z": -135.39,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z2_tree_013_rsh_lawn",
+   "x": 530.5,
+   "z": -384.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.42
+  },
+  {
+   "id": "z2_tree_014_rsh_lawn",
+   "x": 527.8,
+   "z": -405.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.44
+  },
+  {
+   "id": "z2_tree_015_rsh_lawn",
+   "x": 535.5,
+   "z": -424.5,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.48
+  },
+  {
+   "id": "z2_tree_016_rsh_west1",
+   "x": 513.27,
+   "z": -325.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.91
+  },
+  {
+   "id": "z2_tree_017_rsh_west2",
+   "x": 506.38,
+   "z": -327.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.81
+  },
+  {
+   "id": "z2_tree_018_rsh_west1",
+   "x": 513.49,
+   "z": -331.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.89
+  },
+  {
+   "id": "z2_tree_019_rsh_west2",
+   "x": 507.69,
+   "z": -333.6,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.94
+  },
+  {
+   "id": "z2_tree_020_rsh_west1",
+   "x": 512.73,
+   "z": -337.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.97
+  },
+  {
+   "id": "z2_tree_021_rsh_west2",
+   "x": 506.16,
+   "z": -339.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.94
+  },
+  {
+   "id": "z2_tree_022_rsh_west1",
+   "x": 511.85,
+   "z": -343.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.89
+  },
+  {
+   "id": "z2_tree_023_rsh_west2",
+   "x": 506.24,
+   "z": -345.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.82
+  },
+  {
+   "id": "z2_tree_024_rsh_west1",
+   "x": 510.62,
+   "z": -349.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.93
+  },
+  {
+   "id": "z2_tree_025_rsh_west2",
+   "x": 504.22,
+   "z": -351.6,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "z2_tree_026_rsh_west1",
+   "x": 510.3,
+   "z": -355.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.96
+  },
+  {
+   "id": "z2_tree_027_rsh_west2",
+   "x": 503.86,
+   "z": -357.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.94
+  },
+  {
+   "id": "z2_tree_028_rsh_west1",
+   "x": 509.42,
+   "z": -361.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "z2_tree_029_rsh_west2",
+   "x": 503.47,
+   "z": -363.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.84
+  },
+  {
+   "id": "z2_tree_030_rsh_west1",
+   "x": 508.89,
+   "z": -367.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.91
+  },
+  {
+   "id": "z2_tree_031_rsh_west2",
+   "x": 501.99,
+   "z": -369.6,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.86
+  },
+  {
+   "id": "z2_tree_032_rsh_west1",
+   "x": 508.34,
+   "z": -373.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.93
+  },
+  {
+   "id": "z2_tree_033_rsh_west2",
+   "x": 501.72,
+   "z": -375.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.92
+  },
+  {
+   "id": "z2_tree_034_rsh_west1",
+   "x": 508.97,
+   "z": -379.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.9
+  },
+  {
+   "id": "z2_tree_035_rsh_west2",
+   "x": 502.39,
+   "z": -381.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.88
+  },
+  {
+   "id": "z2_tree_036_rsh_west1",
+   "x": 508.37,
+   "z": -385.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.88
+  },
+  {
+   "id": "z2_tree_037_rsh_west2",
+   "x": 502.82,
+   "z": -387.6,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.81
+  },
+  {
+   "id": "z2_tree_038_rsh_west1",
+   "x": 508.94,
+   "z": -391.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.83
+  },
+  {
+   "id": "z2_tree_039_rsh_west2",
+   "x": 502.44,
+   "z": -393.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.86
+  },
+  {
+   "id": "z2_tree_040_rsh_west1",
+   "x": 508.42,
+   "z": -397.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.93
+  },
+  {
+   "id": "z2_tree_041_rsh_west2",
+   "x": 502.57,
+   "z": -411.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.95
+  },
+  {
+   "id": "z2_tree_042_rsh_west1",
+   "x": 508.89,
+   "z": -415.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.91
+  },
+  {
+   "id": "z2_tree_043_rsh_west2",
+   "x": 502.17,
+   "z": -429.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.93
+  },
+  {
+   "id": "z2_tree_044_rsh_west1",
+   "x": 508.76,
+   "z": -433.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.83
+  },
+  {
+   "id": "z2_tree_045_rsh_west2",
+   "x": 502.69,
+   "z": -435.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.95
+  },
+  {
+   "id": "z2_tree_046_rsh_hill_bg",
+   "x": 452.81,
+   "z": -443.45,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.17
+  },
+  {
+   "id": "z2_tree_047_rsh_hill_bg",
+   "x": 453.2,
+   "z": -463.94,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.55
+  },
+  {
+   "id": "z2_tree_051_rsh_hill_bg",
+   "x": 459.02,
+   "z": -460.24,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.6
+  },
+  {
+   "id": "z2_tree_055_rsh_hill_bg",
+   "x": 464.95,
+   "z": -440.95,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.15
+  },
+  {
+   "id": "z2_tree_059_rsh_hill_bg",
+   "x": 469.75,
+   "z": -460.08,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.56
+  },
+  {
+   "id": "z2_tree_063_rsh_hill_bg",
+   "x": 476.73,
+   "z": -443.82,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.05
+  },
+  {
+   "id": "z2_tree_064_rsh_hill_bg",
+   "x": 476.7,
+   "z": -462.7,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.41
+  },
+  {
+   "id": "z2_tree_075_rsh_hill_bg",
+   "x": 505.9,
+   "z": -440.79,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.04
+  },
+  {
+   "id": "z2_tree_076_rsh_hill_bg",
+   "x": 507.5,
+   "z": -461.67,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.39
+  },
+  {
+   "id": "z2_tree_079_rsh_hill_bg",
+   "x": 512.17,
+   "z": -443.72,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.17
+  },
+  {
+   "id": "z2_tree_080_rsh_hill_bg",
+   "x": 513.05,
+   "z": -462.12,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.5
+  },
+  {
+   "id": "z2_tree_084_rsh_hill_bg",
+   "x": 519.19,
+   "z": -443.82,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.01
+  },
+  {
+   "id": "z2_tree_085_rsh_hill_bg",
+   "x": 518.11,
+   "z": -462.06,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.44
+  },
+  {
+   "id": "z2_tree_089_rsh_hill_bg",
+   "x": 524.27,
+   "z": -441.54,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.96
+  },
+  {
+   "id": "z2_tree_090_rsh_hill_bg",
+   "x": 525.25,
+   "z": -461.2,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.65
+  },
+  {
+   "id": "z2_tree_094_rsh_hill_bg",
+   "x": 529.81,
+   "z": -442.57,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.98
+  },
+  {
+   "id": "z2_tree_095_rsh_hill_bg",
+   "x": 531.08,
+   "z": -461.16,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.59
+  },
+  {
+   "id": "z2_tree_098_rsh_hill_bg",
+   "x": 537.2,
+   "z": -441.25,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.19
+  },
+  {
+   "id": "z2_tree_099_rsh_hill_bg",
+   "x": 535.54,
+   "z": -463.7,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.37
+  },
+  {
+   "id": "z2_tree_103_rsh_hill_bg",
+   "x": 540.7,
+   "z": -460.35,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.58
+  },
+  {
+   "id": "z2_tree_107_rsh_hill_bg",
+   "x": 547.09,
+   "z": -440.48,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.0
+  },
+  {
+   "id": "z2_tree_108_rsh_hill_bg",
+   "x": 547.45,
+   "z": -463.61,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.4
+  },
+  {
+   "id": "z2_tree_111_rsh_hill_bg",
+   "x": 554.74,
+   "z": -443.99,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.02
+  },
+  {
+   "id": "z2_tree_112_rsh_hill_bg",
+   "x": 554.88,
+   "z": -461.76,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.59
+  },
+  {
+   "id": "z2_tree_116_rsh_north",
+   "x": 532.0,
+   "z": -434.31,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.79
+  },
+  {
+   "id": "z2_tree_117_rsh_north",
+   "x": 541.0,
+   "z": -434.27,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.9
+  },
+  {
+   "id": "z2_tree_118_rsh_north",
+   "x": 550.0,
+   "z": -435.05,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.91
+  },
+  {
+   "id": "z2_tree_119_rsh_north",
+   "x": 559.0,
+   "z": -434.32,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z2_tree_120_rsh_north",
+   "x": 568.0,
+   "z": -433.63,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.81
+  },
+  {
+   "id": "z2_tree_121_rsh_north",
+   "x": 577.0,
+   "z": -433.91,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.87
+  },
+  {
+   "id": "z2_tree_122_rsh_north",
+   "x": 586.0,
+   "z": -434.44,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.79
+  },
+  {
+   "id": "z2_tree_123_rsh_north",
+   "x": 595.0,
+   "z": -434.06,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.79
+  },
+  {
+   "id": "z2_tree_124_rsh_north",
+   "x": 604.0,
+   "z": -434.09,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.96
+  },
+  {
+   "id": "z2_tree_125_rsh_north",
+   "x": 613.0,
+   "z": -433.88,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.83
+  },
+  {
+   "id": "z2_tree_126_rsh_east",
+   "x": 610.55,
+   "z": -426.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.66
+  },
+  {
+   "id": "z2_tree_127_rsh_east",
+   "x": 610.75,
+   "z": -416.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.71
+  },
+  {
+   "id": "z2_tree_617_schools_south",
+   "x": 591.0,
+   "z": -437.5,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.61
+  },
+  {
+   "id": "z2_tree_618_schools_south",
+   "x": 630.0,
+   "z": -436.99,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.67
+  },
+  {
+   "id": "z2_tree_619_schools_south",
+   "x": 643.0,
+   "z": -435.98,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.58
+  },
+  {
+   "id": "z2_tree_620_schools_south",
+   "x": 656.0,
+   "z": -437.28,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.65
+  },
+  {
+   "id": "z2_tree_621_schools_south",
+   "x": 669.0,
+   "z": -437.53,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.65
+  },
+  {
+   "id": "z2_tree_622_schools_south",
+   "x": 682.0,
+   "z": -435.81,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.59
+  },
+  {
+   "id": "z3_tree_east_pit_13",
+   "x": 562.0,
+   "z": -323.09,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.47
+  },
+  {
+   "id": "z3_tree_east_pit_14",
+   "x": 578.0,
+   "z": -326.11,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.49
+  },
+  {
+   "id": "z3_tree_east_pit_15",
+   "x": 591.0,
+   "z": -328.58,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.55
+  },
+  {
+   "id": "z3_tree_east_pit_16",
+   "x": 608.8,
+   "z": -331.94,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.5
+  },
+  {
+   "id": "z3_tree_east_pit_17",
+   "x": 624.0,
+   "z": -334.81,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.64
+  },
+  {
+   "id": "z3_tree_east_pit_18",
+   "x": 638.0,
+   "z": -337.46,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.72
+  },
+  {
+   "id": "z3_tree_east_pit_19",
+   "x": 654.0,
+   "z": -340.52,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.69
+  },
+  {
+   "id": "z3_tree_east_pit_20",
+   "x": 666.0,
+   "z": -342.62,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.65
+  },
+  {
+   "id": "z3_tree_east_pit_23",
+   "x": 562.0,
+   "z": -309.14,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.46
+  },
+  {
+   "id": "z3_tree_east_pit_24",
+   "x": 578.0,
+   "z": -311.98,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.47
+  },
+  {
+   "id": "z3_tree_east_pit_25",
+   "x": 594.0,
+   "z": -314.8,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z3_tree_east_pit_26",
+   "x": 607.2,
+   "z": -317.14,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z3_tree_east_pit_27",
+   "x": 626.0,
+   "z": -320.47,
+   "glb": "tree_birch_lod1.glb",
+   "scale": 0.52
+  },
+  {
+   "id": "z3_tree_east_pit_28",
+   "x": 642.0,
+   "z": -323.31,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.53
+  },
+  {
+   "id": "z3_tree_east_pit_29",
+   "x": 658.0,
+   "z": -326.15,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.52
+  },
+  {
+   "id": "z3_tree_west_pit_01",
+   "x": 303.4,
+   "z": -302.16,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z3_tree_west_pit_02",
+   "x": 318.0,
+   "z": -301.08,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.59
+  },
+  {
+   "id": "z3_tree_west_pit_03",
+   "x": 336.0,
+   "z": -299.73,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.6
+  },
+  {
+   "id": "z3_tree_west_pit_04",
+   "x": 354.0,
+   "z": -299.0,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.58
+  },
+  {
+   "id": "z3_tree_west_pit_05",
+   "x": 372.0,
+   "z": -298.3,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.71
+  },
+  {
+   "id": "z3_tree_west_pit_06",
+   "x": 408.0,
+   "z": -297.41,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.74
+  },
+  {
+   "id": "z3_tree_west_pit_07",
+   "x": 318.0,
+   "z": -312.23,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.71
+  },
+  {
+   "id": "z3_tree_west_pit_08",
+   "x": 336.0,
+   "z": -310.81,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.59
+  },
+  {
+   "id": "z3_tree_west_pit_09",
+   "x": 354.0,
+   "z": -310.02,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.74
+  },
+  {
+   "id": "z3_tree_west_pit_10",
+   "x": 372.0,
+   "z": -309.32,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.61
+  },
+  {
+   "id": "z3_tree_west_pit_11",
+   "x": 390.0,
+   "z": -308.67,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.61
+  },
+  {
+   "id": "z3_tree_west_pit_12",
+   "x": 408.0,
+   "z": -308.34,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.68
+  },
+  {
+   "id": "z3_tree_hero_park_c01",
+   "x": 292.5,
+   "z": -320.05,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.04
+  },
+  {
+   "id": "z3_tree_hero_park_c02",
+   "x": 298.5,
+   "z": -323.35,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.1
+  },
+  {
+   "id": "z3_tree_hero_park_c03",
+   "x": 305.0,
+   "z": -320.45,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.02
+  },
+  {
+   "id": "z3_tree_hero_park_c04",
+   "x": 312.0,
+   "z": -324.15,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.12
+  },
+  {
+   "id": "z3_tree_hero_park_c05",
+   "x": 320.5,
+   "z": -320.0,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.02
+  },
+  {
+   "id": "z3_tree_hero_park_c06",
+   "x": 329.0,
+   "z": -324.5,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.12
+  },
+  {
+   "id": "z3_tree_hero_park_c07",
+   "x": 339.0,
+   "z": -320.7,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.06
+  },
+  {
+   "id": "z3_tree_hero_park_c08",
+   "x": 352.0,
+   "z": -324.25,
+   "glb": "tree_conifer_lod1.glb",
+   "scale": 1.12
+  },
+  {
+   "id": "z3_tree_hero_9_north_fg1",
+   "x": 296.5,
+   "z": -313.82,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.94
+  },
+  {
+   "id": "z3_tree_hero_9_north_fg2",
+   "x": 304.2,
+   "z": -313.57,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.96
+  },
+  {
+   "id": "z3_tree_hero_eam_corner2",
+   "x": 567.5,
+   "z": -307.8,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.8
+  },
+  {
+   "id": "z3_tree_hero_eam_shrub1",
+   "x": 594.5,
+   "z": -307.2,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z3_tree_hero_eam_shrub2",
+   "x": 604.2,
+   "z": -307.4,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z3_tree_hero_rds_w1",
+   "x": 525.0,
+   "z": -292.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z3_tree_hero_rds_w2",
+   "x": 523.5,
+   "z": -276.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z3_tree_hero_rds_e1",
+   "x": 554.0,
+   "z": -291.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z3_tree_hero_p4_lawn1",
+   "x": 536.0,
+   "z": -342.0,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.72
+  },
+  {
+   "id": "z3_tree_hero_p4_lawn2",
+   "x": 548.0,
+   "z": -348.0,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.68
+  },
+  {
+   "id": "z3_tree_hero_aldi_vista1",
+   "x": 676.0,
+   "z": -315.5,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.76
+  },
+  {
+   "id": "z3_tree_hero_aldi_vista2",
+   "x": 692.0,
+   "z": -320.5,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.74
+  },
+  {
+   "id": "z3_tree_west_ave_16",
+   "x": 432.0,
+   "z": -308.9,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.75
+  },
+  {
+   "id": "z3_tree_west_ave_17",
+   "x": 432.0,
+   "z": -296.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.82
+  },
+  {
+   "id": "z3_tree_west_ave_18",
+   "x": 447.0,
+   "z": -309.9,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.7
+  },
+  {
+   "id": "z3_tree_west_ave_19",
+   "x": 447.0,
+   "z": -297.6,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.73
+  },
+  {
+   "id": "z3_tree_west_ave_20",
+   "x": 462.0,
+   "z": -310.65,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.71
+  },
+  {
+   "id": "z3_tree_west_ave_21",
+   "x": 462.0,
+   "z": -298.35,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.74
+  },
+  {
+   "id": "z3_tree_west_ave_22",
+   "x": 477.0,
+   "z": -311.9,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.79
+  },
+  {
+   "id": "z3_tree_west_ave_23",
+   "x": 477.0,
+   "z": -299.35,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.79
+  },
+  {
+   "id": "z3_tree_west_ave_24",
+   "x": 492.0,
+   "z": -313.9,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.79
+  },
+  {
+   "id": "z3_tree_west_ave_25",
+   "x": 492.0,
+   "z": -300.6,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.81
+  },
+  {
+   "id": "z3_tree_west_ave_26",
+   "x": 507.0,
+   "z": -315.15,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.78
+  },
+  {
+   "id": "z3_tree_west_ave_27",
+   "x": 507.0,
+   "z": -302.1,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.74
+  },
+  {
+   "id": "z3_tree_park_edge_09",
+   "x": 300.0,
+   "z": -317.55,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.08
+  },
+  {
+   "id": "z3_tree_park_edge_11",
+   "x": 316.0,
+   "z": -316.05,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.09
+  },
+  {
+   "id": "z3_tree_park_edge_13",
+   "x": 332.0,
+   "z": -314.8,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.12
+  },
+  {
+   "id": "z3_tree_park_edge_15",
+   "x": 348.0,
+   "z": -314.05,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.98
+  },
+  {
+   "id": "z3_tree_park_edge_16",
+   "x": 356.0,
+   "z": -317.4,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.05
+  },
+  {
+   "id": "z3_tree_park_edge_17",
+   "x": 364.0,
+   "z": -313.55,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.98
+  },
+  {
+   "id": "z3_tree_park_edge_18",
+   "x": 372.0,
+   "z": -316.9,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.11
+  },
+  {
+   "id": "z3_tree_park_edge_19",
+   "x": 380.0,
+   "z": -312.8,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.12
+  },
+  {
+   "id": "z3_tree_park_edge_20",
+   "x": 388.0,
+   "z": -316.15,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.09
+  },
+  {
+   "id": "z3_tree_park_edge_21",
+   "x": 396.0,
+   "z": -312.3,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.08
+  },
+  {
+   "id": "z3_tree_park_edge_22",
+   "x": 404.0,
+   "z": -315.9,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.02
+  },
+  {
+   "id": "z3_tree_park_edge_23",
+   "x": 412.0,
+   "z": -312.3,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.02
+  },
+  {
+   "id": "z3_tree_park_edge_24",
+   "x": 420.0,
+   "z": -315.65,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 0.97
+  },
+  {
+   "id": "z3_tree_park_edge_25",
+   "x": 428.0,
+   "z": -312.05,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 0.98
+  },
+  {
+   "id": "z3_tree_park_edge_26",
+   "x": 436.0,
+   "z": -315.9,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 0.99
+  },
+  {
+   "id": "z3_tree_park_edge_27",
+   "x": 444.0,
+   "z": -313.05,
+   "glb": "tree_linden_lod1.glb",
+   "scale": 1.0
+  },
+  {
+   "id": "z3_tree_park_edge_28",
+   "x": 452.0,
+   "z": -316.9,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.14
+  },
+  {
+   "id": "z3_tree_park_edge_30",
+   "x": 468.0,
+   "z": -317.9,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.02
+  },
+  {
+   "id": "z3_tree_park_edge_32",
+   "x": 484.0,
+   "z": -319.4,
+   "glb": "tree_broadleaf_lod1.glb",
+   "scale": 1.05
+  },
+  {
+   "id": "z3_tree_park_edge_34",
+   "x": 500.0,
+   "z": -321.4,
+   "glb": "tree_oak_lod1.glb",
+   "scale": 1.05
+  }
+ ],
+ "existing_entries_near": [
+  {
+   "id": "zob_visviva_sports",
+   "glb": "landmarks/zob_visviva_sports.glb",
+   "x": 641.7,
+   "z": -86.9,
+   "radius": 210.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_1c",
+   "glb": "landmarks/rudolf_diesel_strasse_1c.glb",
+   "x": 437.0,
+   "z": -266.0,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_1b",
+   "glb": "landmarks/rudolf_diesel_strasse_1b.glb",
+   "x": 477.0,
+   "z": -273.0,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_1a",
+   "glb": "landmarks/rudolf_diesel_strasse_1a.glb",
+   "x": 502.0,
+   "z": -258.0,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_1d",
+   "glb": "landmarks/rudolf_diesel_strasse_1d.glb",
+   "x": 508.0,
+   "z": -179.0,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_1",
+   "glb": "landmarks/rudolf_diesel_strasse_1.glb",
+   "x": 520.0,
+   "z": -209.0,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_3_9",
+   "glb": "landmarks/rudolf_diesel_strasse_3_9.glb",
+   "x": 542.0,
+   "z": -148.2,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_6",
+   "glb": "landmarks/rudolf_diesel_strasse_6.glb",
+   "x": 569.0,
+   "z": -77.0,
+   "radius": 135.0
+  },
+  {
+   "id": "rudolf_diesel_strasse_2",
+   "glb": "landmarks/rudolf_diesel_strasse_2.glb",
+   "x": 616.0,
+   "z": -268.0,
+   "radius": 135.0
+  },
+  {
+   "id": "bz_z2_rundsporthalle_ths_schools",
+   "glb": "landmarks/bz_z2_rundsporthalle_ths_schools.glb",
+   "x": 595.0,
+   "z": -470.0,
+   "radius": 265.0
+  },
+  {
+   "id": "bz_z2_streetscape_schools",
+   "glb": "landmarks/bz_z2_streetscape_schools.glb",
+   "x": 575.0,
+   "z": -475.0,
+   "radius": 245.0
+  },
+  {
+   "id": "bz_redzone_junction_microdetails",
+   "glb": "landmarks/bz_redzone_junction_microdetails.glb",
+   "x": 389.25,
+   "z": -222.55,
+   "radius": 2500.0
+  },
+  {
+   "id": "uf2_fea_west_heroes",
+   "glb": "landmarks/uf2_fea_west_heroes.glb",
+   "x": 280.0,
+   "z": -295.0,
+   "radius": 195.0
+  },
+  {
+   "id": "uf2_fea_west_residential",
+   "glb": "landmarks/uf2_fea_west_residential.glb",
+   "x": 280.0,
+   "z": -230.0,
+   "radius": 225.0
+  },
+  {
+   "id": "uf2_fea_east_civic",
+   "glb": "landmarks/uf2_fea_east_civic.glb",
+   "x": 665.0,
+   "z": -295.0,
+   "radius": 240.0
+  },
+  {
+   "id": "uf2_fea_streetscape_west",
+   "glb": "landmarks/uf2_fea_streetscape_west.glb",
+   "x": 330.0,
+   "z": -310.0,
+   "radius": 235.0
+  },
+  {
+   "id": "uf2_fea_streetscape_east",
+   "glb": "landmarks/uf2_fea_streetscape_east.glb",
+   "x": 645.0,
+   "z": -328.0,
+   "radius": 235.0
+  },
+  {
+   "id": "bz_redzone_wayfinding_de",
+   "glb": "landmarks/bz_redzone_wayfinding_de.glb",
+   "x": 389.25,
+   "z": -222.55,
+   "radius": 2500.0
+  }
+ ],
+ "fsb_building_comps": [
+  {
+   "tile": "400_399",
+   "cx": 352.18,
+   "cz": -152.73,
+   "bbox": [
+    340.22,
+    364.14,
+    -161.62,
+    -143.84
+   ],
+   "y_bot": 212.61,
+   "y_max": 222.58,
+   "h_tot": 9.97,
+   "n_tris": 61,
+   "overlap_ids": [
+    "baunatal_stadtmitte_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 325.62,
+   "cz": -256.77,
+   "bbox": [
+    323.56,
+    327.68,
+    -260.3,
+    -253.24
+   ],
+   "y_bot": 213.31,
+   "y_max": 217.72,
+   "h_tot": 4.41,
+   "n_tris": 10,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 400.36,
+   "cz": -181.86,
+   "bbox": [
+    397.2,
+    403.52,
+    -185.06,
+    -178.66
+   ],
+   "y_bot": 212.12,
+   "y_max": 216.52,
+   "h_tot": 4.4,
+   "n_tris": 10,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 345.85,
+   "cz": -221.65,
+   "bbox": [
+    342.9,
+    348.8,
+    -225.72,
+    -217.58
+   ],
+   "y_bot": 212.48,
+   "y_max": 220.04,
+   "h_tot": 7.56,
+   "n_tris": 28,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 311.48,
+   "cz": -174.44,
+   "bbox": [
+    305.52,
+    317.44,
+    -178.96,
+    -169.92
+   ],
+   "y_bot": 213.5,
+   "y_max": 224.26,
+   "h_tot": 10.76,
+   "n_tris": 50,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 370.49,
+   "cz": -212.31,
+   "bbox": [
+    359.24,
+    381.74,
+    -228.18,
+    -196.44
+   ],
+   "y_bot": 212.41,
+   "y_max": 223.0,
+   "h_tot": 10.59,
+   "n_tris": 194,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 330.31,
+   "cz": -177.97,
+   "bbox": [
+    323.88,
+    336.74,
+    -182.62,
+    -173.32
+   ],
+   "y_bot": 212.94,
+   "y_max": 217.47,
+   "h_tot": 4.53,
+   "n_tris": 32,
+   "overlap_ids": [
+    "baunatal_stadtmitte_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 310.46,
+   "cz": -188.95,
+   "bbox": [
+    304.58,
+    316.34,
+    -193.02,
+    -184.88
+   ],
+   "y_bot": 213.55,
+   "y_max": 224.0,
+   "h_tot": 10.45,
+   "n_tris": 67,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 342.2,
+   "cz": -192.25,
+   "bbox": [
+    335.76,
+    348.64,
+    -198.84,
+    -185.66
+   ],
+   "y_bot": 213.05,
+   "y_max": 223.88,
+   "h_tot": 10.83,
+   "n_tris": 92,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 436.97,
+   "cz": -157.51,
+   "bbox": [
+    429.96,
+    443.98,
+    -164.12,
+    -150.9
+   ],
+   "y_bot": 210.91,
+   "y_max": 217.92,
+   "h_tot": 7.01,
+   "n_tris": 52,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 312.46,
+   "cz": -211.51,
+   "bbox": [
+    306.64,
+    318.28,
+    -217.4,
+    -205.62
+   ],
+   "y_bot": 213.83,
+   "y_max": 223.58,
+   "h_tot": 9.75,
+   "n_tris": 28,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 453.26,
+   "cz": -199.85,
+   "bbox": [
+    447.76,
+    458.76,
+    -204.24,
+    -195.46
+   ],
+   "y_bot": 209.67,
+   "y_max": 219.67,
+   "h_tot": 10.0,
+   "n_tris": 14,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 357.44,
+   "cz": -267.0,
+   "bbox": [
+    337.44,
+    377.44,
+    -287.12,
+    -246.88
+   ],
+   "y_bot": 212.35,
+   "y_max": 225.0,
+   "h_tot": 12.65,
+   "n_tris": 478,
+   "overlap_ids": [
+    "uf2_fea_west_heroes"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 435.02,
+   "cz": -197.0,
+   "bbox": [
+    431.06,
+    438.98,
+    -200.96,
+    -193.04
+   ],
+   "y_bot": 211.57,
+   "y_max": 218.08,
+   "h_tot": 6.51,
+   "n_tris": 14,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 310.86,
+   "cz": -251.18,
+   "bbox": [
+    302.84,
+    318.88,
+    -260.98,
+    -241.38
+   ],
+   "y_bot": 213.67,
+   "y_max": 222.9,
+   "h_tot": 9.23,
+   "n_tris": 147,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 435.51,
+   "cz": -265.42,
+   "bbox": [
+    427.14,
+    443.88,
+    -276.3,
+    -254.54
+   ],
+   "y_bot": 210.92,
+   "y_max": 220.67,
+   "h_tot": 9.75,
+   "n_tris": 34,
+   "overlap_ids": [
+    "rudolf_diesel_strasse_1c"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 462.56,
+   "cz": -183.0,
+   "bbox": [
+    458.74,
+    466.38,
+    -186.22,
+    -179.78
+   ],
+   "y_bot": 210.62,
+   "y_max": 216.85,
+   "h_tot": 6.23,
+   "n_tris": 10,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 410.07,
+   "cz": -180.83,
+   "bbox": [
+    407.2,
+    412.94,
+    -184.44,
+    -177.22
+   ],
+   "y_bot": 212.07,
+   "y_max": 219.1,
+   "h_tot": 7.03,
+   "n_tris": 14,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 429.23,
+   "cz": -184.7,
+   "bbox": [
+    422.08,
+    436.38,
+    -190.4,
+    -179.0
+   ],
+   "y_bot": 210.83,
+   "y_max": 223.13,
+   "h_tot": 12.3,
+   "n_tris": 34,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 315.66,
+   "cz": -251.16,
+   "bbox": [
+    311.44,
+    319.88,
+    -258.48,
+    -243.84
+   ],
+   "y_bot": 213.73,
+   "y_max": 218.57,
+   "h_tot": 4.84,
+   "n_tris": 34,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 313.55,
+   "cz": -286.74,
+   "bbox": [
+    306.24,
+    320.86,
+    -290.98,
+    -282.5
+   ],
+   "y_bot": 213.83,
+   "y_max": 221.05,
+   "h_tot": 7.22,
+   "n_tris": 34,
+   "overlap_ids": [
+    "uf2_fea_west_heroes"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 419.04,
+   "cz": -185.82,
+   "bbox": [
+    415.88,
+    422.2,
+    -189.14,
+    -182.5
+   ],
+   "y_bot": 211.71,
+   "y_max": 220.35,
+   "h_tot": 8.64,
+   "n_tris": 14,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 373.73,
+   "cz": -160.54,
+   "bbox": [
+    367.32,
+    380.14,
+    -166.4,
+    -154.68
+   ],
+   "y_bot": 212.52,
+   "y_max": 222.45,
+   "h_tot": 9.93,
+   "n_tris": 28,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 471.18,
+   "cz": -159.76,
+   "bbox": [
+    467.84,
+    474.52,
+    -161.46,
+    -158.06
+   ],
+   "y_bot": 210.14,
+   "y_max": 214.48,
+   "h_tot": 4.34,
+   "n_tris": 10,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 336.08,
+   "cz": -219.44,
+   "bbox": [
+    329.22,
+    342.94,
+    -224.94,
+    -213.94
+   ],
+   "y_bot": 212.04,
+   "y_max": 224.01,
+   "h_tot": 11.97,
+   "n_tris": 71,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 399.66,
+   "cz": -169.25,
+   "bbox": [
+    391.88,
+    407.44,
+    -175.06,
+    -163.44
+   ],
+   "y_bot": 211.68,
+   "y_max": 221.06,
+   "h_tot": 9.38,
+   "n_tris": 34,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 464.48,
+   "cz": -173.56,
+   "bbox": [
+    458.94,
+    470.02,
+    -180.12,
+    -167.0
+   ],
+   "y_bot": 209.74,
+   "y_max": 220.78,
+   "h_tot": 11.04,
+   "n_tris": 19,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 334.08,
+   "cz": -212.38,
+   "bbox": [
+    330.46,
+    337.7,
+    -214.0,
+    -210.76
+   ],
+   "y_bot": 213.67,
+   "y_max": 218.74,
+   "h_tot": 5.07,
+   "n_tris": 16,
+   "overlap_ids": [
+    "uf2_fea_west_residential"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 474.67,
+   "cz": -271.6,
+   "bbox": [
+    465.3,
+    484.04,
+    -281.8,
+    -261.4
+   ],
+   "y_bot": 210.71,
+   "y_max": 215.31,
+   "h_tot": 4.6,
+   "n_tris": 34,
+   "overlap_ids": [
+    "rudolf_diesel_strasse_1b"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 313.54,
+   "cz": -281.95,
+   "bbox": [
+    303.76,
+    323.32,
+    -289.98,
+    -273.92
+   ],
+   "y_bot": 213.63,
+   "y_max": 223.28,
+   "h_tot": 9.65,
+   "n_tris": 150,
+   "overlap_ids": [
+    "uf2_fea_west_heroes"
+   ]
+  },
+  {
+   "tile": "400_399",
+   "cx": 338.11,
+   "cz": -277.32,
+   "bbox": [
+    336.52,
+    339.7,
+    -279.4,
+    -275.24
+   ],
+   "y_bot": 213.34,
+   "y_max": 218.02,
+   "h_tot": 4.68,
+   "n_tris": 13,
+   "overlap_ids": [
+    "uf2_fea_west_heroes"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 537.56,
+   "cz": -152.47,
+   "bbox": [
+    529.7,
+    545.42,
+    -164.56,
+    -140.38
+   ],
+   "y_bot": 208.0,
+   "y_max": 217.58,
+   "h_tot": 9.58,
+   "n_tris": 123,
+   "overlap_ids": [
+    "rudolf_diesel_strasse_3_9"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 502.87,
+   "cz": -256.61,
+   "bbox": [
+    493.72,
+    512.02,
+    -266.76,
+    -246.46
+   ],
+   "y_bot": 210.19,
+   "y_max": 214.79,
+   "h_tot": 4.6,
+   "n_tris": 34,
+   "overlap_ids": [
+    "rudolf_diesel_strasse_1a"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 610.55,
+   "cz": -232.72,
+   "bbox": [
+    600.4,
+    620.7,
+    -236.88,
+    -228.56
+   ],
+   "y_bot": 209.62,
+   "y_max": 215.81,
+   "h_tot": 6.19,
+   "n_tris": 10,
+   "overlap_ids": [
+    "zob_sector_north_carl_bantzer"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 672.58,
+   "cz": -373.63,
+   "bbox": [
+    645.62,
+    699.54,
+    -390.7,
+    -356.56
+   ],
+   "y_bot": 211.03,
+   "y_max": 224.56,
+   "h_tot": 13.53,
+   "n_tris": 153,
+   "overlap_ids": [
+    "uf2_fea_east_civic"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 593.47,
+   "cz": -453.59,
+   "bbox": [
+    582.54,
+    604.4,
+    -465.58,
+    -441.6
+   ],
+   "y_bot": 212.11,
+   "y_max": 221.9,
+   "h_tot": 9.79,
+   "n_tris": 28,
+   "overlap_ids": [
+    "bz_z2_rundsporthalle_ths_schools"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 598.39,
+   "cz": -356.43,
+   "bbox": [
+    563.9,
+    632.88,
+    -368.76,
+    -344.1
+   ],
+   "y_bot": 211.5,
+   "y_max": 225.78,
+   "h_tot": 14.28,
+   "n_tris": 68,
+   "overlap_ids": [
+    "uf2_fea_east_civic"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 500.58,
+   "cz": -159.94,
+   "bbox": [
+    496.88,
+    504.28,
+    -161.84,
+    -158.04
+   ],
+   "y_bot": 210.5,
+   "y_max": 216.56,
+   "h_tot": 6.06,
+   "n_tris": 10,
+   "overlap_ids": [
+    "baunatal_rudolf_diesel_west_courtyards"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 575.23,
+   "cz": -398.8,
+   "bbox": [
+    545.64,
+    604.82,
+    -428.42,
+    -369.18
+   ],
+   "y_bot": 213.07,
+   "y_max": 225.9,
+   "h_tot": 12.83,
+   "n_tris": 444,
+   "overlap_ids": [
+    "bz_z2_rundsporthalle_ths_schools",
+    "uf2_fea_east_civic"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 501.34,
+   "cz": -272.28,
+   "bbox": [
+    498.4,
+    504.28,
+    -274.18,
+    -270.38
+   ],
+   "y_bot": 211.25,
+   "y_max": 216.77,
+   "h_tot": 5.52,
+   "n_tris": 10,
+   "overlap_ids": [
+    "uf2_fea_east_civic"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 575.32,
+   "cz": -230.73,
+   "bbox": [
+    566.64,
+    584.0,
+    -236.12,
+    -225.34
+   ],
+   "y_bot": 209.96,
+   "y_max": 220.01,
+   "h_tot": 10.05,
+   "n_tris": 13,
+   "overlap_ids": [
+    "zob_sector_north_carl_bantzer",
+    "uf2_fea_east_civic"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 609.15,
+   "cz": -270.68,
+   "bbox": [
+    559.9,
+    658.4,
+    -305.38,
+    -235.98
+   ],
+   "y_bot": 210.14,
+   "y_max": 220.69,
+   "h_tot": 10.55,
+   "n_tris": 67,
+   "overlap_ids": [
+    "zob_sector_north_carl_bantzer",
+    "rudolf_diesel_strasse_2",
+    "uf2_fea_east_civic"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 506.45,
+   "cz": -198.93,
+   "bbox": [
+    491.02,
+    521.88,
+    -221.62,
+    -176.24
+   ],
+   "y_bot": 208.68,
+   "y_max": 219.91,
+   "h_tot": 11.23,
+   "n_tris": 106,
+   "overlap_ids": [
+    "rudolf_diesel_strasse_1d",
+    "rudolf_diesel_strasse_1"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 638.68,
+   "cz": -168.92,
+   "bbox": [
+    634.78,
+    642.58,
+    -170.96,
+    -166.88
+   ],
+   "y_bot": 207.5,
+   "y_max": 212.16,
+   "h_tot": 4.66,
+   "n_tris": 14,
+   "overlap_ids": [
+    "zob_sector_north_carl_bantzer"
+   ]
+  },
+  {
+   "tile": "401_399",
+   "cx": 500.26,
+   "cz": -220.23,
+   "bbox": [
+    498.28,
+    502.24,
+    -221.12,
+    -219.34
+   ],
+   "y_bot": 209.69,
+   "y_max": 217.22,
+   "h_tot": 7.53,
+   "n_tris": 13,
+   "overlap_ids": []
+  }
+ ],
+ "mat_hist": {
+  "0": 3328,
+  "2": 849,
+  "3": 566,
+  "7": 442,
+  "8": 1336,
+  "9": 4142,
+  "10": 779,
+  "12": 68
+ }
+}

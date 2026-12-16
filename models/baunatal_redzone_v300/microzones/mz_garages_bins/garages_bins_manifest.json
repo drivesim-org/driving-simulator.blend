@@ -1,0 +1,636 @@
+{
+ "id": "bz_redzone_garages_bins_de",
+ "module": "mz_garages_bins",
+ "title": "Baunatal Red-Zone German Fertiggaragen, Muelltonnenboxen & Fahrrad-Anlehnbuegel",
+ "anchor_xz": [
+  389.25,
+  -222.55
+ ],
+ "anchor_y": 213.5804,
+ "radius": 2500.0,
+ "glb": "landmarks/bz_redzone_garages_bins_de.glb",
+ "glb_size_mib": 2.0468,
+ "counts": {
+  "total_items": 36,
+  "by_kind": {
+   "garage_4bay": 6,
+   "garage_2bay": 6,
+   "bins_4col": 11,
+   "bike_hoops_4": 10,
+   "garage_3bay": 3
+  }
+ },
+ "zones_covered": [
+  "Z1",
+  "Z2",
+  "Z3",
+  "Z4",
+  "Z6",
+  "Z7"
+ ],
+ "vertices": 52534,
+ "triangles": 26082,
+ "materials": [
+  "GB_PrecastConc",
+  "GB_CobbleApron",
+  "GB_ConcreteCoping",
+  "GB_BitumenRoof",
+  "GB_AnthraciteTrim",
+  "GarageDoorSteelDE",
+  "GB_WhiteTrim",
+  "SpandrelPanelDE",
+  "GB_Galv",
+  "GB_PadBaseAnthracite",
+  "GB_BoxSlats",
+  "GB_BinLidBlue",
+  "GB_BinLidYellow",
+  "GB_BinLidBrown",
+  "GB_BinLidDarkGrey",
+  "GB_BinAnthracite",
+  "GB_RubberWheel"
+ ],
+ "items": [
+  {
+   "id": "gb_garage_z1_fea_north",
+   "kind": "garage_4bay",
+   "zone": "Z1",
+   "cx": 78.0,
+   "cz": -267.0,
+   "L": 12.6,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 1.5,
+   "hmin": 218.876,
+   "hmax": 219.136
+  },
+  {
+   "id": "gb_garage_z1_fea_south",
+   "kind": "garage_2bay",
+   "zone": "Z1",
+   "cx": 145.0,
+   "cz": -313.0,
+   "L": 6.3,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 1.55,
+   "hmin": 218.015,
+   "hmax": 218.04
+  },
+  {
+   "id": "gb_bins_z1_fea_north",
+   "kind": "bins_4col",
+   "zone": "Z1",
+   "cx": 87.8,
+   "cz": -268.8,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 218.81,
+   "hmax": 218.861
+  },
+  {
+   "id": "gb_bikes_z1_fea_north",
+   "kind": "bike_hoops_4",
+   "zone": "Z1",
+   "cx": 113.2,
+   "cz": -274.2,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 90.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 218.412,
+   "hmax": 218.434
+  },
+  {
+   "id": "gb_bins_z1_fea_south",
+   "kind": "bins_4col",
+   "zone": "Z1",
+   "cx": 138.0,
+   "cz": -318.5,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 218.043,
+   "hmax": 218.069
+  },
+  {
+   "id": "gb_bikes_z1_fea_south",
+   "kind": "bike_hoops_4",
+   "zone": "Z1",
+   "cx": 119.5,
+   "cz": -317.8,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 218.192,
+   "hmax": 218.216
+  },
+  {
+   "id": "gb_garage_z2_stadtpark_s",
+   "kind": "garage_2bay",
+   "zone": "Z2",
+   "cx": 557.0,
+   "cz": -354.0,
+   "L": 6.3,
+   "W": 5.4,
+   "yaw": 90.0,
+   "door": [
+    1.0,
+    0.0
+   ],
+   "apron_d": 1.5,
+   "hmin": 214.434,
+   "hmax": 214.449
+  },
+  {
+   "id": "gb_garage_z2_stadtpark_e",
+   "kind": "garage_3bay",
+   "zone": "Z2",
+   "cx": 643.0,
+   "cz": -644.0,
+   "L": 9.45,
+   "W": 5.4,
+   "yaw": 90.0,
+   "door": [
+    -1.0,
+    0.0
+   ],
+   "apron_d": 1.7,
+   "hmin": 209.189,
+   "hmax": 209.499
+  },
+  {
+   "id": "gb_bins_z2_stadtpark",
+   "kind": "bins_4col",
+   "zone": "Z2",
+   "cx": 536.2,
+   "cz": -397.2,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 215.043,
+   "hmax": 215.207
+  },
+  {
+   "id": "gb_bikes_z2_stadtpark",
+   "kind": "bike_hoops_4",
+   "zone": "Z2",
+   "cx": 551.0,
+   "cz": -355.5,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 90.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 214.405,
+   "hmax": 214.411
+  },
+  {
+   "id": "gb_garage_z3_fea_west",
+   "kind": "garage_4bay",
+   "zone": "Z3",
+   "cx": 302.0,
+   "cz": -237.0,
+   "L": 12.6,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 1.55,
+   "hmin": 214.773,
+   "hmax": 214.954
+  },
+  {
+   "id": "gb_garage_z3_fea_central",
+   "kind": "garage_4bay",
+   "zone": "Z3",
+   "cx": 324.0,
+   "cz": -242.0,
+   "L": 12.6,
+   "W": 5.4,
+   "yaw": 90.0,
+   "door": [
+    1.0,
+    0.0
+   ],
+   "apron_d": 2.2,
+   "hmin": 214.504,
+   "hmax": 214.668
+  },
+  {
+   "id": "gb_garage_z3_fea_east",
+   "kind": "garage_3bay",
+   "zone": "Z3",
+   "cx": 354.0,
+   "cz": -236.8,
+   "L": 9.45,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 1.55,
+   "hmin": 214.13,
+   "hmax": 214.212
+  },
+  {
+   "id": "gb_garage_z3_fea_rd2",
+   "kind": "garage_4bay",
+   "zone": "Z3",
+   "cx": 369.0,
+   "cz": -242.0,
+   "L": 12.6,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 1.55,
+   "hmin": 213.917,
+   "hmax": 214.077
+  },
+  {
+   "id": "gb_bins_z3_fea_west",
+   "kind": "bins_4col",
+   "zone": "Z3",
+   "cx": 312.0,
+   "cz": -236.5,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 214.702,
+   "hmax": 214.754
+  },
+  {
+   "id": "gb_garage_z4_rathaus_a",
+   "kind": "garage_4bay",
+   "zone": "Z4",
+   "cx": 1000.0,
+   "cz": -371.0,
+   "L": 12.6,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 1.75,
+   "hmin": 206.101,
+   "hmax": 206.381
+  },
+  {
+   "id": "gb_garage_z4_rathaus_b",
+   "kind": "garage_3bay",
+   "zone": "Z4",
+   "cx": 1005.0,
+   "cz": -270.0,
+   "L": 9.45,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 1.75,
+   "hmin": 204.204,
+   "hmax": 204.47
+  },
+  {
+   "id": "gb_garage_z4_rathaus_c",
+   "kind": "garage_4bay",
+   "zone": "Z4",
+   "cx": 935.0,
+   "cz": -385.0,
+   "L": 12.6,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 1.6,
+   "hmin": 207.091,
+   "hmax": 207.4
+  },
+  {
+   "id": "gb_bins_z4_rathaus_a",
+   "kind": "bins_4col",
+   "zone": "Z4",
+   "cx": 928.8,
+   "cz": -331.2,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 207.328,
+   "hmax": 207.351
+  },
+  {
+   "id": "gb_bins_z4_rathaus_b",
+   "kind": "bins_4col",
+   "zone": "Z4",
+   "cx": 953.8,
+   "cz": -331.2,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 207.24,
+   "hmax": 207.24
+  },
+  {
+   "id": "gb_bikes_z4_rathaus_a",
+   "kind": "bike_hoops_4",
+   "zone": "Z4",
+   "cx": 934.0,
+   "cz": -331.5,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 207.322,
+   "hmax": 207.366
+  },
+  {
+   "id": "gb_bikes_z4_rathaus_b",
+   "kind": "bike_hoops_4",
+   "zone": "Z4",
+   "cx": 959.0,
+   "cz": -331.5,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 207.232,
+   "hmax": 207.24
+  },
+  {
+   "id": "gb_garage_z6_rd_south",
+   "kind": "garage_2bay",
+   "zone": "Z6",
+   "cx": 505.2,
+   "cz": 30.2,
+   "L": 6.3,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 1.5,
+   "hmin": 211.456,
+   "hmax": 211.651
+  },
+  {
+   "id": "gb_garage_z6_rd_mid",
+   "kind": "garage_2bay",
+   "zone": "Z6",
+   "cx": 558.5,
+   "cz": -152.8,
+   "L": 6.3,
+   "W": 3.1,
+   "yaw": 90.0,
+   "door": [
+    -1.0,
+    0.0
+   ],
+   "apron_d": 1.5,
+   "hmin": 210.314,
+   "hmax": 210.371
+  },
+  {
+   "id": "gb_bins_z6_rd_south",
+   "kind": "bins_4col",
+   "zone": "Z6",
+   "cx": 500.5,
+   "cz": 23.2,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 90.0,
+   "door": [
+    1.0,
+    0.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 211.346,
+   "hmax": 211.404
+  },
+  {
+   "id": "gb_bikes_z6_rd_south",
+   "kind": "bike_hoops_4",
+   "zone": "Z6",
+   "cx": 505.2,
+   "cz": 35.8,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 211.645,
+   "hmax": 211.69
+  },
+  {
+   "id": "gb_bins_z6_rd_mid",
+   "kind": "bins_4col",
+   "zone": "Z6",
+   "cx": 553.0,
+   "cz": -145.0,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    1.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 210.238,
+   "hmax": 210.279
+  },
+  {
+   "id": "gb_bikes_z6_rd_mid",
+   "kind": "bike_hoops_4",
+   "zone": "Z6",
+   "cx": 554.0,
+   "cz": -158.5,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 210.424,
+   "hmax": 210.493
+  },
+  {
+   "id": "gb_bikes_z6_rd_north",
+   "kind": "bike_hoops_4",
+   "zone": "Z6",
+   "cx": 490.8,
+   "cz": 5.0,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 211.176,
+   "hmax": 211.214
+  },
+  {
+   "id": "gb_garage_z7_tha_south",
+   "kind": "garage_2bay",
+   "zone": "Z7",
+   "cx": 796.0,
+   "cz": 300.2,
+   "L": 6.3,
+   "W": 5.4,
+   "yaw": 0.0,
+   "door": [
+    0.0,
+    -1.0
+   ],
+   "apron_d": 1.55,
+   "hmin": 207.584,
+   "hmax": 207.723
+  },
+  {
+   "id": "gb_garage_z7_mozart_w",
+   "kind": "garage_2bay",
+   "zone": "Z7",
+   "cx": 857.2,
+   "cz": 260.2,
+   "L": 6.3,
+   "W": 5.4,
+   "yaw": 90.0,
+   "door": [
+    -1.0,
+    0.0
+   ],
+   "apron_d": 1.5,
+   "hmin": 206.04,
+   "hmax": 206.04
+  },
+  {
+   "id": "gb_bins_z7_tha_south",
+   "kind": "bins_4col",
+   "zone": "Z7",
+   "cx": 806.5,
+   "cz": 302.0,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 90.0,
+   "door": [
+    -1.0,
+    0.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 207.777,
+   "hmax": 207.793
+  },
+  {
+   "id": "gb_bikes_z7_tha_south",
+   "kind": "bike_hoops_4",
+   "zone": "Z7",
+   "cx": 803.5,
+   "cz": 301.2,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 90.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 207.715,
+   "hmax": 207.8
+  },
+  {
+   "id": "gb_bins_z7_mozart_w",
+   "kind": "bins_4col",
+   "zone": "Z7",
+   "cx": 862.4,
+   "cz": 260.2,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 90.0,
+   "door": [
+    -1.0,
+    0.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 206.04,
+   "hmax": 206.04
+  },
+  {
+   "id": "gb_bikes_z7_mozart_w",
+   "kind": "bike_hoops_4",
+   "zone": "Z7",
+   "cx": 862.4,
+   "cz": 265.0,
+   "L": 3.0,
+   "W": 0.65,
+   "yaw": 0.0,
+   "door": null,
+   "apron_d": 0.0,
+   "hmin": 206.04,
+   "hmax": 206.04
+  },
+  {
+   "id": "gb_bins_z7_mozart_n",
+   "kind": "bins_4col",
+   "zone": "Z7",
+   "cx": 893.8,
+   "cz": 129.2,
+   "L": 3.2,
+   "W": 1.25,
+   "yaw": 90.0,
+   "door": [
+    -1.0,
+    0.0
+   ],
+   "apron_d": 0.0,
+   "hmin": 206.571,
+   "hmax": 206.604
+  }
+ ]
+}

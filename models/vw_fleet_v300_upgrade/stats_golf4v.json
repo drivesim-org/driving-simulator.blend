@@ -1,0 +1,40 @@
+{
+  "car": "golf4v",
+  "before_tris": 55390,
+  "after_tris": 32565,
+  "delta_tris": -22825,
+  "glb_path": "/home/user/Documents/driving-simulator.blend/models/vw_fleet_v300_upgrade/golf4v_lod0_v300.glb",
+  "glb_bytes": 4221720,
+  "blend_path": "/home/user/Documents/driving-simulator.blend/models/vw_fleet_v300_upgrade/VW_Golf_IV_Variant_v300.blend",
+  "empties_preserved": [
+    "Door_FL_Pivot",
+    "Door_FR_Pivot",
+    "Door_RL_Pivot",
+    "Door_RR_Pivot",
+    "Engine_19TDI_AHF_Root",
+    "Engine_Crank_Pivot",
+    "Front_License_Plate_Pivot",
+    "Front_VW_Emblem_Pivot",
+    "Hood_Pivot",
+    "Rear_License_Plate_Pivot",
+    "Spare_Wheel_Montreal16",
+    "SteeringWheel_Pivot",
+    "Tailgate_Pivot",
+    "Tailgate_VW_Emblem_Pivot",
+    "VW_Golf_IV_Variant_Root",
+    "Wheel_FL_Spin_Pivot",
+    "Wheel_FL_Steer_Pivot",
+    "Wheel_FR_Spin_Pivot",
+    "Wheel_FR_Steer_Pivot",
+    "Wheel_RL_Spin_Pivot",
+    "Wheel_RL_Steer_Pivot",
+    "Wheel_RR_Spin_Pivot",
+    "Wheel_RR_Steer_Pivot"
+  ],
+  "separate_mirror_nodes": [
+    "Interior_Mirror_Glass",
+    "Interior_Mirror_Housing",
+    "Door_FL_Mirror_Glass",
+    "Door_FR_Mirror_Glass"
+  ]
+}

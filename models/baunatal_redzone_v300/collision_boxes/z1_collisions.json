@@ -1,0 +1,5634 @@
+{
+  "zone": "Z1",
+  "zone_id": "bz_west_ring_parkstadion",
+  "count": 331,
+  "boxes": [
+    {
+      "id": "parkstadion_west_grandstand",
+      "kind": "grandstand",
+      "cx": -129.0,
+      "cz": -473.0,
+      "length": 95.0,
+      "width": 23.0,
+      "yawDeg": 90.0,
+      "baseY": 219.48,
+      "height": 13.0,
+      "aabb": [
+        -140.5,
+        -117.5,
+        -520.5,
+        -425.5
+      ]
+    },
+    {
+      "id": "parkstadion_east_terrace",
+      "kind": "terrace",
+      "cx": -7.0,
+      "cz": -475.0,
+      "length": 92.0,
+      "width": 11.0,
+      "yawDeg": 90.0,
+      "baseY": 221.79,
+      "height": 4.5,
+      "aabb": [
+        -12.5,
+        -1.5,
+        -521.0,
+        -429.0
+      ]
+    },
+    {
+      "id": "parkstadion_floodlight_1",
+      "kind": "floodlight_mast",
+      "cx": -118.0,
+      "cz": -552.0,
+      "length": 2.2,
+      "width": 2.2,
+      "yawDeg": 0.0,
+      "baseY": 224.2,
+      "height": 38.0,
+      "aabb": [
+        -119.1,
+        -116.9,
+        -553.1,
+        -550.9
+      ]
+    },
+    {
+      "id": "parkstadion_floodlight_2",
+      "kind": "floodlight_mast",
+      "cx": -5.5,
+      "cz": -552.0,
+      "length": 2.2,
+      "width": 2.2,
+      "yawDeg": 0.0,
+      "baseY": 223.81,
+      "height": 38.0,
+      "aabb": [
+        -6.6,
+        -4.4,
+        -553.1,
+        -550.9
+      ]
+    },
+    {
+      "id": "parkstadion_floodlight_3",
+      "kind": "floodlight_mast",
+      "cx": -118.0,
+      "cz": -398.0,
+      "length": 2.2,
+      "width": 2.2,
+      "yawDeg": 0.0,
+      "baseY": 224.69,
+      "height": 38.0,
+      "aabb": [
+        -119.1,
+        -116.9,
+        -399.1,
+        -396.9
+      ]
+    },
+    {
+      "id": "parkstadion_floodlight_4",
+      "kind": "floodlight_mast",
+      "cx": 2.5,
+      "cz": -404.0,
+      "length": 2.2,
+      "width": 2.2,
+      "yawDeg": 0.0,
+      "baseY": 222.19,
+      "height": 38.0,
+      "aabb": [
+        1.4,
+        3.6,
+        -405.1,
+        -402.9
+      ]
+    },
+    {
+      "id": "parkstadion_south_gatehouse",
+      "kind": "gatehouse",
+      "cx": 20.5,
+      "cz": -396.0,
+      "length": 23.0,
+      "width": 11.5,
+      "yawDeg": 0.0,
+      "baseY": 219.05,
+      "height": 4.0,
+      "aabb": [
+        9.0,
+        32.0,
+        -401.75,
+        -390.25
+      ]
+    },
+    {
+      "id": "parkstadion_east_clubhouse",
+      "kind": "clubhouse",
+      "cx": 26.5,
+      "cz": -424.0,
+      "length": 13.5,
+      "width": 42.0,
+      "yawDeg": 0.0,
+      "baseY": 219.03,
+      "height": 4.4,
+      "aabb": [
+        19.75,
+        33.25,
+        -445.0,
+        -403.0
+      ]
+    },
+    {
+      "id": "sgt_indoor_tennis_hall",
+      "kind": "sports_hall",
+      "cx": -3.0,
+      "cz": -644.5,
+      "length": 74.0,
+      "width": 38.0,
+      "yawDeg": -8.31,
+      "baseY": 217.63,
+      "height": 12.5,
+      "aabb": [
+        -42.36,
+        36.36,
+        -668.65,
+        -620.35
+      ]
+    },
+    {
+      "id": "sgt_tennis_annex",
+      "kind": "clubhouse",
+      "cx": 36.5,
+      "cz": -648.0,
+      "length": 14.0,
+      "width": 32.0,
+      "yawDeg": -8.31,
+      "baseY": 217.44,
+      "height": 5.4,
+      "aabb": [
+        27.26,
+        45.74,
+        -664.84,
+        -631.16
+      ]
+    },
+    {
+      "id": "baunatal_jugendzentrum",
+      "kind": "civic_building",
+      "cx": 73.0,
+      "cz": -384.0,
+      "length": 28.0,
+      "width": 11.2,
+      "yawDeg": 0.0,
+      "baseY": 218.62,
+      "height": 5.6,
+      "aabb": [
+        59.0,
+        87.0,
+        -389.6,
+        -378.4
+      ]
+    },
+    {
+      "id": "eks_wing_ne",
+      "kind": "school_building",
+      "cx": -153.5,
+      "cz": -252.0,
+      "length": 48.0,
+      "width": 42.0,
+      "yawDeg": 0.0,
+      "baseY": 222.29,
+      "height": 7.9,
+      "aabb": [
+        -177.5,
+        -129.5,
+        -273.0,
+        -231.0
+      ]
+    },
+    {
+      "id": "eks_wing_west",
+      "kind": "school_building",
+      "cx": -196.0,
+      "cz": -230.0,
+      "length": 42.0,
+      "width": 44.0,
+      "yawDeg": 0.0,
+      "baseY": 221.92,
+      "height": 7.9,
+      "aabb": [
+        -217.0,
+        -175.0,
+        -252.0,
+        -208.0
+      ]
+    },
+    {
+      "id": "eks_wing_se",
+      "kind": "school_building",
+      "cx": -158.0,
+      "cz": -193.0,
+      "length": 42.0,
+      "width": 40.0,
+      "yawDeg": 0.0,
+      "baseY": 222.32,
+      "height": 7.8,
+      "aabb": [
+        -179.0,
+        -137.0,
+        -213.0,
+        -173.0
+      ]
+    },
+    {
+      "id": "eks_pavilion_n",
+      "kind": "school_building",
+      "cx": -202.0,
+      "cz": -292.5,
+      "length": 23.0,
+      "width": 10.5,
+      "yawDeg": 0.0,
+      "baseY": 222.21,
+      "height": 4.0,
+      "aabb": [
+        -213.5,
+        -190.5,
+        -297.75,
+        -287.25
+      ]
+    },
+    {
+      "id": "eks_util_sw",
+      "kind": "school_building",
+      "cx": -239.0,
+      "cz": -198.0,
+      "length": 12.0,
+      "width": 10.0,
+      "yawDeg": 0.0,
+      "baseY": 221.4,
+      "height": 4.0,
+      "aabb": [
+        -245.0,
+        -233.0,
+        -203.0,
+        -193.0
+      ]
+    },
+    {
+      "id": "eks_entrance_pylon",
+      "kind": "pylon",
+      "cx": -225.0,
+      "cz": -309.2,
+      "length": 3.1,
+      "width": 1.8,
+      "yawDeg": -12.61,
+      "baseY": 222.81,
+      "height": 10.0,
+      "aabb": [
+        -226.71,
+        -223.29,
+        -310.42,
+        -307.98
+      ]
+    },
+    {
+      "id": "eks_sporthalle_33_fea",
+      "kind": "sports_hall",
+      "cx": -87.5,
+      "cz": -302.5,
+      "length": 48.0,
+      "width": 38.0,
+      "yawDeg": 0.0,
+      "baseY": 222.27,
+      "height": 6.8,
+      "aabb": [
+        -111.5,
+        -63.5,
+        -321.5,
+        -283.5
+      ]
+    },
+    {
+      "id": "fea_b_006",
+      "kind": "fea_27_rowhouse",
+      "cx": -26.4,
+      "cz": -332.96,
+      "length": 7.18,
+      "width": 9.51,
+      "yawDeg": 0.36,
+      "baseY": 220.92,
+      "height": 9.04,
+      "aabb": [
+        -30.02,
+        -22.78,
+        -337.74,
+        -328.18
+      ]
+    },
+    {
+      "id": "fea_b_016",
+      "kind": "fea_27_rowhouse",
+      "cx": -19.24,
+      "cz": -332.9,
+      "length": 7.16,
+      "width": 9.5,
+      "yawDeg": 0.48,
+      "baseY": 220.77,
+      "height": 9.14,
+      "aabb": [
+        -22.86,
+        -15.62,
+        -337.68,
+        -328.12
+      ]
+    },
+    {
+      "id": "fea_b_013",
+      "kind": "fea_27_rowhouse",
+      "cx": -12.08,
+      "cz": -332.82,
+      "length": 7.16,
+      "width": 9.46,
+      "yawDeg": 0.48,
+      "baseY": 220.64,
+      "height": 9.22,
+      "aabb": [
+        -15.7,
+        -8.46,
+        -337.58,
+        -328.06
+      ]
+    },
+    {
+      "id": "fea_b_022",
+      "kind": "fea_27_rowhouse",
+      "cx": 6.03,
+      "cz": -329.77,
+      "length": 7.18,
+      "width": 9.48,
+      "yawDeg": 0.48,
+      "baseY": 220.16,
+      "height": 8.9,
+      "aabb": [
+        2.4,
+        9.66,
+        -334.54,
+        -325.0
+      ]
+    },
+    {
+      "id": "fea_b_026",
+      "kind": "fea_27_rowhouse",
+      "cx": 13.19,
+      "cz": -329.71,
+      "length": 7.14,
+      "width": 9.48,
+      "yawDeg": 0.48,
+      "baseY": 219.98,
+      "height": 9.0,
+      "aabb": [
+        9.58,
+        16.8,
+        -334.48,
+        -324.94
+      ]
+    },
+    {
+      "id": "fea_b_046",
+      "kind": "fea_27_rowhouse",
+      "cx": 20.34,
+      "cz": -329.66,
+      "length": 7.2,
+      "width": 9.5,
+      "yawDeg": 0.48,
+      "baseY": 219.83,
+      "height": 9.15,
+      "aabb": [
+        16.7,
+        23.98,
+        -334.44,
+        -324.88
+      ]
+    },
+    {
+      "id": "fea_b_048",
+      "kind": "fea_res_gable",
+      "cx": 48.89,
+      "cz": -328.83,
+      "length": 6.03,
+      "width": 3.0,
+      "yawDeg": 0.57,
+      "baseY": 218.87,
+      "height": 8.44,
+      "aabb": [
+        45.86,
+        51.92,
+        -330.36,
+        -327.3
+      ]
+    },
+    {
+      "id": "fea_b_032",
+      "kind": "fea_res_gable",
+      "cx": 48.24,
+      "cz": -323.72,
+      "length": 9.62,
+      "width": 7.24,
+      "yawDeg": 0.48,
+      "baseY": 218.81,
+      "height": 10.32,
+      "aabb": [
+        43.4,
+        53.08,
+        -327.38,
+        -320.06
+      ]
+    },
+    {
+      "id": "fea_b_094",
+      "kind": "fea_20_redwood",
+      "cx": 87.43,
+      "cz": -322.85,
+      "length": 6.45,
+      "width": 3.0,
+      "yawDeg": 0.53,
+      "baseY": 218.41,
+      "height": 7.5,
+      "aabb": [
+        84.19,
+        90.67,
+        -324.38,
+        -321.32
+      ]
+    },
+    {
+      "id": "fea_b_053",
+      "kind": "fea_20_redwood",
+      "cx": 83.38,
+      "cz": -318.51,
+      "length": 8.48,
+      "width": 5.8,
+      "yawDeg": 0.41,
+      "baseY": 218.5,
+      "height": 7.52,
+      "aabb": [
+        79.12,
+        87.64,
+        -321.44,
+        -315.58
+      ]
+    },
+    {
+      "id": "fea_b_052",
+      "kind": "fea_20_redwood",
+      "cx": 89.61,
+      "cz": -318.13,
+      "length": 4.0,
+      "width": 6.42,
+      "yawDeg": 0.53,
+      "baseY": 218.43,
+      "height": 8.12,
+      "aabb": [
+        87.58,
+        91.64,
+        -321.36,
+        -314.9
+      ]
+    },
+    {
+      "id": "fea_b_037",
+      "kind": "fea_res_gable",
+      "cx": 48.18,
+      "cz": -316.55,
+      "length": 9.5,
+      "width": 7.15,
+      "yawDeg": 0.48,
+      "baseY": 218.81,
+      "height": 11.1,
+      "aabb": [
+        43.4,
+        52.96,
+        -320.16,
+        -312.94
+      ]
+    },
+    {
+      "id": "fea_b_005",
+      "kind": "fea_res_gable",
+      "cx": -12.93,
+      "cz": -311.12,
+      "length": 9.49,
+      "width": 7.18,
+      "yawDeg": -179.64,
+      "baseY": 220.74,
+      "height": 8.22,
+      "aabb": [
+        -17.7,
+        -8.16,
+        -314.74,
+        -307.5
+      ]
+    },
+    {
+      "id": "fea_b_051",
+      "kind": "fea_20_redwood",
+      "cx": 81.81,
+      "cz": -310.82,
+      "length": 12.05,
+      "width": 9.64,
+      "yawDeg": 0.57,
+      "baseY": 218.51,
+      "height": 8.01,
+      "aabb": [
+        75.74,
+        87.88,
+        -315.7,
+        -305.94
+      ]
+    },
+    {
+      "id": "fea_b_028",
+      "kind": "fea_res_gable",
+      "cx": 47.07,
+      "cz": -309.41,
+      "length": 9.48,
+      "width": 7.15,
+      "yawDeg": -179.52,
+      "baseY": 218.84,
+      "height": 10.95,
+      "aabb": [
+        42.3,
+        51.84,
+        -313.02,
+        -305.8
+      ]
+    },
+    {
+      "id": "fea_b_116",
+      "kind": "garage",
+      "cx": 0.55,
+      "cz": -309.07,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": 90.4,
+      "baseY": 220.6,
+      "height": 2.81,
+      "aabb": [
+        -0.96,
+        2.06,
+        -311.94,
+        -306.2
+      ]
+    },
+    {
+      "id": "fea_b_040",
+      "kind": "garage",
+      "cx": 3.51,
+      "cz": -309.04,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": -89.23,
+      "baseY": 220.56,
+      "height": 2.83,
+      "aabb": [
+        1.98,
+        5.04,
+        -311.92,
+        -306.16
+      ]
+    },
+    {
+      "id": "fea_b_034",
+      "kind": "garage",
+      "cx": 6.47,
+      "cz": -309.02,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -89.4,
+      "baseY": 220.55,
+      "height": 2.85,
+      "aabb": [
+        4.96,
+        7.98,
+        -311.9,
+        -306.14
+      ]
+    },
+    {
+      "id": "fea_b_057",
+      "kind": "garage",
+      "cx": 9.43,
+      "cz": -308.99,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": -89.6,
+      "baseY": 220.52,
+      "height": 2.85,
+      "aabb": [
+        7.92,
+        10.94,
+        -311.86,
+        -306.12
+      ]
+    },
+    {
+      "id": "fea_b_111",
+      "kind": "garage",
+      "cx": 12.41,
+      "cz": -308.97,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": 90.4,
+      "baseY": 220.52,
+      "height": 2.88,
+      "aabb": [
+        10.9,
+        13.92,
+        -311.84,
+        -306.1
+      ]
+    },
+    {
+      "id": "fea_b_076",
+      "kind": "garage",
+      "cx": 15.36,
+      "cz": -308.95,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -89.6,
+      "baseY": 220.52,
+      "height": 2.8,
+      "aabb": [
+        13.86,
+        16.86,
+        -311.82,
+        -306.08
+      ]
+    },
+    {
+      "id": "fea_b_086",
+      "kind": "garage",
+      "cx": 18.33,
+      "cz": -308.93,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": 90.4,
+      "baseY": 220.52,
+      "height": 2.8,
+      "aabb": [
+        16.82,
+        19.84,
+        -311.8,
+        -306.06
+      ]
+    },
+    {
+      "id": "fea_b_045",
+      "kind": "garage",
+      "cx": 21.29,
+      "cz": -308.9,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -89.4,
+      "baseY": 220.52,
+      "height": 2.8,
+      "aabb": [
+        19.78,
+        22.8,
+        -311.78,
+        -306.02
+      ]
+    },
+    {
+      "id": "fea_b_104",
+      "kind": "fea_20_redwood",
+      "cx": 115.49,
+      "cz": -303.92,
+      "length": 6.66,
+      "width": 10.34,
+      "yawDeg": 0.24,
+      "baseY": 218.22,
+      "height": 9.19,
+      "aabb": [
+        112.14,
+        118.84,
+        -309.1,
+        -298.74
+      ]
+    },
+    {
+      "id": "fea_b_014",
+      "kind": "fea_res_gable",
+      "cx": -13.0,
+      "cz": -303.94,
+      "length": 9.51,
+      "width": 7.18,
+      "yawDeg": -179.64,
+      "baseY": 220.74,
+      "height": 8.35,
+      "aabb": [
+        -17.78,
+        -8.22,
+        -307.56,
+        -300.32
+      ]
+    },
+    {
+      "id": "fea_b_042",
+      "kind": "fea_20_redwood",
+      "cx": 134.81,
+      "cz": -304.52,
+      "length": 5.3,
+      "width": 9.87,
+      "yawDeg": 0.46,
+      "baseY": 218.06,
+      "height": 8.93,
+      "aabb": [
+        132.12,
+        137.5,
+        -309.48,
+        -299.56
+      ]
+    },
+    {
+      "id": "fea_b_049",
+      "kind": "fea_20_redwood",
+      "cx": 128.83,
+      "cz": -304.3,
+      "length": 6.66,
+      "width": 10.34,
+      "yawDeg": -0.23,
+      "baseY": 218.1,
+      "height": 9.19,
+      "aabb": [
+        125.48,
+        132.18,
+        -309.48,
+        -299.12
+      ]
+    },
+    {
+      "id": "fea_b_081",
+      "kind": "fea_20_redwood",
+      "cx": 108.84,
+      "cz": -303.74,
+      "length": 6.66,
+      "width": 9.84,
+      "yawDeg": 0.35,
+      "baseY": 218.27,
+      "height": 9.06,
+      "aabb": [
+        105.48,
+        112.2,
+        -308.68,
+        -298.8
+      ]
+    },
+    {
+      "id": "fea_b_093",
+      "kind": "fea_20_redwood",
+      "cx": 122.16,
+      "cz": -303.88,
+      "length": 6.68,
+      "width": 10.34,
+      "yawDeg": 0.47,
+      "baseY": 218.16,
+      "height": 9.19,
+      "aabb": [
+        118.78,
+        125.54,
+        -309.08,
+        -298.68
+      ]
+    },
+    {
+      "id": "fea_b_079",
+      "kind": "fea_res_gable",
+      "cx": 47.01,
+      "cz": -302.24,
+      "length": 9.48,
+      "width": 7.25,
+      "yawDeg": 0.48,
+      "baseY": 218.88,
+      "height": 11.03,
+      "aabb": [
+        42.24,
+        51.78,
+        -305.9,
+        -298.58
+      ]
+    },
+    {
+      "id": "fea_b_098",
+      "kind": "fea_20_redwood",
+      "cx": 72.68,
+      "cz": -298.93,
+      "length": 2.7,
+      "width": 10.4,
+      "yawDeg": 0.37,
+      "baseY": 218.85,
+      "height": 8.5,
+      "aabb": [
+        71.3,
+        74.06,
+        -304.14,
+        -293.72
+      ]
+    },
+    {
+      "id": "fea_b_055",
+      "kind": "fea_20_redwood",
+      "cx": 77.88,
+      "cz": -298.92,
+      "length": 7.69,
+      "width": 10.45,
+      "yawDeg": 0.37,
+      "baseY": 218.82,
+      "height": 9.22,
+      "aabb": [
+        74.0,
+        81.76,
+        -304.17,
+        -293.67
+      ]
+    },
+    {
+      "id": "fea_b_059",
+      "kind": "fea_20_redwood",
+      "cx": 85.56,
+      "cz": -298.9,
+      "length": 7.72,
+      "width": 10.43,
+      "yawDeg": 0.44,
+      "baseY": 218.46,
+      "height": 9.21,
+      "aabb": [
+        81.66,
+        89.46,
+        -304.14,
+        -293.66
+      ]
+    },
+    {
+      "id": "fea_b_095",
+      "kind": "fea_res_gable",
+      "cx": 46.68,
+      "cz": -297.14,
+      "length": 5.7,
+      "width": 2.96,
+      "yawDeg": -179.6,
+      "baseY": 218.97,
+      "height": 5.4,
+      "aabb": [
+        43.82,
+        49.54,
+        -298.64,
+        -295.64
+      ]
+    },
+    {
+      "id": "fea_b_043",
+      "kind": "fea_res_gable",
+      "cx": 44.97,
+      "cz": -294.17,
+      "length": 8.04,
+      "width": 3.0,
+      "yawDeg": 0.43,
+      "baseY": 219.03,
+      "height": 5.4,
+      "aabb": [
+        40.94,
+        49.0,
+        -295.7,
+        -292.64
+      ]
+    },
+    {
+      "id": "fea_b_069",
+      "kind": "fea_res_gable",
+      "cx": 45.27,
+      "cz": -289.08,
+      "length": 9.48,
+      "width": 7.2,
+      "yawDeg": -179.52,
+      "baseY": 219.0,
+      "height": 10.88,
+      "aabb": [
+        40.5,
+        50.04,
+        -292.72,
+        -285.44
+      ]
+    },
+    {
+      "id": "fea_b_009",
+      "kind": "fea_res_gable",
+      "cx": -20.2,
+      "cz": -288.2,
+      "length": 11.57,
+      "width": 10.3,
+      "yawDeg": -179.31,
+      "baseY": 220.86,
+      "height": 7.2,
+      "aabb": [
+        -26.05,
+        -14.35,
+        -293.42,
+        -282.98
+      ]
+    },
+    {
+      "id": "fea_b_036",
+      "kind": "garage",
+      "cx": 71.17,
+      "cz": -283.16,
+      "length": 5.72,
+      "width": 3.0,
+      "yawDeg": 90.6,
+      "baseY": 218.96,
+      "height": 3.4,
+      "aabb": [
+        69.64,
+        72.7,
+        -286.04,
+        -280.28
+      ]
+    },
+    {
+      "id": "fea_b_030",
+      "kind": "garage",
+      "cx": 74.15,
+      "cz": -283.14,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -89.4,
+      "baseY": 218.96,
+      "height": 3.4,
+      "aabb": [
+        72.64,
+        75.66,
+        -286.02,
+        -280.26
+      ]
+    },
+    {
+      "id": "fea_b_056",
+      "kind": "garage",
+      "cx": 77.12,
+      "cz": -283.11,
+      "length": 5.73,
+      "width": 2.98,
+      "yawDeg": -89.4,
+      "baseY": 218.93,
+      "height": 3.4,
+      "aabb": [
+        75.6,
+        78.64,
+        -285.99,
+        -280.23
+      ]
+    },
+    {
+      "id": "fea_b_070",
+      "kind": "garage",
+      "cx": 80.09,
+      "cz": -283.08,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": 90.6,
+      "baseY": 218.9,
+      "height": 3.4,
+      "aabb": [
+        78.58,
+        81.6,
+        -285.96,
+        -280.2
+      ]
+    },
+    {
+      "id": "fea_b_066",
+      "kind": "garage",
+      "cx": 83.06,
+      "cz": -283.05,
+      "length": 5.71,
+      "width": 2.98,
+      "yawDeg": 90.6,
+      "baseY": 218.85,
+      "height": 3.4,
+      "aabb": [
+        81.54,
+        84.58,
+        -285.92,
+        -280.18
+      ]
+    },
+    {
+      "id": "fea_b_073",
+      "kind": "garage",
+      "cx": 86.03,
+      "cz": -283.03,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": 90.4,
+      "baseY": 218.72,
+      "height": 3.4,
+      "aabb": [
+        84.52,
+        87.54,
+        -285.9,
+        -280.16
+      ]
+    },
+    {
+      "id": "fea_b_107",
+      "kind": "fea_res_gable",
+      "cx": 89.0,
+      "cz": -283.0,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": 90.6,
+      "baseY": 218.58,
+      "height": 5.65,
+      "aabb": [
+        87.48,
+        90.52,
+        -285.88,
+        -280.12
+      ]
+    },
+    {
+      "id": "fea_b_020",
+      "kind": "fea_res_gable",
+      "cx": 91.98,
+      "cz": -282.98,
+      "length": 5.7,
+      "width": 3.0,
+      "yawDeg": -89.6,
+      "baseY": 218.56,
+      "height": 5.69,
+      "aabb": [
+        90.46,
+        93.5,
+        -285.84,
+        -280.12
+      ]
+    },
+    {
+      "id": "fea_b_011",
+      "kind": "garage",
+      "cx": -23.08,
+      "cz": -281.81,
+      "length": 5.14,
+      "width": 2.56,
+      "yawDeg": 0.67,
+      "baseY": 221.13,
+      "height": 3.4,
+      "aabb": [
+        -25.66,
+        -20.5,
+        -283.12,
+        -280.5
+      ]
+    },
+    {
+      "id": "fea_b_090",
+      "kind": "fea_res_gable",
+      "cx": 45.21,
+      "cz": -281.91,
+      "length": 9.48,
+      "width": 7.17,
+      "yawDeg": -179.52,
+      "baseY": 219.11,
+      "height": 10.79,
+      "aabb": [
+        40.44,
+        49.98,
+        -285.53,
+        -278.29
+      ]
+    },
+    {
+      "id": "fea_b_018",
+      "kind": "garage",
+      "cx": -13.86,
+      "cz": -275.6,
+      "length": 6.52,
+      "width": 6.48,
+      "yawDeg": 90.36,
+      "baseY": 220.91,
+      "height": 2.85,
+      "aabb": [
+        -17.12,
+        -10.6,
+        -278.88,
+        -272.32
+      ]
+    },
+    {
+      "id": "fea_b_108",
+      "kind": "fea_res_gable",
+      "cx": 43.6,
+      "cz": -274.79,
+      "length": 9.49,
+      "width": 7.17,
+      "yawDeg": -179.64,
+      "baseY": 219.32,
+      "height": 10.53,
+      "aabb": [
+        38.83,
+        48.37,
+        -278.4,
+        -271.18
+      ]
+    },
+    {
+      "id": "fea_b_063",
+      "kind": "garage",
+      "cx": 9.1,
+      "cz": -271.79,
+      "length": 5.73,
+      "width": 2.98,
+      "yawDeg": 90.6,
+      "baseY": 220.64,
+      "height": 2.8,
+      "aabb": [
+        7.58,
+        10.62,
+        -274.67,
+        -268.91
+      ]
+    },
+    {
+      "id": "fea_b_074",
+      "kind": "garage",
+      "cx": 12.08,
+      "cz": -271.77,
+      "length": 5.73,
+      "width": 2.98,
+      "yawDeg": 90.6,
+      "baseY": 220.61,
+      "height": 2.8,
+      "aabb": [
+        10.56,
+        13.6,
+        -274.65,
+        -268.89
+      ]
+    },
+    {
+      "id": "fea_b_103",
+      "kind": "garage",
+      "cx": 15.04,
+      "cz": -271.75,
+      "length": 5.7,
+      "width": 2.96,
+      "yawDeg": 90.77,
+      "baseY": 220.6,
+      "height": 2.8,
+      "aabb": [
+        13.52,
+        16.56,
+        -274.62,
+        -268.88
+      ]
+    },
+    {
+      "id": "fea_b_068",
+      "kind": "garage",
+      "cx": 18.0,
+      "cz": -271.72,
+      "length": 5.71,
+      "width": 2.98,
+      "yawDeg": -89.4,
+      "baseY": 220.6,
+      "height": 2.8,
+      "aabb": [
+        16.48,
+        19.52,
+        -274.59,
+        -268.85
+      ]
+    },
+    {
+      "id": "fea_b_021",
+      "kind": "garage",
+      "cx": 20.97,
+      "cz": -271.7,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -89.4,
+      "baseY": 220.58,
+      "height": 2.8,
+      "aabb": [
+        19.46,
+        22.48,
+        -274.58,
+        -268.82
+      ]
+    },
+    {
+      "id": "fea_b_096",
+      "kind": "garage",
+      "cx": 126.1,
+      "cz": -270.53,
+      "length": 5.83,
+      "width": 3.0,
+      "yawDeg": -179.4,
+      "baseY": 218.35,
+      "height": 3.4,
+      "aabb": [
+        123.17,
+        129.03,
+        -272.06,
+        -269.0
+      ]
+    },
+    {
+      "id": "fea_b_008",
+      "kind": "garage",
+      "cx": -13.91,
+      "cz": -269.46,
+      "length": 6.49,
+      "width": 5.78,
+      "yawDeg": -179.47,
+      "baseY": 221.03,
+      "height": 3.23,
+      "aabb": [
+        -17.18,
+        -10.64,
+        -272.38,
+        -266.54
+      ]
+    },
+    {
+      "id": "fea_b_038",
+      "kind": "fea_res_gable",
+      "cx": 43.55,
+      "cz": -267.65,
+      "length": 9.48,
+      "width": 7.14,
+      "yawDeg": -179.52,
+      "baseY": 219.38,
+      "height": 9.35,
+      "aabb": [
+        38.78,
+        48.32,
+        -271.26,
+        -264.04
+      ]
+    },
+    {
+      "id": "fea_b_054",
+      "kind": "garage",
+      "cx": 126.08,
+      "cz": -267.53,
+      "length": 5.81,
+      "width": 3.0,
+      "yawDeg": -179.4,
+      "baseY": 218.33,
+      "height": 3.4,
+      "aabb": [
+        123.16,
+        129.0,
+        -269.06,
+        -266.0
+      ]
+    },
+    {
+      "id": "fea_b_114",
+      "kind": "fea_res_gable",
+      "cx": 98.56,
+      "cz": -264.23,
+      "length": 5.0,
+      "width": 3.51,
+      "yawDeg": 89.77,
+      "baseY": 218.66,
+      "height": 8.48,
+      "aabb": [
+        96.79,
+        100.33,
+        -266.74,
+        -261.72
+      ]
+    },
+    {
+      "id": "fea_b_033",
+      "kind": "fea_res_gable",
+      "cx": 105.6,
+      "cz": -264.24,
+      "length": 4.98,
+      "width": 3.45,
+      "yawDeg": 90.38,
+      "baseY": 218.32,
+      "height": 8.41,
+      "aabb": [
+        103.86,
+        107.34,
+        -266.74,
+        -261.74
+      ]
+    },
+    {
+      "id": "fea_b_031",
+      "kind": "fea_res_gable",
+      "cx": 92.28,
+      "cz": -261.62,
+      "length": 7.49,
+      "width": 3.0,
+      "yawDeg": -89.39,
+      "baseY": 218.78,
+      "height": 5.4,
+      "aabb": [
+        90.74,
+        93.82,
+        -265.38,
+        -257.86
+      ]
+    },
+    {
+      "id": "fea_b_041",
+      "kind": "fea_res_gable",
+      "cx": 43.49,
+      "cz": -260.51,
+      "length": 9.48,
+      "width": 7.18,
+      "yawDeg": 0.48,
+      "baseY": 219.45,
+      "height": 8.26,
+      "aabb": [
+        38.72,
+        48.26,
+        -264.14,
+        -256.88
+      ]
+    },
+    {
+      "id": "fea_b_017",
+      "kind": "fea_res_gable",
+      "cx": -17.31,
+      "cz": -259.51,
+      "length": 11.26,
+      "width": 10.26,
+      "yawDeg": -179.55,
+      "baseY": 221.1,
+      "height": 6.56,
+      "aabb": [
+        -22.98,
+        -11.64,
+        -264.68,
+        -254.34
+      ]
+    },
+    {
+      "id": "fea_b_050",
+      "kind": "garage",
+      "cx": 11.99,
+      "cz": -258.83,
+      "length": 5.72,
+      "width": 2.94,
+      "yawDeg": -89.6,
+      "baseY": 220.61,
+      "height": 2.8,
+      "aabb": [
+        10.5,
+        13.48,
+        -261.7,
+        -255.96
+      ]
+    },
+    {
+      "id": "fea_b_115",
+      "kind": "garage",
+      "cx": 14.94,
+      "cz": -258.81,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": 90.4,
+      "baseY": 220.56,
+      "height": 2.8,
+      "aabb": [
+        13.44,
+        16.44,
+        -261.68,
+        -255.94
+      ]
+    },
+    {
+      "id": "fea_b_058",
+      "kind": "garage",
+      "cx": 17.91,
+      "cz": -258.79,
+      "length": 5.72,
+      "width": 2.98,
+      "yawDeg": 90.4,
+      "baseY": 220.48,
+      "height": 2.8,
+      "aabb": [
+        16.4,
+        19.42,
+        -261.66,
+        -255.92
+      ]
+    },
+    {
+      "id": "fea_b_062",
+      "kind": "garage",
+      "cx": 20.86,
+      "cz": -258.77,
+      "length": 5.72,
+      "width": 2.96,
+      "yawDeg": -89.6,
+      "baseY": 220.43,
+      "height": 2.8,
+      "aabb": [
+        19.36,
+        22.36,
+        -261.64,
+        -255.9
+      ]
+    },
+    {
+      "id": "fea_b_025",
+      "kind": "fea_res_gable",
+      "cx": 100.28,
+      "cz": -257.25,
+      "length": 12.02,
+      "width": 7.09,
+      "yawDeg": -89.46,
+      "baseY": 218.33,
+      "height": 9.13,
+      "aabb": [
+        96.68,
+        103.88,
+        -263.29,
+        -251.21
+      ]
+    },
+    {
+      "id": "fea_b_078",
+      "kind": "garage",
+      "cx": 125.99,
+      "cz": -257.23,
+      "length": 5.8,
+      "width": 2.98,
+      "yawDeg": 0.4,
+      "baseY": 218.29,
+      "height": 3.4,
+      "aabb": [
+        123.08,
+        128.9,
+        -258.74,
+        -255.72
+      ]
+    },
+    {
+      "id": "fea_b_065",
+      "kind": "fea_res_gable",
+      "cx": 69.76,
+      "cz": -256.83,
+      "length": 11.05,
+      "width": 5.98,
+      "yawDeg": -89.48,
+      "baseY": 219.17,
+      "height": 8.91,
+      "aabb": [
+        66.72,
+        72.8,
+        -262.38,
+        -251.28
+      ]
+    },
+    {
+      "id": "fea_b_109",
+      "kind": "fea_res_gable",
+      "cx": 87.75,
+      "cz": -256.68,
+      "length": 11.05,
+      "width": 6.0,
+      "yawDeg": 90.52,
+      "baseY": 218.87,
+      "height": 9.01,
+      "aabb": [
+        84.7,
+        90.8,
+        -262.23,
+        -251.13
+      ]
+    },
+    {
+      "id": "fea_b_100",
+      "kind": "fea_res_gable",
+      "cx": 75.75,
+      "cz": -256.78,
+      "length": 11.06,
+      "width": 6.0,
+      "yawDeg": 90.52,
+      "baseY": 219.04,
+      "height": 8.93,
+      "aabb": [
+        72.7,
+        78.8,
+        -262.34,
+        -251.22
+      ]
+    },
+    {
+      "id": "fea_b_089",
+      "kind": "fea_res_gable",
+      "cx": 107.46,
+      "cz": -257.21,
+      "length": 12.07,
+      "width": 7.28,
+      "yawDeg": -89.4,
+      "baseY": 218.22,
+      "height": 8.8,
+      "aabb": [
+        103.76,
+        111.16,
+        -263.28,
+        -251.14
+      ]
+    },
+    {
+      "id": "fea_b_023",
+      "kind": "fea_res_gable",
+      "cx": 81.75,
+      "cz": -256.72,
+      "length": 11.03,
+      "width": 6.0,
+      "yawDeg": -89.48,
+      "baseY": 218.93,
+      "height": 8.83,
+      "aabb": [
+        78.7,
+        84.8,
+        -262.26,
+        -251.18
+      ]
+    },
+    {
+      "id": "fea_b_092",
+      "kind": "garage",
+      "cx": 125.96,
+      "cz": -254.24,
+      "length": 5.82,
+      "width": 3.0,
+      "yawDeg": 0.4,
+      "baseY": 218.24,
+      "height": 3.4,
+      "aabb": [
+        123.04,
+        128.88,
+        -255.76,
+        -252.72
+      ]
+    },
+    {
+      "id": "fea_b_112",
+      "kind": "garage",
+      "cx": 125.88,
+      "cz": -243.91,
+      "length": 5.83,
+      "width": 3.0,
+      "yawDeg": 0.59,
+      "baseY": 218.07,
+      "height": 3.4,
+      "aabb": [
+        122.95,
+        128.81,
+        -245.44,
+        -242.38
+      ]
+    },
+    {
+      "id": "fea_b_072",
+      "kind": "garage",
+      "cx": 125.86,
+      "cz": -240.91,
+      "length": 5.81,
+      "width": 3.0,
+      "yawDeg": 0.59,
+      "baseY": 217.87,
+      "height": 3.4,
+      "aabb": [
+        122.94,
+        128.78,
+        -242.44,
+        -239.38
+      ]
+    },
+    {
+      "id": "fea_b_088",
+      "kind": "fea_res_gable",
+      "cx": 29.92,
+      "cz": -238.78,
+      "length": 5.92,
+      "width": 5.72,
+      "yawDeg": 0.4,
+      "baseY": 220.09,
+      "height": 8.16,
+      "aabb": [
+        26.94,
+        32.9,
+        -241.66,
+        -235.9
+      ]
+    },
+    {
+      "id": "fea_b_012",
+      "kind": "fea_res_gable",
+      "cx": -14.45,
+      "cz": -237.89,
+      "length": 12.9,
+      "width": 8.62,
+      "yawDeg": 0.53,
+      "baseY": 220.99,
+      "height": 9.58,
+      "aabb": [
+        -20.94,
+        -7.96,
+        -242.26,
+        -233.52
+      ]
+    },
+    {
+      "id": "fea_b_099",
+      "kind": "fea_res_gable",
+      "cx": 10.68,
+      "cz": -237.26,
+      "length": 12.0,
+      "width": 9.86,
+      "yawDeg": 0.29,
+      "baseY": 220.52,
+      "height": 10.5,
+      "aabb": [
+        4.66,
+        16.7,
+        -242.22,
+        -232.3
+      ]
+    },
+    {
+      "id": "fea_b_007",
+      "kind": "fea_res_gable",
+      "cx": -5.26,
+      "cz": -235.73,
+      "length": 8.04,
+      "width": 5.52,
+      "yawDeg": 90.57,
+      "baseY": 220.91,
+      "height": 6.6,
+      "aabb": [
+        -8.06,
+        -2.46,
+        -239.78,
+        -231.68
+      ]
+    },
+    {
+      "id": "fea_b_064",
+      "kind": "fea_res_gable",
+      "cx": 39.04,
+      "cz": -237.59,
+      "length": 12.35,
+      "width": 8.6,
+      "yawDeg": -179.55,
+      "baseY": 219.68,
+      "height": 8.66,
+      "aabb": [
+        32.83,
+        45.25,
+        -241.94,
+        -233.24
+      ]
+    },
+    {
+      "id": "fea_b_085",
+      "kind": "fea_res_gable",
+      "cx": 88.34,
+      "cz": -236.28,
+      "length": 5.76,
+      "width": 2.94,
+      "yawDeg": 0.6,
+      "baseY": 218.38,
+      "height": 8.16,
+      "aabb": [
+        85.44,
+        91.24,
+        -237.78,
+        -234.78
+      ]
+    },
+    {
+      "id": "fea_b_084",
+      "kind": "fea_res_gable",
+      "cx": 18.86,
+      "cz": -233.48,
+      "length": 8.14,
+      "width": 4.76,
+      "yawDeg": -89.72,
+      "baseY": 220.51,
+      "height": 5.4,
+      "aabb": [
+        16.46,
+        21.26,
+        -237.56,
+        -229.4
+      ]
+    },
+    {
+      "id": "fea_b_027",
+      "kind": "fea_res_gable",
+      "cx": 86.71,
+      "cz": -230.98,
+      "length": 9.4,
+      "width": 7.72,
+      "yawDeg": -179.26,
+      "baseY": 218.28,
+      "height": 9.77,
+      "aabb": [
+        81.96,
+        91.46,
+        -234.9,
+        -227.06
+      ]
+    },
+    {
+      "id": "fea_b_091",
+      "kind": "fea_res_gable",
+      "cx": 88.6,
+      "cz": -223.41,
+      "length": 9.4,
+      "width": 7.72,
+      "yawDeg": 0.6,
+      "baseY": 218.28,
+      "height": 9.92,
+      "aabb": [
+        83.86,
+        93.34,
+        -227.32,
+        -219.5
+      ]
+    },
+    {
+      "id": "fea_b_102",
+      "kind": "garage",
+      "cx": 40.17,
+      "cz": -219.04,
+      "length": 6.75,
+      "width": 6.0,
+      "yawDeg": 90.51,
+      "baseY": 219.7,
+      "height": 2.81,
+      "aabb": [
+        37.14,
+        43.2,
+        -222.44,
+        -215.64
+      ]
+    },
+    {
+      "id": "fea_b_071",
+      "kind": "fea_res_gable",
+      "cx": 88.13,
+      "cz": -218.09,
+      "length": 5.76,
+      "width": 2.98,
+      "yawDeg": 0.4,
+      "baseY": 218.28,
+      "height": 5.4,
+      "aabb": [
+        85.24,
+        91.02,
+        -219.6,
+        -216.58
+      ]
+    },
+    {
+      "id": "fea_b_003",
+      "kind": "fea_res_gable",
+      "cx": -19.7,
+      "cz": -216.9,
+      "length": 9.81,
+      "width": 2.76,
+      "yawDeg": 0.7,
+      "baseY": 221.3,
+      "height": 8.42,
+      "aabb": [
+        -24.62,
+        -14.78,
+        -218.34,
+        -215.46
+      ]
+    },
+    {
+      "id": "fea_b_024",
+      "kind": "fea_res_gable",
+      "cx": 112.91,
+      "cz": -215.63,
+      "length": 10.51,
+      "width": 7.02,
+      "yawDeg": -89.54,
+      "baseY": 217.98,
+      "height": 10.4,
+      "aabb": [
+        109.36,
+        116.46,
+        -220.91,
+        -210.35
+      ]
+    },
+    {
+      "id": "fea_b_097",
+      "kind": "fea_res_gable",
+      "cx": 119.92,
+      "cz": -215.58,
+      "length": 10.49,
+      "width": 7.0,
+      "yawDeg": 90.5,
+      "baseY": 217.87,
+      "height": 9.88,
+      "aabb": [
+        116.37,
+        123.47,
+        -220.86,
+        -210.3
+      ]
+    },
+    {
+      "id": "fea_b_110",
+      "kind": "fea_res_gable",
+      "cx": 133.66,
+      "cz": -213.45,
+      "length": 10.48,
+      "width": 7.0,
+      "yawDeg": 90.5,
+      "baseY": 217.76,
+      "height": 8.75,
+      "aabb": [
+        130.11,
+        137.21,
+        -218.72,
+        -208.18
+      ]
+    },
+    {
+      "id": "fea_b_113",
+      "kind": "fea_res_gable",
+      "cx": 88.11,
+      "cz": -215.11,
+      "length": 5.76,
+      "width": 2.98,
+      "yawDeg": -179.6,
+      "baseY": 218.27,
+      "height": 7.5,
+      "aabb": [
+        85.22,
+        91.0,
+        -216.62,
+        -213.6
+      ]
+    },
+    {
+      "id": "fea_b_035",
+      "kind": "fea_res_gable",
+      "cx": 126.66,
+      "cz": -213.25,
+      "length": 10.0,
+      "width": 7.0,
+      "yawDeg": -89.54,
+      "baseY": 217.88,
+      "height": 9.18,
+      "aabb": [
+        123.12,
+        130.2,
+        -218.28,
+        -208.22
+      ]
+    },
+    {
+      "id": "fea_b_004",
+      "kind": "fea_res_gable",
+      "cx": -26.4,
+      "cz": -213.38,
+      "length": 9.96,
+      "width": 3.56,
+      "yawDeg": 90.69,
+      "baseY": 221.33,
+      "height": 7.05,
+      "aabb": [
+        -28.24,
+        -24.56,
+        -218.38,
+        -208.38
+      ]
+    },
+    {
+      "id": "fea_b_082",
+      "kind": "fea_res_gable",
+      "cx": 8.55,
+      "cz": -212.95,
+      "length": 13.78,
+      "width": 9.5,
+      "yawDeg": 0.66,
+      "baseY": 220.94,
+      "height": 6.57,
+      "aabb": [
+        1.61,
+        15.49,
+        -217.78,
+        -208.12
+      ]
+    },
+    {
+      "id": "fea_b_001",
+      "kind": "fea_res_gable",
+      "cx": -19.76,
+      "cz": -211.62,
+      "length": 9.82,
+      "width": 7.8,
+      "yawDeg": -179.26,
+      "baseY": 221.32,
+      "height": 8.51,
+      "aabb": [
+        -24.72,
+        -14.8,
+        -215.58,
+        -207.66
+      ]
+    },
+    {
+      "id": "fea_b_002",
+      "kind": "fea_res_gable",
+      "cx": -12.06,
+      "cz": -211.52,
+      "length": 7.81,
+      "width": 5.62,
+      "yawDeg": -89.27,
+      "baseY": 221.26,
+      "height": 8.16,
+      "aabb": [
+        -14.92,
+        -9.2,
+        -215.46,
+        -207.58
+      ]
+    },
+    {
+      "id": "fea_b_061",
+      "kind": "fea_res_gable",
+      "cx": 86.5,
+      "cz": -209.82,
+      "length": 9.38,
+      "width": 7.64,
+      "yawDeg": 0.45,
+      "baseY": 218.27,
+      "height": 9.93,
+      "aabb": [
+        81.78,
+        91.22,
+        -213.68,
+        -205.96
+      ]
+    },
+    {
+      "id": "fea_b_075",
+      "kind": "fea_res_gable",
+      "cx": 36.32,
+      "cz": -209.88,
+      "length": 10.63,
+      "width": 9.12,
+      "yawDeg": -179.57,
+      "baseY": 219.74,
+      "height": 8.97,
+      "aabb": [
+        30.97,
+        41.67,
+        -214.48,
+        -205.28
+      ]
+    },
+    {
+      "id": "fea_b_000",
+      "kind": "garage",
+      "cx": -2.94,
+      "cz": -207.24,
+      "length": 6.2,
+      "width": 6.0,
+      "yawDeg": 0.77,
+      "baseY": 221.08,
+      "height": 2.84,
+      "aabb": [
+        -6.08,
+        0.2,
+        -210.28,
+        -204.2
+      ]
+    },
+    {
+      "id": "fea_b_077",
+      "kind": "fea_res_gable",
+      "cx": 86.42,
+      "cz": -202.22,
+      "length": 9.42,
+      "width": 7.6,
+      "yawDeg": -179.51,
+      "baseY": 218.27,
+      "height": 8.82,
+      "aabb": [
+        81.68,
+        91.16,
+        -206.06,
+        -198.38
+      ]
+    },
+    {
+      "id": "fea_b_044",
+      "kind": "garage",
+      "cx": 113.38,
+      "cz": -196.46,
+      "length": 5.74,
+      "width": 2.96,
+      "yawDeg": -179.6,
+      "baseY": 218.08,
+      "height": 2.8,
+      "aabb": [
+        110.5,
+        116.26,
+        -197.96,
+        -194.96
+      ]
+    },
+    {
+      "id": "fea_b_060",
+      "kind": "fea_res_gable",
+      "cx": 85.32,
+      "cz": -196.93,
+      "length": 10.98,
+      "width": 3.02,
+      "yawDeg": -179.61,
+      "baseY": 218.33,
+      "height": 5.4,
+      "aabb": [
+        79.82,
+        90.82,
+        -198.48,
+        -195.38
+      ]
+    },
+    {
+      "id": "fea_b_067",
+      "kind": "garage",
+      "cx": 32.96,
+      "cz": -196.23,
+      "length": 7.06,
+      "width": 3.5,
+      "yawDeg": -179.67,
+      "baseY": 219.93,
+      "height": 2.8,
+      "aabb": [
+        29.42,
+        36.5,
+        -198.0,
+        -194.46
+      ]
+    },
+    {
+      "id": "fea_b_029",
+      "kind": "fea_res_gable",
+      "cx": 83.04,
+      "cz": -193.96,
+      "length": 6.46,
+      "width": 2.96,
+      "yawDeg": 0.36,
+      "baseY": 218.45,
+      "height": 5.4,
+      "aabb": [
+        79.8,
+        86.28,
+        -195.46,
+        -192.46
+      ]
+    },
+    {
+      "id": "fea_b_080",
+      "kind": "garage",
+      "cx": 113.35,
+      "cz": -193.51,
+      "length": 5.76,
+      "width": 2.95,
+      "yawDeg": -179.51,
+      "baseY": 218.07,
+      "height": 2.8,
+      "aabb": [
+        110.46,
+        116.24,
+        -195.01,
+        -192.01
+      ]
+    },
+    {
+      "id": "fea_b_047",
+      "kind": "fea_res_gable",
+      "cx": 81.82,
+      "cz": -188.63,
+      "length": 9.36,
+      "width": 7.71,
+      "yawDeg": -179.7,
+      "baseY": 218.44,
+      "height": 9.38,
+      "aabb": [
+        77.12,
+        86.52,
+        -192.51,
+        -184.75
+      ]
+    },
+    {
+      "id": "fea_b_015",
+      "kind": "fea_res_gable",
+      "cx": -23.27,
+      "cz": -189.82,
+      "length": 12.92,
+      "width": 11.31,
+      "yawDeg": -179.29,
+      "baseY": 221.25,
+      "height": 7.59,
+      "aabb": [
+        -29.8,
+        -16.74,
+        -195.55,
+        -184.09
+      ]
+    },
+    {
+      "id": "fea_b_105",
+      "kind": "fea_res_gable",
+      "cx": 28.75,
+      "cz": -187.0,
+      "length": 15.3,
+      "width": 8.96,
+      "yawDeg": -179.25,
+      "baseY": 219.95,
+      "height": 9.09,
+      "aabb": [
+        21.04,
+        36.46,
+        -191.58,
+        -182.42
+      ]
+    },
+    {
+      "id": "fea_b_019",
+      "kind": "fea_res_gable",
+      "cx": 83.77,
+      "cz": -181.15,
+      "length": 9.4,
+      "width": 7.75,
+      "yawDeg": 0.15,
+      "baseY": 218.42,
+      "height": 9.54,
+      "aabb": [
+        79.06,
+        88.48,
+        -185.04,
+        -177.26
+      ]
+    },
+    {
+      "id": "fea_b_106",
+      "kind": "fea_res_gable",
+      "cx": 33.69,
+      "cz": -180.76,
+      "length": 5.3,
+      "width": 3.47,
+      "yawDeg": -179.35,
+      "baseY": 219.97,
+      "height": 8.92,
+      "aabb": [
+        31.02,
+        36.36,
+        -182.52,
+        -179.0
+      ]
+    },
+    {
+      "id": "fea_b_010",
+      "kind": "garage",
+      "cx": -17.98,
+      "cz": -180.06,
+      "length": 5.96,
+      "width": 5.72,
+      "yawDeg": 90.77,
+      "baseY": 221.05,
+      "height": 3.4,
+      "aabb": [
+        -20.88,
+        -15.08,
+        -183.08,
+        -177.04
+      ]
+    },
+    {
+      "id": "fea_b_101",
+      "kind": "fea_res_gable",
+      "cx": 81.71,
+      "cz": -175.75,
+      "length": 9.28,
+      "width": 3.14,
+      "yawDeg": 0.49,
+      "baseY": 218.47,
+      "height": 5.4,
+      "aabb": [
+        77.06,
+        86.36,
+        -177.36,
+        -174.14
+      ]
+    },
+    {
+      "id": "fea_b_087",
+      "kind": "garage",
+      "cx": 119.29,
+      "cz": -176.14,
+      "length": 5.77,
+      "width": 2.94,
+      "yawDeg": 0.2,
+      "baseY": 218.15,
+      "height": 3.02,
+      "aabb": [
+        116.4,
+        122.18,
+        -177.62,
+        -174.66
+      ]
+    },
+    {
+      "id": "fea_b_083",
+      "kind": "fea_res_gable",
+      "cx": 81.69,
+      "cz": -172.68,
+      "length": 9.28,
+      "width": 3.0,
+      "yawDeg": -179.51,
+      "baseY": 218.47,
+      "height": 7.9,
+      "aabb": [
+        77.04,
+        86.34,
+        -174.22,
+        -171.14
+      ]
+    },
+    {
+      "id": "fea_b_039",
+      "kind": "fea_res_gable",
+      "cx": 81.58,
+      "cz": -167.33,
+      "length": 9.38,
+      "width": 7.7,
+      "yawDeg": -179.51,
+      "baseY": 218.47,
+      "height": 9.55,
+      "aabb": [
+        76.86,
+        86.3,
+        -171.22,
+        -163.44
+      ]
+    },
+    {
+      "id": "genohotel_rotunda",
+      "kind": "hotel",
+      "cx": -408.0,
+      "cz": -474.0,
+      "length": 33.0,
+      "width": 33.0,
+      "yawDeg": 0.0,
+      "baseY": 228.06,
+      "height": 9.9,
+      "aabb": [
+        -424.5,
+        -391.5,
+        -490.5,
+        -457.5
+      ]
+    },
+    {
+      "id": "genohotel_conference_wing",
+      "kind": "hotel",
+      "cx": -406.5,
+      "cz": -431.5,
+      "length": 40.0,
+      "width": 13.0,
+      "yawDeg": 82.51,
+      "baseY": 227.64,
+      "height": 6.4,
+      "aabb": [
+        -415.55,
+        -397.45,
+        -452.18,
+        -410.82
+      ]
+    },
+    {
+      "id": "genohotel_sw_glass_pavilion",
+      "kind": "hotel",
+      "cx": -414.5,
+      "cz": -366.8,
+      "length": 63.5,
+      "width": 13.4,
+      "yawDeg": -8.59,
+      "baseY": 225.57,
+      "height": 9.1,
+      "aabb": [
+        -446.89,
+        -382.11,
+        -378.17,
+        -355.43
+      ]
+    },
+    {
+      "id": "genohotel_west_annex_1",
+      "kind": "hotel",
+      "cx": -441.5,
+      "cz": -439.0,
+      "length": 36.0,
+      "width": 14.0,
+      "yawDeg": 35.52,
+      "baseY": 228.21,
+      "height": 9.2,
+      "aabb": [
+        -460.22,
+        -422.78,
+        -455.16,
+        -422.84
+      ]
+    },
+    {
+      "id": "genohotel_west_annex_2",
+      "kind": "hotel",
+      "cx": -447.0,
+      "cz": -408.0,
+      "length": 30.0,
+      "width": 13.5,
+      "yawDeg": 35.52,
+      "baseY": 227.27,
+      "height": 9.2,
+      "aabb": [
+        -463.13,
+        -430.87,
+        -422.21,
+        -393.79
+      ]
+    },
+    {
+      "id": "genohotel_hedge_1_0",
+      "kind": "hedge",
+      "cx": -377.93,
+      "cz": -528.71,
+      "length": 14.69,
+      "width": 1.02,
+      "yawDeg": 83.16,
+      "baseY": 228.79,
+      "height": 1.12,
+      "aabb": [
+        -379.31,
+        -376.55,
+        -536.06,
+        -521.36
+      ]
+    },
+    {
+      "id": "genohotel_hedge_1_1",
+      "kind": "hedge",
+      "cx": -375.36,
+      "cz": -507.32,
+      "length": 12.73,
+      "width": 1.02,
+      "yawDeg": 83.16,
+      "baseY": 228.43,
+      "height": 1.12,
+      "aabb": [
+        -376.62,
+        -374.1,
+        -513.7,
+        -500.94
+      ]
+    },
+    {
+      "id": "genohotel_hedge_2_0",
+      "kind": "hedge",
+      "cx": -371.75,
+      "cz": -483.35,
+      "length": 22.54,
+      "width": 1.02,
+      "yawDeg": 81.58,
+      "baseY": 227.95,
+      "height": 1.08,
+      "aabb": [
+        -373.9,
+        -369.6,
+        -494.57,
+        -472.13
+      ]
+    },
+    {
+      "id": "genohotel_hedge_3_0",
+      "kind": "hedge",
+      "cx": -366.9,
+      "cz": -454.85,
+      "length": 27.09,
+      "width": 1.02,
+      "yawDeg": 80.22,
+      "baseY": 227.53,
+      "height": 1.08,
+      "aabb": [
+        -369.7,
+        -364.1,
+        -468.28,
+        -441.42
+      ]
+    },
+    {
+      "id": "genohotel_hedge_4_0",
+      "kind": "hedge",
+      "cx": -360.35,
+      "cz": -422.75,
+      "length": 30.05,
+      "width": 1.02,
+      "yawDeg": 79.06,
+      "baseY": 226.72,
+      "height": 1.08,
+      "aabb": [
+        -363.7,
+        -357.0,
+        -437.6,
+        -407.9
+      ]
+    },
+    {
+      "id": "genohotel_hedge_5_0",
+      "kind": "hedge",
+      "cx": -355.8,
+      "cz": -393.0,
+      "length": 22.09,
+      "width": 1.02,
+      "yawDeg": 84.81,
+      "baseY": 226.06,
+      "height": 1.08,
+      "aabb": [
+        -357.31,
+        -354.29,
+        -404.05,
+        -381.95
+      ]
+    },
+    {
+      "id": "genohotel_hedge_6_0",
+      "kind": "hedge",
+      "cx": -421.5,
+      "cz": -522.5,
+      "length": 27.0,
+      "width": 1.02,
+      "yawDeg": 90.0,
+      "baseY": 230.67,
+      "height": 1.12,
+      "aabb": [
+        -422.01,
+        -420.99,
+        -536.0,
+        -509.0
+      ]
+    },
+    {
+      "id": "genohotel_hedge_6_1",
+      "kind": "hedge",
+      "cx": -421.5,
+      "cz": -499.0,
+      "length": 6.0,
+      "width": 1.02,
+      "yawDeg": 90.0,
+      "baseY": 229.18,
+      "height": 1.12,
+      "aabb": [
+        -422.01,
+        -420.99,
+        -502.0,
+        -496.0
+      ]
+    },
+    {
+      "id": "genohotel_hedge_7_0",
+      "kind": "hedge",
+      "cx": -407.1,
+      "cz": -536.0,
+      "length": 28.8,
+      "width": 1.02,
+      "yawDeg": 0.0,
+      "baseY": 229.07,
+      "height": 1.12,
+      "aabb": [
+        -421.5,
+        -392.7,
+        -536.51,
+        -535.49
+      ]
+    },
+    {
+      "id": "genohotel_hedge_7_1",
+      "kind": "hedge",
+      "cx": -381.78,
+      "cz": -536.0,
+      "length": 5.96,
+      "width": 1.02,
+      "yawDeg": 0.0,
+      "baseY": 228.81,
+      "height": 1.12,
+      "aabb": [
+        -384.76,
+        -378.8,
+        -536.51,
+        -535.49
+      ]
+    },
+    {
+      "id": "wn_b_117",
+      "kind": "garage",
+      "cx": -339.85,
+      "cz": -320.47,
+      "length": 7.91,
+      "width": 7.04,
+      "yawDeg": -17.06,
+      "baseY": 224.37,
+      "height": 3.4,
+      "aabb": [
+        -344.66,
+        -335.04,
+        -325.0,
+        -315.94
+      ]
+    },
+    {
+      "id": "wn_b_076",
+      "kind": "glatzer_wood_gable",
+      "cx": -344.6,
+      "cz": -320.16,
+      "length": 8.9,
+      "width": 5.77,
+      "yawDeg": -77.17,
+      "baseY": 224.32,
+      "height": 7.5,
+      "aabb": [
+        -348.4,
+        -340.8,
+        -325.14,
+        -315.18
+      ]
+    },
+    {
+      "id": "wn_b_094",
+      "kind": "glatzer_wood_gable",
+      "cx": -355.17,
+      "cz": -318.89,
+      "length": 14.64,
+      "width": 11.26,
+      "yawDeg": -167.74,
+      "baseY": 224.22,
+      "height": 8.38,
+      "aabb": [
+        -363.52,
+        -346.82,
+        -325.95,
+        -311.83
+      ]
+    },
+    {
+      "id": "wn_b_095",
+      "kind": "glatzer_wood_gable",
+      "cx": -352.04,
+      "cz": -312.77,
+      "length": 5.93,
+      "width": 3.42,
+      "yawDeg": 12.07,
+      "baseY": 224.14,
+      "height": 7.5,
+      "aabb": [
+        -355.3,
+        -348.78,
+        -315.06,
+        -310.48
+      ]
+    },
+    {
+      "id": "wn_b_102",
+      "kind": "glatzer_house",
+      "cx": -380.46,
+      "cz": -312.0,
+      "length": 10.25,
+      "width": 9.81,
+      "yawDeg": 175.67,
+      "baseY": 224.33,
+      "height": 7.19,
+      "aabb": [
+        -385.94,
+        -374.98,
+        -317.28,
+        -306.72
+      ]
+    },
+    {
+      "id": "wn_b_078",
+      "kind": "glatzer_house",
+      "cx": -436.37,
+      "cz": -311.18,
+      "length": 6.54,
+      "width": 2.75,
+      "yawDeg": 167.28,
+      "baseY": 225.4,
+      "height": 7.61,
+      "aabb": [
+        -439.86,
+        -432.88,
+        -313.24,
+        -309.12
+      ]
+    },
+    {
+      "id": "wn_b_089",
+      "kind": "glatzer_house",
+      "cx": -408.68,
+      "cz": -306.3,
+      "length": 13.53,
+      "width": 8.88,
+      "yawDeg": 176.04,
+      "baseY": 224.39,
+      "height": 9.04,
+      "aabb": [
+        -415.74,
+        -401.62,
+        -311.2,
+        -301.4
+      ]
+    },
+    {
+      "id": "wn_b_077",
+      "kind": "glatzer_house",
+      "cx": -430.67,
+      "cz": -306.34,
+      "length": 15.48,
+      "width": 9.25,
+      "yawDeg": -12.84,
+      "baseY": 225.11,
+      "height": 8.58,
+      "aabb": [
+        -439.24,
+        -422.1,
+        -312.57,
+        -300.11
+      ]
+    },
+    {
+      "id": "wn_b_119",
+      "kind": "garage",
+      "cx": -390.58,
+      "cz": -301.26,
+      "length": 6.26,
+      "width": 5.88,
+      "yawDeg": 85.71,
+      "baseY": 223.99,
+      "height": 2.86,
+      "aabb": [
+        -393.75,
+        -387.41,
+        -304.6,
+        -297.92
+      ]
+    },
+    {
+      "id": "wn_b_098",
+      "kind": "garage",
+      "cx": -394.95,
+      "cz": -300.49,
+      "length": 5.38,
+      "width": 2.95,
+      "yawDeg": 85.73,
+      "baseY": 224.06,
+      "height": 2.9,
+      "aabb": [
+        -396.62,
+        -393.28,
+        -303.28,
+        -297.7
+      ]
+    },
+    {
+      "id": "wn_b_081",
+      "kind": "garage",
+      "cx": -397.89,
+      "cz": -300.27,
+      "length": 5.37,
+      "width": 2.95,
+      "yawDeg": -94.27,
+      "baseY": 224.13,
+      "height": 3.03,
+      "aabb": [
+        -399.56,
+        -396.22,
+        -303.06,
+        -297.48
+      ]
+    },
+    {
+      "id": "wn_b_110",
+      "kind": "glatzer_house",
+      "cx": -450.46,
+      "cz": -298.18,
+      "length": 5.2,
+      "width": 3.77,
+      "yawDeg": -24.12,
+      "baseY": 226.1,
+      "height": 6.6,
+      "aabb": [
+        -453.6,
+        -447.32,
+        -300.96,
+        -295.4
+      ]
+    },
+    {
+      "id": "wn_b_090",
+      "kind": "garage",
+      "cx": -438.3,
+      "cz": -294.78,
+      "length": 5.75,
+      "width": 2.97,
+      "yawDeg": -103.07,
+      "baseY": 225.4,
+      "height": 3.4,
+      "aabb": [
+        -440.4,
+        -436.2,
+        -297.92,
+        -291.64
+      ]
+    },
+    {
+      "id": "wn_b_109",
+      "kind": "glatzer_house",
+      "cx": -451.62,
+      "cz": -290.65,
+      "length": 13.51,
+      "width": 9.03,
+      "yawDeg": -24.25,
+      "baseY": 225.65,
+      "height": 7.54,
+      "aabb": [
+        -459.63,
+        -443.61,
+        -297.54,
+        -283.76
+      ]
+    },
+    {
+      "id": "wn_b_113",
+      "kind": "glatzer_house",
+      "cx": -350.43,
+      "cz": -281.85,
+      "length": 13.06,
+      "width": 10.01,
+      "yawDeg": -136.75,
+      "baseY": 223.51,
+      "height": 9.4,
+      "aabb": [
+        -358.62,
+        -342.24,
+        -289.97,
+        -273.73
+      ]
+    },
+    {
+      "id": "wn_b_125",
+      "kind": "glatzer_house",
+      "cx": -346.18,
+      "cz": -273.42,
+      "length": 7.31,
+      "width": 5.56,
+      "yawDeg": -40.11,
+      "baseY": 223.45,
+      "height": 7.78,
+      "aabb": [
+        -350.77,
+        -341.59,
+        -277.9,
+        -268.94
+      ]
+    },
+    {
+      "id": "wn_b_079",
+      "kind": "glatzer_house",
+      "cx": -420.7,
+      "cz": -271.79,
+      "length": 12.26,
+      "width": 8.01,
+      "yawDeg": -26.96,
+      "baseY": 224.79,
+      "height": 7.25,
+      "aabb": [
+        -427.98,
+        -413.42,
+        -278.14,
+        -265.44
+      ]
+    },
+    {
+      "id": "wn_b_120",
+      "kind": "glatzer_house",
+      "cx": -427.83,
+      "cz": -268.15,
+      "length": 7.41,
+      "width": 3.77,
+      "yawDeg": -116.84,
+      "baseY": 225.38,
+      "height": 6.7,
+      "aabb": [
+        -431.18,
+        -424.48,
+        -272.31,
+        -263.99
+      ]
+    },
+    {
+      "id": "wn_b_103",
+      "kind": "garage",
+      "cx": -395.35,
+      "cz": -267.37,
+      "length": 6.18,
+      "width": 2.38,
+      "yawDeg": -110.9,
+      "baseY": 224.41,
+      "height": 3.4,
+      "aabb": [
+        -397.56,
+        -393.14,
+        -270.68,
+        -264.06
+      ]
+    },
+    {
+      "id": "wn_b_080",
+      "kind": "glatzer_house",
+      "cx": -414.6,
+      "cz": -266.87,
+      "length": 6.3,
+      "width": 5.86,
+      "yawDeg": -117.06,
+      "baseY": 224.83,
+      "height": 6.63,
+      "aabb": [
+        -418.64,
+        -410.56,
+        -271.01,
+        -262.73
+      ]
+    },
+    {
+      "id": "wn_b_099",
+      "kind": "glatzer_house",
+      "cx": -388.38,
+      "cz": -266.5,
+      "length": 12.81,
+      "width": 10.05,
+      "yawDeg": -110.95,
+      "baseY": 223.76,
+      "height": 7.55,
+      "aabb": [
+        -395.36,
+        -381.4,
+        -274.28,
+        -258.72
+      ]
+    },
+    {
+      "id": "wn_b_111",
+      "kind": "garage",
+      "cx": -374.42,
+      "cz": -263.24,
+      "length": 7.12,
+      "width": 3.81,
+      "yawDeg": -20.2,
+      "baseY": 223.52,
+      "height": 3.07,
+      "aabb": [
+        -378.42,
+        -370.42,
+        -266.26,
+        -260.22
+      ]
+    },
+    {
+      "id": "wn_b_122",
+      "kind": "glatzer_house",
+      "cx": -334.23,
+      "cz": -262.69,
+      "length": 12.16,
+      "width": 10.94,
+      "yawDeg": -113.03,
+      "baseY": 223.37,
+      "height": 9.7,
+      "aabb": [
+        -341.64,
+        -326.82,
+        -270.43,
+        -254.95
+      ]
+    },
+    {
+      "id": "wn_b_121",
+      "kind": "glatzer_house",
+      "cx": -440.16,
+      "cz": -261.53,
+      "length": 12.0,
+      "width": 10.91,
+      "yawDeg": -121.91,
+      "baseY": 225.85,
+      "height": 9.69,
+      "aabb": [
+        -447.96,
+        -432.36,
+        -269.51,
+        -253.55
+      ]
+    },
+    {
+      "id": "wn_b_084",
+      "kind": "garage",
+      "cx": -371.33,
+      "cz": -260.6,
+      "length": 6.48,
+      "width": 3.37,
+      "yawDeg": -20.91,
+      "baseY": 223.46,
+      "height": 3.17,
+      "aabb": [
+        -374.96,
+        -367.7,
+        -263.33,
+        -257.87
+      ]
+    },
+    {
+      "id": "wn_b_107",
+      "kind": "glatzer_house",
+      "cx": -370.12,
+      "cz": -257.75,
+      "length": 6.23,
+      "width": 2.84,
+      "yawDeg": -20.6,
+      "baseY": 223.46,
+      "height": 5.8,
+      "aabb": [
+        -373.54,
+        -366.7,
+        -260.18,
+        -255.32
+      ]
+    },
+    {
+      "id": "wn_b_096",
+      "kind": "glatzer_house",
+      "cx": -371.97,
+      "cz": -251.42,
+      "length": 9.27,
+      "width": 9.13,
+      "yawDeg": -20.82,
+      "baseY": 223.56,
+      "height": 9.12,
+      "aabb": [
+        -377.92,
+        -366.02,
+        -257.33,
+        -245.51
+      ]
+    },
+    {
+      "id": "wn_b_082",
+      "kind": "garage",
+      "cx": -324.77,
+      "cz": -251.74,
+      "length": 8.0,
+      "width": 5.71,
+      "yawDeg": -22.88,
+      "baseY": 223.51,
+      "height": 3.4,
+      "aabb": [
+        -329.57,
+        -319.97,
+        -255.93,
+        -247.55
+      ]
+    },
+    {
+      "id": "wn_b_097",
+      "kind": "garage",
+      "cx": -378.44,
+      "cz": -249.93,
+      "length": 7.3,
+      "width": 4.03,
+      "yawDeg": -110.95,
+      "baseY": 224.91,
+      "height": 3.4,
+      "aabb": [
+        -381.63,
+        -375.25,
+        -254.06,
+        -245.8
+      ]
+    },
+    {
+      "id": "wn_b_108",
+      "kind": "glatzer_house",
+      "cx": -328.87,
+      "cz": -242.24,
+      "length": 13.48,
+      "width": 9.67,
+      "yawDeg": 158.63,
+      "baseY": 223.19,
+      "height": 7.81,
+      "aabb": [
+        -336.91,
+        -320.83,
+        -249.2,
+        -235.28
+      ]
+    },
+    {
+      "id": "wn_b_105",
+      "kind": "glatzer_house",
+      "cx": -402.5,
+      "cz": -237.73,
+      "length": 15.58,
+      "width": 8.07,
+      "yawDeg": 57.68,
+      "baseY": 225.49,
+      "height": 7.52,
+      "aabb": [
+        -410.07,
+        -394.93,
+        -246.47,
+        -228.99
+      ]
+    },
+    {
+      "id": "wn_b_106",
+      "kind": "glatzer_house",
+      "cx": -406.27,
+      "cz": -229.57,
+      "length": 7.03,
+      "width": 5.41,
+      "yawDeg": 147.71,
+      "baseY": 226.11,
+      "height": 6.92,
+      "aabb": [
+        -410.69,
+        -401.85,
+        -233.73,
+        -225.41
+      ]
+    },
+    {
+      "id": "wn_b_116",
+      "kind": "glatzer_house",
+      "cx": -357.22,
+      "cz": -230.86,
+      "length": 13.03,
+      "width": 11.27,
+      "yawDeg": -110.8,
+      "baseY": 223.17,
+      "height": 9.8,
+      "aabb": [
+        -364.8,
+        -349.64,
+        -238.95,
+        -222.77
+      ]
+    },
+    {
+      "id": "wn_b_092",
+      "kind": "garage",
+      "cx": -419.36,
+      "cz": -226.15,
+      "length": 7.01,
+      "width": 6.24,
+      "yawDeg": -122.82,
+      "baseY": 226.8,
+      "height": 2.8,
+      "aabb": [
+        -423.88,
+        -414.84,
+        -230.79,
+        -221.51
+      ]
+    },
+    {
+      "id": "wn_b_091",
+      "kind": "glatzer_house",
+      "cx": -352.1,
+      "cz": -222.53,
+      "length": 7.99,
+      "width": 6.21,
+      "yawDeg": 159.33,
+      "baseY": 223.17,
+      "height": 5.8,
+      "aabb": [
+        -356.93,
+        -347.27,
+        -226.85,
+        -218.21
+      ]
+    },
+    {
+      "id": "wn_b_083",
+      "kind": "glatzer_house",
+      "cx": -424.53,
+      "cz": -222.81,
+      "length": 7.0,
+      "width": 6.07,
+      "yawDeg": -122.87,
+      "baseY": 226.92,
+      "height": 7.0,
+      "aabb": [
+        -428.98,
+        -420.08,
+        -227.4,
+        -218.22
+      ]
+    },
+    {
+      "id": "wn_b_093",
+      "kind": "glatzer_house",
+      "cx": -320.88,
+      "cz": -222.79,
+      "length": 14.47,
+      "width": 11.46,
+      "yawDeg": -21.28,
+      "baseY": 223.16,
+      "height": 8.03,
+      "aabb": [
+        -329.7,
+        -312.06,
+        -230.76,
+        -214.82
+      ]
+    },
+    {
+      "id": "wn_b_118",
+      "kind": "glatzer_house",
+      "cx": -349.96,
+      "cz": -216.9,
+      "length": 8.01,
+      "width": 5.84,
+      "yawDeg": 159.35,
+      "baseY": 223.17,
+      "height": 5.8,
+      "aabb": [
+        -354.74,
+        -345.18,
+        -221.04,
+        -212.76
+      ]
+    },
+    {
+      "id": "wn_b_087",
+      "kind": "glatzer_house",
+      "cx": -394.82,
+      "cz": -215.43,
+      "length": 6.55,
+      "width": 4.02,
+      "yawDeg": -15.09,
+      "baseY": 226.15,
+      "height": 8.4,
+      "aabb": [
+        -398.51,
+        -391.13,
+        -218.22,
+        -212.64
+      ]
+    },
+    {
+      "id": "wn_b_112",
+      "kind": "garage",
+      "cx": -312.94,
+      "cz": -215.48,
+      "length": 7.08,
+      "width": 6.02,
+      "yawDeg": 158.3,
+      "baseY": 223.36,
+      "height": 3.4,
+      "aabb": [
+        -317.34,
+        -308.54,
+        -219.59,
+        -211.37
+      ]
+    },
+    {
+      "id": "wn_b_126",
+      "kind": "glatzer_house",
+      "cx": -429.21,
+      "cz": -214.18,
+      "length": 14.56,
+      "width": 10.74,
+      "yawDeg": -133.18,
+      "baseY": 226.8,
+      "height": 8.9,
+      "aabb": [
+        -438.11,
+        -420.31,
+        -223.16,
+        -205.2
+      ]
+    },
+    {
+      "id": "wn_b_085",
+      "kind": "glatzer_house",
+      "cx": -386.63,
+      "cz": -210.88,
+      "length": 15.01,
+      "width": 7.83,
+      "yawDeg": -104.93,
+      "baseY": 225.77,
+      "height": 8.71,
+      "aabb": [
+        -392.35,
+        -380.91,
+        -219.14,
+        -202.62
+      ]
+    },
+    {
+      "id": "wn_b_100",
+      "kind": "glatzer_house",
+      "cx": -351.73,
+      "cz": -206.88,
+      "length": 16.36,
+      "width": 7.05,
+      "yawDeg": -111.0,
+      "baseY": 223.49,
+      "height": 8.46,
+      "aabb": [
+        -357.95,
+        -345.51,
+        -215.78,
+        -197.98
+      ]
+    },
+    {
+      "id": "wn_b_124",
+      "kind": "glatzer_house",
+      "cx": -311.85,
+      "cz": -210.15,
+      "length": 8.99,
+      "width": 4.7,
+      "yawDeg": 158.39,
+      "baseY": 223.31,
+      "height": 6.0,
+      "aabb": [
+        -316.89,
+        -306.81,
+        -213.99,
+        -206.31
+      ]
+    },
+    {
+      "id": "wn_b_086",
+      "kind": "glatzer_house",
+      "cx": -392.11,
+      "cz": -208.11,
+      "length": 7.51,
+      "width": 4.22,
+      "yawDeg": 75.04,
+      "baseY": 226.38,
+      "height": 8.4,
+      "aabb": [
+        -395.12,
+        -389.1,
+        -212.28,
+        -203.94
+      ]
+    },
+    {
+      "id": "wn_b_101",
+      "kind": "glatzer_house",
+      "cx": -359.84,
+      "cz": -207.37,
+      "length": 9.45,
+      "width": 7.82,
+      "yawDeg": 69.01,
+      "baseY": 224.59,
+      "height": 8.7,
+      "aabb": [
+        -365.18,
+        -354.5,
+        -213.18,
+        -201.56
+      ]
+    },
+    {
+      "id": "wn_b_123",
+      "kind": "glatzer_house",
+      "cx": -313.22,
+      "cz": -201.39,
+      "length": 14.99,
+      "width": 11.12,
+      "yawDeg": 158.85,
+      "baseY": 223.21,
+      "height": 9.4,
+      "aabb": [
+        -322.22,
+        -304.22,
+        -209.28,
+        -193.5
+      ]
+    },
+    {
+      "id": "wn_b_115",
+      "kind": "glatzer_house",
+      "cx": -303.48,
+      "cz": -190.13,
+      "length": 6.52,
+      "width": 3.98,
+      "yawDeg": 158.72,
+      "baseY": 223.63,
+      "height": 5.8,
+      "aabb": [
+        -307.24,
+        -299.72,
+        -193.17,
+        -187.09
+      ]
+    },
+    {
+      "id": "wn_b_104",
+      "kind": "glatzer_house",
+      "cx": -401.64,
+      "cz": -189.09,
+      "length": 6.61,
+      "width": 5.79,
+      "yawDeg": 35.09,
+      "baseY": 226.63,
+      "height": 8.4,
+      "aabb": [
+        -406.01,
+        -397.27,
+        -193.36,
+        -184.82
+      ]
+    },
+    {
+      "id": "wn_b_088",
+      "kind": "glatzer_house",
+      "cx": -353.29,
+      "cz": -188.54,
+      "length": 9.25,
+      "width": 6.96,
+      "yawDeg": 159.43,
+      "baseY": 224.84,
+      "height": 8.43,
+      "aabb": [
+        -358.84,
+        -347.74,
+        -193.42,
+        -183.66
+      ]
+    },
+    {
+      "id": "wn_b_114",
+      "kind": "kieler_house",
+      "cx": -160.05,
+      "cz": -118.28,
+      "length": 7.6,
+      "width": 5.97,
+      "yawDeg": -10.78,
+      "baseY": 220.1,
+      "height": 5.4,
+      "aabb": [
+        -164.34,
+        -155.76,
+        -121.92,
+        -114.64
+      ]
+    },
+    {
+      "id": "wn_b_137",
+      "kind": "north_hessian_house",
+      "cx": 128.01,
+      "cz": -808.53,
+      "length": 11.64,
+      "width": 10.29,
+      "yawDeg": 2.84,
+      "baseY": 219.31,
+      "height": 8.48,
+      "aabb": [
+        121.94,
+        134.08,
+        -813.96,
+        -803.1
+      ]
+    },
+    {
+      "id": "wn_b_075",
+      "kind": "north_hessian_house",
+      "cx": -269.91,
+      "cz": -803.9,
+      "length": 10.18,
+      "width": 5.1,
+      "yawDeg": 175.24,
+      "baseY": 225.53,
+      "height": 7.7,
+      "aabb": [
+        -275.19,
+        -264.63,
+        -806.86,
+        -800.94
+      ]
+    },
+    {
+      "id": "wn_b_074",
+      "kind": "north_hessian_house",
+      "cx": -270.01,
+      "cz": -799.88,
+      "length": 11.11,
+      "width": 3.1,
+      "yawDeg": -5.78,
+      "baseY": 226.09,
+      "height": 7.7,
+      "aabb": [
+        -275.69,
+        -264.33,
+        -801.98,
+        -797.78
+      ]
+    },
+    {
+      "id": "wn_b_068",
+      "kind": "north_hessian_house",
+      "cx": -247.08,
+      "cz": -798.08,
+      "length": 14.81,
+      "width": 12.08,
+      "yawDeg": 174.21,
+      "baseY": 225.87,
+      "height": 8.94,
+      "aabb": [
+        -255.06,
+        -239.1,
+        -804.84,
+        -791.32
+      ]
+    },
+    {
+      "id": "wn_b_003",
+      "kind": "north_hessian_house",
+      "cx": -200.16,
+      "cz": -796.83,
+      "length": 9.05,
+      "width": 5.03,
+      "yawDeg": -5.96,
+      "baseY": 227.13,
+      "height": 6.9,
+      "aabb": [
+        -204.92,
+        -195.4,
+        -799.8,
+        -793.86
+      ]
+    },
+    {
+      "id": "wn_b_015",
+      "kind": "garage",
+      "cx": -214.32,
+      "cz": -794.19,
+      "length": 5.99,
+      "width": 3.28,
+      "yawDeg": -95.94,
+      "baseY": 226.18,
+      "height": 3.14,
+      "aabb": [
+        -216.26,
+        -212.38,
+        -797.34,
+        -791.04
+      ]
+    },
+    {
+      "id": "wn_b_134",
+      "kind": "north_hessian_house",
+      "cx": 56.34,
+      "cz": -794.13,
+      "length": 11.6,
+      "width": 8.29,
+      "yawDeg": 10.99,
+      "baseY": 219.33,
+      "height": 7.96,
+      "aabb": [
+        49.86,
+        62.82,
+        -799.3,
+        -788.96
+      ]
+    },
+    {
+      "id": "wn_b_029",
+      "kind": "north_hessian_house",
+      "cx": -179.92,
+      "cz": -793.39,
+      "length": 7.04,
+      "width": 5.71,
+      "yawDeg": -6.38,
+      "baseY": 225.27,
+      "height": 7.7,
+      "aabb": [
+        -183.74,
+        -176.1,
+        -796.62,
+        -790.16
+      ]
+    },
+    {
+      "id": "wn_b_072",
+      "kind": "north_hessian_house",
+      "cx": -269.96,
+      "cz": -792.02,
+      "length": 12.61,
+      "width": 12.56,
+      "yawDeg": 174.14,
+      "baseY": 226.51,
+      "height": 9.0,
+      "aabb": [
+        -276.87,
+        -263.05,
+        -798.91,
+        -785.13
+      ]
+    },
+    {
+      "id": "wn_b_146",
+      "kind": "north_hessian_house",
+      "cx": 64.59,
+      "cz": -791.94,
+      "length": 6.94,
+      "width": 5.46,
+      "yawDeg": 100.77,
+      "baseY": 219.16,
+      "height": 7.7,
+      "aabb": [
+        61.26,
+        67.92,
+        -795.86,
+        -788.02
+      ]
+    },
+    {
+      "id": "wn_b_050",
+      "kind": "north_hessian_house",
+      "cx": -225.39,
+      "cz": -790.59,
+      "length": 8.45,
+      "width": 6.46,
+      "yawDeg": 114.47,
+      "baseY": 226.36,
+      "height": 7.7,
+      "aabb": [
+        -230.08,
+        -220.7,
+        -795.77,
+        -785.41
+      ]
+    },
+    {
+      "id": "wn_b_052",
+      "kind": "north_hessian_house",
+      "cx": -221.85,
+      "cz": -789.93,
+      "length": 9.76,
+      "width": 6.06,
+      "yawDeg": -6.12,
+      "baseY": 226.56,
+      "height": 7.7,
+      "aabb": [
+        -227.03,
+        -216.67,
+        -793.46,
+        -786.4
+      ]
+    },
+    {
+      "id": "wn_b_145",
+      "kind": "north_hessian_house",
+      "cx": 71.01,
+      "cz": -790.7,
+      "length": 8.47,
+      "width": 8.11,
+      "yawDeg": 3.37,
+      "baseY": 219.08,
+      "height": 7.91,
+      "aabb": [
+        66.54,
+        75.48,
+        -795.0,
+        -786.4
+      ]
+    },
+    {
+      "id": "wn_b_000",
+      "kind": "garage",
+      "cx": -315.71,
+      "cz": -787.14,
+      "length": 5.37,
+      "width": 5.26,
+      "yawDeg": 173.35,
+      "baseY": 227.09,
+      "height": 2.8,
+      "aabb": [
+        -318.68,
+        -312.74,
+        -790.06,
+        -784.22
+      ]
+    },
+    {
+      "id": "wn_b_132",
+      "kind": "garage",
+      "cx": 17.99,
+      "cz": -785.89,
+      "length": 5.31,
+      "width": 2.75,
+      "yawDeg": 111.44,
+      "baseY": 219.45,
+      "height": 3.4,
+      "aabb": [
+        15.74,
+        20.24,
+        -788.86,
+        -782.92
+      ]
+    },
+    {
+      "id": "wn_b_051",
+      "kind": "north_hessian_house",
+      "cx": -221.4,
+      "cz": -785.7,
+      "length": 9.76,
+      "width": 2.45,
+      "yawDeg": 173.88,
+      "baseY": 227.42,
+      "height": 7.7,
+      "aabb": [
+        -226.38,
+        -216.42,
+        -787.44,
+        -783.96
+      ]
+    },
+    {
+      "id": "wn_b_033",
+      "kind": "north_hessian_house",
+      "cx": -228.09,
+      "cz": -786.04,
+      "length": 4.46,
+      "width": 3.5,
+      "yawDeg": 84.09,
+      "baseY": 227.33,
+      "height": 7.7,
+      "aabb": [
+        -230.06,
+        -226.12,
+        -788.44,
+        -783.64
+      ]
+    },
+    {
+      "id": "wn_b_066",
+      "kind": "north_hessian_house",
+      "cx": -160.97,
+      "cz": -785.94,
+      "length": 7.1,
+      "width": 6.26,
+      "yawDeg": 92.3,
+      "baseY": 223.24,
+      "height": 5.68,
+      "aabb": [
+        -164.24,
+        -157.7,
+        -789.61,
+        -782.27
+      ]
+    },
+    {
+      "id": "wn_b_073",
+      "kind": "north_hessian_house",
+      "cx": -266.7,
+      "cz": -784.55,
+      "length": 7.61,
+      "width": 2.99,
+      "yawDeg": 174.25,
+      "baseY": 227.72,
+      "height": 7.7,
+      "aabb": [
+        -270.64,
+        -262.76,
+        -786.42,
+        -782.68
+      ]
+    },
+    {
+      "id": "wn_b_139",
+      "kind": "north_hessian_house",
+      "cx": 26.07,
+      "cz": -784.57,
+      "length": 13.73,
+      "width": 6.46,
+      "yawDeg": 11.42,
+      "baseY": 219.3,
+      "height": 5.69,
+      "aabb": [
+        18.7,
+        33.44,
+        -789.1,
+        -780.04
+      ]
+    },
+    {
+      "id": "wn_b_028",
+      "kind": "north_hessian_house",
+      "cx": -181.61,
+      "cz": -783.4,
+      "length": 12.64,
+      "width": 9.76,
+      "yawDeg": 173.55,
+      "baseY": 225.64,
+      "height": 8.34,
+      "aabb": [
+        -188.44,
+        -174.78,
+        -788.96,
+        -777.84
+      ]
+    },
+    {
+      "id": "wn_b_016",
+      "kind": "garage",
+      "cx": -315.25,
+      "cz": -783.17,
+      "length": 5.37,
+      "width": 2.74,
+      "yawDeg": -6.76,
+      "baseY": 227.25,
+      "height": 2.94,
+      "aabb": [
+        -318.08,
+        -312.42,
+        -784.85,
+        -781.49
+      ]
+    },
+    {
+      "id": "wn_b_148",
+      "kind": "garage",
+      "cx": 46.55,
+      "cz": -782.54,
+      "length": 5.05,
+      "width": 3.16,
+      "yawDeg": -79.05,
+      "baseY": 219.17,
+      "height": 3.11,
+      "aabb": [
+        44.52,
+        48.58,
+        -785.32,
+        -779.76
+      ]
+    },
+    {
+      "id": "wn_b_024",
+      "kind": "north_hessian_house",
+      "cx": -14.99,
+      "cz": -779.92,
+      "length": 9.35,
+      "width": 6.22,
+      "yawDeg": -41.97,
+      "baseY": 219.28,
+      "height": 6.37,
+      "aabb": [
+        -20.55,
+        -9.43,
+        -785.36,
+        -774.48
+      ]
+    },
+    {
+      "id": "wn_b_004",
+      "kind": "north_hessian_house",
+      "cx": -292.18,
+      "cz": -780.18,
+      "length": 22.12,
+      "width": 12.74,
+      "yawDeg": 84.01,
+      "baseY": 226.71,
+      "height": 7.8,
+      "aabb": [
+        -299.67,
+        -284.69,
+        -791.84,
+        -768.52
+      ]
+    },
+    {
+      "id": "wn_b_036",
+      "kind": "garage",
+      "cx": -237.44,
+      "cz": -778.55,
+      "length": 6.72,
+      "width": 6.03,
+      "yawDeg": 84.18,
+      "baseY": 227.8,
+      "height": 3.02,
+      "aabb": [
+        -240.78,
+        -234.1,
+        -782.2,
+        -774.9
+      ]
+    },
+    {
+      "id": "wn_b_012",
+      "kind": "north_hessian_house",
+      "cx": -155.49,
+      "cz": -777.02,
+      "length": 13.16,
+      "width": 11.14,
+      "yawDeg": 1.16,
+      "baseY": 223.17,
+      "height": 8.7,
+      "aabb": [
+        -162.18,
+        -148.8,
+        -782.72,
+        -771.32
+      ]
+    },
+    {
+      "id": "wn_b_010",
+      "kind": "garage",
+      "cx": -250.54,
+      "cz": -777.2,
+      "length": 6.69,
+      "width": 4.99,
+      "yawDeg": -95.78,
+      "baseY": 227.98,
+      "height": 2.82,
+      "aabb": [
+        -253.36,
+        -247.72,
+        -780.78,
+        -773.62
+      ]
+    },
+    {
+      "id": "wn_b_022",
+      "kind": "north_hessian_house",
+      "cx": -316.38,
+      "cz": -775.65,
+      "length": 9.63,
+      "width": 9.38,
+      "yawDeg": -96.69,
+      "baseY": 227.22,
+      "height": 7.04,
+      "aabb": [
+        -321.6,
+        -311.16,
+        -780.98,
+        -770.32
+      ]
+    },
+    {
+      "id": "wn_b_055",
+      "kind": "garage",
+      "cx": -262.31,
+      "cz": -775.37,
+      "length": 6.25,
+      "width": 5.99,
+      "yawDeg": 174.27,
+      "baseY": 228.21,
+      "height": 3.4,
+      "aabb": [
+        -265.72,
+        -258.9,
+        -778.66,
+        -772.08
+      ]
+    },
+    {
+      "id": "wn_b_020",
+      "kind": "north_hessian_house",
+      "cx": -325.95,
+      "cz": -775.35,
+      "length": 11.26,
+      "width": 9.73,
+      "yawDeg": 83.34,
+      "baseY": 225.55,
+      "height": 7.13,
+      "aabb": [
+        -331.44,
+        -320.46,
+        -781.51,
+        -769.19
+      ]
+    },
+    {
+      "id": "wn_b_058",
+      "kind": "garage",
+      "cx": -266.77,
+      "cz": -774.92,
+      "length": 6.0,
+      "width": 2.78,
+      "yawDeg": 84.43,
+      "baseY": 228.32,
+      "height": 3.4,
+      "aabb": [
+        -268.44,
+        -265.1,
+        -778.04,
+        -771.8
+      ]
+    },
+    {
+      "id": "wn_b_133",
+      "kind": "north_hessian_house",
+      "cx": 117.01,
+      "cz": -775.74,
+      "length": 11.97,
+      "width": 6.78,
+      "yawDeg": -174.82,
+      "baseY": 217.88,
+      "height": 7.7,
+      "aabb": [
+        110.74,
+        123.28,
+        -779.66,
+        -771.82
+      ]
+    },
+    {
+      "id": "wn_b_136",
+      "kind": "north_hessian_house",
+      "cx": 97.05,
+      "cz": -772.18,
+      "length": 9.18,
+      "width": 7.83,
+      "yawDeg": -84.87,
+      "baseY": 218.39,
+      "height": 7.84,
+      "aabb": [
+        92.74,
+        101.36,
+        -777.1,
+        -767.26
+      ]
+    },
+    {
+      "id": "wn_b_140",
+      "kind": "north_hessian_house",
+      "cx": 82.67,
+      "cz": -769.76,
+      "length": 12.94,
+      "width": 8.51,
+      "yawDeg": 2.34,
+      "baseY": 218.64,
+      "height": 8.01,
+      "aabb": [
+        76.03,
+        89.31,
+        -774.28,
+        -765.24
+      ]
+    },
+    {
+      "id": "wn_b_021",
+      "kind": "north_hessian_house",
+      "cx": -316.68,
+      "cz": -769.1,
+      "length": 11.5,
+      "width": 3.31,
+      "yawDeg": 173.31,
+      "baseY": 227.44,
+      "height": 6.5,
+      "aabb": [
+        -322.58,
+        -310.78,
+        -771.41,
+        -766.79
+      ]
+    },
+    {
+      "id": "wn_b_131",
+      "kind": "north_hessian_house",
+      "cx": 66.1,
+      "cz": -767.02,
+      "length": 11.31,
+      "width": 8.1,
+      "yawDeg": 175.71,
+      "baseY": 218.63,
+      "height": 7.91,
+      "aabb": [
+        60.16,
+        72.04,
+        -771.48,
+        -762.56
+      ]
+    },
+    {
+      "id": "wn_b_135",
+      "kind": "north_hessian_house",
+      "cx": 73.77,
+      "cz": -767.27,
+      "length": 6.07,
+      "width": 5.44,
+      "yawDeg": 95.27,
+      "baseY": 218.65,
+      "height": 7.7,
+      "aabb": [
+        70.78,
+        76.76,
+        -770.54,
+        -764.0
+      ]
+    },
+    {
+      "id": "wn_b_143",
+      "kind": "north_hessian_house",
+      "cx": 103.05,
+      "cz": -766.34,
+      "length": 5.19,
+      "width": 4.24,
+      "yawDeg": -174.88,
+      "baseY": 217.91,
+      "height": 7.7,
+      "aabb": [
+        100.28,
+        105.82,
+        -768.68,
+        -764.0
+      ]
+    },
+    {
+      "id": "wn_b_149",
+      "kind": "north_hessian_house",
+      "cx": 0.08,
+      "cz": -767.58,
+      "length": 11.27,
+      "width": 10.34,
+      "yawDeg": 17.49,
+      "baseY": 219.1,
+      "height": 8.49,
+      "aabb": [
+        -6.85,
+        7.01,
+        -774.2,
+        -760.96
+      ]
+    },
+    {
+      "id": "wn_b_144",
+      "kind": "north_hessian_house",
+      "cx": 107.1,
+      "cz": -765.44,
+      "length": 5.77,
+      "width": 3.09,
+      "yawDeg": -84.41,
+      "baseY": 217.77,
+      "height": 5.4,
+      "aabb": [
+        105.28,
+        108.92,
+        -768.46,
+        -762.42
+      ]
+    },
+    {
+      "id": "wn_b_071",
+      "kind": "north_hessian_house",
+      "cx": -183.44,
+      "cz": -765.4,
+      "length": 11.65,
+      "width": 8.42,
+      "yawDeg": -6.53,
+      "baseY": 226.81,
+      "height": 5.8,
+      "aabb": [
+        -189.71,
+        -177.17,
+        -770.25,
+        -760.55
+      ]
+    },
+    {
+      "id": "wn_b_129",
+      "kind": "north_hessian_house",
+      "cx": 115.43,
+      "cz": -766.43,
+      "length": 14.03,
+      "width": 11.25,
+      "yawDeg": -84.39,
+      "baseY": 217.29,
+      "height": 8.72,
+      "aabb": [
+        109.15,
+        121.71,
+        -773.96,
+        -758.9
+      ]
+    },
+    {
+      "id": "wn_b_147",
+      "kind": "north_hessian_house",
+      "cx": 51.17,
+      "cz": -764.95,
+      "length": 10.06,
+      "width": 6.51,
+      "yawDeg": 8.78,
+      "baseY": 218.7,
+      "height": 6.05,
+      "aabb": [
+        45.7,
+        56.64,
+        -768.93,
+        -760.97
+      ]
+    },
+    {
+      "id": "wn_b_063",
+      "kind": "north_hessian_house",
+      "cx": -175.57,
+      "cz": -764.08,
+      "length": 6.86,
+      "width": 4.04,
+      "yawDeg": -6.25,
+      "baseY": 226.91,
+      "height": 7.7,
+      "aabb": [
+        -179.2,
+        -171.94,
+        -766.46,
+        -761.7
+      ]
+    },
+    {
+      "id": "wn_b_127",
+      "kind": "north_hessian_house",
+      "cx": 20.84,
+      "cz": -757.96,
+      "length": 15.1,
+      "width": 11.07,
+      "yawDeg": 12.47,
+      "baseY": 217.46,
+      "height": 8.68,
+      "aabb": [
+        12.27,
+        29.41,
+        -764.99,
+        -750.93
+      ]
+    },
+    {
+      "id": "wn_b_009",
+      "kind": "north_hessian_house",
+      "cx": -139.1,
+      "cz": -761.68,
+      "length": 20.5,
+      "width": 11.09,
+      "yawDeg": -88.92,
+      "baseY": 222.38,
+      "height": 8.68,
+      "aabb": [
+        -144.84,
+        -133.36,
+        -772.03,
+        -751.33
+      ]
+    },
+    {
+      "id": "wn_b_019",
+      "kind": "north_hessian_house",
+      "cx": -177.6,
+      "cz": -756.86,
+      "length": 17.38,
+      "width": 9.88,
+      "yawDeg": 173.69,
+      "baseY": 226.84,
+      "height": 7.66,
+      "aabb": [
+        -186.78,
+        -168.42,
+        -762.73,
+        -750.99
+      ]
+    },
+    {
+      "id": "wn_b_138",
+      "kind": "north_hessian_house",
+      "cx": 41.26,
+      "cz": -756.98,
+      "length": 11.41,
+      "width": 8.7,
+      "yawDeg": -171.33,
+      "baseY": 217.54,
+      "height": 8.06,
+      "aabb": [
+        34.96,
+        47.56,
+        -762.14,
+        -751.82
+      ]
+    },
+    {
+      "id": "wn_b_044",
+      "kind": "north_hessian_house",
+      "cx": -227.06,
+      "cz": -754.95,
+      "length": 7.51,
+      "width": 3.51,
+      "yawDeg": -96.51,
+      "baseY": 227.81,
+      "height": 7.7,
+      "aabb": [
+        -229.23,
+        -224.89,
+        -758.88,
+        -751.02
+      ]
+    },
+    {
+      "id": "wn_b_037",
+      "kind": "north_hessian_house",
+      "cx": -210.4,
+      "cz": -754.54,
+      "length": 17.34,
+      "width": 11.99,
+      "yawDeg": 173.38,
+      "baseY": 227.53,
+      "height": 8.92,
+      "aabb": [
+        -219.7,
+        -201.1,
+        -761.49,
+        -747.59
+      ]
+    },
+    {
+      "id": "wn_b_042",
+      "kind": "north_hessian_house",
+      "cx": -234.05,
+      "cz": -752.39,
+      "length": 13.17,
+      "width": 9.01,
+      "yawDeg": -6.49,
+      "baseY": 227.84,
+      "height": 8.14,
+      "aabb": [
+        -241.1,
+        -227.0,
+        -757.61,
+        -747.17
+      ]
+    },
+    {
+      "id": "wn_b_032",
+      "kind": "north_hessian_house",
+      "cx": -158.1,
+      "cz": -751.1,
+      "length": 12.08,
+      "width": 7.89,
+      "yawDeg": 116.05,
+      "baseY": 224.67,
+      "height": 7.85,
+      "aabb": [
+        -164.3,
+        -151.9,
+        -758.26,
+        -743.94
+      ]
+    },
+    {
+      "id": "wn_b_017",
+      "kind": "garage",
+      "cx": -272.6,
+      "cz": -750.2,
+      "length": 6.5,
+      "width": 6.01,
+      "yawDeg": -96.38,
+      "baseY": 228.44,
+      "height": 3.39,
+      "aabb": [
+        -275.95,
+        -269.25,
+        -753.76,
+        -746.64
+      ]
+    },
+    {
+      "id": "wn_b_001",
+      "kind": "north_hessian_house",
+      "cx": -280.18,
+      "cz": -749.29,
+      "length": 9.29,
+      "width": 6.02,
+      "yawDeg": 173.3,
+      "baseY": 228.48,
+      "height": 5.4,
+      "aabb": [
+        -285.14,
+        -275.22,
+        -752.82,
+        -745.76
+      ]
+    },
+    {
+      "id": "wn_b_046",
+      "kind": "north_hessian_house",
+      "cx": -259.45,
+      "cz": -749.19,
+      "length": 11.54,
+      "width": 11.5,
+      "yawDeg": 83.43,
+      "baseY": 228.23,
+      "height": 6.94,
+      "aabb": [
+        -265.82,
+        -253.08,
+        -755.58,
+        -742.8
+      ]
+    },
+    {
+      "id": "wn_b_038",
+      "kind": "north_hessian_house",
+      "cx": -204.86,
+      "cz": -747.92,
+      "length": 6.18,
+      "width": 2.44,
+      "yawDeg": -6.82,
+      "baseY": 228.13,
+      "height": 7.7,
+      "aabb": [
+        -208.07,
+        -201.65,
+        -749.5,
+        -746.34
+      ]
+    },
+    {
+      "id": "wn_b_054",
+      "kind": "garage",
+      "cx": -170.78,
+      "cz": -746.96,
+      "length": 7.84,
+      "width": 2.98,
+      "yawDeg": -89.27,
+      "baseY": 227.47,
+      "height": 3.14,
+      "aabb": [
+        -172.32,
+        -169.24,
+        -750.9,
+        -743.02
+      ]
+    },
+    {
+      "id": "wn_b_030",
+      "kind": "north_hessian_house",
+      "cx": -150.28,
+      "cz": -747.26,
+      "length": 12.07,
+      "width": 9.57,
+      "yawDeg": -63.91,
+      "baseY": 224.3,
+      "height": 8.29,
+      "aabb": [
+        -157.23,
+        -143.33,
+        -754.78,
+        -739.74
+      ]
+    },
+    {
+      "id": "wn_b_043",
+      "kind": "north_hessian_house",
+      "cx": -229.64,
+      "cz": -747.17,
+      "length": 5.58,
+      "width": 2.37,
+      "yawDeg": -6.38,
+      "baseY": 228.34,
+      "height": 7.02,
+      "aabb": [
+        -232.54,
+        -226.74,
+        -748.66,
+        -745.68
+      ]
+    },
+    {
+      "id": "wn_b_069",
+      "kind": "north_hessian_house",
+      "cx": -316.18,
+      "cz": -743.71,
+      "length": 17.59,
+      "width": 12.91,
+      "yawDeg": -5.95,
+      "baseY": 227.21,
+      "height": 7.8,
+      "aabb": [
+        -325.6,
+        -306.76,
+        -751.04,
+        -736.38
+      ]
+    },
+    {
+      "id": "wn_b_031",
+      "kind": "north_hessian_house",
+      "cx": -143.38,
+      "cz": -743.89,
+      "length": 12.07,
+      "width": 5.81,
+      "yawDeg": 116.07,
+      "baseY": 223.71,
+      "height": 7.7,
+      "aabb": [
+        -148.64,
+        -138.12,
+        -750.59,
+        -737.19
+      ]
+    },
+    {
+      "id": "wn_b_062",
+      "kind": "north_hessian_house",
+      "cx": -300.91,
+      "cz": -744.71,
+      "length": 9.98,
+      "width": 2.96,
+      "yawDeg": -96.44,
+      "baseY": 228.32,
+      "height": 6.5,
+      "aabb": [
+        -302.94,
+        -298.88,
+        -749.83,
+        -739.59
+      ]
+    },
+    {
+      "id": "wn_b_053",
+      "kind": "garage",
+      "cx": -173.09,
+      "cz": -744.41,
+      "length": 7.37,
+      "width": 3.11,
+      "yawDeg": -2.52,
+      "baseY": 227.99,
+      "height": 2.8,
+      "aabb": [
+        -176.84,
+        -169.34,
+        -746.13,
+        -742.69
+      ]
+    },
+    {
+      "id": "wn_b_034",
+      "kind": "north_hessian_house",
+      "cx": -292.75,
+      "cz": -745.58,
+      "length": 13.49,
+      "width": 11.11,
+      "yawDeg": -6.31,
+      "baseY": 228.39,
+      "height": 7.49,
+      "aabb": [
+        -300.06,
+        -285.44,
+        -751.84,
+        -739.32
+      ]
+    },
+    {
+      "id": "wn_b_047",
+      "kind": "garage",
+      "cx": -254.76,
+      "cz": -741.36,
+      "length": 5.09,
+      "width": 3.97,
+      "yawDeg": -96.54,
+      "baseY": 228.72,
+      "height": 3.39,
+      "aabb": [
+        -257.02,
+        -252.5,
+        -744.11,
+        -738.61
+      ]
+    },
+    {
+      "id": "wn_b_128",
+      "kind": "garage",
+      "cx": 70.54,
+      "cz": -741.06,
+      "length": 14.57,
+      "width": 3.05,
+      "yawDeg": -84.35,
+      "baseY": 216.79,
+      "height": 2.8,
+      "aabb": [
+        68.31,
+        72.77,
+        -748.46,
+        -733.66
+      ]
+    },
+    {
+      "id": "wn_b_002",
+      "kind": "north_hessian_house",
+      "cx": -155.69,
+      "cz": -739.14,
+      "length": 7.01,
+      "width": 4.02,
+      "yawDeg": -153.87,
+      "baseY": 226.72,
+      "height": 7.7,
+      "aabb": [
+        -159.72,
+        -151.66,
+        -742.49,
+        -735.79
+      ]
+    },
+    {
+      "id": "wn_b_142",
+      "kind": "garage",
+      "cx": 115.16,
+      "cz": -738.39,
+      "length": 7.03,
+      "width": 6.29,
+      "yawDeg": -84.35,
+      "baseY": 216.23,
+      "height": 3.4,
+      "aabb": [
+        111.68,
+        118.64,
+        -742.2,
+        -734.58
+      ]
+    },
+    {
+      "id": "wn_b_067",
+      "kind": "garage",
+      "cx": -208.25,
+      "cz": -733.7,
+      "length": 6.02,
+      "width": 3.54,
+      "yawDeg": 173.51,
+      "baseY": 228.74,
+      "height": 2.8,
+      "aabb": [
+        -211.44,
+        -205.06,
+        -735.8,
+        -731.6
+      ]
+    },
+    {
+      "id": "wn_b_057",
+      "kind": "north_hessian_house",
+      "cx": -174.14,
+      "cz": -733.67,
+      "length": 7.18,
+      "width": 6.04,
+      "yawDeg": -64.01,
+      "baseY": 229.23,
+      "height": 7.7,
+      "aabb": [
+        -178.43,
+        -169.85,
+        -738.22,
+        -729.12
+      ]
+    },
+    {
+      "id": "wn_b_048",
+      "kind": "garage",
+      "cx": -184.3,
+      "cz": -733.44,
+      "length": 7.14,
+      "width": 6.05,
+      "yawDeg": -63.8,
+      "baseY": 228.4,
+      "height": 2.8,
+      "aabb": [
+        -188.59,
+        -180.01,
+        -737.98,
+        -728.9
+      ]
+    },
+    {
+      "id": "wn_b_025",
+      "kind": "garage",
+      "cx": -190.24,
+      "cz": -728.49,
+      "length": 6.35,
+      "width": 4.58,
+      "yawDeg": -96.62,
+      "baseY": 228.41,
+      "height": 2.8,
+      "aabb": [
+        -192.88,
+        -187.6,
+        -731.91,
+        -725.07
+      ]
+    },
+    {
+      "id": "wn_b_035",
+      "kind": "garage",
+      "cx": -185.85,
+      "cz": -727.96,
+      "length": 4.11,
+      "width": 4.08,
+      "yawDeg": -153.83,
+      "baseY": 228.62,
+      "height": 2.8,
+      "aabb": [
+        -188.59,
+        -183.11,
+        -730.7,
+        -725.22
+      ]
+    },
+    {
+      "id": "wn_b_064",
+      "kind": "north_hessian_house",
+      "cx": -206.87,
+      "cz": -723.64,
+      "length": 13.0,
+      "width": 8.27,
+      "yawDeg": -153.99,
+      "baseY": 228.68,
+      "height": 7.08,
+      "aabb": [
+        -214.52,
+        -199.22,
+        -730.21,
+        -717.07
+      ]
+    },
+    {
+      "id": "wn_b_056",
+      "kind": "north_hessian_house",
+      "cx": -167.39,
+      "cz": -726.16,
+      "length": 14.72,
+      "width": 12.7,
+      "yawDeg": -63.94,
+      "baseY": 228.94,
+      "height": 9.0,
+      "aabb": [
+        -176.33,
+        -158.45,
+        -735.56,
+        -716.76
+      ]
+    },
+    {
+      "id": "wn_b_014",
+      "kind": "north_hessian_house",
+      "cx": -172.04,
+      "cz": -717.26,
+      "length": 12.11,
+      "width": 2.36,
+      "yawDeg": 26.06,
+      "baseY": 229.18,
+      "height": 7.7,
+      "aabb": [
+        -178.0,
+        -166.08,
+        -720.98,
+        -713.54
+      ]
+    },
+    {
+      "id": "wn_b_065",
+      "kind": "north_hessian_house",
+      "cx": -207.01,
+      "cz": -716.48,
+      "length": 6.99,
+      "width": 4.75,
+      "yawDeg": -154.17,
+      "baseY": 228.79,
+      "height": 7.16,
+      "aabb": [
+        -211.19,
+        -202.83,
+        -720.14,
+        -712.82
+      ]
+    },
+    {
+      "id": "wn_b_045",
+      "kind": "kieler_house",
+      "cx": -439.73,
+      "cz": -621.32,
+      "length": 17.22,
+      "width": 12.99,
+      "yawDeg": 12.62,
+      "baseY": 232.43,
+      "height": 12.4,
+      "aabb": [
+        -449.55,
+        -429.91,
+        -629.54,
+        -613.1
+      ]
+    },
+    {
+      "id": "wn_b_039",
+      "kind": "kieler_house",
+      "cx": -405.98,
+      "cz": -616.05,
+      "length": 14.23,
+      "width": 12.41,
+      "yawDeg": 102.75,
+      "baseY": 232.41,
+      "height": 12.4,
+      "aabb": [
+        -413.6,
+        -398.36,
+        -624.36,
+        -607.74
+      ]
+    },
+    {
+      "id": "wn_b_041",
+      "kind": "kieler_house",
+      "cx": -398.67,
+      "cz": -614.4,
+      "length": 8.67,
+      "width": 2.6,
+      "yawDeg": 102.74,
+      "baseY": 232.59,
+      "height": 11.1,
+      "aabb": [
+        -400.89,
+        -396.45,
+        -618.91,
+        -609.89
+      ]
+    },
+    {
+      "id": "wn_b_040",
+      "kind": "kieler_house",
+      "cx": -411.08,
+      "cz": -607.47,
+      "length": 6.25,
+      "width": 4.76,
+      "yawDeg": -167.25,
+      "baseY": 232.37,
+      "height": 5.4,
+      "aabb": [
+        -414.65,
+        -407.51,
+        -610.48,
+        -604.46
+      ]
+    },
+    {
+      "id": "wn_b_023",
+      "kind": "garage",
+      "cx": -430.18,
+      "cz": -606.61,
+      "length": 8.64,
+      "width": 6.09,
+      "yawDeg": -113.23,
+      "baseY": 232.29,
+      "height": 3.18,
+      "aabb": [
+        -434.68,
+        -425.68,
+        -611.78,
+        -601.44
+      ]
+    },
+    {
+      "id": "wn_b_007",
+      "kind": "kieler_house",
+      "cx": -437.16,
+      "cz": -605.36,
+      "length": 4.91,
+      "width": 3.06,
+      "yawDeg": 102.0,
+      "baseY": 232.33,
+      "height": 10.8,
+      "aabb": [
+        -439.17,
+        -435.15,
+        -608.08,
+        -602.64
+      ]
+    },
+    {
+      "id": "wn_b_006",
+      "kind": "kieler_house",
+      "cx": -449.07,
+      "cz": -605.03,
+      "length": 10.84,
+      "width": 5.32,
+      "yawDeg": -78.0,
+      "baseY": 232.62,
+      "height": 11.1,
+      "aabb": [
+        -452.8,
+        -445.34,
+        -610.88,
+        -599.18
+      ]
+    },
+    {
+      "id": "wn_b_005",
+      "kind": "kieler_house",
+      "cx": -443.02,
+      "cz": -602.93,
+      "length": 12.31,
+      "width": 7.41,
+      "yawDeg": 102.02,
+      "baseY": 232.43,
+      "height": 10.58,
+      "aabb": [
+        -447.93,
+        -438.11,
+        -609.72,
+        -596.14
+      ]
+    },
+    {
+      "id": "wn_b_008",
+      "kind": "kieler_house",
+      "cx": -444.88,
+      "cz": -599.8,
+      "length": 15.66,
+      "width": 9.39,
+      "yawDeg": 12.7,
+      "baseY": 232.33,
+      "height": 9.91,
+      "aabb": [
+        -453.55,
+        -436.21,
+        -606.1,
+        -593.5
+      ]
+    },
+    {
+      "id": "wn_b_027",
+      "kind": "kieler_house",
+      "cx": -432.44,
+      "cz": -594.6,
+      "length": 8.83,
+      "width": 5.57,
+      "yawDeg": -167.41,
+      "baseY": 232.23,
+      "height": 5.4,
+      "aabb": [
+        -437.36,
+        -427.52,
+        -598.28,
+        -590.92
+      ]
+    },
+    {
+      "id": "wn_b_059",
+      "kind": "kieler_house",
+      "cx": -409.28,
+      "cz": -593.26,
+      "length": 15.09,
+      "width": 14.43,
+      "yawDeg": 12.74,
+      "baseY": 231.09,
+      "height": 10.88,
+      "aabb": [
+        -418.23,
+        -400.33,
+        -601.96,
+        -584.56
+      ]
+    },
+    {
+      "id": "wn_b_049",
+      "kind": "kieler_house",
+      "cx": -397.44,
+      "cz": -590.99,
+      "length": 9.05,
+      "width": 6.09,
+      "yawDeg": -167.22,
+      "baseY": 231.15,
+      "height": 9.86,
+      "aabb": [
+        -402.53,
+        -392.35,
+        -594.96,
+        -587.02
+      ]
+    },
+    {
+      "id": "wn_b_061",
+      "kind": "kieler_house",
+      "cx": -414.64,
+      "cz": -590.05,
+      "length": 6.02,
+      "width": 3.16,
+      "yawDeg": 12.5,
+      "baseY": 231.81,
+      "height": 9.53,
+      "aabb": [
+        -417.92,
+        -411.36,
+        -592.24,
+        -587.86
+      ]
+    },
+    {
+      "id": "wn_b_060",
+      "kind": "kieler_house",
+      "cx": -405.69,
+      "cz": -588.06,
+      "length": 5.79,
+      "width": 3.2,
+      "yawDeg": -167.63,
+      "baseY": 231.16,
+      "height": 10.2,
+      "aabb": [
+        -408.86,
+        -402.52,
+        -590.24,
+        -585.88
+      ]
+    },
+    {
+      "id": "wn_b_018",
+      "kind": "kieler_house",
+      "cx": -452.5,
+      "cz": -563.1,
+      "length": 7.12,
+      "width": 5.41,
+      "yawDeg": -65.45,
+      "baseY": 232.45,
+      "height": 8.64,
+      "aabb": [
+        -456.44,
+        -448.56,
+        -567.46,
+        -558.74
+      ]
+    },
+    {
+      "id": "wn_b_070",
+      "kind": "kieler_house",
+      "cx": -444.89,
+      "cz": -558.81,
+      "length": 12.07,
+      "width": 11.55,
+      "yawDeg": -155.43,
+      "baseY": 232.07,
+      "height": 9.74,
+      "aabb": [
+        -452.78,
+        -437.0,
+        -566.57,
+        -551.05
+      ]
+    },
+    {
+      "id": "wn_b_026",
+      "kind": "kieler_house",
+      "cx": -452.26,
+      "cz": -541.93,
+      "length": 12.3,
+      "width": 9.79,
+      "yawDeg": -60.14,
+      "baseY": 231.89,
+      "height": 9.76,
+      "aabb": [
+        -459.57,
+        -444.95,
+        -549.7,
+        -534.16
+      ]
+    },
+    {
+      "id": "wn_b_011",
+      "kind": "kieler_house",
+      "cx": -459.01,
+      "cz": -528.36,
+      "length": 7.05,
+      "width": 5.98,
+      "yawDeg": -149.99,
+      "baseY": 231.85,
+      "height": 5.53,
+      "aabb": [
+        -463.56,
+        -454.46,
+        -532.71,
+        -524.01
+      ]
+    },
+    {
+      "id": "nw_vw_beetle_roundabout",
+      "kind": "roundabout_island",
+      "cx": -359.11,
+      "cz": -707.47,
+      "length": 17.6,
+      "width": 17.6,
+      "yawDeg": 0.0,
+      "baseY": 229.26,
+      "height": 4.9,
+      "aabb": [
+        -367.91,
+        -350.31,
+        -716.27,
+        -698.67
+      ]
+    },
+    {
+      "id": "ne_stone_wall_roundabout",
+      "kind": "roundabout_island",
+      "cx": -115.83,
+      "cz": -676.78,
+      "length": 20.24,
+      "width": 20.24,
+      "yawDeg": 0.0,
+      "baseY": 225.21,
+      "height": 2.5,
+      "aabb": [
+        -125.95,
+        -105.71,
+        -686.9,
+        -666.66
+      ]
+    },
+    {
+      "id": "altenritter_overpass_pier_687",
+      "kind": "bridge_pier",
+      "cx": -218.0,
+      "cz": -687.85,
+      "length": 3.3,
+      "width": 1.4,
+      "yawDeg": 0.0,
+      "baseY": 227.21,
+      "height": 7.47,
+      "aabb": [
+        -219.65,
+        -216.35,
+        -688.55,
+        -687.15
+      ]
+    },
+    {
+      "id": "altenritter_overpass_pier_673",
+      "kind": "bridge_pier",
+      "cx": -218.0,
+      "cz": -673.4,
+      "length": 3.3,
+      "width": 1.4,
+      "yawDeg": 0.0,
+      "baseY": 227.17,
+      "height": 7.51,
+      "aabb": [
+        -219.65,
+        -216.35,
+        -674.1,
+        -672.7
+      ]
+    },
+    {
+      "id": "sds_noise_wall_00",
+      "kind": "noise_wall",
+      "cx": -328.85,
+      "cz": -330.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 224.69,
+      "height": 2.25,
+      "aabb": [
+        -329.86,
+        -327.84,
+        -332.1,
+        -327.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_01",
+      "kind": "noise_wall",
+      "cx": -327.23,
+      "cz": -326.0,
+      "length": 4.37,
+      "width": 0.55,
+      "yawDeg": 66.37,
+      "baseY": 224.44,
+      "height": 2.25,
+      "aabb": [
+        -328.36,
+        -326.1,
+        -328.11,
+        -323.89
+      ]
+    },
+    {
+      "id": "sds_noise_wall_02",
+      "kind": "noise_wall",
+      "cx": -325.48,
+      "cz": -322.0,
+      "length": 4.37,
+      "width": 0.55,
+      "yawDeg": 66.37,
+      "baseY": 224.34,
+      "height": 2.25,
+      "aabb": [
+        -326.61,
+        -324.35,
+        -324.11,
+        -319.89
+      ]
+    },
+    {
+      "id": "sds_noise_wall_03",
+      "kind": "noise_wall",
+      "cx": -323.73,
+      "cz": -318.0,
+      "length": 4.37,
+      "width": 0.55,
+      "yawDeg": 66.37,
+      "baseY": 224.28,
+      "height": 2.25,
+      "aabb": [
+        -324.86,
+        -322.6,
+        -320.11,
+        -315.89
+      ]
+    },
+    {
+      "id": "sds_noise_wall_04",
+      "kind": "noise_wall",
+      "cx": -321.98,
+      "cz": -314.0,
+      "length": 4.37,
+      "width": 0.55,
+      "yawDeg": 66.37,
+      "baseY": 224.2,
+      "height": 2.25,
+      "aabb": [
+        -323.11,
+        -320.85,
+        -316.11,
+        -311.89
+      ]
+    },
+    {
+      "id": "sds_noise_wall_05",
+      "kind": "noise_wall",
+      "cx": -320.23,
+      "cz": -310.0,
+      "length": 4.37,
+      "width": 0.55,
+      "yawDeg": 66.37,
+      "baseY": 224.16,
+      "height": 2.25,
+      "aabb": [
+        -321.36,
+        -319.1,
+        -312.11,
+        -307.89
+      ]
+    },
+    {
+      "id": "sds_noise_wall_06",
+      "kind": "noise_wall",
+      "cx": -318.6,
+      "cz": -306.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 224.08,
+      "height": 2.25,
+      "aabb": [
+        -319.61,
+        -317.59,
+        -308.1,
+        -303.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_07",
+      "kind": "noise_wall",
+      "cx": -317.23,
+      "cz": -302.0,
+      "length": 4.19,
+      "width": 0.55,
+      "yawDeg": 72.65,
+      "baseY": 224.02,
+      "height": 2.25,
+      "aabb": [
+        -318.12,
+        -316.34,
+        -304.08,
+        -299.92
+      ]
+    },
+    {
+      "id": "sds_noise_wall_08",
+      "kind": "noise_wall",
+      "cx": -315.85,
+      "cz": -298.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.97,
+      "height": 2.25,
+      "aabb": [
+        -316.86,
+        -314.84,
+        -300.1,
+        -295.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_09",
+      "kind": "noise_wall",
+      "cx": -314.35,
+      "cz": -294.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.9,
+      "height": 2.25,
+      "aabb": [
+        -315.36,
+        -313.34,
+        -296.1,
+        -291.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_10",
+      "kind": "noise_wall",
+      "cx": -312.85,
+      "cz": -290.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.82,
+      "height": 2.25,
+      "aabb": [
+        -313.86,
+        -311.84,
+        -292.1,
+        -287.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_11",
+      "kind": "noise_wall",
+      "cx": -311.35,
+      "cz": -286.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.75,
+      "height": 2.25,
+      "aabb": [
+        -312.36,
+        -310.34,
+        -288.1,
+        -283.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_12",
+      "kind": "noise_wall",
+      "cx": -309.98,
+      "cz": -282.0,
+      "length": 4.19,
+      "width": 0.55,
+      "yawDeg": 72.65,
+      "baseY": 223.65,
+      "height": 2.25,
+      "aabb": [
+        -310.87,
+        -309.09,
+        -284.08,
+        -279.92
+      ]
+    },
+    {
+      "id": "sds_noise_wall_13",
+      "kind": "noise_wall",
+      "cx": -308.6,
+      "cz": -278.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.57,
+      "height": 2.25,
+      "aabb": [
+        -309.61,
+        -307.59,
+        -280.1,
+        -275.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_14",
+      "kind": "noise_wall",
+      "cx": -306.35,
+      "cz": -274.0,
+      "length": 5.0,
+      "width": 0.55,
+      "yawDeg": 53.13,
+      "baseY": 223.47,
+      "height": 2.25,
+      "aabb": [
+        -308.07,
+        -304.63,
+        -276.16,
+        -271.84
+      ]
+    },
+    {
+      "id": "sds_noise_wall_15",
+      "kind": "noise_wall",
+      "cx": -304.1,
+      "cz": -270.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.4,
+      "height": 2.25,
+      "aabb": [
+        -305.11,
+        -303.09,
+        -272.1,
+        -267.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_18",
+      "kind": "noise_wall",
+      "cx": -298.35,
+      "cz": -254.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 223.13,
+      "height": 2.25,
+      "aabb": [
+        -299.36,
+        -297.34,
+        -256.1,
+        -251.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_20",
+      "kind": "noise_wall",
+      "cx": -265.23,
+      "cz": -246.0,
+      "length": 4.01,
+      "width": 0.55,
+      "yawDeg": 93.58,
+      "baseY": 221.72,
+      "height": 2.25,
+      "aabb": [
+        -265.63,
+        -264.83,
+        -248.02,
+        -243.98
+      ]
+    },
+    {
+      "id": "sds_noise_wall_22",
+      "kind": "noise_wall",
+      "cx": -292.85,
+      "cz": -238.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 222.81,
+      "height": 2.25,
+      "aabb": [
+        -293.86,
+        -291.84,
+        -240.1,
+        -235.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_23",
+      "kind": "noise_wall",
+      "cx": -291.35,
+      "cz": -234.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 222.74,
+      "height": 2.25,
+      "aabb": [
+        -292.36,
+        -290.34,
+        -236.1,
+        -231.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_26",
+      "kind": "noise_wall",
+      "cx": -287.1,
+      "cz": -222.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 222.53,
+      "height": 2.25,
+      "aabb": [
+        -288.11,
+        -286.09,
+        -224.1,
+        -219.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_27",
+      "kind": "noise_wall",
+      "cx": -285.73,
+      "cz": -218.0,
+      "length": 4.19,
+      "width": 0.55,
+      "yawDeg": 72.65,
+      "baseY": 222.45,
+      "height": 2.25,
+      "aabb": [
+        -286.62,
+        -284.84,
+        -220.08,
+        -215.92
+      ]
+    },
+    {
+      "id": "sds_noise_wall_28",
+      "kind": "noise_wall",
+      "cx": -284.35,
+      "cz": -214.0,
+      "length": 4.27,
+      "width": 0.55,
+      "yawDeg": 69.44,
+      "baseY": 222.38,
+      "height": 2.25,
+      "aabb": [
+        -285.36,
+        -283.34,
+        -216.1,
+        -211.9
+      ]
+    },
+    {
+      "id": "sds_noise_wall_29",
+      "kind": "noise_wall",
+      "cx": -283.23,
+      "cz": -210.0,
+      "length": 4.07,
+      "width": 0.55,
+      "yawDeg": 79.38,
+      "baseY": 222.32,
+      "height": 2.25,
+      "aabb": [
+        -283.88,
+        -282.58,
+        -212.05,
+        -207.95
+      ]
+    },
+    {
+      "id": "sds_noise_wall_30",
+      "kind": "noise_wall",
+      "cx": -282.48,
+      "cz": -206.0,
+      "length": 4.07,
+      "width": 0.55,
+      "yawDeg": 79.38,
+      "baseY": 222.26,
+      "height": 2.25,
+      "aabb": [
+        -283.13,
+        -281.83,
+        -208.05,
+        -203.95
+      ]
+    },
+    {
+      "id": "sds_noise_wall_31",
+      "kind": "noise_wall",
+      "cx": -281.6,
+      "cz": -202.0,
+      "length": 4.12,
+      "width": 0.55,
+      "yawDeg": 75.96,
+      "baseY": 222.19,
+      "height": 2.25,
+      "aabb": [
+        -282.37,
+        -280.83,
+        -204.07,
+        -199.93
+      ]
+    },
+    {
+      "id": "sds_noise_wall_32",
+      "kind": "noise_wall",
+      "cx": -280.73,
+      "cz": -198.0,
+      "length": 4.07,
+      "width": 0.55,
+      "yawDeg": 79.38,
+      "baseY": 222.14,
+      "height": 2.25,
+      "aabb": [
+        -281.38,
+        -280.08,
+        -200.05,
+        -195.95
+      ]
+    },
+    {
+      "id": "sds_noise_wall_33",
+      "kind": "noise_wall",
+      "cx": -279.98,
+      "cz": -194.0,
+      "length": 4.07,
+      "width": 0.55,
+      "yawDeg": 79.38,
+      "baseY": 222.1,
+      "height": 2.25,
+      "aabb": [
+        -280.63,
+        -279.33,
+        -196.05,
+        -191.95
+      ]
+    },
+    {
+      "id": "sds_noise_wall_34",
+      "kind": "noise_wall",
+      "cx": -279.1,
+      "cz": -190.0,
+      "length": 4.12,
+      "width": 0.55,
+      "yawDeg": 75.96,
+      "baseY": 222.04,
+      "height": 2.25,
+      "aabb": [
+        -279.87,
+        -278.33,
+        -192.07,
+        -187.93
+      ]
+    },
+    {
+      "id": "sds_noise_wall_35",
+      "kind": "noise_wall",
+      "cx": -278.1,
+      "cz": -186.0,
+      "length": 4.12,
+      "width": 0.55,
+      "yawDeg": 75.96,
+      "baseY": 222.0,
+      "height": 2.25,
+      "aabb": [
+        -278.87,
+        -277.33,
+        -188.07,
+        -183.93
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "before_glb_tris": 53679,
+  "after_glb_tris": 60949,
+  "delta_tris": 7270,
+  "after_glb_bytes": 5886176,
+  "interior_v300_total_tris": 18412,
+  "cabin_merged_tris": 14026,
+  "door_cards_tris": {
+    "FL": 1312,
+    "FR": 958,
+    "RL": 958,
+    "RR": 958
+  },
+  "interior_mirror_housing_tris": 180,
+  "interior_mirror_glass_tris": 20,
+  "separate_mirror_nodes_verified": true
+}

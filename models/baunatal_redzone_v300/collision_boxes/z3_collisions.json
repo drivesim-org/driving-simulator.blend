@@ -1,0 +1,1452 @@
+{
+  "zone": "Z3",
+  "zone_id": "bz_fea_central_corridor",
+  "count": 85,
+  "boxes": [
+    {
+      "id": "z3_modern_anth_0",
+      "kind": "building",
+      "cx": 275.64,
+      "cz": -287.19,
+      "length": 12.99,
+      "width": 11.38,
+      "yawDeg": 0.25,
+      "baseY": 215.26,
+      "height": 4.78,
+      "aabb": [
+        269.12,
+        282.16,
+        -292.91,
+        -281.47
+      ]
+    },
+    {
+      "id": "z3_modern_anth_1",
+      "kind": "building",
+      "cx": 283.0,
+      "cz": -242.2,
+      "length": 16.08,
+      "width": 11.36,
+      "yawDeg": 0.25,
+      "baseY": 215.0,
+      "height": 6.55,
+      "aabb": [
+        274.94,
+        291.06,
+        -247.92,
+        -236.48
+      ]
+    },
+    {
+      "id": "z3_18_fea_dormer",
+      "kind": "building",
+      "cx": 211.33,
+      "cz": -295.66,
+      "length": 14.95,
+      "width": 10.74,
+      "yawDeg": 0.25,
+      "baseY": 216.09,
+      "height": 7.65,
+      "aabb": [
+        203.83,
+        218.83,
+        -301.06,
+        -290.26
+      ]
+    },
+    {
+      "id": "z3_second_home_w0",
+      "kind": "building",
+      "cx": 167.01,
+      "cz": -383.98,
+      "length": 25.0,
+      "width": 14.5,
+      "yawDeg": 178.25,
+      "baseY": 217.12,
+      "height": 6.05,
+      "aabb": [
+        154.29,
+        179.73,
+        -391.61,
+        -376.35
+      ]
+    },
+    {
+      "id": "z3_second_home_w1",
+      "kind": "building",
+      "cx": 166.08,
+      "cz": -356.94,
+      "length": 33.5,
+      "width": 8.5,
+      "yawDeg": 178.25,
+      "baseY": 217.73,
+      "height": 6.05,
+      "aabb": [
+        149.21,
+        182.95,
+        -361.7,
+        -352.18
+      ]
+    },
+    {
+      "id": "z3_second_home_w2",
+      "kind": "building",
+      "cx": 178.96,
+      "cz": -369.34,
+      "length": 15.5,
+      "width": 8.0,
+      "yawDeg": 88.25,
+      "baseY": 217.44,
+      "height": 6.05,
+      "aabb": [
+        174.73,
+        183.19,
+        -377.21,
+        -361.47
+      ]
+    },
+    {
+      "id": "z3_second_home_w3",
+      "kind": "building",
+      "cx": 153.32,
+      "cz": -365.3,
+      "length": 9.0,
+      "width": 8.5,
+      "yawDeg": 88.25,
+      "baseY": 217.92,
+      "height": 6.05,
+      "aabb": [
+        148.93,
+        157.71,
+        -369.93,
+        -360.67
+      ]
+    },
+    {
+      "id": "z3_modern_anth_4",
+      "kind": "building",
+      "cx": 282.78,
+      "cz": -272.18,
+      "length": 15.35,
+      "width": 11.36,
+      "yawDeg": 0.25,
+      "baseY": 215.13,
+      "height": 6.55,
+      "aabb": [
+        275.08,
+        290.48,
+        -277.89,
+        -266.47
+      ]
+    },
+    {
+      "id": "z3_kita_w0",
+      "kind": "building",
+      "cx": 214.48,
+      "cz": -386.8,
+      "length": 28.5,
+      "width": 17.5,
+      "yawDeg": 172.75,
+      "baseY": 217.74,
+      "height": 6.2,
+      "aabb": [
+        199.24,
+        229.72,
+        -397.28,
+        -376.32
+      ]
+    },
+    {
+      "id": "z3_kita_w1",
+      "kind": "building",
+      "cx": 204.57,
+      "cz": -365.63,
+      "length": 22.0,
+      "width": 18.5,
+      "yawDeg": 82.75,
+      "baseY": 217.75,
+      "height": 6.2,
+      "aabb": [
+        194.01,
+        215.13,
+        -377.71,
+        -353.55
+      ]
+    },
+    {
+      "id": "z3_kita_w2",
+      "kind": "building",
+      "cx": 220.7,
+      "cz": -403.22,
+      "length": 14.0,
+      "width": 13.5,
+      "yawDeg": 172.75,
+      "baseY": 217.73,
+      "height": 6.2,
+      "aabb": [
+        212.9,
+        228.5,
+        -410.8,
+        -395.64
+      ]
+    },
+    {
+      "id": "z3_kita_w3",
+      "kind": "building",
+      "cx": 215.78,
+      "cz": -372.6,
+      "length": 11.0,
+      "width": 5.5,
+      "yawDeg": 82.75,
+      "baseY": 217.69,
+      "height": 6.2,
+      "aabb": [
+        212.36,
+        219.2,
+        -378.4,
+        -366.8
+      ]
+    },
+    {
+      "id": "z3_kita_oct_tower",
+      "kind": "building",
+      "cx": 197.6,
+      "cz": -356.8,
+      "length": 8.5,
+      "width": 8.5,
+      "yawDeg": 0.0,
+      "baseY": 217.81,
+      "height": 9.05,
+      "aabb": [
+        193.35,
+        201.85,
+        -361.05,
+        -352.55
+      ]
+    },
+    {
+      "id": "z3_20_fea_house",
+      "kind": "building",
+      "cx": 187.55,
+      "cz": -300.12,
+      "length": 13.1,
+      "width": 13.23,
+      "yawDeg": 0.25,
+      "baseY": 216.78,
+      "height": 7.85,
+      "aabb": [
+        180.97,
+        194.13,
+        -306.76,
+        -293.48
+      ]
+    },
+    {
+      "id": "z3_20_fea_shed",
+      "kind": "shed",
+      "cx": 174.5,
+      "cz": -301.2,
+      "length": 3.2,
+      "width": 2.5,
+      "yawDeg": 0.25,
+      "baseY": 217.67,
+      "height": 2.85,
+      "aabb": [
+        172.89,
+        176.11,
+        -302.46,
+        -299.94
+      ]
+    },
+    {
+      "id": "z3_9_fea_main",
+      "kind": "building",
+      "cx": 320.2,
+      "cz": -292.2,
+      "length": 14.4,
+      "width": 11.6,
+      "yawDeg": 0.25,
+      "baseY": 214.73,
+      "height": 8.62,
+      "aabb": [
+        312.97,
+        327.43,
+        -298.03,
+        -286.37
+      ]
+    },
+    {
+      "id": "z3_9_fea_sw",
+      "kind": "building",
+      "cx": 303.6,
+      "cz": -283.2,
+      "length": 6.0,
+      "width": 12.4,
+      "yawDeg": 0.25,
+      "baseY": 214.73,
+      "height": 6.94,
+      "aabb": [
+        300.57,
+        306.63,
+        -289.41,
+        -276.99
+      ]
+    },
+    {
+      "id": "z3_kieferortho_w0",
+      "kind": "building",
+      "cx": 363.81,
+      "cz": -283.77,
+      "length": 27.5,
+      "width": 5.5,
+      "yawDeg": 0.25,
+      "baseY": 214.22,
+      "height": 8.46,
+      "aabb": [
+        350.05,
+        377.57,
+        -286.58,
+        -280.96
+      ]
+    },
+    {
+      "id": "z3_kieferortho_w1",
+      "kind": "building",
+      "cx": 374.25,
+      "cz": -270.22,
+      "length": 21.5,
+      "width": 5.5,
+      "yawDeg": 90.25,
+      "baseY": 214.04,
+      "height": 8.46,
+      "aabb": [
+        371.45,
+        377.05,
+        -280.98,
+        -259.46
+      ]
+    },
+    {
+      "id": "z3_kieferortho_w2",
+      "kind": "building",
+      "cx": 347.27,
+      "cz": -276.59,
+      "length": 15.5,
+      "width": 7.0,
+      "yawDeg": 0.25,
+      "baseY": 214.72,
+      "height": 8.54,
+      "aabb": [
+        339.5,
+        355.04,
+        -280.12,
+        -273.06
+      ]
+    },
+    {
+      "id": "z3_kieferortho_w3",
+      "kind": "building",
+      "cx": 366.94,
+      "cz": -256.76,
+      "length": 15.5,
+      "width": 7.0,
+      "yawDeg": 90.25,
+      "baseY": 213.99,
+      "height": 8.54,
+      "aabb": [
+        363.41,
+        370.47,
+        -264.53,
+        -248.99
+      ]
+    },
+    {
+      "id": "z3_kieferortho_w4",
+      "kind": "building",
+      "cx": 373.91,
+      "cz": -250.23,
+      "length": 7.5,
+      "width": 7.0,
+      "yawDeg": 90.25,
+      "baseY": 213.92,
+      "height": 8.54,
+      "aabb": [
+        370.39,
+        377.43,
+        -254.0,
+        -246.46
+      ]
+    },
+    {
+      "id": "z3_kita_shed",
+      "kind": "shed",
+      "cx": 194.53,
+      "cz": -402.64,
+      "length": 6.89,
+      "width": 6.04,
+      "yawDeg": 86.25,
+      "baseY": 217.59,
+      "height": 3.95,
+      "aabb": [
+        191.29,
+        197.77,
+        -406.28,
+        -399.0
+      ]
+    },
+    {
+      "id": "z3_modern_anth_10",
+      "kind": "building",
+      "cx": 280.73,
+      "cz": -257.19,
+      "length": 15.33,
+      "width": 11.34,
+      "yawDeg": 0.25,
+      "baseY": 215.05,
+      "height": 6.55,
+      "aabb": [
+        273.04,
+        288.42,
+        -262.89,
+        -251.49
+      ]
+    },
+    {
+      "id": "z3_tennis_court",
+      "kind": "court",
+      "cx": 409.5,
+      "cz": -264.5,
+      "length": 18.0,
+      "width": 36.0,
+      "yawDeg": 0.0,
+      "baseY": 214.3,
+      "height": 3.2,
+      "aabb": [
+        400.5,
+        418.5,
+        -282.5,
+        -246.5
+      ]
+    },
+    {
+      "id": "z3_garage_0",
+      "kind": "garage",
+      "cx": 238.06,
+      "cz": -273.04,
+      "length": 5.78,
+      "width": 4.39,
+      "yawDeg": 90.25,
+      "baseY": 216.24,
+      "height": 3.1,
+      "aabb": [
+        235.85,
+        240.27,
+        -275.94,
+        -270.14
+      ]
+    },
+    {
+      "id": "z3_res_1_w0",
+      "kind": "building",
+      "cx": 285.1,
+      "cz": -215.52,
+      "length": 11.88,
+      "width": 8.27,
+      "yawDeg": 90.25,
+      "baseY": 214.85,
+      "height": 6.47,
+      "aabb": [
+        280.94,
+        289.26,
+        -221.48,
+        -209.56
+      ]
+    },
+    {
+      "id": "z3_res_2_w0",
+      "kind": "building",
+      "cx": 281.45,
+      "cz": -227.89,
+      "length": 15.58,
+      "width": 11.34,
+      "yawDeg": 0.25,
+      "baseY": 214.95,
+      "height": 9.75,
+      "aabb": [
+        273.64,
+        289.26,
+        -233.59,
+        -222.19
+      ]
+    },
+    {
+      "id": "z3_garage_3",
+      "kind": "garage",
+      "cx": 325.62,
+      "cz": -256.77,
+      "length": 7.01,
+      "width": 4.09,
+      "yawDeg": 90.75,
+      "baseY": 214.6,
+      "height": 3.1,
+      "aabb": [
+        323.53,
+        327.71,
+        -260.3,
+        -253.24
+      ]
+    },
+    {
+      "id": "z3_res_4_w0",
+      "kind": "building",
+      "cx": 336.24,
+      "cz": -219.0,
+      "length": 14.0,
+      "width": 10.5,
+      "yawDeg": 0.25,
+      "baseY": 214.41,
+      "height": 9.75,
+      "aabb": [
+        329.22,
+        343.26,
+        -224.28,
+        -213.72
+      ]
+    },
+    {
+      "id": "z3_res_4_w1",
+      "kind": "building",
+      "cx": 346.25,
+      "cz": -222.71,
+      "length": 6.0,
+      "width": 6.0,
+      "yawDeg": 0.25,
+      "baseY": 214.33,
+      "height": 8.35,
+      "aabb": [
+        343.24,
+        349.26,
+        -225.72,
+        -219.7
+      ]
+    },
+    {
+      "id": "z3_res_5_w0",
+      "kind": "building",
+      "cx": 247.56,
+      "cz": -214.45,
+      "length": 14.62,
+      "width": 14.48,
+      "yawDeg": 0.25,
+      "baseY": 216.35,
+      "height": 7.23,
+      "aabb": [
+        240.22,
+        254.9,
+        -221.72,
+        -207.18
+      ]
+    },
+    {
+      "id": "z3_res_6_w0",
+      "kind": "building",
+      "cx": 246.21,
+      "cz": -189.86,
+      "length": 17.95,
+      "width": 17.53,
+      "yawDeg": 0.25,
+      "baseY": 216.04,
+      "height": 9.75,
+      "aabb": [
+        237.2,
+        255.22,
+        -198.66,
+        -181.06
+      ]
+    },
+    {
+      "id": "z3_res_7_w0",
+      "kind": "building",
+      "cx": 311.0,
+      "cz": -181.46,
+      "length": 23.07,
+      "width": 12.91,
+      "yawDeg": 90.25,
+      "baseY": 214.3,
+      "height": 9.75,
+      "aabb": [
+        304.49,
+        317.51,
+        -193.02,
+        -169.9
+      ]
+    },
+    {
+      "id": "z3_garage_8",
+      "kind": "garage",
+      "cx": 195.49,
+      "cz": -286.28,
+      "length": 6.48,
+      "width": 6.01,
+      "yawDeg": 0.25,
+      "baseY": 216.74,
+      "height": 3.1,
+      "aabb": [
+        192.24,
+        198.74,
+        -289.3,
+        -283.26
+      ]
+    },
+    {
+      "id": "z3_res_9_w0",
+      "kind": "building",
+      "cx": 372.05,
+      "cz": -216.89,
+      "length": 22.5,
+      "width": 11.5,
+      "yawDeg": 90.25,
+      "baseY": 213.62,
+      "height": 9.75,
+      "aabb": [
+        366.25,
+        377.85,
+        -228.16,
+        -205.62
+      ]
+    },
+    {
+      "id": "z3_res_9_w1",
+      "kind": "building",
+      "cx": 368.48,
+      "cz": -200.91,
+      "length": 11.5,
+      "width": 9.5,
+      "yawDeg": 0.25,
+      "baseY": 213.6,
+      "height": 9.42,
+      "aabb": [
+        362.71,
+        374.25,
+        -205.69,
+        -196.13
+      ]
+    },
+    {
+      "id": "z3_res_9_w2",
+      "kind": "building",
+      "cx": 379.82,
+      "cz": -221.61,
+      "length": 7.0,
+      "width": 4.0,
+      "yawDeg": 90.25,
+      "baseY": 213.59,
+      "height": 5.83,
+      "aabb": [
+        377.8,
+        381.84,
+        -225.12,
+        -218.1
+      ]
+    },
+    {
+      "id": "z3_res_10_w0",
+      "kind": "building",
+      "cx": 251.29,
+      "cz": -239.31,
+      "length": 14.0,
+      "width": 13.37,
+      "yawDeg": 0.25,
+      "baseY": 216.5,
+      "height": 7.23,
+      "aabb": [
+        244.26,
+        258.32,
+        -246.03,
+        -232.59
+      ]
+    },
+    {
+      "id": "z3_res_11_w0",
+      "kind": "building",
+      "cx": 282.49,
+      "cz": -203.15,
+      "length": 13.26,
+      "width": 9.64,
+      "yawDeg": 0.25,
+      "baseY": 214.8,
+      "height": 9.47,
+      "aabb": [
+        275.84,
+        289.14,
+        -208.0,
+        -198.3
+      ]
+    },
+    {
+      "id": "z3_res_12_w0",
+      "kind": "building",
+      "cx": 200.18,
+      "cz": -201.93,
+      "length": 16.32,
+      "width": 12.28,
+      "yawDeg": 90.25,
+      "baseY": 216.69,
+      "height": 9.75,
+      "aabb": [
+        194.0,
+        206.36,
+        -210.12,
+        -193.74
+      ]
+    },
+    {
+      "id": "z3_res_13_w0",
+      "kind": "building",
+      "cx": 342.2,
+      "cz": -192.25,
+      "length": 13.13,
+      "width": 12.86,
+      "yawDeg": 90.25,
+      "baseY": 214.22,
+      "height": 9.75,
+      "aabb": [
+        335.74,
+        348.66,
+        -198.84,
+        -185.66
+      ]
+    },
+    {
+      "id": "z3_res_14_w0",
+      "kind": "building",
+      "cx": 311.47,
+      "cz": -213.26,
+      "length": 15.22,
+      "width": 13.61,
+      "yawDeg": 90.25,
+      "baseY": 214.83,
+      "height": 9.75,
+      "aabb": [
+        304.63,
+        318.31,
+        -220.9,
+        -205.62
+      ]
+    },
+    {
+      "id": "z3_res_15_w0",
+      "kind": "building",
+      "cx": 453.26,
+      "cz": -199.85,
+      "length": 10.82,
+      "width": 8.55,
+      "yawDeg": 178.75,
+      "baseY": 212.14,
+      "height": 9.09,
+      "aabb": [
+        447.76,
+        458.76,
+        -204.24,
+        -195.46
+      ]
+    },
+    {
+      "id": "z3_res_16_w0",
+      "kind": "building",
+      "cx": 212.04,
+      "cz": -237.29,
+      "length": 16.0,
+      "width": 10.5,
+      "yawDeg": 0.25,
+      "baseY": 216.56,
+      "height": 9.75,
+      "aabb": [
+        204.02,
+        220.06,
+        -242.57,
+        -232.01
+      ]
+    },
+    {
+      "id": "z3_res_16_w1",
+      "kind": "building",
+      "cx": 215.84,
+      "cz": -249.27,
+      "length": 10.5,
+      "width": 8.5,
+      "yawDeg": 90.25,
+      "baseY": 216.48,
+      "height": 6.55,
+      "aabb": [
+        211.57,
+        220.11,
+        -254.54,
+        -244.0
+      ]
+    },
+    {
+      "id": "z3_res_17_w0",
+      "kind": "building",
+      "cx": 186.22,
+      "cz": -267.03,
+      "length": 16.0,
+      "width": 9.5,
+      "yawDeg": 0.25,
+      "baseY": 216.89,
+      "height": 9.42,
+      "aabb": [
+        178.2,
+        194.24,
+        -271.81,
+        -262.25
+      ]
+    },
+    {
+      "id": "z3_res_17_w1",
+      "kind": "building",
+      "cx": 182.8,
+      "cz": -284.54,
+      "length": 13.0,
+      "width": 10.5,
+      "yawDeg": 0.25,
+      "baseY": 216.9,
+      "height": 9.75,
+      "aabb": [
+        176.28,
+        189.32,
+        -289.82,
+        -279.26
+      ]
+    },
+    {
+      "id": "z3_res_17_w2",
+      "kind": "building",
+      "cx": 177.01,
+      "cz": -276.07,
+      "length": 9.5,
+      "width": 6.5,
+      "yawDeg": 0.25,
+      "baseY": 216.95,
+      "height": 5.86,
+      "aabb": [
+        172.25,
+        181.77,
+        -279.34,
+        -272.8
+      ]
+    },
+    {
+      "id": "z3_res_18_w0",
+      "kind": "building",
+      "cx": 435.02,
+      "cz": -197.0,
+      "length": 6.52,
+      "width": 6.52,
+      "yawDeg": 165.75,
+      "baseY": 213.03,
+      "height": 5.86,
+      "aabb": [
+        431.06,
+        438.98,
+        -200.96,
+        -193.04
+      ]
+    },
+    {
+      "id": "z3_res_19_w0",
+      "kind": "building",
+      "cx": 311.36,
+      "cz": -251.2,
+      "length": 19.57,
+      "width": 17.03,
+      "yawDeg": 90.25,
+      "baseY": 214.65,
+      "height": 9.75,
+      "aabb": [
+        302.8,
+        319.92,
+        -261.02,
+        -241.38
+      ]
+    },
+    {
+      "id": "z3_res_20_w0",
+      "kind": "building",
+      "cx": 254.36,
+      "cz": -288.12,
+      "length": 17.34,
+      "width": 13.92,
+      "yawDeg": 0.25,
+      "baseY": 215.9,
+      "height": 9.75,
+      "aabb": [
+        245.66,
+        263.06,
+        -295.12,
+        -281.12
+      ]
+    },
+    {
+      "id": "z3_garage_21",
+      "kind": "garage",
+      "cx": 257.88,
+      "cz": -248.55,
+      "length": 6.0,
+      "width": 5.99,
+      "yawDeg": 90.25,
+      "baseY": 216.54,
+      "height": 3.1,
+      "aabb": [
+        254.87,
+        260.89,
+        -251.56,
+        -245.54
+      ]
+    },
+    {
+      "id": "z3_garage_22",
+      "kind": "garage",
+      "cx": 235.56,
+      "cz": -212.89,
+      "length": 5.73,
+      "width": 2.98,
+      "yawDeg": 90.25,
+      "baseY": 216.66,
+      "height": 3.1,
+      "aabb": [
+        234.06,
+        237.06,
+        -215.76,
+        -210.02
+      ]
+    },
+    {
+      "id": "z3_res_23_w0",
+      "kind": "building",
+      "cx": 183.91,
+      "cz": -235.01,
+      "length": 13.8,
+      "width": 13.8,
+      "yawDeg": 0.25,
+      "baseY": 216.98,
+      "height": 9.75,
+      "aabb": [
+        176.98,
+        190.84,
+        -241.94,
+        -228.08
+      ]
+    },
+    {
+      "id": "z3_res_24_w0",
+      "kind": "building",
+      "cx": 213.35,
+      "cz": -264.78,
+      "length": 13.18,
+      "width": 8.5,
+      "yawDeg": 0.25,
+      "baseY": 216.49,
+      "height": 9.07,
+      "aabb": [
+        206.74,
+        219.96,
+        -269.06,
+        -260.5
+      ]
+    },
+    {
+      "id": "z3_res_25_w0",
+      "kind": "building",
+      "cx": 281.69,
+      "cz": -188.49,
+      "length": 14.76,
+      "width": 12.16,
+      "yawDeg": 0.25,
+      "baseY": 214.74,
+      "height": 9.75,
+      "aabb": [
+        274.28,
+        289.1,
+        -194.6,
+        -182.38
+      ]
+    },
+    {
+      "id": "z3_res_26_w0",
+      "kind": "building",
+      "cx": 217.01,
+      "cz": -283.39,
+      "length": 7.73,
+      "width": 6.06,
+      "yawDeg": 90.25,
+      "baseY": 216.31,
+      "height": 8.35,
+      "aabb": [
+        213.96,
+        220.06,
+        -287.27,
+        -279.51
+      ]
+    },
+    {
+      "id": "z3_garage_27",
+      "kind": "garage",
+      "cx": 244.22,
+      "cz": -274.43,
+      "length": 6.61,
+      "width": 3.59,
+      "yawDeg": 0.75,
+      "baseY": 216.26,
+      "height": 3.1,
+      "aabb": [
+        240.89,
+        247.55,
+        -276.27,
+        -272.59
+      ]
+    },
+    {
+      "id": "z3_res_28_w0",
+      "kind": "building",
+      "cx": 250.91,
+      "cz": -264.15,
+      "length": 17.0,
+      "width": 13.5,
+      "yawDeg": 0.25,
+      "baseY": 216.38,
+      "height": 7.23,
+      "aabb": [
+        242.38,
+        259.44,
+        -270.94,
+        -257.36
+      ]
+    },
+    {
+      "id": "z3_garage_29",
+      "kind": "garage",
+      "cx": 195.83,
+      "cz": -240.02,
+      "length": 6.01,
+      "width": 6.0,
+      "yawDeg": 90.25,
+      "baseY": 217.11,
+      "height": 3.1,
+      "aabb": [
+        192.82,
+        198.84,
+        -243.04,
+        -237.0
+      ]
+    },
+    {
+      "id": "z3_aldi_baunatal",
+      "kind": "building",
+      "cx": 687.75,
+      "cz": -235.25,
+      "length": 32.5,
+      "width": 58.5,
+      "yawDeg": 0.0,
+      "baseY": 210.38,
+      "height": 6.4,
+      "aabb": [
+        671.5,
+        704.0,
+        -264.5,
+        -206.0
+      ]
+    },
+    {
+      "id": "z3_polizei_west_0",
+      "kind": "building",
+      "cx": 658.4,
+      "cz": -381.0,
+      "length": 25.2,
+      "width": 16.5,
+      "yawDeg": 0.0,
+      "baseY": 210.48,
+      "height": 11.01,
+      "aabb": [
+        645.8,
+        671.0,
+        -389.25,
+        -372.75
+      ]
+    },
+    {
+      "id": "z3_polizei_west_1",
+      "kind": "building",
+      "cx": 661.5,
+      "cz": -365.0,
+      "length": 14.8,
+      "width": 16.0,
+      "yawDeg": 0.0,
+      "baseY": 210.48,
+      "height": 11.01,
+      "aabb": [
+        654.1,
+        668.9,
+        -373.0,
+        -357.0
+      ]
+    },
+    {
+      "id": "z3_polizei_east",
+      "kind": "building",
+      "cx": 685.1,
+      "cz": -379.4,
+      "length": 28.4,
+      "width": 14.8,
+      "yawDeg": 0.0,
+      "baseY": 210.48,
+      "height": 8.09,
+      "aabb": [
+        670.9,
+        699.3,
+        -386.8,
+        -372.0
+      ]
+    },
+    {
+      "id": "z3_musikschule_white_cube",
+      "kind": "building",
+      "cx": 567.5,
+      "cz": -351.8,
+      "length": 6.6,
+      "width": 9.4,
+      "yawDeg": 0.0,
+      "baseY": 213.04,
+      "height": 9.24,
+      "aabb": [
+        564.2,
+        570.8,
+        -356.5,
+        -347.1
+      ]
+    },
+    {
+      "id": "z3_musikschule_main",
+      "kind": "building",
+      "cx": 601.3,
+      "cz": -351.8,
+      "length": 61.4,
+      "width": 9.4,
+      "yawDeg": 0.0,
+      "baseY": 213.04,
+      "height": 9.16,
+      "aabb": [
+        570.6,
+        632.0,
+        -356.5,
+        -347.1
+      ]
+    },
+    {
+      "id": "z3_musikschule_ne_hall",
+      "kind": "building",
+      "cx": 623.1,
+      "cz": -362.3,
+      "length": 17.8,
+      "width": 12.2,
+      "yawDeg": 0.0,
+      "baseY": 213.04,
+      "height": 12.08,
+      "aabb": [
+        614.2,
+        632.0,
+        -368.4,
+        -356.2
+      ]
+    },
+    {
+      "id": "z3_east_aux_3",
+      "kind": "building",
+      "cx": 501.34,
+      "cz": -272.28,
+      "length": 5.86,
+      "width": 3.78,
+      "yawDeg": 0.25,
+      "baseY": 212.96,
+      "height": 5.42,
+      "aabb": [
+        498.4,
+        504.28,
+        -274.18,
+        -270.38
+      ]
+    },
+    {
+      "id": "z3_eam_north_wing",
+      "kind": "building",
+      "cx": 618.0,
+      "cz": -295.35,
+      "length": 80.0,
+      "width": 19.7,
+      "yawDeg": 0.0,
+      "baseY": 211.49,
+      "height": 6.44,
+      "aabb": [
+        578.0,
+        658.0,
+        -305.2,
+        -285.5
+      ]
+    },
+    {
+      "id": "z3_eam_west_wing",
+      "kind": "building",
+      "cx": 572.35,
+      "cz": -260.0,
+      "length": 24.3,
+      "width": 67.0,
+      "yawDeg": 0.0,
+      "baseY": 211.49,
+      "height": 6.44,
+      "aabb": [
+        560.2,
+        584.5,
+        -293.5,
+        -226.5
+      ]
+    },
+    {
+      "id": "z3_footpath_bollard",
+      "kind": "bollard",
+      "cx": 295.85,
+      "cz": -298.1,
+      "length": 0.2,
+      "width": 0.2,
+      "yawDeg": 0.0,
+      "baseY": 215.1,
+      "height": 1.03,
+      "aabb": [
+        295.75,
+        295.95,
+        -298.2,
+        -298.0
+      ]
+    },
+    {
+      "id": "z3_hedge_266",
+      "kind": "hedge",
+      "cx": 279.0,
+      "cz": -303.22,
+      "length": 26.0,
+      "width": 0.9,
+      "yawDeg": 0.0,
+      "baseY": 215.06,
+      "height": 1.25,
+      "aabb": [
+        266.0,
+        292.0,
+        -303.67,
+        -302.77
+      ]
+    },
+    {
+      "id": "z3_hedge_299",
+      "kind": "hedge",
+      "cx": 317.5,
+      "cz": -297.97,
+      "length": 37.0,
+      "width": 0.9,
+      "yawDeg": 0.0,
+      "baseY": 214.62,
+      "height": 1.25,
+      "aabb": [
+        299.0,
+        336.0,
+        -298.42,
+        -297.52
+      ]
+    },
+    {
+      "id": "z3_hedge_344",
+      "kind": "hedge",
+      "cx": 365.0,
+      "cz": -295.22,
+      "length": 42.0,
+      "width": 0.9,
+      "yawDeg": 0.0,
+      "baseY": 214.16,
+      "height": 1.25,
+      "aabb": [
+        344.0,
+        386.0,
+        -295.67,
+        -294.77
+      ]
+    },
+    {
+      "id": "z3_bus_shelter_north",
+      "kind": "shelter",
+      "cx": 209.5,
+      "cz": -326.95,
+      "length": 4.4,
+      "width": 1.8,
+      "yawDeg": 9.75,
+      "baseY": 216.09,
+      "height": 2.68,
+      "aabb": [
+        207.18,
+        211.82,
+        -328.21,
+        -325.69
+      ]
+    },
+    {
+      "id": "z3_bus_shelter_south",
+      "kind": "shelter",
+      "cx": 214.0,
+      "cz": -314.05,
+      "length": 4.4,
+      "width": 1.8,
+      "yawDeg": 8.88,
+      "baseY": 216.01,
+      "height": 2.68,
+      "aabb": [
+        211.69,
+        216.31,
+        -315.28,
+        -312.82
+      ]
+    },
+    {
+      "id": "z3_second_home_planter",
+      "kind": "planter",
+      "cx": 194.4,
+      "cz": -327.62,
+      "length": 2.3,
+      "width": 1.2,
+      "yawDeg": 9.0,
+      "baseY": 216.33,
+      "height": 0.72,
+      "aabb": [
+        193.17,
+        195.63,
+        -328.39,
+        -326.85
+      ]
+    },
+    {
+      "id": "z3_pvc_fence_0",
+      "kind": "fence",
+      "cx": 177.8,
+      "cz": -318.75,
+      "length": 23.6,
+      "width": 0.18,
+      "yawDeg": 0.0,
+      "baseY": 216.56,
+      "height": 1.88,
+      "aabb": [
+        166.0,
+        189.6,
+        -318.84,
+        -318.66
+      ]
+    },
+    {
+      "id": "z3_pvc_fence_1",
+      "kind": "fence",
+      "cx": 211.1,
+      "cz": -313.5,
+      "length": 23.0,
+      "width": 0.18,
+      "yawDeg": 0.0,
+      "baseY": 216.03,
+      "height": 1.88,
+      "aabb": [
+        199.6,
+        222.6,
+        -313.59,
+        -313.41
+      ]
+    },
+    {
+      "id": "z3_cplatz_ballstop_fence",
+      "kind": "fence",
+      "cx": 332.0,
+      "cz": -326.43,
+      "length": 160.0,
+      "width": 0.25,
+      "yawDeg": 0.0,
+      "baseY": 215.07,
+      "height": 4.55,
+      "aabb": [
+        252.0,
+        412.0,
+        -326.56,
+        -326.31
+      ]
+    },
+    {
+      "id": "z3_skatepark_boulder_0",
+      "kind": "boulder",
+      "cx": 446.5,
+      "cz": -310.75,
+      "length": 1.12,
+      "width": 1.12,
+      "yawDeg": 0.0,
+      "baseY": 213.95,
+      "height": 0.5,
+      "aabb": [
+        445.94,
+        447.06,
+        -311.31,
+        -310.19
+      ]
+    },
+    {
+      "id": "z3_skatepark_boulder_1",
+      "kind": "boulder",
+      "cx": 452.0,
+      "cz": -310.9,
+      "length": 0.97,
+      "width": 0.97,
+      "yawDeg": 0.0,
+      "baseY": 213.92,
+      "height": 0.43,
+      "aabb": [
+        451.51,
+        452.49,
+        -311.38,
+        -310.41
+      ]
+    },
+    {
+      "id": "z3_skatepark_boulder_2",
+      "kind": "boulder",
+      "cx": 457.5,
+      "cz": -311.35,
+      "length": 1.22,
+      "width": 1.22,
+      "yawDeg": 0.0,
+      "baseY": 213.89,
+      "height": 0.54,
+      "aabb": [
+        456.89,
+        458.11,
+        -311.96,
+        -310.74
+      ]
+    },
+    {
+      "id": "z3_europaplatz_roundabout_island",
+      "kind": "roundabout_island",
+      "cx": 720.39,
+      "cz": -344.92,
+      "length": 15.6,
+      "width": 15.6,
+      "yawDeg": 0.0,
+      "baseY": 211.59,
+      "height": 0.95,
+      "aabb": [
+        712.59,
+        728.19,
+        -352.72,
+        -337.12
+      ]
+    }
+  ]
+}

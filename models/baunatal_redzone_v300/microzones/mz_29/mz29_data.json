@@ -1,0 +1,599 @@
+{
+  "bbox": [
+    1110.0,
+    1255.0,
+    -570.0,
+    -430.0
+  ],
+  "res": 0.25,
+  "center": [
+    1174.2,
+    -499.8
+  ],
+  "existing_masks": [
+    {
+      "id": "baunatal_heinrich_nordhoff_corridor",
+      "minX": 1245.0,
+      "maxX": 1255.0,
+      "minZ": -570.0,
+      "maxZ": -430.0
+    },
+    {
+      "id": "baunatal_altenritter_erlenbach_courtyards",
+      "minX": 1110.0,
+      "maxX": 1120.74,
+      "minZ": -499.68,
+      "maxZ": -483.04
+    },
+    {
+      "id": "baunatal_altenritter_erlenbach_courtyards",
+      "minX": 1120.75,
+      "maxX": 1128.16,
+      "minZ": -489.52,
+      "maxZ": -477.94
+    },
+    {
+      "id": "baunatal_altenritter_erlenbach_courtyards",
+      "minX": 1117.6,
+      "maxX": 1120.75,
+      "minZ": -483.03,
+      "maxZ": -477.94
+    },
+    {
+      "id": "baunatal_altenritter_erlenbach_courtyards",
+      "minX": 1120.75,
+      "maxX": 1122.36,
+      "minZ": -491.8,
+      "maxZ": -489.53
+    },
+    {
+      "id": "uf1_hotel_scirocco_corners",
+      "minX": 1145.7,
+      "maxX": 1162.6,
+      "minZ": -435.92,
+      "maxZ": -430.0
+    },
+    {
+      "id": "uf1_hotel_scirocco_corners",
+      "minX": 1162.66,
+      "maxX": 1172.16,
+      "minZ": -433.14,
+      "maxZ": -430.0
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1212.58,
+      "maxX": 1228.02,
+      "minZ": -524.6,
+      "maxZ": -502.88
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1222.78,
+      "maxX": 1230.1,
+      "minZ": -433.14,
+      "maxZ": -430.0
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1220.24,
+      "maxX": 1244.7,
+      "minZ": -458.22,
+      "maxZ": -443.36
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1208.74,
+      "maxX": 1220.88,
+      "minZ": -437.6,
+      "maxZ": -430.0
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1174.46,
+      "maxX": 1179.04,
+      "minZ": -469.84,
+      "maxZ": -464.04
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1163.2,
+      "maxX": 1197.44,
+      "minZ": -493.24,
+      "maxZ": -469.9
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1230.16,
+      "maxX": 1238.86,
+      "minZ": -431.5,
+      "maxZ": -430.0
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1230.16,
+      "maxX": 1244.78,
+      "minZ": -443.3,
+      "maxZ": -431.56
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1172.22,
+      "maxX": 1190.14,
+      "minZ": -433.76,
+      "maxZ": -430.0
+    },
+    {
+      "id": "bz_z4_nordhoff_scirocco",
+      "minX": 1235.52,
+      "maxX": 1244.78,
+      "minZ": -499.52,
+      "maxZ": -485.44
+    },
+    {
+      "id": "bz_z4_altenritter_altenbauna",
+      "minX": 1121.98,
+      "maxX": 1137.64,
+      "minZ": -570.0,
+      "maxZ": -555.62
+    },
+    {
+      "id": "bz_z4_altenritter_altenbauna",
+      "minX": 1213.26,
+      "maxX": 1233.2,
+      "minZ": -570.0,
+      "maxZ": -554.1
+    },
+    {
+      "id": "bz_z4_altenritter_altenbauna",
+      "minX": 1235.5,
+      "maxX": 1244.78,
+      "minZ": -567.86,
+      "maxZ": -532.3
+    },
+    {
+      "id": "bz_z4_altenritter_altenbauna",
+      "minX": 1161.5,
+      "maxX": 1196.5,
+      "minZ": -495.5,
+      "maxZ": -493.3
+    }
+  ],
+  "addresses": [
+    {
+      "street": "Altenritter Stra\u00dfe",
+      "num": "3",
+      "wx": 1120.0,
+      "wz": -588.0
+    },
+    {
+      "street": "Altenritter Stra\u00dfe",
+      "num": "1",
+      "wx": 1128.0,
+      "wz": -588.0
+    },
+    {
+      "street": "Altenritter Stra\u00dfe",
+      "num": "1b",
+      "wx": 1130.0,
+      "wz": -564.0
+    },
+    {
+      "street": "Altenritter Stra\u00dfe",
+      "num": "1a",
+      "wx": 1158.0,
+      "wz": -568.0
+    },
+    {
+      "street": "Am Erlenbach",
+      "num": "1",
+      "wx": 1090.0,
+      "wz": -589.0
+    },
+    {
+      "street": "Am Erlenbach",
+      "num": "9",
+      "wx": 1086.0,
+      "wz": -513.0
+    },
+    {
+      "street": "Am Erlenbach",
+      "num": "11",
+      "wx": 1115.0,
+      "wz": -490.0
+    },
+    {
+      "street": "Aueweg",
+      "num": "2",
+      "wx": 1274.0,
+      "wz": -518.0
+    },
+    {
+      "street": "Aueweg",
+      "num": "1",
+      "wx": 1253.0,
+      "wz": -550.0
+    },
+    {
+      "street": "Bingeweg",
+      "num": "11",
+      "wx": 1216.0,
+      "wz": -411.0
+    },
+    {
+      "street": "Bingeweg",
+      "num": "7",
+      "wx": 1225.0,
+      "wz": -451.0
+    },
+    {
+      "street": "Bingeweg",
+      "num": "9",
+      "wx": 1214.0,
+      "wz": -431.0
+    },
+    {
+      "street": "Bingeweg",
+      "num": "3",
+      "wx": 1241.0,
+      "wz": -494.0
+    },
+    {
+      "street": "Bingeweg",
+      "num": "5",
+      "wx": 1273.0,
+      "wz": -487.0
+    },
+    {
+      "street": "Bingeweg",
+      "num": "2",
+      "wx": 1220.0,
+      "wz": -516.0
+    },
+    {
+      "street": "Heinrich-Nordhoff-Stra\u00dfe",
+      "num": "7",
+      "wx": 1155.0,
+      "wz": -426.0
+    },
+    {
+      "street": "Heinrich-Nordhoff-Stra\u00dfe",
+      "num": "3",
+      "wx": 1173.0,
+      "wz": -471.0
+    },
+    {
+      "street": "Heinrich-Nordhoff-Stra\u00dfe",
+      "num": "9",
+      "wx": 1152.0,
+      "wz": -401.0
+    },
+    {
+      "street": "Heinrich-Nordhoff-Stra\u00dfe",
+      "num": "1",
+      "wx": 1223.0,
+      "wz": -569.0
+    }
+  ],
+  "buildings": [
+    {
+      "x0": 1104.68,
+      "x1": 1121.76,
+      "z0": -499.08,
+      "z1": -483.64,
+      "y0": 203.36,
+      "y1": 216.05,
+      "cx": 1113.22,
+      "cz": -491.36,
+      "tris": 71,
+      "center_in_mask": true,
+      "covered_by": [
+        "baunatal_altenritter_erlenbach_courtyards"
+      ]
+    },
+    {
+      "x0": 1118.2,
+      "x1": 1127.56,
+      "z0": -488.92,
+      "z1": -478.54,
+      "y0": 203.54,
+      "y1": 207.92,
+      "cx": 1122.88,
+      "cz": -483.73,
+      "tris": 16,
+      "center_in_mask": true,
+      "covered_by": [
+        "baunatal_altenritter_erlenbach_courtyards"
+      ]
+    },
+    {
+      "x0": 1122.48,
+      "x1": 1137.14,
+      "z0": -569.8,
+      "z1": -556.12,
+      "y0": 202.2,
+      "y1": 214.37,
+      "cx": 1129.81,
+      "cz": -562.96,
+      "tris": 56,
+      "center_in_mask": true,
+      "covered_by": [
+        "bz_z4_altenritter_altenbauna"
+      ]
+    },
+    {
+      "x0": 1146.2,
+      "x1": 1162.1,
+      "z0": -435.42,
+      "z1": -412.48,
+      "y0": 203.78,
+      "y1": 217.6,
+      "cx": 1154.15,
+      "cz": -423.95,
+      "tris": 122,
+      "center_in_mask": true,
+      "covered_by": []
+    },
+    {
+      "x0": 1151.9,
+      "x1": 1171.66,
+      "z0": -432.64,
+      "z1": -407.64,
+      "y0": 203.49,
+      "y1": 218.54,
+      "cx": 1161.78,
+      "cz": -420.14,
+      "tris": 26,
+      "center_in_mask": true,
+      "covered_by": []
+    },
+    {
+      "x0": 1163.7,
+      "x1": 1196.94,
+      "z0": -492.74,
+      "z1": -453.32,
+      "y0": 201.95,
+      "y1": 222.34,
+      "cx": 1180.32,
+      "cz": -473.03,
+      "tris": 111,
+      "center_in_mask": true,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1166.52,
+      "x1": 1189.64,
+      "z0": -433.26,
+      "z1": -413.06,
+      "y0": 201.24,
+      "y1": 211.63,
+      "cx": 1178.08,
+      "cz": -423.16,
+      "tris": 105,
+      "center_in_mask": true,
+      "covered_by": []
+    },
+    {
+      "x0": 1174.96,
+      "x1": 1178.54,
+      "z0": -469.34,
+      "z1": -464.54,
+      "y0": 203.33,
+      "y1": 210.15,
+      "cx": 1176.75,
+      "cz": -466.94,
+      "tris": 10,
+      "center_in_mask": true,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1209.24,
+      "x1": 1220.38,
+      "z0": -437.1,
+      "z1": -422.82,
+      "y0": 201.96,
+      "y1": 212.96,
+      "cx": 1214.81,
+      "cz": -429.96,
+      "tris": 22,
+      "center_in_mask": false,
+      "covered_by": []
+    },
+    {
+      "x0": 1213.08,
+      "x1": 1227.52,
+      "z0": -524.1,
+      "z1": -503.38,
+      "y0": 201.69,
+      "y1": 228.18,
+      "cx": 1220.3,
+      "cz": -513.74,
+      "tris": 315,
+      "center_in_mask": true,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1213.76,
+      "x1": 1232.7,
+      "z0": -578.96,
+      "z1": -554.6,
+      "y0": 202.78,
+      "y1": 213.92,
+      "cx": 1223.23,
+      "cz": -566.78,
+      "tris": 30,
+      "center_in_mask": true,
+      "covered_by": [
+        "bz_z4_altenritter_altenbauna"
+      ]
+    },
+    {
+      "x0": 1220.74,
+      "x1": 1235.16,
+      "z0": -457.72,
+      "z1": -445.58,
+      "y0": 201.22,
+      "y1": 213.62,
+      "cx": 1227.95,
+      "cz": -451.65,
+      "tris": 22,
+      "center_in_mask": false,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1223.28,
+      "x1": 1238.36,
+      "z0": -432.64,
+      "z1": -416.44,
+      "y0": 201.86,
+      "y1": 213.19,
+      "cx": 1230.82,
+      "cz": -424.54,
+      "tris": 54,
+      "center_in_mask": false,
+      "covered_by": []
+    },
+    {
+      "x0": 1223.54,
+      "x1": 1226.7,
+      "z0": -448.22,
+      "z1": -446.08,
+      "y0": 201.63,
+      "y1": 209.12,
+      "cx": 1225.12,
+      "cz": -447.15,
+      "tris": 14,
+      "center_in_mask": false,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1229.6,
+      "x1": 1247.42,
+      "z0": -445.18,
+      "z1": -428.84,
+      "y0": 201.43,
+      "y1": 214.19,
+      "cx": 1238.51,
+      "cz": -437.01,
+      "tris": 69,
+      "center_in_mask": false,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1232.52,
+      "x1": 1244.2,
+      "z0": -454.08,
+      "z1": -443.86,
+      "y0": 201.11,
+      "y1": 208.24,
+      "cx": 1238.36,
+      "cz": -448.97,
+      "tris": 22,
+      "center_in_mask": false,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1236.0,
+      "x1": 1249.64,
+      "z0": -567.36,
+      "z1": -532.8,
+      "y0": 202.23,
+      "y1": 213.94,
+      "cx": 1242.82,
+      "cz": -550.08,
+      "tris": 31,
+      "center_in_mask": true,
+      "covered_by": [
+        "bz_z4_altenritter_altenbauna"
+      ]
+    },
+    {
+      "x0": 1236.02,
+      "x1": 1247.72,
+      "z0": -499.02,
+      "z1": -485.94,
+      "y0": 201.58,
+      "y1": 216.49,
+      "cx": 1241.87,
+      "cz": -492.48,
+      "tris": 22,
+      "center_in_mask": false,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1240.66,
+      "x1": 1244.16,
+      "z0": -499.76,
+      "z1": -497.94,
+      "y0": 201.85,
+      "y1": 204.83,
+      "cx": 1242.41,
+      "cz": -498.85,
+      "tris": 10,
+      "center_in_mask": false,
+      "covered_by": [
+        "bz_z4_nordhoff_scirocco"
+      ]
+    },
+    {
+      "x0": 1243.64,
+      "x1": 1264.84,
+      "z0": -520.3,
+      "z1": -505.48,
+      "y0": 200.78,
+      "y1": 211.58,
+      "cx": 1254.24,
+      "cz": -512.89,
+      "tris": 62,
+      "center_in_mask": false,
+      "covered_by": [
+        "baunatal_heinrich_nordhoff_corridor"
+      ]
+    },
+    {
+      "x0": 1246.2,
+      "x1": 1285.56,
+      "z0": -553.38,
+      "z1": -536.16,
+      "y0": 201.47,
+      "y1": 210.99,
+      "cx": 1265.88,
+      "cz": -544.77,
+      "tris": 22,
+      "center_in_mask": false,
+      "covered_by": []
+    },
+    {
+      "x0": 1246.68,
+      "x1": 1251.3,
+      "z0": -477.24,
+      "z1": -471.76,
+      "y0": 201.66,
+      "y1": 206.48,
+      "cx": 1248.99,
+      "cz": -474.5,
+      "tris": 10,
+      "center_in_mask": false,
+      "covered_by": [
+        "baunatal_heinrich_nordhoff_corridor"
+      ]
+    }
+  ],
+  "ground_tri_count": 3168
+}

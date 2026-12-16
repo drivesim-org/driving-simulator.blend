@@ -1,0 +1,266 @@
+{
+  "nordhoff_masks": [
+    {
+      "minX": 1212.58,
+      "maxX": 1228.02,
+      "minZ": -524.6,
+      "maxZ": -502.88
+    },
+    {
+      "minX": 1202.82,
+      "maxX": 1233.64,
+      "minZ": -395.94,
+      "maxZ": -374.84
+    },
+    {
+      "minX": 1212.24,
+      "maxX": 1234.12,
+      "minZ": -371.24,
+      "maxZ": -355.94
+    },
+    {
+      "minX": 1222.78,
+      "maxX": 1230.1,
+      "minZ": -433.14,
+      "maxZ": -425.12
+    },
+    {
+      "minX": 1188.24,
+      "maxX": 1195.1,
+      "minZ": -272.06,
+      "maxZ": -265.06
+    },
+    {
+      "minX": 1132.24,
+      "maxX": 1150.48,
+      "minZ": -267.94,
+      "maxZ": -253.52
+    },
+    {
+      "minX": 1224.04,
+      "maxX": 1233.96,
+      "minZ": -419.98,
+      "maxZ": -412.82
+    },
+    {
+      "minX": 1224.18,
+      "maxX": 1244.78,
+      "minZ": -411.92,
+      "maxZ": -374.86
+    },
+    {
+      "minX": 1083.94,
+      "maxX": 1094.62,
+      "minZ": -254.74,
+      "maxZ": -242.56
+    },
+    {
+      "minX": 1212.14,
+      "maxX": 1219.46,
+      "minZ": -254.1,
+      "maxZ": -247.88
+    },
+    {
+      "minX": 1220.24,
+      "maxX": 1244.7,
+      "minZ": -458.22,
+      "maxZ": -443.36
+    },
+    {
+      "minX": 1109.3,
+      "maxX": 1114.3,
+      "minZ": -248.88,
+      "maxZ": -243.94
+    },
+    {
+      "minX": 1208.74,
+      "maxX": 1220.88,
+      "minZ": -437.6,
+      "maxZ": -422.32
+    },
+    {
+      "minX": 1174.46,
+      "maxX": 1179.04,
+      "minZ": -469.84,
+      "maxZ": -464.04
+    },
+    {
+      "minX": 1213.2,
+      "maxX": 1235.58,
+      "minZ": -278.32,
+      "maxZ": -259.58
+    },
+    {
+      "minX": 1183.32,
+      "maxX": 1195.28,
+      "minZ": -267.92,
+      "maxZ": -254.78
+    },
+    {
+      "minX": 1163.2,
+      "maxX": 1197.44,
+      "minZ": -493.24,
+      "maxZ": -452.82
+    },
+    {
+      "minX": 1224.68,
+      "maxX": 1238.86,
+      "minZ": -431.5,
+      "maxZ": -415.94
+    },
+    {
+      "minX": 1229.1,
+      "maxX": 1244.78,
+      "minZ": -445.68,
+      "maxZ": -428.34
+    },
+    {
+      "minX": 1159.06,
+      "maxX": 1170.92,
+      "minZ": -416.42,
+      "maxZ": -391.14
+    },
+    {
+      "minX": 1166.02,
+      "maxX": 1190.14,
+      "minZ": -433.76,
+      "maxZ": -412.56
+    },
+    {
+      "minX": 1152.82,
+      "maxX": 1174.3,
+      "minZ": -315.78,
+      "maxZ": -297.58
+    },
+    {
+      "minX": 1211.6,
+      "maxX": 1228.96,
+      "minZ": -418.28,
+      "maxZ": -402.72
+    },
+    {
+      "minX": 1135.64,
+      "maxX": 1158.48,
+      "minZ": -307.54,
+      "maxZ": -285.3
+    },
+    {
+      "minX": 1179.76,
+      "maxX": 1190.68,
+      "minZ": -248.92,
+      "maxZ": -239.88
+    },
+    {
+      "minX": 1200.52,
+      "maxX": 1242.9,
+      "minZ": -350.24,
+      "maxZ": -316.3
+    },
+    {
+      "minX": 1132.84,
+      "maxX": 1143.06,
+      "minZ": -273.86,
+      "maxZ": -265.28
+    },
+    {
+      "minX": 1235.52,
+      "maxX": 1244.78,
+      "minZ": -499.52,
+      "maxZ": -485.44
+    },
+    {
+      "minX": 1197.2,
+      "maxX": 1219.66,
+      "minZ": -288.7,
+      "maxZ": -269.92
+    },
+    {
+      "minX": 1176.98,
+      "maxX": 1192.3,
+      "minZ": -260.14,
+      "maxZ": -245.4
+    },
+    {
+      "minX": 1205.02,
+      "maxX": 1213.2,
+      "minZ": -387.54,
+      "maxZ": -381.04
+    },
+    {
+      "minX": 1167.8,
+      "maxX": 1182.84,
+      "minZ": -305.54,
+      "maxZ": -291.06
+    },
+    {
+      "minX": 1013.84,
+      "maxX": 1045.86,
+      "minZ": -436.26,
+      "maxZ": -407.23
+    },
+    {
+      "minX": 1075.34,
+      "maxX": 1098.02,
+      "minZ": -442.32,
+      "maxZ": -408.18
+    }
+  ],
+  "street_clear_trees": [
+    {
+      "minX": 1199.78,
+      "maxX": 1217.78,
+      "minZ": -590.16,
+      "maxZ": -576.16
+    }
+  ],
+  "res_ns": {
+    "id": "bz_z4_nordhoff_scirocco",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_nordhoff_scirocco.glb",
+    "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_nordhoff_scirocco.blend",
+    "size_mib": 1.865,
+    "verts": 32362,
+    "polys": 8108,
+    "materials": 31,
+    "hard_gates": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_nordhoff_scirocco.glb",
+      "errors": [],
+      "size_mib": 1.865,
+      "image_count": 7,
+      "mesh_count": 1,
+      "material_count": 19
+    },
+    "buildings": 34
+  },
+  "res_st": {
+    "id": "bz_z4_streetscape_roundabouts",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
+    "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_streetscape_roundabouts.blend",
+    "size_mib": 1.368,
+    "verts": 22386,
+    "polys": 5924,
+    "materials": 21,
+    "hard_gates": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
+      "errors": [],
+      "size_mib": 1.368,
+      "image_count": 8,
+      "mesh_count": 1,
+      "material_count": 19
+    },
+    "medians": 139,
+    "shelters": 2,
+    "walls": 19,
+    "guardrails": 24,
+    "lamps": 0,
+    "signs": 3,
+    "bollards": 57,
+    "clear_trees": [
+      {
+        "minX": 1199.78,
+        "maxX": 1217.78,
+        "minZ": -590.16,
+        "maxZ": -576.16
+      }
+    ]
+  }
+}

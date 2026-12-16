@@ -1,0 +1,5578 @@
+{
+  "sectors": [
+    {
+      "id": "baunatal_altenbauna_north_corridor",
+      "glb": "baunatal_altenbauna_north_corridor.glb",
+      "title": "Altenbauna North (Birkenallee / Hainbuchenstr. / Baunsberg Tram 5)",
+      "anchor": [
+        1510.0,
+        -1355.0
+      ],
+      "radius": 620.0,
+      "roi": [
+        1280.0,
+        1730.0,
+        -1570.0,
+        -1145.0
+      ],
+      "tiles": [
+        [
+          402,
+          396
+        ],
+        [
+          402,
+          397
+        ],
+        [
+          403,
+          396
+        ],
+        [
+          403,
+          397
+        ]
+      ],
+      "sign_names": [
+        "Birkenallee",
+        "Hainbuchenstr.",
+        "Baunsberg"
+      ],
+      "buildings": [
+        {
+          "cx": 1575.9,
+          "cz": -1321.73,
+          "len": 34.36,
+          "wid": 13.63,
+          "yaw": 1.8311,
+          "fill": 0.942,
+          "ymin": 224.89,
+          "eave_y": 241.84,
+          "ymax": 244.55,
+          "eave_h": 16.95,
+          "ridge_h": 2.71,
+          "w_col": [
+            0,
+            218,
+            212
+          ],
+          "r_col": [
+            8,
+            154,
+            85
+          ],
+          "bbox": [
+            1565.84,
+            1585.0,
+            -1339.24,
+            -1304.04
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1565.0,
+            "maxX": 1585.8,
+            "minZ": -1340.0,
+            "maxZ": -1303.2
+          }
+        },
+        {
+          "cx": 1366.26,
+          "cz": -1388.96,
+          "len": 53.9,
+          "wid": 12.7,
+          "yaw": -1.3435,
+          "fill": 0.917,
+          "ymin": 239.5,
+          "eave_y": 255.32,
+          "ymax": 256.82,
+          "eave_h": 15.82,
+          "ridge_h": 1.5,
+          "w_col": [
+            0,
+            218,
+            211
+          ],
+          "r_col": [
+            8,
+            112,
+            73
+          ],
+          "bbox": [
+            1355.48,
+            1376.92,
+            -1416.48,
+            -1361.7
+          ],
+          "street_side": 1,
+          "road_name": "Birkenallee",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1354.7,
+            "maxX": 1377.7,
+            "minZ": -1417.3,
+            "maxZ": -1360.9
+          }
+        },
+        {
+          "cx": 1424.32,
+          "cz": -1410.32,
+          "len": 56.62,
+          "wid": 11.51,
+          "yaw": 1.8396,
+          "fill": 0.93,
+          "ymin": 237.38,
+          "eave_y": 251.16,
+          "ymax": 251.77,
+          "eave_h": 13.78,
+          "ridge_h": 0.61,
+          "w_col": [
+            0,
+            224,
+            216
+          ],
+          "r_col": [
+            8,
+            87,
+            80
+          ],
+          "bbox": [
+            1411.3,
+            1436.6,
+            -1438.82,
+            -1381.94
+          ],
+          "street_side": -1,
+          "road_name": "Birkenallee",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1410.5,
+            "maxX": 1437.4,
+            "minZ": -1439.6,
+            "maxZ": -1381.1
+          }
+        },
+        {
+          "cx": 1633.0,
+          "cz": -1394.66,
+          "len": 27.9,
+          "wid": 22.42,
+          "yaw": -1.3462,
+          "fill": 0.898,
+          "ymin": 225.05,
+          "eave_y": 244.77,
+          "ymax": 244.77,
+          "eave_h": 19.72,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            230,
+            217
+          ],
+          "r_col": [
+            8,
+            107,
+            58
+          ],
+          "bbox": [
+            1619.8,
+            1644.6,
+            -1410.3,
+            -1379.64
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1619.0,
+            "maxX": 1645.4,
+            "minZ": -1411.1,
+            "maxZ": -1378.8
+          }
+        },
+        {
+          "cx": 1539.15,
+          "cz": -1466.1,
+          "len": 25.02,
+          "wid": 19.15,
+          "yaw": -2.8818,
+          "fill": 0.984,
+          "ymin": 232.47,
+          "eave_y": 248.37,
+          "ymax": 249.58,
+          "eave_h": 15.9,
+          "ridge_h": 1.21,
+          "w_col": [
+            0,
+            221,
+            208
+          ],
+          "r_col": [
+            9,
+            138,
+            138
+          ],
+          "bbox": [
+            1524.6,
+            1553.32,
+            -1477.36,
+            -1453.64
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1523.8,
+            "maxX": 1554.1,
+            "minZ": -1478.2,
+            "maxZ": -1452.8
+          }
+        },
+        {
+          "cx": 1403.17,
+          "cz": -1290.43,
+          "len": 24.98,
+          "wid": 19.18,
+          "yaw": -2.8749,
+          "fill": 0.982,
+          "ymin": 233.46,
+          "eave_y": 249.17,
+          "ymax": 250.65,
+          "eave_h": 15.71,
+          "ridge_h": 1.48,
+          "w_col": [
+            0,
+            209,
+            200
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            1388.6,
+            1417.34,
+            -1301.68,
+            -1277.92
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1387.8,
+            "maxX": 1418.1,
+            "minZ": -1302.5,
+            "maxZ": -1277.1
+          }
+        },
+        {
+          "cx": 1597.19,
+          "cz": -1260.68,
+          "len": 38.84,
+          "wid": 15.94,
+          "yaw": 0.454,
+          "fill": 0.878,
+          "ymin": 222.24,
+          "eave_y": 236.66,
+          "ymax": 237.91,
+          "eave_h": 14.42,
+          "ridge_h": 1.25,
+          "w_col": [
+            0,
+            236,
+            224
+          ],
+          "r_col": [
+            8,
+            107,
+            72
+          ],
+          "bbox": [
+            1577.08,
+            1617.02,
+            -1274.4,
+            -1247.36
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1576.3,
+            "maxX": 1617.8,
+            "minZ": -1275.2,
+            "maxZ": -1246.6
+          }
+        },
+        {
+          "cx": 1551.03,
+          "cz": -1422.05,
+          "len": 35.78,
+          "wid": 11.46,
+          "yaw": 1.8367,
+          "fill": 1.0,
+          "ymin": 230.93,
+          "eave_y": 245.65,
+          "ymax": 248.56,
+          "eave_h": 14.72,
+          "ridge_h": 2.91,
+          "w_col": [
+            0,
+            218,
+            208
+          ],
+          "r_col": [
+            8,
+            112,
+            73
+          ],
+          "bbox": [
+            1540.8,
+            1561.26,
+            -1440.8,
+            -1403.28
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1540.0,
+            "maxX": 1562.1,
+            "minZ": -1441.6,
+            "maxZ": -1402.5
+          }
+        },
+        {
+          "cx": 1449.83,
+          "cz": -1265.07,
+          "len": 35.92,
+          "wid": 13.3,
+          "yaw": 0.2659,
+          "fill": 0.927,
+          "ymin": 229.94,
+          "eave_y": 244.21,
+          "ymax": 245.84,
+          "eave_h": 14.27,
+          "ridge_h": 1.63,
+          "w_col": [
+            5,
+            204,
+            191
+          ],
+          "r_col": [
+            8,
+            112,
+            75
+          ],
+          "bbox": [
+            1431.26,
+            1468.34,
+            -1276.2,
+            -1253.96
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1430.5,
+            "maxX": 1469.1,
+            "minZ": -1277.0,
+            "maxZ": -1253.2
+          }
+        },
+        {
+          "cx": 1520.75,
+          "cz": -1355.87,
+          "len": 35.84,
+          "wid": 13.33,
+          "yaw": -2.878,
+          "fill": 0.937,
+          "ymin": 229.76,
+          "eave_y": 243.96,
+          "ymax": 245.57,
+          "eave_h": 14.2,
+          "ridge_h": 1.61,
+          "w_col": [
+            5,
+            223,
+            219
+          ],
+          "r_col": [
+            8,
+            140,
+            80
+          ],
+          "bbox": [
+            1502.14,
+            1539.32,
+            -1366.92,
+            -1344.78
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1501.3,
+            "maxX": 1540.1,
+            "minZ": -1367.7,
+            "maxZ": -1344.0
+          }
+        },
+        {
+          "cx": 1481.84,
+          "cz": -1337.7,
+          "len": 35.57,
+          "wid": 11.79,
+          "yaw": 1.8418,
+          "fill": 0.989,
+          "ymin": 232.04,
+          "eave_y": 246.97,
+          "ymax": 249.67,
+          "eave_h": 14.93,
+          "ridge_h": 2.7,
+          "w_col": [
+            5,
+            218,
+            211
+          ],
+          "r_col": [
+            9,
+            111,
+            112
+          ],
+          "bbox": [
+            1471.4,
+            1492.28,
+            -1356.32,
+            -1319.0
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1470.6,
+            "maxX": 1493.1,
+            "minZ": -1357.1,
+            "maxZ": -1318.2
+          }
+        },
+        {
+          "cx": 1548.28,
+          "cz": -1288.52,
+          "len": 34.37,
+          "wid": 13.61,
+          "yaw": 1.8134,
+          "fill": 0.941,
+          "ymin": 224.59,
+          "eave_y": 241.39,
+          "ymax": 244.28,
+          "eave_h": 16.8,
+          "ridge_h": 2.89,
+          "w_col": [
+            0,
+            207,
+            202
+          ],
+          "r_col": [
+            8,
+            122,
+            63
+          ],
+          "bbox": [
+            1538.5,
+            1557.18,
+            -1306.0,
+            -1270.86
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1537.7,
+            "maxX": 1558.0,
+            "minZ": -1306.8,
+            "maxZ": -1270.1
+          }
+        },
+        {
+          "cx": 1469.85,
+          "cz": -1382.02,
+          "len": 25.17,
+          "wid": 18.98,
+          "yaw": 0.2694,
+          "fill": 0.981,
+          "ymin": 233.41,
+          "eave_y": 249.76,
+          "ymax": 250.31,
+          "eave_h": 16.35,
+          "ridge_h": 0.55,
+          "w_col": [
+            0,
+            225,
+            214
+          ],
+          "r_col": [
+            9,
+            138,
+            138
+          ],
+          "bbox": [
+            1455.2,
+            1484.14,
+            -1393.1,
+            -1369.54
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1454.4,
+            "maxX": 1484.9,
+            "minZ": -1393.9,
+            "maxZ": -1368.7
+          }
+        },
+        {
+          "cx": 1536.75,
+          "cz": -1528.37,
+          "len": 56.96,
+          "wid": 12.23,
+          "yaw": -1.3078,
+          "fill": 0.89,
+          "ymin": 233.85,
+          "eave_y": 249.1,
+          "ymax": 249.1,
+          "eave_h": 15.25,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            226,
+            217
+          ],
+          "r_col": [
+            8,
+            112,
+            75
+          ],
+          "bbox": [
+            1523.56,
+            1547.8,
+            -1557.44,
+            -1499.98
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1522.8,
+            "maxX": 1548.6,
+            "minZ": -1558.2,
+            "maxZ": -1499.2
+          }
+        },
+        {
+          "cx": 1656.83,
+          "cz": -1346.35,
+          "len": 44.79,
+          "wid": 30.12,
+          "yaw": -1.3395,
+          "fill": 0.909,
+          "ymin": 221.82,
+          "eave_y": 231.38,
+          "ymax": 233.84,
+          "eave_h": 9.56,
+          "ridge_h": 2.46,
+          "w_col": [
+            0,
+            213,
+            204
+          ],
+          "r_col": [
+            8,
+            87,
+            80
+          ],
+          "bbox": [
+            1637.04,
+            1676.58,
+            -1371.56,
+            -1326.5
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1636.2,
+            "maxX": 1677.4,
+            "minZ": -1372.4,
+            "maxZ": -1325.7
+          }
+        },
+        {
+          "cx": 1572.57,
+          "cz": -1226.03,
+          "len": 32.71,
+          "wid": 13.17,
+          "yaw": 0.4733,
+          "fill": 0.967,
+          "ymin": 221.59,
+          "eave_y": 235.09,
+          "ymax": 237.39,
+          "eave_h": 13.5,
+          "ridge_h": 2.3,
+          "w_col": [
+            0,
+            212,
+            204
+          ],
+          "r_col": [
+            8,
+            122,
+            75
+          ],
+          "bbox": [
+            1555.74,
+            1589.04,
+            -1238.36,
+            -1213.14
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1554.9,
+            "maxX": 1589.8,
+            "minZ": -1239.2,
+            "maxZ": -1212.3
+          }
+        },
+        {
+          "cx": 1475.91,
+          "cz": -1470.09,
+          "len": 53.62,
+          "wid": 10.04,
+          "yaw": -1.2964,
+          "fill": 0.999,
+          "ymin": 236.36,
+          "eave_y": 247.99,
+          "ymax": 250.48,
+          "eave_h": 11.63,
+          "ridge_h": 2.49,
+          "w_col": [
+            0,
+            232,
+            228
+          ],
+          "r_col": [
+            8,
+            132,
+            72
+          ],
+          "bbox": [
+            1463.82,
+            1487.98,
+            -1497.24,
+            -1442.94
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1463.0,
+            "maxX": 1488.8,
+            "minZ": -1498.0,
+            "maxZ": -1442.1
+          }
+        },
+        {
+          "cx": 1589.89,
+          "cz": -1439.96,
+          "len": 36.33,
+          "wid": 13.66,
+          "yaw": -2.8872,
+          "fill": 0.926,
+          "ymin": 229.01,
+          "eave_y": 242.81,
+          "ymax": 244.83,
+          "eave_h": 13.8,
+          "ridge_h": 2.02,
+          "w_col": [
+            5,
+            223,
+            214
+          ],
+          "r_col": [
+            8,
+            107,
+            75
+          ],
+          "bbox": [
+            1571.08,
+            1608.6,
+            -1451.12,
+            -1428.82
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1570.3,
+            "maxX": 1609.4,
+            "minZ": -1451.9,
+            "maxZ": -1428.0
+          }
+        },
+        {
+          "cx": 1359.69,
+          "cz": -1252.93,
+          "len": 33.08,
+          "wid": 27.17,
+          "yaw": 0.2626,
+          "fill": 0.816,
+          "ymin": 234.99,
+          "eave_y": 243.74,
+          "ymax": 246.33,
+          "eave_h": 8.75,
+          "ridge_h": 2.59,
+          "w_col": [
+            3,
+            219,
+            209
+          ],
+          "r_col": [
+            9,
+            126,
+            116
+          ],
+          "bbox": [
+            1342.24,
+            1379.18,
+            -1266.98,
+            -1238.78
+          ],
+          "street_side": 1,
+          "road_name": "Birkenallee",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 1341.4,
+            "maxX": 1380.0,
+            "minZ": -1267.8,
+            "maxZ": -1238.0
+          }
+        }
+      ],
+      "cadastral_garages": [
+        {
+          "cx": 1365.92,
+          "cz": -1436.75,
+          "len": 31.66,
+          "wid": 5.56,
+          "yaw": -1.2996,
+          "fill": 0.948,
+          "ymin": 240.32,
+          "eave_y": 244.35,
+          "ymax": 244.35,
+          "eave_h": 4.03,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            198,
+            187
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            1359.52,
+            1372.24,
+            -1452.72,
+            -1420.76
+          ],
+          "door_side": -1,
+          "mask": {
+            "minX": 1358.9,
+            "maxX": 1372.8,
+            "minZ": -1453.3,
+            "maxZ": -1420.2
+          },
+          "source": "hvbg_cadastral"
+        }
+      ],
+      "courtyards": [
+        {
+          "cx": 1533.22,
+          "cz": -1443.8,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -2.8818,
+          "bldg_side": 1,
+          "host_bldg_idx": 4,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 1531.73,
+            "cz": -1438.19,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -2.8818,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 1389.37,
+          "cz": -1270.26,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -2.8749,
+          "bldg_side": 1,
+          "host_bldg_idx": 5,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 1387.84,
+            "cz": -1264.67,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -2.8749,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 1515.5,
+          "cz": -1336.4,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -2.878,
+          "bldg_side": 1,
+          "host_bldg_idx": 9,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 1513.99,
+            "cz": -1330.8,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -2.878,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 1463.73,
+          "cz": -1359.86,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 0.2694,
+          "bldg_side": -1,
+          "host_bldg_idx": 12,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 1462.19,
+            "cz": -1354.27,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 0.2694,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        }
+      ],
+      "masks": [
+        {
+          "minX": 1565.0,
+          "maxX": 1585.8,
+          "minZ": -1340.0,
+          "maxZ": -1303.2
+        },
+        {
+          "minX": 1354.7,
+          "maxX": 1377.7,
+          "minZ": -1417.3,
+          "maxZ": -1360.9
+        },
+        {
+          "minX": 1410.5,
+          "maxX": 1437.4,
+          "minZ": -1439.6,
+          "maxZ": -1381.1
+        },
+        {
+          "minX": 1619.0,
+          "maxX": 1645.4,
+          "minZ": -1411.1,
+          "maxZ": -1378.8
+        },
+        {
+          "minX": 1523.8,
+          "maxX": 1554.1,
+          "minZ": -1478.2,
+          "maxZ": -1452.8
+        },
+        {
+          "minX": 1387.8,
+          "maxX": 1418.1,
+          "minZ": -1302.5,
+          "maxZ": -1277.1
+        },
+        {
+          "minX": 1576.3,
+          "maxX": 1617.8,
+          "minZ": -1275.2,
+          "maxZ": -1246.6
+        },
+        {
+          "minX": 1540.0,
+          "maxX": 1562.1,
+          "minZ": -1441.6,
+          "maxZ": -1402.5
+        },
+        {
+          "minX": 1430.5,
+          "maxX": 1469.1,
+          "minZ": -1277.0,
+          "maxZ": -1253.2
+        },
+        {
+          "minX": 1501.3,
+          "maxX": 1540.1,
+          "minZ": -1367.7,
+          "maxZ": -1344.0
+        },
+        {
+          "minX": 1470.6,
+          "maxX": 1493.1,
+          "minZ": -1357.1,
+          "maxZ": -1318.2
+        },
+        {
+          "minX": 1537.7,
+          "maxX": 1558.0,
+          "minZ": -1306.8,
+          "maxZ": -1270.1
+        },
+        {
+          "minX": 1454.4,
+          "maxX": 1484.9,
+          "minZ": -1393.9,
+          "maxZ": -1368.7
+        },
+        {
+          "minX": 1522.8,
+          "maxX": 1548.6,
+          "minZ": -1558.2,
+          "maxZ": -1499.2
+        },
+        {
+          "minX": 1636.2,
+          "maxX": 1677.4,
+          "minZ": -1372.4,
+          "maxZ": -1325.7
+        },
+        {
+          "minX": 1554.9,
+          "maxX": 1589.8,
+          "minZ": -1239.2,
+          "maxZ": -1212.3
+        },
+        {
+          "minX": 1463.0,
+          "maxX": 1488.8,
+          "minZ": -1498.0,
+          "maxZ": -1442.1
+        },
+        {
+          "minX": 1570.3,
+          "maxX": 1609.4,
+          "minZ": -1451.9,
+          "maxZ": -1428.0
+        },
+        {
+          "minX": 1341.4,
+          "maxX": 1380.0,
+          "minZ": -1267.8,
+          "maxZ": -1238.0
+        },
+        {
+          "minX": 1358.9,
+          "maxX": 1372.8,
+          "minZ": -1453.3,
+          "maxZ": -1420.2
+        }
+      ]
+    },
+    {
+      "id": "kassel_mattenberg_kronenacker",
+      "glb": "kassel_mattenberg_kronenacker.glb",
+      "title": "Mattenberg North-East (Kronenackerstr. / Mattenbergstr. / Tram Altenbaunaer Str.)",
+      "anchor": [
+        2885.0,
+        -2420.0
+      ],
+      "radius": 640.0,
+      "roi": [
+        2580.0,
+        3160.0,
+        -2555.0,
+        -2210.0
+      ],
+      "tiles": [
+        [
+          405,
+          394
+        ],
+        [
+          405,
+          395
+        ],
+        [
+          406,
+          394
+        ],
+        [
+          406,
+          395
+        ]
+      ],
+      "sign_names": [
+        "Mattenbergstr.",
+        "Altenbaunaer Str.",
+        "Kronenackerstr."
+      ],
+      "buildings": [
+        {
+          "cx": 2990.59,
+          "cz": -2342.19,
+          "len": 18.76,
+          "wid": 15.03,
+          "yaw": 1.2078,
+          "fill": 0.832,
+          "ymin": 163.76,
+          "eave_y": 174.87,
+          "ymax": 179.03,
+          "eave_h": 11.11,
+          "ridge_h": 4.16,
+          "w_col": [
+            0,
+            218,
+            212
+          ],
+          "r_col": [
+            8,
+            87,
+            80
+          ],
+          "bbox": [
+            2980.24,
+            2998.64,
+            -2352.42,
+            -2334.58
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2979.4,
+            "maxX": 2999.4,
+            "minZ": -2353.2,
+            "maxZ": -2333.8
+          }
+        },
+        {
+          "cx": 2919.21,
+          "cz": -2356.4,
+          "len": 36.4,
+          "wid": 19.39,
+          "yaw": 2.8933,
+          "fill": 0.833,
+          "ymin": 162.96,
+          "eave_y": 177.47,
+          "ymax": 183.9,
+          "eave_h": 14.51,
+          "ridge_h": 6.43,
+          "w_col": [
+            0,
+            223,
+            207
+          ],
+          "r_col": [
+            8,
+            122,
+            73
+          ],
+          "bbox": [
+            2900.18,
+            2938.02,
+            -2367.24,
+            -2343.66
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2899.4,
+            "maxX": 2938.8,
+            "minZ": -2368.0,
+            "maxZ": -2342.9
+          }
+        },
+        {
+          "cx": 2717.18,
+          "cz": -2426.84,
+          "len": 32.28,
+          "wid": 9.06,
+          "yaw": -1.7434,
+          "fill": 0.999,
+          "ymin": 161.68,
+          "eave_y": 173.26,
+          "ymax": 176.63,
+          "eave_h": 11.58,
+          "ridge_h": 3.37,
+          "w_col": [
+            0,
+            221,
+            210
+          ],
+          "r_col": [
+            8,
+            110,
+            76
+          ],
+          "bbox": [
+            2709.94,
+            2724.38,
+            -2443.52,
+            -2410.18
+          ],
+          "street_side": -1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2709.1,
+            "maxX": 2725.2,
+            "minZ": -2444.3,
+            "maxZ": -2409.4
+          }
+        },
+        {
+          "cx": 2686.09,
+          "cz": -2418.48,
+          "len": 32.34,
+          "wid": 9.17,
+          "yaw": -1.6296,
+          "fill": 0.999,
+          "ymin": 161.86,
+          "eave_y": 173.46,
+          "ymax": 176.77,
+          "eave_h": 11.6,
+          "ridge_h": 3.31,
+          "w_col": [
+            0,
+            220,
+            213
+          ],
+          "r_col": [
+            8,
+            154,
+            85
+          ],
+          "bbox": [
+            2680.56,
+            2691.6,
+            -2434.88,
+            -2402.08
+          ],
+          "street_side": -1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2679.8,
+            "maxX": 2692.4,
+            "minZ": -2435.7,
+            "maxZ": -2401.3
+          }
+        },
+        {
+          "cx": 2744.89,
+          "cz": -2434.29,
+          "len": 32.3,
+          "wid": 9.05,
+          "yaw": 1.3306,
+          "fill": 0.998,
+          "ymin": 160.86,
+          "eave_y": 173.01,
+          "ymax": 176.47,
+          "eave_h": 12.15,
+          "ridge_h": 3.46,
+          "w_col": [
+            0,
+            231,
+            224
+          ],
+          "r_col": [
+            8,
+            120,
+            82
+          ],
+          "bbox": [
+            2736.66,
+            2753.12,
+            -2451.04,
+            -2417.6
+          ],
+          "street_side": 1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2735.9,
+            "maxX": 2753.9,
+            "minZ": -2451.8,
+            "maxZ": -2416.8
+          }
+        },
+        {
+          "cx": 2905.91,
+          "cz": -2425.31,
+          "len": 46.14,
+          "wid": 17.22,
+          "yaw": 1.2731,
+          "fill": 0.917,
+          "ymin": 161.89,
+          "eave_y": 171.69,
+          "ymax": 174.34,
+          "eave_h": 9.8,
+          "ridge_h": 2.65,
+          "w_col": [
+            3,
+            212,
+            206
+          ],
+          "r_col": [
+            8,
+            107,
+            58
+          ],
+          "bbox": [
+            2891.06,
+            2918.64,
+            -2449.86,
+            -2402.06
+          ],
+          "street_side": -1,
+          "road_name": "Berlitstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2890.3,
+            "maxX": 2919.4,
+            "minZ": -2450.7,
+            "maxZ": -2401.3
+          }
+        },
+        {
+          "cx": 3019.0,
+          "cz": -2351.46,
+          "len": 22.12,
+          "wid": 14.13,
+          "yaw": -0.1142,
+          "fill": 0.866,
+          "ymin": 164.45,
+          "eave_y": 174.68,
+          "ymax": 177.07,
+          "eave_h": 10.23,
+          "ridge_h": 2.39,
+          "w_col": [
+            0,
+            215,
+            205
+          ],
+          "r_col": [
+            8,
+            112,
+            80
+          ],
+          "bbox": [
+            3007.28,
+            3029.76,
+            -2359.74,
+            -2344.42
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3006.5,
+            "maxX": 3030.6,
+            "minZ": -2360.5,
+            "maxZ": -2343.6
+          }
+        },
+        {
+          "cx": 3066.27,
+          "cz": -2417.07,
+          "len": 19.57,
+          "wid": 12.52,
+          "yaw": -1.8679,
+          "fill": 0.802,
+          "ymin": 165.35,
+          "eave_y": 175.44,
+          "ymax": 179.73,
+          "eave_h": 10.09,
+          "ridge_h": 4.29,
+          "w_col": [
+            0,
+            218,
+            211
+          ],
+          "r_col": [
+            9,
+            140,
+            119
+          ],
+          "bbox": [
+            3057.42,
+            3074.64,
+            -2425.76,
+            -2406.84
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3056.6,
+            "maxX": 3075.4,
+            "minZ": -2426.6,
+            "maxZ": -2406.0
+          }
+        },
+        {
+          "cx": 2656.89,
+          "cz": -2408.42,
+          "len": 32.24,
+          "wid": 9.02,
+          "yaw": 1.5534,
+          "fill": 0.998,
+          "ymin": 161.14,
+          "eave_y": 173.62,
+          "ymax": 176.97,
+          "eave_h": 12.48,
+          "ridge_h": 3.35,
+          "w_col": [
+            0,
+            224,
+            217
+          ],
+          "r_col": [
+            8,
+            102,
+            74
+          ],
+          "bbox": [
+            2652.12,
+            2661.68,
+            -2424.6,
+            -2392.24
+          ],
+          "street_side": 1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2651.3,
+            "maxX": 2662.5,
+            "minZ": -2425.4,
+            "maxZ": -2391.4
+          }
+        },
+        {
+          "cx": 2755.06,
+          "cz": -2325.79,
+          "len": 33.3,
+          "wid": 27.73,
+          "yaw": -0.1388,
+          "fill": 0.885,
+          "ymin": 163.44,
+          "eave_y": 174.57,
+          "ymax": 175.36,
+          "eave_h": 11.13,
+          "ridge_h": 0.79,
+          "w_col": [
+            4,
+            206,
+            195
+          ],
+          "r_col": [
+            8,
+            112,
+            73
+          ],
+          "bbox": [
+            2736.66,
+            2771.38,
+            -2340.92,
+            -2312.8
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2735.9,
+            "maxX": 2772.2,
+            "minZ": -2341.7,
+            "maxZ": -2312.0
+          }
+        },
+        {
+          "cx": 3065.34,
+          "cz": -2373.95,
+          "len": 16.9,
+          "wid": 10.9,
+          "yaw": -0.2461,
+          "fill": 0.938,
+          "ymin": 166.01,
+          "eave_y": 179.81,
+          "ymax": 180.67,
+          "eave_h": 13.8,
+          "ridge_h": 0.86,
+          "w_col": [
+            0,
+            209,
+            194
+          ],
+          "r_col": [
+            8,
+            119,
+            75
+          ],
+          "bbox": [
+            3056.14,
+            3074.84,
+            -2380.02,
+            -2367.22
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3055.3,
+            "maxX": 3075.6,
+            "minZ": -2380.8,
+            "maxZ": -2366.4
+          }
+        },
+        {
+          "cx": 2934.61,
+          "cz": -2494.5,
+          "len": 31.95,
+          "wid": 9.29,
+          "yaw": 2.887,
+          "fill": 0.999,
+          "ymin": 159.98,
+          "eave_y": 169.52,
+          "ymax": 173.27,
+          "eave_h": 9.54,
+          "ridge_h": 3.75,
+          "w_col": [
+            0,
+            228,
+            222
+          ],
+          "r_col": [
+            8,
+            81,
+            78
+          ],
+          "bbox": [
+            2917.98,
+            2951.22,
+            -2503.0,
+            -2485.98
+          ],
+          "street_side": 1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2917.2,
+            "maxX": 2952.0,
+            "minZ": -2503.8,
+            "maxZ": -2485.2
+          }
+        },
+        {
+          "cx": 2962.25,
+          "cz": -2335.64,
+          "len": 15.41,
+          "wid": 9.43,
+          "yaw": 2.6184,
+          "fill": 0.958,
+          "ymin": 164.17,
+          "eave_y": 173.2,
+          "ymax": 177.86,
+          "eave_h": 9.03,
+          "ridge_h": 4.66,
+          "w_col": [
+            0,
+            216,
+            221
+          ],
+          "r_col": [
+            8,
+            154,
+            85
+          ],
+          "bbox": [
+            2953.26,
+            2970.02,
+            -2342.84,
+            -2327.78
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2952.5,
+            "maxX": 2970.8,
+            "minZ": -2343.6,
+            "maxZ": -2327.0
+          }
+        },
+        {
+          "cx": 3014.85,
+          "cz": -2429.86,
+          "len": 15.15,
+          "wid": 11.6,
+          "yaw": -1.8661,
+          "fill": 0.844,
+          "ymin": 163.29,
+          "eave_y": 176.88,
+          "ymax": 176.88,
+          "eave_h": 13.59,
+          "ridge_h": 0.0,
+          "w_col": [
+            5,
+            213,
+            208
+          ],
+          "r_col": [
+            8,
+            120,
+            75
+          ],
+          "bbox": [
+            3007.1,
+            3021.46,
+            -2436.72,
+            -2420.92
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3006.3,
+            "maxX": 3022.3,
+            "minZ": -2437.5,
+            "maxZ": -2420.1
+          }
+        },
+        {
+          "cx": 2928.67,
+          "cz": -2527.73,
+          "len": 30.37,
+          "wid": 9.2,
+          "yaw": -0.2557,
+          "fill": 0.999,
+          "ymin": 159.81,
+          "eave_y": 169.64,
+          "ymax": 175.36,
+          "eave_h": 9.83,
+          "ridge_h": 5.72,
+          "w_col": [
+            0,
+            231,
+            214
+          ],
+          "r_col": [
+            8,
+            100,
+            76
+          ],
+          "bbox": [
+            2912.82,
+            2944.52,
+            -2536.02,
+            -2519.44
+          ],
+          "street_side": 1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2912.0,
+            "maxX": 2945.3,
+            "minZ": -2536.8,
+            "maxZ": -2518.6
+          }
+        },
+        {
+          "cx": 2973.43,
+          "cz": -2539.4,
+          "len": 30.37,
+          "wid": 9.19,
+          "yaw": 2.8867,
+          "fill": 0.998,
+          "ymin": 159.62,
+          "eave_y": 170.39,
+          "ymax": 174.98,
+          "eave_h": 10.77,
+          "ridge_h": 4.59,
+          "w_col": [
+            0,
+            226,
+            214
+          ],
+          "r_col": [
+            8,
+            117,
+            68
+          ],
+          "bbox": [
+            2957.58,
+            2989.26,
+            -2547.68,
+            -2531.16
+          ],
+          "street_side": -1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2956.8,
+            "maxX": 2990.1,
+            "minZ": -2548.5,
+            "maxZ": -2530.4
+          }
+        },
+        {
+          "cx": 2888.94,
+          "cz": -2267.01,
+          "len": 17.14,
+          "wid": 15.15,
+          "yaw": 0.2041,
+          "fill": 0.837,
+          "ymin": 164.84,
+          "eave_y": 175.15,
+          "ymax": 177.03,
+          "eave_h": 10.31,
+          "ridge_h": 1.88,
+          "w_col": [
+            0,
+            220,
+            207
+          ],
+          "r_col": [
+            9,
+            138,
+            112
+          ],
+          "bbox": [
+            2879.26,
+            2897.42,
+            -2274.74,
+            -2257.88
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2878.5,
+            "maxX": 2898.2,
+            "minZ": -2275.5,
+            "maxZ": -2257.1
+          }
+        },
+        {
+          "cx": 2883.95,
+          "cz": -2516.08,
+          "len": 30.34,
+          "wid": 9.18,
+          "yaw": 2.8883,
+          "fill": 0.997,
+          "ymin": 160.78,
+          "eave_y": 169.9,
+          "ymax": 172.85,
+          "eave_h": 9.12,
+          "ridge_h": 2.95,
+          "w_col": [
+            0,
+            222,
+            210
+          ],
+          "r_col": [
+            8,
+            147,
+            80
+          ],
+          "bbox": [
+            2868.16,
+            2899.78,
+            -2524.32,
+            -2507.84
+          ],
+          "street_side": -1,
+          "road_name": "Mattenbergstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2867.4,
+            "maxX": 2900.6,
+            "minZ": -2525.1,
+            "maxZ": -2507.0
+          }
+        },
+        {
+          "cx": 3089.86,
+          "cz": -2276.11,
+          "len": 32.57,
+          "wid": 14.96,
+          "yaw": 2.7827,
+          "fill": 0.799,
+          "ymin": 169.91,
+          "eave_y": 180.92,
+          "ymax": 184.76,
+          "eave_h": 11.01,
+          "ridge_h": 3.84,
+          "w_col": [
+            0,
+            214,
+            203
+          ],
+          "r_col": [
+            8,
+            119,
+            85
+          ],
+          "bbox": [
+            3074.08,
+            3104.94,
+            -2285.64,
+            -2263.6
+          ],
+          "street_side": -1,
+          "road_name": "Falkensteinstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3073.3,
+            "maxX": 3105.7,
+            "minZ": -2286.4,
+            "maxZ": -2262.8
+          }
+        }
+      ],
+      "cadastral_garages": [
+        {
+          "cx": 2949.58,
+          "cz": -2302.44,
+          "len": 16.51,
+          "wid": 5.89,
+          "yaw": 2.8172,
+          "fill": 1.0,
+          "ymin": 164.11,
+          "eave_y": 167.62,
+          "ymax": 168.3,
+          "eave_h": 3.51,
+          "ridge_h": 0.68,
+          "w_col": [
+            0,
+            220,
+            204
+          ],
+          "r_col": [
+            8,
+            154,
+            85
+          ],
+          "bbox": [
+            2940.82,
+            2958.34,
+            -2307.86,
+            -2297.02
+          ],
+          "door_side": -1,
+          "mask": {
+            "minX": 2940.2,
+            "maxX": 2958.9,
+            "minZ": -2308.5,
+            "maxZ": -2296.4
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 3033.91,
+          "cz": -2256.56,
+          "len": 7.77,
+          "wid": 4.43,
+          "yaw": 1.4547,
+          "fill": 0.998,
+          "ymin": 169.8,
+          "eave_y": 173.94,
+          "ymax": 173.94,
+          "eave_h": 4.14,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            218,
+            212
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3031.26,
+            3036.56,
+            -2260.68,
+            -2252.46
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 3030.7,
+            "maxX": 3037.2,
+            "minZ": -2261.3,
+            "maxZ": -2251.9
+          },
+          "source": "hvbg_cadastral"
+        }
+      ],
+      "courtyards": [
+        {
+          "cx": 2912.53,
+          "cz": -2382.76,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 2.8933,
+          "bldg_side": -1,
+          "host_bldg_idx": 1,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 2911.1,
+            "cz": -2388.38,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 2.8933,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 3030.26,
+          "cz": -2323.5,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -0.1142,
+          "bldg_side": -1,
+          "host_bldg_idx": 6,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 3030.92,
+            "cz": -2317.74,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -0.1142,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 2971.35,
+          "cz": -2319.86,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 2.6184,
+          "bldg_side": 1,
+          "host_bldg_idx": 12,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 2974.25,
+            "cz": -2314.84,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 2.6184,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 2887.16,
+          "cz": -2535.6,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 2.8883,
+          "bldg_side": -1,
+          "host_bldg_idx": 17,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 2885.71,
+            "cz": -2541.21,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 2.8883,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        }
+      ],
+      "masks": [
+        {
+          "minX": 2979.4,
+          "maxX": 2999.4,
+          "minZ": -2353.2,
+          "maxZ": -2333.8
+        },
+        {
+          "minX": 2899.4,
+          "maxX": 2938.8,
+          "minZ": -2368.0,
+          "maxZ": -2342.9
+        },
+        {
+          "minX": 2709.1,
+          "maxX": 2725.2,
+          "minZ": -2444.3,
+          "maxZ": -2409.4
+        },
+        {
+          "minX": 2679.8,
+          "maxX": 2692.4,
+          "minZ": -2435.7,
+          "maxZ": -2401.3
+        },
+        {
+          "minX": 2735.9,
+          "maxX": 2753.9,
+          "minZ": -2451.8,
+          "maxZ": -2416.8
+        },
+        {
+          "minX": 2890.3,
+          "maxX": 2919.4,
+          "minZ": -2450.7,
+          "maxZ": -2401.3
+        },
+        {
+          "minX": 3006.5,
+          "maxX": 3030.6,
+          "minZ": -2360.5,
+          "maxZ": -2343.6
+        },
+        {
+          "minX": 3056.6,
+          "maxX": 3075.4,
+          "minZ": -2426.6,
+          "maxZ": -2406.0
+        },
+        {
+          "minX": 2651.3,
+          "maxX": 2662.5,
+          "minZ": -2425.4,
+          "maxZ": -2391.4
+        },
+        {
+          "minX": 2735.9,
+          "maxX": 2772.2,
+          "minZ": -2341.7,
+          "maxZ": -2312.0
+        },
+        {
+          "minX": 3055.3,
+          "maxX": 3075.6,
+          "minZ": -2380.8,
+          "maxZ": -2366.4
+        },
+        {
+          "minX": 2917.2,
+          "maxX": 2952.0,
+          "minZ": -2503.8,
+          "maxZ": -2485.2
+        },
+        {
+          "minX": 2952.5,
+          "maxX": 2970.8,
+          "minZ": -2343.6,
+          "maxZ": -2327.0
+        },
+        {
+          "minX": 3006.3,
+          "maxX": 3022.3,
+          "minZ": -2437.5,
+          "maxZ": -2420.1
+        },
+        {
+          "minX": 2912.0,
+          "maxX": 2945.3,
+          "minZ": -2536.8,
+          "maxZ": -2518.6
+        },
+        {
+          "minX": 2956.8,
+          "maxX": 2990.1,
+          "minZ": -2548.5,
+          "maxZ": -2530.4
+        },
+        {
+          "minX": 2878.5,
+          "maxX": 2898.2,
+          "minZ": -2275.5,
+          "maxZ": -2257.1
+        },
+        {
+          "minX": 2867.4,
+          "maxX": 2900.6,
+          "minZ": -2525.1,
+          "maxZ": -2507.0
+        },
+        {
+          "minX": 3073.3,
+          "maxX": 3105.7,
+          "minZ": -2286.4,
+          "maxZ": -2262.8
+        },
+        {
+          "minX": 2940.2,
+          "maxX": 2958.9,
+          "minZ": -2308.5,
+          "maxZ": -2296.4
+        },
+        {
+          "minX": 3030.7,
+          "maxX": 3037.2,
+          "minZ": -2261.3,
+          "maxZ": -2251.9
+        }
+      ]
+    },
+    {
+      "id": "kassel_brueckenhof_surroundings",
+      "glb": "kassel_brueckenhof_surroundings.glb",
+      "title": "Brueckenhof Surroundings (Heinrich-Plett-Str. / Brueckenhofstr. / Korbacher Str.)",
+      "anchor": [
+        3150.0,
+        -3100.0
+      ],
+      "radius": 680.0,
+      "roi": [
+        2810.0,
+        3490.0,
+        -3275.0,
+        -2875.0
+      ],
+      "tiles": [
+        [
+          405,
+          393
+        ],
+        [
+          405,
+          394
+        ],
+        [
+          406,
+          393
+        ],
+        [
+          406,
+          394
+        ],
+        [
+          407,
+          393
+        ],
+        [
+          407,
+          394
+        ]
+      ],
+      "sign_names": [
+        "Brueckenhofstr.",
+        "Heinrich-Plett-Str.",
+        "Alfred-Delp-Str."
+      ],
+      "buildings": [
+        {
+          "cx": 2923.76,
+          "cz": -3001.5,
+          "len": 31.44,
+          "wid": 27.02,
+          "yaw": 1.5691,
+          "fill": 0.806,
+          "ymin": 166.17,
+          "eave_y": 214.88,
+          "ymax": 218.2,
+          "eave_h": 48.71,
+          "ridge_h": 3.32,
+          "w_col": [
+            0,
+            214,
+            198
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            2910.24,
+            2937.28,
+            -3017.22,
+            -2985.78
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2909.4,
+            "maxX": 2938.1,
+            "minZ": -3018.0,
+            "maxZ": -2985.0
+          }
+        },
+        {
+          "cx": 3022.91,
+          "cz": -3036.99,
+          "len": 39.34,
+          "wid": 9.72,
+          "yaw": -0.0005,
+          "fill": 0.987,
+          "ymin": 165.06,
+          "eave_y": 186.67,
+          "ymax": 186.67,
+          "eave_h": 21.61,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            205,
+            193
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            3003.24,
+            3042.58,
+            -3041.86,
+            -3032.12
+          ],
+          "street_side": -1,
+          "road_name": "Heinrich-Plett-Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3002.4,
+            "maxX": 3043.4,
+            "minZ": -3042.7,
+            "maxZ": -3031.3
+          }
+        },
+        {
+          "cx": 3322.79,
+          "cz": -3103.49,
+          "len": 29.34,
+          "wid": 22.52,
+          "yaw": -1.5723,
+          "fill": 0.902,
+          "ymin": 157.81,
+          "eave_y": 182.51,
+          "ymax": 182.51,
+          "eave_h": 24.7,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            212,
+            206
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3311.52,
+            3334.06,
+            -3118.18,
+            -3088.82
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3310.7,
+            "maxX": 3334.9,
+            "minZ": -3119.0,
+            "maxZ": -3088.0
+          }
+        },
+        {
+          "cx": 3411.37,
+          "cz": -3076.22,
+          "len": 29.4,
+          "wid": 22.9,
+          "yaw": -1.5708,
+          "fill": 0.899,
+          "ymin": 157.5,
+          "eave_y": 171.05,
+          "ymax": 171.05,
+          "eave_h": 13.55,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            193,
+            176
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3399.92,
+            3422.82,
+            -3090.92,
+            -3061.52
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3399.1,
+            "maxX": 3423.6,
+            "minZ": -3091.7,
+            "maxZ": -3060.7
+          }
+        },
+        {
+          "cx": 2987.6,
+          "cz": -2990.29,
+          "len": 48.75,
+          "wid": 12.16,
+          "yaw": -3.1272,
+          "fill": 0.985,
+          "ymin": 164.96,
+          "eave_y": 179.56,
+          "ymax": 179.56,
+          "eave_h": 14.6,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            221,
+            205
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            2963.26,
+            3012.06,
+            -2996.68,
+            -2983.86
+          ],
+          "street_side": -1,
+          "road_name": "Untere Bornwiesenstra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2962.5,
+            "maxX": 3012.9,
+            "minZ": -2997.5,
+            "maxZ": -2983.1
+          }
+        },
+        {
+          "cx": 3032.33,
+          "cz": -3142.34,
+          "len": 50.58,
+          "wid": 11.15,
+          "yaw": 0.0007,
+          "fill": 0.975,
+          "ymin": 165.08,
+          "eave_y": 188.51,
+          "ymax": 188.51,
+          "eave_h": 23.43,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            206,
+            198
+          ],
+          "r_col": [
+            9,
+            111,
+            112
+          ],
+          "bbox": [
+            3007.04,
+            3057.62,
+            -3147.92,
+            -3136.76
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3006.2,
+            "maxX": 3058.4,
+            "minZ": -3148.7,
+            "maxZ": -3136.0
+          }
+        },
+        {
+          "cx": 3369.89,
+          "cz": -2941.57,
+          "len": 30.01,
+          "wid": 11.9,
+          "yaw": 0.8173,
+          "fill": 0.95,
+          "ymin": 156.49,
+          "eave_y": 165.16,
+          "ymax": 166.91,
+          "eave_h": 8.67,
+          "ridge_h": 1.75,
+          "w_col": [
+            0,
+            214,
+            218
+          ],
+          "r_col": [
+            8,
+            140,
+            74
+          ],
+          "bbox": [
+            3355.3,
+            3382.66,
+            -2956.58,
+            -2927.78
+          ],
+          "street_side": 1,
+          "road_name": "Hannah-Arendt-Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3354.5,
+            "maxX": 3383.5,
+            "minZ": -2957.4,
+            "maxZ": -2927.0
+          }
+        },
+        {
+          "cx": 2911.74,
+          "cz": -3109.78,
+          "len": 50.64,
+          "wid": 11.2,
+          "yaw": 0.0,
+          "fill": 0.972,
+          "ymin": 167.86,
+          "eave_y": 190.94,
+          "ymax": 191.76,
+          "eave_h": 23.08,
+          "ridge_h": 0.82,
+          "w_col": [
+            0,
+            221,
+            205
+          ],
+          "r_col": [
+            8,
+            122,
+            74
+          ],
+          "bbox": [
+            2886.42,
+            2937.06,
+            -3115.38,
+            -3104.18
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2885.6,
+            "maxX": 2937.9,
+            "minZ": -3116.2,
+            "maxZ": -3103.4
+          }
+        },
+        {
+          "cx": 2972.04,
+          "cz": -3126.07,
+          "len": 50.61,
+          "wid": 11.2,
+          "yaw": -0.0008,
+          "fill": 0.975,
+          "ymin": 166.99,
+          "eave_y": 190.45,
+          "ymax": 190.93,
+          "eave_h": 23.46,
+          "ridge_h": 0.48,
+          "w_col": [
+            0,
+            205,
+            176
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            2946.74,
+            2997.34,
+            -3131.68,
+            -3120.46
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2945.9,
+            "maxX": 2998.1,
+            "minZ": -3132.5,
+            "maxZ": -3119.7
+          }
+        },
+        {
+          "cx": 3084.73,
+          "cz": -2993.69,
+          "len": 47.12,
+          "wid": 12.18,
+          "yaw": 1.5691,
+          "fill": 1.0,
+          "ymin": 161.91,
+          "eave_y": 176.3,
+          "ymax": 176.3,
+          "eave_h": 14.39,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            212,
+            197
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3078.6,
+            3090.86,
+            -3017.26,
+            -2970.12
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3077.8,
+            "maxX": 3091.7,
+            "minZ": -3018.1,
+            "maxZ": -2969.3
+          }
+        },
+        {
+          "cx": 3047.37,
+          "cz": -2999.23,
+          "len": 38.1,
+          "wid": 9.82,
+          "yaw": 1.5708,
+          "fill": 0.999,
+          "ymin": 163.4,
+          "eave_y": 177.78,
+          "ymax": 177.78,
+          "eave_h": 14.38,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            219,
+            212
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3042.46,
+            3052.28,
+            -3018.28,
+            -2980.18
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3041.7,
+            "maxX": 3053.1,
+            "minZ": -3019.1,
+            "maxZ": -2979.4
+          }
+        },
+        {
+          "cx": 3369.98,
+          "cz": -3089.33,
+          "len": 30.09,
+          "wid": 12.88,
+          "yaw": -3.043,
+          "fill": 0.964,
+          "ymin": 157.75,
+          "eave_y": 166.45,
+          "ymax": 166.45,
+          "eave_h": 8.7,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            226,
+            214
+          ],
+          "r_col": [
+            8,
+            87,
+            80
+          ],
+          "bbox": [
+            3354.5,
+            3385.48,
+            -3097.18,
+            -3081.46
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3353.7,
+            "maxX": 3386.3,
+            "minZ": -3098.0,
+            "maxZ": -3080.7
+          }
+        },
+        {
+          "cx": 3370.72,
+          "cz": -2904.96,
+          "len": 29.83,
+          "wid": 11.76,
+          "yaw": 0.8163,
+          "fill": 0.98,
+          "ymin": 155.24,
+          "eave_y": 164.93,
+          "ymax": 166.87,
+          "eave_h": 9.69,
+          "ridge_h": 1.94,
+          "w_col": [
+            0,
+            204,
+            188
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            3357.04,
+            3384.82,
+            -2919.82,
+            -2890.44
+          ],
+          "street_side": -1,
+          "road_name": "Hannah-Arendt-Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3356.2,
+            "maxX": 3385.6,
+            "minZ": -2920.6,
+            "maxZ": -2889.6
+          }
+        },
+        {
+          "cx": 3001.18,
+          "cz": -3088.54,
+          "len": 38.08,
+          "wid": 9.8,
+          "yaw": 1.5708,
+          "fill": 0.993,
+          "ymin": 164.84,
+          "eave_y": 180.19,
+          "ymax": 180.19,
+          "eave_h": 15.35,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            226,
+            212
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            2996.28,
+            3006.08,
+            -3107.58,
+            -3069.5
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2995.5,
+            "maxX": 3006.9,
+            "minZ": -3108.4,
+            "maxZ": -3068.7
+          }
+        },
+        {
+          "cx": 2876.8,
+          "cz": -2984.15,
+          "len": 48.68,
+          "wid": 23.35,
+          "yaw": 1.56,
+          "fill": 0.931,
+          "ymin": 165.79,
+          "eave_y": 172.41,
+          "ymax": 172.41,
+          "eave_h": 6.62,
+          "ridge_h": 0.0,
+          "w_col": [
+            2,
+            211,
+            210
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            2865.06,
+            2888.68,
+            -3008.56,
+            -2959.72
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": true,
+          "mask": {
+            "minX": 2864.3,
+            "maxX": 2889.5,
+            "minZ": -3009.4,
+            "maxZ": -2958.9
+          }
+        },
+        {
+          "cx": 3099.99,
+          "cz": -3250.04,
+          "len": 28.86,
+          "wid": 12.96,
+          "yaw": 0.0,
+          "fill": 0.981,
+          "ymin": 161.3,
+          "eave_y": 185.07,
+          "ymax": 185.07,
+          "eave_h": 23.77,
+          "ridge_h": 0.0,
+          "w_col": [
+            5,
+            227,
+            223
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            3085.56,
+            3114.42,
+            -3256.52,
+            -3243.56
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3084.8,
+            "maxX": 3115.2,
+            "minZ": -3257.3,
+            "maxZ": -3242.8
+          }
+        },
+        {
+          "cx": 3309.61,
+          "cz": -2927.03,
+          "len": 29.04,
+          "wid": 12.43,
+          "yaw": -2.1984,
+          "fill": 0.958,
+          "ymin": 157.46,
+          "eave_y": 166.01,
+          "ymax": 168.47,
+          "eave_h": 8.55,
+          "ridge_h": 2.46,
+          "w_col": [
+            0,
+            214,
+            202
+          ],
+          "r_col": [
+            8,
+            122,
+            80
+          ],
+          "bbox": [
+            3296.88,
+            3322.34,
+            -2940.58,
+            -2911.74
+          ],
+          "street_side": -1,
+          "road_name": "Hannah-Arendt-Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3296.1,
+            "maxX": 3323.1,
+            "minZ": -2941.4,
+            "maxZ": -2910.9
+          }
+        },
+        {
+          "cx": 3061.45,
+          "cz": -3104.7,
+          "len": 38.04,
+          "wid": 9.78,
+          "yaw": 1.5708,
+          "fill": 0.995,
+          "ymin": 164.0,
+          "eave_y": 178.28,
+          "ymax": 178.28,
+          "eave_h": 14.28,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            212,
+            197
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3056.56,
+            3066.34,
+            -3123.72,
+            -3085.68
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3055.8,
+            "maxX": 3067.1,
+            "minZ": -3124.5,
+            "maxZ": -3084.9
+          }
+        },
+        {
+          "cx": 2940.92,
+          "cz": -3072.38,
+          "len": 38.0,
+          "wid": 9.66,
+          "yaw": -1.5713,
+          "fill": 0.999,
+          "ymin": 166.8,
+          "eave_y": 181.03,
+          "ymax": 181.03,
+          "eave_h": 14.23,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            236,
+            222
+          ],
+          "r_col": [
+            9,
+            138,
+            138
+          ],
+          "bbox": [
+            2936.08,
+            2945.76,
+            -3091.38,
+            -3053.38
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 2935.3,
+            "maxX": 2946.6,
+            "minZ": -3092.2,
+            "maxZ": -3052.6
+          }
+        }
+      ],
+      "cadastral_garages": [
+        {
+          "cx": 3423.93,
+          "cz": -3048.77,
+          "len": 26.85,
+          "wid": 6.62,
+          "yaw": 3.0727,
+          "fill": 0.922,
+          "ymin": 156.82,
+          "eave_y": 160.83,
+          "ymax": 160.83,
+          "eave_h": 4.01,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            214,
+            208
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            3410.32,
+            3437.54,
+            -3052.18,
+            -3045.36
+          ],
+          "door_side": -1,
+          "mask": {
+            "minX": 3409.7,
+            "maxX": 3438.1,
+            "minZ": -3052.8,
+            "maxZ": -3044.8
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 3443.24,
+          "cz": -3029.65,
+          "len": 14.85,
+          "wid": 5.62,
+          "yaw": -1.6349,
+          "fill": 0.999,
+          "ymin": 156.47,
+          "eave_y": 160.18,
+          "ymax": 160.18,
+          "eave_h": 3.71,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            204,
+            200
+          ],
+          "r_col": [
+            9,
+            138,
+            138
+          ],
+          "bbox": [
+            3439.96,
+            3446.52,
+            -3037.24,
+            -3022.08
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 3439.4,
+            "maxX": 3447.1,
+            "minZ": -3037.8,
+            "maxZ": -3021.5
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 3456.75,
+          "cz": -3031.95,
+          "len": 11.9,
+          "wid": 5.67,
+          "yaw": 1.5105,
+          "fill": 0.998,
+          "ymin": 156.43,
+          "eave_y": 159.92,
+          "ymax": 159.92,
+          "eave_h": 3.49,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            196,
+            192
+          ],
+          "r_col": [
+            9,
+            138,
+            138
+          ],
+          "bbox": [
+            3453.58,
+            3459.92,
+            -3038.06,
+            -3025.84
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 3453.0,
+            "maxX": 3460.5,
+            "minZ": -3038.7,
+            "maxZ": -3025.2
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 3045.67,
+          "cz": -2935.35,
+          "len": 9.02,
+          "wid": 6.6,
+          "yaw": -2.0842,
+          "fill": 0.996,
+          "ymin": 162.65,
+          "eave_y": 166.75,
+          "ymax": 166.75,
+          "eave_h": 4.1,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            218,
+            208
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            3040.58,
+            3050.76,
+            -2940.88,
+            -2929.82
+          ],
+          "door_side": -1,
+          "mask": {
+            "minX": 3040.0,
+            "maxX": 3051.4,
+            "minZ": -2941.5,
+            "maxZ": -2929.2
+          },
+          "source": "hvbg_cadastral"
+        }
+      ],
+      "courtyards": [
+        {
+          "cx": 3014.92,
+          "cz": -3018.63,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -0.0005,
+          "bldg_side": -1,
+          "host_bldg_idx": 1,
+          "nearby_bldgs": 3,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 3014.92,
+            "cz": -3012.83,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -0.0005,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 3065.14,
+          "cz": -2993.66,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 1.5691,
+          "bldg_side": -1,
+          "host_bldg_idx": 9,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 3059.34,
+            "cz": -2993.65,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 1.5691,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 3019.58,
+          "cz": -3096.54,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 1.5708,
+          "bldg_side": 1,
+          "host_bldg_idx": 13,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 3025.38,
+            "cz": -3096.54,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 1.5708,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 2959.25,
+          "cz": -3080.39,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -1.5713,
+          "bldg_side": -1,
+          "host_bldg_idx": 18,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 2965.05,
+            "cz": -3080.39,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -1.5713,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        }
+      ],
+      "masks": [
+        {
+          "minX": 2909.4,
+          "maxX": 2938.1,
+          "minZ": -3018.0,
+          "maxZ": -2985.0
+        },
+        {
+          "minX": 3002.4,
+          "maxX": 3043.4,
+          "minZ": -3042.7,
+          "maxZ": -3031.3
+        },
+        {
+          "minX": 3310.7,
+          "maxX": 3334.9,
+          "minZ": -3119.0,
+          "maxZ": -3088.0
+        },
+        {
+          "minX": 3399.1,
+          "maxX": 3423.6,
+          "minZ": -3091.7,
+          "maxZ": -3060.7
+        },
+        {
+          "minX": 2962.5,
+          "maxX": 3012.9,
+          "minZ": -2997.5,
+          "maxZ": -2983.1
+        },
+        {
+          "minX": 3006.2,
+          "maxX": 3058.4,
+          "minZ": -3148.7,
+          "maxZ": -3136.0
+        },
+        {
+          "minX": 3354.5,
+          "maxX": 3383.5,
+          "minZ": -2957.4,
+          "maxZ": -2927.0
+        },
+        {
+          "minX": 2885.6,
+          "maxX": 2937.9,
+          "minZ": -3116.2,
+          "maxZ": -3103.4
+        },
+        {
+          "minX": 2945.9,
+          "maxX": 2998.1,
+          "minZ": -3132.5,
+          "maxZ": -3119.7
+        },
+        {
+          "minX": 3077.8,
+          "maxX": 3091.7,
+          "minZ": -3018.1,
+          "maxZ": -2969.3
+        },
+        {
+          "minX": 3041.7,
+          "maxX": 3053.1,
+          "minZ": -3019.1,
+          "maxZ": -2979.4
+        },
+        {
+          "minX": 3353.7,
+          "maxX": 3386.3,
+          "minZ": -3098.0,
+          "maxZ": -3080.7
+        },
+        {
+          "minX": 3356.2,
+          "maxX": 3385.6,
+          "minZ": -2920.6,
+          "maxZ": -2889.6
+        },
+        {
+          "minX": 2995.5,
+          "maxX": 3006.9,
+          "minZ": -3108.4,
+          "maxZ": -3068.7
+        },
+        {
+          "minX": 2864.3,
+          "maxX": 2889.5,
+          "minZ": -3009.4,
+          "maxZ": -2958.9
+        },
+        {
+          "minX": 3084.8,
+          "maxX": 3115.2,
+          "minZ": -3257.3,
+          "maxZ": -3242.8
+        },
+        {
+          "minX": 3296.1,
+          "maxX": 3323.1,
+          "minZ": -2941.4,
+          "maxZ": -2910.9
+        },
+        {
+          "minX": 3055.8,
+          "maxX": 3067.1,
+          "minZ": -3124.5,
+          "maxZ": -3084.9
+        },
+        {
+          "minX": 2935.3,
+          "maxX": 2946.6,
+          "minZ": -3092.2,
+          "maxZ": -3052.6
+        },
+        {
+          "minX": 3409.7,
+          "maxX": 3438.1,
+          "minZ": -3052.8,
+          "maxZ": -3044.8
+        },
+        {
+          "minX": 3439.4,
+          "maxX": 3447.1,
+          "minZ": -3037.8,
+          "maxZ": -3021.5
+        },
+        {
+          "minX": 3453.0,
+          "maxX": 3460.5,
+          "minZ": -3038.7,
+          "maxZ": -3025.2
+        },
+        {
+          "minX": 3040.0,
+          "maxX": 3051.4,
+          "minZ": -2941.5,
+          "maxZ": -2929.2
+        }
+      ]
+    },
+    {
+      "id": "kassel_oberzwehren_east_keilsberg",
+      "glb": "kassel_oberzwehren_east_keilsberg.glb",
+      "title": "Oberzwehren East (Altenbaunaer Str. / Keilsbergstr. / Im Aehrenfeld / Am Goldbach)",
+      "anchor": [
+        3920.0,
+        -2820.0
+      ],
+      "radius": 640.0,
+      "roi": [
+        3710.0,
+        4145.0,
+        -3035.0,
+        -2565.0
+      ],
+      "tiles": [
+        [
+          407,
+          393
+        ],
+        [
+          407,
+          394
+        ],
+        [
+          408,
+          393
+        ],
+        [
+          408,
+          394
+        ]
+      ],
+      "sign_names": [
+        "Altenbaunaer Str.",
+        "Keilsbergstr.",
+        "Im Aehrenfeld"
+      ],
+      "buildings": [
+        {
+          "cx": 3902.05,
+          "cz": -2959.28,
+          "len": 24.25,
+          "wid": 16.16,
+          "yaw": 1.2997,
+          "fill": 0.801,
+          "ymin": 156.25,
+          "eave_y": 167.22,
+          "ymax": 170.51,
+          "eave_h": 10.97,
+          "ridge_h": 3.29,
+          "w_col": [
+            1,
+            206,
+            200
+          ],
+          "r_col": [
+            8,
+            111,
+            75
+          ],
+          "bbox": [
+            3892.32,
+            3909.46,
+            -2972.66,
+            -2946.92
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3891.5,
+            "maxX": 3910.3,
+            "minZ": -2973.5,
+            "maxZ": -2946.1
+          }
+        },
+        {
+          "cx": 4069.55,
+          "cz": -2738.34,
+          "len": 28.57,
+          "wid": 14.53,
+          "yaw": 1.3809,
+          "fill": 0.86,
+          "ymin": 159.05,
+          "eave_y": 170.21,
+          "ymax": 171.71,
+          "eave_h": 11.16,
+          "ridge_h": 1.5,
+          "w_col": [
+            0,
+            219,
+            206
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            4059.82,
+            4079.24,
+            -2751.94,
+            -2723.58
+          ],
+          "street_side": 1,
+          "road_name": "Am Goldbach",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4059.0,
+            "maxX": 4080.0,
+            "minZ": -2752.7,
+            "maxZ": -2722.8
+          }
+        },
+        {
+          "cx": 3847.67,
+          "cz": -2929.61,
+          "len": 43.18,
+          "wid": 18.72,
+          "yaw": -0.3471,
+          "fill": 0.823,
+          "ymin": 156.71,
+          "eave_y": 166.88,
+          "ymax": 169.71,
+          "eave_h": 10.17,
+          "ridge_h": 2.83,
+          "w_col": [
+            0,
+            214,
+            211
+          ],
+          "r_col": [
+            8,
+            122,
+            75
+          ],
+          "bbox": [
+            3824.88,
+            3867.86,
+            -2944.62,
+            -2915.08
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3824.1,
+            "maxX": 3868.7,
+            "minZ": -2945.4,
+            "maxZ": -2914.3
+          }
+        },
+        {
+          "cx": 4038.32,
+          "cz": -2901.74,
+          "len": 52.61,
+          "wid": 11.98,
+          "yaw": -1.7911,
+          "fill": 0.859,
+          "ymin": 155.99,
+          "eave_y": 165.85,
+          "ymax": 168.99,
+          "eave_h": 9.86,
+          "ridge_h": 3.14,
+          "w_col": [
+            0,
+            216,
+            210
+          ],
+          "r_col": [
+            8,
+            122,
+            73
+          ],
+          "bbox": [
+            4027.1,
+            4049.72,
+            -2927.46,
+            -2874.76
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4026.3,
+            "maxX": 4050.5,
+            "minZ": -2928.3,
+            "maxZ": -2874.0
+          }
+        },
+        {
+          "cx": 3932.12,
+          "cz": -2811.84,
+          "len": 28.95,
+          "wid": 13.89,
+          "yaw": -0.2814,
+          "fill": 0.859,
+          "ymin": 159.9,
+          "eave_y": 169.65,
+          "ymax": 172.14,
+          "eave_h": 9.75,
+          "ridge_h": 2.49,
+          "w_col": [
+            0,
+            223,
+            214
+          ],
+          "r_col": [
+            8,
+            107,
+            75
+          ],
+          "bbox": [
+            3916.64,
+            3946.8,
+            -2821.92,
+            -2801.84
+          ],
+          "street_side": -1,
+          "road_name": "Im \u00c4hrenfeld",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3915.8,
+            "maxX": 3947.6,
+            "minZ": -2822.7,
+            "maxZ": -2801.0
+          }
+        },
+        {
+          "cx": 4036.55,
+          "cz": -2723.33,
+          "len": 20.39,
+          "wid": 12.68,
+          "yaw": 1.4105,
+          "fill": 0.881,
+          "ymin": 160.41,
+          "eave_y": 168.78,
+          "ymax": 171.57,
+          "eave_h": 8.37,
+          "ridge_h": 2.79,
+          "w_col": [
+            0,
+            211,
+            209
+          ],
+          "r_col": [
+            8,
+            112,
+            73
+          ],
+          "bbox": [
+            4030.64,
+            4043.74,
+            -2734.4,
+            -2712.88
+          ],
+          "street_side": -1,
+          "road_name": "Am Goldbach",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4029.8,
+            "maxX": 4044.5,
+            "minZ": -2735.2,
+            "maxZ": -2712.1
+          }
+        },
+        {
+          "cx": 4076.83,
+          "cz": -2910.04,
+          "len": 36.36,
+          "wid": 10.4,
+          "yaw": -0.2332,
+          "fill": 0.979,
+          "ymin": 157.13,
+          "eave_y": 170.73,
+          "ymax": 170.73,
+          "eave_h": 13.6,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            245,
+            241
+          ],
+          "r_col": [
+            8,
+            112,
+            73
+          ],
+          "bbox": [
+            4057.94,
+            4095.7,
+            -2918.26,
+            -2900.78
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4057.1,
+            "maxX": 4096.5,
+            "minZ": -2919.1,
+            "maxZ": -2900.0
+          }
+        },
+        {
+          "cx": 4052.24,
+          "cz": -2846.47,
+          "len": 16.56,
+          "wid": 10.57,
+          "yaw": -1.9548,
+          "fill": 0.979,
+          "ymin": 156.63,
+          "eave_y": 172.03,
+          "ymax": 172.71,
+          "eave_h": 15.4,
+          "ridge_h": 0.69,
+          "w_col": [
+            0,
+            224,
+            213
+          ],
+          "r_col": [
+            8,
+            112,
+            73
+          ],
+          "bbox": [
+            4044.24,
+            4059.68,
+            -2856.12,
+            -2836.82
+          ],
+          "street_side": -1,
+          "road_name": "Am Goldbach",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4043.4,
+            "maxX": 4060.5,
+            "minZ": -2856.9,
+            "maxZ": -2836.0
+          }
+        },
+        {
+          "cx": 4061.43,
+          "cz": -2809.59,
+          "len": 20.55,
+          "wid": 13.8,
+          "yaw": 1.3996,
+          "fill": 0.954,
+          "ymin": 157.17,
+          "eave_y": 167.04,
+          "ymax": 170.04,
+          "eave_h": 9.87,
+          "ridge_h": 3.0,
+          "w_col": [
+            0,
+            212,
+            202
+          ],
+          "r_col": [
+            8,
+            109,
+            75
+          ],
+          "bbox": [
+            4052.88,
+            4068.82,
+            -2820.62,
+            -2799.08
+          ],
+          "street_side": 1,
+          "road_name": "Am Goldbach",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4052.1,
+            "maxX": 4069.6,
+            "minZ": -2821.4,
+            "maxZ": -2798.3
+          }
+        },
+        {
+          "cx": 4069.54,
+          "cz": -2603.67,
+          "len": 35.06,
+          "wid": 17.65,
+          "yaw": -1.4492,
+          "fill": 0.793,
+          "ymin": 162.14,
+          "eave_y": 171.56,
+          "ymax": 175.45,
+          "eave_h": 9.42,
+          "ridge_h": 3.89,
+          "w_col": [
+            1,
+            218,
+            210
+          ],
+          "r_col": [
+            9,
+            132,
+            112
+          ],
+          "bbox": [
+            4059.2,
+            4076.6,
+            -2621.48,
+            -2585.24
+          ],
+          "street_side": -1,
+          "road_name": "Am Goldbach",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4058.4,
+            "maxX": 4077.4,
+            "minZ": -2622.3,
+            "maxZ": -2584.4
+          }
+        },
+        {
+          "cx": 4071.44,
+          "cz": -2946.42,
+          "len": 30.79,
+          "wid": 9.53,
+          "yaw": -3.1228,
+          "fill": 0.998,
+          "ymin": 156.61,
+          "eave_y": 167.93,
+          "ymax": 170.28,
+          "eave_h": 11.32,
+          "ridge_h": 2.35,
+          "w_col": [
+            0,
+            210,
+            172
+          ],
+          "r_col": [
+            8,
+            126,
+            74
+          ],
+          "bbox": [
+            4055.96,
+            4086.92,
+            -2951.44,
+            -2941.36
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4055.2,
+            "maxX": 4087.7,
+            "minZ": -2952.2,
+            "maxZ": -2940.6
+          }
+        },
+        {
+          "cx": 3903.05,
+          "cz": -2909.85,
+          "len": 14.55,
+          "wid": 12.87,
+          "yaw": 1.3098,
+          "fill": 0.858,
+          "ymin": 157.4,
+          "eave_y": 166.04,
+          "ymax": 166.64,
+          "eave_h": 8.64,
+          "ridge_h": 0.6,
+          "w_col": [
+            0,
+            221,
+            208
+          ],
+          "r_col": [
+            8,
+            116,
+            63
+          ],
+          "bbox": [
+            3895.48,
+            3909.42,
+            -2917.72,
+            -2902.36
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3894.7,
+            "maxX": 3910.2,
+            "minZ": -2918.5,
+            "maxZ": -2901.6
+          }
+        },
+        {
+          "cx": 3729.19,
+          "cz": -2642.5,
+          "len": 39.28,
+          "wid": 25.53,
+          "yaw": 1.469,
+          "fill": 0.895,
+          "ymin": 165.25,
+          "eave_y": 176.25,
+          "ymax": 179.52,
+          "eave_h": 11.0,
+          "ridge_h": 3.27,
+          "w_col": [
+            0,
+            225,
+            217
+          ],
+          "r_col": [
+            8,
+            140,
+            85
+          ],
+          "bbox": [
+            3717.64,
+            3743.26,
+            -2663.26,
+            -2621.72
+          ],
+          "street_side": 1,
+          "road_name": "Keilsbergstra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3716.8,
+            "maxX": 3744.1,
+            "minZ": -2664.1,
+            "maxZ": -2620.9
+          }
+        },
+        {
+          "cx": 3920.81,
+          "cz": -2914.54,
+          "len": 14.53,
+          "wid": 12.87,
+          "yaw": 1.3117,
+          "fill": 0.858,
+          "ymin": 157.35,
+          "eave_y": 166.06,
+          "ymax": 166.55,
+          "eave_h": 8.71,
+          "ridge_h": 0.49,
+          "w_col": [
+            0,
+            218,
+            212
+          ],
+          "r_col": [
+            8,
+            122,
+            75
+          ],
+          "bbox": [
+            3913.26,
+            3927.18,
+            -2922.38,
+            -2907.06
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3912.5,
+            "maxX": 3928.0,
+            "minZ": -2923.2,
+            "maxZ": -2906.3
+          }
+        },
+        {
+          "cx": 3872.1,
+          "cz": -2901.12,
+          "len": 15.64,
+          "wid": 12.88,
+          "yaw": 1.3098,
+          "fill": 0.838,
+          "ymin": 157.69,
+          "eave_y": 166.39,
+          "ymax": 166.88,
+          "eave_h": 8.7,
+          "ridge_h": 0.49,
+          "w_col": [
+            0,
+            218,
+            214
+          ],
+          "r_col": [
+            8,
+            124,
+            85
+          ],
+          "bbox": [
+            3864.4,
+            3878.32,
+            -2909.52,
+            -2893.1
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3863.6,
+            "maxX": 3879.1,
+            "minZ": -2910.3,
+            "maxZ": -2892.3
+          }
+        },
+        {
+          "cx": 3931.03,
+          "cz": -2782.47,
+          "len": 15.27,
+          "wid": 13.86,
+          "yaw": -0.1725,
+          "fill": 0.853,
+          "ymin": 160.75,
+          "eave_y": 168.76,
+          "ymax": 171.77,
+          "eave_h": 8.01,
+          "ridge_h": 3.01,
+          "w_col": [
+            0,
+            230,
+            220
+          ],
+          "r_col": [
+            8,
+            107,
+            63
+          ],
+          "bbox": [
+            3922.74,
+            3939.64,
+            -2789.14,
+            -2774.84
+          ],
+          "street_side": 1,
+          "road_name": "Rotk\u00e4ppchenweg",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3921.9,
+            "maxX": 3940.4,
+            "minZ": -2789.9,
+            "maxZ": -2774.0
+          }
+        },
+        {
+          "cx": 4012.18,
+          "cz": -3023.09,
+          "len": 43.81,
+          "wid": 12.97,
+          "yaw": -1.788,
+          "fill": 0.817,
+          "ymin": 154.75,
+          "eave_y": 163.83,
+          "ymax": 167.98,
+          "eave_h": 9.08,
+          "ridge_h": 4.15,
+          "w_col": [
+            0,
+            218,
+            210
+          ],
+          "r_col": [
+            8,
+            119,
+            73
+          ],
+          "bbox": [
+            4001.48,
+            4017.52,
+            -3045.86,
+            -3000.3
+          ],
+          "street_side": 1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4000.7,
+            "maxX": 4018.3,
+            "minZ": -3046.7,
+            "maxZ": -2999.5
+          }
+        },
+        {
+          "cx": 3954.17,
+          "cz": -2756.98,
+          "len": 15.83,
+          "wid": 12.03,
+          "yaw": 2.969,
+          "fill": 0.892,
+          "ymin": 160.78,
+          "eave_y": 171.92,
+          "ymax": 172.85,
+          "eave_h": 11.14,
+          "ridge_h": 0.93,
+          "w_col": [
+            0,
+            205,
+            146
+          ],
+          "r_col": [
+            8,
+            75,
+            75
+          ],
+          "bbox": [
+            3945.58,
+            3962.18,
+            -2764.24,
+            -2750.3
+          ],
+          "street_side": 1,
+          "road_name": "Rotk\u00e4ppchenweg",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3944.8,
+            "maxX": 3963.0,
+            "minZ": -2765.0,
+            "maxZ": -2749.5
+          }
+        },
+        {
+          "cx": 3882.16,
+          "cz": -2835.67,
+          "len": 27.82,
+          "wid": 13.65,
+          "yaw": 1.2965,
+          "fill": 0.917,
+          "ymin": 161.14,
+          "eave_y": 169.6,
+          "ymax": 171.45,
+          "eave_h": 8.46,
+          "ridge_h": 1.85,
+          "w_col": [
+            1,
+            197,
+            190
+          ],
+          "r_col": [
+            8,
+            111,
+            72
+          ],
+          "bbox": [
+            3874.36,
+            3891.86,
+            -2850.9,
+            -2820.6
+          ],
+          "street_side": -1,
+          "road_name": "Rotk\u00e4ppchenweg",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 3873.6,
+            "maxX": 3892.7,
+            "minZ": -2851.7,
+            "maxZ": -2819.8
+          }
+        }
+      ],
+      "cadastral_garages": [
+        {
+          "cx": 4057.71,
+          "cz": -2932.5,
+          "len": 9.02,
+          "wid": 6.0,
+          "yaw": 1.3957,
+          "fill": 0.996,
+          "ymin": 156.61,
+          "eave_y": 160.16,
+          "ymax": 160.16,
+          "eave_h": 3.55,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            228,
+            217
+          ],
+          "r_col": [
+            9,
+            111,
+            112
+          ],
+          "bbox": [
+            4053.98,
+            4061.44,
+            -2937.46,
+            -2927.54
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 4053.4,
+            "maxX": 4062.0,
+            "minZ": -2938.1,
+            "maxZ": -2926.9
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 4051.57,
+          "cz": -2961.17,
+          "len": 9.02,
+          "wid": 6.02,
+          "yaw": -1.7469,
+          "fill": 0.996,
+          "ymin": 156.3,
+          "eave_y": 159.93,
+          "ymax": 159.93,
+          "eave_h": 3.63,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            238,
+            234
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            4047.82,
+            4055.32,
+            -2966.12,
+            -2956.2
+          ],
+          "door_side": -1,
+          "mask": {
+            "minX": 4047.2,
+            "maxX": 4055.9,
+            "minZ": -2966.7,
+            "maxZ": -2955.6
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 4048.16,
+          "cz": -2975.59,
+          "len": 9.01,
+          "wid": 6.02,
+          "yaw": 1.2847,
+          "fill": 0.995,
+          "ymin": 156.69,
+          "eave_y": 159.97,
+          "ymax": 159.97,
+          "eave_h": 3.28,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            228,
+            214
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            4044.0,
+            4052.3,
+            -2980.76,
+            -2970.42
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 4043.4,
+            "maxX": 4052.9,
+            "minZ": -2981.4,
+            "maxZ": -2969.8
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 3847.51,
+          "cz": -2814.38,
+          "len": 8.87,
+          "wid": 5.74,
+          "yaw": 1.2987,
+          "fill": 0.998,
+          "ymin": 161.87,
+          "eave_y": 165.65,
+          "ymax": 165.65,
+          "eave_h": 3.78,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            212,
+            206
+          ],
+          "r_col": [
+            9,
+            154,
+            152
+          ],
+          "bbox": [
+            3843.56,
+            3851.46,
+            -2819.42,
+            -2809.34
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 3843.0,
+            "maxX": 3852.1,
+            "minZ": -2820.0,
+            "maxZ": -2808.7
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 4131.99,
+          "cz": -2738.75,
+          "len": 10.7,
+          "wid": 6.42,
+          "yaw": 3.1117,
+          "fill": 0.999,
+          "ymin": 161.0,
+          "eave_y": 165.03,
+          "ymax": 165.03,
+          "eave_h": 4.03,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            201,
+            184
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            4126.56,
+            4137.44,
+            -2742.12,
+            -2735.38
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 4126.0,
+            "maxX": 4138.0,
+            "minZ": -2742.7,
+            "maxZ": -2734.8
+          },
+          "source": "hvbg_cadastral"
+        }
+      ],
+      "courtyards": [
+        {
+          "cx": 4083.13,
+          "cz": -2821.46,
+          "len": 24.0,
+          "wid": 16.0,
+          "yaw": 1.3996,
+          "bldg_side": 1,
+          "host_bldg_idx": 8,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 4087.86,
+            "cz": -2822.28,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 1.3996,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 4080.52,
+          "cz": -2929.11,
+          "len": 24.0,
+          "wid": 16.0,
+          "yaw": -0.2332,
+          "bldg_side": 1,
+          "host_bldg_idx": 6,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 4079.41,
+            "cz": -2933.78,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -0.2332,
+            "door_side": 1,
+            "n_bays": 6
+          }
+        }
+      ],
+      "masks": [
+        {
+          "minX": 3891.5,
+          "maxX": 3910.3,
+          "minZ": -2973.5,
+          "maxZ": -2946.1
+        },
+        {
+          "minX": 4059.0,
+          "maxX": 4080.0,
+          "minZ": -2752.7,
+          "maxZ": -2722.8
+        },
+        {
+          "minX": 3824.1,
+          "maxX": 3868.7,
+          "minZ": -2945.4,
+          "maxZ": -2914.3
+        },
+        {
+          "minX": 4026.3,
+          "maxX": 4050.5,
+          "minZ": -2928.3,
+          "maxZ": -2874.0
+        },
+        {
+          "minX": 3915.8,
+          "maxX": 3947.6,
+          "minZ": -2822.7,
+          "maxZ": -2801.0
+        },
+        {
+          "minX": 4029.8,
+          "maxX": 4044.5,
+          "minZ": -2735.2,
+          "maxZ": -2712.1
+        },
+        {
+          "minX": 4057.1,
+          "maxX": 4096.5,
+          "minZ": -2919.1,
+          "maxZ": -2900.0
+        },
+        {
+          "minX": 4043.4,
+          "maxX": 4060.5,
+          "minZ": -2856.9,
+          "maxZ": -2836.0
+        },
+        {
+          "minX": 4052.1,
+          "maxX": 4069.6,
+          "minZ": -2821.4,
+          "maxZ": -2798.3
+        },
+        {
+          "minX": 4058.4,
+          "maxX": 4077.4,
+          "minZ": -2622.3,
+          "maxZ": -2584.4
+        },
+        {
+          "minX": 4055.2,
+          "maxX": 4087.7,
+          "minZ": -2952.2,
+          "maxZ": -2940.6
+        },
+        {
+          "minX": 3894.7,
+          "maxX": 3910.2,
+          "minZ": -2918.5,
+          "maxZ": -2901.6
+        },
+        {
+          "minX": 3716.8,
+          "maxX": 3744.1,
+          "minZ": -2664.1,
+          "maxZ": -2620.9
+        },
+        {
+          "minX": 3912.5,
+          "maxX": 3928.0,
+          "minZ": -2923.2,
+          "maxZ": -2906.3
+        },
+        {
+          "minX": 3863.6,
+          "maxX": 3879.1,
+          "minZ": -2910.3,
+          "maxZ": -2892.3
+        },
+        {
+          "minX": 3921.9,
+          "maxX": 3940.4,
+          "minZ": -2789.9,
+          "maxZ": -2774.0
+        },
+        {
+          "minX": 4000.7,
+          "maxX": 4018.3,
+          "minZ": -3046.7,
+          "maxZ": -2999.5
+        },
+        {
+          "minX": 3944.8,
+          "maxX": 3963.0,
+          "minZ": -2765.0,
+          "maxZ": -2749.5
+        },
+        {
+          "minX": 3873.6,
+          "maxX": 3892.7,
+          "minZ": -2851.7,
+          "maxZ": -2819.8
+        },
+        {
+          "minX": 4053.4,
+          "maxX": 4062.0,
+          "minZ": -2938.1,
+          "maxZ": -2926.9
+        },
+        {
+          "minX": 4047.2,
+          "maxX": 4055.9,
+          "minZ": -2966.7,
+          "maxZ": -2955.6
+        },
+        {
+          "minX": 4043.4,
+          "maxX": 4052.9,
+          "minZ": -2981.4,
+          "maxZ": -2969.8
+        },
+        {
+          "minX": 3843.0,
+          "maxX": 3852.1,
+          "minZ": -2820.0,
+          "maxZ": -2808.7
+        },
+        {
+          "minX": 4126.0,
+          "maxX": 4138.0,
+          "minZ": -2742.7,
+          "maxZ": -2734.8
+        }
+      ]
+    },
+    {
+      "id": "kassel_niederzwehren_south_b3",
+      "glb": "kassel_niederzwehren_south_b3.glb",
+      "title": "Niederzwehren South B3 (Frankfurter Strasse / Brueder-Grimm-Str. / Ernteweg)",
+      "anchor": [
+        4485.0,
+        -3280.0
+      ],
+      "radius": 660.0,
+      "roi": [
+        4230.0,
+        4760.0,
+        -3465.0,
+        -3040.0
+      ],
+      "tiles": [
+        [
+          408,
+          392
+        ],
+        [
+          408,
+          393
+        ],
+        [
+          408,
+          394
+        ],
+        [
+          409,
+          392
+        ],
+        [
+          409,
+          393
+        ],
+        [
+          409,
+          394
+        ]
+      ],
+      "sign_names": [
+        "Frankfurter Str. B3",
+        "Brueder-Grimm-Str.",
+        "Ernteweg"
+      ],
+      "buildings": [
+        {
+          "cx": 4420.45,
+          "cz": -3337.53,
+          "len": 37.96,
+          "wid": 20.01,
+          "yaw": 2.8601,
+          "fill": 0.838,
+          "ymin": 154.51,
+          "eave_y": 172.41,
+          "ymax": 172.41,
+          "eave_h": 17.9,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            214,
+            205
+          ],
+          "r_col": [
+            9,
+            138,
+            138
+          ],
+          "bbox": [
+            4399.44,
+            4440.48,
+            -3346.32,
+            -3322.66
+          ],
+          "street_side": -1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4398.6,
+            "maxX": 4441.3,
+            "minZ": -3347.1,
+            "maxZ": -3321.9
+          }
+        },
+        {
+          "cx": 4641.88,
+          "cz": -3333.68,
+          "len": 38.02,
+          "wid": 18.66,
+          "yaw": -2.1692,
+          "fill": 0.839,
+          "ymin": 157.28,
+          "eave_y": 169.88,
+          "ymax": 171.67,
+          "eave_h": 12.6,
+          "ridge_h": 1.79,
+          "w_col": [
+            2,
+            215,
+            218
+          ],
+          "r_col": [
+            10,
+            133,
+            139
+          ],
+          "bbox": [
+            4627.56,
+            4658.26,
+            -3353.54,
+            -3315.2
+          ],
+          "street_side": 1,
+          "road_name": "Wartekuppe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4626.8,
+            "maxX": 4659.1,
+            "minZ": -3354.3,
+            "maxZ": -3314.4
+          }
+        },
+        {
+          "cx": 4345.69,
+          "cz": -3227.5,
+          "len": 17.66,
+          "wid": 13.17,
+          "yaw": -0.4731,
+          "fill": 0.795,
+          "ymin": 157.54,
+          "eave_y": 173.46,
+          "ymax": 173.46,
+          "eave_h": 15.92,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            216,
+            200
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            4336.28,
+            4354.94,
+            -3237.38,
+            -3222.22
+          ],
+          "street_side": 1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4335.5,
+            "maxX": 4355.7,
+            "minZ": -3238.2,
+            "maxZ": -3221.4
+          }
+        },
+        {
+          "cx": 4588.09,
+          "cz": -3400.44,
+          "len": 12.33,
+          "wid": 10.18,
+          "yaw": 1.1638,
+          "fill": 0.982,
+          "ymin": 154.32,
+          "eave_y": 167.55,
+          "ymax": 168.97,
+          "eave_h": 13.23,
+          "ridge_h": 1.42,
+          "w_col": [
+            0,
+            228,
+            215
+          ],
+          "r_col": [
+            8,
+            154,
+            85
+          ],
+          "bbox": [
+            4581.6,
+            4595.2,
+            -3408.12,
+            -3392.98
+          ],
+          "street_side": -1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4580.8,
+            "maxX": 4596.0,
+            "minZ": -3408.9,
+            "maxZ": -3392.2
+          }
+        },
+        {
+          "cx": 4289.94,
+          "cz": -3284.99,
+          "len": 11.91,
+          "wid": 11.12,
+          "yaw": -2.0179,
+          "fill": 0.907,
+          "ymin": 152.69,
+          "eave_y": 167.53,
+          "ymax": 168.05,
+          "eave_h": 14.84,
+          "ridge_h": 0.52,
+          "w_col": [
+            5,
+            215,
+            210
+          ],
+          "r_col": [
+            8,
+            107,
+            74
+          ],
+          "bbox": [
+            4283.18,
+            4296.16,
+            -3291.84,
+            -3277.22
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4282.4,
+            "maxX": 4297.0,
+            "minZ": -3292.6,
+            "maxZ": -3276.4
+          }
+        },
+        {
+          "cx": 4315.22,
+          "cz": -3295.67,
+          "len": 24.32,
+          "wid": 9.88,
+          "yaw": -0.4765,
+          "fill": 0.848,
+          "ymin": 155.26,
+          "eave_y": 164.53,
+          "ymax": 168.1,
+          "eave_h": 9.27,
+          "ridge_h": 3.57,
+          "w_col": [
+            1,
+            208,
+            191
+          ],
+          "r_col": [
+            8,
+            132,
+            75
+          ],
+          "bbox": [
+            4303.72,
+            4326.44,
+            -3305.36,
+            -3287.26
+          ],
+          "street_side": 1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4302.9,
+            "maxX": 4327.2,
+            "minZ": -3306.2,
+            "maxZ": -3286.5
+          }
+        },
+        {
+          "cx": 4375.22,
+          "cz": -3317.95,
+          "len": 22.72,
+          "wid": 7.71,
+          "yaw": 2.8541,
+          "fill": 0.97,
+          "ymin": 155.45,
+          "eave_y": 167.3,
+          "ymax": 168.15,
+          "eave_h": 11.85,
+          "ridge_h": 0.85,
+          "w_col": [
+            0,
+            236,
+            224
+          ],
+          "r_col": [
+            8,
+            136,
+            85
+          ],
+          "bbox": [
+            4364.18,
+            4386.78,
+            -3324.36,
+            -3311.44
+          ],
+          "street_side": -1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4363.4,
+            "maxX": 4387.6,
+            "minZ": -3325.2,
+            "maxZ": -3310.6
+          }
+        },
+        {
+          "cx": 4554.73,
+          "cz": -3382.17,
+          "len": 16.81,
+          "wid": 9.85,
+          "yaw": 2.6883,
+          "fill": 0.98,
+          "ymin": 153.57,
+          "eave_y": 163.34,
+          "ymax": 165.97,
+          "eave_h": 9.77,
+          "ridge_h": 2.63,
+          "w_col": [
+            0,
+            213,
+            208
+          ],
+          "r_col": [
+            8,
+            112,
+            74
+          ],
+          "bbox": [
+            4545.14,
+            4564.44,
+            -3390.2,
+            -3374.54
+          ],
+          "street_side": -1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4544.3,
+            "maxX": 4565.2,
+            "minZ": -3391.0,
+            "maxZ": -3373.7
+          }
+        },
+        {
+          "cx": 4313.15,
+          "cz": -3250.14,
+          "len": 16.37,
+          "wid": 11.91,
+          "yaw": -0.471,
+          "fill": 0.868,
+          "ymin": 155.0,
+          "eave_y": 166.92,
+          "ymax": 167.77,
+          "eave_h": 11.92,
+          "ridge_h": 0.85,
+          "w_col": [
+            0,
+            212,
+            204
+          ],
+          "r_col": [
+            8,
+            138,
+            85
+          ],
+          "bbox": [
+            4303.16,
+            4323.04,
+            -3256.12,
+            -3243.2
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4302.4,
+            "maxX": 4323.8,
+            "minZ": -3256.9,
+            "maxZ": -3242.4
+          }
+        },
+        {
+          "cx": 4328.68,
+          "cz": -3362.43,
+          "len": 21.47,
+          "wid": 20.52,
+          "yaw": 2.8874,
+          "fill": 0.843,
+          "ymin": 153.12,
+          "eave_y": 161.77,
+          "ymax": 163.41,
+          "eave_h": 8.65,
+          "ridge_h": 1.64,
+          "w_col": [
+            0,
+            208,
+            210
+          ],
+          "r_col": [
+            8,
+            112,
+            75
+          ],
+          "bbox": [
+            4319.36,
+            4338.48,
+            -3375.06,
+            -3349.98
+          ],
+          "street_side": 1,
+          "road_name": "Br\u00fcder-Grimm-Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4318.6,
+            "maxX": 4339.3,
+            "minZ": -3375.9,
+            "maxZ": -3349.2
+          }
+        },
+        {
+          "cx": 4340.93,
+          "cz": -3311.77,
+          "len": 21.78,
+          "wid": 11.12,
+          "yaw": -1.7737,
+          "fill": 0.871,
+          "ymin": 155.52,
+          "eave_y": 166.88,
+          "ymax": 168.89,
+          "eave_h": 11.36,
+          "ridge_h": 2.01,
+          "w_col": [
+            0,
+            225,
+            217
+          ],
+          "r_col": [
+            8,
+            111,
+            80
+          ],
+          "bbox": [
+            4334.14,
+            4347.26,
+            -3322.4,
+            -3300.56
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4333.3,
+            "maxX": 4348.1,
+            "minZ": -3323.2,
+            "maxZ": -3299.8
+          }
+        },
+        {
+          "cx": 4467.48,
+          "cz": -3299.47,
+          "len": 13.19,
+          "wid": 12.27,
+          "yaw": 2.7774,
+          "fill": 0.998,
+          "ymin": 154.59,
+          "eave_y": 165.84,
+          "ymax": 168.4,
+          "eave_h": 11.25,
+          "ridge_h": 2.56,
+          "w_col": [
+            0,
+            217,
+            211
+          ],
+          "r_col": [
+            8,
+            75,
+            75
+          ],
+          "bbox": [
+            4459.14,
+            4475.82,
+            -3307.54,
+            -3291.4
+          ],
+          "street_side": 1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4458.3,
+            "maxX": 4476.6,
+            "minZ": -3308.3,
+            "maxZ": -3290.6
+          }
+        },
+        {
+          "cx": 4538.71,
+          "cz": -3297.45,
+          "len": 15.13,
+          "wid": 10.06,
+          "yaw": 1.0008,
+          "fill": 0.956,
+          "ymin": 157.68,
+          "eave_y": 170.81,
+          "ymax": 172.17,
+          "eave_h": 13.13,
+          "ridge_h": 1.36,
+          "w_col": [
+            0,
+            234,
+            227
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            4531.28,
+            4546.94,
+            -3305.14,
+            -3288.44
+          ],
+          "street_side": -1,
+          "road_name": "",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4530.5,
+            "maxX": 4547.7,
+            "minZ": -3305.9,
+            "maxZ": -3287.6
+          }
+        },
+        {
+          "cx": 4520.21,
+          "cz": -3189.22,
+          "len": 34.35,
+          "wid": 13.19,
+          "yaw": 1.0761,
+          "fill": 0.882,
+          "ymin": 159.7,
+          "eave_y": 171.3,
+          "ymax": 172.65,
+          "eave_h": 11.6,
+          "ridge_h": 1.35,
+          "w_col": [
+            0,
+            213,
+            198
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            4509.34,
+            4533.86,
+            -3206.68,
+            -3172.76
+          ],
+          "street_side": 1,
+          "road_name": "Ludwig-Massie-Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4508.5,
+            "maxX": 4534.7,
+            "minZ": -3207.5,
+            "maxZ": -3172.0
+          }
+        },
+        {
+          "cx": 4257.56,
+          "cz": -3222.45,
+          "len": 19.63,
+          "wid": 9.52,
+          "yaw": -0.6597,
+          "fill": 0.934,
+          "ymin": 154.02,
+          "eave_y": 167.54,
+          "ymax": 168.01,
+          "eave_h": 13.52,
+          "ridge_h": 0.47,
+          "w_col": [
+            0,
+            202,
+            190
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            4249.4,
+            4268.22,
+            -3232.22,
+            -3212.68
+          ],
+          "street_side": -1,
+          "road_name": "Altenbaunaer Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4248.6,
+            "maxX": 4269.0,
+            "minZ": -3233.0,
+            "maxZ": -3211.9
+          }
+        },
+        {
+          "cx": 4320.65,
+          "cz": -3389.55,
+          "len": 20.36,
+          "wid": 10.09,
+          "yaw": 1.4961,
+          "fill": 0.933,
+          "ymin": 150.93,
+          "eave_y": 162.96,
+          "ymax": 163.8,
+          "eave_h": 12.03,
+          "ridge_h": 0.84,
+          "w_col": [
+            0,
+            220,
+            213
+          ],
+          "r_col": [
+            8,
+            140,
+            75
+          ],
+          "bbox": [
+            4315.14,
+            4326.44,
+            -3400.08,
+            -3379.14
+          ],
+          "street_side": -1,
+          "road_name": "Br\u00fcder-Grimm-Stra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4314.3,
+            "maxX": 4327.2,
+            "minZ": -3400.9,
+            "maxZ": -3378.3
+          }
+        },
+        {
+          "cx": 4561.9,
+          "cz": -3260.98,
+          "len": 19.41,
+          "wid": 10.07,
+          "yaw": 1.0032,
+          "fill": 0.992,
+          "ymin": 158.49,
+          "eave_y": 169.86,
+          "ymax": 169.86,
+          "eave_h": 11.37,
+          "ridge_h": 0.0,
+          "w_col": [
+            0,
+            229,
+            221
+          ],
+          "r_col": [
+            8,
+            92,
+            75
+          ],
+          "bbox": [
+            4552.44,
+            4571.36,
+            -3271.86,
+            -3250.2
+          ],
+          "street_side": -1,
+          "road_name": "Bingestra\u00dfe",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4551.6,
+            "maxX": 4572.2,
+            "minZ": -3272.7,
+            "maxZ": -3249.4
+          }
+        },
+        {
+          "cx": 4592.47,
+          "cz": -3437.57,
+          "len": 28.29,
+          "wid": 14.27,
+          "yaw": -2.1414,
+          "fill": 0.874,
+          "ymin": 154.02,
+          "eave_y": 163.24,
+          "ymax": 169.36,
+          "eave_h": 9.22,
+          "ridge_h": 6.12,
+          "w_col": [
+            0,
+            204,
+            195
+          ],
+          "r_col": [
+            8,
+            122,
+            73
+          ],
+          "bbox": [
+            4579.26,
+            4603.84,
+            -3452.12,
+            -3424.42
+          ],
+          "street_side": 1,
+          "road_name": "Am Fronhof",
+          "has_shopfront": false,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4578.5,
+            "maxX": 4604.6,
+            "minZ": -3452.9,
+            "maxZ": -3423.6
+          }
+        },
+        {
+          "cx": 4395.71,
+          "cz": -3215.81,
+          "len": 15.68,
+          "wid": 10.16,
+          "yaw": -1.7259,
+          "fill": 0.945,
+          "ymin": 158.73,
+          "eave_y": 170.95,
+          "ymax": 171.5,
+          "eave_h": 12.22,
+          "ridge_h": 0.55,
+          "w_col": [
+            0,
+            229,
+            226
+          ],
+          "r_col": [
+            8,
+            87,
+            80
+          ],
+          "bbox": [
+            4389.48,
+            4401.44,
+            -3224.32,
+            -3207.32
+          ],
+          "street_side": -1,
+          "road_name": "Frankfurter Stra\u00dfe",
+          "has_shopfront": true,
+          "is_commercial": false,
+          "mask": {
+            "minX": 4388.7,
+            "maxX": 4402.2,
+            "minZ": -3225.1,
+            "maxZ": -3206.5
+          }
+        }
+      ],
+      "cadastral_garages": [
+        {
+          "cx": 4286.99,
+          "cz": -3425.29,
+          "len": 8.66,
+          "wid": 5.47,
+          "yaw": -1.3466,
+          "fill": 0.958,
+          "ymin": 149.73,
+          "eave_y": 153.79,
+          "ymax": 153.79,
+          "eave_h": 4.06,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            194,
+            190
+          ],
+          "r_col": [
+            9,
+            111,
+            112
+          ],
+          "bbox": [
+            4283.72,
+            4290.6,
+            -3430.1,
+            -3420.46
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 4283.1,
+            "maxX": 4291.2,
+            "minZ": -3430.7,
+            "maxZ": -3419.9
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 4516.63,
+          "cz": -3122.16,
+          "len": 8.92,
+          "wid": 7.76,
+          "yaw": -0.5633,
+          "fill": 0.862,
+          "ymin": 162.1,
+          "eave_y": 165.99,
+          "ymax": 165.99,
+          "eave_h": 3.89,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            210,
+            204
+          ],
+          "r_col": [
+            9,
+            111,
+            112
+          ],
+          "bbox": [
+            4511.28,
+            4520.56,
+            -3127.82,
+            -3116.52
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 4510.7,
+            "maxX": 4521.2,
+            "minZ": -3128.4,
+            "maxZ": -3115.9
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 4693.11,
+          "cz": -3202.84,
+          "len": 10.63,
+          "wid": 6.57,
+          "yaw": -0.7107,
+          "fill": 0.952,
+          "ymin": 161.96,
+          "eave_y": 166.18,
+          "ymax": 166.18,
+          "eave_h": 4.22,
+          "ridge_h": 0.0,
+          "w_col": [
+            1,
+            230,
+            226
+          ],
+          "r_col": [
+            9,
+            111,
+            112
+          ],
+          "bbox": [
+            4686.94,
+            4698.64,
+            -3208.78,
+            -3196.88
+          ],
+          "door_side": -1,
+          "mask": {
+            "minX": 4686.3,
+            "maxX": 4699.2,
+            "minZ": -3209.4,
+            "maxZ": -3196.3
+          },
+          "source": "hvbg_cadastral"
+        },
+        {
+          "cx": 4325.21,
+          "cz": -3101.83,
+          "len": 21.24,
+          "wid": 5.04,
+          "yaw": 2.6864,
+          "fill": 0.997,
+          "ymin": 161.23,
+          "eave_y": 165.42,
+          "ymax": 165.42,
+          "eave_h": 4.19,
+          "ridge_h": 0.0,
+          "w_col": [
+            5,
+            190,
+            186
+          ],
+          "r_col": [
+            9,
+            119,
+            119
+          ],
+          "bbox": [
+            4314.6,
+            4335.86,
+            -3108.74,
+            -3094.9
+          ],
+          "door_side": 1,
+          "mask": {
+            "minX": 4314.0,
+            "maxX": 4336.5,
+            "minZ": -3109.3,
+            "maxZ": -3094.3
+          },
+          "source": "hvbg_cadastral"
+        }
+      ],
+      "courtyards": [
+        {
+          "cx": 4314.85,
+          "cz": -3229.17,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": -0.471,
+          "bldg_side": -1,
+          "host_bldg_idx": 8,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 4317.48,
+            "cz": -3224.0,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": -0.471,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 4294.28,
+          "cz": -3379.55,
+          "len": 28.0,
+          "wid": 18.0,
+          "yaw": 1.4961,
+          "bldg_side": -1,
+          "host_bldg_idx": 15,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 4288.5,
+            "cz": -3379.12,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 1.4961,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 4535.65,
+          "cz": -3253.73,
+          "len": 24.0,
+          "wid": 16.0,
+          "yaw": 1.0032,
+          "bldg_side": -1,
+          "host_bldg_idx": 16,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 4531.6,
+            "cz": -3251.15,
+            "len": 19.2,
+            "wid": 5.6,
+            "yaw": 1.0032,
+            "door_side": -1,
+            "n_bays": 6
+          }
+        },
+        {
+          "cx": 4334.28,
+          "cz": -3340.89,
+          "len": 20.0,
+          "wid": 15.0,
+          "yaw": 2.8874,
+          "bldg_side": 1,
+          "host_bldg_idx": 9,
+          "nearby_bldgs": 2,
+          "has_garage_row": true,
+          "courtyard_garage": {
+            "cx": 4335.36,
+            "cz": -3336.73,
+            "len": 16.0,
+            "wid": 5.6,
+            "yaw": 2.8874,
+            "door_side": 1,
+            "n_bays": 5
+          }
+        }
+      ],
+      "masks": [
+        {
+          "minX": 4398.6,
+          "maxX": 4441.3,
+          "minZ": -3347.1,
+          "maxZ": -3321.9
+        },
+        {
+          "minX": 4626.8,
+          "maxX": 4659.1,
+          "minZ": -3354.3,
+          "maxZ": -3314.4
+        },
+        {
+          "minX": 4335.5,
+          "maxX": 4355.7,
+          "minZ": -3238.2,
+          "maxZ": -3221.4
+        },
+        {
+          "minX": 4580.8,
+          "maxX": 4596.0,
+          "minZ": -3408.9,
+          "maxZ": -3392.2
+        },
+        {
+          "minX": 4282.4,
+          "maxX": 4297.0,
+          "minZ": -3292.6,
+          "maxZ": -3276.4
+        },
+        {
+          "minX": 4302.9,
+          "maxX": 4327.2,
+          "minZ": -3306.2,
+          "maxZ": -3286.5
+        },
+        {
+          "minX": 4363.4,
+          "maxX": 4387.6,
+          "minZ": -3325.2,
+          "maxZ": -3310.6
+        },
+        {
+          "minX": 4544.3,
+          "maxX": 4565.2,
+          "minZ": -3391.0,
+          "maxZ": -3373.7
+        },
+        {
+          "minX": 4302.4,
+          "maxX": 4323.8,
+          "minZ": -3256.9,
+          "maxZ": -3242.4
+        },
+        {
+          "minX": 4318.6,
+          "maxX": 4339.3,
+          "minZ": -3375.9,
+          "maxZ": -3349.2
+        },
+        {
+          "minX": 4333.3,
+          "maxX": 4348.1,
+          "minZ": -3323.2,
+          "maxZ": -3299.8
+        },
+        {
+          "minX": 4458.3,
+          "maxX": 4476.6,
+          "minZ": -3308.3,
+          "maxZ": -3290.6
+        },
+        {
+          "minX": 4530.5,
+          "maxX": 4547.7,
+          "minZ": -3305.9,
+          "maxZ": -3287.6
+        },
+        {
+          "minX": 4508.5,
+          "maxX": 4534.7,
+          "minZ": -3207.5,
+          "maxZ": -3172.0
+        },
+        {
+          "minX": 4248.6,
+          "maxX": 4269.0,
+          "minZ": -3233.0,
+          "maxZ": -3211.9
+        },
+        {
+          "minX": 4314.3,
+          "maxX": 4327.2,
+          "minZ": -3400.9,
+          "maxZ": -3378.3
+        },
+        {
+          "minX": 4551.6,
+          "maxX": 4572.2,
+          "minZ": -3272.7,
+          "maxZ": -3249.4
+        },
+        {
+          "minX": 4578.5,
+          "maxX": 4604.6,
+          "minZ": -3452.9,
+          "maxZ": -3423.6
+        },
+        {
+          "minX": 4388.7,
+          "maxX": 4402.2,
+          "minZ": -3225.1,
+          "maxZ": -3206.5
+        },
+        {
+          "minX": 4283.1,
+          "maxX": 4291.2,
+          "minZ": -3430.7,
+          "maxZ": -3419.9
+        },
+        {
+          "minX": 4510.7,
+          "maxX": 4521.2,
+          "minZ": -3128.4,
+          "maxZ": -3115.9
+        },
+        {
+          "minX": 4686.3,
+          "maxX": 4699.2,
+          "minZ": -3209.4,
+          "maxZ": -3196.3
+        },
+        {
+          "minX": 4314.0,
+          "maxX": 4336.5,
+          "minZ": -3109.3,
+          "maxZ": -3094.3
+        }
+      ]
+    }
+  ]
+}

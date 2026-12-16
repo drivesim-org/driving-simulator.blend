@@ -1,0 +1,993 @@
+{
+  "zone": "Z2",
+  "zone_id": "bz_central_aquapark_schools",
+  "count": 58,
+  "boxes": [
+    {
+      "id": "z2_aquapark_west_kiosk",
+      "kind": "building",
+      "cx": 251.1,
+      "cz": -705.0,
+      "length": 4.6,
+      "width": 4.6,
+      "yawDeg": 0.0,
+      "baseY": 214.51,
+      "height": 3.45,
+      "aabb": [
+        248.8,
+        253.4,
+        -707.3,
+        -702.7
+      ]
+    },
+    {
+      "id": "z2_aquapark_west_wing",
+      "kind": "building",
+      "cx": 308.5,
+      "cz": -709.0,
+      "length": 53.0,
+      "width": 11.4,
+      "yawDeg": -1.4,
+      "baseY": 214.34,
+      "height": 5.27,
+      "aabb": [
+        281.87,
+        335.13,
+        -715.35,
+        -702.65
+      ]
+    },
+    {
+      "id": "z2_aquapark_radial_dome",
+      "kind": "building",
+      "cx": 298.0,
+      "cz": -644.0,
+      "length": 52.0,
+      "width": 52.0,
+      "yawDeg": 0.0,
+      "baseY": 215.44,
+      "height": 13.3,
+      "aabb": [
+        272.0,
+        324.0,
+        -670.0,
+        -618.0
+      ]
+    },
+    {
+      "id": "z2_aquapark_entrance_block",
+      "kind": "building",
+      "cx": 349.0,
+      "cz": -706.5,
+      "length": 21.6,
+      "width": 16.0,
+      "yawDeg": -1.4,
+      "baseY": 214.25,
+      "height": 10.75,
+      "aabb": [
+        338.01,
+        359.99,
+        -714.76,
+        -698.24
+      ]
+    },
+    {
+      "id": "z2_aquapark_red_tower",
+      "kind": "building",
+      "cx": 342.2,
+      "cz": -714.8,
+      "length": 6.3,
+      "width": 6.3,
+      "yawDeg": -1.4,
+      "baseY": 214.25,
+      "height": 11.98,
+      "aabb": [
+        338.97,
+        345.43,
+        -718.03,
+        -711.57
+      ]
+    },
+    {
+      "id": "z2_aquapark_ne_wing",
+      "kind": "building",
+      "cx": 398.8,
+      "cz": -694.2,
+      "length": 43.6,
+      "width": 26.5,
+      "yawDeg": -1.4,
+      "baseY": 213.67,
+      "height": 8.05,
+      "aabb": [
+        376.68,
+        420.92,
+        -707.98,
+        -680.42
+      ]
+    },
+    {
+      "id": "z2_aquapark_main_hall",
+      "kind": "building",
+      "cx": 371.5,
+      "cz": -680.5,
+      "length": 29.5,
+      "width": 51.0,
+      "yawDeg": -1.4,
+      "baseY": 214.57,
+      "height": 10.2,
+      "aabb": [
+        356.13,
+        386.87,
+        -706.35,
+        -654.65
+      ]
+    },
+    {
+      "id": "z2_aquapark_east_hall",
+      "kind": "building",
+      "cx": 400.0,
+      "cz": -672.5,
+      "length": 27.0,
+      "width": 32.5,
+      "yawDeg": -1.4,
+      "baseY": 214.04,
+      "height": 11.4,
+      "aabb": [
+        386.11,
+        413.89,
+        -689.07,
+        -655.93
+      ]
+    },
+    {
+      "id": "z2_aquapark_pyramid_pavilion",
+      "kind": "building",
+      "cx": 376.0,
+      "cz": -650.0,
+      "length": 11.5,
+      "width": 11.5,
+      "yawDeg": 45.0,
+      "baseY": 213.72,
+      "height": 8.6,
+      "aabb": [
+        367.87,
+        384.13,
+        -658.13,
+        -641.87
+      ]
+    },
+    {
+      "id": "z2_aquapark_slide_tower",
+      "kind": "building",
+      "cx": 384.5,
+      "cz": -646.5,
+      "length": 7.0,
+      "width": 7.0,
+      "yawDeg": 38.0,
+      "baseY": 213.11,
+      "height": 17.0,
+      "aabb": [
+        379.59,
+        389.41,
+        -651.41,
+        -641.59
+      ]
+    },
+    {
+      "id": "z2_aquapark_slides",
+      "kind": "structure",
+      "cx": 386.8,
+      "cz": -633.2,
+      "length": 19.5,
+      "width": 19.5,
+      "yawDeg": 0.0,
+      "baseY": 213.11,
+      "height": 14.5,
+      "aabb": [
+        377.05,
+        396.55,
+        -642.95,
+        -623.45
+      ]
+    },
+    {
+      "id": "z2_schwimmbad_kletterwand",
+      "kind": "building",
+      "cx": 474.5,
+      "cz": -688.0,
+      "length": 19.6,
+      "width": 10.8,
+      "yawDeg": -1.5,
+      "baseY": 211.12,
+      "height": 5.25,
+      "aabb": [
+        464.56,
+        484.44,
+        -693.65,
+        -682.35
+      ]
+    },
+    {
+      "id": "z2_max_riegel_foyer_tower",
+      "kind": "building",
+      "cx": 478.8,
+      "cz": -668.0,
+      "length": 17.5,
+      "width": 34.0,
+      "yawDeg": -1.5,
+      "baseY": 211.09,
+      "height": 13.95,
+      "aabb": [
+        469.61,
+        487.99,
+        -685.22,
+        -650.78
+      ]
+    },
+    {
+      "id": "z2_max_riegel_halle",
+      "kind": "building",
+      "cx": 508.0,
+      "cz": -664.5,
+      "length": 51.0,
+      "width": 43.0,
+      "yawDeg": -1.5,
+      "baseY": 211.29,
+      "height": 10.3,
+      "aabb": [
+        481.95,
+        534.05,
+        -686.66,
+        -642.34
+      ]
+    },
+    {
+      "id": "z2_ksv_sportwelt",
+      "kind": "building",
+      "cx": 553.0,
+      "cz": -662.0,
+      "length": 21.0,
+      "width": 60.0,
+      "yawDeg": -1.5,
+      "baseY": 211.31,
+      "height": 9.35,
+      "aabb": [
+        541.72,
+        564.28,
+        -692.26,
+        -631.74
+      ]
+    },
+    {
+      "id": "z2_rundsporthalle_baunatal",
+      "kind": "building",
+      "cx": 575.2,
+      "cz": -398.9,
+      "length": 58.0,
+      "width": 58.0,
+      "yawDeg": 0.0,
+      "baseY": 214.68,
+      "height": 16.2,
+      "aabb": [
+        546.2,
+        604.2,
+        -427.9,
+        -369.9
+      ]
+    },
+    {
+      "id": "z2_grundschule_am_stadtpark",
+      "kind": "building",
+      "cx": 613.5,
+      "cz": -456.0,
+      "length": 60.0,
+      "width": 25.0,
+      "yawDeg": -1.5,
+      "baseY": 213.92,
+      "height": 8.65,
+      "aabb": [
+        583.18,
+        643.82,
+        -469.28,
+        -442.72
+      ]
+    },
+    {
+      "id": "z2_ths_north_orange_wing",
+      "kind": "building",
+      "cx": 664.2,
+      "cz": -536.0,
+      "length": 61.8,
+      "width": 25.0,
+      "yawDeg": -1.5,
+      "baseY": 209.57,
+      "height": 8.8,
+      "aabb": [
+        632.98,
+        695.42,
+        -549.3,
+        -522.7
+      ]
+    },
+    {
+      "id": "z2_ths_central_courtyard_wings",
+      "kind": "building",
+      "cx": 664.0,
+      "cz": -514.0,
+      "length": 48.0,
+      "width": 18.2,
+      "yawDeg": -1.5,
+      "baseY": 209.75,
+      "height": 6.75,
+      "aabb": [
+        639.77,
+        688.23,
+        -523.73,
+        -504.27
+      ]
+    },
+    {
+      "id": "z2_ths_south_main_building",
+      "kind": "building",
+      "cx": 658.0,
+      "cz": -481.5,
+      "length": 77.0,
+      "width": 47.0,
+      "yawDeg": -1.5,
+      "baseY": 209.75,
+      "height": 8.4,
+      "aabb": [
+        618.9,
+        697.1,
+        -506.0,
+        -457.0
+      ]
+    },
+    {
+      "id": "z2_ths_west_solar_wing",
+      "kind": "building",
+      "cx": 606.1,
+      "cz": -494.9,
+      "length": 29.0,
+      "width": 17.8,
+      "yawDeg": -1.5,
+      "baseY": 212.39,
+      "height": 7.65,
+      "aabb": [
+        591.37,
+        620.83,
+        -504.18,
+        -485.62
+      ]
+    },
+    {
+      "id": "z2_ths_west_cottage",
+      "kind": "building",
+      "cx": 578.2,
+      "cz": -493.2,
+      "length": 13.0,
+      "width": 11.4,
+      "yawDeg": -1.5,
+      "baseY": 213.79,
+      "height": 6.75,
+      "aabb": [
+        571.55,
+        584.85,
+        -499.07,
+        -487.33
+      ]
+    },
+    {
+      "id": "z2_johanniter_kita",
+      "kind": "building",
+      "cx": 491.8,
+      "cz": -468.5,
+      "length": 55.0,
+      "width": 14.4,
+      "yawDeg": 88.5,
+      "baseY": 215.79,
+      "height": 4.9,
+      "aabb": [
+        483.88,
+        499.72,
+        -496.18,
+        -440.82
+      ]
+    },
+    {
+      "id": "z2_virer_platz_pavilion",
+      "kind": "building",
+      "cx": 378.9,
+      "cz": -467.2,
+      "length": 13.8,
+      "width": 15.0,
+      "yawDeg": 0.0,
+      "baseY": 217.32,
+      "height": 6.4,
+      "aabb": [
+        372.0,
+        385.8,
+        -474.7,
+        -459.7
+      ]
+    },
+    {
+      "id": "z2_altenritter_29b_awo",
+      "kind": "building",
+      "cx": 662.0,
+      "cz": -677.8,
+      "length": 56.5,
+      "width": 14.65,
+      "yawDeg": 13.2,
+      "baseY": 209.73,
+      "height": 12.85,
+      "aabb": [
+        632.82,
+        691.18,
+        -691.38,
+        -664.22
+      ]
+    },
+    {
+      "id": "z2_altenritter_29_awo_wood",
+      "kind": "building",
+      "cx": 740.2,
+      "cz": -655.2,
+      "length": 26.8,
+      "width": 18.3,
+      "yawDeg": 14.0,
+      "baseY": 209.03,
+      "height": 13.05,
+      "aabb": [
+        724.98,
+        755.42,
+        -667.32,
+        -643.08
+      ]
+    },
+    {
+      "id": "z2_am_stadtpark_east_villa",
+      "kind": "building",
+      "cx": 734.2,
+      "cz": -635.5,
+      "length": 13.8,
+      "width": 9.2,
+      "yawDeg": 0.0,
+      "baseY": 208.65,
+      "height": 10.02,
+      "aabb": [
+        727.3,
+        741.1,
+        -640.1,
+        -630.9
+      ]
+    },
+    {
+      "id": "z2_altenritter_31",
+      "kind": "building",
+      "cx": 597.5,
+      "cz": -686.5,
+      "length": 11.2,
+      "width": 12.0,
+      "yawDeg": -2.0,
+      "baseY": 210.29,
+      "height": 9.4,
+      "aabb": [
+        591.69,
+        603.31,
+        -692.69,
+        -680.31
+      ]
+    },
+    {
+      "id": "z2_altenritter_33",
+      "kind": "building",
+      "cx": 600.8,
+      "cz": -675.0,
+      "length": 11.5,
+      "width": 11.0,
+      "yawDeg": -2.0,
+      "baseY": 210.05,
+      "height": 9.0,
+      "aabb": [
+        594.86,
+        606.74,
+        -680.7,
+        -669.3
+      ]
+    },
+    {
+      "id": "z2_altenritter_35",
+      "kind": "building",
+      "cx": 603.2,
+      "cz": -665.2,
+      "length": 11.6,
+      "width": 10.2,
+      "yawDeg": -2.0,
+      "baseY": 209.88,
+      "height": 9.2,
+      "aabb": [
+        597.23,
+        609.17,
+        -670.5,
+        -659.9
+      ]
+    },
+    {
+      "id": "z2_altenritter_33_garage",
+      "kind": "garage",
+      "cx": 609.8,
+      "cz": -673.2,
+      "length": 6.2,
+      "width": 6.6,
+      "yawDeg": -2.0,
+      "baseY": 209.91,
+      "height": 3.1,
+      "aabb": [
+        606.59,
+        613.01,
+        -676.61,
+        -669.79
+      ]
+    },
+    {
+      "id": "z2_am_stadtpark_26",
+      "kind": "building",
+      "cx": 609.2,
+      "cz": -641.6,
+      "length": 24.5,
+      "width": 14.8,
+      "yawDeg": 0.0,
+      "baseY": 209.82,
+      "height": 11.45,
+      "aabb": [
+        596.95,
+        621.45,
+        -649.0,
+        -634.2
+      ]
+    },
+    {
+      "id": "z2_am_stadtpark_24",
+      "kind": "building",
+      "cx": 618.4,
+      "cz": -619.0,
+      "length": 16.8,
+      "width": 16.8,
+      "yawDeg": 0.0,
+      "baseY": 209.89,
+      "height": 11.45,
+      "aabb": [
+        610.0,
+        626.8,
+        -627.4,
+        -610.6
+      ]
+    },
+    {
+      "id": "z2_am_stadtpark_22",
+      "kind": "building",
+      "cx": 658.2,
+      "cz": -614.2,
+      "length": 18.0,
+      "width": 18.0,
+      "yawDeg": 10.0,
+      "baseY": 209.16,
+      "height": 11.85,
+      "aabb": [
+        647.77,
+        668.63,
+        -624.63,
+        -603.77
+      ]
+    },
+    {
+      "id": "z2_am_stadtpark_18",
+      "kind": "building",
+      "cx": 688.8,
+      "cz": -632.8,
+      "length": 18.0,
+      "width": 15.8,
+      "yawDeg": 14.0,
+      "baseY": 208.94,
+      "height": 11.65,
+      "aabb": [
+        678.16,
+        699.44,
+        -642.64,
+        -622.96
+      ]
+    },
+    {
+      "id": "z2_awo_kinderkrippe_w",
+      "kind": "building",
+      "cx": 518.5,
+      "cz": -815.0,
+      "length": 29.0,
+      "width": 9.0,
+      "yawDeg": 0.0,
+      "baseY": 224.54,
+      "height": 5.25,
+      "aabb": [
+        504.0,
+        533.0,
+        -819.5,
+        -810.5
+      ]
+    },
+    {
+      "id": "z2_awo_kinderkrippe_c",
+      "kind": "building",
+      "cx": 544.0,
+      "cz": -816.2,
+      "length": 22.0,
+      "width": 6.6,
+      "yawDeg": 0.0,
+      "baseY": 225.71,
+      "height": 4.85,
+      "aabb": [
+        533.0,
+        555.0,
+        -819.5,
+        -812.9
+      ]
+    },
+    {
+      "id": "z2_awo_altenzentrum_n",
+      "kind": "building",
+      "cx": 584.5,
+      "cz": -815.8,
+      "length": 57.0,
+      "width": 7.4,
+      "yawDeg": 0.0,
+      "baseY": 224.84,
+      "height": 10.02,
+      "aabb": [
+        556.0,
+        613.0,
+        -819.5,
+        -812.1
+      ]
+    },
+    {
+      "id": "z2_awo_altenzentrum_mid",
+      "kind": "building",
+      "cx": 580.0,
+      "cz": -799.8,
+      "length": 46.5,
+      "width": 14.5,
+      "yawDeg": 0.0,
+      "baseY": 224.09,
+      "height": 10.62,
+      "aabb": [
+        556.75,
+        603.25,
+        -807.05,
+        -792.55
+      ]
+    },
+    {
+      "id": "z2_awo_altenzentrum_w",
+      "kind": "building",
+      "cx": 564.5,
+      "cz": -780.0,
+      "length": 15.8,
+      "width": 25.5,
+      "yawDeg": 0.0,
+      "baseY": 224.01,
+      "height": 10.62,
+      "aabb": [
+        556.6,
+        572.4,
+        -792.75,
+        -767.25
+      ]
+    },
+    {
+      "id": "z2_awo_altenzentrum_e",
+      "kind": "building",
+      "cx": 595.5,
+      "cz": -780.0,
+      "length": 15.8,
+      "width": 25.5,
+      "yawDeg": 0.0,
+      "baseY": 224.03,
+      "height": 10.62,
+      "aabb": [
+        587.6,
+        603.4,
+        -792.75,
+        -767.25
+      ]
+    },
+    {
+      "id": "z2_altenbaunaer_43",
+      "kind": "building",
+      "cx": 216.0,
+      "cz": -795.2,
+      "length": 10.6,
+      "width": 10.6,
+      "yawDeg": 0.0,
+      "baseY": 217.53,
+      "height": 9.2,
+      "aabb": [
+        210.7,
+        221.3,
+        -800.5,
+        -789.9
+      ]
+    },
+    {
+      "id": "z2_altenbaunaer_45",
+      "kind": "building",
+      "cx": 234.5,
+      "cz": -793.0,
+      "length": 12.8,
+      "width": 10.6,
+      "yawDeg": 0.0,
+      "baseY": 216.91,
+      "height": 9.5,
+      "aabb": [
+        228.1,
+        240.9,
+        -798.3,
+        -787.7
+      ]
+    },
+    {
+      "id": "z2_altenbaunaer_43a",
+      "kind": "building",
+      "cx": 209.5,
+      "cz": -811.5,
+      "length": 11.4,
+      "width": 10.2,
+      "yawDeg": 0.0,
+      "baseY": 218.92,
+      "height": 8.9,
+      "aabb": [
+        203.8,
+        215.2,
+        -816.6,
+        -806.4
+      ]
+    },
+    {
+      "id": "z2_altenbaunaer_47",
+      "kind": "building",
+      "cx": 243.5,
+      "cz": -813.5,
+      "length": 8.2,
+      "width": 8.6,
+      "yawDeg": 0.0,
+      "baseY": 217.6,
+      "height": 8.2,
+      "aabb": [
+        239.4,
+        247.6,
+        -817.8,
+        -809.2
+      ]
+    },
+    {
+      "id": "z2_ovp_col_n1",
+      "kind": "pier",
+      "cx": 529.8,
+      "cz": -739.8,
+      "length": 0.64,
+      "width": 0.64,
+      "yawDeg": 0.0,
+      "baseY": 211.28,
+      "height": 5.72,
+      "aabb": [
+        529.48,
+        530.12,
+        -740.12,
+        -739.48
+      ]
+    },
+    {
+      "id": "z2_ovp_col_n2",
+      "kind": "pier",
+      "cx": 531.6,
+      "cz": -739.4,
+      "length": 0.64,
+      "width": 0.64,
+      "yawDeg": 0.0,
+      "baseY": 211.25,
+      "height": 5.75,
+      "aabb": [
+        531.28,
+        531.92,
+        -739.72,
+        -739.08
+      ]
+    },
+    {
+      "id": "z2_ovp_col_s1",
+      "kind": "pier",
+      "cx": 527.8,
+      "cz": -722.0,
+      "length": 0.64,
+      "width": 0.64,
+      "yawDeg": 0.0,
+      "baseY": 211.25,
+      "height": 5.52,
+      "aabb": [
+        527.48,
+        528.12,
+        -722.32,
+        -721.68
+      ]
+    },
+    {
+      "id": "z2_ovp_col_s2",
+      "kind": "pier",
+      "cx": 529.4,
+      "cz": -721.6,
+      "length": 0.64,
+      "width": 0.64,
+      "yawDeg": 0.0,
+      "baseY": 211.22,
+      "height": 5.54,
+      "aabb": [
+        529.08,
+        529.72,
+        -721.92,
+        -721.28
+      ]
+    },
+    {
+      "id": "z2_ovp_col_sp1",
+      "kind": "pier",
+      "cx": 524.0,
+      "cz": -712.8,
+      "length": 0.55,
+      "width": 0.55,
+      "yawDeg": 0.0,
+      "baseY": 211.61,
+      "height": 3.9,
+      "aabb": [
+        523.73,
+        524.27,
+        -713.07,
+        -712.52
+      ]
+    },
+    {
+      "id": "z2_ovp_col_sp2",
+      "kind": "pier",
+      "cx": 518.4,
+      "cz": -710.2,
+      "length": 0.55,
+      "width": 0.55,
+      "yawDeg": 0.0,
+      "baseY": 211.48,
+      "height": 3.11,
+      "aabb": [
+        518.12,
+        518.67,
+        -710.48,
+        -709.93
+      ]
+    },
+    {
+      "id": "z2_ovp_col_sp3",
+      "kind": "pier",
+      "cx": 515.4,
+      "cz": -715.2,
+      "length": 0.53,
+      "width": 0.53,
+      "yawDeg": 0.0,
+      "baseY": 211.4,
+      "height": 2.39,
+      "aabb": [
+        515.13,
+        515.66,
+        -715.47,
+        -714.94
+      ]
+    },
+    {
+      "id": "z2_ovp_col_sp4",
+      "kind": "pier",
+      "cx": 518.6,
+      "cz": -720.8,
+      "length": 0.51,
+      "width": 0.51,
+      "yawDeg": 0.0,
+      "baseY": 211.38,
+      "height": 1.86,
+      "aabb": [
+        518.35,
+        518.86,
+        -721.05,
+        -720.54
+      ]
+    },
+    {
+      "id": "z2_ovp_col_sp5",
+      "kind": "pier",
+      "cx": 527.3,
+      "cz": -719.0,
+      "length": 0.48,
+      "width": 0.48,
+      "yawDeg": 0.0,
+      "baseY": 211.3,
+      "height": 1.71,
+      "aabb": [
+        527.06,
+        527.54,
+        -719.24,
+        -718.76
+      ]
+    },
+    {
+      "id": "z2_underpass_mouth",
+      "kind": "structure",
+      "cx": 267.0,
+      "cz": -714.5,
+      "length": 5.0,
+      "width": 7.2,
+      "yawDeg": 0.0,
+      "baseY": 214.37,
+      "height": 2.4,
+      "aabb": [
+        264.5,
+        269.5,
+        -718.1,
+        -710.9
+      ]
+    },
+    {
+      "id": "z2_eam_ev_charger_island",
+      "kind": "structure",
+      "cx": 408.0,
+      "cz": -736.5,
+      "length": 4.2,
+      "width": 2.5,
+      "yawDeg": 0.0,
+      "baseY": 212.62,
+      "height": 2.75,
+      "aabb": [
+        405.9,
+        410.1,
+        -737.75,
+        -735.25
+      ]
+    },
+    {
+      "id": "z2_bus_shelter_north",
+      "kind": "shelter",
+      "cx": 514.0,
+      "cz": -745.2,
+      "length": 4.6,
+      "width": 1.85,
+      "yawDeg": 11.0,
+      "baseY": 211.53,
+      "height": 3.0,
+      "aabb": [
+        511.57,
+        516.43,
+        -746.55,
+        -743.85
+      ]
+    },
+    {
+      "id": "z2_bus_shelter_south",
+      "kind": "shelter",
+      "cx": 567.5,
+      "cz": -712.8,
+      "length": 4.6,
+      "width": 1.85,
+      "yawDeg": 193.0,
+      "baseY": 210.69,
+      "height": 3.0,
+      "aabb": [
+        565.05,
+        569.95,
+        -714.22,
+        -711.38
+      ]
+    }
+  ]
+}

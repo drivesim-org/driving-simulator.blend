@@ -1,0 +1,4212 @@
+{
+ "id": "bz_redzone_road_markings_v2",
+ "module": "mz_road_markings_v2",
+ "title": "Baunatal Red-Zone Road Surface Markings, Cast-Iron Manholes & Storm-Drain Gullies v2",
+ "anchor_xz": [
+  962.96,
+  -651.03
+ ],
+ "anchor_y": 208.82352,
+ "radius": 2500.0,
+ "glb": "landmarks/bz_redzone_road_markings_v2.glb",
+ "glb_size_mib": 2.4569,
+ "counts": {
+  "stop_lines": 23,
+  "shark_teeth": 54,
+  "arrows": 102,
+  "manholes": 101,
+  "gullies": 79,
+  "tar_seams": 24
+ },
+ "total_items": 383,
+ "vertices": 24658,
+ "triangles": 34302,
+ "materials": [
+  "RM_WhiteThermoPaintMarking",
+  "RM_GullyCastIron",
+  "RM_ManholeCastIron",
+  "RM_TarSeamMarking"
+ ],
+ "meta": {
+  "stop_lines": [
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 154,
+    "edge_id": 6235,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -315.09,
+    "z": -359.44,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 28.56,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 154,
+    "edge_id": 114,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -338.64,
+    "z": -373.17,
+    "dir_app": 1,
+    "width_m": 6.38,
+    "station": 33.65,
+    "n_tris": 540
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 1107,
+    "edge_id": 813,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1202.27,
+    "z": -586.8,
+    "dir_app": 1,
+    "width_m": 6.26,
+    "station": 22.64,
+    "n_tris": 332
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 3209,
+    "edge_id": 224596,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1182.83,
+    "z": -582.1,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 4.39,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 3209,
+    "edge_id": 146619,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1169.71,
+    "z": -594.91,
+    "dir_app": 1,
+    "width_m": 6.26,
+    "station": 9.6,
+    "n_tris": 332
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 3297,
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 855.91,
+    "z": -360.53,
+    "dir_app": 1,
+    "width_m": 5.96,
+    "station": 158.12,
+    "n_tris": 332
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 3499,
+    "edge_id": 253723,
+    "road_name": "Bahnhofstra\u00dfe",
+    "x": -370.29,
+    "z": -350.54,
+    "dir_app": -1,
+    "width_m": 2.98,
+    "station": 1.3,
+    "n_tris": 116
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 3499,
+    "edge_id": 140331,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -351.78,
+    "z": -370.0,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 36.58,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 4365,
+    "edge_id": 224600,
+    "road_name": "Birkenallee",
+    "x": 1089.96,
+    "z": -631.07,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 6.06,
+    "n_tris": 325
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 4365,
+    "edge_id": 144192,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1074.97,
+    "z": -631.35,
+    "dir_app": 1,
+    "width_m": 6.26,
+    "station": 54.17,
+    "n_tris": 332
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 4366,
+    "edge_id": 3480,
+    "road_name": "Birkenallee",
+    "x": 1097.14,
+    "z": -629.44,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 6.24,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 4366,
+    "edge_id": 224602,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1114.61,
+    "z": -627.63,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 8.67,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 11467,
+    "edge_id": 9401,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1189.86,
+    "z": -562.57,
+    "dir_app": 1,
+    "width_m": 5.96,
+    "station": 38.32,
+    "n_tris": 332
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 38908,
+    "edge_id": 15733,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1096.42,
+    "z": 244.01,
+    "dir_app": -1,
+    "width_m": 2.98,
+    "station": 35.39,
+    "n_tris": 116
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 38908,
+    "edge_id": 261575,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1071.45,
+    "z": 204.28,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 50.27,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 38909,
+    "edge_id": 33578,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1106.55,
+    "z": 264.58,
+    "dir_app": -1,
+    "width_m": 2.98,
+    "station": 2.78,
+    "n_tris": 116
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 38909,
+    "edge_id": 15733,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1091.02,
+    "z": 240.09,
+    "dir_app": 1,
+    "width_m": 2.98,
+    "station": 29.47,
+    "n_tris": 116
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 100044,
+    "edge_id": 91554,
+    "road_name": "Maximilian-Kolbe-Stra\u00dfe",
+    "x": 985.72,
+    "z": -45.07,
+    "dir_app": 1,
+    "width_m": 1.98,
+    "station": 4.78,
+    "n_tris": 108
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 100044,
+    "edge_id": 153380,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 993.7,
+    "z": -19.51,
+    "dir_app": 1,
+    "width_m": 6.76,
+    "station": 11.27,
+    "n_tris": 972
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 144349,
+    "edge_id": 140330,
+    "road_name": "Bahnhofstra\u00dfe",
+    "x": -345.89,
+    "z": -350.68,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 23.59,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 144349,
+    "edge_id": 224128,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -321.9,
+    "z": -336.07,
+    "dir_app": -1,
+    "width_m": 6.38,
+    "station": 16.96,
+    "n_tris": 540
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 144351,
+    "edge_id": 140332,
+    "road_name": "Birkenallee",
+    "x": 1098.35,
+    "z": -647.29,
+    "dir_app": 1,
+    "width_m": 3.36,
+    "station": 15.98,
+    "n_tris": 324
+   },
+   {
+    "kind": "Z294_stop_line",
+    "node_id": 220511,
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 995.74,
+    "z": -8.13,
+    "dir_app": -1,
+    "width_m": 6.28,
+    "station": 1.3,
+    "n_tris": 388
+   }
+  ],
+  "shark_teeth": [
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 2445,
+    "road_name": "",
+    "x": -335.29,
+    "z": -704.58,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 2445,
+    "road_name": "",
+    "x": -335.13,
+    "z": -705.36,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 2445,
+    "road_name": "",
+    "x": -334.98,
+    "z": -706.15,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -361.88,
+    "z": -683.3,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -361.08,
+    "z": -683.22,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -360.28,
+    "z": -683.14,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 229915,
+    "road_name": "",
+    "x": -378.91,
+    "z": -721.2,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 229915,
+    "road_name": "",
+    "x": -379.39,
+    "z": -720.55,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -359.3,
+     -705.0
+    ],
+    "edge_id": 229915,
+    "road_name": "",
+    "x": -379.87,
+    "z": -719.91,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2445,
+    "road_name": "",
+    "x": -141.18,
+    "z": -672.73,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2445,
+    "road_name": "",
+    "x": -141.16,
+    "z": -673.53,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2445,
+    "road_name": "",
+    "x": -141.15,
+    "z": -674.33,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -91.32,
+    "z": -676.32,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -91.35,
+    "z": -677.12,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -91.38,
+    "z": -677.91,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2868,
+    "road_name": "Am Parkstadion",
+    "x": -114.57,
+    "z": -655.18,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2868,
+    "road_name": "Am Parkstadion",
+    "x": -113.77,
+    "z": -655.14,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 2868,
+    "road_name": "Am Parkstadion",
+    "x": -112.97,
+    "z": -655.11,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 136640,
+    "road_name": "Wilhelmsh\u00f6her Stra\u00dfe",
+    "x": -119.96,
+    "z": -698.74,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 136640,
+    "road_name": "Wilhelmsh\u00f6her Stra\u00dfe",
+    "x": -119.17,
+    "z": -698.79,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     -116.2,
+     -675.9
+    ],
+    "edge_id": 136640,
+    "road_name": "Wilhelmsh\u00f6her Stra\u00dfe",
+    "x": -118.37,
+    "z": -698.84,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1076.29,
+    "z": -357.63,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1076.84,
+    "z": -357.05,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1077.39,
+    "z": -356.47,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1077.94,
+    "z": -355.89,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 210447,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 1054.34,
+    "z": -342.73,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 210447,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 1054.68,
+    "z": -343.46,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 210447,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 1055.03,
+    "z": -344.18,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 210447,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 1055.37,
+    "z": -344.9,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235236,
+    "road_name": "",
+    "x": 1082.2,
+    "z": -326.97,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235236,
+    "road_name": "",
+    "x": 1082.84,
+    "z": -327.46,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235236,
+    "road_name": "",
+    "x": 1083.47,
+    "z": -327.95,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1073.34,
+    "z": -323.5,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1072.56,
+    "z": -323.7,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1071.79,
+    "z": -323.9,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     1070.8,
+     -340.8
+    ],
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1071.01,
+    "z": -324.1,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.33,
+    "z": -354.31,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.4,
+    "z": -353.52,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.47,
+    "z": -352.72,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.54,
+    "z": -351.92,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.61,
+    "z": -351.13,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.68,
+    "z": -350.33,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.75,
+    "z": -349.53,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 735.81,
+    "z": -348.74,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 149557,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 704.67,
+    "z": -336.09,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 149557,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 704.65,
+    "z": -336.89,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 149557,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 704.63,
+    "z": -337.69,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 149557,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 704.61,
+    "z": -338.49,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 204670,
+    "road_name": "",
+    "x": 716.7,
+    "z": -362.32,
+    "n_tris": 4
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 204670,
+    "road_name": "",
+    "x": 717.49,
+    "z": -362.23,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 204670,
+    "road_name": "",
+    "x": 718.29,
+    "z": -362.14,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 204670,
+    "road_name": "",
+    "x": 719.08,
+    "z": -362.05,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 261581,
+    "road_name": "Johann-Siegmund-Schuckert-Stra\u00dfe",
+    "x": 722.81,
+    "z": -325.01,
+    "n_tris": 6
+   },
+   {
+    "kind": "Z341_shark_tooth",
+    "roundabout_center": [
+     720.7,
+     -346.3
+    ],
+    "edge_id": 261581,
+    "road_name": "Johann-Siegmund-Schuckert-Stra\u00dfe",
+    "x": 723.6,
+    "z": -325.1,
+    "n_tris": 6
+   }
+  ],
+  "arrows": [
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 114,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -343.24,
+    "z": -395.29,
+    "fwd": true,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 114,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -346.37,
+    "z": -394.4,
+    "fwd": true,
+    "lane_off": -3.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 179,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 885.74,
+    "z": -358.03,
+    "fwd": true,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 179,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 847.85,
+    "z": -355.67,
+    "fwd": true,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 179,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 885.94,
+    "z": -354.94,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 179,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 847.98,
+    "z": -352.57,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 776.54,
+    "z": -670.2,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 829.68,
+    "z": -659.53,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1026.02,
+    "z": 94.21,
+    "fwd": true,
+    "lane_off": 1.75,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1041.89,
+    "z": 128.85,
+    "fwd": true,
+    "lane_off": 1.75,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1029.26,
+    "z": 92.89,
+    "fwd": true,
+    "lane_off": -1.75,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1045.05,
+    "z": 127.33,
+    "fwd": true,
+    "lane_off": -1.75,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -69.17,
+    "z": -674.61,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -2.09,
+    "z": -687.48,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -366.41,
+    "z": -661.55,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -367.79,
+    "z": -599.13,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 9401,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1180.54,
+    "z": -541.14,
+    "fwd": true,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 9401,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1183.31,
+    "z": -539.75,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "right": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 9496,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 566.55,
+    "z": -67.69,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 9496,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 565.07,
+    "z": -90.73,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 167.61,
+    "z": -720.11,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 240.73,
+    "z": -736.19,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 314.92,
+    "z": -747.21,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 366.36,
+    "z": -752.42,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 291.5,
+    "z": -747.01,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 217.43,
+    "z": -734.69,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 62938,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 64.98,
+    "z": -696.91,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 62938,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 104.94,
+    "z": -708.93,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 71150,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1122.14,
+    "z": 301.27,
+    "fwd": true,
+    "lane_off": -1.8,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 71150,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1132.17,
+    "z": 312.52,
+    "fwd": false,
+    "lane_off": 1.8,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 72962,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 545.49,
+    "z": -244.51,
+    "fwd": true,
+    "lane_off": -4.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 136110,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1136.55,
+    "z": -611.32,
+    "fwd": true,
+    "lane_off": 1.62,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144184,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 474.5,
+    "z": 279.07,
+    "fwd": true,
+    "lane_off": -2.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144186,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 385.75,
+    "z": 319.59,
+    "fwd": true,
+    "lane_off": -2.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144186,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 361.65,
+    "z": 332.51,
+    "fwd": false,
+    "lane_off": 2.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144188,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 285.16,
+    "z": 346.16,
+    "fwd": true,
+    "lane_off": -1.88,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144188,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 277.8,
+    "z": 350.97,
+    "fwd": false,
+    "lane_off": 1.88,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144192,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1061.97,
+    "z": -636.52,
+    "fwd": true,
+    "lane_off": 1.62,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 144192,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1061.13,
+    "z": -633.38,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 172885,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1157.09,
+    "z": -490.27,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "right": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173227,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 210.39,
+    "z": 360.97,
+    "fwd": true,
+    "lane_off": -1.05,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173227,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 171.13,
+    "z": 422.99,
+    "fwd": true,
+    "lane_off": -1.05,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173227,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 163.15,
+    "z": 450.54,
+    "fwd": false,
+    "lane_off": 1.05,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173227,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 190.34,
+    "z": 381.02,
+    "fwd": false,
+    "lane_off": 1.05,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -120.92,
+    "z": -354.24,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -45.97,
+    "z": -351.93,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 28.65,
+    "z": -347.2,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 35.2,
+    "z": -349.53,
+    "fwd": false,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -39.65,
+    "z": -354.83,
+    "fwd": false,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -114.62,
+    "z": -357.19,
+    "fwd": false,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173847,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 98.12,
+    "z": -337.55,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173847,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 96.35,
+    "z": -340.97,
+    "fwd": false,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173848,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 152.27,
+    "z": -328.58,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 173848,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 201.58,
+    "z": -323.74,
+    "fwd": false,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -292.86,
+    "z": -249.95,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -272.36,
+    "z": -178.17,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -256.61,
+    "z": -104.85,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -240.85,
+    "z": -31.52,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -235.42,
+    "z": 43.0,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -231.73,
+    "z": 117.81,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -232.53,
+    "z": 192.74,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -238.68,
+    "z": 267.35,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -236.48,
+    "z": 279.0,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -229.67,
+    "z": 204.31,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -228.33,
+    "z": 129.16,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -231.46,
+    "z": 54.17,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -236.17,
+    "z": -20.68,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -251.04,
+    "z": -94.38,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -266.79,
+    "z": -167.71,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -286.0,
+    "z": -240.28,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 898.11,
+    "z": -361.69,
+    "fwd": true,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 897.91,
+    "z": -364.78,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 215242,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -243.75,
+    "z": 332.73,
+    "fwd": true,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 215242,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -246.98,
+    "z": 332.35,
+    "fwd": true,
+    "lane_off": -3.25,
+    "spec": {
+     "right": true,
+     "through": true
+    },
+    "n_tris": 218
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224128,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -315.1,
+    "z": -316.22,
+    "fwd": false,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224128,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -312.12,
+    "z": -317.51,
+    "fwd": false,
+    "lane_off": 3.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224581,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 529.77,
+    "z": -731.67,
+    "fwd": false,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 426.48,
+    "z": -748.29,
+    "fwd": false,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 464.23,
+    "z": -743.97,
+    "fwd": false,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 464.6,
+    "z": -747.2,
+    "fwd": false,
+    "lane_off": 3.25,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 224584,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 691.17,
+    "z": -693.47,
+    "fwd": true,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 229917,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -302.48,
+    "z": -282.14,
+    "fwd": false,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 229917,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -299.41,
+    "z": -283.22,
+    "fwd": false,
+    "lane_off": 3.25,
+    "spec": {
+     "right": true,
+     "through": true
+    },
+    "n_tris": 218
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 229918,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -352.35,
+    "z": -433.42,
+    "fwd": true,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 229920,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -364.42,
+    "z": -489.42,
+    "fwd": true,
+    "lane_off": -1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 229920,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -358.37,
+    "z": -472.32,
+    "fwd": false,
+    "lane_off": 1.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 238623,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 268.5,
+    "z": -310.74,
+    "fwd": true,
+    "lane_off": -1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 238623,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 270.53,
+    "z": -313.58,
+    "fwd": false,
+    "lane_off": 1.55,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 238788,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 361.81,
+    "z": -306.92,
+    "fwd": false,
+    "lane_off": 2.7,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 238789,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 464.38,
+    "z": -307.5,
+    "fwd": false,
+    "lane_off": 2.7,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 261564,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 983.92,
+    "z": 162.12,
+    "fwd": true,
+    "lane_off": 3.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 261564,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 982.9,
+    "z": 156.21,
+    "fwd": true,
+    "lane_off": -3.0,
+    "spec": {
+     "through": true,
+     "merge_left": true
+    },
+    "n_tris": 218
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 261567,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 1007.69,
+    "z": 164.43,
+    "fwd": true,
+    "lane_off": -1.7,
+    "spec": {
+     "right": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 261570,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1067.04,
+    "z": 184.92,
+    "fwd": true,
+    "lane_off": 1.75,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 261570,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1070.25,
+    "z": 183.52,
+    "fwd": true,
+    "lane_off": -1.75,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 283109,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 679.78,
+    "z": 189.2,
+    "fwd": true,
+    "lane_off": -4.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 283109,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 674.08,
+    "z": 181.35,
+    "fwd": false,
+    "lane_off": 4.62,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 993.04,
+    "z": 3.38,
+    "fwd": true,
+    "lane_off": 0.0,
+    "spec": {
+     "left": true
+    },
+    "n_tris": 81
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 989.92,
+    "z": 4.11,
+    "fwd": true,
+    "lane_off": -3.2,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 986.81,
+    "z": 4.83,
+    "fwd": true,
+    "lane_off": -6.4,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 999.76,
+    "z": 18.1,
+    "fwd": false,
+    "lane_off": 3.2,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   },
+   {
+    "kind": "Z297_arrow",
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1002.88,
+    "z": 17.36,
+    "fwd": false,
+    "lane_off": 6.4,
+    "spec": {
+     "through": true
+    },
+    "n_tris": 190
+   }
+  ],
+  "manholes": [
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 813.76,
+    "z": -660.37,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2399,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 634.48,
+    "z": 197.33,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1024.37,
+    "z": 80.85,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -26.9,
+    "z": -680.33,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 16.57,
+    "z": -687.1,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -369.47,
+    "z": -622.16,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -371.49,
+    "z": -583.09,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2557,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1061.16,
+    "z": -308.52,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2557,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1043.42,
+    "z": -271.57,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2557,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1026.42,
+    "z": -234.27,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2558,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1003.89,
+    "z": -180.52,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2559,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 985.4,
+    "z": -121.21,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 2559,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 980.06,
+    "z": -78.64,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 9399,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1153.18,
+    "z": -502.59,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 9496,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 569.36,
+    "z": -104.08,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 9497,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 955.75,
+    "z": -360.06,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 15733,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1085.65,
+    "z": 229.51,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 203.21,
+    "z": -728.16,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 330.08,
+    "z": -748.81,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 373.08,
+    "z": -749.23,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 62934,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 562.57,
+    "z": 82.68,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 71150,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1118.63,
+    "z": 294.64,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 72961,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 556.34,
+    "z": -201.38,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 72963,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 558.72,
+    "z": 36.82,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 73051,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 751.62,
+    "z": -347.06,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 73051,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 796.35,
+    "z": -351.71,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 81591,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 919.43,
+    "z": -641.49,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 81591,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 964.42,
+    "z": -642.02,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 81593,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 874.97,
+    "z": -645.97,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 91566,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 989.9,
+    "z": -65.89,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 113662,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1021.57,
+    "z": 124.86,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144181,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 571.46,
+    "z": 233.14,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144183,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 518.18,
+    "z": 258.75,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144184,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 437.12,
+    "z": 297.1,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144186,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 349.41,
+    "z": 331.3,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144188,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 294.53,
+    "z": 344.79,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144189,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1027.2,
+    "z": 113.72,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144192,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1041.52,
+    "z": -638.44,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144956,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 567.93,
+    "z": -313.74,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144956,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 606.33,
+    "z": -320.54,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 144956,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 644.73,
+    "z": -327.35,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 810.34,
+    "z": -357.77,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 765.47,
+    "z": -354.42,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 149556,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 664.28,
+    "z": -338.63,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 153380,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 993.69,
+    "z": -35.71,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 172464,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1094.19,
+    "z": -371.01,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 172464,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1116.09,
+    "z": -409.06,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1123.66,
+    "z": -437.39,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1105.11,
+    "z": -398.6,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 172876,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1081.66,
+    "z": -362.63,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 172885,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1149.63,
+    "z": -474.68,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173227,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 181.74,
+    "z": 394.4,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173227,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 166.43,
+    "z": 435.65,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173845,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -175.84,
+    "z": -354.46,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -128.42,
+    "z": -354.42,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -88.45,
+    "z": -353.31,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -8.43,
+    "z": -351.07,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 173848,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 188.32,
+    "z": -322.7,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -280.39,
+    "z": -214.58,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -262.18,
+    "z": -130.75,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -244.11,
+    "z": -46.67,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -238.4,
+    "z": -4.41,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -233.0,
+    "z": 81.42,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -232.01,
+    "z": 167.24,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -237.36,
+    "z": 252.91,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -241.27,
+    "z": 295.73,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 920.4,
+    "z": -365.88,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 881.44,
+    "z": -363.72,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 842.52,
+    "z": -361.18,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 215242,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -246.08,
+    "z": 324.73,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 222323,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -208.63,
+    "z": -354.41,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224132,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 619.14,
+    "z": -330.42,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224580,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 587.86,
+    "z": -715.67,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224581,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 520.74,
+    "z": -730.59,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224581,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 558.56,
+    "z": -721.09,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 418.66,
+    "z": -745.91,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224584,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 670.2,
+    "z": -695.3,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224584,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 710.97,
+    "z": -685.24,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224597,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1222.69,
+    "z": -583.23,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224603,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1145.84,
+    "z": -616.17,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224605,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1065.01,
+    "z": -643.94,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224605,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1023.62,
+    "z": -650.52,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224606,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 977.62,
+    "z": -651.9,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224606,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 934.64,
+    "z": -650.7,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 225460,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 531.82,
+    "z": -290.36,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 229917,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -308.04,
+    "z": -288.13,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 229918,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -353.55,
+    "z": -423.79,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 229919,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -369.91,
+    "z": -537.02,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1022.47,
+    "z": -212.78,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1039.95,
+    "z": -249.85,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 235237,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1057.62,
+    "z": -286.84,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 238623,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 259.1,
+    "z": -312.08,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 238787,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 321.25,
+    "z": -303.63,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 238788,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 351.49,
+    "z": -301.92,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 238789,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 416.68,
+    "z": -300.03,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 261563,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 925.81,
+    "z": 174.87,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 261567,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 985.49,
+    "z": 169.95,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 261567,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 1028.14,
+    "z": 158.71,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 261575,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1058.54,
+    "z": 179.9,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 262103,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1135.99,
+    "z": -467.51,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 283109,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 672.7,
+    "z": 191.57,
+    "radius_m": 0.325,
+    "n_tris": 48
+   }
+  ],
+  "gullies": [
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 179,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 857.01,
+    "z": -352.44,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 769.0,
+    "z": -670.98,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 795.09,
+    "z": -664.11,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 821.2,
+    "z": -657.21,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 847.31,
+    "z": -650.32,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1041.06,
+    "z": 115.98,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -38.58,
+    "z": -677.33,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2483,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": -8.94,
+    "z": -681.95,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -366.94,
+    "z": -668.13,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -369.23,
+    "z": -641.16,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -371.32,
+    "z": -614.29,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 2485,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -372.63,
+    "z": -587.09,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 9401,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1187.14,
+    "z": -545.11,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 9496,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 566.75,
+    "z": -61.15,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 15733,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1098.02,
+    "z": 256.82,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 195.66,
+    "z": -725.27,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 222.98,
+    "z": -731.43,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 250.29,
+    "z": -736.45,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 277.99,
+    "z": -740.56,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 305.69,
+    "z": -744.67,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 30671,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 361.09,
+    "z": -747.96,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 62931,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 578.0,
+    "z": 145.54,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 62934,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 562.66,
+    "z": 77.87,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 62938,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 58.87,
+    "z": -694.4,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 62938,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 88.19,
+    "z": -700.78,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 62938,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 117.5,
+    "z": -707.16,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 71150,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1132.43,
+    "z": 323.55,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 81593,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 878.83,
+    "z": -644.41,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 91566,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 993.34,
+    "z": -93.72,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 91566,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 993.29,
+    "z": -121.66,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 136110,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1136.35,
+    "z": -606.7,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 144184,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 449.48,
+    "z": 290.49,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 144186,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 360.8,
+    "z": 327.47,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 144192,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1070.22,
+    "z": -629.75,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 146619,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1171.43,
+    "z": -588.22,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 804.2,
+    "z": -360.02,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 775.17,
+    "z": -357.98,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 148427,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 746.31,
+    "z": -355.1,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 172885,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1160.96,
+    "z": -495.87,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -98.48,
+    "z": -352.56,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -70.49,
+    "z": -351.64,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -14.43,
+    "z": -349.97,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 13.13,
+    "z": -347.99,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173846,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 40.93,
+    "z": -344.63,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173847,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 93.5,
+    "z": -337.19,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173848,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 178.27,
+    "z": -323.19,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 173848,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 207.9,
+    "z": -318.51,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201510,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -270.09,
+    "z": -352.58,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -295.44,
+    "z": -253.81,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -285.46,
+    "z": -225.52,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -277.59,
+    "z": -196.99,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -264.99,
+    "z": -138.33,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -258.68,
+    "z": -109.0,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -252.38,
+    "z": -79.67,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -246.08,
+    "z": -50.34,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -238.74,
+    "z": 8.64,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -236.85,
+    "z": 38.58,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -234.97,
+    "z": 68.52,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -233.15,
+    "z": 98.33,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -232.98,
+    "z": 158.22,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -233.59,
+    "z": 188.22,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -235.34,
+    "z": 217.95,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -238.06,
+    "z": 247.83,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 961.58,
+    "z": -368.24,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 931.38,
+    "z": -367.42,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 871.39,
+    "z": -364.16,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 210448,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1001.02,
+    "z": 59.91,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 222323,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": -203.63,
+    "z": -353.35,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 224581,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 548.58,
+    "z": -722.41,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 448.34,
+    "z": -741.35,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 476.86,
+    "z": -737.63,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 224584,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 700.98,
+    "z": -686.5,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 229920,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -361.31,
+    "z": -463.98,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 238789,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 449.93,
+    "z": -299.86,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 238789,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 481.01,
+    "z": -302.04,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 240081,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 514.28,
+    "z": -304.81,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 261567,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 978.68,
+    "z": 171.96,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 273396,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 568.06,
+    "z": -137.18,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   },
+   {
+    "kind": "Regeneinlauf_Gully",
+    "edge_id": 285497,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 988.52,
+    "z": 17.15,
+    "along_m": 0.5,
+    "width_m": 0.34,
+    "n_tris": 12
+   }
+  ],
+  "tar_seams": [
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 180,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 778.88,
+    "z": -671.26,
+    "length_m": 9.0,
+    "n_tris": 96
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 2400,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1038.1,
+    "z": 116.79,
+    "length_m": 9.0,
+    "n_tris": 96
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 2559,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 984.03,
+    "z": -114.44,
+    "length_m": 13.8,
+    "n_tris": 148
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 9399,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1154.04,
+    "z": -504.5,
+    "length_m": 13.8,
+    "n_tris": 148
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 62934,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 558.35,
+    "z": 82.4,
+    "length_m": 13.8,
+    "n_tris": 148
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 72963,
+    "road_name": "Rudolf-Diesel-Stra\u00dfe",
+    "x": 557.65,
+    "z": 27.45,
+    "length_m": 12.6,
+    "n_tris": 136
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 81591,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 919.53,
+    "z": -641.49,
+    "length_m": 10.2,
+    "n_tris": 108
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 91566,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 989.83,
+    "z": -71.99,
+    "length_m": 10.2,
+    "n_tris": 108
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 136110,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1133.08,
+    "z": -610.86,
+    "length_m": 9.0,
+    "n_tris": 96
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 144183,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 522.22,
+    "z": 258.62,
+    "length_m": 12.6,
+    "n_tris": 136
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 144186,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 391.6,
+    "z": 319.59,
+    "length_m": 10.2,
+    "n_tris": 108
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 144189,
+    "road_name": "Kirchbaunaer Stra\u00dfe",
+    "x": 1030.39,
+    "z": 120.94,
+    "length_m": 13.8,
+    "n_tris": 148
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 144192,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 1048.42,
+    "z": -638.4,
+    "length_m": 11.4,
+    "n_tris": 120
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 149556,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 659.26,
+    "z": -337.76,
+    "length_m": 10.2,
+    "n_tris": 108
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 172464,
+    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
+    "x": 1095.8,
+    "z": -373.42,
+    "length_m": 13.8,
+    "n_tris": 148
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 173847,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 101.52,
+    "z": -338.57,
+    "length_m": 11.4,
+    "n_tris": 124
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -293.71,
+    "z": -257.28,
+    "length_m": 12.6,
+    "n_tris": 136
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 961.15,
+    "z": -365.63,
+    "length_m": 12.6,
+    "n_tris": 136
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 224580,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 589.7,
+    "z": -716.91,
+    "length_m": 9.0,
+    "n_tris": 96
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 229920,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -363.69,
+    "z": -496.57,
+    "length_m": 9.0,
+    "n_tris": 96
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 238623,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 269.52,
+    "z": -312.16,
+    "length_m": 12.6,
+    "n_tris": 136
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 238788,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 357.89,
+    "z": -304.36,
+    "length_m": 12.6,
+    "n_tris": 136
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 261564,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 982.88,
+    "z": 159.26,
+    "length_m": 13.8,
+    "n_tris": 148
+   },
+   {
+    "kind": "TarSeamRepair",
+    "edge_id": 261567,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 984.87,
+    "z": 168.34,
+    "length_m": 11.4,
+    "n_tris": 124
+   }
+  ]
+ }
+}

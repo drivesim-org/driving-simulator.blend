@@ -1,0 +1,80 @@
+{
+  "shots": [
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_glass_atriums/qa_atrium_01_cineplex_lobby.jpg",
+      "pos": [
+        808.0,
+        0.0,
+        -352.0
+      ],
+      "eye_above_ground": 1.75,
+      "target": [
+        806.8,
+        0.0,
+        -368.8
+      ],
+      "target_above_ground": 2.55,
+      "fov": 64.0,
+      "w": 1280,
+      "h": 800,
+      "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_glass_atriums/qa_atrium_02_rathaus_foyer.jpg",
+      "pos": [
+        912.0,
+        0.0,
+        -306.5
+      ],
+      "eye_above_ground": 1.75,
+      "target": [
+        911.5,
+        0.0,
+        -288.9
+      ],
+      "target_above_ground": 3.6,
+      "fov": 63.0,
+      "w": 1280,
+      "h": 800,
+      "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_glass_atriums/qa_atrium_03_aquapark_pool.jpg",
+      "pos": [
+        373.0,
+        0.0,
+        -734.0
+      ],
+      "eye_above_ground": 6.3,
+      "target": [
+        386.0,
+        0.0,
+        -713.2
+      ],
+      "target_above_ground": 2.4,
+      "fov": 64.0,
+      "w": 1280,
+      "h": 800,
+      "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_glass_atriums/qa_close_aqua.jpg",
+      "pos": [
+        388.5,
+        0.0,
+        -720.0
+      ],
+      "eye_above_ground": 2.1,
+      "target": [
+        389.0,
+        0.0,
+        -713.1
+      ],
+      "target_above_ground": 2.55,
+      "fov": 62.0,
+      "w": 1280,
+      "h": 800,
+      "hour": 14.5
+    }
+  ]
+}

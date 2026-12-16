@@ -1,0 +1,128 @@
+{
+  "zone": "Z7",
+  "zone_id": "bz_theodor_heuss_south_loop",
+  "landmarks_update": {
+    "orig_count": 1926,
+    "final_count": 1927,
+    "sacred_tha57_untouched": [
+      "baunatal_garage_row_east",
+      "baunatal_garage_row_west",
+      "theodor_heuss_allee_1_3_block",
+      "theodor_heuss_allee_5_7",
+      "theodor_heuss_allee_7_waste_bins",
+      "theodor_heuss_allee_streetscape"
+    ],
+    "added_z7_glbs": [
+      "bz_z7_klingmann_widelot_garages",
+      "bz_z7_mozart_towers_3_9",
+      "bz_z7_tha_west_11_29",
+      "bz_z7_tha_11_15_schubert2",
+      "bz_z7_tha_north_eastcurve",
+      "bz_z7_tha_streetscape"
+    ],
+    "added_z7_trees_count": 34,
+    "z7_min_mask_wz": 120.81,
+    "z7_mask_overlaps": 0,
+    "global_mask_overlaps": 0
+  },
+  "deployed_audit": {
+    "glbs": [
+      {
+        "id": "bz_z7_klingmann_widelot_garages",
+        "size_mib": 1.506,
+        "hard_gate_ok": true,
+        "road_hits": 0,
+        "verts_binary": 23186,
+        "images": 17,
+        "materials": 13,
+        "normal_mats": 7,
+        "roughness_mats": 6,
+        "alpha_mask_mats": 0,
+        "emissives": [],
+        "tree_nodes": [],
+        "errors": []
+      },
+      {
+        "id": "bz_z7_mozart_towers_3_9",
+        "size_mib": 3.054,
+        "hard_gate_ok": true,
+        "road_hits": 0,
+        "verts_binary": 70264,
+        "images": 16,
+        "materials": 15,
+        "normal_mats": 9,
+        "roughness_mats": 8,
+        "alpha_mask_mats": 0,
+        "emissives": [],
+        "tree_nodes": [],
+        "errors": []
+      },
+      {
+        "id": "bz_z7_tha_west_11_29",
+        "size_mib": 3.395,
+        "hard_gate_ok": true,
+        "road_hits": 0,
+        "verts_binary": 76023,
+        "images": 38,
+        "materials": 48,
+        "normal_mats": 17,
+        "roughness_mats": 15,
+        "alpha_mask_mats": 3,
+        "emissives": [],
+        "tree_nodes": [],
+        "errors": []
+      },
+      {
+        "id": "bz_z7_tha_11_15_schubert2",
+        "size_mib": 2.149,
+        "hard_gate_ok": true,
+        "road_hits": 0,
+        "verts_binary": 33724,
+        "images": 21,
+        "materials": 14,
+        "normal_mats": 8,
+        "roughness_mats": 7,
+        "alpha_mask_mats": 0,
+        "emissives": [],
+        "tree_nodes": [],
+        "errors": []
+      },
+      {
+        "id": "bz_z7_tha_north_eastcurve",
+        "size_mib": 2.199,
+        "hard_gate_ok": true,
+        "road_hits": 0,
+        "verts_binary": 32968,
+        "images": 25,
+        "materials": 17,
+        "normal_mats": 11,
+        "roughness_mats": 9,
+        "alpha_mask_mats": 0,
+        "emissives": [],
+        "tree_nodes": [],
+        "errors": []
+      },
+      {
+        "id": "bz_z7_tha_streetscape",
+        "size_mib": 3.156,
+        "hard_gate_ok": true,
+        "road_hits": 0,
+        "verts_binary": 70192,
+        "images": 25,
+        "materials": 28,
+        "normal_mats": 10,
+        "roughness_mats": 6,
+        "alpha_mask_mats": 2,
+        "emissives": [],
+        "tree_nodes": [],
+        "errors": []
+      }
+    ],
+    "all_glbs_ok": true,
+    "total_road_hits": 0,
+    "collision_boxes_count": 91,
+    "collision_center_asphalt_hits": 0,
+    "cyrillic_files": []
+  },
+  "ALL_GATES_PASS": true
+}

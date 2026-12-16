@@ -19,10 +19,10 @@
           "tris": 12865
         },
         "2": {
-          "bytes": 486312,
+          "bytes": 223144,
           "file": "a3_lod2.glb",
           "meshes": 1,
-          "tris": 13906
+          "tris": 5284
         }
       },
       "pivots": [
@@ -425,10 +425,10 @@
           "tris": 12088
         },
         "2": {
-          "bytes": 482408,
+          "bytes": 210124,
           "file": "a4_lod2.glb",
           "meshes": 1,
-          "tris": 15482
+          "tris": 5098
         }
       },
       "pivots": [
@@ -842,10 +842,10 @@
           "tris": 12088
         },
         "2": {
-          "bytes": 482408,
+          "bytes": 210124,
           "file": "a4avant_lod2.glb",
           "meshes": 1,
-          "tris": 15482
+          "tris": 5098
         }
       },
       "pivots": [
@@ -1260,10 +1260,10 @@
           "tris": 13537
         },
         "2": {
-          "bytes": 462540,
+          "bytes": 220180,
           "file": "astrag_lod2.glb",
           "meshes": 1,
-          "tris": 13595
+          "tris": 5197
         }
       },
       "pivots": [
@@ -1636,10 +1636,10 @@
           "tris": 13537
         },
         "2": {
-          "bytes": 462540,
+          "bytes": 220180,
           "file": "astragc_lod2.glb",
           "meshes": 1,
-          "tris": 13595
+          "tris": 5197
         }
       },
       "pivots": [
@@ -2012,10 +2012,10 @@
           "tris": 11990
         },
         "2": {
-          "bytes": 217892,
+          "bytes": 213652,
           "file": "bauwagen_lod2.glb",
           "meshes": 1,
-          "tris": 4764
+          "tris": 4944
         }
       },
       "pivots": [
@@ -2067,10 +2067,10 @@
           "tris": 13623
         },
         "2": {
-          "bytes": 407212,
+          "bytes": 236320,
           "file": "bora_lod2.glb",
           "meshes": 1,
-          "tris": 11190
+          "tris": 5497
         }
       },
       "pivots": [
@@ -2474,10 +2474,10 @@
           "tris": 12320
         },
         "2": {
-          "bytes": 221748,
+          "bytes": 269264,
           "file": "box_truck_12t_lod2.glb",
           "meshes": 1,
-          "tris": 2800
+          "tris": 5629
         }
       },
       "pivots": [
@@ -2621,10 +2621,10 @@
           "tris": 12320
         },
         "2": {
-          "bytes": 231280,
+          "bytes": 261360,
           "file": "box_truck_26t_lod2.glb",
           "meshes": 1,
-          "tris": 3380
+          "tris": 5764
         }
       },
       "pivots": [
@@ -2770,10 +2770,10 @@
           "tris": 12305
         },
         "2": {
-          "bytes": 215592,
+          "bytes": 267468,
           "file": "box_truck_7t5_lod2.glb",
           "meshes": 1,
-          "tris": 2799
+          "tris": 5542
         }
       },
       "pivots": [
@@ -2917,10 +2917,10 @@
           "tris": 11966
         },
         "2": {
-          "bytes": 307028,
+          "bytes": 289364,
           "file": "bus_citaro_lod2.glb",
           "meshes": 1,
-          "tris": 7979
+          "tris": 5709
         }
       },
       "pivots": [
@@ -2968,10 +2968,10 @@
           "tris": 11926
         },
         "2": {
-          "bytes": 299776,
+          "bytes": 278852,
           "file": "bus_setra_lod2.glb",
           "meshes": 1,
-          "tris": 8195
+          "tris": 5865
         }
       },
       "pivots": [
@@ -3023,10 +3023,10 @@
           "tris": 11976
         },
         "2": {
-          "bytes": 184092,
+          "bytes": 234476,
           "file": "car_trailer_lod2.glb",
           "meshes": 1,
-          "tris": 2799
+          "tris": 4928
         }
       },
       "pivots": [
@@ -3131,10 +3131,10 @@
           "tris": 11955
         },
         "2": {
-          "bytes": 465828,
+          "bytes": 231444,
           "file": "corsab_lod2.glb",
           "meshes": 1,
-          "tris": 13938
+          "tris": 5474
         }
       },
       "pivots": [
@@ -3793,10 +3793,10 @@
           "tris": 12061
         },
         "2": {
-          "bytes": 284492,
+          "bytes": 224836,
           "file": "drawbar_trailer_lod2.glb",
           "meshes": 1,
-          "tris": 4470
+          "tris": 4898
         }
       },
       "pivots": [
@@ -3959,10 +3959,10 @@
           "tris": 12074
         },
         "2": {
-          "bytes": 701820,
+          "bytes": 215688,
           "file": "e38_lod2.glb",
           "meshes": 1,
-          "tris": 22543
+          "tris": 5075
         }
       },
       "pivots": [
@@ -4467,10 +4467,10 @@
           "tris": 14517
         },
         "2": {
-          "bytes": 491188,
+          "bytes": 231132,
           "file": "e39_lod2.glb",
           "meshes": 1,
-          "tris": 15713
+          "tris": 5399
         }
       },
       "pivots": [
@@ -4941,10 +4941,10 @@
           "tris": 14517
         },
         "2": {
-          "bytes": 491188,
+          "bytes": 231132,
           "file": "e39t_lod2.glb",
           "meshes": 1,
-          "tris": 15713
+          "tris": 5399
         }
       },
       "pivots": [
@@ -5415,10 +5415,10 @@
           "tris": 13019
         },
         "2": {
-          "bytes": 421504,
+          "bytes": 305124,
           "file": "em_ambulance_rtw_lod2.glb",
           "meshes": 1,
-          "tris": 4423
+          "tris": 6778
         }
       },
       "pivots": [
@@ -5694,10 +5694,10 @@
           "tris": 12808
         },
         "2": {
-          "bytes": 1141776,
+          "bytes": 232736,
           "file": "em_doctor_nef_lod2.glb",
           "meshes": 1,
-          "tris": 19368
+          "tris": 5375
         }
       },
       "pivots": [
@@ -6199,10 +6199,10 @@
           "tris": 13085
         },
         "2": {
-          "bytes": 581648,
+          "bytes": 305064,
           "file": "em_fire_hlf_lod2.glb",
           "meshes": 1,
-          "tris": 4988
+          "tris": 6284
         }
       },
       "pivots": [
@@ -6339,10 +6339,10 @@
           "tris": 12798
         },
         "2": {
-          "bytes": 1385384,
+          "bytes": 223260,
           "file": "em_police_passat_3bg_lod2.glb",
           "meshes": 1,
-          "tris": 22711
+          "tris": 5202
         }
       },
       "pivots": [
@@ -6839,10 +6839,10 @@
           "tris": 12619
         },
         "2": {
-          "bytes": 157768,
+          "bytes": 304012,
           "file": "forklift_25_lod2.glb",
           "meshes": 1,
-          "tris": 3694
+          "tris": 6334
         }
       },
       "pivots": [
@@ -7062,10 +7062,10 @@
           "tris": 14551
         },
         "2": {
-          "bytes": 429048,
+          "bytes": 229556,
           "file": "golf4_lod2.glb",
           "meshes": 1,
-          "tris": 12559
+          "tris": 5352
         }
       },
       "pivots": [
@@ -7488,10 +7488,10 @@
           "tris": 14551
         },
         "2": {
-          "bytes": 429048,
+          "bytes": 229556,
           "file": "golf4v_lod2.glb",
           "meshes": 1,
-          "tris": 12559
+          "tris": 5352
         }
       },
       "pivots": [
@@ -8205,125 +8205,169 @@
       "id": "kastenwagen",
       "lods": {
         "0": {
-          "bytes": 389492,
+          "bytes": 2885104,
           "file": "kastenwagen_lod0.glb",
-          "tris": 10444
+          "tris": 45200
         },
         "1": {
-          "bytes": 366668,
+          "bytes": 1277824,
           "file": "kastenwagen_lod1.glb",
-          "tris": 9912
+          "tris": 16359
         },
         "2": {
-          "bytes": 143212,
+          "bytes": 257660,
           "file": "kastenwagen_lod2.glb",
-          "tris": 2600
+          "meshes": 1,
+          "tris": 5835
         }
       },
       "pivots": [
+        "Door_FL_Armrest",
+        "Door_FL_BeltSeal",
         "Door_FL_Decal_DriveSim",
-        "Door_FL_Handle",
+        "Door_FL_HandleGrip",
+        "Door_FL_HandlePocket",
+        "Door_FL_HingePin_113",
+        "Door_FL_HingePin_74",
+        "Door_FL_Hinge_113",
+        "Door_FL_Hinge_74",
         "Door_FL_InnerCard",
+        "Door_FL_KeyCyl",
         "Door_FL_MirrorArm_Bot",
         "Door_FL_MirrorArm_Top",
-        "Door_FL_MirrorGlass",
+        "Door_FL_MirrorGlass_Main",
+        "Door_FL_MirrorGlass_Spotter",
         "Door_FL_MirrorHousing",
         "Door_FL_Outer_Skin",
         "Door_FL_Pivot",
+        "Door_FL_Pocket",
         "Door_FL_RubStrip",
+        "Door_FL_WindowFrame_Front",
         "Door_FL_WindowFrame_Rear",
         "Door_FL_WindowFrame_Top",
+        "Door_FL_WindowGlass",
+        "Door_FL_WiringBoot",
+        "Door_FR_Armrest",
+        "Door_FR_BeltSeal",
         "Door_FR_Decal_DriveSim",
-        "Door_FR_Handle",
+        "Door_FR_HandleGrip",
+        "Door_FR_HandlePocket",
+        "Door_FR_HingePin_113",
+        "Door_FR_HingePin_74",
+        "Door_FR_Hinge_113",
+        "Door_FR_Hinge_74",
         "Door_FR_InnerCard",
+        "Door_FR_KeyCyl",
         "Door_FR_MirrorArm_Bot",
         "Door_FR_MirrorArm_Top",
-        "Door_FR_MirrorGlass",
+        "Door_FR_MirrorGlass_Main",
+        "Door_FR_MirrorGlass_Spotter",
         "Door_FR_MirrorHousing",
         "Door_FR_Outer_Skin",
         "Door_FR_Pivot",
+        "Door_FR_Pocket",
         "Door_FR_RubStrip",
+        "Door_FR_WindowFrame_Front",
         "Door_FR_WindowFrame_Rear",
         "Door_FR_WindowFrame_Top",
+        "Door_FR_WindowGlass",
+        "Door_FR_WiringBoot",
         "Door_RR_Handle",
-        "Door_RR_Inner_Shell",
+        "Door_RR_HandlePocket",
+        "Door_RR_InnerBirch",
+        "Door_RR_InnerFrame",
         "Door_RR_Outer_Skin",
         "Door_RR_Pivot",
         "Door_RR_RollerBracket",
+        "Door_RR_RollerWheel",
         "Door_RR_RubStrip",
+        "Headlight_BowlHigh_L",
+        "Headlight_BowlHigh_R",
+        "Headlight_BowlMain_L",
+        "Headlight_BowlMain_R",
+        "Headlight_Housing_L",
+        "Headlight_Housing_R",
         "Headlight_L",
         "Headlight_R",
         "Hood_Decal_DriveSim",
+        "Hood_IntakeRecess",
+        "Hood_IntakeSlat_0",
+        "Hood_IntakeSlat_1",
+        "Hood_IntakeSlat_2",
+        "Hood_IntakeSlat_3",
+        "Hood_IntakeSlat_4",
         "Hood_Outer_Skin",
         "Hood_Pivot",
         "NavScreen",
-        "SteeringWheel_Column",
-        "SteeringWheel_Hub",
+        "NavScreen_Housing",
+        "RearDoor_L_Decal_DriveSim",
+        "RearDoor_L_HingePin_19",
+        "RearDoor_L_HingePin_8",
+        "RearDoor_L_HingeStrap_19",
+        "RearDoor_L_HingeStrap_8",
+        "RearDoor_L_InnerBirch",
+        "RearDoor_L_Outer",
+        "RearDoor_L_Pivot",
+        "RearDoor_L_Plate",
+        "RearDoor_L_PlateHolder",
+        "RearDoor_L_PlateLight",
+        "RearDoor_L_RubStrip",
+        "RearDoor_PortalSeal",
+        "RearDoor_R_CenterSeal",
+        "RearDoor_R_Decal_DriveSim",
+        "RearDoor_R_Handle",
+        "RearDoor_R_HingePin_19",
+        "RearDoor_R_HingePin_8",
+        "RearDoor_R_HingeStrap_19",
+        "RearDoor_R_HingeStrap_8",
+        "RearDoor_R_InnerBirch",
+        "RearDoor_R_Outer",
+        "RearDoor_R_Pivot",
+        "RearDoor_R_RubStrip",
+        "Stalk_Cruise_Pivot",
+        "Stalk_Turn_Pivot",
+        "SteeringWheel_Airbag",
+        "SteeringWheel_Emblem",
         "SteeringWheel_Pivot",
         "SteeringWheel_Rim",
-        "SteeringWheel_SpokeH",
-        "Trunk_CenterSeam",
-        "Trunk_Decal_DriveSim",
-        "Trunk_Handle",
+        "SteeringWheel_Spokes_Boss",
         "Trunk_Pivot",
-        "Trunk_Plate_Rear",
-        "Trunk_RearDoors_Panel",
+        "Wheel_FL_Bolts",
         "Wheel_FL_BrakeRotor",
         "Wheel_FL_Caliper",
+        "Wheel_FL_DustShield",
         "Wheel_FL_Hub",
-        "Wheel_FL_Lug_0",
-        "Wheel_FL_Lug_1",
-        "Wheel_FL_Lug_2",
-        "Wheel_FL_Lug_3",
-        "Wheel_FL_Lug_4",
-        "Wheel_FL_Lug_5",
-        "Wheel_FL_RimBarrel",
-        "Wheel_FL_RimFace",
+        "Wheel_FL_Rim",
         "Wheel_FL_Spin_Pivot",
         "Wheel_FL_Steer_Pivot",
         "Wheel_FL_Tire",
+        "Wheel_FR_Bolts",
         "Wheel_FR_BrakeRotor",
         "Wheel_FR_Caliper",
+        "Wheel_FR_DustShield",
         "Wheel_FR_Hub",
-        "Wheel_FR_Lug_0",
-        "Wheel_FR_Lug_1",
-        "Wheel_FR_Lug_2",
-        "Wheel_FR_Lug_3",
-        "Wheel_FR_Lug_4",
-        "Wheel_FR_Lug_5",
-        "Wheel_FR_RimBarrel",
-        "Wheel_FR_RimFace",
+        "Wheel_FR_Rim",
         "Wheel_FR_Spin_Pivot",
         "Wheel_FR_Steer_Pivot",
         "Wheel_FR_Tire",
+        "Wheel_RL_Bolts",
         "Wheel_RL_BrakeRotor",
         "Wheel_RL_Caliper",
+        "Wheel_RL_DustShield",
         "Wheel_RL_Hub",
-        "Wheel_RL_Lug_0",
-        "Wheel_RL_Lug_1",
-        "Wheel_RL_Lug_2",
-        "Wheel_RL_Lug_3",
-        "Wheel_RL_Lug_4",
-        "Wheel_RL_Lug_5",
-        "Wheel_RL_RimBarrel",
-        "Wheel_RL_RimFace",
+        "Wheel_RL_Rim",
         "Wheel_RL_Spin_Pivot",
         "Wheel_RL_Tire",
+        "Wheel_RR_Bolts",
         "Wheel_RR_BrakeRotor",
         "Wheel_RR_Caliper",
+        "Wheel_RR_DustShield",
         "Wheel_RR_Hub",
-        "Wheel_RR_Lug_0",
-        "Wheel_RR_Lug_1",
-        "Wheel_RR_Lug_2",
-        "Wheel_RR_Lug_3",
-        "Wheel_RR_Lug_4",
-        "Wheel_RR_Lug_5",
-        "Wheel_RR_RimBarrel",
-        "Wheel_RR_RimFace",
+        "Wheel_RR_Rim",
         "Wheel_RR_Spin_Pivot",
         "Wheel_RR_Tire"
       ],
-      "source": "v300_vehicles/kastenwagen.blend"
+      "source": "v300_vehicles_upgraded/kastenwagen.blend"
     },
     "loader_crane_truck": {
       "category": "fleet",
@@ -8342,10 +8386,10 @@
           "tris": 12229
         },
         "2": {
-          "bytes": 211688,
+          "bytes": 244624,
           "file": "loader_crane_truck_lod2.glb",
           "meshes": 1,
-          "tris": 2800
+          "tris": 4966
         }
       },
       "pivots": [
@@ -8530,10 +8574,10 @@
           "tris": 12163
         },
         "2": {
-          "bytes": 543120,
+          "bytes": 223192,
           "file": "lupo_lod2.glb",
           "meshes": 1,
-          "tris": 16746
+          "tris": 5610
         }
       },
       "pivots": [
@@ -8802,10 +8846,10 @@
           "tris": 11981
         },
         "2": {
-          "bytes": 186068,
+          "bytes": 236852,
           "file": "mini_excavator_lod2.glb",
           "meshes": 1,
-          "tris": 2799
+          "tris": 5254
         }
       },
       "pivots": [
@@ -8893,10 +8937,10 @@
           "tris": 12822
         },
         "2": {
-          "bytes": 551272,
+          "bytes": 236152,
           "file": "minibus_sprinter_lod2.glb",
           "meshes": 1,
-          "tris": 15540
+          "tris": 5494
         }
       },
       "pivots": [
@@ -9216,10 +9260,10 @@
           "tris": 16693
         },
         "2": {
-          "bytes": 261848,
+          "bytes": 252096,
           "file": "mobile_crane_lod2.glb",
           "meshes": 1,
-          "tris": 7103
+          "tris": 5253
         }
       },
       "pivots": [
@@ -9647,10 +9691,10 @@
           "tris": 12024
         },
         "2": {
-          "bytes": 319272,
+          "bytes": 232236,
           "file": "motorcycle_650_lod2.glb",
           "meshes": 1,
-          "tris": 9626
+          "tris": 5537
         }
       },
       "pivots": [
@@ -9745,112 +9789,177 @@
       "id": "offroad_4x4",
       "lods": {
         "0": {
-          "bytes": 380316,
+          "bytes": 3019624,
           "file": "offroad_4x4_lod0.glb",
-          "tris": 11080
+          "tris": 48278
         },
         "1": {
-          "bytes": 360888,
+          "bytes": 1211536,
           "file": "offroad_4x4_lod1.glb",
-          "tris": 10592
+          "tris": 15388
         },
         "2": {
-          "bytes": 138372,
+          "bytes": 283724,
           "file": "offroad_4x4_lod2.glb",
-          "tris": 2600
+          "meshes": 1,
+          "tris": 6367
         }
       },
       "pivots": [
+        "Door_FL_Armrest",
+        "Door_FL_ExtHinge_132",
+        "Door_FL_ExtHinge_94",
+        "Door_FL_FrameFront",
+        "Door_FL_FrameRear",
         "Door_FL_FrameTop",
+        "Door_FL_Glass",
         "Door_FL_Handle",
+        "Door_FL_HingePin_132",
+        "Door_FL_HingePin_94",
+        "Door_FL_InnerCard",
+        "Door_FL_MirrorGlass",
+        "Door_FL_MirrorHousing",
+        "Door_FL_MirrorStalk",
         "Door_FL_Pivot",
+        "Door_FL_RubStrip",
         "Door_FL_Skin",
+        "Door_FR_Armrest",
+        "Door_FR_ExtHinge_132",
+        "Door_FR_ExtHinge_94",
+        "Door_FR_FrameFront",
+        "Door_FR_FrameRear",
         "Door_FR_FrameTop",
+        "Door_FR_Glass",
         "Door_FR_Handle",
+        "Door_FR_HingePin_132",
+        "Door_FR_HingePin_94",
+        "Door_FR_InnerCard",
+        "Door_FR_MirrorGlass",
+        "Door_FR_MirrorHousing",
+        "Door_FR_MirrorStalk",
         "Door_FR_Pivot",
+        "Door_FR_RubStrip",
         "Door_FR_Skin",
+        "Door_RL_Armrest",
+        "Door_RL_ExtHinge_132",
+        "Door_RL_ExtHinge_94",
+        "Door_RL_FrameFront",
+        "Door_RL_FrameRear",
         "Door_RL_FrameTop",
+        "Door_RL_Glass",
         "Door_RL_Handle",
+        "Door_RL_HingePin_132",
+        "Door_RL_HingePin_94",
+        "Door_RL_InnerCard",
         "Door_RL_Pivot",
+        "Door_RL_RubStrip",
         "Door_RL_Skin",
+        "Door_RR_Armrest",
+        "Door_RR_ExtHinge_132",
+        "Door_RR_ExtHinge_94",
+        "Door_RR_FrameFront",
+        "Door_RR_FrameRear",
         "Door_RR_FrameTop",
+        "Door_RR_Glass",
         "Door_RR_Handle",
+        "Door_RR_HingePin_132",
+        "Door_RR_HingePin_94",
+        "Door_RR_InnerCard",
         "Door_RR_Pivot",
+        "Door_RR_RubStrip",
         "Door_RR_Skin",
+        "Headlight_GuardBarH_L_0",
+        "Headlight_GuardBarH_L_1",
+        "Headlight_GuardBarH_L_2",
+        "Headlight_GuardBarH_L_3",
+        "Headlight_GuardBarH_R_0",
+        "Headlight_GuardBarH_R_1",
+        "Headlight_GuardBarH_R_2",
+        "Headlight_GuardBarH_R_3",
+        "Headlight_GuardBarV_L_0",
+        "Headlight_GuardBarV_L_1",
+        "Headlight_GuardBarV_L_2",
+        "Headlight_GuardBarV_R_0",
+        "Headlight_GuardBarV_R_1",
+        "Headlight_GuardBarV_R_2",
+        "Headlight_GuardFrame_L",
+        "Headlight_GuardFrame_R",
         "Headlight_L",
+        "Headlight_Pod_L",
+        "Headlight_Pod_R",
         "Headlight_R",
-        "Hood_Panel",
+        "Headlight_Ring_L",
+        "Headlight_Ring_R",
+        "Hood_Latch_L",
+        "Hood_Latch_R",
+        "Hood_Outer_Skin",
         "Hood_Pivot",
+        "Hood_Vent_L",
+        "Hood_Vent_R",
         "NavScreen",
+        "NavScreen_Bezel",
+        "SteeringWheel_Airbag",
         "SteeringWheel_Column",
-        "SteeringWheel_Hub",
+        "SteeringWheel_Emblem",
         "SteeringWheel_Pivot",
         "SteeringWheel_Rim",
-        "SteeringWheel_SpokeH",
-        "Trunk_Gate",
+        "SteeringWheel_Spokes_Boss",
+        "Trunk_Gate_Lower",
+        "Trunk_Gate_UpperFrame",
+        "Trunk_Gate_WindowGlass",
+        "Trunk_Handle",
+        "Trunk_Hinge_15",
+        "Trunk_Hinge_9",
         "Trunk_Pivot",
-        "Trunk_SpareRim",
-        "Trunk_SpareTire",
+        "Trunk_PlateHolder",
+        "Trunk_Plate_KSOR404",
+        "Trunk_SpareCarrierArm",
+        "Trunk_SpareMount",
+        "Wheel_FL_Bolts",
         "Wheel_FL_BrakeRotor",
         "Wheel_FL_Caliper",
+        "Wheel_FL_DustShield",
         "Wheel_FL_Hub",
-        "Wheel_FL_Lug_0",
-        "Wheel_FL_Lug_1",
-        "Wheel_FL_Lug_2",
-        "Wheel_FL_Lug_3",
-        "Wheel_FL_Lug_4",
-        "Wheel_FL_Lug_5",
-        "Wheel_FL_Lugs",
-        "Wheel_FL_RimBarrel",
-        "Wheel_FL_RimFace",
+        "Wheel_FL_MudLugs",
+        "Wheel_FL_Rim",
         "Wheel_FL_Spin_Pivot",
         "Wheel_FL_Steer_Pivot",
         "Wheel_FL_Tire",
+        "Wheel_FR_Bolts",
         "Wheel_FR_BrakeRotor",
         "Wheel_FR_Caliper",
+        "Wheel_FR_DustShield",
         "Wheel_FR_Hub",
-        "Wheel_FR_Lug_0",
-        "Wheel_FR_Lug_1",
-        "Wheel_FR_Lug_2",
-        "Wheel_FR_Lug_3",
-        "Wheel_FR_Lug_4",
-        "Wheel_FR_Lug_5",
-        "Wheel_FR_Lugs",
-        "Wheel_FR_RimBarrel",
-        "Wheel_FR_RimFace",
+        "Wheel_FR_MudLugs",
+        "Wheel_FR_Rim",
         "Wheel_FR_Spin_Pivot",
         "Wheel_FR_Steer_Pivot",
         "Wheel_FR_Tire",
+        "Wheel_RL_Bolts",
         "Wheel_RL_BrakeRotor",
         "Wheel_RL_Caliper",
+        "Wheel_RL_DustShield",
         "Wheel_RL_Hub",
-        "Wheel_RL_Lug_0",
-        "Wheel_RL_Lug_1",
-        "Wheel_RL_Lug_2",
-        "Wheel_RL_Lug_3",
-        "Wheel_RL_Lug_4",
-        "Wheel_RL_Lug_5",
-        "Wheel_RL_Lugs",
-        "Wheel_RL_RimBarrel",
-        "Wheel_RL_RimFace",
+        "Wheel_RL_MudLugs",
+        "Wheel_RL_Rim",
         "Wheel_RL_Spin_Pivot",
         "Wheel_RL_Tire",
+        "Wheel_RR_Bolts",
         "Wheel_RR_BrakeRotor",
         "Wheel_RR_Caliper",
+        "Wheel_RR_DustShield",
         "Wheel_RR_Hub",
-        "Wheel_RR_Lug_0",
-        "Wheel_RR_Lug_1",
-        "Wheel_RR_Lug_2",
-        "Wheel_RR_Lug_3",
-        "Wheel_RR_Lug_4",
-        "Wheel_RR_Lug_5",
-        "Wheel_RR_Lugs",
-        "Wheel_RR_RimBarrel",
-        "Wheel_RR_RimFace",
+        "Wheel_RR_MudLugs",
+        "Wheel_RR_Rim",
         "Wheel_RR_Spin_Pivot",
-        "Wheel_RR_Tire"
+        "Wheel_RR_Tire",
+        "Wheel_Spare_Bolts",
+        "Wheel_Spare_Hub",
+        "Wheel_Spare_MudLugs",
+        "Wheel_Spare_Rim",
+        "Wheel_Spare_Tire"
       ],
-      "source": "v300_vehicles/offroad_4x4.blend"
+      "source": "v300_vehicles_upgraded/offroad_4x4.blend"
     },
     "offroad_6x6": {
       "bounds": [
@@ -9865,126 +9974,133 @@
       "id": "offroad_6x6",
       "lods": {
         "0": {
-          "bytes": 452864,
+          "bytes": 3027088,
           "file": "offroad_6x6_lod0.glb",
-          "tris": 14140
+          "tris": 49272
         },
         "1": {
-          "bytes": 415184,
+          "bytes": 1296020,
           "file": "offroad_6x6_lod1.glb",
-          "tris": 12036
+          "tris": 16102
         },
         "2": {
-          "bytes": 139688,
+          "bytes": 265188,
           "file": "offroad_6x6_lod2.glb",
-          "tris": 2800
+          "meshes": 1,
+          "tris": 5871
         }
       },
       "pivots": [
+        "Door_FL_FrameRear",
         "Door_FL_FrameTop",
+        "Door_FL_Glass",
         "Door_FL_Handle",
+        "Door_FL_InnerCard",
+        "Door_FL_MirrorFrame",
+        "Door_FL_MirrorMain",
+        "Door_FL_MirrorMainGlass",
+        "Door_FL_MirrorWide",
+        "Door_FL_MirrorWideGlass",
         "Door_FL_Pivot",
+        "Door_FL_Rib_138",
+        "Door_FL_Rib_160",
         "Door_FL_Skin",
+        "Door_FR_FrameRear",
         "Door_FR_FrameTop",
+        "Door_FR_Glass",
         "Door_FR_Handle",
+        "Door_FR_InnerCard",
+        "Door_FR_MirrorFrame",
+        "Door_FR_MirrorMain",
+        "Door_FR_MirrorMainGlass",
+        "Door_FR_MirrorWide",
+        "Door_FR_MirrorWideGlass",
         "Door_FR_Pivot",
+        "Door_FR_Rib_138",
+        "Door_FR_Rib_160",
         "Door_FR_Skin",
+        "Headlight_Grid_L_0",
+        "Headlight_Grid_L_1",
+        "Headlight_Grid_L_2",
+        "Headlight_Grid_R_0",
+        "Headlight_Grid_R_1",
+        "Headlight_Grid_R_2",
         "Headlight_L",
+        "Headlight_Pod_L",
+        "Headlight_Pod_R",
         "Headlight_R",
         "NavScreen",
+        "NavScreen_Bezel",
+        "SteeringWheel_Airbag",
         "SteeringWheel_Column",
-        "SteeringWheel_Hub",
+        "SteeringWheel_Emblem",
         "SteeringWheel_Pivot",
         "SteeringWheel_Rim",
-        "SteeringWheel_SpokeH",
+        "SteeringWheel_Spokes_Boss",
+        "Wheel_FL_Bolts",
         "Wheel_FL_BrakeRotor",
+        "Wheel_FL_CTIS",
         "Wheel_FL_Caliper",
+        "Wheel_FL_DustShield",
         "Wheel_FL_Hub",
-        "Wheel_FL_Lug_0",
-        "Wheel_FL_Lug_1",
-        "Wheel_FL_Lug_2",
-        "Wheel_FL_Lug_3",
-        "Wheel_FL_Lug_4",
-        "Wheel_FL_Lug_5",
-        "Wheel_FL_Lugs",
-        "Wheel_FL_RimBarrel",
-        "Wheel_FL_RimFace",
+        "Wheel_FL_MudLugs",
+        "Wheel_FL_Rim",
         "Wheel_FL_Spin_Pivot",
         "Wheel_FL_Steer_Pivot",
         "Wheel_FL_Tire",
+        "Wheel_FR_Bolts",
         "Wheel_FR_BrakeRotor",
+        "Wheel_FR_CTIS",
         "Wheel_FR_Caliper",
+        "Wheel_FR_DustShield",
         "Wheel_FR_Hub",
-        "Wheel_FR_Lug_0",
-        "Wheel_FR_Lug_1",
-        "Wheel_FR_Lug_2",
-        "Wheel_FR_Lug_3",
-        "Wheel_FR_Lug_4",
-        "Wheel_FR_Lug_5",
-        "Wheel_FR_Lugs",
-        "Wheel_FR_RimBarrel",
-        "Wheel_FR_RimFace",
+        "Wheel_FR_MudLugs",
+        "Wheel_FR_Rim",
         "Wheel_FR_Spin_Pivot",
         "Wheel_FR_Steer_Pivot",
         "Wheel_FR_Tire",
+        "Wheel_ML_Bolts",
         "Wheel_ML_BrakeRotor",
+        "Wheel_ML_CTIS",
         "Wheel_ML_Caliper",
+        "Wheel_ML_DustShield",
         "Wheel_ML_Hub",
-        "Wheel_ML_Lug_0",
-        "Wheel_ML_Lug_1",
-        "Wheel_ML_Lug_2",
-        "Wheel_ML_Lug_3",
-        "Wheel_ML_Lug_4",
-        "Wheel_ML_Lug_5",
-        "Wheel_ML_Lugs",
-        "Wheel_ML_RimBarrel",
-        "Wheel_ML_RimFace",
+        "Wheel_ML_MudLugs",
+        "Wheel_ML_Rim",
         "Wheel_ML_Spin_Pivot",
         "Wheel_ML_Tire",
+        "Wheel_MR_Bolts",
         "Wheel_MR_BrakeRotor",
+        "Wheel_MR_CTIS",
         "Wheel_MR_Caliper",
+        "Wheel_MR_DustShield",
         "Wheel_MR_Hub",
-        "Wheel_MR_Lug_0",
-        "Wheel_MR_Lug_1",
-        "Wheel_MR_Lug_2",
-        "Wheel_MR_Lug_3",
-        "Wheel_MR_Lug_4",
-        "Wheel_MR_Lug_5",
-        "Wheel_MR_Lugs",
-        "Wheel_MR_RimBarrel",
-        "Wheel_MR_RimFace",
+        "Wheel_MR_MudLugs",
+        "Wheel_MR_Rim",
         "Wheel_MR_Spin_Pivot",
         "Wheel_MR_Tire",
+        "Wheel_RL_Bolts",
         "Wheel_RL_BrakeRotor",
+        "Wheel_RL_CTIS",
         "Wheel_RL_Caliper",
+        "Wheel_RL_DustShield",
         "Wheel_RL_Hub",
-        "Wheel_RL_Lug_0",
-        "Wheel_RL_Lug_1",
-        "Wheel_RL_Lug_2",
-        "Wheel_RL_Lug_3",
-        "Wheel_RL_Lug_4",
-        "Wheel_RL_Lug_5",
-        "Wheel_RL_Lugs",
-        "Wheel_RL_RimBarrel",
-        "Wheel_RL_RimFace",
+        "Wheel_RL_MudLugs",
+        "Wheel_RL_Rim",
         "Wheel_RL_Spin_Pivot",
         "Wheel_RL_Tire",
+        "Wheel_RR_Bolts",
         "Wheel_RR_BrakeRotor",
+        "Wheel_RR_CTIS",
         "Wheel_RR_Caliper",
+        "Wheel_RR_DustShield",
         "Wheel_RR_Hub",
-        "Wheel_RR_Lug_0",
-        "Wheel_RR_Lug_1",
-        "Wheel_RR_Lug_2",
-        "Wheel_RR_Lug_3",
-        "Wheel_RR_Lug_4",
-        "Wheel_RR_Lug_5",
-        "Wheel_RR_Lugs",
-        "Wheel_RR_RimBarrel",
-        "Wheel_RR_RimFace",
+        "Wheel_RR_MudLugs",
+        "Wheel_RR_Rim",
         "Wheel_RR_Spin_Pivot",
         "Wheel_RR_Tire"
       ],
-      "source": "v300_vehicles/offroad_6x6.blend"
+      "source": "v300_vehicles_upgraded/offroad_6x6.blend"
     },
     "offroad_8x8": {
       "bounds": [
@@ -9999,164 +10115,166 @@
       "id": "offroad_8x8",
       "lods": {
         "0": {
-          "bytes": 558760,
+          "bytes": 3484132,
           "file": "offroad_8x8_lod0.glb",
-          "tris": 17720
+          "tris": 58724
         },
         "1": {
-          "bytes": 464848,
+          "bytes": 1387264,
           "file": "offroad_8x8_lod1.glb",
-          "tris": 12266
+          "tris": 18023
         },
         "2": {
-          "bytes": 136200,
+          "bytes": 280168,
           "file": "offroad_8x8_lod2.glb",
-          "tris": 2800
+          "meshes": 1,
+          "tris": 6030
         }
       },
       "pivots": [
         "Door_FL_FrameTop",
+        "Door_FL_Glass",
         "Door_FL_Handle",
+        "Door_FL_InnerCard",
+        "Door_FL_MirrorFrame",
+        "Door_FL_MirrorMain",
+        "Door_FL_MirrorMainGlass",
+        "Door_FL_MirrorWide",
+        "Door_FL_MirrorWideGlass",
+        "Door_FL_OrangeStripe",
         "Door_FL_Pivot",
         "Door_FL_Skin",
         "Door_FR_FrameTop",
+        "Door_FR_Glass",
         "Door_FR_Handle",
+        "Door_FR_InnerCard",
+        "Door_FR_MirrorFrame",
+        "Door_FR_MirrorMain",
+        "Door_FR_MirrorMainGlass",
+        "Door_FR_MirrorWide",
+        "Door_FR_MirrorWideGlass",
+        "Door_FR_OrangeStripe",
         "Door_FR_Pivot",
         "Door_FR_Skin",
         "Door_RL_FrameTop",
+        "Door_RL_Glass",
         "Door_RL_Handle",
+        "Door_RL_InnerCard",
+        "Door_RL_OrangeStripe",
         "Door_RL_Pivot",
         "Door_RL_Skin",
         "Door_RR_FrameTop",
+        "Door_RR_Glass",
         "Door_RR_Handle",
+        "Door_RR_InnerCard",
+        "Door_RR_OrangeStripe",
         "Door_RR_Pivot",
         "Door_RR_Skin",
         "Headlight_L",
+        "Headlight_Pod_L",
+        "Headlight_Pod_R",
         "Headlight_R",
         "NavScreen",
+        "NavScreen_Bezel",
+        "SpareWheel_Mount8x8",
+        "SteeringWheel_Airbag",
         "SteeringWheel_Column",
-        "SteeringWheel_Hub",
+        "SteeringWheel_Emblem",
         "SteeringWheel_Pivot",
         "SteeringWheel_Rim",
-        "SteeringWheel_SpokeH",
+        "SteeringWheel_Spokes_Boss",
+        "Wheel_FL_Bolts",
         "Wheel_FL_BrakeRotor",
+        "Wheel_FL_CTIS",
         "Wheel_FL_Caliper",
+        "Wheel_FL_DustShield",
         "Wheel_FL_Hub",
-        "Wheel_FL_Lug_0",
-        "Wheel_FL_Lug_1",
-        "Wheel_FL_Lug_2",
-        "Wheel_FL_Lug_3",
-        "Wheel_FL_Lug_4",
-        "Wheel_FL_Lug_5",
-        "Wheel_FL_Lugs",
-        "Wheel_FL_RimBarrel",
-        "Wheel_FL_RimFace",
+        "Wheel_FL_MudLugs",
+        "Wheel_FL_Rim",
         "Wheel_FL_Spin_Pivot",
         "Wheel_FL_Steer_Pivot",
         "Wheel_FL_Tire",
+        "Wheel_FR_Bolts",
         "Wheel_FR_BrakeRotor",
+        "Wheel_FR_CTIS",
         "Wheel_FR_Caliper",
+        "Wheel_FR_DustShield",
         "Wheel_FR_Hub",
-        "Wheel_FR_Lug_0",
-        "Wheel_FR_Lug_1",
-        "Wheel_FR_Lug_2",
-        "Wheel_FR_Lug_3",
-        "Wheel_FR_Lug_4",
-        "Wheel_FR_Lug_5",
-        "Wheel_FR_Lugs",
-        "Wheel_FR_RimBarrel",
-        "Wheel_FR_RimFace",
+        "Wheel_FR_MudLugs",
+        "Wheel_FR_Rim",
         "Wheel_FR_Spin_Pivot",
         "Wheel_FR_Steer_Pivot",
         "Wheel_FR_Tire",
+        "Wheel_ML_Bolts",
         "Wheel_ML_BrakeRotor",
+        "Wheel_ML_CTIS",
         "Wheel_ML_Caliper",
+        "Wheel_ML_DustShield",
         "Wheel_ML_Hub",
-        "Wheel_ML_Lug_0",
-        "Wheel_ML_Lug_1",
-        "Wheel_ML_Lug_2",
-        "Wheel_ML_Lug_3",
-        "Wheel_ML_Lug_4",
-        "Wheel_ML_Lug_5",
-        "Wheel_ML_Lugs",
-        "Wheel_ML_RimBarrel",
-        "Wheel_ML_RimFace",
+        "Wheel_ML_MudLugs",
+        "Wheel_ML_Rim",
         "Wheel_ML_Spin_Pivot",
         "Wheel_ML_Steer_Pivot",
         "Wheel_ML_Tire",
+        "Wheel_MR_Bolts",
         "Wheel_MR_BrakeRotor",
+        "Wheel_MR_CTIS",
         "Wheel_MR_Caliper",
+        "Wheel_MR_DustShield",
         "Wheel_MR_Hub",
-        "Wheel_MR_Lug_0",
-        "Wheel_MR_Lug_1",
-        "Wheel_MR_Lug_2",
-        "Wheel_MR_Lug_3",
-        "Wheel_MR_Lug_4",
-        "Wheel_MR_Lug_5",
-        "Wheel_MR_Lugs",
-        "Wheel_MR_RimBarrel",
-        "Wheel_MR_RimFace",
+        "Wheel_MR_MudLugs",
+        "Wheel_MR_Rim",
         "Wheel_MR_Spin_Pivot",
         "Wheel_MR_Steer_Pivot",
         "Wheel_MR_Tire",
+        "Wheel_RL2_Bolts",
         "Wheel_RL2_BrakeRotor",
+        "Wheel_RL2_CTIS",
         "Wheel_RL2_Caliper",
+        "Wheel_RL2_DustShield",
         "Wheel_RL2_Hub",
-        "Wheel_RL2_Lug_0",
-        "Wheel_RL2_Lug_1",
-        "Wheel_RL2_Lug_2",
-        "Wheel_RL2_Lug_3",
-        "Wheel_RL2_Lug_4",
-        "Wheel_RL2_Lug_5",
-        "Wheel_RL2_Lugs",
-        "Wheel_RL2_RimBarrel",
-        "Wheel_RL2_RimFace",
+        "Wheel_RL2_MudLugs",
+        "Wheel_RL2_Rim",
         "Wheel_RL2_Spin_Pivot",
         "Wheel_RL2_Tire",
+        "Wheel_RL_Bolts",
         "Wheel_RL_BrakeRotor",
+        "Wheel_RL_CTIS",
         "Wheel_RL_Caliper",
+        "Wheel_RL_DustShield",
         "Wheel_RL_Hub",
-        "Wheel_RL_Lug_0",
-        "Wheel_RL_Lug_1",
-        "Wheel_RL_Lug_2",
-        "Wheel_RL_Lug_3",
-        "Wheel_RL_Lug_4",
-        "Wheel_RL_Lug_5",
-        "Wheel_RL_Lugs",
-        "Wheel_RL_RimBarrel",
-        "Wheel_RL_RimFace",
+        "Wheel_RL_MudLugs",
+        "Wheel_RL_Rim",
         "Wheel_RL_Spin_Pivot",
         "Wheel_RL_Tire",
+        "Wheel_RR2_Bolts",
         "Wheel_RR2_BrakeRotor",
+        "Wheel_RR2_CTIS",
         "Wheel_RR2_Caliper",
+        "Wheel_RR2_DustShield",
         "Wheel_RR2_Hub",
-        "Wheel_RR2_Lug_0",
-        "Wheel_RR2_Lug_1",
-        "Wheel_RR2_Lug_2",
-        "Wheel_RR2_Lug_3",
-        "Wheel_RR2_Lug_4",
-        "Wheel_RR2_Lug_5",
-        "Wheel_RR2_Lugs",
-        "Wheel_RR2_RimBarrel",
-        "Wheel_RR2_RimFace",
+        "Wheel_RR2_MudLugs",
+        "Wheel_RR2_Rim",
         "Wheel_RR2_Spin_Pivot",
         "Wheel_RR2_Tire",
+        "Wheel_RR_Bolts",
         "Wheel_RR_BrakeRotor",
+        "Wheel_RR_CTIS",
         "Wheel_RR_Caliper",
+        "Wheel_RR_DustShield",
         "Wheel_RR_Hub",
-        "Wheel_RR_Lug_0",
-        "Wheel_RR_Lug_1",
-        "Wheel_RR_Lug_2",
-        "Wheel_RR_Lug_3",
-        "Wheel_RR_Lug_4",
-        "Wheel_RR_Lug_5",
-        "Wheel_RR_Lugs",
-        "Wheel_RR_RimBarrel",
-        "Wheel_RR_RimFace",
+        "Wheel_RR_MudLugs",
+        "Wheel_RR_Rim",
         "Wheel_RR_Spin_Pivot",
-        "Wheel_RR_Tire"
+        "Wheel_RR_Tire",
+        "Wheel_Spare8x8_Bolts",
+        "Wheel_Spare8x8_CTIS",
+        "Wheel_Spare8x8_Hub",
+        "Wheel_Spare8x8_MudLugs",
+        "Wheel_Spare8x8_Rim",
+        "Wheel_Spare8x8_Tire"
       ],
-      "source": "v300_vehicles/offroad_8x8.blend"
+      "source": "v300_vehicles_upgraded/offroad_8x8.blend"
     },
     "omegab": {
       "category": "car",
@@ -10175,10 +10293,10 @@
           "tris": 12137
         },
         "2": {
-          "bytes": 696560,
+          "bytes": 217420,
           "file": "omegab_lod2.glb",
           "meshes": 1,
-          "tris": 22005
+          "tris": 5122
         }
       },
       "pivots": [
@@ -10627,10 +10745,10 @@
           "tris": 12137
         },
         "2": {
-          "bytes": 696560,
+          "bytes": 217420,
           "file": "omegabc_lod2.glb",
           "meshes": 1,
-          "tris": 22005
+          "tris": 5122
         }
       },
       "pivots": [
@@ -11078,10 +11196,10 @@
           "tris": 8940
         },
         "2": {
-          "bytes": 126664,
+          "bytes": 165236,
           "file": "pallet_jack_lod2.glb",
           "meshes": 1,
-          "tris": 2800
+          "tris": 4608
         }
       },
       "pivots": [
@@ -11130,10 +11248,10 @@
           "tris": 12800
         },
         "2": {
-          "bytes": 499108,
+          "bytes": 224280,
           "file": "passat3b_lod2.glb",
           "meshes": 1,
-          "tris": 15647
+          "tris": 5263
         }
       },
       "pivots": [
@@ -11563,10 +11681,10 @@
           "tris": 12798
         },
         "2": {
-          "bytes": 595452,
+          "bytes": 217880,
           "file": "passat3bg_lod2.glb",
           "meshes": 1,
-          "tris": 19288
+          "tris": 5174
         }
       },
       "pivots": [
@@ -12029,10 +12147,10 @@
           "tris": 12742
         },
         "2": {
-          "bytes": 179604,
+          "bytes": 218088,
           "file": "plane_c172_lod2.glb",
           "meshes": 1,
-          "tris": 4514
+          "tris": 4526
         }
       },
       "pivots": [
@@ -12191,10 +12309,10 @@
           "tris": 12942
         },
         "2": {
-          "bytes": 359216,
+          "bytes": 228352,
           "file": "polo3_lod2.glb",
           "meshes": 1,
-          "tris": 9923
+          "tris": 5464
         }
       },
       "pivots": [
@@ -12519,10 +12637,10 @@
           "tris": 11989
         },
         "2": {
-          "bytes": 164668,
+          "bytes": 240112,
           "file": "road_roller_lod2.glb",
           "meshes": 1,
-          "tris": 2800
+          "tris": 5834
         }
       },
       "pivots": [
@@ -12593,10 +12711,10 @@
           "tris": 12488
         },
         "2": {
-          "bytes": 192348,
+          "bytes": 298816,
           "file": "semi_tractor_lod2.glb",
           "meshes": 1,
-          "tris": 4402
+          "tris": 6507
         }
       },
       "pivots": [
@@ -12692,10 +12810,10 @@
           "tris": 12090
         },
         "2": {
-          "bytes": 246244,
+          "bytes": 228280,
           "file": "semi_trailer_lod2.glb",
           "meshes": 1,
-          "tris": 3013
+          "tris": 4814
         }
       },
       "pivots": [
@@ -12871,10 +12989,10 @@
           "tris": 14486
         },
         "2": {
-          "bytes": 441032,
+          "bytes": 234988,
           "file": "sharan_lod2.glb",
           "meshes": 1,
-          "tris": 12931
+          "tris": 5342
         }
       },
       "pivots": [
@@ -13304,10 +13422,10 @@
           "tris": 12822
         },
         "2": {
-          "bytes": 551272,
+          "bytes": 236152,
           "file": "t4_lod2.glb",
           "meshes": 1,
-          "tris": 15540
+          "tris": 5494
         }
       },
       "pivots": [
@@ -13627,10 +13745,10 @@
           "tris": 12002
         },
         "2": {
-          "bytes": 338912,
+          "bytes": 243040,
           "file": "tower_crane_lod2.glb",
           "meshes": 1,
-          "tris": 4490
+          "tris": 4493
         }
       },
       "pivots": [
@@ -13691,10 +13809,10 @@
           "tris": 14566
         },
         "2": {
-          "bytes": 277820,
+          "bytes": 207748,
           "file": "tractor_fendt_lod2.glb",
           "meshes": 1,
-          "tris": 7920
+          "tris": 4727
         }
       },
       "pivots": [
@@ -14015,10 +14133,10 @@
           "tris": 15443
         },
         "2": {
-          "bytes": 470728,
+          "bytes": 544048,
           "file": "tram_n8c_lod2.glb",
-          "meshes": 1,
-          "tris": 13928
+          "meshes": 5,
+          "tris": 13900
         }
       },
       "pivots": [
@@ -14492,10 +14610,10 @@
           "tris": 12656
         },
         "2": {
-          "bytes": 427304,
+          "bytes": 464608,
           "file": "tram_ngt6c_lod2.glb",
-          "meshes": 1,
-          "tris": 11156
+          "meshes": 5,
+          "tris": 10115
         }
       },
       "pivots": [
@@ -14805,10 +14923,10 @@
           "tris": 12917
         },
         "2": {
-          "bytes": 463092,
+          "bytes": 223048,
           "file": "vectrab_lod2.glb",
           "meshes": 1,
-          "tris": 13601
+          "tris": 5218
         }
       },
       "pivots": [
@@ -15196,10 +15314,10 @@
           "tris": 12128
         },
         "2": {
-          "bytes": 526396,
+          "bytes": 212868,
           "file": "w140_lod2.glb",
           "meshes": 1,
-          "tris": 16666
+          "tris": 4951
         }
       },
       "pivots": [
@@ -15609,10 +15727,10 @@
           "tris": 12146
         },
         "2": {
-          "bytes": 609368,
+          "bytes": 217700,
           "file": "w202_lod2.glb",
           "meshes": 1,
-          "tris": 19011
+          "tris": 5399
         }
       },
       "pivots": [
@@ -16034,10 +16152,10 @@
           "tris": 11440
         },
         "2": {
-          "bytes": 750436,
+          "bytes": 206784,
           "file": "w210_lod2.glb",
           "meshes": 1,
-          "tris": 24389
+          "tris": 5207
         }
       },
       "pivots": [
@@ -16404,10 +16522,10 @@
           "tris": 13467
         },
         "2": {
-          "bytes": 473260,
+          "bytes": 231152,
           "file": "zafira_lod2.glb",
           "meshes": 1,
-          "tris": 14348
+          "tris": 5330
         }
       },
       "pivots": [
@@ -16764,7 +16882,7 @@
     }
   },
   "baseAssetCount": 56,
-  "lod2TotalBytes": 23127796,
-  "totalBytes": 242388664,
+  "lod2TotalBytes": 14414924,
+  "totalBytes": 247317892,
   "version": "3.0.0"
 }

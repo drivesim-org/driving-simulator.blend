@@ -1,0 +1,67 @@
+{
+  "passat3bg_kit_lip.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_lip.glb",
+    "objects": [
+      "Passat3BG_Kit_Lip"
+    ],
+    "tris": 1144,
+    "kb": 31.8
+  },
+  "passat3bg_kit_gt_wing.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_gt_wing.glb",
+    "objects": [
+      "Passat3BG_Kit_GT_Wing"
+    ],
+    "tris": 1960,
+    "kb": 199.0
+  },
+  "passat3bg_kit_widebody.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_widebody.glb",
+    "objects": [
+      "Passat3BG_Kit_Widebody"
+    ],
+    "tris": 3792,
+    "kb": 240.7
+  },
+  "passat3bg_kit_diffuser.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_diffuser.glb",
+    "objects": [
+      "Passat3BG_Kit_Diffuser"
+    ],
+    "tris": 1480,
+    "kb": 157.4
+  },
+  "passat3bg_kit_exhaust_big.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_exhaust_big.glb",
+    "objects": [
+      "Passat3BG_Kit_Exhaust_Big"
+    ],
+    "tris": 772,
+    "kb": 93.7
+  },
+  "passat3bg_kit_exhaust_dual.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_exhaust_dual.glb",
+    "objects": [
+      "Passat3BG_Kit_Exhaust_Dual"
+    ],
+    "tris": 1444,
+    "kb": 42.6
+  },
+  "passat3bg_kit_exhaust_quad_w8.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_exhaust_quad_w8.glb",
+    "objects": [
+      "Passat3BG_Kit_Exhaust_Quad_W8"
+    ],
+    "tris": 4636,
+    "kb": 155.5
+  },
+  "passat3bg_kit_wheel_18.glb": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/tuning_passat3bg/passat3bg_kit_wheel_18.glb",
+    "objects": [
+      "WheelAssembly",
+      "BrakeAssembly"
+    ],
+    "tris": 6044,
+    "kb": 969.4
+  }
+}

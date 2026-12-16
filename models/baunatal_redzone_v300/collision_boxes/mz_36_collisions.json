@@ -1,0 +1,277 @@
+{
+  "zone": "mz_36",
+  "zone_id": "bz_mz36_birkenallee_se",
+  "count": 9,
+  "boxes": [
+    {
+      "id": "bz_mz36_birkenallee_se_W1_SE_east_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 1074.8,
+      "cz": -126.0,
+      "length": 9.2,
+      "width": 0.34,
+      "yawDeg": 0.0,
+      "baseY": 202.165,
+      "height": 1.1,
+      "aabb": [
+        1070.2,
+        1079.4,
+        -126.17,
+        -125.83
+      ]
+    },
+    {
+      "id": "bz_mz36_birkenallee_se_W2_SE_northC_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 1054.75,
+      "cz": -105.2,
+      "length": 13.5,
+      "width": 0.32,
+      "yawDeg": 90.0,
+      "baseY": 201.573,
+      "height": 1.205,
+      "aabb": [
+        1054.59,
+        1054.91,
+        -111.95,
+        -98.45
+      ]
+    },
+    {
+      "id": "bz_mz36_birkenallee_se_W3_BirkW_garden_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 933.0,
+      "cz": -149.0,
+      "length": 22.0,
+      "width": 0.3,
+      "yawDeg": 90.0,
+      "baseY": 203.656,
+      "height": 1.0,
+      "aabb": [
+        932.85,
+        933.15,
+        -160.0,
+        -138.0
+      ]
+    },
+    {
+      "id": "mz36_b04_markt14_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 885.75,
+      "cz": -94.58,
+      "length": 5.85,
+      "width": 2.8,
+      "yawDeg": 90.0,
+      "baseY": 203.885,
+      "height": 3.95,
+      "aabb": [
+        884.35,
+        887.15,
+        -97.5,
+        -91.65
+      ],
+      "footprint_xz": [
+        [
+          884.35,
+          -91.65
+        ],
+        [
+          887.15,
+          -91.65
+        ],
+        [
+          887.15,
+          -97.5
+        ],
+        [
+          884.35,
+          -97.5
+        ]
+      ]
+    },
+    {
+      "id": "mz36_b03_markt20a_annex",
+      "kind": "building",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 886.0,
+      "cz": -139.22,
+      "length": 8.0,
+      "width": 2.75,
+      "yawDeg": 0.0,
+      "baseY": 203.83,
+      "height": 4.2,
+      "aabb": [
+        882.0,
+        890.0,
+        -140.6,
+        -137.85
+      ],
+      "footprint_xz": [
+        [
+          882.0,
+          -137.85
+        ],
+        [
+          890.0,
+          -137.85
+        ],
+        [
+          890.0,
+          -140.6
+        ],
+        [
+          882.0,
+          -140.6
+        ]
+      ]
+    },
+    {
+      "id": "mz36_b14_imwiesental3_haus",
+      "kind": "building",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 1073.95,
+      "cz": -155.25,
+      "length": 6.9,
+      "width": 3.5,
+      "yawDeg": 90.0,
+      "baseY": 202.313,
+      "height": 8.05,
+      "aabb": [
+        1072.2,
+        1075.7,
+        -158.7,
+        -151.8
+      ],
+      "footprint_xz": [
+        [
+          1072.2,
+          -151.8
+        ],
+        [
+          1075.7,
+          -151.8
+        ],
+        [
+          1075.7,
+          -158.7
+        ],
+        [
+          1072.2,
+          -158.7
+        ]
+      ]
+    },
+    {
+      "id": "mz36_se_houseA_birkenallee_eckhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 1062.5,
+      "cz": -126.2,
+      "length": 14.0,
+      "width": 10.0,
+      "yawDeg": 0.0,
+      "baseY": 201.886,
+      "height": 12.5,
+      "aabb": [
+        1055.5,
+        1069.5,
+        -131.2,
+        -121.2
+      ],
+      "footprint_xz": [
+        [
+          1055.5,
+          -121.2
+        ],
+        [
+          1069.5,
+          -121.2
+        ],
+        [
+          1069.5,
+          -131.2
+        ],
+        [
+          1055.5,
+          -131.2
+        ]
+      ]
+    },
+    {
+      "id": "mz36_se_houseB_imwiesental_hofhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 1067.0,
+      "cz": -112.6,
+      "length": 13.0,
+      "width": 8.8,
+      "yawDeg": 0.0,
+      "baseY": 202.127,
+      "height": 9.114,
+      "aabb": [
+        1060.5,
+        1073.5,
+        -117.0,
+        -108.2
+      ],
+      "footprint_xz": [
+        [
+          1060.5,
+          -108.2
+        ],
+        [
+          1073.5,
+          -108.2
+        ],
+        [
+          1073.5,
+          -117.0
+        ],
+        [
+          1060.5,
+          -117.0
+        ]
+      ]
+    },
+    {
+      "id": "mz36_se_houseC_kirchbaunaer_stadthaus",
+      "kind": "building",
+      "landmark_id": "bz_mz36_birkenallee_se",
+      "cx": 1055.0,
+      "cz": -101.75,
+      "length": 11.0,
+      "width": 5.5,
+      "yawDeg": 0.0,
+      "baseY": 201.551,
+      "height": 7.15,
+      "aabb": [
+        1049.5,
+        1060.5,
+        -104.5,
+        -99.0
+      ],
+      "footprint_xz": [
+        [
+          1049.5,
+          -99.0
+        ],
+        [
+          1060.5,
+          -99.0
+        ],
+        [
+          1060.5,
+          -104.5
+        ],
+        [
+          1049.5,
+          -104.5
+        ]
+      ]
+    }
+  ]
+}

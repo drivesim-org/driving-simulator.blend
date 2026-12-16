@@ -1,0 +1,87 @@
+[
+  {
+    "id": "schauenburg_hoof_east_corridor",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_hoof_east_corridor.glb",
+    "size_mib": 2.96,
+    "images": 13,
+    "materials": 33,
+    "tris": 30472,
+    "road_hits": 0,
+    "bounds_x": [
+      -3977.8,
+      -3209.8
+    ],
+    "bounds_z": [
+      -3197.0,
+      -2979.7
+    ]
+  },
+  {
+    "id": "schauenburg_breitenbach_core",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_breitenbach_core.glb",
+    "size_mib": 3.278,
+    "images": 13,
+    "materials": 33,
+    "tris": 35219,
+    "road_hits": 0,
+    "bounds_x": [
+      -6453.9,
+      -5932.9
+    ],
+    "bounds_z": [
+      -3186.9,
+      -2860.9
+    ]
+  },
+  {
+    "id": "schauenburg_breitenbach_yards",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_breitenbach_yards.glb",
+    "size_mib": 3.349,
+    "images": 13,
+    "materials": 32,
+    "tris": 36289,
+    "road_hits": 0,
+    "bounds_x": [
+      -6714.8,
+      -6046.4
+    ],
+    "bounds_z": [
+      -2885.3,
+      -2497.0
+    ]
+  },
+  {
+    "id": "schauenburg_elmshagen_core",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_elmshagen_core.glb",
+    "size_mib": 3.187,
+    "images": 13,
+    "materials": 33,
+    "tris": 33855,
+    "road_hits": 0,
+    "bounds_x": [
+      -6314.8,
+      -5759.6
+    ],
+    "bounds_z": [
+      -1147.4,
+      -743.5
+    ]
+  },
+  {
+    "id": "schauenburg_elmshagen_hoefe",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_elmshagen_hoefe.glb",
+    "size_mib": 3.016,
+    "images": 13,
+    "materials": 33,
+    "tris": 31297,
+    "road_hits": 0,
+    "bounds_x": [
+      -5769.8,
+      -5390.7
+    ],
+    "bounds_z": [
+      -1042.7,
+      -771.6
+    ]
+  }
+]

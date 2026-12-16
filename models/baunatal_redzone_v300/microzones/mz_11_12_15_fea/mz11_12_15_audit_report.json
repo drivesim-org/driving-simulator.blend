@@ -1,0 +1,629 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz11_12_15_fea_polish",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_11_12_15_fea/exports/bz_mz11_12_15_fea_polish.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz11_12_15_fea_polish.glb",
+  "size_mib": 2.42,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    134.54,
+    779.86,
+    -422.12,
+    -213.43
+  ],
+  "strict_bbox_clip_ok": true,
+  "mz13_14_excl_hits": 0,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "mask_count": 16,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": false,
+    "alpha_mask_mats": 2,
+    "normal_mats": 19,
+    "baked_trees": 0,
+    "parked_cars": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "K_MZ11_west_walk",
+      "n_pts": 6,
+      "max_curv": 0.00618,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ12_north_walk",
+      "n_pts": 4,
+      "max_curv": 0.00191,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_s",
+      "n_pts": 5,
+      "max_curv": 0.00402,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_n",
+      "n_pts": 7,
+      "max_curv": 0.00315,
+      "allowed": 0.015
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.42,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00618,
+    "max_parking_above_fsb_m": 0.0,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 24.0,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 2,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz11_12_15_fea_polish",
+  "registered_tree_ids": [
+    "mz11_12_15_tree_01_linden",
+    "mz11_12_15_tree_02_birch",
+    "mz11_12_15_tree_03_oak",
+    "mz11_12_15_tree_04_linden",
+    "mz11_12_15_tree_05_birch",
+    "mz11_12_15_tree_06_linden",
+    "mz11_12_15_tree_07_oak",
+    "mz11_12_15_tree_08_linden",
+    "mz11_12_15_tree_09_linden",
+    "mz11_12_15_tree_10_birch",
+    "mz11_12_15_tree_11_linden",
+    "mz11_12_15_tree_12_oak",
+    "mz11_12_15_tree_13_birch",
+    "mz11_12_15_tree_14_linden"
+  ],
+  "anchor_xz": [
+    458.0,
+    -310.0
+  ],
+  "anchor_y": 213.56,
+  "radius": 340.0,
+  "min_tree_sep_to_existing_m": 8.47,
+  "collision_boxes_count": 16,
+  "telemetry": {
+    "buildings": [
+      {
+        "name": "mz11_w1_apartment",
+        "mz": "MZ-11"
+      },
+      {
+        "name": "mz11_w2_apartment",
+        "mz": "MZ-11"
+      },
+      {
+        "name": "mz11_wc_corner_apt",
+        "mz": "MZ-11"
+      },
+      {
+        "name": "mz11_wshed_brick_annex",
+        "mz": "MZ-11"
+      },
+      {
+        "name": "mz11_w3_ochre_house",
+        "mz": "MZ-11"
+      },
+      {
+        "name": "mz12_n1_apartment_row",
+        "mz": "MZ-12"
+      },
+      {
+        "name": "mz12_n2_corner_house",
+        "mz": "MZ-12"
+      },
+      {
+        "name": "mz12_c_brick_apt",
+        "mz": "MZ-12"
+      },
+      {
+        "name": "mz12_s1_stucco_house",
+        "mz": "MZ-12"
+      },
+      {
+        "name": "mz12_s2_praxis_commercial",
+        "mz": "MZ-12"
+      },
+      {
+        "name": "mz15_e1a_office_block",
+        "mz": "MZ-15"
+      },
+      {
+        "name": "mz15_e1b_corner_block",
+        "mz": "MZ-15"
+      },
+      {
+        "name": "mz15_e2_apartment",
+        "mz": "MZ-15"
+      },
+      {
+        "name": "mz15_e3_apartment",
+        "mz": "MZ-15"
+      },
+      {
+        "name": "mz15_e4_apartment",
+        "mz": "MZ-15"
+      },
+      {
+        "name": "mz15_eam_service_annex",
+        "mz": "MZ-15"
+      }
+    ],
+    "kerb_profiles": [
+      {
+        "name": "K_MZ11_west_walk",
+        "n_pts": 6,
+        "max_curv": 0.00618,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ12_north_walk",
+        "n_pts": 4,
+        "max_curv": 0.00191,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_s",
+        "n_pts": 5,
+        "max_curv": 0.00402,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_n",
+        "n_pts": 7,
+        "max_curv": 0.00315,
+        "allowed": 0.015
+      }
+    ],
+    "tactile_items": [
+      {
+        "pos": [
+          238.2,
+          -312.0
+        ],
+        "style": "blister",
+        "yaw": 0.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          240.6,
+          -311.8
+        ],
+        "style": "ribbed",
+        "yaw": 0.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          234.2,
+          -305.8
+        ],
+        "style": "blister",
+        "yaw": 90.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          340.0,
+          -296.6
+        ],
+        "style": "blister",
+        "yaw": 0.0,
+        "size": 0.66
+      },
+      {
+        "pos": [
+          341.1,
+          -296.6
+        ],
+        "style": "ribbed",
+        "yaw": 0.0,
+        "size": 0.66
+      },
+      {
+        "pos": [
+          350.0,
+          -296.5
+        ],
+        "style": "blister",
+        "yaw": 0.0,
+        "size": 0.66
+      },
+      {
+        "pos": [
+          351.1,
+          -296.5
+        ],
+        "style": "ribbed",
+        "yaw": 0.0,
+        "size": 0.66
+      },
+      {
+        "pos": [
+          700.0,
+          -359.4
+        ],
+        "style": "ribbed",
+        "yaw": 90.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          712.0,
+          -359.4
+        ],
+        "style": "blister",
+        "yaw": 90.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          711.0,
+          -359.4
+        ],
+        "style": "ribbed",
+        "yaw": 90.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          734.0,
+          -357.8
+        ],
+        "style": "ribbed",
+        "yaw": 90.0,
+        "size": 0.68
+      },
+      {
+        "pos": [
+          747.0,
+          -338.2
+        ],
+        "style": "blister",
+        "yaw": 90.0,
+        "size": 0.68
+      }
+    ],
+    "gullys": [
+      {
+        "pos": [
+          245.0,
+          -311.2
+        ],
+        "yaw": 0.0
+      },
+      {
+        "pos": [
+          348.2,
+          -297.9
+        ],
+        "yaw": 0.0
+      },
+      {
+        "pos": [
+          750.2,
+          -339.2
+        ],
+        "yaw": 0.0
+      },
+      {
+        "pos": [
+          730.2,
+          -359.8
+        ],
+        "yaw": 90.0
+      },
+      {
+        "pos": [
+          707.6,
+          -359.8
+        ],
+        "yaw": 90.0
+      }
+    ],
+    "hedges": [
+      {
+        "p0": [
+          148.4,
+          -274.2
+        ],
+        "p1": [
+          148.4,
+          -266.0
+        ]
+      },
+      {
+        "p0": [
+          148.4,
+          -264.8
+        ],
+        "p1": [
+          148.4,
+          -257.2
+        ]
+      },
+      {
+        "p0": [
+          148.4,
+          -253.8
+        ],
+        "p1": [
+          148.4,
+          -246.0
+        ]
+      },
+      {
+        "p0": [
+          148.4,
+          -244.8
+        ],
+        "p1": [
+          148.4,
+          -237.0
+        ]
+      },
+      {
+        "p0": [
+          147.2,
+          -289.0
+        ],
+        "p1": [
+          147.2,
+          -280.0
+        ]
+      },
+      {
+        "p0": [
+          338.0,
+          -227.4
+        ],
+        "p1": [
+          348.0,
+          -227.4
+        ]
+      },
+      {
+        "p0": [
+          359.0,
+          -227.4
+        ],
+        "p1": [
+          368.0,
+          -227.4
+        ]
+      },
+      {
+        "p0": [
+          369.0,
+          -227.4
+        ],
+        "p1": [
+          376.8,
+          -227.4
+        ]
+      },
+      {
+        "p0": [
+          337.0,
+          -230.2
+        ],
+        "p1": [
+          343.0,
+          -230.2
+        ]
+      },
+      {
+        "p0": [
+          360.2,
+          -213.8
+        ],
+        "p1": [
+          360.2,
+          -226.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -286.8
+        ],
+        "p1": [
+          765.6,
+          -278.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -277.0
+        ],
+        "p1": [
+          765.6,
+          -268.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -256.0
+        ],
+        "p1": [
+          765.6,
+          -246.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -245.0
+        ],
+        "p1": [
+          765.6,
+          -236.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -379.2
+        ],
+        "p1": [
+          765.6,
+          -370.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -369.0
+        ],
+        "p1": [
+          765.6,
+          -361.8
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -401.5
+        ],
+        "p1": [
+          765.6,
+          -392.0
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -391.0
+        ],
+        "p1": [
+          765.6,
+          -382.4
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -420.8
+        ],
+        "p1": [
+          765.6,
+          -411.5
+        ]
+      },
+      {
+        "p0": [
+          765.6,
+          -410.5
+        ],
+        "p1": [
+          765.6,
+          -403.6
+        ]
+      },
+      {
+        "p0": [
+          562.0,
+          -294.0
+        ],
+        "p1": [
+          574.8,
+          -294.0
+        ]
+      }
+    ],
+    "lamps": [
+      [
+        149.6,
+        -281.5
+      ],
+      [
+        149.6,
+        -247.0
+      ],
+      [
+        345.5,
+        -227.5
+      ],
+      [
+        764.0,
+        -398.0
+      ],
+      [
+        764.0,
+        -286.0
+      ],
+      [
+        764.0,
+        -262.0
+      ],
+      [
+        765.4,
+        -336.0
+      ]
+    ],
+    "signs": [
+      {
+        "pos": [
+          237.4,
+          -310.6
+        ],
+        "code": "Z350"
+      },
+      {
+        "pos": [
+          351.5,
+          -296.2
+        ],
+        "code": "Z205"
+      },
+      {
+        "pos": [
+          700.2,
+          -357.4
+        ],
+        "code": "Z350"
+      },
+      {
+        "pos": [
+          752.5,
+          -343.4
+        ],
+        "code": "Z205"
+      },
+      {
+        "pos": [
+          764.2,
+          -255.0
+        ],
+        "code": "Z274-30"
+      }
+    ]
+  }
+}

@@ -1,0 +1,503 @@
+{
+ "id": "bz_redzone_shopfronts_plazas",
+ "errors": [],
+ "size_mib": 1.1158,
+ "glb_report": {
+  "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_shopfronts/exports/bz_redzone_shopfronts_plazas.glb",
+  "errors": [],
+  "size_mib": 1.116,
+  "image_count": 17,
+  "mesh_count": 1,
+  "material_count": 17
+ },
+ "material_count": 17,
+ "image_count": 17,
+ "normal_materials": 4,
+ "polycarb_blend_doublesided": true,
+ "vertices": 26616,
+ "primitives": 17,
+ "tha57_vertex_hits": 0,
+ "zob_inner_vertex_hits": 0,
+ "road_hits": 0,
+ "road_clearance_pad50_hits": 0,
+ "mask_outside_vertices": 0,
+ "bldg_overlap_vertices": 0,
+ "max_levitation_gap_raw_m": -0.7505,
+ "max_levitation_m": 0.0,
+ "levitation_issues": 0,
+ "min_context_glb_clearance_m": 0.889,
+ "global_mask_overlaps": 0,
+ "own_mask_overlaps": 0,
+ "registered_entries": 2379,
+ "counts": {
+  "total_items": 45,
+  "cart_shelters": 6,
+  "pylons": 12,
+  "flagpoles": 8,
+  "light_columns": 8,
+  "parasols": 4,
+  "planters": 3,
+  "ev_stations": 4
+ },
+ "total_items": 45,
+ "anchor_xz": [
+  389.25,
+  -222.55
+ ],
+ "anchor_y": 213.5804,
+ "radius": 2500.0,
+ "items_checked": [
+  {
+   "id": "sw_ecenter_lane_1",
+   "kind": "cart_shelter",
+   "x": 876.0,
+   "z": -207.0,
+   "bottom_y": 206.434,
+   "fsb_min": 207.454,
+   "levitation_gap_m": -1.02,
+   "d_ctx_glb_m": 3.65
+  },
+  {
+   "id": "sw_ecenter_lane_2",
+   "kind": "cart_shelter",
+   "x": 876.0,
+   "z": -190.0,
+   "bottom_y": 206.338,
+   "fsb_min": 207.364,
+   "levitation_gap_m": -1.0257,
+   "d_ctx_glb_m": 1.83
+  },
+  {
+   "id": "sw_ecenter_south_1",
+   "kind": "cart_shelter",
+   "x": 945.0,
+   "z": -47.0,
+   "bottom_y": 202.4,
+   "fsb_min": 203.41,
+   "levitation_gap_m": -1.0104,
+   "d_ctx_glb_m": 4.9
+  },
+  {
+   "id": "sw_ecenter_south_2",
+   "kind": "cart_shelter",
+   "x": 953.0,
+   "z": -47.3,
+   "bottom_y": 202.552,
+   "fsb_min": 203.384,
+   "levitation_gap_m": -0.832,
+   "d_ctx_glb_m": 4.55
+  },
+  {
+   "id": "py_ecenter_lane",
+   "kind": "pylon",
+   "x": 875.5,
+   "z": -220.0,
+   "bottom_y": 206.39,
+   "fsb_min": 207.409,
+   "levitation_gap_m": -1.019,
+   "d_ctx_glb_m": 6.28
+  },
+  {
+   "id": "py_ecenter_south",
+   "kind": "pylon",
+   "x": 961.0,
+   "z": -48.8,
+   "bottom_y": 202.482,
+   "fsb_min": 203.379,
+   "levitation_gap_m": -0.8965,
+   "d_ctx_glb_m": 3.35
+  },
+  {
+   "id": "py_marktplatz_west",
+   "kind": "pylon",
+   "x": 614.0,
+   "z": -174.0,
+   "bottom_y": 208.818,
+   "fsb_min": 209.859,
+   "levitation_gap_m": -1.0411,
+   "d_ctx_glb_m": 99.0
+  },
+  {
+   "id": "py_marktplatz_zob_n",
+   "kind": "pylon",
+   "x": 728.0,
+   "z": 32.0,
+   "bottom_y": 208.074,
+   "fsb_min": 209.024,
+   "levitation_gap_m": -0.9501,
+   "d_ctx_glb_m": 1.49
+  },
+  {
+   "id": "py_marktplatz_zob_e",
+   "kind": "pylon",
+   "x": 667.0,
+   "z": 77.0,
+   "bottom_y": 210.003,
+   "fsb_min": 210.945,
+   "levitation_gap_m": -0.942,
+   "d_ctx_glb_m": 2.72
+  },
+  {
+   "id": "fl_markt_lane_1",
+   "kind": "flagpole",
+   "x": 865.5,
+   "z": -168.0,
+   "bottom_y": 204.354,
+   "fsb_min": 205.35,
+   "levitation_gap_m": -0.996,
+   "d_ctx_glb_m": 4.09
+  },
+  {
+   "id": "ev_ecenter_south",
+   "kind": "ev_station",
+   "x": 964.5,
+   "z": -49.0,
+   "bottom_y": 202.454,
+   "fsb_min": 203.205,
+   "levitation_gap_m": -0.7505,
+   "d_ctx_glb_m": 2.29
+  },
+  {
+   "id": "lc_ecenter_lane_1",
+   "kind": "light_column",
+   "x": 875.5,
+   "z": -198.0,
+   "bottom_y": 206.378,
+   "fsb_min": 207.407,
+   "levitation_gap_m": -1.0292,
+   "d_ctx_glb_m": 4.87
+  },
+  {
+   "id": "lc_ecenter_lane_2",
+   "kind": "light_column",
+   "x": 875.5,
+   "z": -183.0,
+   "bottom_y": 206.354,
+   "fsb_min": 207.373,
+   "levitation_gap_m": -1.0188,
+   "d_ctx_glb_m": 6.23
+  },
+  {
+   "id": "lc_markt_west_1",
+   "kind": "light_column",
+   "x": 639.0,
+   "z": -174.0,
+   "bottom_y": 207.97,
+   "fsb_min": 208.953,
+   "levitation_gap_m": -0.9832,
+   "d_ctx_glb_m": 4.39
+  },
+  {
+   "id": "ps_ecenter_lane_1",
+   "kind": "parasol",
+   "x": 865.5,
+   "z": -160.0,
+   "bottom_y": 202.49,
+   "fsb_min": 203.543,
+   "levitation_gap_m": -1.0527,
+   "d_ctx_glb_m": 6.29
+  },
+  {
+   "id": "ps_ecenter_lane_2",
+   "kind": "parasol",
+   "x": 865.5,
+   "z": -157.2,
+   "bottom_y": 202.49,
+   "fsb_min": 203.505,
+   "levitation_gap_m": -1.0152,
+   "d_ctx_glb_m": 5.99
+  },
+  {
+   "id": "pl_markt_lane",
+   "kind": "planter",
+   "x": 875.5,
+   "z": -176.0,
+   "bottom_y": 206.366,
+   "fsb_min": 207.308,
+   "levitation_gap_m": -0.942,
+   "d_ctx_glb_m": 7.02
+  },
+  {
+   "id": "ps_markt_west_1",
+   "kind": "parasol",
+   "x": 626.5,
+   "z": -174.0,
+   "bottom_y": 208.674,
+   "fsb_min": 209.631,
+   "levitation_gap_m": -0.9568,
+   "d_ctx_glb_m": 7.53
+  },
+  {
+   "id": "ps_markt_west_2",
+   "kind": "parasol",
+   "x": 630.0,
+   "z": -174.0,
+   "bottom_y": 208.674,
+   "fsb_min": 209.633,
+   "levitation_gap_m": -0.9589,
+   "d_ctx_glb_m": 4.42
+  },
+  {
+   "id": "pl_markt_west_1",
+   "kind": "planter",
+   "x": 621.0,
+   "z": -174.0,
+   "bottom_y": 208.682,
+   "fsb_min": 209.675,
+   "levitation_gap_m": -0.9926,
+   "d_ctx_glb_m": 99.0
+  },
+  {
+   "id": "pl_markt_west_2",
+   "kind": "planter",
+   "x": 634.0,
+   "z": -174.0,
+   "bottom_y": 208.674,
+   "fsb_min": 209.599,
+   "levitation_gap_m": -0.9248,
+   "d_ctx_glb_m": 2.4
+  },
+  {
+   "id": "fl_europa_w1",
+   "kind": "flagpole",
+   "x": 922.0,
+   "z": -355.0,
+   "bottom_y": 206.194,
+   "fsb_min": 207.519,
+   "levitation_gap_m": -1.3251,
+   "d_ctx_glb_m": 2.72
+  },
+  {
+   "id": "fl_europa_w2",
+   "kind": "flagpole",
+   "x": 924.5,
+   "z": -355.0,
+   "bottom_y": 206.174,
+   "fsb_min": 207.49,
+   "levitation_gap_m": -1.3157,
+   "d_ctx_glb_m": 2.51
+  },
+  {
+   "id": "fl_europa_w3",
+   "kind": "flagpole",
+   "x": 927.0,
+   "z": -355.0,
+   "bottom_y": 206.154,
+   "fsb_min": 207.46,
+   "levitation_gap_m": -1.3062,
+   "d_ctx_glb_m": 2.36
+  },
+  {
+   "id": "fl_europa_w4",
+   "kind": "flagpole",
+   "x": 929.5,
+   "z": -355.0,
+   "bottom_y": 206.134,
+   "fsb_min": 207.432,
+   "levitation_gap_m": -1.2976,
+   "d_ctx_glb_m": 2.16
+  },
+  {
+   "id": "fl_europa_e1",
+   "kind": "flagpole",
+   "x": 989.5,
+   "z": -352.5,
+   "bottom_y": 205.418,
+   "fsb_min": 206.363,
+   "levitation_gap_m": -0.9452,
+   "d_ctx_glb_m": 4.96
+  },
+  {
+   "id": "fl_europa_e2",
+   "kind": "flagpole",
+   "x": 992.0,
+   "z": -352.5,
+   "bottom_y": 205.378,
+   "fsb_min": 206.323,
+   "levitation_gap_m": -0.9452,
+   "d_ctx_glb_m": 5.16
+  },
+  {
+   "id": "fl_europa_e3",
+   "kind": "flagpole",
+   "x": 994.5,
+   "z": -352.5,
+   "bottom_y": 205.338,
+   "fsb_min": 206.283,
+   "levitation_gap_m": -0.9452,
+   "d_ctx_glb_m": 4.96
+  },
+  {
+   "id": "py_europaplatz_w",
+   "kind": "pylon",
+   "x": 933.5,
+   "z": -354.2,
+   "bottom_y": 206.074,
+   "fsb_min": 207.381,
+   "levitation_gap_m": -1.3071,
+   "d_ctx_glb_m": 1.13
+  },
+  {
+   "id": "py_cineplex_e",
+   "kind": "pylon",
+   "x": 998.0,
+   "z": -352.5,
+   "bottom_y": 205.058,
+   "fsb_min": 206.008,
+   "levitation_gap_m": -0.95,
+   "d_ctx_glb_m": 5.83
+  },
+  {
+   "id": "py_rathaus_e",
+   "kind": "pylon",
+   "x": 991.0,
+   "z": -349.0,
+   "bottom_y": 205.386,
+   "fsb_min": 206.377,
+   "levitation_gap_m": -0.9913,
+   "d_ctx_glb_m": 1.79
+  },
+  {
+   "id": "lc_europa_w",
+   "kind": "light_column",
+   "x": 918.0,
+   "z": -355.0,
+   "bottom_y": 206.258,
+   "fsb_min": 207.578,
+   "levitation_gap_m": -1.3201,
+   "d_ctx_glb_m": 3.09
+  },
+  {
+   "id": "lc_europa_e",
+   "kind": "light_column",
+   "x": 986.5,
+   "z": -354.5,
+   "bottom_y": 205.49,
+   "fsb_min": 206.433,
+   "levitation_gap_m": -0.9428,
+   "d_ctx_glb_m": 2.28
+  },
+  {
+   "id": "ev_europa_east",
+   "kind": "ev_station",
+   "x": 983.0,
+   "z": -340.0,
+   "bottom_y": 205.562,
+   "fsb_min": 206.557,
+   "levitation_gap_m": -0.9949,
+   "d_ctx_glb_m": 0.89
+  },
+  {
+   "id": "py_aquapark_1",
+   "kind": "pylon",
+   "x": 629.0,
+   "z": -701.8,
+   "bottom_y": 208.736,
+   "fsb_min": 209.652,
+   "levitation_gap_m": -0.9165,
+   "d_ctx_glb_m": 12.42
+  },
+  {
+   "id": "py_aquapark_2",
+   "kind": "pylon",
+   "x": 635.5,
+   "z": -700.6,
+   "bottom_y": 208.708,
+   "fsb_min": 209.626,
+   "levitation_gap_m": -0.9178,
+   "d_ctx_glb_m": 7.82
+  },
+  {
+   "id": "ev_aquapark",
+   "kind": "ev_station",
+   "x": 620.2,
+   "z": -694.5,
+   "bottom_y": 209.008,
+   "fsb_min": 209.776,
+   "levitation_gap_m": -0.7675,
+   "d_ctx_glb_m": 10.0
+  },
+  {
+   "id": "lc_aquapark_1",
+   "kind": "light_column",
+   "x": 612.0,
+   "z": -691.0,
+   "bottom_y": 209.05,
+   "fsb_min": 210.378,
+   "levitation_gap_m": -1.328,
+   "d_ctx_glb_m": 8.57
+  },
+  {
+   "id": "lc_aquapark_2",
+   "kind": "light_column",
+   "x": 614.0,
+   "z": -685.0,
+   "bottom_y": 209.05,
+   "fsb_min": 210.357,
+   "levitation_gap_m": -1.3067,
+   "d_ctx_glb_m": 7.82
+  },
+  {
+   "id": "sw_kirch_1",
+   "kind": "cart_shelter",
+   "x": 972.0,
+   "z": -276.0,
+   "bottom_y": 204.018,
+   "fsb_min": 204.949,
+   "levitation_gap_m": -0.9305,
+   "d_ctx_glb_m": 1.02
+  },
+  {
+   "id": "sw_kirch_2",
+   "kind": "cart_shelter",
+   "x": 981.0,
+   "z": -276.0,
+   "bottom_y": 203.81,
+   "fsb_min": 204.782,
+   "levitation_gap_m": -0.972,
+   "d_ctx_glb_m": 1.19
+  },
+  {
+   "id": "py_kirch_1",
+   "kind": "pylon",
+   "x": 992.5,
+   "z": -285.0,
+   "bottom_y": 203.93,
+   "fsb_min": 204.856,
+   "levitation_gap_m": -0.9264,
+   "d_ctx_glb_m": 2.02
+  },
+  {
+   "id": "py_kirch_2",
+   "kind": "pylon",
+   "x": 1002.5,
+   "z": -274.0,
+   "bottom_y": 203.462,
+   "fsb_min": 204.473,
+   "levitation_gap_m": -1.0114,
+   "d_ctx_glb_m": 7.38
+  },
+  {
+   "id": "ev_kirch",
+   "kind": "ev_station",
+   "x": 1004.0,
+   "z": -275.5,
+   "bottom_y": 203.462,
+   "fsb_min": 204.454,
+   "levitation_gap_m": -0.9916,
+   "d_ctx_glb_m": 7.24
+  },
+  {
+   "id": "lc_kirch_1",
+   "kind": "light_column",
+   "x": 966.0,
+   "z": -276.0,
+   "bottom_y": 203.914,
+   "fsb_min": 204.87,
+   "levitation_gap_m": -0.9556,
+   "d_ctx_glb_m": 1.89
+  }
+ ],
+ "ok": true,
+ "elapsed_s": 34.6
+}

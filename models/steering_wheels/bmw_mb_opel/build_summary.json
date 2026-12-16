@@ -1,0 +1,346 @@
+{
+  "e39": {
+    "id": "e39",
+    "title": "BMW 5er E39 (1999) — 4-Spoke MFL + BMW Stalks",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.36,
+      0.34,
+      0.8
+    ],
+    "mount_euler_deg": [
+      -21.0,
+      0.0,
+      0.0
+    ],
+    "tris": 3102,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/e39_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_e39.png"
+  },
+  "w210": {
+    "id": "w210",
+    "title": "Mercedes-Benz E-Klasse W210 Mopf (2000) — Elegance Wood/Leather MFL + Kombischalter",
+    "target_pivot_name": "Steering_Wheel_Pivot",
+    "mount_location": [
+      -0.365,
+      0.25,
+      0.778
+    ],
+    "mount_euler_deg": [
+      -21.0,
+      0.0,
+      0.0
+    ],
+    "tris": 3094,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Cruise_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/w210_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_w210.png"
+  },
+  "astrag": {
+    "id": "astrag",
+    "title": "Opel Astra G (1999) — 3-Spoke Blitz, Dual Horn Pads & Audio + Opel Stalks",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.335,
+      0.308,
+      0.792
+    ],
+    "mount_euler_deg": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "tris": 3062,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/astrag_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_astrag.png"
+  },
+  "semi_tractor": {
+    "id": "semi_tractor",
+    "title": "Mercedes-Benz Actros MP1 (1996) — 450mm Truck Wheel + Kombischalter & Retarder",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.6,
+      2.24,
+      2.13
+    ],
+    "mount_euler_deg": [
+      -36.0,
+      0.0,
+      0.0
+    ],
+    "tris": 2782,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Retarder_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/semi_tractor_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_semi_tractor.png"
+  },
+  "corsab": {
+    "id": "corsab",
+    "title": "Opel Corsa B (1998) — Compact 3-Spoke Y-Spoke Blitz & Crescent Horn Pads",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.305,
+      0.125,
+      0.77
+    ],
+    "mount_euler_deg": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "tris": 2378,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/corsab_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_corsab.png"
+  },
+  "omegab": {
+    "id": "omegab",
+    "title": "Opel Omega B Facelift (2000) — Executive Wood/Leather 4-Spoke Blitz + MFL",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.36,
+      0.354,
+      0.788
+    ],
+    "mount_euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "tris": 3106,
+    "cockpit_upgrade_tris": 0,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/omegab_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_omegab.png"
+  },
+  "kastenwagen": {
+    "id": "kastenwagen",
+    "title": "Mercedes-Benz Sprinter W901/W903 CDI (2000) — 4-Spoke + Hazard Switch & Full Cockpit",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.46,
+      1.36,
+      1.28
+    ],
+    "mount_euler_deg": [
+      -25.0,
+      0.0,
+      0.0
+    ],
+    "tris": 2890,
+    "cockpit_upgrade_tris": 2796,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Cruise_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/kastenwagen_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_kastenwagen.png"
+  },
+  "bus_citaro": {
+    "id": "bus_citaro",
+    "title": "Mercedes-Benz Citaro O530 (1998) — 460mm VDV Wheel, Kombischalter, Retarder & VDV Pod",
+    "target_pivot_name": "VDV_SteeringWheel_Pivot",
+    "mount_location": [
+      -0.74,
+      5.04,
+      1.03
+    ],
+    "mount_euler_deg": [
+      -56.0,
+      0.0,
+      0.0
+    ],
+    "tris": 2986,
+    "cockpit_upgrade_tris": 730,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Retarder_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/bus_citaro_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_bus_citaro.png"
+  },
+  "bus_setra": {
+    "id": "bus_setra",
+    "title": "Setra S315NF (1996) — 460mm Coach Wheel, Kässbohrer (K), Intarder & MultiClass Pod",
+    "target_pivot_name": "Setra_SteeringWheel_Pivot",
+    "mount_location": [
+      -0.68,
+      5.05,
+      1.15
+    ],
+    "mount_euler_deg": [
+      -54.0,
+      0.0,
+      0.0
+    ],
+    "tris": 3034,
+    "cockpit_upgrade_tris": 790,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Retarder_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/bus_setra_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_bus_setra.png"
+  },
+  "e38": {
+    "id": "e38",
+    "title": "BMW 7er E38 (1999) — 4-Spoke Walnut & Leather MFL + Tilt Stalk",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.38,
+      0.378,
+      0.802
+    ],
+    "mount_euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "tris": 3438,
+    "cockpit_upgrade_tris": 0,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot",
+      "Stalk_Tilt_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/e38_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_e38.png"
+  },
+  "w140": {
+    "id": "w140",
+    "title": "Mercedes-Benz S-Klasse W140 (1996) — Wurzelholz & Leather + Kombischalter",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.39,
+      0.432,
+      0.83
+    ],
+    "mount_euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "tris": 2718,
+    "cockpit_upgrade_tris": 0,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Cruise_Pivot",
+      "Stalk_Tilt_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/w140_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_w140.png"
+  },
+  "w202": {
+    "id": "w202",
+    "title": "Mercedes-Benz C-Klasse W202 (1998) — 4-Spoke + Left Kombischalter & Tempomat",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.36,
+      0.332,
+      0.79
+    ],
+    "mount_euler_deg": [
+      -20.63,
+      0.0,
+      0.0
+    ],
+    "tris": 2478,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Cruise_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/w202_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_w202.png"
+  },
+  "zafira": {
+    "id": "zafira",
+    "title": "Opel Zafira A (2000) — 4-Spoke MPV Blitz, Dual Horn Pads & Audio + Stalks",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.355,
+      0.498,
+      0.9
+    ],
+    "mount_euler_deg": [
+      -24.0,
+      0.0,
+      0.0
+    ],
+    "tris": 2998,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/zafira_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_zafira.png"
+  },
+  "vectrab": {
+    "id": "vectrab",
+    "title": "Opel Vectra B Facelift (1999) — 4-Spoke Leather Blitz, Horn Pads & Audio",
+    "target_pivot_name": "SteeringWheel_Pivot",
+    "mount_location": [
+      -0.358,
+      0.318,
+      0.784
+    ],
+    "mount_euler_deg": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "tris": 2998,
+    "pivots": [
+      "SteeringColumn_Root",
+      "SteeringWheel_Pivot",
+      "Stalk_Turn_Pivot",
+      "Stalk_Wiper_Pivot"
+    ],
+    "blend_path": "/home/user/Documents/driving-simulator.blend/models/steering_wheels/bmw_mb_opel/vectrab_wheel_assembly.blend",
+    "compare_png": "/home/user/.gemini/antigravity/brain/a335e82f-a63b-413f-8d08-755240a84020/steering_wheels_compare/compare_vectrab.png"
+  }
+}

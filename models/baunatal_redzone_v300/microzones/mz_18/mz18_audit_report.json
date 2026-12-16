@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz18_altenbauna_nw",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_18/exports/bz_mz18_altenbauna_nw.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz18_altenbauna_nw.glb",
+  "size_mib": 1.7363,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    802.29,
+    919.85,
+    -648.83,
+    -515.15
+  ],
+  "strict_bbox_clip_ok": true,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "collision_boxes": 11,
+  "collision_road_hits": 0,
+  "collision_oob": 0,
+  "mask_count": 5,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 3,
+    "normal_mats": 15,
+    "baked_trees": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "K0_west_62941_62940_62939",
+      "n_pts": 144,
+      "length_m": 143.39,
+      "max_curv_fine": 0.00328,
+      "max_curv_1m": 0.00329,
+      "max_step_1m": 0.0335,
+      "min_gap_vs_fsb_kerb_m": 0.036,
+      "max_gap_vs_fsb_kerb_m": 0.044
+    },
+    {
+      "name": "K1_east_3671_3670_62941",
+      "n_pts": 162,
+      "length_m": 160.94,
+      "max_curv_fine": 0.00313,
+      "max_curv_1m": 0.00308,
+      "max_step_1m": 0.0373,
+      "min_gap_vs_fsb_kerb_m": 0.036,
+      "max_gap_vs_fsb_kerb_m": 0.044
+    },
+    {
+      "name": "K2a_east_62939_62940",
+      "n_pts": 112,
+      "length_m": 110.87,
+      "max_curv_fine": 0.00341,
+      "max_curv_1m": 0.00327,
+      "max_step_1m": 0.0121,
+      "min_gap_vs_fsb_kerb_m": 0.036,
+      "max_gap_vs_fsb_kerb_m": 0.044
+    },
+    {
+      "name": "K2b_north_3670_3671",
+      "n_pts": 58,
+      "length_m": 56.93,
+      "max_curv_fine": 0.0025,
+      "max_curv_1m": 0.0023,
+      "max_step_1m": 0.0165,
+      "min_gap_vs_fsb_kerb_m": 0.036,
+      "max_gap_vs_fsb_kerb_m": 0.0424
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 1.7363,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00341,
+    "max_parking_above_fsb_m": 0.036,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 20.1,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz18_altenbauna_nw",
+  "registered_tree_ids": [
+    "mz18_tree_01_linden",
+    "mz18_tree_02_linden",
+    "mz18_tree_03_birch",
+    "mz18_tree_04_oak",
+    "mz18_tree_05_linden",
+    "mz18_tree_06_linden",
+    "mz18_tree_07_oak",
+    "mz18_tree_08_birch"
+  ],
+  "anchor_xz": [
+    852.5,
+    -590.0
+  ],
+  "anchor_y": 207.04
+}

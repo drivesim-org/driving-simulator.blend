@@ -1,0 +1,101 @@
+{
+  "zone": "Z6",
+  "glbs": {
+    "bz_z6_gethsemane_south_blocks.glb": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z6_gethsemane_south_blocks.glb",
+      "errors": [],
+      "size_mib": 2.369,
+      "image_count": 31,
+      "mesh_count": 1,
+      "material_count": 27,
+      "verts_binary": 43338,
+      "road_hits": 0,
+      "emissives": [],
+      "normal_mats": 11,
+      "roughness_mats": 11,
+      "alpha_mask_mats": 3,
+      "tree_nodes": [],
+      "anchor": [
+        540.0,
+        240.0
+      ]
+    },
+    "bz_z6_lindenhof_north_blocks.glb": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z6_lindenhof_north_blocks.glb",
+      "errors": [],
+      "size_mib": 1.631,
+      "image_count": 25,
+      "mesh_count": 1,
+      "material_count": 20,
+      "verts_binary": 29671,
+      "road_hits": 0,
+      "emissives": [],
+      "normal_mats": 7,
+      "roughness_mats": 7,
+      "alpha_mask_mats": 1,
+      "tree_nodes": [],
+      "anchor": [
+        538.0,
+        95.0
+      ]
+    },
+    "bz_z6_tram_north_streetscape.glb": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z6_tram_north_streetscape.glb",
+      "errors": [],
+      "size_mib": 2.249,
+      "image_count": 31,
+      "mesh_count": 1,
+      "material_count": 37,
+      "verts_binary": 38407,
+      "road_hits": 0,
+      "emissives": [],
+      "normal_mats": 11,
+      "roughness_mats": 6,
+      "alpha_mask_mats": 2,
+      "tree_nodes": [],
+      "anchor": [
+        556.0,
+        -25.0
+      ]
+    },
+    "bz_z6_south_plaza_streetscape.glb": {
+      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z6_south_plaza_streetscape.glb",
+      "errors": [],
+      "size_mib": 3.406,
+      "image_count": 33,
+      "mesh_count": 1,
+      "material_count": 30,
+      "verts_binary": 71683,
+      "road_hits": 0,
+      "emissives": [],
+      "normal_mats": 11,
+      "roughness_mats": 7,
+      "alpha_mask_mats": 4,
+      "tree_nodes": [],
+      "anchor": [
+        555.0,
+        195.0
+      ]
+    }
+  },
+  "collision_boxes_path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/collision_boxes/z6_collisions.json",
+  "collision_boxes_count": 156,
+  "anchors": {
+    "bz_z6_gethsemane_south_blocks": [
+      540.0,
+      240.0
+    ],
+    "bz_z6_lindenhof_north_blocks": [
+      538.0,
+      95.0
+    ],
+    "bz_z6_tram_north_streetscape": [
+      556.0,
+      -25.0
+    ],
+    "bz_z6_south_plaza_streetscape": [
+      555.0,
+      195.0
+    ]
+  }
+}

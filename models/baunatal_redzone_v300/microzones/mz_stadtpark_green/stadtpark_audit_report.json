@@ -1,0 +1,73 @@
+{
+  "id": "bz_redzone_stadtpark_paths",
+  "errors": [],
+  "size_mib": 1.9222,
+  "glb_report": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_stadtpark_green/exports/bz_redzone_stadtpark_paths.glb",
+    "errors": [],
+    "size_mib": 1.922,
+    "image_count": 21,
+    "mesh_count": 1,
+    "material_count": 17
+  },
+  "material_count": 17,
+  "image_count": 21,
+  "normal_materials": 5,
+  "alpha_mask_materials": 3,
+  "vertices": 37467,
+  "triangles": 24206,
+  "primitives": 17,
+  "tha57_vertex_hits": 0,
+  "zob_vertex_hits": 0,
+  "road_hits": 0,
+  "road_pad25_vertex_hits": 0,
+  "bldg_overlap_vertices": 0,
+  "existing_glb_overlap_vertices": 0,
+  "outside_redzone_mask_vertices": 0,
+  "connected_components": 207,
+  "max_levitation_m": 0.0,
+  "raw_max_lev_gap_m": -0.7685,
+  "levitation_issues": 0,
+  "bottom_min_y": 204.158,
+  "top_max_y": 219.474,
+  "trees_nudged": 1,
+  "nudged_list": [
+    {
+      "id": "park_tree_15_bauna",
+      "from": [
+        80.0,
+        -681.0
+      ],
+      "to": [
+        85.8,
+        -679.45
+      ],
+      "shift_m": 6
+    }
+  ],
+  "tree_count": 44,
+  "min_tree_separation_vs_existing_m": 7.2,
+  "global_mask_overlaps": 0,
+  "counts": {
+    "paths": 17,
+    "footbridges": 5,
+    "railings": 3,
+    "schaukasten": 3,
+    "pollerleuchten": 31,
+    "benches": 9,
+    "waste_bins": 9,
+    "perennial_beds": 14,
+    "reed_strips": 10,
+    "shrub_clumps": 16,
+    "park_trees": 44
+  },
+  "anchor_xz": [
+    715.0,
+    0.0
+  ],
+  "anchor_y": 208.95999,
+  "radius": 2500.0,
+  "registered_entries": 2479,
+  "ok": true,
+  "elapsed_s": 7.9
+}

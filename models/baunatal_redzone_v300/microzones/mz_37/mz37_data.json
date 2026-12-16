@@ -1,0 +1,320 @@
+{
+  "bbox": [
+    936.0,
+    1112.0,
+    -8.0,
+    160.0
+  ],
+  "res": 0.25,
+  "existing_masks": [
+    {
+      "id": "zob_sector_east_towers",
+      "minX": 972.01,
+      "maxX": 1054.0,
+      "minZ": -208.0,
+      "maxZ": 120.5,
+      "glb": "landmarks/zob_sector_east_towers.glb",
+      "x": 915.0,
+      "z": -5.0
+    },
+    {
+      "id": "zob_sector_east_towers",
+      "minX": 770.0,
+      "maxX": 972.01,
+      "minZ": -35.99,
+      "maxZ": 120.5,
+      "glb": "landmarks/zob_sector_east_towers.glb",
+      "x": 915.0,
+      "z": -5.0
+    },
+    {
+      "id": "zob_sector_east_towers",
+      "minX": 898.0,
+      "maxX": 956.0,
+      "minZ": 120.5,
+      "maxZ": 145.0,
+      "glb": "landmarks/zob_sector_east_towers.glb",
+      "x": 915.0,
+      "z": -5.0
+    },
+    {
+      "id": "baunatal_maximilian_kolbe_south",
+      "minX": 1054.0,
+      "maxX": 1192.0,
+      "minZ": -224.0,
+      "maxZ": 245.0,
+      "glb": "landmarks/baunatal_maximilian_kolbe_south.glb",
+      "x": 1070.0,
+      "z": 40.0
+    }
+  ],
+  "buildings": [
+    {
+      "x0": 917.86,
+      "x1": 936.86,
+      "z0": 127.08,
+      "z1": 141.74,
+      "cx": 927.36,
+      "cz": 134.41,
+      "y0": 203.98,
+      "y1": 216.02,
+      "h_tot": 12.04,
+      "tris": 92,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 919.52,
+      "x1": 980.58,
+      "z0": 17.0,
+      "z1": 107.9,
+      "cx": 950.05,
+      "cz": 62.45,
+      "y0": 202.26,
+      "y1": 242.49,
+      "h_tot": 40.23,
+      "tris": 346,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 935.08,
+      "x1": 954.0,
+      "z0": 127.82,
+      "z1": 142.34,
+      "cx": 944.54,
+      "cz": 135.08,
+      "y0": 203.41,
+      "y1": 215.47,
+      "h_tot": 12.06,
+      "tris": 95,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 942.66,
+      "x1": 944.7,
+      "z0": 126.84,
+      "z1": 129.56,
+      "cx": 943.68,
+      "cz": 128.2,
+      "y0": 203.55,
+      "y1": 209.11,
+      "h_tot": 5.56,
+      "tris": 13,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 1013.44,
+      "x1": 1039.22,
+      "z0": -18.84,
+      "z1": 22.48,
+      "cx": 1026.33,
+      "cz": 1.82,
+      "y0": 200.67,
+      "y1": 213.52,
+      "h_tot": 12.85,
+      "tris": 34,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 1029.6,
+      "x1": 1058.48,
+      "z0": -7.88,
+      "z1": 12.26,
+      "cx": 1044.04,
+      "cz": 2.19,
+      "y0": 200.16,
+      "y1": 210.93,
+      "h_tot": 10.77,
+      "tris": 55,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 1035.42,
+      "x1": 1063.02,
+      "z0": 61.26,
+      "z1": 108.54,
+      "cx": 1049.22,
+      "cz": 84.9,
+      "y0": 199.77,
+      "y1": 214.44,
+      "h_tot": 14.67,
+      "tris": 195,
+      "center_in_rz": true,
+      "covered_by": [
+        "zob_sector_east_towers"
+      ]
+    },
+    {
+      "x0": 1052.92,
+      "x1": 1086.5,
+      "z0": 100.66,
+      "z1": 124.74,
+      "cx": 1069.71,
+      "cz": 112.7,
+      "y0": 199.62,
+      "y1": 215.87,
+      "h_tot": 16.25,
+      "tris": 101,
+      "center_in_rz": true,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1053.1,
+      "x1": 1059.52,
+      "z0": 103.52,
+      "z1": 109.96,
+      "cx": 1056.31,
+      "cz": 106.74,
+      "y0": 199.73,
+      "y1": 206.01,
+      "h_tot": 6.28,
+      "tris": 10,
+      "center_in_rz": true,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1063.0,
+      "x1": 1070.0,
+      "z0": -9.0,
+      "z1": -2.0,
+      "cx": 1066.5,
+      "cz": -5.5,
+      "y0": 199.2,
+      "y1": 203.2,
+      "h_tot": 4.0,
+      "tris": 10,
+      "center_in_rz": true,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1076.22,
+      "x1": 1097.66,
+      "z0": 10.42,
+      "z1": 38.44,
+      "cx": 1086.94,
+      "cz": 24.43,
+      "y0": 199.21,
+      "y1": 210.92,
+      "h_tot": 11.71,
+      "tris": 41,
+      "center_in_rz": false,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1078.42,
+      "x1": 1091.54,
+      "z0": 148.38,
+      "z1": 161.98,
+      "cx": 1084.98,
+      "cz": 155.18,
+      "y0": 199.15,
+      "y1": 204.9,
+      "h_tot": 5.75,
+      "tris": 22,
+      "center_in_rz": true,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1091.64,
+      "x1": 1146.56,
+      "z0": -21.18,
+      "z1": 34.6,
+      "cx": 1119.1,
+      "cz": 6.71,
+      "y0": 198.98,
+      "y1": 210.69,
+      "h_tot": 11.71,
+      "tris": 72,
+      "center_in_rz": false,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1095.42,
+      "x1": 1099.44,
+      "z0": 6.58,
+      "z1": 9.38,
+      "cx": 1097.43,
+      "cz": 7.98,
+      "y0": 199.18,
+      "y1": 201.83,
+      "h_tot": 2.65,
+      "tris": 16,
+      "center_in_rz": false,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    },
+    {
+      "x0": 1104.0,
+      "x1": 1146.0,
+      "z0": 51.5,
+      "z1": 88.0,
+      "cx": 1125.0,
+      "cz": 69.75,
+      "y0": 197.95,
+      "y1": 207.55,
+      "h_tot": 9.6,
+      "tris": 8,
+      "center_in_rz": false,
+      "covered_by": [
+        "baunatal_maximilian_kolbe_south"
+      ]
+    }
+  ],
+  "glb_footprints": {
+    "landmarks/zob_sector_east_towers.glb": [
+      {
+        "name": "ZOB_Sector_East_Towers_v11",
+        "x0": 773.5,
+        "x1": 1054.93,
+        "z0": -151.81,
+        "z1": 186.7,
+        "y0": 199.1,
+        "y1": 233.36,
+        "verts": 90396
+      }
+    ],
+    "landmarks/baunatal_maximilian_kolbe_south.glb": [
+      {
+        "name": "Baunatal_Maximilian_Kolbe_South",
+        "x0": 901.89,
+        "x1": 1184.97,
+        "z0": -162.35,
+        "z1": 307.02,
+        "y0": 204.03,
+        "y1": 248.55,
+        "verts": 78904
+      }
+    ]
+  },
+  "ground_tri_count": 8191
+}

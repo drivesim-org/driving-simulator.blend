@@ -1,0 +1,1201 @@
+{
+  "id": "bz_mz08_altenritter_nw",
+  "glb": "bz_mz08_altenritter_nw.glb",
+  "anchor_xz": [
+    170.0,
+    -745.0
+  ],
+  "anchor_y": 216.24,
+  "radius": 170.0,
+  "hard_gates": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.442,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00488,
+    "max_parking_above_fsb_m": 0.036,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 32.26,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "collision_boxes": [
+    {
+      "id": "mz08_alt_str_33_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 110.2,
+      "cz": -805.5,
+      "length": 10.0,
+      "width": 6.7,
+      "yawDeg": 0.0,
+      "baseY": 219.535,
+      "height": 12.84,
+      "aabb": [
+        105.2,
+        115.2,
+        -808.85,
+        -802.15
+      ],
+      "footprint_xz": [
+        [
+          105.2,
+          -802.15
+        ],
+        [
+          115.2,
+          -802.15
+        ],
+        [
+          115.2,
+          -808.85
+        ],
+        [
+          105.2,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_37_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 145.12,
+      "cz": -802.62,
+      "length": 12.45,
+      "width": 9.15,
+      "yawDeg": 90.0,
+      "baseY": 218.414,
+      "height": 12.295,
+      "aabb": [
+        140.55,
+        149.7,
+        -808.85,
+        -796.4
+      ],
+      "footprint_xz": [
+        [
+          140.55,
+          -796.4
+        ],
+        [
+          149.7,
+          -796.4
+        ],
+        [
+          149.7,
+          -808.85
+        ],
+        [
+          140.55,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_39_doppelhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 157.88,
+      "cz": -801.8,
+      "length": 15.74,
+      "width": 14.1,
+      "yawDeg": 0.0,
+      "baseY": 217.948,
+      "height": 12.84,
+      "aabb": [
+        150.01,
+        165.75,
+        -808.85,
+        -794.75
+      ],
+      "footprint_xz": [
+        [
+          150.01,
+          -794.75
+        ],
+        [
+          165.75,
+          -794.75
+        ],
+        [
+          165.75,
+          -808.85
+        ],
+        [
+          150.01,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_39a_bungalow",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 183.11,
+      "cz": -802.45,
+      "length": 13.79,
+      "width": 12.8,
+      "yawDeg": 0.0,
+      "baseY": 217.39,
+      "height": 4.4,
+      "aabb": [
+        176.21,
+        190.0,
+        -808.85,
+        -796.05
+      ],
+      "footprint_xz": [
+        [
+          176.21,
+          -796.05
+        ],
+        [
+          190.0,
+          -796.05
+        ],
+        [
+          190.0,
+          -808.85
+        ],
+        [
+          176.21,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_39a_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 173.45,
+      "cz": -806.65,
+      "length": 4.9,
+      "width": 4.4,
+      "yawDeg": 0.0,
+      "baseY": 218.502,
+      "height": 2.95,
+      "aabb": [
+        171.0,
+        175.9,
+        -808.85,
+        -804.45
+      ],
+      "footprint_xz": [
+        [
+          171.0,
+          -804.45
+        ],
+        [
+          175.9,
+          -804.45
+        ],
+        [
+          175.9,
+          -808.85
+        ],
+        [
+          171.0,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_41_garage",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 194.23,
+      "cz": -804.0,
+      "length": 8.5,
+      "width": 3.85,
+      "yawDeg": 90.0,
+      "baseY": 217.651,
+      "height": 4.0,
+      "aabb": [
+        192.3,
+        196.15,
+        -808.25,
+        -799.75
+      ],
+      "footprint_xz": [
+        [
+          192.3,
+          -799.75
+        ],
+        [
+          196.15,
+          -799.75
+        ],
+        [
+          196.15,
+          -808.25
+        ],
+        [
+          192.3,
+          -808.25
+        ]
+      ]
+    },
+    {
+      "id": "mz08_alt_str_41a_annex",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 198.65,
+      "cz": -804.23,
+      "length": 9.25,
+      "width": 4.3,
+      "yawDeg": 90.0,
+      "baseY": 217.386,
+      "height": 3.87,
+      "aabb": [
+        196.5,
+        200.8,
+        -808.85,
+        -799.6
+      ],
+      "footprint_xz": [
+        [
+          196.5,
+          -799.6
+        ],
+        [
+          200.8,
+          -799.6
+        ],
+        [
+          200.8,
+          -808.85
+        ],
+        [
+          196.5,
+          -808.85
+        ]
+      ]
+    },
+    {
+      "id": "mz08_altenritter_strip_haus_02",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 153.5,
+      "cz": -685.6,
+      "length": 16.6,
+      "width": 10.0,
+      "yawDeg": 0.0,
+      "baseY": 215.059,
+      "height": 9.69,
+      "aabb": [
+        145.2,
+        161.8,
+        -690.6,
+        -680.6
+      ],
+      "footprint_xz": [
+        [
+          145.2,
+          -680.6
+        ],
+        [
+          161.8,
+          -680.6
+        ],
+        [
+          161.8,
+          -690.6
+        ],
+        [
+          145.2,
+          -690.6
+        ]
+      ]
+    },
+    {
+      "id": "mz08_altenritter_strip_haus_03",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 171.8,
+      "cz": -687.1,
+      "length": 16.0,
+      "width": 11.4,
+      "yawDeg": 0.0,
+      "baseY": 214.942,
+      "height": 9.692,
+      "aabb": [
+        163.8,
+        179.8,
+        -692.8,
+        -681.4
+      ],
+      "footprint_xz": [
+        [
+          163.8,
+          -681.4
+        ],
+        [
+          179.8,
+          -681.4
+        ],
+        [
+          179.8,
+          -692.8
+        ],
+        [
+          163.8,
+          -692.8
+        ]
+      ]
+    },
+    {
+      "id": "mz08_altenritter_strip_haus_04",
+      "kind": "building",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 189.1,
+      "cz": -686.9,
+      "length": 14.6,
+      "width": 11.4,
+      "yawDeg": 0.0,
+      "baseY": 214.937,
+      "height": 9.69,
+      "aabb": [
+        181.8,
+        196.4,
+        -692.6,
+        -681.2
+      ],
+      "footprint_xz": [
+        [
+          181.8,
+          -681.2
+        ],
+        [
+          196.4,
+          -681.2
+        ],
+        [
+          196.4,
+          -692.6
+        ],
+        [
+          181.8,
+          -692.6
+        ]
+      ]
+    },
+    {
+      "id": "bz_mz08_altenritter_nw_wall_strip_west_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz08_altenritter_nw",
+      "cx": 144.1,
+      "cz": -684.4,
+      "length": 12.0,
+      "width": 0.32,
+      "yawDeg": 90.0,
+      "baseY": 215.12,
+      "height": 1.574,
+      "aabb": [
+        143.94,
+        144.26,
+        -690.4,
+        -678.4
+      ]
+    }
+  ],
+  "masks": [
+    {
+      "minX": 25.0,
+      "maxX": 39.6,
+      "minZ": -809.98,
+      "maxZ": -794.6,
+      "label": "mz08_mask_w1"
+    },
+    {
+      "minX": 39.65,
+      "maxX": 49.2,
+      "minZ": -803.8,
+      "maxZ": -790.4,
+      "label": "mz08_mask_b34"
+    },
+    {
+      "minX": 65.8,
+      "maxX": 70.2,
+      "minZ": -785.82,
+      "maxZ": -784.0,
+      "label": "mz08_mask_66"
+    },
+    {
+      "minX": 76.04,
+      "maxX": 77.2,
+      "minZ": -789.4,
+      "maxZ": -786.0,
+      "label": "mz08_mask_76"
+    },
+    {
+      "minX": 89.84,
+      "maxX": 91.0,
+      "minZ": -771.9,
+      "maxZ": -766.0,
+      "label": "mz08_mask_90"
+    },
+    {
+      "minX": 101.95,
+      "maxX": 102.9,
+      "minZ": -775.3,
+      "maxZ": -770.3,
+      "label": "mz08_mask_102"
+    },
+    {
+      "minX": 80.5,
+      "maxX": 89.0,
+      "minZ": -809.98,
+      "maxZ": -808.4,
+      "label": "mz08_mask_85"
+    },
+    {
+      "minX": 97.5,
+      "maxX": 104.5,
+      "minZ": -809.98,
+      "maxZ": -805.0,
+      "label": "mz08_mask_101"
+    },
+    {
+      "minX": 166.0,
+      "maxX": 170.8,
+      "minZ": -809.98,
+      "maxZ": -807.0,
+      "label": "mz08_mask_167"
+    },
+    {
+      "minX": 26.3,
+      "maxX": 27.3,
+      "minZ": -750.2,
+      "maxZ": -749.6,
+      "label": "mz08_mask_26"
+    },
+    {
+      "minX": 105.0,
+      "maxX": 121.4,
+      "minZ": -809.98,
+      "maxZ": -809.02,
+      "label": "mz08_mask_rear_w"
+    },
+    {
+      "minX": 134.66,
+      "maxX": 165.99,
+      "minZ": -809.98,
+      "maxZ": -809.02,
+      "label": "mz08_mask_rear_e1"
+    },
+    {
+      "minX": 170.81,
+      "maxX": 200.98,
+      "minZ": -809.98,
+      "maxZ": -809.02,
+      "label": "mz08_mask_rear_e2"
+    },
+    {
+      "minX": 149.8,
+      "maxX": 165.95,
+      "minZ": -794.58,
+      "maxZ": -792.5,
+      "label": "mz08_mask_b39_front"
+    },
+    {
+      "minX": 105.05,
+      "maxX": 115.35,
+      "minZ": -809.0,
+      "maxZ": -802.0,
+      "label": "mz08_alt_str_33_wohnhaus"
+    },
+    {
+      "minX": 140.4,
+      "maxX": 149.85,
+      "minZ": -809.0,
+      "maxZ": -796.25,
+      "label": "mz08_alt_str_37_wohnhaus"
+    },
+    {
+      "minX": 149.86,
+      "maxX": 165.9,
+      "minZ": -809.0,
+      "maxZ": -794.6,
+      "label": "mz08_alt_str_39_doppelhaus"
+    },
+    {
+      "minX": 176.06,
+      "maxX": 190.15,
+      "minZ": -809.0,
+      "maxZ": -795.9,
+      "label": "mz08_alt_str_39a_bungalow"
+    },
+    {
+      "minX": 170.85,
+      "maxX": 176.05,
+      "minZ": -809.0,
+      "maxZ": -804.3,
+      "label": "mz08_alt_str_39a_garage"
+    },
+    {
+      "minX": 192.15,
+      "maxX": 196.3,
+      "minZ": -808.4,
+      "maxZ": -799.6,
+      "label": "mz08_alt_str_41_garage"
+    },
+    {
+      "minX": 196.35,
+      "maxX": 200.95,
+      "minZ": -809.0,
+      "maxZ": -799.45,
+      "label": "mz08_alt_str_41a_annex"
+    },
+    {
+      "minX": 145.05,
+      "maxX": 161.95,
+      "minZ": -690.75,
+      "maxZ": -680.45,
+      "label": "mz08_altenritter_strip_haus_02"
+    },
+    {
+      "minX": 163.65,
+      "maxX": 179.95,
+      "minZ": -692.95,
+      "maxZ": -681.25,
+      "label": "mz08_altenritter_strip_haus_03"
+    },
+    {
+      "minX": 181.65,
+      "maxX": 196.55,
+      "minZ": -692.75,
+      "maxZ": -681.05,
+      "label": "mz08_altenritter_strip_haus_04"
+    }
+  ],
+  "tree_instances": [
+    {
+      "id": "mz08_tree_01_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 78.0,
+      "z": -680.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        78.0,
+        -680.5
+      ],
+      "yawDeg": 20.0,
+      "scale": 0.8,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_02_birch",
+      "glb": "tree_birch_lod1.glb",
+      "x": 93.0,
+      "z": -679.6,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        93.0,
+        -679.6
+      ],
+      "yawDeg": 140.0,
+      "scale": 0.78,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_03_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 85.0,
+      "z": -687.0,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        85.0,
+        -687.0
+      ],
+      "yawDeg": 250.0,
+      "scale": 0.82,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_04_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 136.5,
+      "z": -684.2,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        136.5,
+        -684.2
+      ],
+      "yawDeg": 70.0,
+      "scale": 0.8,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_05_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 99.5,
+      "z": -801.4,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        99.5,
+        -801.4
+      ],
+      "yawDeg": 190.0,
+      "scale": 0.78,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_06_birch",
+      "glb": "tree_birch_lod1.glb",
+      "x": 168.2,
+      "z": -801.4,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        168.2,
+        -801.4
+      ],
+      "yawDeg": 310.0,
+      "scale": 0.8,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_07_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 206.0,
+      "z": -690.5,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        206.0,
+        -690.5
+      ],
+      "yawDeg": 45.0,
+      "scale": 0.84,
+      "radius": 170.0
+    },
+    {
+      "id": "mz08_tree_08_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 216.5,
+      "z": -691.2,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        216.5,
+        -691.2
+      ],
+      "yawDeg": 115.0,
+      "scale": 0.78,
+      "radius": 170.0
+    }
+  ],
+  "lamp_positions": [
+    [
+      131.0,
+      -793.24
+    ],
+    [
+      164.0,
+      -789.6
+    ],
+    [
+      178.0,
+      -697.75
+    ],
+    [
+      198.0,
+      -723.06
+    ]
+  ],
+  "mz08_telemetry": {
+    "kerb_profiles": [
+      {
+        "name": "K1_172764_south_footpath",
+        "n_pts": 182,
+        "length_m": 125.36,
+        "max_curv_fine": 0.00253,
+        "max_curv_1m": 0.00249,
+        "max_step_1m": 0.0146,
+        "min_gap_vs_fsb_kerb_m": 0.114,
+        "max_gap_vs_fsb_kerb_m": 0.1347
+      },
+      {
+        "name": "K2w_L3219_south_footpath",
+        "n_pts": 107,
+        "length_m": 72.3,
+        "max_curv_fine": 0.00205,
+        "max_curv_1m": 0.0021,
+        "max_step_1m": 0.0315,
+        "min_gap_vs_fsb_kerb_m": 0.114,
+        "max_gap_vs_fsb_kerb_m": 0.1267
+      },
+      {
+        "name": "K2e_L3219_south_footpath",
+        "n_pts": 199,
+        "length_m": 135.3,
+        "max_curv_fine": 0.0018,
+        "max_curv_1m": 0.0019,
+        "max_step_1m": 0.0267,
+        "min_gap_vs_fsb_kerb_m": 0.114,
+        "max_gap_vs_fsb_kerb_m": 0.1269
+      },
+      {
+        "name": "K3_altenbauner_north_footpath",
+        "n_pts": 178,
+        "length_m": 118.98,
+        "max_curv_fine": 0.00488,
+        "max_curv_1m": 0.00435,
+        "max_step_1m": 0.037,
+        "min_gap_vs_fsb_kerb_m": 0.036,
+        "max_gap_vs_fsb_kerb_m": 0.044
+      }
+    ],
+    "bldg_custom_details": [
+      {
+        "building": "mz08_alt_str_33_wohnhaus",
+        "detail": "entry_portal",
+        "face": "S",
+        "u": 5.0
+      },
+      {
+        "building": "mz08_alt_str_33_wohnhaus",
+        "detail": "chimney",
+        "pos": [
+          110.0,
+          -805.5
+        ]
+      },
+      {
+        "building": "mz08_alt_str_37_wohnhaus",
+        "detail": "entry_portal",
+        "face": "S",
+        "u": 4.58
+      },
+      {
+        "building": "mz08_alt_str_37_wohnhaus",
+        "detail": "chimney",
+        "pos": [
+          145.1,
+          -802.4
+        ]
+      },
+      {
+        "building": "mz08_alt_str_39_doppelhaus",
+        "detail": "entry_portal",
+        "face": "S",
+        "u": 7.87
+      },
+      {
+        "building": "mz08_alt_str_39_doppelhaus",
+        "detail": "chimney",
+        "pos": [
+          157.9,
+          -801.8
+        ]
+      },
+      {
+        "building": "mz08_alt_str_39a_bungalow",
+        "detail": "entry_portal",
+        "face": "S",
+        "u": 6.89
+      },
+      {
+        "building": "mz08_alt_str_39a_garage",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 2.45
+      },
+      {
+        "building": "mz08_alt_str_41_garage",
+        "detail": "garage_door",
+        "face": "S",
+        "u": 1.93
+      },
+      {
+        "building": "mz08_alt_str_41a_annex",
+        "detail": "entry_portal",
+        "face": "S",
+        "u": 2.15
+      },
+      {
+        "building": "mz08_altenritter_strip_haus_02",
+        "detail": "entry_portal",
+        "face": "N",
+        "u": 8.3
+      },
+      {
+        "building": "mz08_altenritter_strip_haus_02",
+        "detail": "chimney",
+        "pos": [
+          153.5,
+          -685.8
+        ]
+      },
+      {
+        "building": "mz08_altenritter_strip_haus_03",
+        "detail": "entry_portal",
+        "face": "N",
+        "u": 8.0
+      },
+      {
+        "building": "mz08_altenritter_strip_haus_03",
+        "detail": "chimney",
+        "pos": [
+          171.8,
+          -687.1
+        ]
+      },
+      {
+        "building": "mz08_altenritter_strip_haus_04",
+        "detail": "entry_portal",
+        "face": "N",
+        "u": 7.3
+      }
+    ],
+    "walkways": [
+      {
+        "name": "walk_b33",
+        "rect": [
+          109.05,
+          111.35,
+          -801.53,
+          -795.78
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_b37",
+        "rect": [
+          143.97,
+          146.28,
+          -795.78,
+          -791.13
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_b39",
+        "rect": [
+          156.73,
+          159.03,
+          -794.13,
+          -789.74
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_b39a",
+        "rect": [
+          181.95,
+          184.25,
+          -795.43,
+          -787.0
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_b41a",
+        "rect": [
+          197.75,
+          199.55,
+          -798.98,
+          -785.31
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "drive_b39a_garage",
+        "rect": [
+          171.9,
+          175.0,
+          -804.42,
+          -788.05
+        ],
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "drive_b41_garage",
+        "rect": [
+          192.78,
+          195.67,
+          -799.72,
+          -785.8
+        ],
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "pad_s2",
+        "rect": [
+          150.8,
+          156.2,
+          -692.6,
+          -690.63
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_s2",
+        "rect": [
+          152.35,
+          154.65,
+          -692.97,
+          -692.6
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "pad_s3",
+        "rect": [
+          169.0,
+          174.6,
+          -695.03,
+          -692.83
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_s3",
+        "rect": [
+          170.65,
+          172.95,
+          -697.17,
+          -695.03
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "pad_s4",
+        "rect": [
+          186.3,
+          191.9,
+          -694.83,
+          -692.63
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      },
+      {
+        "name": "walk_s4",
+        "rect": [
+          187.95,
+          190.25,
+          -701.11,
+          -694.83
+        ],
+        "mat": "paver_warm_de",
+        "max_above_fsb_m": 0.036
+      }
+    ],
+    "gullies": [
+      {
+        "name": "G1_k1_0",
+        "xz": [
+          168.0,
+          -696.89
+        ]
+      },
+      {
+        "name": "G1_k1_1",
+        "xz": [
+          194.0,
+          -702.83
+        ]
+      },
+      {
+        "name": "G1_k1_2",
+        "xz": [
+          220.0,
+          -709.21
+        ]
+      },
+      {
+        "name": "G1_k1_3",
+        "xz": [
+          246.0,
+          -716.09
+        ]
+      },
+      {
+        "name": "G2_k2_0",
+        "xz": [
+          160.0,
+          -715.89
+        ]
+      },
+      {
+        "name": "G2_k2_1",
+        "xz": [
+          184.0,
+          -721.32
+        ]
+      },
+      {
+        "name": "G2_k2_2",
+        "xz": [
+          208.0,
+          -726.74
+        ]
+      },
+      {
+        "name": "G3_k3_0",
+        "xz": [
+          118.0,
+          -793.46
+        ]
+      },
+      {
+        "name": "G3_k3_1",
+        "xz": [
+          142.0,
+          -790.63
+        ]
+      },
+      {
+        "name": "G3_k3_2",
+        "xz": [
+          172.0,
+          -787.36
+        ]
+      },
+      {
+        "name": "G3_k3_3",
+        "xz": [
+          190.0,
+          -785.42
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "name": "wall_strip_west",
+        "len": 12.0,
+        "h": 1.57
+      }
+    ],
+    "hedges": [
+      {
+        "name": "hedge_strip_rear",
+        "n_stations": 127,
+        "n_cards": 320,
+        "length_m": 52.9
+      },
+      {
+        "name": "hedge_div_s2_s3",
+        "n_stations": 27,
+        "n_cards": 70,
+        "length_m": 10.9
+      },
+      {
+        "name": "hedge_div_s3_s4",
+        "n_stations": 27,
+        "n_cards": 70,
+        "length_m": 10.9
+      },
+      {
+        "name": "hedge_strip_west",
+        "n_stations": 30,
+        "n_cards": 77,
+        "length_m": 12.2
+      },
+      {
+        "name": "hedge_b37_w",
+        "n_stations": 19,
+        "n_cards": 49,
+        "length_m": 7.6
+      },
+      {
+        "name": "hedge_b37_e",
+        "n_stations": 6,
+        "n_cards": 16,
+        "length_m": 2.1
+      },
+      {
+        "name": "hedge_b39_w",
+        "n_stations": 15,
+        "n_cards": 39,
+        "length_m": 5.9
+      },
+      {
+        "name": "hedge_b39_e",
+        "n_stations": 15,
+        "n_cards": 39,
+        "length_m": 5.9
+      },
+      {
+        "name": "hedge_b33_w",
+        "n_stations": 8,
+        "n_cards": 21,
+        "length_m": 2.9
+      },
+      {
+        "name": "hedge_b33_e",
+        "n_stations": 6,
+        "n_cards": 16,
+        "length_m": 2.1
+      }
+    ],
+    "lamps": [
+      {
+        "xz": [
+          131.0,
+          -793.24
+        ],
+        "height": 8.0
+      },
+      {
+        "xz": [
+          164.0,
+          -789.6
+        ],
+        "height": 8.0
+      },
+      {
+        "xz": [
+          178.0,
+          -697.75
+        ],
+        "height": 8.0
+      },
+      {
+        "xz": [
+          198.0,
+          -723.06
+        ],
+        "height": 8.0
+      }
+    ],
+    "signs": [
+      {
+        "code": "Z274-30",
+        "xz": [
+          133.0,
+          -792.93
+        ]
+      },
+      {
+        "code": "Z205",
+        "xz": [
+          190.2,
+          -786.68
+        ]
+      }
+    ]
+  }
+}

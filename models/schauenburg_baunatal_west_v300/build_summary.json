@@ -1,0 +1,52 @@
+[
+  {
+    "id": "schauenburg_hoof_east_corridor",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_hoof_east_corridor.glb",
+    "size_bytes": 3103448,
+    "size_mib": 2.96,
+    "verts": 61170,
+    "polys": 15349,
+    "buildings": 86,
+    "courtyards": 12
+  },
+  {
+    "id": "schauenburg_breitenbach_core",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_breitenbach_core.glb",
+    "size_bytes": 3437116,
+    "size_mib": 3.278,
+    "verts": 70705,
+    "polys": 17743,
+    "buildings": 86,
+    "courtyards": 12
+  },
+  {
+    "id": "schauenburg_breitenbach_yards",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_breitenbach_yards.glb",
+    "size_bytes": 3512168,
+    "size_mib": 3.349,
+    "verts": 72875,
+    "polys": 18293,
+    "buildings": 86,
+    "courtyards": 13
+  },
+  {
+    "id": "schauenburg_elmshagen_core",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_elmshagen_core.glb",
+    "size_bytes": 3341688,
+    "size_mib": 3.187,
+    "verts": 67969,
+    "polys": 17057,
+    "buildings": 86,
+    "courtyards": 12
+  },
+  {
+    "id": "schauenburg_elmshagen_hoefe",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/schauenburg_elmshagen_hoefe.glb",
+    "size_bytes": 3162476,
+    "size_mib": 3.016,
+    "verts": 62847,
+    "polys": 15775,
+    "buildings": 86,
+    "courtyards": 12
+  }
+]

@@ -1,0 +1,323 @@
+{
+  "id": "bz_redzone_tram_catenary",
+  "errors": [],
+  "size_mib": 0.6683,
+  "glb_report": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_tram_catenary/exports/bz_redzone_tram_catenary.glb",
+    "errors": [],
+    "size_mib": 0.668,
+    "image_count": 8,
+    "mesh_count": 1,
+    "material_count": 10
+  },
+  "material_count": 10,
+  "normal_materials": 10,
+  "alpha_mask_materials": 1,
+  "zob_exclusion_vertex_hits": 0,
+  "tha57_vertex_hits": 0,
+  "road_hits": 0,
+  "road_hits_low_lt_5_20m": 0,
+  "road_hits_overhead_over_asphalt": 170,
+  "road_clearance_050m_hits_low": 0,
+  "min_overhead_clearance_over_asphalt_m": 5.443,
+  "min_overhead_clearance_over_asphalt_sample": [
+    979.77,
+    208.83,
+    -27.43,
+    203.39,
+    "CatWireCopperDarkDE"
+  ],
+  "masts": [
+    {
+      "id": "M01",
+      "wx": 471.738,
+      "wz": 1.849,
+      "rail_clearance": 4.65,
+      "bottom_y": 211.165,
+      "fsb_min": 212.103,
+      "burial_m": 0.938,
+      "gap_m": -0.938,
+      "mast_height_m": 7.01
+    },
+    {
+      "id": "M02",
+      "wx": 502.238,
+      "wz": 0.383,
+      "rail_clearance": 3.006,
+      "bottom_y": 210.056,
+      "fsb_min": 211.001,
+      "burial_m": 0.945,
+      "gap_m": -0.9452,
+      "mast_height_m": 7.42
+    },
+    {
+      "id": "M03",
+      "wx": 533.238,
+      "wz": -1.206,
+      "rail_clearance": 3.054,
+      "bottom_y": 210.246,
+      "fsb_min": 211.191,
+      "burial_m": 0.945,
+      "gap_m": -0.9452,
+      "mast_height_m": 7.38
+    },
+    {
+      "id": "M04",
+      "wx": 710.136,
+      "wz": -11.667,
+      "rail_clearance": 2.649,
+      "bottom_y": 208.008,
+      "fsb_min": 208.953,
+      "burial_m": 0.945,
+      "gap_m": -0.9452,
+      "mast_height_m": 7.36
+    },
+    {
+      "id": "M05",
+      "wx": 745.637,
+      "wz": -13.491,
+      "rail_clearance": 2.65,
+      "bottom_y": 207.167,
+      "fsb_min": 208.027,
+      "burial_m": 0.859,
+      "gap_m": -0.8594,
+      "mast_height_m": 7.58
+    },
+    {
+      "id": "M06",
+      "wx": 772.141,
+      "wz": -14.475,
+      "rail_clearance": 2.65,
+      "bottom_y": 206.82,
+      "fsb_min": 207.763,
+      "burial_m": 0.943,
+      "gap_m": -0.9427,
+      "mast_height_m": 7.36
+    },
+    {
+      "id": "M07",
+      "wx": 794.117,
+      "wz": -15.531,
+      "rail_clearance": 2.657,
+      "bottom_y": 206.351,
+      "fsb_min": 207.294,
+      "burial_m": 0.943,
+      "gap_m": -0.9428,
+      "mast_height_m": 7.39
+    },
+    {
+      "id": "M08",
+      "wx": 817.639,
+      "wz": -16.775,
+      "rail_clearance": 2.65,
+      "bottom_y": 205.784,
+      "fsb_min": 206.72,
+      "burial_m": 0.936,
+      "gap_m": -0.9356,
+      "mast_height_m": 7.32
+    },
+    {
+      "id": "M09",
+      "wx": 845.139,
+      "wz": -18.222,
+      "rail_clearance": 2.65,
+      "bottom_y": 204.676,
+      "fsb_min": 205.602,
+      "burial_m": 0.926,
+      "gap_m": -0.9261,
+      "mast_height_m": 7.32
+    },
+    {
+      "id": "M10",
+      "wx": 876.139,
+      "wz": -19.859,
+      "rail_clearance": 2.65,
+      "bottom_y": 203.513,
+      "fsb_min": 204.445,
+      "burial_m": 0.933,
+      "gap_m": -0.9327,
+      "mast_height_m": 7.38
+    },
+    {
+      "id": "M11",
+      "wx": 907.137,
+      "wz": -21.481,
+      "rail_clearance": 2.65,
+      "bottom_y": 203.049,
+      "fsb_min": 203.992,
+      "burial_m": 0.943,
+      "gap_m": -0.9428,
+      "mast_height_m": 7.3
+    },
+    {
+      "id": "M12",
+      "wx": 938.137,
+      "wz": -22.979,
+      "rail_clearance": 2.65,
+      "bottom_y": 202.776,
+      "fsb_min": 203.719,
+      "burial_m": 0.943,
+      "gap_m": -0.9428,
+      "mast_height_m": 7.32
+    },
+    {
+      "id": "M13",
+      "wx": 968.11,
+      "wz": -24.356,
+      "rail_clearance": 2.65,
+      "bottom_y": 202.321,
+      "fsb_min": 203.252,
+      "burial_m": 0.931,
+      "gap_m": -0.9308,
+      "mast_height_m": 7.31
+    },
+    {
+      "id": "M14",
+      "wx": 988.093,
+      "wz": -25.914,
+      "rail_clearance": 1.9,
+      "bottom_y": 201.94,
+      "fsb_min": 202.822,
+      "burial_m": 0.882,
+      "gap_m": -0.8823,
+      "mast_height_m": 7.68
+    },
+    {
+      "id": "M15",
+      "wx": 1018.316,
+      "wz": -27.615,
+      "rail_clearance": 2.693,
+      "bottom_y": 201.549,
+      "fsb_min": 202.49,
+      "burial_m": 0.94,
+      "gap_m": -0.9404,
+      "mast_height_m": 7.37
+    },
+    {
+      "id": "M16",
+      "wx": 1048.58,
+      "wz": -32.425,
+      "rail_clearance": 2.645,
+      "bottom_y": 201.051,
+      "fsb_min": 201.989,
+      "burial_m": 0.938,
+      "gap_m": -0.938,
+      "mast_height_m": 7.44
+    },
+    {
+      "id": "M17",
+      "wx": 1062.785,
+      "wz": -35.614,
+      "rail_clearance": 2.65,
+      "bottom_y": 200.954,
+      "fsb_min": 201.864,
+      "burial_m": 0.909,
+      "gap_m": -0.9092,
+      "mast_height_m": 7.49
+    }
+  ],
+  "max_levitation_m": 0.0,
+  "crossing_signals": [
+    {
+      "id": "Z01",
+      "crossing": "Maximilian-Kolbe-Strasse",
+      "wx": 762.0,
+      "wz": -23.8,
+      "rail_clearance": 2.914,
+      "bottom_y": 206.831,
+      "fsb_y": 207.864,
+      "gap_m": -1.033
+    },
+    {
+      "id": "Z02",
+      "crossing": "Maximilian-Kolbe-Strasse",
+      "wx": 773.0,
+      "wz": -23.6,
+      "rail_clearance": 2.703,
+      "bottom_y": 206.862,
+      "fsb_y": 207.712,
+      "gap_m": -0.85
+    },
+    {
+      "id": "Z03",
+      "crossing": "Maximilian-Kolbe-Strasse",
+      "wx": 758.5,
+      "wz": -14.0,
+      "rail_clearance": 2.633,
+      "bottom_y": 207.074,
+      "fsb_y": 207.956,
+      "gap_m": -0.882
+    },
+    {
+      "id": "Z04",
+      "crossing": "Maximilian-Kolbe-Strasse",
+      "wx": 773.2,
+      "wz": -13.8,
+      "rail_clearance": 3.38,
+      "bottom_y": 206.82,
+      "fsb_y": 207.758,
+      "gap_m": -0.9384
+    },
+    {
+      "id": "Z05",
+      "crossing": "Kirchbaunaer-Strasse",
+      "wx": 975.0,
+      "wz": -21.0,
+      "rail_clearance": 6.29,
+      "bottom_y": 202.302,
+      "fsb_y": 203.152,
+      "gap_m": -0.85
+    },
+    {
+      "id": "Z06",
+      "crossing": "Kirchbaunaer-Strasse",
+      "wx": 1002.0,
+      "wz": -21.0,
+      "rail_clearance": 7.761,
+      "bottom_y": 202.046,
+      "fsb_y": 202.896,
+      "gap_m": -0.85
+    },
+    {
+      "id": "Z07",
+      "crossing": "Kirchbaunaer-Strasse",
+      "wx": 975.0,
+      "wz": -35.0,
+      "rail_clearance": 7.7,
+      "bottom_y": 202.39,
+      "fsb_y": 203.24,
+      "gap_m": -0.85
+    },
+    {
+      "id": "Z08",
+      "crossing": "Kirchbaunaer-Strasse",
+      "wx": 1002.0,
+      "wz": -35.0,
+      "rail_clearance": 6.169,
+      "bottom_y": 202.15,
+      "fsb_y": 203.0,
+      "gap_m": -0.85
+    }
+  ],
+  "wire_min_clearance_above_terrain_m": 5.544,
+  "wire_max_clearance_above_terrain_m": 6.921,
+  "global_mask_overlaps": 0,
+  "own_mask_overlaps": 0,
+  "registered_entries": 2489,
+  "counts": {
+    "masts": 17,
+    "west_masts": 3,
+    "east_masts": 14,
+    "crossing_signals": 8,
+    "wire_spans": 19,
+    "droppers": 45
+  },
+  "anchor_xz": [
+    389.25,
+    -222.55
+  ],
+  "anchor_y": 213.5804,
+  "radius": 2500.0,
+  "ok": true,
+  "elapsed_s": 10.7
+}

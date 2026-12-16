@@ -1,0 +1,81 @@
+{
+  "zone": "Z6",
+  "orig_landmarks_count": 2479,
+  "final_landmarks_count": 2479,
+  "registered_glbs": [
+    "bz_z6_gethsemane_south_blocks",
+    "bz_z6_lindenhof_north_blocks",
+    "bz_z6_tram_north_streetscape",
+    "bz_z6_south_plaza_streetscape"
+  ],
+  "registered_trees_count": 59,
+  "z6_max_mask_wx": 571.5,
+  "z6_min_mask_wz": -140.79,
+  "z6_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "total_road_hits": 0,
+  "tree_road_hits": 0,
+  "collision_boxes_count": 156,
+  "collision_center_asphalt_hits": 0,
+  "cyrillic_files": [],
+  "all_glbs_pass_hard_gates": true,
+  "glbs": {
+    "bz_z6_gethsemane_south_blocks": {
+      "ok": true,
+      "size_mib": 2.369,
+      "verts_binary": 43338,
+      "road_hits": 0,
+      "images": 31,
+      "materials": 27,
+      "normal_mats": 11,
+      "roughness_mats": 11,
+      "alpha_mask_mats": 3,
+      "emissives": [],
+      "tree_nodes": [],
+      "errors": []
+    },
+    "bz_z6_lindenhof_north_blocks": {
+      "ok": true,
+      "size_mib": 1.631,
+      "verts_binary": 29671,
+      "road_hits": 0,
+      "images": 25,
+      "materials": 20,
+      "normal_mats": 7,
+      "roughness_mats": 7,
+      "alpha_mask_mats": 1,
+      "emissives": [],
+      "tree_nodes": [],
+      "errors": []
+    },
+    "bz_z6_tram_north_streetscape": {
+      "ok": true,
+      "size_mib": 2.249,
+      "verts_binary": 38407,
+      "road_hits": 0,
+      "images": 31,
+      "materials": 37,
+      "normal_mats": 11,
+      "roughness_mats": 6,
+      "alpha_mask_mats": 2,
+      "emissives": [],
+      "tree_nodes": [],
+      "errors": []
+    },
+    "bz_z6_south_plaza_streetscape": {
+      "ok": true,
+      "size_mib": 3.406,
+      "verts_binary": 71683,
+      "road_hits": 0,
+      "images": 33,
+      "materials": 30,
+      "normal_mats": 11,
+      "roughness_mats": 7,
+      "alpha_mask_mats": 4,
+      "emissives": [],
+      "tree_nodes": [],
+      "errors": []
+    }
+  },
+  "ALL_GATES_PASS": true
+}

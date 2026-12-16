@@ -1,0 +1,411 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+register_mz29.py -- Hard-Gate Auditor & landmarks.json Registrar for
+Microzone MZ-29 (bz_mz29_altenbauna_east, Altenbauna East Lanes).
+
+Enforces:
+  1. GLB <= 2.50 MiB, valid GLB v2, 0 SOF2, 0 WebP, 0 Draco, 0 Cyrillic, 0 baked 3D trees.
+  2. Mandatory DriveSim 3.0.0 materials: THA7WindowAtlasDE roughness in [0.30, 0.38],
+     SpandrelPanelDE, GarageDoorSteelDE with emissiveFactor == [0, 0, 0],
+     alphaMode MASK foliage, PBR normalTexture materials.
+  3. Exact vertex-level live FSB GM_ASPHALT (mat == 0) check: road_hits == 0.
+  4. Strict bounding clip inside MZ-29 bbox: wx in [1110, 1255], wz in [-570, -430],
+     and RedZoneMask.contains() for every GLB vertex.
+  5. Intra-GLB mask overlaps == 0 and mask_overlaps == 0 vs ALL other existing masks
+     in docs/game_assets/landmarks.json (disjoint from legacy z4/mz24/mz31 masks).
+  6. Kerb profile audit via redzone_curb_smooth.py + fsb_kerb + 0.03 m clearance:
+     0 wavy curbs, 0 levitations.
+  7. Atomic update of landmarks.json (caller holds external flock on
+     /tmp/drivesim_landmarks.lock):
+     upsert bz_mz29_altenbauna_east + mz29_tree_* entries (tree_prefix = mz29_tree_*).
+     NEVER touches THA 5-7, ZOB, UF1, or any other builder's entries.
+
+Invoke under:
+  flock /tmp/drivesim_landmarks.lock python3 register_mz29.py
+Strictly ASCII / English identifiers and output (zero Cyrillic).
+"""
+
+import json
+import math
+import os
+import struct
+import sys
+
+import numpy as np
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+REDZONE_DIR = os.path.dirname(os.path.dirname(BASE_DIR))
+V300_DIR = "/home/user/Documents/driving-simulator.blend/models/baunatal_v300"
+for _p in (BASE_DIR, REDZONE_DIR, V300_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import redzone_common as rc
+import baunatal_core_fsb_utils as fsu
+
+LID = "bz_mz29_altenbauna_east"
+TREE_PREFIX = "mz29_tree_"
+GLB_SRC = os.path.join(BASE_DIR, "exports", f"{LID}.glb")
+GLB_DST = os.path.join(rc.LANDMARKS_DIR, f"{LID}.glb")
+MANIFEST_JSON = os.path.join(BASE_DIR, "mz29_manifest.json")
+AUDIT_JSON = os.path.join(BASE_DIR, "mz29_audit_report.json")
+BBOX = (1110.0, 1255.0, -570.0, -430.0)
+ANCHOR = (1174.2, -499.8)
+
+
+def read_glb(path):
+    raw = open(path, "rb").read()
+    if len(raw) < 20 or raw[:4] != b"glTF":
+        raise AssertionError(f"Invalid GLB header: {path}")
+    jlen = struct.unpack_from("<I", raw, 12)[0]
+    jstr = raw[20 : 20 + jlen].decode("utf-8", errors="replace")
+    gltf = json.loads(jstr)
+    bin_off = 20 + jlen + 8
+    return raw, jstr, gltf, bin_off
+
+
+def read_accessor(gltf, raw, bin_off, acc_idx):
+    acc = gltf["accessors"][acc_idx]
+    bv = gltf["bufferViews"][acc["bufferView"]]
+    off = bin_off + bv.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    ctype = {
+        5120: np.int8, 5121: np.uint8, 5122: np.int16,
+        5123: np.uint16, 5125: np.uint32, 5126: np.float32,
+    }[acc["componentType"]]
+    ncomp = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[acc["type"]]
+    cnt = int(acc["count"])
+    arr = np.frombuffer(raw, dtype=ctype, count=cnt * ncomp, offset=off)
+    return arr.reshape(cnt, ncomp) if ncomp > 1 else arr
+
+
+def boxes_overlap(a, b):
+    return a[0] < b[1] and a[1] > b[0] and a[2] < b[3] and a[3] > b[2]
+
+
+def main():
+    dry_run = "--dry-run" in sys.argv
+    errors = []
+
+    # 1. Hard gates on exported GLB
+    if not os.path.exists(GLB_SRC):
+        raise FileNotFoundError(GLB_SRC)
+    ok_rc, rep_rc = rc.validate_glb_hard_gates(GLB_SRC, max_mib=2.50)
+    size_mib = round(os.path.getsize(GLB_SRC) / 1048576.0, 4)
+    print(f"[MZ29] GLB: {GLB_SRC} size={size_mib:.4f} MiB (<= 2.50 MiB) valid={ok_rc}")
+    if not ok_rc:
+        errors.extend(rep_rc["errors"])
+
+    raw, jstr, gltf, bin_off = read_glb(GLB_SRC)
+    if any("\u0400" <= ch <= "\u04FF" for ch in jstr):
+        errors.append("Cyrillic detected in GLB JSON")
+
+    # Materials & tree-node audit
+    baked_trees = []
+    bad_emissive = []
+    has_tha7 = False
+    tha7_rough = None
+    has_spandrel = False
+    has_garage = False
+    alpha_mask = 0
+    normal_mats = 0
+    mats = gltf.get("materials", [])
+    for mat in mats:
+        nm = mat.get("name", "")
+        ef = mat.get("emissiveFactor", [0.0, 0.0, 0.0])
+        if max(float(v) for v in ef) > 1e-4:
+            bad_emissive.append((nm, ef))
+        if nm.startswith("THA7WindowAtlasDE"):
+            has_tha7 = True
+            tha7_rough = float(mat.get("pbrMetallicRoughness", {}).get("roughnessFactor", 1.0))
+        if "SpandrelPanelDE" in nm:
+            has_spandrel = True
+        if "GarageDoorSteelDE" in nm:
+            has_garage = True
+        if mat.get("alphaMode") == "MASK":
+            alpha_mask += 1
+        if "normalTexture" in mat:
+            normal_mats += 1
+        lnm = nm.lower()
+        if any(tok in lnm for tok in ("birchfoliage", "oakfoliage", "lindenfoliage", "maplefoliage", "tree_trunk", "treebark")):
+            baked_trees.append(nm)
+    for node in gltf.get("nodes", []):
+        nnm = (node.get("name") or "").lower()
+        if any(tok in nnm for tok in ("birchfoliage", "oakfoliage", "lindenfoliage", "maplefoliage", "tree_")):
+            baked_trees.append("node:" + nnm)
+
+    if baked_trees:
+        errors.append(f"Baked 3D tree materials/nodes in GLB: {baked_trees}")
+    if bad_emissive:
+        errors.append(f"Non-zero emissiveFactor materials: {bad_emissive}")
+    if not has_tha7:
+        errors.append("Missing THA7WindowAtlasDE material")
+    elif not (0.30 <= (tha7_rough or 0.0) <= 0.38):
+        errors.append(f"THA7WindowAtlasDE roughness {tha7_rough} outside 0.30-0.38")
+    if not has_spandrel:
+        errors.append("Missing SpandrelPanelDE material")
+    if not has_garage:
+        errors.append("Missing GarageDoorSteelDE material")
+    if alpha_mask == 0:
+        errors.append("Missing alphaMode=MASK botanical foliage material")
+    if normal_mats == 0:
+        errors.append("Missing PBR normalTexture materials")
+
+    # 2. Exact live FSB asphalt check + strict MZ-29 bbox & RedZoneMask clip on ALL GLB vertices
+    tiles = [(401, 398), (402, 398), (401, 399), (402, 399)]
+    ts = fsu.FSBSurfaceSampler(tiles, ANCHOR[0], ANCHOR[1], roi=(1100.0, 1265.0, -580.0, -420.0))
+
+    asph_tris = []
+    asph_grid = {}
+    _cs = 2.0
+    for i, m in enumerate(ts.tri_mats):
+        if m != 0:
+            continue
+        tri = np.asarray(ts.tris[i], dtype=np.float64)
+        tid = len(asph_tris)
+        asph_tris.append(tri)
+        cx0 = int(math.floor(float(tri[:, 0].min()) / _cs))
+        cx1 = int(math.floor(float(tri[:, 0].max()) / _cs))
+        cz0 = int(math.floor(float(tri[:, 2].min()) / _cs))
+        cz1 = int(math.floor(float(tri[:, 2].max()) / _cs))
+        for cx in range(cx0, cx1 + 1):
+            for cz in range(cz0, cz1 + 1):
+                asph_grid.setdefault((cx, cz), []).append(tid)
+
+    def point_on_asphalt(wx, wz):
+        cx = int(math.floor(wx / _cs))
+        cz = int(math.floor(wz / _cs))
+        for tid in asph_grid.get((cx, cz), ()):
+            tri = asph_tris[tid]
+            x0, z0 = tri[0, 0], tri[0, 2]
+            x1, z1 = tri[1, 0], tri[1, 2]
+            x2, z2 = tri[2, 0], tri[2, 2]
+            den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+            if abs(den) < 1e-8:
+                continue
+            w0 = ((z1 - z2) * (wx - x2) + (x2 - x1) * (wz - z2)) / den
+            w1 = ((z2 - z0) * (wx - x2) + (x0 - x2) * (wz - z2)) / den
+            w2 = 1.0 - w0 - w1
+            if w0 >= -1e-4 and w1 >= -1e-4 and w2 >= -1e-4:
+                return True
+        return False
+
+    ax, az = ANCHOR
+    ay = ts.hgt_at(ax, az)
+    all_wx, all_wz, all_wy = [], [], []
+    road_hit_verts_by_mat = {}
+    road_hit_samples = []
+    out_of_bbox = []
+    outside_rz = []
+    n_checked = 0
+    for mesh in gltf.get("meshes", []):
+        for pr in mesh.get("primitives", []):
+            mn = mats[pr["material"]]["name"] if "material" in pr else "NONE"
+            pos = read_accessor(gltf, raw, bin_off, pr["attributes"]["POSITION"])
+            wx = ax + pos[:, 0].astype(np.float64)
+            wy = ay + pos[:, 1].astype(np.float64)
+            wz = az + pos[:, 2].astype(np.float64)
+            all_wx.append(wx); all_wy.append(wy); all_wz.append(wz)
+            oob = (wx < BBOX[0] - 0.01) | (wx > BBOX[1] + 0.01) | (wz < BBOX[2] - 0.01) | (wz > BBOX[3] + 0.01)
+            if np.any(oob):
+                idxs = np.where(oob)[0][:4]
+                for ii in idxs:
+                    out_of_bbox.append((mn, round(float(wx[ii]), 2), round(float(wz[ii]), 2)))
+            hits = []
+            for i in range(len(wx)):
+                n_checked += 1
+                if point_on_asphalt(float(wx[i]), float(wz[i])):
+                    hits.append(i)
+            if hits:
+                road_hit_verts_by_mat[mn] = road_hit_verts_by_mat.get(mn, 0) + len(hits)
+                if len(road_hit_samples) < 12:
+                    for hi in hits[:3]:
+                        road_hit_samples.append((mn, round(float(wx[hi]), 2), round(float(wz[hi]), 2), round(float(wy[hi]), 2)))
+
+    if road_hit_verts_by_mat:
+        errors.append(f"road_hits > 0: {road_hit_verts_by_mat} samples={road_hit_samples}")
+    if out_of_bbox:
+        errors.append(f"Out-of-bbox vertices: {len(out_of_bbox)} samples={out_of_bbox[:6]}")
+
+    all_wx = np.concatenate(all_wx) if all_wx else np.array([])
+    all_wz = np.concatenate(all_wz) if all_wz else np.array([])
+    all_wy = np.concatenate(all_wy) if all_wy else np.array([])
+    actual_bbox = [
+        round(float(all_wx.min()), 2), round(float(all_wx.max()), 2),
+        round(float(all_wz.min()), 2), round(float(all_wz.max()), 2),
+    ] if len(all_wx) else None
+    print(f"[MZ29] Actual vertex bbox: {actual_bbox} within {list(BBOX)}")
+
+    # RedZoneMask check on all GLB vertices (sample all unique XZ positions for speed using vectorized lookup)
+    rz = rc.RedZoneMask()
+    # Use subsampled stride 1 on unique rounded coordinates is too slow in pure python; sample every 1 vertex is okay (~40k)
+    outside_rz_cnt = 0
+    outside_rz_samples = []
+    for i in range(len(all_wx)):
+        if not rz.contains(float(all_wx[i]), float(all_wz[i])):
+            outside_rz_cnt += 1
+            if len(outside_rz_samples) < 8:
+                outside_rz_samples.append((round(float(all_wx[i]), 2), round(float(all_wz[i]), 2)))
+    if outside_rz_cnt > 0:
+        errors.append(f"Vertices outside RedZoneMask: {outside_rz_cnt} samples={outside_rz_samples}")
+
+    # 3. Load manifest and verify intra-GLB + global masks
+    man = json.load(open(MANIFEST_JSON, "r", encoding="utf-8"))
+    new_masks = man.get("masks", [])
+    for m in new_masks:
+        x0, x1, z0, z1 = float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])
+        if x0 < BBOX[0] - 1e-3 or x1 > BBOX[1] + 1e-3 or z0 < BBOX[2] - 1e-3 or z1 > BBOX[3] + 1e-3:
+            errors.append(f"Mask outside MZ-29 bbox: {m}")
+
+    intra_ov = 0
+    for i in range(len(new_masks)):
+        a = (new_masks[i]["minX"], new_masks[i]["maxX"], new_masks[i]["minZ"], new_masks[i]["maxZ"])
+        for j in range(i + 1, len(new_masks)):
+            b = (new_masks[j]["minX"], new_masks[j]["maxX"], new_masks[j]["minZ"], new_masks[j]["maxZ"])
+            if boxes_overlap(a, b):
+                intra_ov += 1
+                errors.append(f"Intra-GLB mask overlap {i} vs {j}: {a} vs {b}")
+    print(f"[MZ29] Intra-GLB masks: {len(new_masks)}, overlaps={intra_ov}")
+
+    tree_entries = list(man.get("tree_instances", []))
+    for te in tree_entries:
+        if not str(te.get("id", "")).startswith(TREE_PREFIX):
+            errors.append(f"Tree instance missing prefix {TREE_PREFIX}: {te.get('id')}")
+        if point_on_asphalt(float(te["x"]), float(te["z"])):
+            errors.append(f"Tree instance on asphalt: {te}")
+
+    main_entry = {
+        "id": LID,
+        "glb": f"landmarks/{LID}.glb",
+        "x": ANCHOR[0],
+        "z": ANCHOR[1],
+        "yOffset": 0.0,
+        "groundAnchor": [ANCHOR[0], ANCHOR[1]],
+        "yawDeg": 0.0,
+        "scale": 1.0,
+        "radius": float(man.get("radius", 165.0)),
+        "masks": new_masks,
+        "clearTrees": new_masks,
+    }
+    own_entries = [main_entry] + tree_entries
+
+    # Global overlap check vs ALL other existing masks in landmarks.json
+    with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
+        lm = json.load(f)
+    existing_other_masks = []
+    for b in lm.get("buildings", []):
+        bid = b.get("id", "")
+        if bid == LID or bid.startswith(TREE_PREFIX):
+            continue
+        for m in ([b["mask"]] if b.get("mask") else []) + b.get("masks", []):
+            existing_other_masks.append((bid, float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])))
+
+    global_ov = []
+    for m in new_masks:
+        box = (float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"]))
+        for bid, ox0, ox1, oz0, oz1 in existing_other_masks:
+            if boxes_overlap(box, (ox0, ox1, oz0, oz1)):
+                global_ov.append((LID, bid, box, (ox0, ox1, oz0, oz1)))
+    if global_ov:
+        errors.append(f"Global mask_overlaps={len(global_ov)}: {global_ov[:4]}")
+
+    print(f"[MZ29] Global mask overlap check: {len(new_masks)} new masks vs {len(existing_other_masks)} other masks -> overlaps={len(global_ov)}")
+
+    tele = man.get("mz29_telemetry", {})
+    for kp in tele.get("kerb_profiles", []):
+        if kp["max_curv_1m"] > 0.015 or kp["max_step_1m"] > 0.04 or kp["min_gap_vs_fsb_kerb_m"] < 0.030:
+            errors.append(f"Kerb profile gate fail: {kp}")
+    hg = man.get("hard_gates", {})
+    if hg.get("wavy_curb_ok") is not True:
+        errors.append("wavy_curb_ok False in manifest")
+    if float(hg.get("max_levitation_m", 99.0)) > 0.05:
+        errors.append(f"Levitation {hg.get('max_levitation_m')} > 0.05")
+    if int(hg.get("mask_overlaps", 99)) != 0:
+        errors.append(f"Manifest mask_overlaps={hg.get('mask_overlaps')}")
+    if int(hg.get("road_hits", 99)) != 0:
+        errors.append(f"Manifest road_hits={hg.get('road_hits')}")
+    if int(hg.get("sof2_count", 1)) != 0 or int(hg.get("webp_count", 1)) != 0 or bool(hg.get("draco_used", True)):
+        errors.append("Image/compression gate failed in manifest")
+    if int(hg.get("baked_trees", 1)) != 0:
+        errors.append("Baked trees in manifest")
+
+    passed = len(errors) == 0
+    audit_rep = {
+        "passed": passed,
+        "errors": errors,
+        "id": LID,
+        "glb_src": GLB_SRC,
+        "glb_dst": GLB_DST,
+        "size_mib": size_mib,
+        "within_2_50_mib": size_mib <= 2.50,
+        "actual_bbox": actual_bbox,
+        "strict_bbox_clip_ok": len(out_of_bbox) == 0,
+        "vertices_checked": n_checked,
+        "redzone_mask_outside_vertices": outside_rz_cnt,
+        "redzone_mask_outside_samples": outside_rz_samples,
+        "road_hits": sum(road_hit_verts_by_mat.values()),
+        "road_hit_samples": road_hit_samples,
+        "mask_count": len(new_masks),
+        "intra_mask_overlaps": intra_ov,
+        "global_mask_overlaps": len(global_ov),
+        "global_overlap_details": global_ov[:10],
+        "materials": {
+            "has_tha7": has_tha7, "tha7_roughness": tha7_rough,
+            "has_spandrel": has_spandrel, "has_garage": has_garage,
+            "alpha_mask_mats": alpha_mask, "normal_mats": normal_mats,
+            "baked_trees": len(baked_trees), "bad_emissive": len(bad_emissive),
+        },
+        "kerb_profiles": tele.get("kerb_profiles", []),
+        "hard_gates_manifest": hg,
+        "registered_main_id": LID,
+        "registered_tree_ids": [e["id"] for e in tree_entries],
+    }
+    with open(AUDIT_JSON, "w", encoding="utf-8") as f:
+        json.dump(audit_rep, f, indent=2, ensure_ascii=True)
+
+    if not passed:
+        print("[MZ29][FAIL] Hard gates NOT passed -- landmarks.json NOT updated!")
+        for e in errors:
+            print("  ERROR:", e)
+        sys.exit(1)
+
+    if dry_run:
+        print("[MZ29][DRY-RUN] All hard gates PASSED. Skipping copy / landmarks.json write.")
+        return
+
+    os.makedirs(rc.LANDMARKS_DIR, exist_ok=True)
+    tmp_glb = GLB_DST + ".tmp"
+    with open(GLB_SRC, "rb") as fs, open(tmp_glb, "wb") as fd:
+        fd.write(fs.read())
+    os.replace(tmp_glb, GLB_DST)
+    print(f"[MZ29] Copied compacted GLB -> {GLB_DST}")
+
+    # Atomic update of landmarks.json is performed under the outer flock held on
+    # /tmp/drivesim_landmarks.lock (do NOT re-acquire flock here: flock locks are
+    # per open file description and nested flock would self-deadlock).
+    with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
+        lm_cur = json.load(f)
+    kept = [b for b in lm_cur.get("buildings", []) if b.get("id") != LID and not str(b.get("id", "")).startswith(TREE_PREFIX)]
+    kept_masks = []
+    for b in kept:
+        bid = b.get("id", "")
+        for m in ([b["mask"]] if b.get("mask") else []) + b.get("masks", []):
+            kept_masks.append((bid, float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])))
+    for m in new_masks:
+        box = (float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"]))
+        for bid, ox0, ox1, oz0, oz1 in kept_masks:
+            if boxes_overlap(box, (ox0, ox1, oz0, oz1)):
+                raise AssertionError(f"LOCK MASK OVERLAP: {LID} {box} vs {bid} {(ox0, ox1, oz0, oz1)}")
+    lm_cur["buildings"] = kept + own_entries
+    serialized = json.dumps(lm_cur, indent=2, ensure_ascii=True)
+    if any("\u0400" <= ch <= "\u04FF" for ch in serialized):
+        raise ValueError("Cyrillic detected in landmarks.json payload")
+    tmp_path = rc.LANDMARKS_JSON + ".mz29_tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(serialized + "\n")
+    os.replace(tmp_path, rc.LANDMARKS_JSON)
+    print(f"[MZ29][REGISTERED] Updated landmarks.json atomically! kept={len(kept)} added={len(own_entries)} (1 GLB + {len(tree_entries)} trees) total={len(lm_cur['buildings'])}")
+
+
+if __name__ == "__main__":
+    main()

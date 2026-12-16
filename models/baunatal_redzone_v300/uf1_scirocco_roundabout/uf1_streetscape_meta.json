@@ -1,0 +1,214 @@
+{
+  "id": "uf1_east_roundabout_streetscape",
+  "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_east_roundabout_streetscape.glb",
+  "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/uf1_scirocco_roundabout/exports/uf1_east_roundabout_streetscape.blend",
+  "size_mib": 3.436,
+  "verts": 75222,
+  "polys": 19150,
+  "materials": 40,
+  "hard_gates": {
+    "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_east_roundabout_streetscape.glb",
+    "errors": [],
+    "size_mib": 3.436,
+    "image_count": 27,
+    "mesh_count": 1,
+    "material_count": 30
+  },
+  "stats": {
+    "curbstones": 365,
+    "paver_quads": 1079,
+    "cobble_quads": 155,
+    "asphalt_quads": 4091,
+    "gully_grates": 7,
+    "lamps": 10,
+    "signs": 16,
+    "bollards": 4,
+    "bike_racks": 5,
+    "walls": 6
+  },
+  "clear_trees": [
+    {
+      "minX": 1082.0,
+      "maxX": 1138.0,
+      "minZ": -428.0,
+      "maxZ": -356.0
+    },
+    {
+      "minX": 1063.4,
+      "maxX": 1080.4,
+      "minZ": -349.85,
+      "maxZ": -332.85
+    }
+  ],
+  "trees": [
+    {
+      "id": "uf1_tree_fea81_1",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1042.5,
+      "z": -363.2,
+      "scale": 1.18,
+      "yawDeg": 15.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_fea81_2",
+      "glb": "tree_broadleaf_lod1.glb",
+      "x": 1038.0,
+      "z": -359.5,
+      "scale": 1.2,
+      "yawDeg": 95.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_fea81_3",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1032.5,
+      "z": -357.5,
+      "scale": 1.18,
+      "yawDeg": 210.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_11f_oak_1",
+      "glb": "tree_oak_lod1.glb",
+      "x": 1064.6,
+      "z": -363.2,
+      "scale": 1.34,
+      "yawDeg": 40.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_11f_oak_2",
+      "glb": "tree_broadleaf_lod1.glb",
+      "x": 1061.5,
+      "z": -360.5,
+      "scale": 1.22,
+      "yawDeg": 175.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_p1_80_1",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1029.0,
+      "z": -330.0,
+      "scale": 1.22,
+      "yawDeg": 30.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_p1_80_2",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1026.0,
+      "z": -334.0,
+      "scale": 1.24,
+      "yawDeg": 145.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_p1_80_3",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1035.0,
+      "z": -340.0,
+      "scale": 1.18,
+      "yawDeg": 255.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_nh_screen_1",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1097.6,
+      "z": -407.2,
+      "scale": 1.2,
+      "yawDeg": 25.0,
+      "yOffset": -0.08
+    },
+    {
+      "id": "uf1_tree_nh_screen_2",
+      "glb": "tree_broadleaf_lod1.glb",
+      "x": 1098.4,
+      "z": -408.8,
+      "scale": 1.16,
+      "yawDeg": 140.0,
+      "yOffset": -0.08
+    }
+  ],
+  "collisions": [
+    {
+      "id": "uf1_big_roundabout_island",
+      "kind": "roundabout_island",
+      "cx": 1071.96,
+      "cz": -341.31,
+      "length": 9.92,
+      "width": 9.92,
+      "yawDeg": 0.0,
+      "baseY": 204.96,
+      "height": 0.55
+    },
+    {
+      "id": "uf1_friedhof_wall_0",
+      "kind": "wall",
+      "cx": 1051.28,
+      "cz": -260.75,
+      "length": 2.67,
+      "width": 0.6,
+      "yawDeg": 110.41,
+      "baseY": 204.29,
+      "height": 1.49
+    },
+    {
+      "id": "uf1_friedhof_wall_1",
+      "kind": "wall",
+      "cx": 1050.1,
+      "cz": -258.25,
+      "length": 2.88,
+      "width": 0.6,
+      "yawDeg": 119.77,
+      "baseY": 204.26,
+      "height": 1.49
+    },
+    {
+      "id": "uf1_friedhof_wall_2",
+      "kind": "wall",
+      "cx": 1048.79,
+      "cz": -255.75,
+      "length": 2.77,
+      "width": 0.6,
+      "yawDeg": 115.45,
+      "baseY": 204.21,
+      "height": 1.49
+    },
+    {
+      "id": "uf1_friedhof_wall_3",
+      "kind": "wall",
+      "cx": 1047.6,
+      "cz": -253.25,
+      "length": 2.76,
+      "width": 0.6,
+      "yawDeg": 115.27,
+      "baseY": 204.18,
+      "height": 1.49
+    },
+    {
+      "id": "uf1_friedhof_wall_4",
+      "kind": "wall",
+      "cx": 1046.3,
+      "cz": -250.75,
+      "length": 2.88,
+      "width": 0.6,
+      "yawDeg": 119.77,
+      "baseY": 204.13,
+      "height": 1.49
+    },
+    {
+      "id": "uf1_friedhof_wall_5",
+      "kind": "wall",
+      "cx": 1044.99,
+      "cz": -248.25,
+      "length": 2.76,
+      "width": 0.6,
+      "yawDeg": 115.27,
+      "baseY": 204.09,
+      "height": 1.49
+    }
+  ]
+}

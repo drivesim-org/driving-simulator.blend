@@ -1,0 +1,535 @@
+{
+ "id": "bz_redzone_arterial_edges",
+ "module": "mz_arterial_edges",
+ "title": "Baunatal Arterial Cycleways (Geh-/Radweg), Galvanized Guardrails (Gelaender) and Granite-Curbed Planted Median Islands (Mittelinsel)",
+ "anchor_xz": [
+  1115.0,
+  -441.0
+ ],
+ "anchor_y": 205.424,
+ "radius": 2500.0,
+ "glb": "landmarks/bz_redzone_arterial_edges.glb",
+ "glb_size_mib": 2.0265,
+ "counts": {
+  "cycleway_strips": 10,
+  "divider_stones_total": 16,
+  "guardrail_runs": 5,
+  "guardrail_posts": 75,
+  "guardrail_pickets": 735,
+  "median_islands": 6,
+  "manholes": 12,
+  "shrub_clusters": 47,
+  "shrub_cards": 423,
+  "shrub_cores": 0
+ },
+ "total_items": 33,
+ "vertices": 19855,
+ "triangles": 28840,
+ "materials": [
+  "AR_DividerConcreteStoneDE",
+  "AR_TerracottaBrickCycleDE",
+  "AR_GalvGuardrailSteelDE",
+  "AR_GraniteBeadStoneDE",
+  "AR_BarkMulchBedDE",
+  "AR_ShrubGroundcoverMaskDE",
+  "AR_ManholeFrameDE",
+  "AR_ManholeCastIronDE"
+ ],
+ "internal_audit": {
+  "road_hits": 0,
+  "pad2_hits": 0,
+  "tha57_vertex_hits": 0,
+  "zob_vertex_hits": 0,
+  "max_levitation_m": 0.0,
+  "wavy_curb_max_curv": 0.0089,
+  "min_existing_clearance_m": 0.794,
+  "min_gully_clearance_m": 1.747
+ },
+ "features": [
+  {
+   "name": "NH_C0_stripA",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 5e-05,
+   "red_width_m": 1.3,
+   "divider_width_m": 0.16,
+   "divider_count": 2,
+   "length_m": 16.34,
+   "top_y_range": [
+    204.633,
+    204.65
+   ],
+   "y_bot": 203.206,
+   "start_xz": [
+    1178.5,
+    -609.0
+   ],
+   "end_xz": [
+    1194.0,
+    -603.82
+   ],
+   "center_xz": [
+    1186.16,
+    -606.43
+   ],
+   "grid_rows": 25,
+   "grid_lats": 12
+  },
+  {
+   "name": "NH_C0_stripB",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.00121,
+   "red_width_m": 1.3,
+   "divider_width_m": 0.16,
+   "divider_count": 2,
+   "length_m": 8.4,
+   "top_y_range": [
+    204.672,
+    204.739
+   ],
+   "y_bot": 203.252,
+   "start_xz": [
+    1200.0,
+    -601.86
+   ],
+   "end_xz": [
+    1208.0,
+    -599.3
+   ],
+   "center_xz": [
+    1204.0,
+    -600.58
+   ],
+   "grid_rows": 13,
+   "grid_lats": 12
+  },
+  {
+   "name": "NH_C7_strip",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.00139,
+   "red_width_m": 1.22,
+   "divider_width_m": 0.16,
+   "divider_count": 1,
+   "length_m": 27.74,
+   "top_y_range": [
+    206.105,
+    206.724
+   ],
+   "y_bot": 204.882,
+   "start_xz": [
+    1176.4,
+    -369.3
+   ],
+   "end_xz": [
+    1164.6,
+    -344.2
+   ],
+   "center_xz": [
+    1170.27,
+    -356.57
+   ],
+   "grid_rows": 40,
+   "grid_lats": 10
+  },
+  {
+   "name": "BK_C4_strip",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.0006,
+   "red_width_m": 1.3,
+   "divider_width_m": 0.16,
+   "divider_count": 2,
+   "length_m": 33.99,
+   "top_y_range": [
+    203.319,
+    204.433
+   ],
+   "y_bot": 201.965,
+   "start_xz": [
+    1129.0,
+    -183.0
+   ],
+   "end_xz": [
+    1125.4,
+    -149.2
+   ],
+   "center_xz": [
+    1127.15,
+    -166.49
+   ],
+   "grid_rows": 49,
+   "grid_lats": 12
+  },
+  {
+   "name": "FEA_W15_stripA",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.00017,
+   "red_width_m": 1.22,
+   "divider_width_m": 0.16,
+   "divider_count": 1,
+   "length_m": 23.11,
+   "top_y_range": [
+    216.515,
+    216.74
+   ],
+   "y_bot": 215.126,
+   "start_xz": [
+    233.93,
+    -294.75
+   ],
+   "end_xz": [
+    232.9,
+    -271.67
+   ],
+   "center_xz": [
+    233.4,
+    -283.29
+   ],
+   "grid_rows": 31,
+   "grid_lats": 10
+  },
+  {
+   "name": "FEA_W15_stripB",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.00027,
+   "red_width_m": 1.22,
+   "divider_width_m": 0.16,
+   "divider_count": 1,
+   "length_m": 11.43,
+   "top_y_range": [
+    216.984,
+    217.053
+   ],
+   "y_bot": 215.61,
+   "start_xz": [
+    231.99,
+    -239.43
+   ],
+   "end_xz": [
+    231.95,
+    -228.0
+   ],
+   "center_xz": [
+    231.97,
+    -233.71
+   ],
+   "grid_rows": 16,
+   "grid_lats": 10
+  },
+  {
+   "name": "FEA_North_stripA",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.00019,
+   "red_width_m": 1.24,
+   "divider_width_m": 0.16,
+   "divider_count": 2,
+   "length_m": 9.33,
+   "top_y_range": [
+    214.125,
+    214.203
+   ],
+   "y_bot": 212.782,
+   "start_xz": [
+    414.67,
+    -312.53
+   ],
+   "end_xz": [
+    424.0,
+    -312.4
+   ],
+   "center_xz": [
+    419.33,
+    -312.47
+   ],
+   "grid_rows": 13,
+   "grid_lats": 11
+  },
+  {
+   "name": "FEA_North_stripB",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.00123,
+   "red_width_m": 1.24,
+   "divider_width_m": 0.16,
+   "divider_count": 2,
+   "length_m": 8.59,
+   "top_y_range": [
+    214.023,
+    214.076
+   ],
+   "y_bot": 212.485,
+   "start_xz": [
+    432.57,
+    -313.2
+   ],
+   "end_xz": [
+    441.12,
+    -313.93
+   ],
+   "center_xz": [
+    436.85,
+    -313.59
+   ],
+   "grid_rows": 13,
+   "grid_lats": 11
+  },
+  {
+   "name": "FEA_North_stripC",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 6e-05,
+   "red_width_m": 1.24,
+   "divider_width_m": 0.16,
+   "divider_count": 2,
+   "length_m": 37.56,
+   "top_y_range": [
+    213.777,
+    213.966
+   ],
+   "y_bot": 212.422,
+   "start_xz": [
+    447.5,
+    -314.3
+   ],
+   "end_xz": [
+    485.0,
+    -316.45
+   ],
+   "center_xz": [
+    466.24,
+    -315.41
+   ],
+   "grid_rows": 52,
+   "grid_lats": 11
+  },
+  {
+   "name": "FEA_Center_strip",
+   "type": "cycleway_strip",
+   "wavy_curb_max_curv": 0.0004,
+   "red_width_m": 1.3,
+   "divider_width_m": 0.16,
+   "divider_count": 1,
+   "length_m": 16.18,
+   "top_y_range": [
+    211.963,
+    212.018
+   ],
+   "y_bot": 210.475,
+   "start_xz": [
+    553.4,
+    -238.0
+   ],
+   "end_xz": [
+    555.8,
+    -222.0
+   ],
+   "center_xz": [
+    554.52,
+    -229.91
+   ],
+   "grid_rows": 34,
+   "grid_lats": 11
+  },
+  {
+   "name": "NH_C0_guardrail",
+   "type": "guardrail",
+   "length_m": 31.04,
+   "height_m": 1.05,
+   "posts": 17,
+   "pickets": 166,
+   "start_xz": [
+    1179.31,
+    -611.41
+   ],
+   "end_xz": [
+    1208.99,
+    -602.39
+   ],
+   "y_bot": 203.178
+  },
+  {
+   "name": "BK_C4_guardrail",
+   "type": "guardrail",
+   "length_m": 34.02,
+   "height_m": 1.05,
+   "posts": 18,
+   "pickets": 182,
+   "start_xz": [
+    1130.77,
+    -182.8
+   ],
+   "end_xz": [
+    1127.27,
+    -149.06
+   ],
+   "y_bot": 202.155
+  },
+  {
+   "name": "AR_East6_guardrail",
+   "type": "guardrail",
+   "length_m": 32.13,
+   "height_m": 1.05,
+   "posts": 17,
+   "pickets": 169,
+   "start_xz": [
+    1123.52,
+    -675.82
+   ],
+   "end_xz": [
+    1155.51,
+    -677.52
+   ],
+   "y_bot": 206.695
+  },
+  {
+   "name": "FEA_W15_guardrail",
+   "type": "guardrail",
+   "length_m": 23.01,
+   "height_m": 1.05,
+   "posts": 13,
+   "pickets": 121,
+   "start_xz": [
+    232.88,
+    -266.99
+   ],
+   "end_xz": [
+    233.08,
+    -243.98
+   ],
+   "y_bot": 215.215
+  },
+  {
+   "name": "FEA_C3_path_guardrail",
+   "type": "guardrail",
+   "length_m": 18.04,
+   "height_m": 1.05,
+   "posts": 10,
+   "pickets": 97,
+   "start_xz": [
+    738.03,
+    -291.51
+   ],
+   "end_xz": [
+    756.02,
+    -290.26
+   ],
+   "y_bot": 208.404
+  },
+  {
+   "name": "NH_C6_median_island",
+   "type": "median_island",
+   "wavy_curb_max_curv": 0.0089,
+   "length_m": 6.42,
+   "width_range_m": [
+    1.6,
+    2.1
+   ],
+   "curb_height_m": 0.138,
+   "shrub_clusters": 4,
+   "shrub_cards": 36,
+   "shrub_cores": 0,
+   "manhole": true,
+   "y_bot": 204.329,
+   "center_xz": [
+    1113.64,
+    -438.15
+   ]
+  },
+  {
+   "name": "NH_C0_median_island",
+   "type": "median_island",
+   "wavy_curb_max_curv": 0.00026,
+   "length_m": 12.36,
+   "width_range_m": [
+    1.33,
+    1.62
+   ],
+   "curb_height_m": 0.138,
+   "shrub_clusters": 8,
+   "shrub_cards": 72,
+   "shrub_cores": 0,
+   "manhole": true,
+   "y_bot": 203.266,
+   "center_xz": [
+    1187.55,
+    -604.18
+   ]
+  },
+  {
+   "name": "BK_C7_median_island",
+   "type": "median_island",
+   "wavy_curb_max_curv": 0.00336,
+   "length_m": 11.5,
+   "width_range_m": [
+    1.11,
+    1.76
+   ],
+   "curb_height_m": 0.138,
+   "shrub_clusters": 8,
+   "shrub_cards": 72,
+   "shrub_cores": 0,
+   "manhole": true,
+   "y_bot": 203.757,
+   "center_xz": [
+    1076.2,
+    -225.46
+   ]
+  },
+  {
+   "name": "AR_C1_median_island",
+   "type": "median_island",
+   "wavy_curb_max_curv": 0.00373,
+   "length_m": 7.85,
+   "width_range_m": [
+    1.37,
+    1.8
+   ],
+   "curb_height_m": 0.138,
+   "shrub_clusters": 5,
+   "shrub_cards": 45,
+   "shrub_cores": 0,
+   "manhole": true,
+   "y_bot": 206.185,
+   "center_xz": [
+    1003.09,
+    -620.4
+   ]
+  },
+  {
+   "name": "FEA_Center_median_island",
+   "type": "median_island",
+   "wavy_curb_max_curv": 0.00033,
+   "length_m": 13.31,
+   "width_range_m": [
+    2.3,
+    3.57
+   ],
+   "curb_height_m": 0.138,
+   "shrub_clusters": 10,
+   "shrub_cards": 90,
+   "shrub_cores": 0,
+   "manhole": true,
+   "y_bot": 210.61,
+   "center_xz": [
+    552.74,
+    -229.64
+   ]
+  },
+  {
+   "name": "FEA_C3_platform_median_island",
+   "type": "median_island",
+   "wavy_curb_max_curv": 0.0008,
+   "length_m": 19.25,
+   "width_range_m": [
+    1.37,
+    1.8
+   ],
+   "curb_height_m": 0.138,
+   "shrub_clusters": 12,
+   "shrub_cards": 108,
+   "shrub_cores": 0,
+   "manhole": true,
+   "y_bot": 209.355,
+   "center_xz": [
+    747.25,
+    -272.5
+   ]
+  }
+ ]
+}

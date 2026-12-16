@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz08_altenritter_nw",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_08/exports/bz_mz08_altenritter_nw.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz08_altenritter_nw.glb",
+  "size_mib": 2.442,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    57.97,
+    278.2,
+    -809.26,
+    -677.28
+  ],
+  "strict_bbox_clip_ok": true,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "collision_road_hits": 0,
+  "collision_oob": 0,
+  "collision_boxes": 11,
+  "mask_count": 24,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 3,
+    "normal_mats": 16,
+    "baked_trees": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "K1_172764_south_footpath",
+      "n_pts": 182,
+      "length_m": 125.36,
+      "max_curv_fine": 0.00253,
+      "max_curv_1m": 0.00249,
+      "max_step_1m": 0.0146,
+      "min_gap_vs_fsb_kerb_m": 0.114,
+      "max_gap_vs_fsb_kerb_m": 0.1347
+    },
+    {
+      "name": "K2w_L3219_south_footpath",
+      "n_pts": 107,
+      "length_m": 72.3,
+      "max_curv_fine": 0.00205,
+      "max_curv_1m": 0.0021,
+      "max_step_1m": 0.0315,
+      "min_gap_vs_fsb_kerb_m": 0.114,
+      "max_gap_vs_fsb_kerb_m": 0.1267
+    },
+    {
+      "name": "K2e_L3219_south_footpath",
+      "n_pts": 199,
+      "length_m": 135.3,
+      "max_curv_fine": 0.0018,
+      "max_curv_1m": 0.0019,
+      "max_step_1m": 0.0267,
+      "min_gap_vs_fsb_kerb_m": 0.114,
+      "max_gap_vs_fsb_kerb_m": 0.1269
+    },
+    {
+      "name": "K3_altenbauner_north_footpath",
+      "n_pts": 178,
+      "length_m": 118.98,
+      "max_curv_fine": 0.00488,
+      "max_curv_1m": 0.00435,
+      "max_step_1m": 0.037,
+      "min_gap_vs_fsb_kerb_m": 0.036,
+      "max_gap_vs_fsb_kerb_m": 0.044
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.442,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00488,
+    "max_parking_above_fsb_m": 0.036,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 32.26,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz08_altenritter_nw",
+  "registered_tree_ids": [
+    "mz08_tree_01_linden",
+    "mz08_tree_02_birch",
+    "mz08_tree_03_oak",
+    "mz08_tree_04_linden",
+    "mz08_tree_05_linden",
+    "mz08_tree_06_birch",
+    "mz08_tree_07_oak",
+    "mz08_tree_08_linden"
+  ]
+}

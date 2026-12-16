@@ -1,0 +1,70 @@
+{
+  "blend": "/home/user/Documents/driving-simulator.blend/models/vw_polo_iii_6n2/VW_Polo_III_6N2_2000_14TDI.blend",
+  "sw_loc": [
+    -0.315,
+    0.14,
+    0.772
+  ],
+  "collections": {
+    "00_Studio_Lighting_Cameras": {
+      "objs": 13,
+      "meshes": 1,
+      "tris": 2
+    },
+    "01_Exterior_Body": {
+      "objs": 85,
+      "meshes": 84,
+      "tris": 17222
+    },
+    "02_Closures_Openable": {
+      "objs": 112,
+      "meshes": 105,
+      "tris": 20176
+    },
+    "03_Exterior_Details_Optics": {
+      "objs": 95,
+      "meshes": 93,
+      "tris": 11144
+    },
+    "05_Chassis_Suspension_A03": {
+      "objs": 120,
+      "meshes": 120,
+      "tris": 18620
+    },
+    "06_Engine_14TDI_AMF_Internals": {
+      "objs": 112,
+      "meshes": 110,
+      "tris": 10828
+    },
+    "07_Engine_Bay_Components": {
+      "objs": 98,
+      "meshes": 98,
+      "tris": 10304
+    },
+    "08_Drivetrain_Clutch_02J": {
+      "objs": 71,
+      "meshes": 71,
+      "tris": 17508
+    },
+    "09_Interior_DoorCards": {
+      "objs": 52,
+      "meshes": 52,
+      "tris": 5400
+    },
+    "09_Wheels_Brakes_Polo6N2": {
+      "objs": 151,
+      "meshes": 142,
+      "tris": 28916
+    },
+    "10_Interior_Cabin_Trunk": {
+      "objs": 138,
+      "meshes": 137,
+      "tris": 18932
+    },
+    "VW_Polo_III_6N2_2000_14TDI": {
+      "objs": 1,
+      "meshes": 0,
+      "tris": 0
+    }
+  }
+}

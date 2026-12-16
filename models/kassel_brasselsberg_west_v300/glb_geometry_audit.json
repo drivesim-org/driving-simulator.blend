@@ -1,0 +1,70 @@
+{
+  "sectors": [
+    {
+      "id": "kassel_west_brasselsberg_villas",
+      "triangles": 22283,
+      "road_hits": 0,
+      "sidewalk_hits": 0,
+      "rail_water_hits": 0,
+      "road_by_mat": {},
+      "sidewalk_by_mat": {},
+      "rail_by_mat": {},
+      "emissive_materials": [],
+      "forbidden_emissive": [],
+      "pass": true
+    },
+    {
+      "id": "kassel_west_bad_wilhelmshoehe_sued",
+      "triangles": 25874,
+      "road_hits": 0,
+      "sidewalk_hits": 0,
+      "rail_water_hits": 0,
+      "road_by_mat": {},
+      "sidewalk_by_mat": {},
+      "rail_by_mat": {},
+      "emissive_materials": [],
+      "forbidden_emissive": [],
+      "pass": true
+    },
+    {
+      "id": "kassel_west_druseltal_corridor",
+      "triangles": 35000,
+      "road_hits": 0,
+      "sidewalk_hits": 0,
+      "rail_water_hits": 0,
+      "road_by_mat": {},
+      "sidewalk_by_mat": {},
+      "rail_by_mat": {},
+      "emissive_materials": [],
+      "forbidden_emissive": [],
+      "pass": true
+    },
+    {
+      "id": "kassel_west_marbachshoehe_hoefe",
+      "triangles": 42966,
+      "road_hits": 0,
+      "sidewalk_hits": 0,
+      "rail_water_hits": 0,
+      "road_by_mat": {},
+      "sidewalk_by_mat": {},
+      "rail_by_mat": {},
+      "emissive_materials": [],
+      "forbidden_emissive": [],
+      "pass": true
+    },
+    {
+      "id": "kassel_west_suesterfeld_helleboehn",
+      "triangles": 16916,
+      "road_hits": 0,
+      "sidewalk_hits": 0,
+      "rail_water_hits": 0,
+      "road_by_mat": {},
+      "sidewalk_by_mat": {},
+      "rail_by_mat": {},
+      "emissive_materials": [],
+      "forbidden_emissive": [],
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

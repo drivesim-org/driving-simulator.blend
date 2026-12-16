@@ -1,0 +1,47 @@
+[
+  {
+    "id": "baunatal_grossenritte_bahnhofstrasse_hoefe",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/baunatal_grossenritte_bahnhofstrasse_hoefe.glb",
+    "size_mib": 3.132,
+    "images": 12,
+    "materials": 29,
+    "tris": 33412,
+    "road_cover_tris": 0
+  },
+  {
+    "id": "baunatal_grossenritte_kasseler_niedensteiner",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/baunatal_grossenritte_kasseler_niedensteiner.glb",
+    "size_mib": 3.128,
+    "images": 12,
+    "materials": 29,
+    "tris": 33346,
+    "road_cover_tris": 0
+  },
+  {
+    "id": "baunatal_grossenritte_tram_west_elgershaeuser",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/baunatal_grossenritte_tram_west_elgershaeuser.glb",
+    "size_mib": 3.268,
+    "images": 12,
+    "materials": 29,
+    "tris": 35441,
+    "road_cover_tris": 0
+  },
+  {
+    "id": "baunatal_hertingshausen_grossenritter_south",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/baunatal_hertingshausen_grossenritter_south.glb",
+    "size_mib": 3.263,
+    "images": 12,
+    "materials": 29,
+    "tris": 35351,
+    "road_cover_tris": 0
+  },
+  {
+    "id": "baunatal_hertingshausen_north_courtyards",
+    "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/baunatal_hertingshausen_north_courtyards.glb",
+    "size_mib": 2.606,
+    "images": 12,
+    "materials": 29,
+    "tris": 25534,
+    "road_cover_tris": 0
+  }
+]

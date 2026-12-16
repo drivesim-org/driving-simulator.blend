@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "errors": [],
+  "id": "bz_mz16_altenritter_north_detail",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_16/exports/bz_mz16_altenritter_north_detail.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz16_altenritter_north_detail.glb",
+  "size_mib": 2.3979,
+  "within_2_50_mib": true,
+  "actual_bbox": [
+    648.0,
+    896.89,
+    -784.76,
+    -641.14
+  ],
+  "strict_bbox_clip_ok": true,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "mask_count": 20,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "global_overlap_details": [],
+  "materials": {
+    "has_tha7": true,
+    "tha7_roughness": 0.3400000035762787,
+    "has_spandrel": true,
+    "has_garage": true,
+    "alpha_mask_mats": 3,
+    "normal_mats": 14,
+    "baked_trees": 0,
+    "parked_cars": 0,
+    "bad_emissive": 0
+  },
+  "kerb_profiles": [
+    {
+      "name": "K1_north_winding",
+      "max_curv_fine": 0.0125,
+      "max_curv_1m": 0.01248,
+      "max_step_1m": 0.1156,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.1986
+    },
+    {
+      "name": "K2_central_lane",
+      "max_curv_fine": 0.01038,
+      "max_curv_1m": 0.01009,
+      "max_step_1m": 0.0524,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.169
+    },
+    {
+      "name": "K3_east_slope",
+      "max_curv_fine": 0.0059,
+      "max_curv_1m": 0.00576,
+      "max_step_1m": 0.0158,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.1428
+    },
+    {
+      "name": "K4_east_main",
+      "max_curv_fine": 0.00777,
+      "max_curv_1m": 0.00765,
+      "max_step_1m": 0.0474,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.1626
+    },
+    {
+      "name": "K5_north_east_link",
+      "max_curv_fine": 0.00154,
+      "max_curv_1m": 0.00152,
+      "max_step_1m": 0.0105,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.0548
+    },
+    {
+      "name": "K6_south_connector",
+      "max_curv_fine": 0.0125,
+      "max_curv_1m": 0.01209,
+      "max_step_1m": 0.0584,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.1399
+    },
+    {
+      "name": "K7_central_link",
+      "max_curv_fine": 0.0125,
+      "max_curv_1m": 0.01246,
+      "max_step_1m": 0.0308,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.3123
+    },
+    {
+      "name": "K8_ne_diagonal",
+      "max_curv_fine": 0.0125,
+      "max_curv_1m": 0.01243,
+      "max_step_1m": 0.0504,
+      "min_gap_vs_fsb_kerb_m": 0.0375,
+      "max_gap_vs_fsb_kerb_m": 0.3427
+    }
+  ],
+  "hard_gates_manifest": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.3979,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.0125,
+    "max_parking_above_fsb_m": 0.0,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 26.08,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "registered_main_id": "bz_mz16_altenritter_north_detail",
+  "registered_tree_ids": [
+    "mz16_tree_01_linden",
+    "mz16_tree_02_broadleaf",
+    "mz16_tree_03_linden",
+    "mz16_tree_04_broadleaf",
+    "mz16_tree_05_linden",
+    "mz16_tree_06_linden",
+    "mz16_tree_07_oak",
+    "mz16_tree_08_conifer",
+    "mz16_tree_09_birch",
+    "mz16_tree_10_broadleaf"
+  ]
+}

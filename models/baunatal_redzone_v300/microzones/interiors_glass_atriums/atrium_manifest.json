@@ -1,0 +1,207 @@
+{
+ "id": "bz_baunatal_glass_interiors",
+ "module": "interiors_glass_atriums",
+ "title": "Baunatal Glass-Atrium Interiors: Cineplex Lobby & Entrance, Rathaus Buergerservice Foyer & Lit Office Bays, AquaPark Indoor Pool Atrium",
+ "anchor_xz": [
+  590.0,
+  -545.0
+ ],
+ "anchor_y": 210.76,
+ "radius": 620.0,
+ "glb": "landmarks/bz_baunatal_glass_interiors.glb",
+ "glb_size_mib": 1.9308,
+ "vertices": 43944,
+ "triangles": 21812,
+ "bbox_world": {
+  "x": [
+   364.78,
+   935.83
+  ],
+  "y": [
+   206.56,
+   221.13
+  ],
+  "z": [
+   -716.5,
+   -288.46
+  ]
+ },
+ "materials": [
+  "Atrium_CarpetRedDE",
+  "Atrium_WoodDE",
+  "Atrium_FrameDarkDE",
+  "Atrium_BackdropDarkDE",
+  "Atrium_LampWarmDE",
+  "Atrium_GlassDE",
+  "Atrium_StoneDE",
+  "Atrium_SteelDE",
+  "Atrium_AtlasGlowDE",
+  "Atrium_NeonBlueDE",
+  "Atrium_NeonRedDE",
+  "Atrium_SlideYellowDE",
+  "Atrium_BrassDE",
+  "Atrium_AcousticDE",
+  "Atrium_FrameBronzeDE",
+  "Atrium_PalmGreenDE",
+  "Atrium_PaintWhiteDE",
+  "Atrium_LampCyanDE",
+  "Atrium_DeckDE",
+  "Atrium_PoolTileDE",
+  "Atrium_AtlasDE",
+  "Atrium_PoolCopingDE",
+  "Atrium_PoolWaterDE",
+  "Atrium_SlideOrangeDE",
+  "Atrium_PalmTrunkDE"
+ ],
+ "sites": {
+  "cineplex": {
+   "lobby_bay_u_range": [
+    -18.5,
+    11.3
+   ],
+   "lobby_bay_depth_dn": [
+    0.2,
+    0.92
+   ],
+   "lobby_bay_y_range": [
+    210.58,
+    217.6
+   ],
+   "entrance_vestibule_u_range": [
+    6.95,
+    14.05
+   ],
+   "entrance_vestibule_depth_dn": [
+    0.16,
+    2.36
+   ],
+   "entrance_vestibule_y_range": [
+    210.54,
+    212.68
+   ],
+   "steps_u_range": [
+    7.55,
+    13.45
+   ],
+   "steps_depth_dn": [
+    2.5,
+    3.88
+   ],
+   "frame_world_c": [
+    802.1484762,
+    -368.54898279
+   ],
+   "frame_tan": [
+    0.99818766,
+    -0.06017797
+   ],
+   "frame_out_normal": [
+    0.06017797,
+    0.99818766
+   ]
+  },
+  "rathaus": {
+   "gf_west_wing_u_range": [
+    -17.8,
+    -11.1
+   ],
+   "gf_main_wing_u_range": [
+    -6.9,
+    8.8
+   ],
+   "gf_depth_o": [
+    0.26,
+    2.42
+   ],
+   "gf_y_range": [
+    207.62,
+    210.96
+   ],
+   "vestibule_u_range": [
+    -1.4,
+    4.95
+   ],
+   "vestibule_depth_o": [
+    2.44,
+    3.92
+   ],
+   "vestibule_y_range": [
+    207.56,
+    210.28
+   ],
+   "upper_bays_depth_o": [
+    0.26,
+    0.56
+   ],
+   "upper_rows_y": [
+    [
+     212.46,
+     214.11
+    ],
+    [
+     215.96,
+     217.62
+    ],
+    [
+     219.46,
+     221.12
+    ]
+   ],
+   "frame_world_p0": [
+    912.0,
+    -288.79164000000003
+   ],
+   "frame_tan": [
+    0.9996992752574688,
+    0.02452262322206571
+   ],
+   "frame_out_normal": [
+    0.02452262322206571,
+    -0.9996992752574688
+   ]
+  },
+  "aquapark": {
+   "pool_bay_u_range": [
+    -25.4,
+    25.4
+   ],
+   "pool_bay_depth_dn": [
+    6.18,
+    8.42
+   ],
+   "pool_bay_y_range": [
+    213.22,
+    218.4
+   ],
+   "pool_basin_u_range": [
+    -14.6,
+    14.6
+   ],
+   "pool_basin_depth_dn": [
+    6.46,
+    8.04
+   ],
+   "water_y": 213.1,
+   "entrance_door_u_range": [
+    -11.55,
+    -7.05
+   ],
+   "steps_depth_dn": [
+    8.66,
+    9.36
+   ],
+   "frame_world_p0": [
+    390.5,
+    -707.2
+   ],
+   "frame_u": [
+    0.9997014897811831,
+    -0.024432178152653153
+   ],
+   "frame_out_normal": [
+    -0.024432178152653153,
+    -0.9997014897811831
+   ]
+  }
+ }
+}

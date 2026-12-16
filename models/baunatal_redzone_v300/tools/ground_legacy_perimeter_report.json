@@ -1,0 +1,180 @@
+{
+  "baunatal_maximilian_kolbe_south.glb": {
+    "before": 15,
+    "after": 15,
+    "actions": {},
+    "skipped": {},
+    "road_hits": 0,
+    "size_mib": 2.259,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_max_planck_courtyards.glb": {
+    "before": 1,
+    "after": 0,
+    "actions": {
+      "bin_body": 6
+    },
+    "skipped": {
+      "garage_door_building_attached": 25
+    },
+    "road_hits": 0,
+    "size_mib": 3.117,
+    "moved_components": 6,
+    "fixed_cids": [
+      2707,
+      2721,
+      2737,
+      2771,
+      2787,
+      2801
+    ],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_altenritter_north_courtyards.glb": {
+    "before": 20,
+    "after": 20,
+    "actions": {},
+    "skipped": {
+      "garage_door_building_attached": 45
+    },
+    "road_hits": 0,
+    "size_mib": 3.135,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_altenritter_erlenbach_courtyards.glb": {
+    "before": 17,
+    "after": 17,
+    "actions": {},
+    "skipped": {
+      "garage_door_building_attached": 89
+    },
+    "road_hits": 0,
+    "size_mib": 3.131,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_rudolf_diesel_west_courtyards.glb": {
+    "before": 28,
+    "after": 28,
+    "actions": {},
+    "skipped": {
+      "garage_door_building_attached": 31
+    },
+    "road_hits": 0,
+    "size_mib": 3.182,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_stadtmitte_west_courtyards.glb": {
+    "before": 3,
+    "after": 0,
+    "actions": {
+      "bin_body": 7
+    },
+    "skipped": {
+      "garage_door_building_attached": 20
+    },
+    "road_hits": 0,
+    "size_mib": 2.946,
+    "moved_components": 7,
+    "fixed_cids": [
+      2260,
+      2283,
+      2305,
+      2336,
+      2353,
+      2357,
+      2367
+    ],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_stadtmitte_lindenhof_courtyards.glb": {
+    "before": 2,
+    "after": 0,
+    "actions": {
+      "garage_door": 2,
+      "bin_body": 3
+    },
+    "skipped": {
+      "garage_door_building_attached": 5
+    },
+    "road_hits": 0,
+    "size_mib": 3.276,
+    "moved_components": 5,
+    "fixed_cids": [
+      899,
+      2922,
+      2984,
+      2998,
+      2999
+    ],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_grossenritte_mid_bridge.glb": {
+    "before": 8,
+    "after": 8,
+    "actions": {},
+    "skipped": {},
+    "road_hits": 0,
+    "size_mib": 3.29,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_stadtmitte_south_courtyards.glb": {
+    "before": 0,
+    "after": 0,
+    "actions": {
+      "bin_body": 1
+    },
+    "skipped": {
+      "garage_door_building_attached": 15
+    },
+    "road_hits": 0,
+    "size_mib": 3.31,
+    "moved_components": 1,
+    "fixed_cids": [
+      3898
+    ],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_altenbauna_east_courtyards.glb": {
+    "before": 12,
+    "after": 12,
+    "actions": {},
+    "skipped": {},
+    "road_hits": 0,
+    "size_mib": 3.183,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  },
+  "baunatal_altenritte_historic.glb": {
+    "before": 1,
+    "after": 1,
+    "actions": {},
+    "skipped": {},
+    "road_hits": 0,
+    "size_mib": 2.271,
+    "moved_components": 0,
+    "fixed_cids": [],
+    "orphans": "orphan_removed=0",
+    "validated": true
+  }
+}

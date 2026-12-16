@@ -1,0 +1,43 @@
+{
+  "zone": "mz_09",
+  "zone_id": "bz_mz09_altenritter_nmid",
+  "count": 2,
+  "boxes": [
+    {
+      "id": "bz_mz09_altenritter_nmid_wall_north_bank_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 416.0,
+      "cz": -757.0,
+      "length": 28.12,
+      "width": 0.36,
+      "yawDeg": 5.31,
+      "baseY": 212.6,
+      "height": 1.685,
+      "aabb": [
+        401.98,
+        430.02,
+        -758.48,
+        -755.52
+      ]
+    },
+    {
+      "id": "bz_mz09_altenritter_nmid_wall_bus_bank_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 523.7,
+      "cz": -747.05,
+      "length": 5.81,
+      "width": 0.34,
+      "yawDeg": -2.96,
+      "baseY": 211.766,
+      "height": 1.032,
+      "aabb": [
+        520.79,
+        526.61,
+        -747.37,
+        -746.73
+      ]
+    }
+  ]
+}

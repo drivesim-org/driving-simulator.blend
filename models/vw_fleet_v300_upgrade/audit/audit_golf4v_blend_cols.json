@@ -1,0 +1,70 @@
+{
+  "blend": "/home/user/Documents/driving-simulator.blend/models/vw_golf_iv_variant_1j5/VW_Golf_IV_Variant_1999_19TDI.blend",
+  "sw_loc": [
+    -0.34,
+    0.31,
+    0.798
+  ],
+  "collections": {
+    "00_Studio_Lighting_Cameras": {
+      "objs": 13,
+      "meshes": 1,
+      "tris": 2
+    },
+    "01_Exterior_Body": {
+      "objs": 86,
+      "meshes": 86,
+      "tris": 19816
+    },
+    "02_Closures_Openable": {
+      "objs": 145,
+      "meshes": 137,
+      "tris": 25762
+    },
+    "03_Exterior_Details_Optics": {
+      "objs": 134,
+      "meshes": 132,
+      "tris": 17544
+    },
+    "04_Wheels_Brakes": {
+      "objs": 202,
+      "meshes": 193,
+      "tris": 29896
+    },
+    "05_Chassis_Suspension_PQ34": {
+      "objs": 120,
+      "meshes": 120,
+      "tris": 19078
+    },
+    "06_Engine_19TDI_AHF_Internals": {
+      "objs": 126,
+      "meshes": 124,
+      "tris": 12456
+    },
+    "07_Engine_Bay_Components": {
+      "objs": 100,
+      "meshes": 100,
+      "tris": 10880
+    },
+    "08_Drivetrain_Clutch_02J": {
+      "objs": 71,
+      "meshes": 71,
+      "tris": 17508
+    },
+    "09_Interior_DoorCards": {
+      "objs": 52,
+      "meshes": 52,
+      "tris": 5400
+    },
+    "10_Interior_Cabin_Trunk": {
+      "objs": 161,
+      "meshes": 160,
+      "tris": 20164
+    },
+    "VW_Golf_IV_Variant_1999_19TDI": {
+      "objs": 1,
+      "meshes": 0,
+      "tris": 0
+    }
+  }
+}

@@ -1,0 +1,2067 @@
+{
+  "id": "bz_mz26_altenbauna_njunc",
+  "glb": "bz_mz26_altenbauna_njunc.glb",
+  "anchor_xz": [
+    1097.0,
+    -621.7
+  ],
+  "anchor_y": 205.473,
+  "radius": 160.0,
+  "hard_gates": {
+    "ok": true,
+    "errors": [],
+    "size_mib": 1.9942,
+    "max_mib": 2.5,
+    "sof2_count": 0,
+    "webp_count": 0,
+    "draco_used": false,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wavy_curb_ok": true,
+    "wavy_curb_max_curv": 0.00901,
+    "max_parking_above_fsb_m": 0.0,
+    "wheel_sink_m": 0.0,
+    "min_lamp_sep_m": 19.99,
+    "mask_overlaps": 0,
+    "alpha_mask_mats": 3,
+    "has_tha7": true,
+    "mat_checks": {
+      "THA7_roughness": 0.34
+    }
+  },
+  "collision_boxes": [
+    {
+      "id": "mz26_house_nw1_bergblick",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1022.5,
+      "cz": -671.8,
+      "length": 10.0,
+      "width": 8.4,
+      "yawDeg": 0.0,
+      "baseY": 211.857,
+      "height": 9.76,
+      "aabb": [
+        1017.5,
+        1027.5,
+        -676.0,
+        -667.6
+      ],
+      "footprint_xz": [
+        [
+          1017.5,
+          -667.6
+        ],
+        [
+          1027.5,
+          -667.6
+        ],
+        [
+          1027.5,
+          -676.0
+        ],
+        [
+          1017.5,
+          -676.0
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_nw2_hanglage",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1039.9,
+      "cz": -671.7,
+      "length": 10.2,
+      "width": 8.2,
+      "yawDeg": 0.0,
+      "baseY": 211.845,
+      "height": 9.62,
+      "aabb": [
+        1034.8,
+        1045.0,
+        -675.8,
+        -667.6
+      ],
+      "footprint_xz": [
+        [
+          1034.8,
+          -667.6
+        ],
+        [
+          1045.0,
+          -667.6
+        ],
+        [
+          1045.0,
+          -675.8
+        ],
+        [
+          1034.8,
+          -675.8
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_nw3_kastanie",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1052.2,
+      "cz": -671.3,
+      "length": 10.0,
+      "width": 8.6,
+      "yawDeg": 0.0,
+      "baseY": 211.963,
+      "height": 9.328,
+      "aabb": [
+        1047.2,
+        1057.2,
+        -675.6,
+        -667.0
+      ],
+      "footprint_xz": [
+        [
+          1047.2,
+          -667.0
+        ],
+        [
+          1057.2,
+          -667.0
+        ],
+        [
+          1057.2,
+          -675.6
+        ],
+        [
+          1047.2,
+          -675.6
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_nw4_am_haeng",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1064.1,
+      "cz": -671.7,
+      "length": 9.4,
+      "width": 7.4,
+      "yawDeg": 0.0,
+      "baseY": 211.502,
+      "height": 9.57,
+      "aabb": [
+        1059.4,
+        1068.8,
+        -675.4,
+        -668.0
+      ],
+      "footprint_xz": [
+        [
+          1059.4,
+          -668.0
+        ],
+        [
+          1068.8,
+          -668.0
+        ],
+        [
+          1068.8,
+          -675.4
+        ],
+        [
+          1059.4,
+          -675.4
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_nw5_terrasse",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1043.5,
+      "cz": -657.25,
+      "length": 10.0,
+      "width": 6.5,
+      "yawDeg": 0.0,
+      "baseY": 207.337,
+      "height": 8.71,
+      "aabb": [
+        1038.5,
+        1048.5,
+        -660.5,
+        -654.0
+      ],
+      "footprint_xz": [
+        [
+          1038.5,
+          -654.0
+        ],
+        [
+          1048.5,
+          -654.0
+        ],
+        [
+          1048.5,
+          -660.5
+        ],
+        [
+          1038.5,
+          -660.5
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_nw6_gartenhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1055.55,
+      "cz": -657.25,
+      "length": 9.5,
+      "width": 5.5,
+      "yawDeg": 0.0,
+      "baseY": 207.058,
+      "height": 8.65,
+      "aabb": [
+        1050.8,
+        1060.3,
+        -660.0,
+        -654.5
+      ],
+      "footprint_xz": [
+        [
+          1050.8,
+          -654.5
+        ],
+        [
+          1060.3,
+          -654.5
+        ],
+        [
+          1060.3,
+          -660.0
+        ],
+        [
+          1050.8,
+          -660.0
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_sw_eckhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1025.0,
+      "cz": -605.0,
+      "length": 12.0,
+      "width": 10.0,
+      "yawDeg": 90.0,
+      "baseY": 205.458,
+      "height": 9.64,
+      "aabb": [
+        1020.0,
+        1030.0,
+        -611.0,
+        -599.0
+      ],
+      "footprint_xz": [
+        [
+          1020.0,
+          -599.0
+        ],
+        [
+          1030.0,
+          -599.0
+        ],
+        [
+          1030.0,
+          -611.0
+        ],
+        [
+          1020.0,
+          -611.0
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_s1_parkblick",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1078.4,
+      "cz": -613.0,
+      "length": 9.8,
+      "width": 8.0,
+      "yawDeg": 0.0,
+      "baseY": 204.734,
+      "height": 9.26,
+      "aabb": [
+        1073.5,
+        1083.3,
+        -617.0,
+        -609.0
+      ],
+      "footprint_xz": [
+        [
+          1073.5,
+          -609.0
+        ],
+        [
+          1083.3,
+          -609.0
+        ],
+        [
+          1083.3,
+          -617.0
+        ],
+        [
+          1073.5,
+          -617.0
+        ]
+      ]
+    },
+    {
+      "id": "mz26_house_s2_erlenblick",
+      "kind": "building",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1101.9,
+      "cz": -610.1,
+      "length": 8.2,
+      "width": 8.2,
+      "yawDeg": 0.0,
+      "baseY": 204.655,
+      "height": 9.16,
+      "aabb": [
+        1097.8,
+        1106.0,
+        -614.2,
+        -606.0
+      ],
+      "footprint_xz": [
+        [
+          1097.8,
+          -606.0
+        ],
+        [
+          1106.0,
+          -606.0
+        ],
+        [
+          1106.0,
+          -614.2
+        ],
+        [
+          1097.8,
+          -614.2
+        ]
+      ]
+    },
+    {
+      "id": "bz_mz26_altenbauna_njunc_nw_terrace_wall_00",
+      "kind": "wall",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1024.64,
+      "cz": -664.75,
+      "length": 12.67,
+      "width": 0.46,
+      "yawDeg": 0.0,
+      "baseY": 210.466,
+      "height": 2.04,
+      "aabb": [
+        1018.3,
+        1030.97,
+        -664.98,
+        -664.52
+      ]
+    },
+    {
+      "id": "bz_mz26_altenbauna_njunc_nw_terrace_wall_01",
+      "kind": "wall",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1037.31,
+      "cz": -664.75,
+      "length": 12.68,
+      "width": 0.46,
+      "yawDeg": 0.0,
+      "baseY": 210.389,
+      "height": 1.786,
+      "aabb": [
+        1030.97,
+        1043.65,
+        -664.98,
+        -664.52
+      ]
+    },
+    {
+      "id": "bz_mz26_altenbauna_njunc_nw_terrace_wall_02",
+      "kind": "wall",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1049.99,
+      "cz": -664.75,
+      "length": 12.67,
+      "width": 0.46,
+      "yawDeg": 0.0,
+      "baseY": 210.347,
+      "height": 1.824,
+      "aabb": [
+        1043.65,
+        1056.33,
+        -664.98,
+        -664.52
+      ]
+    },
+    {
+      "id": "bz_mz26_altenbauna_njunc_nw_terrace_wall_03",
+      "kind": "wall",
+      "landmark_id": "bz_mz26_altenbauna_njunc",
+      "cx": 1062.66,
+      "cz": -664.75,
+      "length": 12.67,
+      "width": 0.46,
+      "yawDeg": 0.0,
+      "baseY": 210.063,
+      "height": 1.672,
+      "aabb": [
+        1056.32,
+        1069.0,
+        -664.98,
+        -664.52
+      ]
+    }
+  ],
+  "masks": [
+    {
+      "minX": 1017.35,
+      "maxX": 1027.65,
+      "minZ": -676.15,
+      "maxZ": -667.45,
+      "label": "mz26_house_nw1_bergblick"
+    },
+    {
+      "minX": 1034.65,
+      "maxX": 1045.15,
+      "minZ": -675.95,
+      "maxZ": -667.45,
+      "label": "mz26_house_nw2_hanglage"
+    },
+    {
+      "minX": 1047.05,
+      "maxX": 1057.35,
+      "minZ": -675.75,
+      "maxZ": -666.85,
+      "label": "mz26_house_nw3_kastanie"
+    },
+    {
+      "minX": 1059.25,
+      "maxX": 1068.95,
+      "minZ": -675.55,
+      "maxZ": -667.85,
+      "label": "mz26_house_nw4_am_haeng"
+    },
+    {
+      "minX": 1038.35,
+      "maxX": 1048.65,
+      "minZ": -660.65,
+      "maxZ": -653.85,
+      "label": "mz26_house_nw5_terrasse"
+    },
+    {
+      "minX": 1050.65,
+      "maxX": 1060.45,
+      "minZ": -660.15,
+      "maxZ": -654.35,
+      "label": "mz26_house_nw6_gartenhaus"
+    },
+    {
+      "minX": 1019.85,
+      "maxX": 1030.15,
+      "minZ": -611.15,
+      "maxZ": -598.85,
+      "label": "mz26_house_sw_eckhaus"
+    },
+    {
+      "minX": 1073.35,
+      "maxX": 1083.45,
+      "minZ": -617.15,
+      "maxZ": -608.85,
+      "label": "mz26_house_s1_parkblick"
+    },
+    {
+      "minX": 1097.65,
+      "maxX": 1106.15,
+      "minZ": -614.35,
+      "maxZ": -605.85,
+      "label": "mz26_house_s2_erlenblick"
+    }
+  ],
+  "tree_instances": [
+    {
+      "id": "mz26_tree_01_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1033.8,
+      "z": -661.2,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1033.8,
+        -661.2
+      ],
+      "yawDeg": 25.0,
+      "scale": 0.8,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_02_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 1041.6,
+      "z": -666.2,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1041.6,
+        -666.2
+      ],
+      "yawDeg": 115.0,
+      "scale": 0.84,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_03_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1049.0,
+      "z": -662.0,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1049.0,
+        -662.0
+      ],
+      "yawDeg": 200.0,
+      "scale": 0.78,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_04_birch",
+      "glb": "tree_birch_lod1.glb",
+      "x": 1060.4,
+      "z": -661.8,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1060.4,
+        -661.8
+      ],
+      "yawDeg": 310.0,
+      "scale": 0.82,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_05_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1077.7,
+      "z": -663.3,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1077.7,
+        -663.3
+      ],
+      "yawDeg": 65.0,
+      "scale": 0.76,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_06_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 1089.3,
+      "z": -662.9,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1089.3,
+        -662.9
+      ],
+      "yawDeg": 160.0,
+      "scale": 0.85,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_07_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1093.4,
+      "z": -666.4,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1093.4,
+        -666.4
+      ],
+      "yawDeg": 240.0,
+      "scale": 0.78,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_08_birch",
+      "glb": "tree_birch_lod1.glb",
+      "x": 1114.9,
+      "z": -658.8,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1114.9,
+        -658.8
+      ],
+      "yawDeg": 15.0,
+      "scale": 0.8,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_09_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1122.2,
+      "z": -653.0,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1122.2,
+        -653.0
+      ],
+      "yawDeg": 95.0,
+      "scale": 0.78,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_10_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 1125.3,
+      "z": -636.9,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1125.3,
+        -636.9
+      ],
+      "yawDeg": 190.0,
+      "scale": 0.82,
+      "radius": 160.0
+    },
+    {
+      "id": "mz26_tree_11_linden",
+      "glb": "tree_linden_lod1.glb",
+      "x": 1048.1,
+      "z": -595.9,
+      "yOffset": -0.07,
+      "groundAnchor": [
+        1048.1,
+        -595.9
+      ],
+      "yawDeg": 280.0,
+      "scale": 0.76,
+      "radius": 160.0
+    }
+  ],
+  "lamp_positions": [
+    [
+      1128.75,
+      -669.72
+    ],
+    [
+      1131.31,
+      -599.29
+    ],
+    [
+      1090.85,
+      -605.65
+    ],
+    [
+      1032.0,
+      -606.2
+    ],
+    [
+      1030.4,
+      -645.4
+    ],
+    [
+      1061.78,
+      -647.85
+    ],
+    [
+      1120.65,
+      -620.31
+    ],
+    [
+      1111.21,
+      -660.13
+    ]
+  ],
+  "mz26_telemetry": {
+    "kerb_profiles": [
+      {
+        "name": "L2_R0",
+        "parent": "L2_R0",
+        "len_m": 5.9,
+        "pts": 12,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00235,
+        "max_curv_fine": 0.00672,
+        "max_step_1m": 0.016,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1469,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R2",
+        "parent": "L2_R2",
+        "len_m": 64.4,
+        "pts": 100,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.0027,
+        "max_curv_fine": 0.00496,
+        "max_step_1m": 0.0229,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1611,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R3",
+        "parent": "L2_R3",
+        "len_m": 107.2,
+        "pts": 160,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00491,
+        "max_curv_fine": 0.00613,
+        "max_step_1m": 0.0243,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1507,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R4",
+        "parent": "L2_R4",
+        "len_m": 44.3,
+        "pts": 66,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00241,
+        "max_curv_fine": 0.00258,
+        "max_step_1m": 0.0212,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R5",
+        "parent": "L2_R5",
+        "len_m": 13.4,
+        "pts": 20,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00335,
+        "max_curv_fine": 0.00388,
+        "max_step_1m": 0.0213,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R6",
+        "parent": "L2_R6",
+        "len_m": 6.1,
+        "pts": 12,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00123,
+        "max_curv_fine": 0.00195,
+        "max_step_1m": 0.0081,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R7",
+        "parent": "L2_R7",
+        "len_m": 16.2,
+        "pts": 28,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00363,
+        "max_curv_fine": 0.00537,
+        "max_step_1m": 0.0244,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R9",
+        "parent": "L2_R9",
+        "len_m": 27.5,
+        "pts": 41,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00414,
+        "max_curv_fine": 0.00901,
+        "max_step_1m": 0.0239,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R10",
+        "parent": "L2_R10",
+        "len_m": 58.8,
+        "pts": 90,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.0021,
+        "max_curv_fine": 0.00228,
+        "max_step_1m": 0.0238,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1543,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R11",
+        "parent": "L2_R11",
+        "len_m": 5.6,
+        "pts": 10,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00227,
+        "max_curv_fine": 0.00328,
+        "max_step_1m": 0.014,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R13",
+        "parent": "L2_R13",
+        "len_m": 17.6,
+        "pts": 28,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00274,
+        "max_curv_fine": 0.00282,
+        "max_step_1m": 0.0212,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.146,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R14_p0",
+        "parent": "L2_R14",
+        "len_m": 9.5,
+        "pts": 16,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00194,
+        "max_curv_fine": 0.00243,
+        "max_step_1m": 0.0154,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1239,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L2_R14_p1",
+        "parent": "L2_R14",
+        "len_m": 32.3,
+        "pts": 48,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00308,
+        "max_curv_fine": 0.00307,
+        "max_step_1m": 0.0282,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.155,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L3_R0",
+        "parent": "L3_R0",
+        "len_m": 38.3,
+        "pts": 63,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00298,
+        "max_curv_fine": 0.00339,
+        "max_step_1m": 0.0268,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1551,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L4_R0",
+        "parent": "L4_R0",
+        "len_m": 29.6,
+        "pts": 52,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00601,
+        "max_curv_fine": 0.00577,
+        "max_step_1m": 0.0275,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.155,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L6_R0_p0",
+        "parent": "L6_R0",
+        "len_m": 14.7,
+        "pts": 22,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00209,
+        "max_curv_fine": 0.00247,
+        "max_step_1m": 0.0147,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L6_R0_p1",
+        "parent": "L6_R0",
+        "len_m": 15.9,
+        "pts": 24,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00299,
+        "max_curv_fine": 0.00288,
+        "max_step_1m": 0.0226,
+        "min_gap_vs_fsb_kerb_m": 0.034,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.123,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L7_R0",
+        "parent": "L7_R0",
+        "len_m": 8.3,
+        "pts": 13,
+        "foot_w": 0.0,
+        "max_curv_1m": 0.00149,
+        "max_curv_fine": 0.00325,
+        "max_step_1m": 0.0066,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1528,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L7_R1",
+        "parent": "L7_R1",
+        "len_m": 32.1,
+        "pts": 52,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00263,
+        "max_curv_fine": 0.00239,
+        "max_step_1m": 0.025,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.155,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L7_R2",
+        "parent": "L7_R2",
+        "len_m": 8.3,
+        "pts": 13,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00154,
+        "max_curv_fine": 0.00334,
+        "max_step_1m": 0.0063,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1526,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L7_R4",
+        "parent": "L7_R4",
+        "len_m": 7.8,
+        "pts": 14,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00063,
+        "max_curv_fine": 0.00231,
+        "max_step_1m": 0.0007,
+        "min_gap_vs_fsb_kerb_m": 0.0256,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1516,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L7_R5",
+        "parent": "L7_R5",
+        "len_m": 10.0,
+        "pts": 16,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.0017,
+        "max_curv_fine": 0.00214,
+        "max_step_1m": 0.0077,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1524,
+        "push_off_asphalt_max_m": 0.0
+      },
+      {
+        "name": "L7_R6",
+        "parent": "L7_R6",
+        "len_m": 21.7,
+        "pts": 33,
+        "foot_w": 1.45,
+        "max_curv_1m": 0.00261,
+        "max_curv_fine": 0.0039,
+        "max_step_1m": 0.0093,
+        "min_gap_vs_fsb_kerb_m": 0.025,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "max_curb_h_m": 0.1514,
+        "push_off_asphalt_max_m": 0.0
+      }
+    ],
+    "houses": [
+      {
+        "name": "mz26_house_nw1_bergblick",
+        "rect": [
+          1017.5,
+          1027.5,
+          -676.0,
+          -667.6
+        ],
+        "plinth_h": 1.24,
+        "gmin": 211.857,
+        "plinth_top_y": 213.097,
+        "eave_y": 219.097,
+        "roof_h": 2.52,
+        "front_face": "S",
+        "door_xz": [
+          1022.5,
+          -667.58
+        ]
+      },
+      {
+        "name": "mz26_house_nw2_hanglage",
+        "rect": [
+          1034.8,
+          1045.0,
+          -675.8,
+          -667.6
+        ],
+        "plinth_h": 1.26,
+        "gmin": 211.845,
+        "plinth_top_y": 213.105,
+        "eave_y": 219.005,
+        "roof_h": 2.46,
+        "front_face": "S",
+        "door_xz": [
+          1039.9,
+          -667.58
+        ]
+      },
+      {
+        "name": "mz26_house_nw3_kastanie",
+        "rect": [
+          1047.2,
+          1057.2,
+          -675.6,
+          -667.0
+        ],
+        "plinth_h": 1.02,
+        "gmin": 211.963,
+        "plinth_top_y": 212.983,
+        "eave_y": 218.883,
+        "roof_h": 2.408,
+        "front_face": "S",
+        "door_xz": [
+          1052.2,
+          -666.98
+        ]
+      },
+      {
+        "name": "mz26_house_nw4_am_haeng",
+        "rect": [
+          1059.4,
+          1068.8,
+          -675.4,
+          -668.0
+        ],
+        "plinth_h": 1.45,
+        "gmin": 211.502,
+        "plinth_top_y": 212.952,
+        "eave_y": 218.852,
+        "roof_h": 2.22,
+        "front_face": "S",
+        "door_xz": [
+          1061.45,
+          -667.98
+        ]
+      },
+      {
+        "name": "mz26_house_nw5_terrasse",
+        "rect": [
+          1038.5,
+          1048.5,
+          -660.5,
+          -654.0
+        ],
+        "plinth_h": 0.96,
+        "gmin": 207.337,
+        "plinth_top_y": 208.297,
+        "eave_y": 214.097,
+        "roof_h": 1.95,
+        "front_face": "S",
+        "door_xz": [
+          1043.5,
+          -653.98
+        ]
+      },
+      {
+        "name": "mz26_house_nw6_gartenhaus",
+        "rect": [
+          1050.8,
+          1060.3,
+          -660.0,
+          -654.5
+        ],
+        "plinth_h": 1.2,
+        "gmin": 207.058,
+        "plinth_top_y": 208.258,
+        "eave_y": 214.058,
+        "roof_h": 1.65,
+        "front_face": "S",
+        "door_xz": [
+          1055.55,
+          -654.48
+        ]
+      },
+      {
+        "name": "mz26_house_sw_eckhaus",
+        "rect": [
+          1020.0,
+          1030.0,
+          -611.0,
+          -599.0
+        ],
+        "plinth_h": 0.8,
+        "gmin": 205.458,
+        "plinth_top_y": 206.258,
+        "eave_y": 212.298,
+        "roof_h": 2.8,
+        "front_face": "E",
+        "door_xz": [
+          1030.02,
+          -605.0
+        ]
+      },
+      {
+        "name": "mz26_house_s1_parkblick",
+        "rect": [
+          1073.5,
+          1083.3,
+          -617.0,
+          -609.0
+        ],
+        "plinth_h": 0.96,
+        "gmin": 204.734,
+        "plinth_top_y": 205.694,
+        "eave_y": 211.594,
+        "roof_h": 2.4,
+        "front_face": "S",
+        "door_xz": [
+          1077.7,
+          -608.98
+        ]
+      },
+      {
+        "name": "mz26_house_s2_erlenblick",
+        "rect": [
+          1097.8,
+          1106.0,
+          -614.2,
+          -606.0
+        ],
+        "plinth_h": 0.8,
+        "gmin": 204.655,
+        "plinth_top_y": 205.455,
+        "eave_y": 211.355,
+        "roof_h": 2.46,
+        "front_face": "S",
+        "door_xz": [
+          1101.9,
+          -605.98
+        ]
+      }
+    ],
+    "walkways": [
+      {
+        "name": "nw_plateau_walkway",
+        "pts": [
+          [
+            1018.4,
+            -665.75
+          ],
+          [
+            1019.05,
+            -665.75
+          ],
+          [
+            1019.69,
+            -665.75
+          ],
+          [
+            1020.34,
+            -665.75
+          ],
+          [
+            1020.98,
+            -665.75
+          ],
+          [
+            1021.63,
+            -665.75
+          ],
+          [
+            1022.28,
+            -665.75
+          ],
+          [
+            1022.92,
+            -665.75
+          ],
+          [
+            1023.57,
+            -665.75
+          ],
+          [
+            1024.22,
+            -665.75
+          ],
+          [
+            1024.86,
+            -665.75
+          ],
+          [
+            1025.51,
+            -665.75
+          ],
+          [
+            1026.15,
+            -665.75
+          ],
+          [
+            1026.8,
+            -665.75
+          ],
+          [
+            1027.45,
+            -665.75
+          ],
+          [
+            1028.09,
+            -665.75
+          ],
+          [
+            1028.74,
+            -665.75
+          ],
+          [
+            1029.38,
+            -665.75
+          ],
+          [
+            1030.03,
+            -665.75
+          ],
+          [
+            1030.68,
+            -665.75
+          ],
+          [
+            1031.32,
+            -665.75
+          ],
+          [
+            1031.97,
+            -665.75
+          ],
+          [
+            1032.62,
+            -665.75
+          ],
+          [
+            1033.26,
+            -665.75
+          ],
+          [
+            1033.91,
+            -665.75
+          ],
+          [
+            1034.55,
+            -665.75
+          ],
+          [
+            1035.2,
+            -665.75
+          ],
+          [
+            1035.85,
+            -665.75
+          ],
+          [
+            1036.49,
+            -665.75
+          ],
+          [
+            1037.14,
+            -665.75
+          ],
+          [
+            1037.78,
+            -665.75
+          ],
+          [
+            1038.43,
+            -665.75
+          ],
+          [
+            1039.08,
+            -665.75
+          ],
+          [
+            1039.72,
+            -665.75
+          ],
+          [
+            1040.37,
+            -665.75
+          ],
+          [
+            1041.02,
+            -665.75
+          ],
+          [
+            1041.66,
+            -665.75
+          ],
+          [
+            1042.31,
+            -665.75
+          ],
+          [
+            1042.95,
+            -665.75
+          ],
+          [
+            1043.6,
+            -665.75
+          ],
+          [
+            1044.25,
+            -665.75
+          ],
+          [
+            1044.89,
+            -665.75
+          ],
+          [
+            1045.54,
+            -665.75
+          ],
+          [
+            1046.18,
+            -665.75
+          ],
+          [
+            1046.83,
+            -665.75
+          ],
+          [
+            1047.48,
+            -665.75
+          ],
+          [
+            1048.12,
+            -665.75
+          ],
+          [
+            1048.77,
+            -665.75
+          ],
+          [
+            1049.42,
+            -665.75
+          ],
+          [
+            1050.06,
+            -665.75
+          ],
+          [
+            1050.71,
+            -665.75
+          ],
+          [
+            1051.35,
+            -665.75
+          ],
+          [
+            1052.0,
+            -665.75
+          ],
+          [
+            1052.65,
+            -665.75
+          ],
+          [
+            1053.29,
+            -665.75
+          ],
+          [
+            1053.94,
+            -665.75
+          ],
+          [
+            1054.58,
+            -665.75
+          ],
+          [
+            1055.23,
+            -665.75
+          ],
+          [
+            1055.88,
+            -665.75
+          ],
+          [
+            1056.52,
+            -665.75
+          ],
+          [
+            1057.17,
+            -665.75
+          ],
+          [
+            1057.82,
+            -665.75
+          ],
+          [
+            1058.46,
+            -665.75
+          ],
+          [
+            1059.11,
+            -665.75
+          ],
+          [
+            1059.75,
+            -665.75
+          ],
+          [
+            1060.4,
+            -665.75
+          ],
+          [
+            1061.05,
+            -665.75
+          ],
+          [
+            1061.69,
+            -665.75
+          ],
+          [
+            1062.34,
+            -665.75
+          ],
+          [
+            1062.98,
+            -665.75
+          ],
+          [
+            1063.63,
+            -665.75
+          ],
+          [
+            1064.28,
+            -665.75
+          ],
+          [
+            1064.92,
+            -665.75
+          ],
+          [
+            1065.57,
+            -665.75
+          ],
+          [
+            1066.22,
+            -665.75
+          ],
+          [
+            1066.86,
+            -665.75
+          ],
+          [
+            1067.51,
+            -665.75
+          ],
+          [
+            1068.15,
+            -665.75
+          ],
+          [
+            1068.8,
+            -665.75
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_nw1_bergblick_conn",
+        "pts": [
+          [
+            1022.5,
+            -666.34
+          ],
+          [
+            1022.5,
+            -666.05
+          ],
+          [
+            1022.5,
+            -665.75
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_nw2_hanglage_conn",
+        "pts": [
+          [
+            1039.9,
+            -666.34
+          ],
+          [
+            1039.9,
+            -666.05
+          ],
+          [
+            1039.9,
+            -665.75
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_nw4_am_haeng_conn",
+        "pts": [
+          [
+            1061.45,
+            -666.74
+          ],
+          [
+            1061.45,
+            -666.49
+          ],
+          [
+            1061.45,
+            -666.25
+          ],
+          [
+            1061.45,
+            -666.0
+          ],
+          [
+            1061.45,
+            -665.75
+          ]
+        ]
+      },
+      {
+        "name": "nw_stairs_east",
+        "stairs": true,
+        "steps": 14,
+        "drop": 2.39,
+        "pts": [
+          [
+            1031.2,
+            -666.2
+          ],
+          [
+            1031.2,
+            -657.0
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_nw5_terrasse_walkway",
+        "pts": [
+          [
+            1043.5,
+            -653.26
+          ],
+          [
+            1043.47,
+            -652.89
+          ],
+          [
+            1043.45,
+            -652.53
+          ],
+          [
+            1043.42,
+            -652.16
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_nw6_gartenhaus_walkway",
+        "pts": [
+          [
+            1055.55,
+            -653.76
+          ],
+          [
+            1055.42,
+            -653.31
+          ],
+          [
+            1055.3,
+            -652.87
+          ],
+          [
+            1055.17,
+            -652.42
+          ],
+          [
+            1055.04,
+            -651.98
+          ],
+          [
+            1054.92,
+            -651.53
+          ],
+          [
+            1054.79,
+            -651.08
+          ],
+          [
+            1054.66,
+            -650.64
+          ],
+          [
+            1054.54,
+            -650.19
+          ],
+          [
+            1054.41,
+            -649.75
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_sw_eckhaus_walkway",
+        "pts": [
+          [
+            1030.7,
+            -605.0
+          ],
+          [
+            1031.07,
+            -605.03
+          ],
+          [
+            1031.44,
+            -605.07
+          ],
+          [
+            1031.81,
+            -605.1
+          ],
+          [
+            1032.18,
+            -605.13
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_s1_parkblick_walkway",
+        "pts": [
+          [
+            1077.7,
+            -608.3
+          ],
+          [
+            1077.85,
+            -607.93
+          ],
+          [
+            1078.01,
+            -607.56
+          ],
+          [
+            1078.16,
+            -607.19
+          ],
+          [
+            1078.31,
+            -606.82
+          ],
+          [
+            1078.46,
+            -606.45
+          ],
+          [
+            1078.62,
+            -606.08
+          ],
+          [
+            1078.77,
+            -605.71
+          ],
+          [
+            1078.92,
+            -605.34
+          ],
+          [
+            1079.07,
+            -604.97
+          ],
+          [
+            1079.23,
+            -604.6
+          ],
+          [
+            1079.38,
+            -604.23
+          ],
+          [
+            1079.53,
+            -603.86
+          ]
+        ]
+      },
+      {
+        "name": "mz26_house_s2_erlenblick_walkway",
+        "pts": [
+          [
+            1101.9,
+            -605.3
+          ],
+          [
+            1102.29,
+            -605.33
+          ],
+          [
+            1102.68,
+            -605.35
+          ],
+          [
+            1103.06,
+            -605.38
+          ],
+          [
+            1103.45,
+            -605.41
+          ],
+          [
+            1103.84,
+            -605.44
+          ],
+          [
+            1104.23,
+            -605.46
+          ],
+          [
+            1104.61,
+            -605.49
+          ],
+          [
+            1105.0,
+            -605.52
+          ],
+          [
+            1105.39,
+            -605.54
+          ],
+          [
+            1105.78,
+            -605.57
+          ],
+          [
+            1106.16,
+            -605.6
+          ],
+          [
+            1106.55,
+            -605.63
+          ]
+        ]
+      }
+    ],
+    "retaining_walls": [
+      {
+        "name": "nw_terrace_wall",
+        "x": [
+          1018.3,
+          1069.0
+        ],
+        "z": -664.75,
+        "top_range": [
+          211.0,
+          212.65
+        ],
+        "bot_range": [
+          208.7,
+          210.89
+        ]
+      }
+    ],
+    "gullies": [
+      {
+        "name": "gully_L2_R2_0",
+        "pos": [
+          1124.63,
+          -670.62
+        ],
+        "run": "L2_R2"
+      },
+      {
+        "name": "gully_L2_R2_1",
+        "pos": [
+          1120.59,
+          -631.91
+        ],
+        "run": "L2_R2"
+      },
+      {
+        "name": "gully_L2_R3_0",
+        "pos": [
+          1143.63,
+          -614.53
+        ],
+        "run": "L2_R3"
+      },
+      {
+        "name": "gully_L2_R3_1",
+        "pos": [
+          1113.55,
+          -625.69
+        ],
+        "run": "L2_R3"
+      },
+      {
+        "name": "gully_L2_R3_2",
+        "pos": [
+          1112.91,
+          -622.0
+        ],
+        "run": "L2_R3"
+      },
+      {
+        "name": "gully_L2_R3_3",
+        "pos": [
+          1142.71,
+          -611.34
+        ],
+        "run": "L2_R3"
+      },
+      {
+        "name": "gully_L2_R4_0",
+        "pos": [
+          1141.92,
+          -603.69
+        ],
+        "run": "L2_R4"
+      },
+      {
+        "name": "gully_L2_R7_0",
+        "pos": [
+          1033.03,
+          -644.83
+        ],
+        "run": "L2_R7"
+      },
+      {
+        "name": "gully_L2_R9_0",
+        "pos": [
+          1035.68,
+          -647.34
+        ],
+        "run": "L2_R9"
+      },
+      {
+        "name": "gully_L2_R10_0",
+        "pos": [
+          1041.21,
+          -651.37
+        ],
+        "run": "L2_R10"
+      },
+      {
+        "name": "gully_L2_R10_1",
+        "pos": [
+          1086.23,
+          -640.94
+        ],
+        "run": "L2_R10"
+      },
+      {
+        "name": "gully_L2_R13_0",
+        "pos": [
+          1103.49,
+          -659.78
+        ],
+        "run": "L2_R13"
+      },
+      {
+        "name": "gully_L2_R14#L2_R14_p1_0",
+        "pos": [
+          1125.19,
+          -675.96
+        ],
+        "run": "L2_R14_p1"
+      },
+      {
+        "name": "gully_L3_R0_0",
+        "pos": [
+          1105.48,
+          -651.61
+        ],
+        "run": "L3_R0"
+      },
+      {
+        "name": "gully_L4_R0_0",
+        "pos": [
+          1106.86,
+          -634.61
+        ],
+        "run": "L4_R0"
+      },
+      {
+        "name": "gully_L7_R1_0",
+        "pos": [
+          1114.31,
+          -603.49
+        ],
+        "run": "L7_R1"
+      },
+      {
+        "name": "gully_L7_R6_0",
+        "pos": [
+          1083.46,
+          -604.11
+        ],
+        "run": "L7_R6"
+      }
+    ],
+    "ramps": [
+      {
+        "name": "ramp_j0_L2_R3",
+        "pos": [
+          1099.19,
+          -626.94
+        ],
+        "run": "L2_R3"
+      },
+      {
+        "name": "ramp_j1_L3_R0",
+        "pos": [
+          1099.94,
+          -637.63
+        ],
+        "run": "L3_R0"
+      },
+      {
+        "name": "ramp_j2_L2_R10",
+        "pos": [
+          1089.54,
+          -641.01
+        ],
+        "run": "L2_R10"
+      },
+      {
+        "name": "ramp_j3_L2_R2",
+        "pos": [
+          1123.95,
+          -627.31
+        ],
+        "run": "L2_R2"
+      },
+      {
+        "name": "ramp_j4_L3_R0",
+        "pos": [
+          1105.48,
+          -650.18
+        ],
+        "run": "L3_R0"
+      }
+    ],
+    "hedges": [
+      {
+        "name": "hedge_0",
+        "height": 1.25,
+        "width": 0.88,
+        "stations": 14
+      },
+      {
+        "name": "hedge_1",
+        "height": 1.18,
+        "width": 0.85,
+        "stations": 11
+      },
+      {
+        "name": "hedge_2",
+        "height": 1.3,
+        "width": 0.9,
+        "stations": 11
+      },
+      {
+        "name": "hedge_3",
+        "height": 1.05,
+        "width": 0.72,
+        "stations": 3
+      },
+      {
+        "name": "hedge_4",
+        "height": 1.05,
+        "width": 0.72,
+        "stations": 5
+      },
+      {
+        "name": "hedge_5",
+        "height": 1.18,
+        "width": 0.8,
+        "stations": 10
+      }
+    ],
+    "fences": [
+      {
+        "name": "fence_sw_south",
+        "style": "wood_vert",
+        "len_m": 9.5
+      },
+      {
+        "name": "fence_0",
+        "style": "wood_vert",
+        "len_m": 7.0
+      },
+      {
+        "name": "fence_1",
+        "style": "wood_vert",
+        "len_m": 6.8
+      },
+      {
+        "name": "fence_2",
+        "style": "wood_vert",
+        "len_m": 6.3
+      },
+      {
+        "name": "fence_3",
+        "style": "wood_vert",
+        "len_m": 4.9
+      },
+      {
+        "name": "fence_4",
+        "style": "wood_vert",
+        "len_m": 9.2
+      },
+      {
+        "name": "fence_5",
+        "style": "galv_rail",
+        "len_m": 10.0
+      },
+      {
+        "name": "fence_6",
+        "style": "wood_vert",
+        "len_m": 6.6
+      }
+    ]
+  }
+}
