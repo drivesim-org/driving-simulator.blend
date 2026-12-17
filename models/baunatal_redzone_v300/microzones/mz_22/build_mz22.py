@@ -237,14 +237,30 @@ def add_smooth_curb_and_footpath(
     # steps so road_hits == 0 while curb stays within 2.5-4.5 cm of asphalt edge.
     sgn_g = 1.0 if float(side) >= 0.0 else -1.0
     pts_fix = []
+    target_gap = 0.020
     for i, (px, pz) in enumerate(pts):
         i0 = max(0, i - 1); i1 = min(len(pts) - 1, i + 1)
         tx = pts[i1][0] - pts[i0][0]; tz = pts[i1][1] - pts[i0][1]
         tl = math.hypot(tx, tz) or 1.0
         nx, nz = (-tz / tl) * sgn_g, (tx / tl) * sgn_g
-        k = 0
-        while is_asphalt(scene.fsb, px, pz) and k < 12:
-            px += nx * 0.05; pz += nz * 0.05; k += 1
+        # Snap directly onto live GM_ASPHALT edge: walk to boundary then 2.0 cm outside
+        if is_asphalt(scene.fsb, px, pz):
+            k = 0
+            while is_asphalt(scene.fsb, px, pz) and k < 80:
+                px += nx * 0.03; pz += nz * 0.03; k += 1
+            px += nx * target_gap; pz += nz * target_gap
+        else:
+            d = 0.0
+            for k in range(1, 110):
+                d = k * 0.03
+                if is_asphalt(scene.fsb, px - nx * d, pz - nz * d):
+                    break
+            else:
+                d = -1.0
+            if d > 0.10:
+                px += nx * (d - target_gap); pz += nz * (d - target_gap)
+            elif 0.0 < d < target_gap - 0.006:
+                px += nx * (target_gap - d); pz += nz * (target_gap - d)
         pts_fix.append((px, pz))
     pts = pts_fix
     prof = rcs.smooth_curb_profile(scene.fsb, pts, curb_h=curb_h, sigma_m=5.5, max_curv=0.015)
@@ -1316,22 +1332,46 @@ def build_scene():
         ("chain50_d", [(1030.6, -226.4), (1032.1, -229.52), (1033.6, -232.62), (1035.1, -235.74), (1036.62, -238.84)], +1, 1.6),
         ("chain28_a", [(975.14, -238.12), (971.5, -225.02)], +1, 1.6),
         ("chain15", [(994.68, -228.38), (990.94, -229.38), (987.2, -230.38), (985.74, -230.76)], +1, 1.6),
+        # Foreground Birkenallee west service lane edges in view2 (z -258..-224):
+        # both road edges previously showed bare neon-green FSB verge slopes (mat 9).
+        # chain_wl_east runs south->north with road on the west (-x), so side=-1 puts
+        # the granite curb + paver footpath outward on the east.
+        ("chain_wl_east", [(1016.65, -258.0), (1017.40, -256.0), (1018.18, -254.0), (1018.95, -252.0),
+                           (1019.73, -250.0), (1020.50, -248.0), (1021.27, -246.0), (1021.75, -244.0),
+                           (1020.88, -242.0), (1020.00, -240.0), (1019.12, -238.0), (1018.25, -236.0),
+                           (1017.38, -234.0), (1016.50, -232.0), (1015.60, -230.0), (1014.73, -228.0),
+                           (1013.85, -226.0), (1013.43, -225.0)], -1, 2.15),
+        # chain_wl_west runs west->east around the side-street corner then north along
+        # the west edge with road on the east (+x), so side=+1 puts curb + footpath west.
+        ("chain_wl_west", [(995.60, -240.80), (996.10, -240.00), (999.48, -239.00), (1002.77, -238.00),
+                           (1006.15, -237.00), (1009.20, -236.00), (1010.25, -235.00), (1010.67, -234.00),
+                           (1010.70, -233.00), (1010.40, -232.00), (1009.98, -231.00), (1009.52, -230.00),
+                           (1009.10, -229.00), (1008.65, -228.00), (1008.23, -227.00), (1007.80, -226.00)], +1, 2.15),
     ]
     for nm, pts, side, fw in curb_specs:
         add_smooth_curb_and_footpath(
             scene, pts, side=side, foot_w=fw, curb_w=0.18, curb_h=0.12,
             paver="concrete_block_de", style="BordsteinGranitDE", name=nm,
         )
-    # Central street German curbed median island (replaces raw green divider strips)
-    median_pts = [
-        (1048.5, -275.0), (1046.3, -270.0), (1043.8, -265.0), (1041.2, -260.0),
-        (1039.0, -255.0), (1036.8, -250.0), (1034.5, -245.0), (1032.0, -240.0),
-        (1029.8, -235.0), (1027.2, -230.0), (1025.2, -225.0), (1023.0, -220.0),
-        (1020.8, -215.0), (1018.8, -210.0), (1016.5, -205.0), (1014.5, -200.0),
-        (1012.5, -195.0), (1010.5, -190.0), (1008.8, -185.0), (1006.8, -180.0),
-        (1004.8, -175.0), (1002.8, -170.0),
-    ]
-    scene.add_median(median_pts, width=1.55, curb_h=0.11, surface="block_warm_de", curb_style="BordsteinGranitDE")
+    # Central street German curbed median island (replaces raw green divider strips).
+    # Built from the exact measured FSB mat9/mat12 verge-island table (mz22_median_table.json):
+    # a smooth, straight-free axis covering every z station with a light-grey
+    # BordsteinGranitDE chamfered border overlapping the FSB verge by ~16 cm into the
+    # asphalt, and top elevation strictly above both the Z4 host median and the adjacent
+    # carriageway, so the dark-brown wavy Z4 median and all green FSB slivers are
+    # completely encapsulated (MAP-01, MAP-07, wavy median fix).
+    _med_tab_path = os.path.join(BASE_DIR, "mz22_median_table.json")
+    _med_st = json.load(open(_med_tab_path, "r", encoding="utf-8"))["stations"]
+    _med_pts = [(float(s["cx"]), float(s["z"])) for s in _med_st]
+    _med_y_top = np.array([float(s["y_top"]) for s in _med_st], dtype=np.float64)
+    _med_y_road = np.array([float(s["y_road"]) for s in _med_st], dtype=np.float64)
+    _med_w = np.array([float(s["width"]) for s in _med_st], dtype=np.float64)
+    scene.add_median(
+        _med_pts, width=float(np.median(_med_w)), curb_h=0.11,
+        surface="block_warm_de", curb_style="BordsteinGranitDE",
+        y_top_override=_med_y_top, y_road_override=_med_y_road,
+        width_override=_med_w, curb_w=0.19, bevel=0.035, skirt=0.30,
+    )
 
     # ------------------------------------------------------------------
     # B) Connected 1.4 m house entry walkways (paver + Tiefbord edging),

@@ -49,7 +49,7 @@ from mapkit.architecture import (
     _emit_face_box,
     _emit_face_entry_portal,
 )
-from mapkit.streets import _emit_oriented_curb_strip, _add_vertical_cap
+from mapkit.streets import _emit_oriented_curb_strip, _add_vertical_cap, snap_polyline_to_asphalt_edge
 
 
 def _emit_depth_quad(scene, fr, u_a, y_a, y_b, d_outer, d_inner, mat_name, facing_u_sign=1.0):
@@ -243,6 +243,23 @@ def add_smooth_curb_and_footpath(
     if n < 2:
         raise ValueError(f"Curb {name} requires at least 2 points")
 
+    # Snap dense kerb centerline stations directly onto the live GM_ASPHALT
+    # boundary (8 mm outside mat==0) so our single granite Hochbordstein
+    # encapsulates the native FSB kerb line with zero parallel second curb.
+    snapped, _ = snap_polyline_to_asphalt_edge(
+        scene.fsb, [(float(x), float(z)) for x, z in p_xz],
+        side=float(side), target_gap=0.008, search_max=2.0, smooth_sigma_m=2.2,
+    )
+    # Drop near-duplicate consecutive stations so arc-length spacing stays > 5 cm
+    dedup = [snapped[0]]
+    for q in snapped[1:]:
+        if math.hypot(q[0] - dedup[-1][0], q[1] - dedup[-1][1]) > 0.05:
+            dedup.append(q)
+    if len(dedup) < len(snapped) and math.hypot(snapped[-1][0] - dedup[-1][0], snapped[-1][1] - dedup[-1][1]) > 0.02:
+        dedup[-1] = snapped[-1]
+    p_xz = np.asarray(dedup, dtype=np.float64)
+    n = len(p_xz)
+
     normals = []
     for i in range(n):
         i0 = max(0, i - 1)
@@ -252,29 +269,41 @@ def add_smooth_curb_and_footpath(
         tl = math.hypot(tx, tz) or 1.0
         normals.append((-tz / tl, tx / tl, tx / tl, tz / tl))
 
+    sgn = 1.0 if float(side) >= 0.0 else -1.0
     s = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(p_xz[:, 0]), np.diff(p_xz[:, 1])))])
     raw_fsb = np.zeros(n)
     outer_min = np.zeros(n)
+    road_near = np.zeros(n)
     for i in range(n):
         wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
         nx, nz, tx, tz = normals[i]
+        nx_s, nz_s = nx * sgn, nz * sgn
         vals = []
-        for d in (-0.02, 0.0, 0.05, 0.10, 0.16):
+        for d in (0.0, 0.04, 0.09, 0.16):
             for st in (-0.15, 0.0, 0.15):
-                px = wx + nx * d + tx * st
-                pz = wz + nz * d + tz * st
+                px = wx + nx_s * d + tx * st
+                pz = wz + nz_s * d + tz * st
                 vals.append(float(scene.fsb.surface_y(px, pz, mode="max_ground")))
         raw_fsb[i] = max(vals)
+        try:
+            rx = wx - nx_s * 0.14
+            rz = wz - nz_s * 0.14
+            road_near[i] = float(scene.fsb.surface_y(rx, rz, mode="road"))
+        except Exception:
+            road_near[i] = raw_fsb[i]
         ov = []
         for st in (-0.30, 0.0, 0.30):
-            px = wx + nx * foot_w + tx * st
-            pz = wz + nz * foot_w + tz * st
+            px = wx + nx_s * foot_w + tx * st
+            pz = wz + nz_s * foot_w + tz * st
             ov.append(float(sample_ground_y(scene.fsb, px, pz)))
         outer_min[i] = min(ov)
 
+    # Strict clearance band above raw FSB sidewalk (zero Z-fighting, bounded <= cap).
     lo = raw_fsb + float(clear)
     hi = raw_fsb + float(cap)
-    y_top = _qp_bounded_profile(s, lo, hi, iters=60000)
+    lo_q = raw_fsb + float(clear) + 0.002
+    hi_q = raw_fsb + float(cap) - 0.002
+    y_top = _qp_bounded_profile(s, lo_q, hi_q, iters=60000)
     y_top = np.clip(y_top, lo, hi)
     max_curv_fine = float(np.max(np.abs(2.0 * np.diff(np.diff(y_top) / np.maximum(np.diff(s), 1e-4)) / (np.diff(s)[1:] + np.diff(s)[:-1])))) if n >= 3 else 0.0
     nbin = max(2, int(math.ceil(float(s[-1]) / 1.0)))
@@ -292,7 +321,7 @@ def add_smooth_curb_and_footpath(
         "max_curv": max_curv_fine,
         "max_curv_allowed": 0.015,
         "pts_xz": p_xz,
-        "y_road": raw_fsb,
+        "y_road": road_near,
         "y_top": y_top,
     })
     MZ18_TELEMETRY["kerb_profiles"].append({
@@ -320,7 +349,7 @@ def add_smooth_curb_and_footpath(
     in_bot = []
     for i in range(n):
         wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
-        yb = min(float(raw_fsb[i]) - 0.25, float(outer_min[i]) - 0.16)
+        yb = min(float(road_near[i]) - 0.30, float(y_top[i]) - 0.42)
         in_bot.append((wx, yb, wz))
     bev_top = [(float(p_xz[i, 0]) + n_side[i][0] * bev, float(y_top[i]),
                 float(p_xz[i, 1]) + n_side[i][1] * bev) for i in range(n)]
@@ -490,6 +519,175 @@ def add_flush_apron(scene, rect_xz, mat=COBBLE_MAT, grid_step=1.6, name="apron",
     })
     MZ18_TELEMETRY["walkways"].append({"name": name, "rect": [round(x0, 2), round(x1, 2), round(z0, 2), round(z1, 2)],
                                        "mat": mat, "max_above_fsb_m": round(max_above, 4)})
+
+
+def add_4bay_courtyard_driveway(scene, name="Drive4Bay_courtyard"):
+    """Full paved courtyard + driveway connecting all 4 garage bays of the eastern
+    courtyard row (adjacent erlenbach parcel) across the former grass verge and
+    sidewalk directly to the service-lane asphalt with a lowered granite curb-cut
+    (Absenkung, ~2.5 cm lip to road) and zero grass triangles or parallel curbs.
+
+    - Grid spans from garage-row front line x_left(z) to the exact live FSB
+      GM_ASPHALT edge xe(z) - 0.20 m; every vertex stays strictly off mat==0.
+    - Apron top = sample_ground_y + 0.036 (>= raised FSB verge/sidewalk slope,
+      so zero green FSB slope or bare terrain peeks through); where the apron
+      passes under neighbouring erlenbach pads it is tucked 4.5 cm below them
+      so seams are sealed without Z-fighting.
+    - Along xe(z) a 0.185 m granite curb stone (BordsteinGranitDE, metric UVs)
+      slopes from apron+0.035 down to road+0.025 with a buried -0.30 m outer
+      skirt, forming a smooth lowered Absenkung curb cut.
+    """
+    lift = 0.036
+    z_rows = list(np.arange(-571.40, -553.15, 0.60))
+    if abs(z_rows[-1] - (-553.2)) > 0.05:
+        z_rows.append(-553.2)
+    nx = 13
+    # Neighbouring erlenbach pad triangles (world XZ + Y planes) for tuck-under:
+    # CourtyardAsphaltDE (2 tris) + CourtyardPaversDE (3 tris).
+    erl_tris = [
+        ((857.25, 207.03, -566.83), (845.89, 207.09, -571.96), (843.91, 207.06, -567.59)),
+        ((857.25, 207.03, -566.83), (843.91, 207.06, -567.59), (855.27, 206.96, -562.46)),
+        ((863.00, 206.91, -558.51), (855.75, 206.96, -561.79), (853.66, 206.88, -557.15)),
+        ((863.00, 206.91, -558.51), (853.66, 206.88, -557.15), (860.91, 206.84, -553.87)),
+        ((837.30, 206.87, -556.55), (842.52, 207.03, -565.66), (838.14, 207.03, -568.17)),
+    ]
+
+    def erl_top(x, z):
+        best = None
+        for a, b, c in erl_tris:
+            x0, y0, z0 = a; x1, y1, z1 = b; x2, y2, z2 = c
+            den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+            if abs(den) < 1e-9:
+                continue
+            w0 = ((z1 - z2) * (x - x2) + (x2 - x1) * (z - z2)) / den
+            w1 = ((z2 - z0) * (x - x2) + (x0 - x2) * (z - z2)) / den
+            w2 = 1.0 - w0 - w1
+            if w0 >= -0.01 and w1 >= -0.01 and w2 >= -0.01:
+                y = w0 * y0 + w1 * y1 + w2 * y2
+                if best is None or y > best:
+                    best = y
+        return best
+
+    def x_left_of(z):
+        if z <= -567.30:
+            return 843.85 + 0.4508 * (-567.30 - z)
+        if z <= -562.23:
+            return 843.85 + 2.2169 * (z + 567.30) + 0.03
+        if z <= -557.36:
+            return 855.09 - 0.4517 * (z + 562.23) + 0.03
+        return 852.89 + 0.03
+
+    def xe_of(z):
+        # Scan east from x=848 for the first live GM_ASPHALT (mat==0) station
+        for k in range(0, 2800):
+            x = 848.0 + k * 0.01
+            if is_asphalt(scene.fsb, x, z):
+                return x
+        return None
+
+    # Compute row bounds (x_left, x_right_apron = xe - 0.20, x_road = xe)
+    rows = []
+    for z in z_rows:
+        xe = xe_of(float(z))
+        if xe is None:
+            continue
+        xl = x_left_of(float(z))
+        xr = xe - 0.20
+        if xr - xl < 0.4:
+            continue
+        rows.append((float(z), xl, xr, xe))
+    if len(rows) < 2:
+        return
+
+    grid = []  # [row][col] = (x, y, z)
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    max_above = 0.0
+    for (z, xl, xr, xe) in rows:
+        row_pts = []
+        for j in range(nx + 1):
+            t = j / float(nx)
+            x = xl + (xr - xl) * t
+            # keep strictly off live asphalt (safety)
+            if is_asphalt(scene.fsb, x, z):
+                x = min(x, xe - 0.25)
+            gy = float(sample_ground_y(scene.fsb, x, z))
+            y = gy + lift
+            ey = erl_top(x, z)
+            if ey is not None:
+                y = min(y, ey - 0.045)
+            row_pts.append((x, y, z, gy))
+            max_above = max(max_above, y - gy)
+        grid.append(row_pts)
+
+    # Emit apron quads
+    for r in range(len(grid) - 1):
+        for j in range(nx):
+            p00 = grid[r][j]; p10 = grid[r][j + 1]
+            p11 = grid[r + 1][j + 1]; p01 = grid[r + 1][j]
+            cx = 0.25 * (p00[0] + p10[0] + p11[0] + p01[0])
+            cz = 0.25 * (p00[2] + p10[2] + p11[2] + p01[2])
+            if is_asphalt(scene.fsb, cx, cz):
+                continue
+            w_pts = [(p[0], p[1], p[2]) for p in (p00, p10, p11, p01)]
+            lpts = [scene.to_local(*p) for p in w_pts]
+            uvs = [(p[0] * inv_uv, p[2] * inv_uv) for p in w_pts]
+            e1x, e1y = lpts[1][0] - lpts[0][0], lpts[1][1] - lpts[0][1]
+            e2x, e2y = lpts[3][0] - lpts[0][0], lpts[3][1] - lpts[0][1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                pl = (lpts[0], lpts[1], lpts[2], lpts[3]); uv = [uvs[0], uvs[1], uvs[2], uvs[3]]
+            else:
+                pl = (lpts[0], lpts[3], lpts[2], lpts[1]); uv = [uvs[0], uvs[3], uvs[2], uvs[1]]
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], PAVER_MAT, uvs=uv, smooth=True)
+
+    # Lowered granite curb-cut (Absenkung) strip hugging the exact lane edge xe(z).
+    # Outer (road-side) edge at xe(z) - 0.012 (strictly off mat==0), inner edge 0.185 m west.
+    cw = 0.185
+    c_road_t, c_in_t, c_in_b, c_road_b = [], [], [], []
+    n_cap_fwd = []
+    for (z, xl, xr, xe) in rows:
+        xr_e = xe - 0.012
+        xi = xe - cw
+        # apron level at the inner edge (reuse grid last column at xr≈xe-0.20)
+        last = grid[len(c_road_t)][nx]
+        y_ap = float(last[1])
+        ry = float(scene.fsb.surface_y(xr_e + 0.10, z, mode="road"))
+        y_outer = max(ry + 0.025, y_ap - 0.02)
+        y_inner = max(y_ap + 0.035, y_outer + 0.015)
+        c_in_t.append((xi, y_inner, z))
+        c_road_t.append((xr_e, y_outer, z))
+        c_in_b.append((xi, y_ap - 0.26, z))
+        c_road_b.append((xr_e, ry - 0.30, z))
+        n_cap_fwd.append((0.0, z))
+    # Top bevel face (granite ramp stone) - normal mostly up
+    _emit_oriented_curb_strip(scene, c_in_t, c_road_t, CURB_MAT, [(0.0, 0.0)] * len(c_in_t),
+                              uv_s=1.0, v_from_z=False)
+    # Inner vertical riser down into apron
+    _emit_oriented_curb_strip(scene, c_in_b, c_in_t, CURB_MAT, [(-1.0, 0.0)] * len(c_in_t),
+                              uv_s=1.0, v_from_z=True)
+    # Outer (road-facing) buried skirt down to road bed
+    _emit_oriented_curb_strip(scene, c_road_b, c_road_t, CURB_MAT, [(1.0, 0.0)] * len(c_in_t),
+                              uv_s=1.0, v_from_z=True)
+    # End caps (north/south ends)
+    _add_vertical_cap(scene, c_in_t[0], c_road_t[0], c_in_b[0], c_road_b[0],
+                      (0.0, -(rows[0][0] - rows[1][0])), CURB_MAT)
+    _add_vertical_cap(scene, c_in_t[-1], c_road_t[-1], c_in_b[-1], c_road_b[-1],
+                      (0.0, (rows[-1][0] - rows[-2][0])), CURB_MAT)
+
+    xs_all = [p[0] for row in grid for p in row] + [p[0] for p in c_in_t] + [p[0] for p in c_road_t]
+    zs_all = [p[2] for row in grid for p in row]
+    scene.parking_surfaces.append({
+        "uaabb": [min(xs_all) - 0.05, max(xs_all) + 0.05, min(zs_all) - 0.1, max(zs_all) + 0.1],
+        "max_above_fsb_m": round(max_above, 4),
+        "bays": 0,
+        "samples": [],
+        "ag_apron": True,
+    })
+    MZ18_TELEMETRY["walkways"].append({
+        "name": name,
+        "rect": [round(min(xs_all), 2), round(max(xs_all), 2), round(min(zs_all), 2), round(max(zs_all), 2)],
+        "mat": PAVER_MAT, "max_above_fsb_m": round(max_above, 4),
+    })
+    return grid
 
 
 def add_front_stoop(scene, x_edge, z_c, width=1.50, y_top=207.17, name="stoop"):
@@ -1083,47 +1281,11 @@ def build_scene():
     add_flush_apron(scene, (841.30, 842.70, -519.0, -515.6), mat=COBBLE_MAT, grid_step=1.0, name="WalkH3", lift=0.036)
     # G1 double-garage cobble driveway apron
     add_flush_apron(scene, (836.20, 847.80, -545.50, -542.90), mat=COBBLE_MAT, grid_step=1.4, name="DriveG1", lift=0.036)
-    # Paved concrete-paver driveway bridging the 4-bay courtyard garage row pad
-    # (adjacent erlenbach parcel, x~844..857, z~-572..-557) directly across the
-    # grass verge to the service lane asphalt edge (x~864.5..865.5) with a smooth
-    # lowered curb-cut (Absenkung) and fully covered FSB kerb slope.
-    add_flush_apron(scene, (852.80, 863.80, -567.30, -559.30), mat=PAVER_MAT, grid_step=1.1, name="Drive4Bay_bridge", lift=0.036)
-    # Smooth ramp/transition apron from bridge (x=863.80) right to exact lane
-    # asphalt edge, following road/kerb slope so no grass peeks between pad and road.
-    _4bay_edges = [
-        (-567.30, 865.58), (-566.80, 865.42), (-565.60, 865.26), (-564.00, 865.10),
-        (-562.40, 864.92), (-561.00, 864.78), (-560.00, 864.64), (-559.30, 864.58),
-    ]
-    for _k in range(len(_4bay_edges) - 1):
-        za, xea = _4bay_edges[_k]; zb, xeb = _4bay_edges[_k + 1]
-        # two cross columns (bridge edge x=863.80 and just short of asphalt edge)
-        for _sub in range(2):
-            fa = _sub / 2.0; fb = (_sub + 1) / 2.0
-            xa0 = 863.80 + (xea - 0.06 - 863.80) * fa
-            xa1 = 863.80 + (xea - 0.06 - 863.80) * fb
-            xb0 = 863.80 + (xeb - 0.06 - 863.80) * fa
-            xb1 = 863.80 + (xeb - 0.06 - 863.80) * fb
-            pts_t = [(xa0, za), (xa1, za), (xb1, zb), (xb0, zb)]
-            # do not let any vertex enter live asphalt
-            if any(is_asphalt(scene.fsb, px, pz) for px, pz in pts_t):
-                continue
-            yts = [float(sample_road_or_ground_y_safe(scene.fsb, px, pz)) + 0.036 for px, pz in pts_t]
-            lpts = [scene.to_local(px, yy, pz) for (px, pz), yy in zip(pts_t, yts)]
-            uvs = [(px / scene.mesh.uv_meters, pz / scene.mesh.uv_meters) for px, pz in pts_t]
-            e1 = (lpts[1][0] - lpts[0][0], lpts[1][1] - lpts[0][1])
-            e2 = (lpts[3][0] - lpts[0][0], lpts[3][1] - lpts[0][1])
-            if e1[0] * e2[1] - e1[1] * e2[0] >= 0.0:
-                pl = (lpts[0], lpts[1], lpts[2], lpts[3]); uv = [uvs[0], uvs[1], uvs[2], uvs[3]]
-            else:
-                pl = (lpts[0], lpts[3], lpts[2], lpts[1]); uv = [uvs[0], uvs[3], uvs[2], uvs[1]]
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], PAVER_MAT, uvs=uv, smooth=True)
-    # Low granite curb-cut border stones flanking the 4-bay driveway bridge (north/south)
-    for _bz in (-567.30, -559.30):
-        add_box_world(scene, 852.80, 863.80, float(sample_ground_y(scene.fsb, 858.3, _bz)) - 0.22,
-                      float(sample_ground_y(scene.fsb, 858.3, _bz)) + 0.052, _bz - 0.06, _bz + 0.06,
-                      side_mat="BordsteinGranitDE", top_mat="BordsteinGranitDE")
-    # Connecting concrete/paver apron from the innermost bay (x=852.80) to the
-    # erlenbach 4-bay pad edge (x=852.0 approx) and from G1 garage pad to G1 apron already present.
+    # Paved courtyard + driveway connecting all 4 garage bays of the eastern
+    # courtyard row across the former grass verge and sidewalk directly to the
+    # service-lane asphalt edge with a lowered granite curb-cut (Absenkung),
+    # zero grass triangles and zero parallel curbs.
+    add_4bay_courtyard_driveway(scene, name="Drive4Bay_courtyard")
     # H4 front cobble forecourt apron connected to house S face
     add_flush_apron(scene, (899.20, 911.20, -523.45, -520.90), mat=COBBLE_MAT, grid_step=1.3, name="ApronH4", lift=0.036)
 

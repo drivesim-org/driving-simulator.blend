@@ -49,7 +49,7 @@ from mapkit.terrain_math import (
     is_asphalt,
 )
 from mapkit.architecture import _face_pt, _emit_face_quad, _emit_face_box, _ensure_ccw_xz, _emit_face_entry_portal
-from mapkit.streets import _emit_oriented_curb_strip, _add_vertical_cap
+from mapkit.streets import _emit_oriented_curb_strip, _add_vertical_cap, snap_polyline_to_asphalt_edge
 
 TILES = [(401, 398)]
 ANCHOR_XZ = (777.5, -721.7)
@@ -111,6 +111,16 @@ def add_smooth_curb_and_footpath(
     else:
         p_xz = p0.copy()
     n = len(p_xz)
+    # Snap dense stations directly onto the live GM_ASPHALT kerb boundary
+    # (18 mm outside the exact mat==0 polygon edge) so our single granite
+    # Hochbordstein fully encapsulates the native FSB kerb line with zero
+    # parallel second curb and road_hits == 0.
+    snapped, _ = snap_polyline_to_asphalt_edge(
+        scene.fsb, [(float(x), float(z)) for x, z in p_xz],
+        side=float(side), target_gap=0.008, search_max=2.2, smooth_sigma_m=2.2,
+    )
+    p_xz = np.asarray(snapped, dtype=np.float64)
+    n = len(p_xz)
     seg = np.diff(p_xz, axis=0)
     s = np.concatenate([[0.0], np.cumsum(np.hypot(seg[:, 0], seg[:, 1]))])
     normals = []
@@ -121,27 +131,6 @@ def add_smooth_curb_and_footpath(
         normals.append((-tz / tl, tx / tl, tx / tl, tz / tl))
     sgn = 1.0 if float(side) >= 0.0 else -1.0
 
-    # Nudge any dense station that landed on live GM_ASPHALT outward by 0.10m steps
-    p_xz = p_xz.copy()
-    for i in range(n):
-        wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
-        if not is_asphalt(scene.fsb, wx, wz):
-            continue
-        nx, nz = normals[i][0] * sgn, normals[i][1] * sgn
-        for _ in range(12):
-            if not is_asphalt(scene.fsb, wx, wz):
-                break
-            wx += nx * 0.10; wz += nz * 0.10
-        p_xz[i, 0] = wx; p_xz[i, 1] = wz
-    seg = np.diff(p_xz, axis=0)
-    s = np.concatenate([[0.0], np.cumsum(np.hypot(seg[:, 0], seg[:, 1]))])
-    normals = []
-    for i in range(n):
-        i0 = max(0, i - 1); i1 = min(n - 1, i + 1)
-        tx = float(p_xz[i1, 0] - p_xz[i0, 0]); tz = float(p_xz[i1, 1] - p_xz[i0, 1])
-        tl = math.hypot(tx, tz) or 1.0
-        normals.append((-tz / tl, tx / tl, tx / tl, tz / tl))
-
     # Max FSB ground height across the full curb + footpath cross-section band
     raw_fsb = np.zeros(n)
     road_near = np.zeros(n)
@@ -149,7 +138,7 @@ def add_smooth_curb_and_footpath(
         nx, nz, tx, tz = normals[i]
         wy_here = float(scene.fsb.hgt_at(float(wx), float(wz)))
         vals = []
-        for d in (-0.05, 0.0, 0.08, 0.30, 0.65, 1.0, float(foot_w), float(foot_w) + 0.20):
+        for d in (0.0, 0.05, 0.12, 0.30, 0.65, 1.0, float(foot_w), float(foot_w) + 0.20):
             for stv in (-0.15, 0.0, 0.15):
                 px = float(wx) + nx * sgn * d + tx * stv
                 pz = float(wz) + nz * sgn * d + tz * stv
@@ -159,7 +148,10 @@ def add_smooth_curb_and_footpath(
                 vals.append(yy)
         raw_fsb[i] = max(vals)
         try:
-            road_near[i] = float(scene.fsb.surface_y(float(wx), float(wz), mode="road"))
+            # sample true road surface just inside the carriageway (12 cm on asphalt)
+            rx = float(wx) - nx * sgn * 0.12
+            rz = float(wz) - nz * sgn * 0.12
+            road_near[i] = float(scene.fsb.surface_y(rx, rz, mode="road"))
         except Exception:
             road_near[i] = raw_fsb[i]
 
@@ -907,8 +899,9 @@ def build_scene():
     # ------------------------------------------------------------------
     for cc in layout["curb_chains"]:
         pts = [tuple(p) for p in cc["pts_xz"]]
-        # Pre-verify every density station lies strictly outside live GM_ASPHALT;
-        # nudge any marginal boundary station 0.12m outward so road_hits == 0.
+        # Pre-verify every coarse station lies strictly outside live GM_ASPHALT;
+        # final exact snap to the mat==0 boundary happens inside
+        # add_smooth_curb_and_footpath so the granite curb encapsulates the native kerb.
         clean_pts = []
         for i, (px, pz) in enumerate(pts):
             i0 = max(0, i - 1); i1 = min(len(pts) - 1, i + 1)
@@ -919,7 +912,7 @@ def build_scene():
             for _ in range(12):
                 if not is_asphalt(scene.fsb, qx, qz):
                     break
-                qx += nx * 0.10; qz += nz * 0.10
+                qx += nx * 0.05; qz += nz * 0.05
             clean_pts.append((qx, qz))
         add_smooth_curb_and_footpath(
             scene, clean_pts, side=cc["side"], foot_w=cc.get("foot_w", 1.45),
@@ -1076,10 +1069,21 @@ def build_scene():
             continue
         tid = te["id"]
         assert tid.startswith("mz16_tree_"), f"Bad tree id prefix: {tid}"
-        scene.register_tree(tid, wx, wz, species=te["species"], scale=te["scale"],
-                            yaw_deg=te["yawDeg"], y_offset=te.get("yOffset", -0.06))
-        # Proper recessed soil/mulch Baumscheibe with flush granite edge around urban tree
-        scene.add_tree_pit_baumscheibe(wx, wz, size=1.50, edge_w=0.12, frame_mat="BordsteinGranitDE")
+        if tid == "mz16_tree_02_broadleaf":
+            # Neighbouring north_courtyards concrete pad (y top up to 212.504)
+            # covers this tree location; lift tree, granite Baumscheibe frame and
+            # dark soil bed above that pad so the pit is clearly visible (MAP-07).
+            scene.register_tree(tid, wx, wz, species=te["species"], scale=te["scale"],
+                                yaw_deg=te["yawDeg"], y_offset=0.47)
+            scene.add_tree_pit_baumscheibe(
+                wx, wz, size=1.50, edge_w=0.12, frame_mat="BordsteinGranitDE",
+                base_y=212.504, pad_lift=0.036, soil_lift=0.026, skirt_depth=0.45,
+            )
+        else:
+            scene.register_tree(tid, wx, wz, species=te["species"], scale=te["scale"],
+                                yaw_deg=te["yawDeg"], y_offset=te.get("yOffset", -0.06))
+            # Proper recessed soil/mulch Baumscheibe with flush granite edge around urban tree
+            scene.add_tree_pit_baumscheibe(wx, wz, size=1.50, edge_w=0.12, frame_mat="BordsteinGranitDE")
 
     return scene
 

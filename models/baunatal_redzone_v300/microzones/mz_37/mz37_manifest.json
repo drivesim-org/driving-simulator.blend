@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3708,
+    "size_mib": 1.9464,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -335,42 +335,6 @@
         [
           937.5,
           137.5
-        ]
-      ]
-    },
-    {
-      "id": "mz37_b09_central_garden",
-      "kind": "building",
-      "landmark_id": "bz_mz37_max_kolbe_detail",
-      "cx": 984.5,
-      "cz": 54.25,
-      "length": 20.0,
-      "width": 14.5,
-      "yawDeg": 0.0,
-      "baseY": 202.69,
-      "height": 12.75,
-      "aabb": [
-        974.5,
-        994.5,
-        47.0,
-        61.5
-      ],
-      "footprint_xz": [
-        [
-          974.5,
-          61.5
-        ],
-        [
-          994.5,
-          61.5
-        ],
-        [
-          994.5,
-          47.0
-        ],
-        [
-          974.5,
-          47.0
         ]
       ]
     },
@@ -887,26 +851,6 @@
         ]
       },
       {
-        "building": "mz37_b09_central_garden",
-        "detail": "garage_door",
-        "face": "N",
-        "u": 14.5
-      },
-      {
-        "building": "mz37_b09_central_garden",
-        "detail": "recessed_door",
-        "face": "N",
-        "u": 5.0
-      },
-      {
-        "building": "mz37_b09_central_garden",
-        "detail": "chimney",
-        "pos": [
-          984.5,
-          54.5
-        ]
-      },
-      {
         "building": "mz37_b10_west_south",
         "detail": "garage_door",
         "face": "N",
@@ -999,5 +943,43 @@
         "max_above_fsb_m": 0.022
       }
     ]
-  }
+  },
+  "ground_masks": [
+    {
+      "minX": 992.0,
+      "maxX": 1036.0,
+      "minZ": 26.0,
+      "maxZ": 66.0
+    },
+    {
+      "minX": 992.0,
+      "maxX": 1000.0,
+      "minZ": 66.0,
+      "maxZ": 72.0
+    },
+    {
+      "minX": 1000.0,
+      "maxX": 1042.0,
+      "minZ": 66.0,
+      "maxZ": 104.0
+    },
+    {
+      "minX": 1012.0,
+      "maxX": 1046.0,
+      "minZ": 104.0,
+      "maxZ": 122.0
+    },
+    {
+      "minX": 1020.0,
+      "maxX": 1046.0,
+      "minZ": 122.0,
+      "maxZ": 136.0
+    },
+    {
+      "minX": 1030.0,
+      "maxX": 1050.0,
+      "minZ": 136.0,
+      "maxZ": 142.0
+    }
+  ]
 }

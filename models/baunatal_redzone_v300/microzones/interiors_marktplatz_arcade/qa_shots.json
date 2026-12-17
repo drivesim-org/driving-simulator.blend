@@ -1,0 +1,44 @@
+{
+  "shots": [
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/qa/qa_01_tiefgarage_portal.jpg",
+      "pos": [927.0, 0.0, -45.6],
+      "eye_above_ground": 2.3,
+      "target": [898.0, 0.0, -46.6],
+      "target_above_ground": 1.9,
+      "fov": 64.0, "w": 1280, "h": 800, "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/qa/qa_02_tiefgarage_interior.jpg",
+      "pos": [902.6, 0.0, -45.9],
+      "eye_above_ground": 1.75,
+      "target": [884.5, 0.0, -49.1],
+      "target_above_ground": 1.55,
+      "fov": 70.0, "w": 1280, "h": 800, "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/qa/qa_03_arcade_walkway.jpg",
+      "pos": [865.2, 0.0, -114.7],
+      "eye_above_ground": 1.75,
+      "target": [864.0, 0.0, -100.8],
+      "target_above_ground": 1.95,
+      "fov": 68.0, "w": 1280, "h": 800, "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/qa/qa_04_shop_interiors_detail.jpg",
+      "pos": [865.1, 0.0, -106.6],
+      "eye_above_ground": 1.75,
+      "target": [860.0, 0.0, -106.6],
+      "target_above_ground": 1.95,
+      "fov": 64.0, "w": 1280, "h": 800, "hour": 14.5
+    },
+    {
+      "out": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/qa/qa_05_overview.jpg",
+      "pos": [881.0, 0.0, -36.0],
+      "eye_above_ground": 37.0,
+      "target": [886.0, 0.0, -86.0],
+      "target_above_ground": 3.0,
+      "fov": 62.0, "w": 1280, "h": 800, "hour": 14.5
+    }
+  ]
+}

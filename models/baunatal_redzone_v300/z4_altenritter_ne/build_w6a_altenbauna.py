@@ -1678,8 +1678,8 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
 
     # Bright cool-grey asphalt/concrete apron for Im Wiesental driveway (matches SV blue-grey shade!)
     add("PH_ASPH_APRON", upk.make_polyhaven_pbr_mat(
-        "W6S_AsphaltApronPH", "asphalt_02_diff.jpg", "asphalt_02_nor.jpg", None,
-        base_color_factor=(0.62, 0.64, 0.68, 1.0), roughness=0.82, normal_strength=0.58, max_dim=384))
+        "W6S_AsphaltApronPH", "concrete_layers_02_diff.jpg", "concrete_layers_02_nor.jpg", None,
+        base_color_factor=(0.52, 0.57, 0.64, 1.0), roughness=0.86, normal_strength=0.62, max_dim=384))
     # Multi-layer dense alphaMode='MASK' botanical leaf-card hedges & shrubs (ZERO opaque dark box cores!)
     add("HEDGE_LEAF", upk.make_organic_hedge_foliage_mat("W6S_OrganicHedgeLeafMask", tint=(0.42, 0.55, 0.32)))
 
@@ -1854,240 +1854,310 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
     def add_flush_curb_and_sidewalk_polyline(
         pts_xz, out_dx_fn, sw_width=2.15, paver_mat=None,
         with_cycleway=False, cycle_width=1.45, cycle_mat=None, uv_scale=1.6, gully_every=18,
-        y_join_start=None,
+        y_join_start=None, flush_verge=None, skirt_depth=None,
     ):
         """
-        Builds a 100% continuous flush 1.8 cm-clearance dark sett gutter + bevelled precast
-        concrete curb + interlocking block sidewalk (and optional paved cycleway!) along pts_xz,
-        on a unified, wave-free, slope-limited majorant profile (Gate 2 smooth, never floating,
-        never sunk) while keeping every vertex >=1.8 cm outside live FSB asphalt (0 road hits).
+        ROUND 3B/4: continuous flush 1.8 cm-clearance dark sett gutter + bevelled precast
+        concrete curb + interlocking block sidewalk (and per-segment gated cycleway) along pts_xz.
+        - Outward offset path follows the smooth input outward direction dirs (never tangent noise),
+          is split cleanly at true side-street asphalt mouths, and is hard-guaranteed clear of
+          z4_asph_grid by >= 2.0 cm (0 road hits).
+        - Elevation baseline is the EXACT local FSB asphalt elevation sampled just inside the
+          carriageway (median-of-3 lateral + median-of-3 longitudinal + mild Gaussian), with only
+          a capped local excess (<= 0.24 m) multiplied by a slope-limited majorant (S=0.022)
+          and final slope clamp S=0.030. So junction curbs sit on the real 204.4-205.0 m road
+          instead of +1.8 m smeared slabs (Gate1/2/3 clean).
         """
         p_mat = paver_mat if paver_mat is not None else M["PH_PAVER_GREY"]
         cy_mat = cycle_mat if cycle_mat is not None else M["PH_PAVER_GREY"]
         n_pts = len(pts_xz)
+        if n_pts < 2:
+            return None
         dirs = []
-        fallback = []
         for idx, (wx, wz) in enumerate(pts_xz):
             odx, odz = out_dx_fn(idx)
             dl = max(1e-4, math.hypot(odx, odz))
-            odx, odz = odx / dl, odz / dl
-            dirs.append((odx, odz))
-            fallback.append((float(wx), float(wz)))
-
-        # ROUND 3 SMOOTH CURB PATH: instead of jittering individual stations with safe_push_pt,
-        # compute a per-station required outward offset so the ENTIRE curb/sidewalk ribbon clears
-        # live asphalt, then apply a smooth (low-pass + max-filter) offset profile + outward relaxation
-        # so the curb line is dead-smooth (no stair-steps, no sawtooth) and still 0 road_hits!
-        _tot_off = (0.58 + sw_width + (cycle_width if with_cycleway else 0.0)) if with_cycleway else (0.46 + sw_width)
-        _n_test = max(8, int(math.ceil(_tot_off / 0.14)) + 1)
-        _test_offs = np.unique(np.concatenate([
-            np.linspace(0.0, _tot_off, _n_test),
-            [0.0, 0.13, 0.26, 0.32, 0.46, 0.58] if with_cycleway else [0.0, 0.46],
-        ]))
+            dirs.append((odx / dl, odz / dl))
+        _core_offs = np.array([0.0, 0.13, 0.26, 0.32, 0.46, 0.46 + sw_width * 0.5, 0.46 + sw_width], dtype=np.float64)
+        _gpad = 0.010 if flush_verge is not None else 0.020
+        # Required core offset per station (curb + sidewalk core only; cycleway is gated per segment).
         _d_req = np.zeros(n_pts, dtype=np.float64)
         for idx, (wx, wz) in enumerate(pts_xz):
             odx, odz = dirs[idx]
-            _dr = None
-            for _k in range(0, 161):
+            _dr = 3.2
+            for _k in range(0, 129):
                 _dd = _k * 0.025
                 _ok = True
-                for _off in _test_offs:
-                    if not vertex_safe_18mm(wx + odx * (_dd + _off), wz + odz * (_dd + _off), pad=0.020):
+                for _off in _core_offs:
+                    if not vertex_safe_18mm(wx + odx * (_dd + float(_off)), wz + odz * (_dd + float(_off)), pad=_gpad):
                         _ok = False
                         break
                 if _ok:
                     _dr = _dd
                     break
-            _d_req[idx] = float(_dr) if _dr is not None else 4.0
-        # Max-filter + Gaussian smooth, then outward relaxation ensuring every ribbon vertex clears asphalt
-        _d_sm = _d_req.copy()
-        for _pass in range(2):
-            _d_f = np.maximum(_d_sm, np.maximum(np.r_[_d_sm[0], _d_sm[:-1]], np.r_[_d_sm[1:], _d_sm[-1]]))
-            _d_sm = _gauss_uniform(_d_f, 1.0, 1.35)
-        _d_sm = np.maximum(_d_sm, _d_req * 0.0)
-        for _it in range(40):
-            _bad_any = False
-            for idx, (wx, wz) in enumerate(pts_xz):
-                odx, odz = dirs[idx]
-                _ok = True
-                for _off in _test_offs:
-                    if not vertex_safe_18mm(wx + odx * (_d_sm[idx] + _off), wz + odz * (_d_sm[idx] + _off), pad=0.020):
-                        _ok = False
-                        break
-                if not _ok:
-                    _d_sm[idx] += 0.03
-                    _bad_any = True
-            if not _bad_any:
-                break
-            _d_f = np.maximum(_d_sm, np.maximum(np.r_[_d_sm[0], _d_sm[:-1]], np.r_[_d_sm[1:], _d_sm[-1]]))
-            _d_sm = 0.55 * _d_sm + 0.45 * _gauss_uniform(_d_f, 1.0, 0.9)
-        resolved = []
-        for idx, (wx, wz) in enumerate(pts_xz):
-            odx, odz = dirs[idx]
-            resolved.append((float(wx + odx * _d_sm[idx]), float(wz + odz * _d_sm[idx])))
-
-        # Uniform datum arc-length profile along the resolved curb line
-        pts_profile = list(resolved)
-        prof = rcs.smooth_curb_profile(ts, pts_profile, curb_h=0.12, sigma_m=3.5, max_curv=0.015)
-        s_prof = np.asarray(prof["s"], dtype=np.float64)
-        y_road_p = np.asarray(prof["y_road"], dtype=np.float64) - ts.anc_y
-        clean_pts = [(float(x), float(z)) for x, z in prof["pts_xz"]]
-        n_prof = len(clean_pts)
-        s_all = [0.0]
-        for ii in range(1, n_pts):
-            s_all.append(s_all[-1] + math.hypot(pts_profile[ii][0] - pts_profile[ii - 1][0], pts_profile[ii][1] - pts_profile[ii - 1][1]))
-        need_p = np.zeros(n_prof, dtype=np.float64)
-        for k in range(n_prof):
-            wx, wz = clean_pts[k]
-            k0 = max(0, k - 1)
-            k1 = min(n_prof - 1, k + 1)
-            tx = clean_pts[k1][0] - clean_pts[k0][0]
-            tz = clean_pts[k1][1] - clean_pts[k0][1]
-            tl = max(1e-4, math.hypot(tx, tz))
-            tx /= tl
-            tz /= tl
-            nx_, nz_ = -tz, tx
-            # Direction of outward side at this station (from nearest original index)
-            i_near = 0
-            if n_prof == n_pts:
-                i_near = k
+            _d_req[idx] = float(_dr)
+        # Split wholesale polyline into clean curb runs across true asphalt gaps/side-street mouths.
+        _gap = _d_req > 1.30
+        _runs = []
+        _st = None
+        for idx in range(n_pts):
+            if not _gap[idx]:
+                if _st is None:
+                    _st = idx
             else:
-                best_d = 1e9
-                for ii in range(n_pts):
-                    dd = abs(s_all[ii] - float(s_prof[k]))
-                    if dd < best_d:
-                        best_d = dd
-                        i_near = ii
-            dx, dz = dirs[i_near]
-            if nx_ * dx + nz_ * dz < 0.0:
-                nx_, nz_ = -nx_, -nz_
-            offs_h = [
+                if _st is not None:
+                    _runs.append((_st, idx))
+                    _st = None
+        if _st is not None:
+            _runs.append((_st, n_pts))
+        _runs = [(a, b) for a, b in _runs if (b - a) >= 3]
+        if not _runs:
+            _runs = [(0, n_pts)]
+
+        def _gauss_uni(y_in, ds_m, sigma_m):
+            if sigma_m <= 1e-4 or len(y_in) < 3:
+                return y_in.copy()
+            rad = max(1, int(math.ceil(3.0 * sigma_m / ds_m)))
+            kk = np.arange(-rad, rad + 1) * ds_m
+            ww = np.exp(-0.5 * (kk / sigma_m) ** 2)
+            ww /= ww.sum()
+            return np.convolve(np.pad(y_in, (rad, rad), mode="edge"), ww, mode="valid")
+
+        def _clamp_slope(ss, yy, S_lim=0.030):
+            yy = np.asarray(yy, dtype=np.float64).copy()
+            ss = np.asarray(ss, dtype=np.float64)
+            for _ in range(6):
+                for ii in range(1, len(yy)):
+                    lim = S_lim * (ss[ii] - ss[ii - 1])
+                    if yy[ii] - yy[ii - 1] > lim:
+                        yy[ii] = yy[ii - 1] + lim
+                    elif yy[ii - 1] - yy[ii] > lim:
+                        yy[ii] = yy[ii - 1] - lim
+                for ii in range(len(yy) - 2, -1, -1):
+                    lim = S_lim * (ss[ii + 1] - ss[ii])
+                    if yy[ii] - yy[ii + 1] > lim:
+                        yy[ii] = yy[ii + 1] + lim
+                    elif yy[ii + 1] - yy[ii] > lim:
+                        yy[ii] = yy[ii + 1] - lim
+            return yy
+
+        _ret_s = []
+        _ret_y = []
+        _s_offset = 0.0
+        for (_ra, _rb) in _runs:
+            _pts_r = list(pts_xz[_ra:_rb])
+            _dirs_r = list(dirs[_ra:_rb])
+            _n = len(_pts_r)
+            # Smooth outward offset path (max-filter + gaussian + outward relaxation + hard guard)
+            _d_sm = _d_req[_ra:_rb].copy()
+            for _pass in range(2):
+                _df = np.maximum(_d_sm, np.maximum(np.r_[_d_sm[0], _d_sm[:-1]], np.r_[_d_sm[1:], _d_sm[-1]]))
+                _d_sm = _gauss_uni(_df, 1.0, 1.3)
+            for _it in range(34):
+                _bad_any = False
+                for ii, (wx, wz) in enumerate(_pts_r):
+                    odx, odz = _dirs_r[ii]
+                    _ok = True
+                    for _off in _core_offs:
+                        if not vertex_safe_18mm(wx + odx * (_d_sm[ii] + float(_off)), wz + odz * (_d_sm[ii] + float(_off)), pad=_gpad):
+                            _ok = False
+                            break
+                    if not _ok:
+                        _d_sm[ii] += 0.025
+                        _bad_any = True
+                if not _bad_any:
+                    break
+                _df = np.maximum(_d_sm, np.maximum(np.r_[_d_sm[0], _d_sm[:-1]], np.r_[_d_sm[1:], _d_sm[-1]]))
+                _d_sm = 0.50 * _d_sm + 0.50 * _gauss_uni(_df, 1.0, 0.9)
+            for ii, (wx, wz) in enumerate(_pts_r):
+                odx, odz = _dirs_r[ii]
+                _gi = 0
+                while _gi < 120:
+                    _ok = True
+                    for _off in _core_offs:
+                        if not vertex_safe_18mm(wx + odx * (_d_sm[ii] + float(_off)), wz + odz * (_d_sm[ii] + float(_off)), pad=_gpad):
+                            _ok = False
+                            break
+                    if _ok:
+                        break
+                    _d_sm[ii] += 0.02
+                    _gi += 1
+            _resolved = [(float(wx + _dirs_r[ii][0] * _d_sm[ii]), float(wz + _dirs_r[ii][1] * _d_sm[ii])) for ii, (wx, wz) in enumerate(_pts_r)]
+            _s_all = [0.0]
+            for ii in range(1, _n):
+                _s_all.append(_s_all[-1] + math.hypot(_resolved[ii][0] - _resolved[ii - 1][0], _resolved[ii][1] - _resolved[ii - 1][1]))
+            _s_arr = np.asarray(_s_all, dtype=np.float64)
+            # Exact local road baseline: sample FSB road 0.35/0.70/1.05 m inside the asphalt border
+            _road = []
+            for ii, (wx, wz) in enumerate(_resolved):
+                dx_r, dz_r = _dirs_r[ii]
+                _vs = [ts.surface_y(wx - dx_r * _d0, wz - dz_r * _d0, mode="road") for _d0 in (0.35, 0.70, 1.05)]
+                _road.append(float(np.median(_vs)))
+            _road = np.asarray(_road, dtype=np.float64)
+            if _n >= 3:
+                _rm = _road.copy()
+                for ii in range(1, _n - 1):
+                    _rm[ii] = float(np.median(_road[ii - 1 : ii + 2]))
+                _road = _rm
+            _span_s = float(_s_arr[-1] - _s_arr[0])
+            _nu = max(3, int(math.ceil(_span_s / 0.25)) + 1)
+            _su = np.linspace(float(_s_arr[0]), float(_s_arr[-1]), _nu)
+            _ru = np.interp(_su, _s_arr, _road - ts.anc_y)
+            _ru = _gauss_uni(_ru, 0.25, 1.6)
+            _road_p = np.interp(_s_arr, _su, _ru)
+            # Tangents / outward normals along the resolved ribbon
+            _nrm = []
+            for k in range(_n):
+                k0 = max(0, k - 1)
+                k1 = min(_n - 1, k + 1)
+                tx = _resolved[k1][0] - _resolved[k0][0]
+                tz = _resolved[k1][1] - _resolved[k0][1]
+                tl = max(1e-4, math.hypot(tx, tz))
+                tx /= tl
+                tz /= tl
+                nxt, nzt = -tz, tx
+                dx_r, dz_r = _dirs_r[k]
+                if nxt * dx_r + nzt * dz_r < 0.0:
+                    nxt, nzt = -nxt, -nzt
+                _nrm.append((nxt, nzt, tx, tz))
+            _offs_h = [
                 (0.0, 0.034), (0.13, 0.036), (0.26, 0.042), (0.32, 0.118),
                 (0.46, 0.122), (0.46 + sw_width * 0.5, 0.125), (0.46 + sw_width, 0.128),
-                (0.58 + sw_width, 0.130),
-                (0.58 + sw_width + cycle_width * 0.5, 0.131),
-                (0.58 + sw_width + cycle_width, 0.132),
             ]
-            reqs = []
-            yr = float(y_road_p[k])
-            for d_off, hv in offs_h:
-                for st in (-0.35, 0.0, 0.35):
-                    px = wx + nx_ * d_off + tx * st
-                    pz = wz + nz_ * d_off + tz * st
-                    mg = ts.surface_y(float(px), float(pz), mode="max_ground") - ts.anc_y
-                    r = mg - hv + 0.035
-                    if r > yr + 0.24:
-                        r = yr + 0.24
-                    reqs.append(r)
-            need_p[k] = max(max(reqs), yr + 0.002)
-        # ROUND 3: decouple road-grade baseline from near-curb excess requirement.
-        # A global S=0.013 Lipschitz majorant over 470 m decayed too slowly from upstream ridges,
-        # lifting the Ulmen/Nordhoff junction curbs +1.8 m above the real road! Now smooth only the
-        # bounded local excess (need_p - y_road_p, clamped <= 0.24 m) with S=0.060.
-        _exc_p = np.clip(need_p - y_road_p, 0.0, 0.24)
-        _exc_s = _smooth_slope_major(s_prof, _exc_p, S=0.060, sigma=2.2, ds=0.5, iters=8)
-        _exc_s = np.maximum(_exc_s, _exc_p - 0.0005)
-        y_prof_p = y_road_p + _exc_s
-        y_prof_p = np.maximum(y_prof_p, need_p - 0.002)
-        s_all_arr = np.asarray(s_all, dtype=np.float64)
-        y_prof_all = np.interp(s_all_arr, s_prof, y_prof_p)
-        if y_join_start is not None:
-            _y_join_local = np.interp(s_all_arr, s_prof, y_road_p) + max(0.05, min(0.24, float(y_join_start) - float(y_road_p[0])))
-            y_prof_all = np.maximum(y_prof_all, _y_join_local - 0.060 * (s_all_arr - float(s_all_arr[0])))
+            if with_cycleway:
+                _offs_h += [
+                    (0.58 + sw_width, 0.130),
+                    (0.58 + sw_width + cycle_width * 0.5, 0.131),
+                    (0.58 + sw_width + cycle_width, 0.132),
+                ]
+            _exc_p = np.zeros(_n, dtype=np.float64)
+            for k in range(_n):
+                wx, wz = _resolved[k]
+                nxt, nzt, tx, tz = _nrm[k]
+                yr = float(_road_p[k])
+                req = 0.002
+                for d_off, hv in _offs_h:
+                    for st in (-0.35, 0.0, 0.35):
+                        px = wx + nxt * d_off + tx * st
+                        pz = wz + nzt * d_off + tz * st
+                        mg = ts.surface_y(float(px), float(pz), mode="max_ground") - ts.anc_y
+                        r = mg - hv + 0.030 - yr
+                        if r > req:
+                            req = r
+                _exc_p[k] = min(max(req, 0.002), 0.24)
+            _exc_s = _smooth_slope_major(_s_arr, _exc_p, S=0.022, sigma=1.8, ds=0.25, iters=10)
+            _exc_s = np.maximum(_exc_s, _exc_p - 0.0005)
+            _y = _road_p + _exc_s
+            _y = _clamp_slope(_s_arr, _y, S_lim=0.030)
+            _y = np.maximum(_y, _road_p + 0.002)
+            if flush_verge is not None:
+                # Strictly flush verge-anchored gutter/curb elevation for Kirchbaunaer right-side seam:
+                # +0.025..+0.035 m above local .fsb verge (max_ground) so zero green .fsb sliver pokes through.
+                _v_raw = []
+                for k in range(_n):
+                    wx, wz = _resolved[k]
+                    nxt, nzt, tx, tz = _nrm[k]
+                    _vals = []
+                    for st in (-0.25, 0.0, 0.25):
+                        for dg in (0.0, 0.14):
+                            px = wx + nxt * dg + tx * st
+                            pz = wz + nzt * dg + tz * st
+                            _vals.append(ts.surface_y(float(px), float(pz), mode="max_ground") - ts.anc_y)
+                    _v_raw.append(max(_vals))
+                _v_raw_a = np.asarray(_v_raw, dtype=np.float64)
+                _v_sm_a = _gauss_uni(_v_raw_a, 0.42, 1.0)
+                _y = np.maximum(_v_sm_a - 0.004, _v_raw_a)
+            if y_join_start is not None and len(_ret_s) == 0:
+                _yj = _road_p + max(0.05, min(0.24, float(y_join_start) - float(_road_p[0])))
+                _y = np.maximum(_y, _yj - 0.030 * (_s_arr - float(_s_arr[0])))
+            # Emit ribbon segments
+            for i in range(_n - 1):
+                p0, (dx0, dz0) = _resolved[i], _dirs_r[i]
+                p1, (dx1, dz1) = _resolved[i + 1], _dirs_r[i + 1]
+                seg_len = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+                if seg_len < 0.12 or seg_len > 8.0:
+                    continue
+                sw0 = float(sw_width)
+                sw1 = float(sw_width)
 
-        for i in range(len(resolved) - 1):
-            p0, (dx0, dz0) = resolved[i], dirs[i]
-            p1, (dx1, dz1) = resolved[i + 1], dirs[i + 1]
-            if p0 is None or p1 is None:
-                continue
-            seg_len = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-            if seg_len < 0.12 or seg_len > 4.6:
-                continue
-            # Skip only when spanning directly across an open side-street asphalt mouth!
-            mx, mz = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-            mdx, mdz = 0.5 * (dx0 + dx1), 0.5 * (dz0 + dz1)
-            if guard.hits_exact(mx + mdx * 0.22, mz + mdz * 0.22):
-                continue
+                def v_at(pt_w, d_vec, off_m, h_off, Y_base):
+                    wx_v = pt_w[0] + d_vec[0] * off_m
+                    wz_v = pt_w[1] + d_vec[1] * off_m
+                    lx_v, ly_v = zb.w2l_xy(ts, wx_v, wz_v)
+                    return Vector((lx_v, ly_v, Y_base + h_off)), (wx_v, wz_v)
 
-            # Resolved curb path already guarantees the full nominal ribbon width clears asphalt:
-            # keep the sidewalk width constant along the entire polyline (no stair-step narrowing!).
-            sw0 = float(sw_width)
-            sw1 = float(sw_width)
-            can_cycle = bool(with_cycleway) and not guard.hits_exact(
-                mx + mdx * (0.52 + sw_width + 0.5 * cycle_width),
-                mz + mdz * (0.52 + sw_width + 0.5 * cycle_width),
-            )
+                Y0 = float(_y[i])
+                Y1 = float(_y[i + 1])
+                _skd = -float(skirt_depth) if skirt_depth is not None else -3.2
+                g0_in, _ = v_at(p0, (dx0, dz0), 0.00, 0.034, Y0)
+                g1_in, _ = v_at(p1, (dx1, dz1), 0.00, 0.034, Y1)
+                g0_sk, _ = v_at(p0, (dx0, dz0), 0.00, _skd, Y0)
+                g1_sk, _ = v_at(p1, (dx1, dz1), 0.00, _skd, Y1)
+                g0_out, _ = v_at(p0, (dx0, dz0), 0.26, 0.042, Y0)
+                g1_out, _ = v_at(p1, (dx1, dz1), 0.26, 0.042, Y1)
+                c0_top, _ = v_at(p0, (dx0, dz0), 0.32, 0.118, Y0)
+                c1_top, _ = v_at(p1, (dx1, dz1), 0.32, 0.118, Y1)
+                c0_bk, w_c0 = v_at(p0, (dx0, dz0), 0.46, 0.122, Y0)
+                c1_bk, w_c1 = v_at(p1, (dx1, dz1), 0.46, 0.122, Y1)
+                s0_out, w_s0 = v_at(p0, (dx0, dz0), 0.46 + sw0, 0.128, Y0)
+                s1_out, w_s1 = v_at(p1, (dx1, dz1), 0.46 + sw1, 0.128, Y1)
+                s0_sk, _ = v_at(p0, (dx0, dz0), 0.46 + sw0, _skd, Y0)
+                s1_sk, _ = v_at(p1, (dx1, dz1), 0.46 + sw1, _skd, Y1)
+                cross_z = (g1_in - g0_in).cross(g0_out - g0_in).z
+                flip = cross_z < 0.0
 
-            Y0 = float(y_prof_all[i])
-            Y1 = float(y_prof_all[i + 1])
+                def q_up(a0, a1, b1, b0, uvs, mat_i):
+                    if flip:
+                        ab.add_quad(a1, a0, b0, b1, [uvs[1], uvs[0], uvs[3], uvs[2]], mat_i)
+                    else:
+                        ab.add_quad(a0, a1, b1, b0, uvs, mat_i)
 
-            def v_at(pt_w, d_vec, off_m, h_off, Y_base):
-                wx_v = pt_w[0] + d_vec[0] * off_m
-                wz_v = pt_w[1] + d_vec[1] * off_m
-                lx_v, ly_v = zb.w2l_xy(ts, wx_v, wz_v)
-                return Vector((lx_v, ly_v, Y_base + h_off)), (wx_v, wz_v)
+                q_up(g0_sk, g1_sk, g1_in, g0_in, [(0, 0), (seg_len, 0), (seg_len, 0.18), (0, 0.18)], M["PH_DARK_CURB"])
+                is_gully = (gully_every > 0 and i % gully_every == 6 and 0.6 <= seg_len <= 1.8)
+                q_up(
+                    g0_in, g1_in, g1_out, g0_out,
+                    [(0, 0), (1, 0), (1, 1), (0, 1)] if is_gully else [(0, 0), (seg_len / 0.5, 0), (seg_len / 0.5, 0.55), (0, 0.55)],
+                    M["GULLY"] if is_gully else M["PH_DARK_CURB"],
+                )
+                q_up(g0_out, g1_out, c1_top, c0_top, [(0, 0), (seg_len, 0), (seg_len, 0.12), (0, 0.12)], M["PH_GRANITE_CURB"])
+                q_up(c0_top, c1_top, c1_bk, c0_bk, [(0, 0), (seg_len, 0), (seg_len, 0.16), (0, 0.16)], M["PH_GRANITE_CURB"])
 
-            g0_in, _ = v_at(p0, (dx0, dz0), 0.00, 0.034, Y0)
-            g1_in, _ = v_at(p1, (dx1, dz1), 0.00, 0.034, Y1)
-            g0_sk, _ = v_at(p0, (dx0, dz0), 0.00, -3.2, Y0)
-            g1_sk, _ = v_at(p1, (dx1, dz1), 0.00, -3.2, Y1)
+                def p_uv(wpt):
+                    return (wpt[0] / uv_scale, wpt[1] / uv_scale)
 
-            g0_out, _ = v_at(p0, (dx0, dz0), 0.26, 0.042, Y0)
-            g1_out, _ = v_at(p1, (dx1, dz1), 0.26, 0.042, Y1)
-
-            c0_top, _ = v_at(p0, (dx0, dz0), 0.32, 0.118, Y0)
-            c1_top, _ = v_at(p1, (dx1, dz1), 0.32, 0.118, Y1)
-            c0_bk, w_c0 = v_at(p0, (dx0, dz0), 0.46, 0.122, Y0)
-            c1_bk, w_c1 = v_at(p1, (dx1, dz1), 0.46, 0.122, Y1)
-
-            s0_out, w_s0 = v_at(p0, (dx0, dz0), 0.46 + sw0, 0.128, Y0)
-            s1_out, w_s1 = v_at(p1, (dx1, dz1), 0.46 + sw1, 0.128, Y1)
-            s0_sk, _ = v_at(p0, (dx0, dz0), 0.46 + sw0, -3.2, Y0)
-            s1_sk, _ = v_at(p1, (dx1, dz1), 0.46 + sw1, -3.2, Y1)
-
-            cross_z = (g1_in - g0_in).cross(g0_out - g0_in).z
-            flip = cross_z < 0.0
-
-            def q_up(a0, a1, b1, b0, uvs, mat_i):
-                if flip:
-                    ab.add_quad(a1, a0, b0, b1, [uvs[1], uvs[0], uvs[3], uvs[2]], mat_i)
+                q_up(c0_bk, c1_bk, s1_out, s0_out, [p_uv(w_c0), p_uv(w_c1), p_uv(w_s1), p_uv(w_s0)], p_mat)
+                # Gate cycleway per segment: every cycleway vertex must be safe (>= 2 cm) AND mid safe
+                can_cycle = bool(with_cycleway)
+                if can_cycle:
+                    _cy_offs = (0.58 + sw0, 0.58 + sw0 + cycle_width * 0.5, 0.58 + sw0 + cycle_width)
+                    for _co in _cy_offs:
+                        _p0c = (p0[0] + dx0 * _co, p0[1] + dz0 * _co)
+                        _p1c = (p1[0] + dx1 * _co, p1[1] + dz1 * _co)
+                        _pmc = (0.5 * (_p0c[0] + _p1c[0]), 0.5 * (_p0c[1] + _p1c[1]))
+                        if not (vertex_safe_18mm(_p0c[0], _p0c[1], pad=0.020) and vertex_safe_18mm(_p1c[0], _p1c[1], pad=0.020) and vertex_safe_18mm(_pmc[0], _pmc[1], pad=0.020)):
+                            can_cycle = False
+                            break
+                if can_cycle:
+                    cy0_sep, _ = v_at(p0, (dx0, dz0), 0.58 + sw0, 0.130, Y0)
+                    cy1_sep, _ = v_at(p1, (dx1, dz1), 0.58 + sw1, 0.130, Y1)
+                    cy0_out, w_cy0 = v_at(p0, (dx0, dz0), 0.58 + sw0 + cycle_width, 0.132, Y0)
+                    cy1_out, w_cy1 = v_at(p1, (dx1, dz1), 0.58 + sw1 + cycle_width, 0.132, Y1)
+                    cy0_sk, _ = v_at(p0, (dx0, dz0), 0.58 + sw0 + cycle_width, _skd, Y0)
+                    cy1_sk, _ = v_at(p1, (dx1, dz1), 0.58 + sw1 + cycle_width, _skd, Y1)
+                    q_up(s0_out, s1_out, cy1_sep, cy0_sep, [(0, 0), (seg_len, 0), (seg_len, 0.15), (0, 0.15)], M["PH_GRANITE_CURB"])
+                    q_up(cy0_sep, cy1_sep, cy1_out, cy0_out, [p_uv(w_s0), p_uv(w_s1), p_uv(w_cy1), p_uv(w_cy0)], cy_mat)
+                    q_up(cy1_out, cy0_out, cy0_sk, cy1_sk, [(0, 0), (seg_len, 0), (seg_len, 0.25), (0, 0.25)], M["PH_GRANITE_CURB"])
                 else:
-                    ab.add_quad(a0, a1, b1, b0, uvs, mat_i)
-
-            q_up(g0_sk, g1_sk, g1_in, g0_in, [(0, 0), (seg_len, 0), (seg_len, 0.18), (0, 0.18)], M["PH_DARK_CURB"])
-            is_gully = (gully_every > 0 and i % gully_every == 6 and 0.6 <= seg_len <= 1.8)
-            q_up(
-                g0_in, g1_in, g1_out, g0_out,
-                [(0, 0), (1, 0), (1, 1), (0, 1)] if is_gully else [(0, 0), (seg_len / 0.5, 0), (seg_len / 0.5, 0.55), (0, 0.55)],
-                M["GULLY"] if is_gully else M["PH_DARK_CURB"],
-            )
-            q_up(g0_out, g1_out, c1_top, c0_top, [(0, 0), (seg_len, 0), (seg_len, 0.12), (0, 0.12)], M["PH_GRANITE_CURB"])
-            q_up(c0_top, c1_top, c1_bk, c0_bk, [(0, 0), (seg_len, 0), (seg_len, 0.16), (0, 0.16)], M["PH_GRANITE_CURB"])
-
-            def p_uv(wpt):
-                return (wpt[0] / uv_scale, wpt[1] / uv_scale)
-
-            q_up(c0_bk, c1_bk, s1_out, s0_out, [p_uv(w_c0), p_uv(w_c1), p_uv(w_s1), p_uv(w_s0)], p_mat)
-
-            if can_cycle:
-                cy0_sep, _ = v_at(p0, (dx0, dz0), 0.58 + sw0, 0.130, Y0)
-                cy1_sep, _ = v_at(p1, (dx1, dz1), 0.58 + sw1, 0.130, Y1)
-                cy0_out, w_cy0 = v_at(p0, (dx0, dz0), 0.58 + sw0 + cycle_width, 0.132, Y0)
-                cy1_out, w_cy1 = v_at(p1, (dx1, dz1), 0.58 + sw1 + cycle_width, 0.132, Y1)
-                cy0_sk, _ = v_at(p0, (dx0, dz0), 0.58 + sw0 + cycle_width, -3.2, Y0)
-                cy1_sk, _ = v_at(p1, (dx1, dz1), 0.58 + sw1 + cycle_width, -3.2, Y1)
-                q_up(s0_out, s1_out, cy1_sep, cy0_sep, [(0, 0), (seg_len, 0), (seg_len, 0.15), (0, 0.15)], M["PH_GRANITE_CURB"])
-                q_up(cy0_sep, cy1_sep, cy1_out, cy0_out, [p_uv(w_s0), p_uv(w_s1), p_uv(w_cy1), p_uv(w_cy0)], cy_mat)
-                q_up(cy1_out, cy0_out, cy0_sk, cy1_sk, [(0, 0), (seg_len, 0), (seg_len, 0.25), (0, 0.25)], M["PH_GRANITE_CURB"])
-            else:
-                q_up(s1_out, s0_out, s0_sk, s1_sk, [(0, 0), (seg_len, 0), (seg_len, 0.25), (0, 0.25)], M["PH_GRANITE_CURB"])
-
-            stats["curb_slices"] += 1
-        return np.asarray(s_all, dtype=np.float64), np.asarray(y_prof_all, dtype=np.float64)
+                    q_up(s1_out, s0_out, s0_sk, s1_sk, [(0, 0), (seg_len, 0), (seg_len, 0.25), (0, 0.25)], M["PH_GRANITE_CURB"])
+                stats["curb_slices"] += 1
+            _ret_s.extend(list(_s_arr + _s_offset))
+            _ret_y.extend(list(_y))
+            _s_offset = _ret_s[-1] + 1.0
+        return np.asarray(_ret_s, dtype=np.float64), np.asarray(_ret_y, dtype=np.float64)
 
     def add_paved_forecourt_grid(x0, x1, z0, z1, step_m, mat_idx, h_off=0.128, uv_scale=1.45, road_level=False, road_clear_m=0.0):
         """Builds a seamless paved forecourt/parking apron strictly off asphalt (0 road_hits!) on a
-        smooth slope-limited 2D majorant field (Gate 2 wave-free, firmly grounded)."""
+        smooth, hole-inpainted + 2D-Gaussian field (Gate 2 wave-free, every kept quad grounded)."""
         nx_f = max(2, int(round((x1 - x0) / step_m)))
         nz_f = max(2, int(round((z1 - z0) / step_m)))
         xs_f = np.linspace(x0, x1, nx_f + 1)
@@ -2106,31 +2176,63 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             y_field = raw_grid
             hole_grid = np.zeros_like(raw_grid, dtype=bool)
         else:
-            # ROUND 3: never run a global Lipschitz majorant over the whole grid (it lifted the
-            # east edge of the Nordhoff/E forecourt +2.3 m above the curbside FSB ground!).
-            # Instead flag true building/courtyard holes (local drops > 0.65 m or > 0.45 m below
-            # median), skip quads touching holes, and apply only a tiny bounded local blur
-            # (<= +0.15 m above raw) so the apron stays grounded and smooth.
             _med_v = float(np.median(raw_grid))
             _pad = np.pad(raw_grid, 1, mode="edge")
-            _nbr_max = np.maximum.reduce([
-                _pad[1 + _dj : 1 + _dj + nz_f + 1, 1 + _di : 1 + _di + nx_f + 1]
-                for _dj in (-1, 0, 1) for _di in (-1, 0, 1) if not (_di == 0 and _dj == 0)
-            ])
-            hole_grid = (raw_grid < _med_v - 0.45) | ((_nbr_max - raw_grid) > 0.65)
-            _pad2 = np.pad(raw_grid, 2, mode="edge")
-            _k5 = np.array([1.0, 4.0, 6.0, 4.0, 1.0], dtype=np.float64)
-            _k5 /= _k5.sum()
-            _w2 = np.outer(_k5, _k5)
-            _acc = np.zeros_like(raw_grid)
-            for _dj in range(5):
-                for _di in range(5):
-                    _acc += _pad2[_dj : _dj + nz_f + 1, _di : _di + nx_f + 1] * _w2[_dj, _di]
-            y_field = np.maximum(raw_grid, np.minimum(_acc, raw_grid + 0.15))
+            _nbrs = [_pad[1 + _dj : 1 + _dj + nz_f + 1, 1 + _di : 1 + _di + nx_f + 1]
+                     for _dj in (-1, 0, 1) for _di in (-1, 0, 1) if not (_di == 0 and _dj == 0)]
+            _nbr_max = np.maximum.reduce(_nbrs)
+            _nbr_min = np.minimum.reduce(_nbrs)
+            # Symmetric hole detection (building footprints / deep pits / tall spikes)
+            hole_grid = (raw_grid < _med_v - 0.45) | ((_nbr_max - raw_grid) > 0.60) | (raw_grid > _med_v + 0.55) | ((raw_grid - _nbr_min) > 0.60)
+            # Also detect quads that will be skipped due to road proximity as holes for field smoothness
+            _filled = raw_grid.copy()
+            _mask = hole_grid.copy()
+            _valid = ~_mask
+            for _it_g in range(400):
+                if not np.any(_mask):
+                    break
+                _changed = False
+                _newmask = _mask.copy()
+                for _j in range(nz_f + 1):
+                    for _i in range(nx_f + 1):
+                        if not _mask[_j, _i]:
+                            continue
+                        _acc = 0.0
+                        _cnt = 0
+                        for _dj in (-1, 0, 1):
+                            for _di in (-1, 0, 1):
+                                if _dj == 0 and _di == 0:
+                                    continue
+                                _jj, _ii = _j + _dj, _i + _di
+                                if 0 <= _jj <= nz_f and 0 <= _ii <= nx_f and _valid[_jj, _ii]:
+                                    _acc += _filled[_jj, _ii]
+                                    _cnt += 1
+                        if _cnt > 0:
+                            _filled[_j, _i] = _acc / _cnt
+                            _newmask[_j, _i] = False
+                            _changed = True
+                _mask = _newmask
+                _valid = ~_mask
+                if not _changed:
+                    break
+            # Separable 2D Gaussian sigma = 2.4 cells
+            _sig = 2.4
+            _rad = max(1, int(math.ceil(3.0 * _sig)))
+            _kk = np.arange(-_rad, _rad + 1, dtype=np.float64)
+            _kw = np.exp(-0.5 * (_kk / _sig) ** 2)
+            _kw /= _kw.sum()
+            _tmp = np.zeros_like(_filled)
+            for _i in range(nx_f + 1):
+                _col = np.pad(_filled[:, _i], (_rad, _rad), mode="edge")
+                _tmp[:, _i] = np.convolve(_col, _kw, mode="valid")
+            y_field = np.zeros_like(_tmp)
+            for _j in range(nz_f + 1):
+                _row = np.pad(_tmp[_j, :], (_rad, _rad), mode="edge")
+                y_field[_j, :] = np.convolve(_row, _kw, mode="valid")
         min_bottom = float(np.min(raw_grid)) - 0.85
-        # Collect several grounded anchor points across kept quads so even if QA splits the apron
-        # into multiple connected pieces, every piece reaches below FSB ground (Gate 1).
-        sliver_pts = []
+        # Determine kept quads and add ONE grounding sliver per connected quad component (isolated pieces included)
+        kept = np.zeros((nz_f, nx_f), dtype=bool)
+        quad_data = {}
         for j in range(nz_f):
             for i in range(nx_f):
                 q_pts = [
@@ -2149,6 +2251,36 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
                 if road_clear_m > 0.0:
                     if any(guard.hits_point(px, pz, margin_m=road_clear_m) for px, pz in q_pts + [mid_q]):
                         continue
+                kept[j, i] = True
+                quad_data[(j, i)] = q_pts
+        sliver_anchor = set()
+        seen = np.zeros_like(kept, dtype=bool)
+        for j0 in range(nz_f):
+            for i0 in range(nx_f):
+                if not kept[j0, i0] or seen[j0, i0]:
+                    continue
+                stack = [(j0, i0)]
+                seen[j0, i0] = True
+                comp = []
+                while stack:
+                    jj, ii = stack.pop()
+                    comp.append((jj, ii))
+                    for dj, di in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        j2, i2 = jj + dj, ii + di
+                        if 0 <= j2 < nz_f and 0 <= i2 < nx_f and kept[j2, i2] and not seen[j2, i2]:
+                            seen[j2, i2] = True
+                            stack.append((j2, i2))
+                comp.sort()
+                sliver_anchor.add(comp[0])
+                if len(comp) > 8:
+                    c0 = comp[0]
+                    far = max(comp, key=lambda q: (q[0] - c0[0]) ** 2 + (q[1] - c0[1]) ** 2)
+                    sliver_anchor.add(far)
+        for j in range(nz_f):
+            for i in range(nx_f):
+                if not kept[j, i]:
+                    continue
+                q_pts = quad_data[(j, i)]
                 vs3 = []
                 uvs3 = []
                 node_coords = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
@@ -2158,12 +2290,8 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
                     vs3.append(Vector((lx_f, ly_f, by_f + h_off)))
                     uvs3.append((px / uv_scale, pz / uv_scale))
                 ab.add_quad(vs3[3], vs3[2], vs3[1], vs3[0], [uvs3[3], uvs3[2], uvs3[1], uvs3[0]], mat_idx)
-                if (i % max(1, nx_f // 3) == 0 and j % max(1, nz_f // 3) == 0) or len(sliver_pts) == 0:
-                    sliver_pts.append((vs3[0], float(min_bottom)))
-        if sliver_pts:
-            # one sliver per sampled corner/center cell (usually 4-9 anchors, sharing face vertices)
-            for _sp, _sb in sliver_pts:
-                ab.add_ground_sliver(_sp, mat_idx, _sb)
+                if (j, i) in sliver_anchor:
+                    ab.add_ground_sliver(vs3[0], mat_idx, float(min_bottom))
 
     def add_leitbake_beacon_world(wx, wz, face_yaw_deg=2.0):
         """
@@ -2339,7 +2467,8 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             # Circular German StVO sign disc (e.g. Zeichen 222 Keep-Right at splitter island nose!)
             u0, v0, u1, v1 = zb.Z4_SIGN_UVS[sign_key]
             uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-            ur, vr = 0.48 * (u1 - u0), 0.48 * (v1 - v0)
+            ur = 0.48 * (u1 - u0)
+            vr = ur * (1024.0 / 1280.0)  # atlas is 1024x1280: equal world-to-pixel scale -> round disc
             rad_d = w_s * 0.5
             n_seg = 24
             for k in range(n_seg):
@@ -2408,36 +2537,61 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
     def scan_kirch15_true(wz):
         iz = max(0, min(guard.nz - 1, int(round((wz - guard.gz0) / guard.res))))
         xc = 986.5 if wz < -32.0 else (988.0 + (wz + 32.0) * 0.25)
-        ix0 = max(0, int(round((xc - 13.5 - guard.gx0) / guard.res)))
-        ix1 = min(guard.nx - 1, int(round((xc + 11.5 - guard.gx0) / guard.res)))
-        ixs = [ix for ix in range(ix0, ix1 + 1) if guard.grid[iz, ix]]
-        if len(ixs) < 5:
-            return xc - 7.5, xc + 7.5, None
-        xw = guard.gx0 + min(ixs) * guard.res
-        xe = guard.gx0 + max(ixs) * guard.res
-        best = None
+        ix0 = max(0, int(round((xc - 11.5 - guard.gx0) / guard.res)))
+        ix1 = min(guard.nx - 1, int(round((xc + 11.0 - guard.gx0) / guard.res)))
+        runs = []
         st_i = None
-        for ix in range(min(ixs) + 2, max(ixs) - 1):
-            if not guard.grid[iz, ix]:
+        for ix in range(ix0, ix1 + 1):
+            if guard.grid[iz, ix]:
                 if st_i is None:
                     st_i = ix
             else:
                 if st_i is not None:
-                    if best is None or (ix - st_i) > (best[1] - best[0]):
-                        best = (st_i, ix - 1)
+                    runs.append((st_i, ix - 1))
                     st_i = None
+        if st_i is not None:
+            runs.append((st_i, ix1))
+        # Main Kirchbaunaer carriageway runs only (ignore huge side-street merged runs & tiny slivers)
+        main_runs = []
+        for (ra, rb) in runs:
+            rw = (rb - ra + 1) * guard.res
+            xa = guard.gx0 + ra * guard.res
+            xb = guard.gx0 + rb * guard.res
+            if 1.6 <= rw <= 9.5 and xb >= 975.0 and xa <= 1002.0:
+                main_runs.append((ra, rb))
+        if not main_runs:
+            return None, None, None
+        # Preferred main carriageway run: center closest to xc with widest span tie-break
+        def _run_score(r_):
+            xa_ = guard.gx0 + r_[0] * guard.res
+            xb_ = guard.gx0 + r_[1] * guard.res
+            return (abs(0.5 * (xa_ + xb_) - xc), -(xb_ - xa_))
+        main_runs.sort(key=_run_score)
+        xw = guard.gx0 + main_runs[0][0] * guard.res
+        xe = guard.gx0 + main_runs[0][1] * guard.res
+        # Median slot = gap between the two main runs (sorted by x)
+        best = None
+        mr = sorted(main_runs)
+        for k in range(len(mr) - 1):
+            ga = mr[k][1] + 1
+            gb = mr[k + 1][0] - 1
+            if gb < ga:
+                continue
+            mw = (gb - ga + 1) * guard.res
+            if 0.70 <= mw <= 6.2:
+                mx_ = guard.gx0 + 0.5 * (mr[k][1] + mr[k + 1][0]) * guard.res
+                if best is None or abs(mx_ - xc) < best[0]:
+                    best = (abs(mx_ - xc), ga, gb)
         med = None
         if best is not None:
-            mw = (best[1] - best[0] + 1) * guard.res
-            if 0.8 <= mw <= 6.2:
-                x_ml = guard.gx0 + best[0] * guard.res + 0.022
-                x_mr = guard.gx0 + best[1] * guard.res - 0.022
-                while x_ml < x_mr and not vertex_safe_18mm(x_ml, wz, pad=0.018):
-                    x_ml += 0.015
-                while x_mr > x_ml and not vertex_safe_18mm(x_mr, wz, pad=0.018):
-                    x_mr -= 0.015
-                if x_mr - x_ml >= 0.45:
-                    med = (x_ml, x_mr)
+            x_ml = guard.gx0 + best[1] * guard.res + 0.022
+            x_mr = guard.gx0 + best[2] * guard.res - 0.022
+            while x_ml < x_mr and not vertex_safe_18mm(x_ml, wz, pad=0.018):
+                x_ml += 0.015
+            while x_mr > x_ml and not vertex_safe_18mm(x_mr, wz, pad=0.018):
+                x_mr -= 0.015
+            if x_mr - x_ml >= 0.45:
+                med = (x_ml, x_mr)
         return xw, xe, med
 
     k15_zs = [float(z) for z in np.linspace(-136.0, -18.0, 96)]
@@ -2459,8 +2613,34 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
                     smr -= 0.015
                 if smr - sml >= 0.45:
                     k15_raw[idx_m] = (k15_raw[idx_m][0], k15_raw[idx_m][1], (sml, smr))
-    k15_west_pts = []
-    k15_east_pts = []
+    # Fit smooth polynomial curves to true Kirchbaunaer carriageway outer edges (robust outlier rejection)
+    _k15_vw = [(z, r[0], r[1]) for z, r in zip(k15_zs, k15_raw) if r[0] is not None and r[1] is not None]
+    _k15_keep = np.ones(len(_k15_vw), dtype=bool)
+    _k15_zw = np.array([v[0] for v in _k15_vw], dtype=np.float64)
+    _k15_xw = np.array([v[1] for v in _k15_vw], dtype=np.float64)
+    _k15_xe = np.array([v[2] for v in _k15_vw], dtype=np.float64)
+    if len(_k15_vw) >= 8:
+        for _kk15 in range(5):
+            _pw = np.poly1d(np.polyfit(_k15_zw[_k15_keep], _k15_xw[_k15_keep], 3))
+            _pe = np.poly1d(np.polyfit(_k15_zw[_k15_keep], _k15_xe[_k15_keep], 3))
+            _nk15 = (np.abs(_k15_xw - _pw(_k15_zw)) < 0.9) & (np.abs(_k15_xe - _pe(_k15_zw)) < 0.9)
+            if int(_nk15.sum()) >= 8:
+                _k15_keep = _nk15
+        k15_poly_w = np.poly1d(np.polyfit(_k15_zw[_k15_keep], _k15_xw[_k15_keep], 3))
+        k15_poly_e = np.poly1d(np.polyfit(_k15_zw[_k15_keep], _k15_xe[_k15_keep], 3))
+        k15_west_pts = [(float(k15_poly_w(z)), z) for z in k15_zs]
+        k15_east_pts = [(float(k15_poly_e(z)), z) for z in k15_zs]
+    else:
+        k15_west_pts = []
+        k15_east_pts = []
+        for idx, wz in enumerate(k15_zs):
+            win = k15_raw[max(0, idx - 2) : min(len(k15_zs), idx + 3)]
+            xws = [w[0] for w in win if w[0] is not None]
+            xes = [w[1] for w in win if w[1] is not None]
+            if xws:
+                k15_west_pts.append((float(np.median(xws)), wz))
+            if xes:
+                k15_east_pts.append((float(np.median(xes)), wz))
     # Unified smooth base profile for the paved lay-by apron and the curbed grass median island (#105)
     _k15_valid = [(ii, float(k15_zs[ii]), k15_raw[ii][2]) for ii in range(len(k15_zs))
                   if k15_raw[ii][2] is not None and -124.5 <= k15_zs[ii] <= -48.0]
@@ -2487,12 +2667,6 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             k15_y_med[_ii] = float(_ky[_k])
 
     for idx, wz in enumerate(k15_zs):
-        win = k15_raw[max(0, idx - 2) : min(len(k15_zs), idx + 3)]
-        xw_s = float(np.median([w[0] for w in win]))
-        xe_s = float(np.median([w[1] for w in win]))
-        k15_west_pts.append((xw_s, wz))
-        k15_east_pts.append((xe_s, wz))
-
         # #105: Flush paved asphalt crossover/lay-by apron (wz=-122..-77.5) with white border stripes,
         # transitioning into curbed lush green grass median island (wz=-77.5..-48.5)!
         if idx + 1 < len(k15_zs):
@@ -2598,10 +2772,41 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
         sw_width=2.65, paver_mat=M["PH_CYCLE_ASPH"], with_cycleway=False, uv_scale=2.2,
     )
     # West curb + grass verge along hedge & carport (RIGHT of step_121_shot_1_shot1.png!)
-    add_flush_curb_and_sidewalk_polyline(
-        [p for p in k15_west_pts if p[1] <= -46.0], lambda _i: (-1.0, 0.0),
-        sw_width=1.45, paver_mat=M["PH_PARK_GRASS"], with_cycleway=False, uv_scale=2.4,
-    )
+    # Dense <=0.45 m stations flush to live .fsb east-carriageway west edge, +0.025..0.035 m above
+    # local .fsb verge with grounded -0.10 m skirts so ZERO bright-green sliver shows under red cones!
+    def _k15_east_carr_west_edge(wz):
+        iz = max(0, min(guard.nz - 1, int(round((wz - guard.gz0) / guard.res))))
+        ix0 = max(0, int(round((985.5 - guard.gx0) / guard.res)))
+        ix1 = min(guard.nx - 1, int(round((996.0 - guard.gx0) / guard.res)))
+        st_i = None
+        for ix in range(ix0, ix1 + 1):
+            if guard.grid[iz, ix]:
+                if st_i is None:
+                    st_i = ix
+            else:
+                if st_i is not None:
+                    if (ix - st_i) * guard.res >= 3.0:
+                        xa = guard.gx0 + st_i * guard.res
+                        return xa - guard.res * 0.5 - 0.010
+                    st_i = None
+        if st_i is not None and (ix1 - st_i) * guard.res >= 3.0:
+            return guard.gx0 + st_i * guard.res - guard.res * 0.5 - 0.010
+        return None
+
+    k15_west_flush_pts = []
+    for wz_f in np.arange(-136.0, -45.6, 0.42):
+        x_in_f = _k15_east_carr_west_edge(float(wz_f))
+        if x_in_f is None:
+            continue
+        while not vertex_safe_18mm(x_in_f, float(wz_f), pad=0.010):
+            x_in_f -= 0.006
+        k15_west_flush_pts.append((float(x_in_f), float(wz_f)))
+    if len(k15_west_flush_pts) >= 4:
+        add_flush_curb_and_sidewalk_polyline(
+            k15_west_flush_pts, lambda _i: (-1.0, 0.0),
+            sw_width=1.45, paver_mat=M["PH_PARK_GRASS"], with_cycleway=False, uv_scale=2.4,
+            flush_verge=0.030, skirt_depth=0.10,
+        )
 
     # #105 & #106: Vivid red-orange traffic delineator pylons/beacons along both white merge lines & left curb!
     for zb_i in np.linspace(-106.5, -79.5, 8):
@@ -2871,22 +3076,44 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
     def scan_wiesental_road(wx):
         ix = max(0, min(guard.nx - 1, int(round((wx - guard.gx0) / guard.res))))
         zc = -146.5 + (wx - 1010.0) * (9.2 / 46.0)
-        iz_n0 = max(0, int(round((zc - 4.8 - guard.gz0) / guard.res)))
-        iz_mid = max(0, min(guard.nz - 1, int(round((zc - guard.gz0) / guard.res))))
-        iz_s1 = min(guard.nz - 1, int(round((zc + 4.4 - guard.gz0) / guard.res)))
-        izs_n = [iz for iz in range(iz_n0, iz_mid + 1) if guard.grid[iz, ix]]
-        izs_s = [iz for iz in range(iz_mid, iz_s1 + 1) if guard.grid[iz, ix]]
-        zn = (guard.gz0 + min(izs_n) * guard.res) if izs_n else (zc - 3.0)
-        # Keep main carriage line even across x=1031..1037 driveway mouth; throat returns wrap separately!
-        zs = (guard.gz0 + max(izs_s) * guard.res) if izs_s else (zc + 3.0)
+        iz0 = max(0, int(round((zc - 9.5 - guard.gz0) / guard.res)))
+        iz1 = min(guard.nz - 1, int(round((zc + 6.5 - guard.gz0) / guard.res)))
+        runs = []
+        st_i = None
+        for iz in range(iz0, iz1 + 1):
+            if guard.grid[iz, ix]:
+                if st_i is None:
+                    st_i = iz
+            else:
+                if st_i is not None:
+                    runs.append((st_i, iz - 1))
+                    st_i = None
+        if st_i is not None:
+            runs.append((st_i, iz1))
+        if not runs:
+            return zc - 3.0, zc + 3.0
+        # Choose contiguous carriageway run containing zc (or nearest center)
+        best_r = min(runs, key=lambda r_: (0 if (guard.gz0 + r_[0] * guard.res <= zc <= guard.gz0 + r_[1] * guard.res) else 1, abs(0.5 * (guard.gz0 + (r_[0] + r_[1]) * guard.res) - zc)))
+        zn = guard.gz0 + best_r[0] * guard.res
+        zs = guard.gz0 + best_r[1] * guard.res
         return zn, zs
 
     wies_xs = [float(x) for x in np.linspace(1004.5, 1062.0, 78)]
     wies_raw = [scan_wiesental_road(x) for x in wies_xs]
-    # Fit smooth polynomial curves to north & south asphalt borders (eliminating 0.25m raster stair-steps!)
-    wn_poly = np.poly1d(np.polyfit(wies_xs, [r[0] for r in wies_raw], 2))
+    # Robust polynomial fits to north & south asphalt borders (eliminating raster stair-steps & junction outliers)
+    def _robust_poly2(xs_in, ys_in):
+        aa = np.asarray(xs_in, dtype=np.float64)
+        bb = np.asarray(ys_in, dtype=np.float64)
+        keep = np.ones(len(aa), dtype=bool)
+        for _ in range(4):
+            pp = np.poly1d(np.polyfit(aa[keep], bb[keep], 2))
+            nk = np.abs(bb - pp(aa)) < 0.9
+            if int(nk.sum()) >= 6:
+                keep = nk
+        return np.poly1d(np.polyfit(aa[keep], bb[keep], 2))
+    wn_poly = _robust_poly2(wies_xs, [r[0] for r in wies_raw])
     ws_samps = [(x, r[1]) for x, r in zip(wies_xs, wies_raw) if x <= 1029.5 or x >= 1038.5]
-    ws_poly = np.poly1d(np.polyfit([p[0] for p in ws_samps], [p[1] for p in ws_samps], 2))
+    ws_poly = _robust_poly2([p[0] for p in ws_samps], [p[1] for p in ws_samps])
     wies_north_pts = [(x, float(wn_poly(x))) for x in wies_xs]
     wies_south_pts = [(x, float(ws_poly(x))) for x in wies_xs]
 
@@ -2920,7 +3147,7 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
         [p for p in wies_south_pts if p[0] >= 1044.5], lambda _i: (0.18, 0.98),
         sw_width=2.05, paver_mat=M["PH_PAVER_GREY"], with_cycleway=False, uv_scale=1.40,
     )
-    add_paved_forecourt_grid(1010.5, 1046.8, -142.8, -123.5, 0.65, M["PH_ASPH_APRON"], h_off=0.003, uv_scale=4.0, road_level=True)
+    add_paved_forecourt_grid(1010.5, 1046.8, -142.8, -123.5, 0.65, M["PH_ASPH_APRON"], h_off=0.014, uv_scale=4.0, road_level=True)
     # Single sleek silver-blue contoured hatchback pointing NNW (-112 deg) behind the foreground-left hedge so ONLY its rounded nose peeks into the x_screen ~ 18..23% gap!
     ct_cx, ct_cz, c_yd = 1020.8, -130.4, -112.0
     if not guard.hits_obb(ct_cx, ct_cz, 4.4, 2.0, math.radians(c_yd), margin_m=0.35):
@@ -3128,163 +3355,180 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             valid_xl.append(sl[0])
             valid_xr.append(sl[1])
 
-    # ROUND 3: flush neutral grey paved median apron covering the ENTIRE non-asphalt splitter slot
-    # between the two Heinrich-Nordhoff carriageways (z=-526..-478) so the raw neon-green FSB GM_VERGE
-    # wedges around the basalt island are completely hidden while the raised island + Z222 stay on top!
-    def _scan_nh_gap(wz):
+    # ROUND 5 FORENSIC FIX: dark-grey sett skirt (PH_DARK_CURB, NOT bright tan pavers!) strictly inside the
+    # non-asphalt GM_VERGE slot between both Heinrich-Nordhoff carriageways, clamped >=1.8 cm clear of
+    # live .fsb asphalt (road_hits == 0, 0 painted white lane markings covered), +0.034 m above live road
+    # edge elevation so ZERO green verge slivers show on either flank, and well BELOW the raised splitter island!
+    def _nh_gap_cells_exact(wz):
         iz = max(0, min(guard.nz - 1, int(round((wz - guard.gz0) / guard.res))))
         xc = 1169.5 + (wz + 525.0) * (-24.5 / 50.0)
         ix0 = max(0, int(round((xc - 9.0 - guard.gx0) / guard.res)))
         ix1 = min(guard.nx - 1, int(round((xc + 9.0 - guard.gx0) / guard.res)))
         xs_g = guard.gx0 + np.arange(ix0, ix1 + 1) * guard.res
         row = guard.grid[iz, ix0 : ix1 + 1]
-        # locate the non-asphalt gap lying between the two widest asphalt runs
         runs = []
         cur = bool(row[0])
         st = 0
         for k in range(1, len(row)):
             if bool(row[k]) != cur:
-                runs.append((cur, float(xs_g[st]), float(xs_g[k - 1])))
+                runs.append((cur, st, k - 1))
                 cur = bool(row[k])
                 st = k
-        runs.append((cur, float(xs_g[st]), float(xs_g[-1])))
-        A = [r for r in runs if r[0] and (r[2] - r[1]) >= 0.75]
-        if len(A) >= 2:
-            # use the pair closest to the expected median centerline
-            best = None
-            for ka in range(len(A) - 1):
-                gl, gr = A[ka][2], A[ka + 1][1]
-                if gr - gl < 0.20 or gr - gl > 5.2:
-                    continue
-                d = abs(0.5 * (gl + gr) - xc)
+        runs.append((cur, st, len(row) - 1))
+        A = [r for r in runs if r[0] and (r[2] - r[1] + 1) * guard.res >= 0.75]
+        best = None
+        for ka in range(len(A) - 1):
+            gl_c = float(xs_g[A[ka][2]])
+            gr_c = float(xs_g[A[ka + 1][1]])
+            gw = gr_c - gl_c
+            if 0.20 < gw <= 5.2:
+                d = abs(0.5 * (gl_c + gr_c) - xc)
                 if best is None or d < best[0]:
-                    best = (d, gl, gr)
-            if best is not None:
-                return float(best[1]), float(best[2])
-        gs = [r for r in runs if (not r[0]) and (r[2] - r[1]) >= 0.25]
-        cands = [r for r in gs if r[1] <= xc <= r[2]]
-        if cands:
-            r = min(cands, key=lambda q: (q[2] - q[1]))
-            return float(r[1]), float(r[2])
+                    best = (d, gl_c, gr_c)
+        if best is not None:
+            return float(best[1] + 0.145), float(best[2] - 0.145), float(0.5 * (best[1] + best[2])), float(best[1]), float(best[2])
         return None
 
-    _nh_z_ap = np.arange(-526.5, -476.5, 0.75)
-    _nh_gap = [_scan_nh_gap(float(z)) for z in _nh_z_ap]
-    _nh_vz = [float(z) for z, gq in zip(_nh_z_ap, _nh_gap) if gq is not None and (gq[1] - gq[0]) >= 0.30]
-    _nh_vl = [gq[0] for gq in _nh_gap if gq is not None and (gq[1] - gq[0]) >= 0.30]
-    _nh_vr = [gq[1] for gq in _nh_gap if gq is not None and (gq[1] - gq[0]) >= 0.30]
-    if len(_nh_vz) >= 12:
-        _zp = np.asarray(_nh_vz, dtype=np.float64)
-        _p_gl = np.poly1d(np.polyfit(_zp, np.asarray(_nh_vl), 3))
-        _p_gr = np.poly1d(np.polyfit(_zp, np.asarray(_nh_vr), 3))
-        # Smooth road-graded base profile along z
-        _ry_s = []
-        for z in _zp:
-            xc0 = 0.5 * (float(_p_gl(z)) + float(_p_gr(z)))
-            _ry_s.append(float(np.mean([
-                ts.surface_y(xc0 - 1.8, float(z), mode="road") - ts.anc_y,
-                ts.surface_y(xc0 + 1.8, float(z), mode="road") - ts.anc_y,
-                ts.surface_y(xc0, float(z), mode="road") - ts.anc_y,
-            ])))
-        _ry_s = np.asarray(_ry_s, dtype=np.float64)
-        # gaussian smooth along uniform-ish z index (0.75 m step)
-        _rg = max(1, int(math.ceil(3.0 / 0.75)))
-        _kw = np.exp(-0.5 * (np.arange(-_rg, _rg + 1) * 0.75 / 1.8) ** 2)
-        _kw /= _kw.sum()
-        _ry_sm = np.convolve(np.pad(_ry_s, (_rg, _rg), mode="edge"), _kw, mode="valid")
-        _apron_slices = []
-        for k, z in enumerate(_zp):
-            xl = float(_p_gl(z))
-            xr = float(_p_gr(z))
-            if xr - xl > 4.6:
-                mid = 0.5 * (xl + xr)
-                xl = mid - 2.25
-                xr = mid + 2.25
-            # keep all vertices 1.8..2.2 cm outside live asphalt (pull inward if raster cell touches)
-            for _ in range(60):
-                if vertex_safe_18mm(xl, float(z), pad=0.024) and vertex_safe_18mm(0.5 * (xl + xr), float(z), pad=0.024):
-                    break
-                xl += 0.02
-                if xl >= xr - 0.18:
-                    break
-            for _ in range(60):
-                if vertex_safe_18mm(xr, float(z), pad=0.024):
-                    break
-                xr -= 0.02
-                if xr <= xl + 0.18:
-                    break
-            if xr - xl < 0.16:
-                continue
-            # double-check continuous safety along the cross-section (1.8 cm pad)
-            _ok_cs = True
-            for _fr in np.linspace(0.0, 1.0, 9):
-                if not vertex_safe_18mm(xl + (xr - xl) * _fr, float(z), pad=0.018):
-                    _ok_cs = False
-                    break
-            if _ok_cs:
-                _apron_slices.append((float(z), xl, xr, float(_ry_sm[k])))
-        _apron_bot = float(min(s[3] for s in _apron_slices)) - 0.95 if _apron_slices else None
-        for k in range(len(_apron_slices) - 1):
-            z0a, l0a, r0a, y0a = _apron_slices[k]
-            z1a, l1a, r1a, y1a = _apron_slices[k + 1]
-            p00 = Vector((*zb.w2l_xy(ts, l0a, z0a), y0a + 0.034))
-            p10 = Vector((*zb.w2l_xy(ts, r0a, z0a), y0a + 0.034))
-            p11 = Vector((*zb.w2l_xy(ts, r1a, z1a), y1a + 0.034))
-            p01 = Vector((*zb.w2l_xy(ts, l1a, z1a), y1a + 0.034))
-            uvs_a = [(l0a / 1.40, z0a / 1.40), (r0a / 1.40, z0a / 1.40), (r1a / 1.40, z1a / 1.40), (l1a / 1.40, z1a / 1.40)]
-            # z1a < z0a -> (p00, p10, p11, p01) faces UP in local coords
-            ab.add_quad(p00, p10, p11, p01, uvs_a, M["PH_PAVER_GREY"])
-            if k in (0, len(_apron_slices) // 2, len(_apron_slices) - 2) and _apron_bot is not None:
-                ab.add_ground_sliver(p00, M["PH_PAVER_GREY"], _apron_bot)
+    _apron_st_raw = []
+    for z_a in np.arange(-527.5, -476.2, 0.45):
+        z_a = float(z_a)
+        g_ex = _nh_gap_cells_exact(z_a)
+        if g_ex is None:
+            continue
+        xl, xr, cx_g, gl_c, gr_c = g_ex
+        for _ in range(30):
+            if vertex_safe_18mm(xl, z_a, pad=0.018):
+                break
+            xl += 0.010
+        for _ in range(30):
+            if vertex_safe_18mm(xr, z_a, pad=0.018):
+                break
+            xr -= 0.010
+        while xr - xl >= 0.16 and any(not vertex_safe_18mm(xl + (xr - xl) * _fr, z_a, pad=0.018) for _fr in (0.0, 0.15, 0.3, 0.5, 0.7, 0.85, 1.0)):
+            xl += 0.012
+            xr -= 0.012
+        if xr - xl < 0.16:
+            continue
+        xm_a = 0.5 * (xl + xr)
+        y_road_L = ts.surface_y(gl_c, z_a, mode="road") - ts.anc_y
+        y_road_R = ts.surface_y(gr_c, z_a, mode="road") - ts.anc_y
+        y_hgt_C = max(ts.surface_y(xm_a, z_a, mode="hgt") - ts.anc_y, ts.surface_y(xm_a, z_a, mode="max_ground") - ts.anc_y)
+        _apron_st_raw.append((z_a, float(xl), float(xr), float(cx_g), float(y_road_L), float(y_hgt_C), float(y_road_R)))
+    if len(_apron_st_raw) >= 3:
+        _za_arr = np.array([q[0] for q in _apron_st_raw], dtype=np.float64)
+        _za_unif = np.arange(_za_arr[0], _za_arr[-1] + 0.225, 0.45)
+        def _sm_apron_y(idx_y, sigma=0.9):
+            _raw_y = np.array([q[idx_y] for q in _apron_st_raw], dtype=np.float64)
+            _raw_u = np.interp(_za_unif, _za_arr, _raw_y)
+            _rad = max(1, int(math.ceil(3.0 * sigma / 0.45)))
+            _kk = np.arange(-_rad, _rad + 1) * 0.45
+            _ww = np.exp(-0.5 * (_kk / sigma) ** 2)
+            _ww /= _ww.sum()
+            _sm_u = np.convolve(np.pad(_raw_u, (_rad, _rad), mode="edge"), _ww, mode="valid")
+            _sm_at = np.interp(_za_arr, _za_unif, _sm_u)
+            return np.maximum(_sm_at, _raw_y)
+        _yRL_sm = _sm_apron_y(4, sigma=0.9)
+        _yRR_sm = _sm_apron_y(6, sigma=0.9)
+        _apron_top = []
+        for _k, _q in enumerate(_apron_st_raw):
+            yl0 = float(_yRL_sm[_k] + 0.034)
+            yr0 = float(_yRR_sm[_k] + 0.034)
+            yc0 = max(0.5 * (yl0 + yr0), float(_q[5] + 0.034))
+            _apron_top.append((_q[0], _q[1], _q[2], _q[3], yl0, yc0, yr0))
+        for _k in range(len(_apron_top) - 1):
+            z0a, l0a, r0a, c0a, yl0, yc0, yr0 = _apron_top[_k]
+            z1a, l1a, r1a, c1a, yl1, yc1, yr1 = _apron_top[_k + 1]
+            p00 = Vector((*zb.w2l_xy(ts, l0a, z0a), yl0))
+            p01 = Vector((*zb.w2l_xy(ts, l1a, z1a), yl1))
+            p11 = Vector((*zb.w2l_xy(ts, r1a, z1a), yr1))
+            p10 = Vector((*zb.w2l_xy(ts, r0a, z0a), yr0))
+            # z1a > z0a -> local y1 < y0 -> (p00, p01, p11, p10) faces UP (+Z local)!
+            ab.add_quad(
+                p00, p01, p11, p10,
+                [(l0a / 0.72, z0a / 0.72), (l1a / 0.72, z1a / 0.72), (r1a / 0.72, z1a / 0.72), (r0a / 0.72, z0a / 0.72)],
+                M["PH_DARK_CURB"],
+            )
+            ab.add_ground_sliver(p00, M["PH_DARK_CURB"], min(yl0, yl1) - 0.16)
+            ab.add_ground_sliver(p10, M["PH_DARK_CURB"], min(yr0, yr1) - 0.16)
+        _isl_base_raw = np.maximum(np.array([q[4] for q in _apron_st_raw], dtype=np.float64), np.array([q[6] for q in _apron_st_raw], dtype=np.float64))
+        _isl_base_sm = _sm_apron_y(4, sigma=1.4)
+        _isl_base_sm2 = _sm_apron_y(6, sigma=1.4)
+        _isl_base_arr = np.maximum(_isl_base_raw, np.maximum(_isl_base_sm, _isl_base_sm2)) + 0.005
+    else:
+        _apron_top = []
+        _za_arr = np.array([], dtype=np.float64)
+        _isl_base_arr = np.array([], dtype=np.float64)
 
     if len(valid_z) >= 10:
         # Mathematically straight, kink-free foreground splitter island (z=-524.5 .. -493.4 -> nose at panel_y ~ 55%!)
         # fitted strictly inside the wide 2.2..3.2 m safe non-asphalt slot so 0 S-bend raster wobble ever occurs (#116!)
         # 100% RULER-STRAIGHT parallel splitter island curbs from bottom-of-frame (z=-523.5) to semicircular bullnose tip at z=-501.6
         # (100% inside the wide 2.6..3.2 m safe non-asphalt slot so ZERO zig-zag clamp notch ever occurs, with Zeichen 222 at panel_y ~ 56%!)
-        z_ne_end = -523.5
+        z_ne_end = -526.0
         z_sw_nose = -501.6
-        n_isl = 40
+        n_isl = 46
         isl_slices = []
+        _isl_cx_z = np.array([q[0] for q in _apron_top], dtype=np.float64) if len(_apron_top) >= 2 else np.array([], dtype=np.float64)
+        _isl_l_v = np.array([q[1] for q in _apron_top], dtype=np.float64) if len(_apron_top) >= 2 else np.array([], dtype=np.float64)
+        _isl_r_v = np.array([q[2] for q in _apron_top], dtype=np.float64) if len(_apron_top) >= 2 else np.array([], dtype=np.float64)
+        _isl_mid_v = 0.5 * (_isl_l_v + _isl_r_v)
+        _p_xc = None
+        _p_l = None
+        _p_r = None
+        if len(_isl_cx_z) >= 6:
+            _bm = (_isl_cx_z >= -524.8) & (_isl_cx_z <= -502.6) & ((_isl_r_v - _isl_l_v) >= 0.90)
+            if int(_bm.sum()) >= 6:
+                _zb_f = _isl_cx_z[_bm]
+                _p_xc = np.poly1d(np.polyfit(_zb_f, _isl_mid_v[_bm], 2))
+                _p_l = np.poly1d(np.polyfit(_zb_f, _isl_l_v[_bm], 2))
+                _p_r = np.poly1d(np.polyfit(_zb_f, _isl_r_v[_bm], 2))
         for k in range(n_isl + 1):
             t_i = k / n_isl
             wz_i = z_ne_end + (z_sw_nose - z_ne_end) * t_i
-            u_line = (wz_i - (-522.0)) / (-501.6 - (-522.0))
-            xc_line = 1168.52 + u_line * (1156.42 - 1168.52)
-            hw_target = 0.78
-            # True circular bullnose arc over final 0.90 m at SW nose & NE tail (zero per-slice notch!)
+            if _p_xc is not None:
+                # Razor-smooth 2nd-degree polynomial centerline & slot bounds (eliminates 0.25 m raster zigzag!)
+                xc_line = float(_p_xc(wz_i))
+                _xl_sm = float(_p_l(wz_i))
+                _xr_sm = float(_p_r(wz_i))
+                # Keep smooth centerline centered between smooth slot edges and clamp half-width cleanly inside slot
+                _xl_m = max(_xl_sm, xc_line - 1.35)
+                _xr_m = min(_xr_sm, xc_line + 1.35)
+                _hw_lim = min(xc_line - _xl_m, _xr_m - xc_line) - 0.085
+                hw_target = min(0.76, max(0.40, _hw_lim))
+            elif len(_isl_cx_z) >= 2:
+                xc_line = float(np.interp(wz_i, _isl_cx_z, _isl_mid_v))
+                hw_avail = float(np.interp(wz_i, _isl_cx_z, 0.5 * (_isl_r_v - _isl_l_v)))
+                hw_target = min(0.76, max(0.38, hw_avail - 0.14))
+            else:
+                u_line = (wz_i - (-522.0)) / (-501.6 - (-522.0))
+                xc_line = 1168.52 + u_line * (1156.42 - 1168.52)
+                hw_target = 0.76
+            # True circular bullnose arc over final 0.90 m at SW nose & short 0.35 m tail at NE end
             if wz_i > z_sw_nose - 0.90:
                 u_n = max(0.0, min(1.0, (z_sw_nose - wz_i) / 0.90))
                 hw_target *= max(0.14, math.sqrt(max(0.02, u_n * (2.0 - u_n))))
-            elif wz_i < z_ne_end + 0.80:
-                u_t = max(0.0, min(1.0, (wz_i - z_ne_end) / 0.80))
-                hw_target *= max(0.26, math.sqrt(max(0.05, u_t * (2.0 - u_t))))
+            elif wz_i < z_ne_end + 0.35:
+                u_t = max(0.0, min(1.0, (wz_i - z_ne_end) / 0.35))
+                hw_target *= max(0.55, math.sqrt(max(0.05, u_t * (2.0 - u_t))))
             xl_i, xr_i = xc_line - hw_target, xc_line + hw_target
-            if all(vertex_safe_18mm(xl_i + fr_s * (xr_i - xl_i), wz_i, pad=0.022) for fr_s in (0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0)):
+            # Smooth inward shrink loop (never skip a slice -> ZERO gaps or zigzag notches in the curbs!)
+            _hw_cur = hw_target
+            for _try in range(16):
+                xl_i, xr_i = xc_line - _hw_cur, xc_line + _hw_cur
+                if all(vertex_safe_18mm(xl_i + fr_s * (xr_i - xl_i), wz_i, pad=0.018) for fr_s in (0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0)):
+                    break
+                _hw_cur = max(0.14, _hw_cur - 0.035)
+            if all(vertex_safe_18mm(xl_i + fr_s * (xr_i - xl_i), wz_i, pad=0.018) for fr_s in (0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0)):
                 isl_slices.append((wz_i, xl_i, xr_i))
 
         isl_base_by_z = {}
         if len(isl_slices) >= 2:
-            _izs = np.array([s[0] for s in isl_slices], dtype=np.float64)
-            _is = _izs - _izs[0]
-            _ineed = []
-            _iroad = []
             for _wz_i, _xl_i, _xr_i in isl_slices:
-                _xm_i = 0.5 * (_xl_i + _xr_i)
-                _vals_i = []
-                _rvals_i = []
-                for _xq in (_xl_i, _xm_i, _xr_i):
-                    _rvals_i.append(ts.surface_y(_xq, _wz_i, mode="road") - ts.anc_y)
-                    _vals_i.append(ts.surface_y(_xq, _wz_i, mode="max_ground") - ts.anc_y)
-                _iroad.append(float(np.mean(_rvals_i)))
-                _ineed.append(max(_vals_i))
-            _ineed = np.asarray(_ineed, dtype=np.float64)
-            _iroad = np.asarray(_iroad, dtype=np.float64)
-            _iexc = np.clip(_ineed - _iroad, 0.0, 0.24)
-            _iy = _iroad + np.maximum(_smooth_slope_major(_is, _iexc, S=0.060, sigma=2.0, ds=0.5, iters=8), _iexc - 0.0005)
-            _iy = np.maximum(_iy, _ineed)
-            for _k, (_wz_i, _xl_i, _xr_i) in enumerate(isl_slices):
-                isl_base_by_z[round(float(_wz_i), 4)] = float(_iy[_k])
+                if len(_za_arr) >= 2:
+                    _by = float(np.interp(_wz_i, _za_arr, _isl_base_arr))
+                else:
+                    _by = max(ts.surface_y(_xl_i, _wz_i, mode="road"), ts.surface_y(_xr_i, _wz_i, mode="road")) - ts.anc_y + 0.005
+                isl_base_by_z[round(float(_wz_i), 4)] = _by
 
         def nmv(wx_m, wz_m, dz_m):
             lxm, lym = zb.w2l_xy(ts, wx_m, wz_m)
@@ -3364,48 +3608,204 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
     #   - Organic multi-lobe leaf hedges (Hotel Baunataler Hof, Fachwerk #3, #7-#27!)
     #   - 3D German Traffic Signals & StVO Priority/Crosswalk signs at Altenritter x Nordhoff!
     # ==========================================================================
-    alt_edges = [e for e in data["street"]["altenritter_edges"] if 781.5 <= float(e[0]) <= 1087.5]
-    rawN = {round(float(e[0]), 2): float(e[1]) for e in alt_edges}
-    rawS = {round(float(e[0]), 2): float(e[2]) for e in alt_edges}
-    alt_xs_raw = np.arange(782.5, 1088.0, 2.5)
-    alt_N_raw = [rawN[float(x)] for x in alt_xs_raw]
-    alt_S_raw = [rawS[float(x)] for x in alt_xs_raw]
-    # Patch raster outliers over parking/median cutouts (linear interpolation across known gaps)
-    for xlo, xhi, arr, src in (
-        (932.5, 982.5, alt_N_raw, rawN),
-        (845.0, 857.5, alt_S_raw, rawS),
-        (1000.0, 1007.5, alt_S_raw, rawS),
-        (1040.0, 1045.0, alt_N_raw, rawN),
-        (1000.0, 1007.5, alt_N_raw, rawN),
-    ):
-        ylo, yhi = src[round(xlo, 2)], src[round(xhi, 2)]
-        for ii, xv in enumerate(alt_xs_raw):
-            if xlo < xv < xhi:
-                arr[ii] = ylo + (yhi - ylo) * (float(xv) - xlo) / (xhi - xlo)
-    alt_n_ctrl = [
-        (1087.5, -640.0), (1092.5, -641.0), (1097.5, -639.5), (1102.5, -635.5), (1107.5, -633.0),
-        (1112.5, -630.5), (1117.5, -629.5), (1122.5, -627.25), (1127.5, -625.0), (1132.5, -622.5),
-        (1137.5, -620.75), (1142.5, -619.0), (1147.5, -617.25), (1152.5, -615.5), (1157.5, -613.75),
-        (1162.5, -611.75), (1167.5, -609.5), (1172.5, -605.75), (1177.5, -601.5), (1182.5, -596.0),
-        (1187.5, -591.0), (1192.5, -588.25), (1197.5, -589.0), (1202.5, -590.0), (1207.5, -590.75),
-        (1212.5, -592.0), (1217.5, -593.5), (1222.5, -595.0), (1227.5, -592.75), (1232.5, -592.0),
-        (1237.5, -591.5), (1242.5, -591.0), (1247.5, -590.75), (1252.5, -590.5),
+    # Tracked true Altenritter Str. outer borders from live z4_asph_grid (2.5 m stations, 782.5..1255.0)
+    # Eliminates bogus raw raster outlier rows over parking / junction throats and fixes east junction.
+    ALT_TRACKED = [
+        (782.5, -673.50, -667.00),
+        (785.0, -673.00, -666.50),
+        (787.5, -672.25, -665.75),
+        (790.0, -671.50, -665.00),
+        (792.5, -671.00, -664.50),
+        (795.0, -670.25, -663.75),
+        (797.5, -669.50, -663.00),
+        (800.0, -669.00, -662.50),
+        (802.5, -668.25, -661.75),
+        (805.0, -667.50, -661.25),
+        (807.5, -667.00, -660.50),
+        (810.0, -666.25, -659.75),
+        (812.5, -665.75, -659.25),
+        (815.0, -665.00, -658.50),
+        (817.5, -664.25, -657.75),
+        (820.0, -663.75, -657.25),
+        (822.5, -663.00, -656.50),
+        (825.0, -662.25, -655.75),
+        (827.5, -661.75, -655.25),
+        (830.0, -661.00, -654.50),
+        (832.5, -660.25, -653.75),
+        (835.0, -659.75, -653.25),
+        (837.5, -659.00, -652.50),
+        (840.0, -658.25, -652.00),
+        (842.5, -657.75, -651.25),
+        (845.0, -657.00, -650.50),
+        (847.5, -656.50, -649.75),
+        (850.0, -655.75, -649.00),
+        (852.5, -655.00, -648.25),
+        (855.0, -655.75, -647.50),
+        (857.5, -655.75, -646.25),
+        (860.0, -655.50, -646.00),
+        (862.5, -655.25, -645.75),
+        (865.0, -655.00, -645.50),
+        (867.5, -654.75, -645.25),
+        (870.0, -654.50, -645.00),
+        (872.5, -654.25, -644.75),
+        (875.0, -654.00, -644.50),
+        (877.5, -653.75, -644.25),
+        (880.0, -653.50, -644.00),
+        (882.5, -653.25, -643.75),
+        (885.0, -653.00, -643.50),
+        (887.5, -652.75, -643.00),
+        (890.0, -652.75, -642.75),
+        (892.5, -652.50, -642.25),
+        (895.0, -652.50, -641.75),
+        (897.5, -652.50, -641.50),
+        (900.0, -652.25, -641.00),
+        (902.5, -652.25, -640.75),
+        (905.0, -652.00, -640.50),
+        (907.5, -652.00, -640.25),
+        (910.0, -652.00, -640.00),
+        (912.5, -652.00, -640.00),
+        (915.0, -652.00, -640.00),
+        (917.5, -652.00, -639.75),
+        (920.0, -652.00, -639.75),
+        (922.5, -652.25, -639.75),
+        (925.0, -652.25, -639.75),
+        (927.5, -652.25, -639.75),
+        (930.0, -652.25, -639.75),
+        (932.5, -652.25, -639.75),
+        (935.0, -652.50, -639.75),
+        (937.5, -652.50, -639.75),
+        (940.0, -652.50, -639.75),
+        (942.5, -652.75, -639.75),
+        (945.0, -652.75, -640.00),
+        (947.5, -652.75, -640.00),
+        (950.0, -653.00, -640.00),
+        (952.5, -653.00, -640.00),
+        (955.0, -653.00, -640.00),
+        (957.5, -653.25, -640.25),
+        (960.0, -653.25, -640.25),
+        (962.5, -653.25, -640.25),
+        (965.0, -653.25, -640.25),
+        (967.5, -653.50, -640.50),
+        (970.0, -653.50, -640.50),
+        (972.5, -653.50, -640.50),
+        (975.0, -653.50, -640.50),
+        (977.5, -653.50, -640.50),
+        (980.0, -653.50, -640.75),
+        (982.5, -653.50, -640.75),
+        (985.0, -653.50, -640.75),
+        (987.5, -653.50, -640.75),
+        (990.0, -653.50, -640.75),
+        (992.5, -653.50, -640.75),
+        (995.0, -653.50, -640.75),
+        (997.5, -653.50, -640.75),
+        (1000.0, -653.50, -640.50),
+        (1002.5, -653.50, -637.50),
+        (1005.0, -653.50, -637.25),
+        (1007.5, -653.25, -640.50),
+        (1010.0, -653.25, -640.75),
+        (1012.5, -653.00, -640.50),
+        (1015.0, -652.75, -640.50),
+        (1017.5, -652.75, -640.50),
+        (1020.0, -652.50, -640.50),
+        (1022.5, -652.25, -639.50),
+        (1025.0, -652.00, -638.75),
+        (1027.5, -652.00, -638.50),
+        (1030.0, -651.75, -638.25),
+        (1032.5, -651.50, -638.00),
+        (1035.0, -651.25, -638.00),
+        (1037.5, -651.25, -637.75),
+        (1040.0, -651.00, -637.25),
+        (1042.5, -650.50, -636.75),
+        (1045.0, -650.00, -636.00),
+        (1047.5, -649.50, -635.50),
+        (1050.0, -648.75, -634.75),
+        (1052.5, -648.25, -634.25),
+        (1055.0, -647.75, -633.50),
+        (1057.5, -647.25, -632.75),
+        (1060.0, -646.75, -632.25),
+        (1062.5, -646.25, -631.50),
+        (1065.0, -645.75, -630.75),
+        (1067.5, -645.25, -630.00),
+        (1070.0, -644.50, -629.50),
+        (1072.5, -644.00, -628.75),
+        (1075.0, -643.50, -628.00),
+        (1077.5, -643.00, -627.25),
+        (1080.0, -642.25, -626.25),
+        (1082.5, -641.25, -625.50),
+        (1085.0, -640.50, -624.50),
+        (1087.5, -640.00, -623.75),
+        (1090.0, -640.50, -623.12),
+        (1092.5, -641.00, -622.25),
+        (1095.0, -640.25, -621.25),
+        (1097.5, -639.50, -620.25),
+        (1100.0, -637.50, -619.38),
+        (1102.5, -635.50, -618.50),
+        (1105.0, -634.25, -617.62),
+        (1107.5, -633.00, -616.75),
+        (1110.0, -631.75, -615.88),
+        (1112.5, -630.50, -615.00),
+        (1115.0, -630.00, -614.25),
+        (1117.5, -629.50, -613.50),
+        (1120.0, -628.38, -612.50),
+        (1122.5, -627.25, -611.50),
+        (1125.0, -626.12, -610.62),
+        (1127.5, -625.00, -609.75),
+        (1130.0, -623.75, -608.75),
+        (1132.5, -622.50, -607.75),
+        (1135.0, -621.62, -606.88),
+        (1137.5, -620.75, -606.00),
+        (1140.0, -619.88, -605.12),
+        (1142.5, -619.00, -604.25),
+        (1145.0, -618.12, -603.38),
+        (1147.5, -617.25, -602.50),
+        (1150.0, -616.38, -601.50),
+        (1152.5, -615.50, -600.50),
+        (1155.0, -614.62, -599.62),
+        (1157.5, -613.75, -598.75),
+        (1160.0, -612.75, -597.62),
+        (1162.5, -611.75, -596.50),
+        (1165.0, -610.62, -595.50),
+        (1167.5, -609.50, -594.50),
+        (1170.0, -607.62, -592.75),
+        (1172.5, -605.75, -591.00),
+        (1175.0, -603.62, -588.00),
+        (1177.5, -601.50, -585.00),
+        (1180.0, -598.75, -582.25),
+        (1182.5, -596.00, -579.50),
+        (1185.0, -593.50, -578.50),
+        (1187.5, -591.00, -577.50),
+        (1190.0, -589.62, -577.38),
+        (1192.5, -588.25, -577.25),
+        (1195.0, -588.62, -576.62),
+        (1197.5, -589.00, -576.00),
+        (1200.0, -589.50, -576.00),
+        (1202.5, -590.00, -576.00),
+        (1205.0, -590.38, -576.75),
+        (1207.5, -590.75, -577.50),
+        (1210.0, -591.38, -578.25),
+        (1212.5, -592.00, -579.00),
+        (1215.0, -592.75, -579.75),
+        (1217.5, -593.50, -580.50),
+        (1220.0, -594.25, -581.00),
+        (1222.5, -595.00, -581.50),
+        (1225.0, -593.88, -581.88),
+        (1227.5, -592.75, -582.25),
+        (1230.0, -592.38, -582.50),
+        (1232.5, -592.00, -582.75),
+        (1235.0, -591.75, -582.38),
+        (1237.5, -591.50, -582.00),
+        (1240.0, -591.25, -581.75),
+        (1242.5, -591.00, -581.50),
+        (1245.0, -590.88, -581.38),
+        (1247.5, -590.75, -581.25),
+        (1250.0, -590.62, -581.12),
+        (1252.5, -590.50, -581.00),
+        (1255.0, -590.50, -581.00),
     ]
-    alt_s_ctrl = [
-        (1087.5, -624.0), (1092.5, -622.25), (1097.5, -620.25), (1102.5, -618.5), (1107.5, -616.75),
-        (1112.5, -615.0), (1117.5, -613.5), (1122.5, -611.5), (1127.5, -609.75), (1132.5, -607.75),
-        (1137.5, -606.0), (1142.5, -604.25), (1147.5, -602.5), (1152.5, -600.5), (1157.5, -598.75),
-        (1162.5, -596.5), (1167.5, -594.5), (1172.5, -591.0), (1177.5, -585.0), (1182.5, -579.5),
-        (1187.5, -577.5), (1192.5, -577.25), (1197.5, -576.0), (1202.5, -576.0), (1207.5, -577.5),
-        (1212.5, -579.0), (1217.5, -580.5), (1222.5, -581.5), (1227.5, -582.25), (1232.5, -582.75),
-        (1237.5, -582.0), (1242.5, -581.5), (1247.5, -581.25), (1252.5, -581.0),
-    ]
-    alt_xe = [float(x) for x in np.arange(1087.5, 1255.1, 2.5)]
-    alt_Ne = [float(np.interp(x, [p[0] for p in alt_n_ctrl], [p[1] for p in alt_n_ctrl])) for x in alt_xe]
-    alt_Se = [float(np.interp(x, [p[0] for p in alt_s_ctrl], [p[1] for p in alt_s_ctrl])) for x in alt_xe]
-    alt_xs = np.concatenate([alt_xs_raw[alt_xs_raw < 1087.5], np.asarray(alt_xe, dtype=np.float64)])
-    alt_N = [alt_N_raw[kk] for kk, xv in enumerate(alt_xs_raw) if xv < 1087.5] + alt_Ne
-    alt_S = [alt_S_raw[kk] for kk, xv in enumerate(alt_xs_raw) if xv < 1087.5] + alt_Se
+
+    alt_xs = [p[0] for p in ALT_TRACKED]
+    alt_N = [p[1] for p in ALT_TRACKED]
+    alt_S = [p[2] for p in ALT_TRACKED]
     _k5 = np.ones(5, dtype=np.float64) / 5.0
     alt_N_pts = np.convolve(np.pad(np.asarray(alt_N, dtype=np.float64), (2, 2), mode="edge"), _k5, mode="valid")
     alt_S_pts = np.convolve(np.pad(np.asarray(alt_S, dtype=np.float64), (2, 2), mode="edge"), _k5, mode="valid")

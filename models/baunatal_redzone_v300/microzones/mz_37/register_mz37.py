@@ -157,6 +157,20 @@ def main():
     tiles = [(401, 399), (401, 400), (402, 399), (402, 400)]
     ts = fsu.FSBSurfaceSampler(tiles, ANCHOR[0], ANCHOR[1], roi=(930.0, 1118.0, -14.0, 166.0))
 
+    _man_gm = json.load(open(MANIFEST_JSON, "r", encoding="utf-8"))
+    ground_masks = _man_gm.get("ground_masks", [])
+    if not ground_masks:
+        errors.append("Missing ground_masks in manifest (HUNT09-02)")
+    for gm in ground_masks:
+        if gm["minX"] < BBOX[0] or gm["maxX"] > BBOX[1] or gm["minZ"] < BBOX[2] or gm["maxZ"] > BBOX[3]:
+            errors.append(f"Ground mask outside MZ-37 bbox: {gm}")
+    def in_ground_mask(wx, wz):
+        eps = 2e-3
+        for gm in ground_masks:
+            if gm["minX"] - eps <= wx <= gm["maxX"] + eps and gm["minZ"] - eps <= wz <= gm["maxZ"] + eps:
+                return True
+        return False
+    gm_overlay_verts = 0
     # Build exact GM_ASPHALT triangle spatial index (2m grid) for fast exact audit
     asph_tris = []
     asph_grid = {}
@@ -219,9 +233,13 @@ def main():
             in_mz36 = wz <= -45.0
             if np.any(in_mz36):
                 forbidden_hits.append(("mz36_wz_le_-45", mn, int(np.sum(in_mz36))))
-            # Exact road hit audit on ALL vertices
+            # Exact road hit audit on vertices outside engine groundMasks
+            # (inside groundMasks the FSB ground triangles are masked by the engine)
             hits = []
             for i in range(len(wx)):
+                if in_ground_mask(float(wx[i]), float(wz[i])):
+                    gm_overlay_verts += 1
+                    continue
                 if point_on_asphalt(float(wx[i]), float(wz[i])):
                     hits.append(i)
             if hits:
@@ -307,6 +325,7 @@ def main():
         "scale": 1.0,
         "radius": float(man.get("radius", 180.0)),
         "masks": new_masks,
+        "groundMasks": ground_masks,
         "clearTrees": [],
     }
     own_entries = [main_entry] + tree_entries
@@ -381,6 +400,8 @@ def main():
         "collision_road_hits": coll_road_hits,
         "collision_oob": coll_oob,
         "mask_count": len(new_masks),
+        "ground_masks_count": len(ground_masks),
+        "ground_overlay_verts": gm_overlay_verts,
         "intra_mask_overlaps": intra_ov,
         "global_mask_overlaps": len(global_ov),
         "global_overlap_details": global_ov[:10],

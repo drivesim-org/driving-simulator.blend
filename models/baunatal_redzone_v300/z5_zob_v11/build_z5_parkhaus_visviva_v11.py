@@ -826,29 +826,56 @@ def build_zob_visviva_parkhaus_v11():
                         r01 - Vector((0, 0, 0.24)), r11 - Vector((0, 0, 0.24)), [(0, 0), (1, 0), (1, 1), (0, 1)], M_CONC)
 
     # South-East Half-Decks (sunken lower tier -0.98, 1.OG +1.46, open rooftop +3.90)
+    _se_ramp_by_n = -17.5   # wz = -69.4 (south edge of SE internal ramp)
+    _se_ramp_bx_e = 24.6    # wx = 666.3 (top of SE internal ramp)
     for li, dz in enumerate(z_n_decks):
         is_roof = (li == ROOF_IDX)
         m_deck = M_ASPH if is_roof else M_RD_ASPH
-        ab.add_quad(Vector((px_step, py0 + 0.18, dz)), Vector((px_se_cut, py0 + 0.18, dz)),
-                    Vector((px_se_cut, py_mid, dz)), Vector((px_step, py_mid, dz)), [(0, 0), (4.4, 0), (4.4, 3.6), (0, 3.6)], m_deck)
+        if li == 0:
+            # EG full SE slab (underneath ramp)
+            ab.add_quad(Vector((px_step, py0 + 0.18, dz)), Vector((px_se_cut, py0 + 0.18, dz)),
+                        Vector((px_se_cut, py_mid, dz)), Vector((px_step, py_mid, dz)), [(0, 0), (4.4, 0), (4.4, 3.6), (0, 3.6)], m_deck)
+        else:
+            # OG1 & Roof SE slab: cut clean ramp channel bx=12.4..24.6, by=-17.5..-13.4 (wz=-69.4..-73.5)
+            ab.add_quad(Vector((px_step, py0 + 0.18, dz)), Vector((px_se_cut, py0 + 0.18, dz)),
+                        Vector((px_se_cut, _se_ramp_by_n, dz)), Vector((px_step, _se_ramp_by_n, dz)),
+                        [(0, 0), (4.4, 0), (4.4, 3.3), (0, 3.3)], m_deck)
+            ab.add_quad(Vector((_se_ramp_bx_e, _se_ramp_by_n, dz)), Vector((px_se_cut, _se_ramp_by_n, dz)),
+                        Vector((px_se_cut, py_mid, dz)), Vector((_se_ramp_bx_e, py_mid, dz)),
+                        [(0, 0), (2.1, 0), (2.1, 0.75), (0, 0.75)], m_deck)
         ab.add_quad(Vector((px_se_cut, py_se_cut, dz)), Vector((px1 - 0.18, py_se_cut, dz)),
                     Vector((px1 - 0.18, py_mid, dz)), Vector((px_se_cut, py_mid, dz)), [(0, 0), (1.0, 0), (1.0, 2.8), (0, 2.8)], m_deck)
         if li > 0:
-            ab.add_quad(Vector((px_se_cut, py0 + 0.18, dz - 0.24)), Vector((px_step, py0 + 0.18, dz - 0.24)),
-                        Vector((px_step, py_mid, dz - 0.24)), Vector((px_se_cut, py_mid, dz - 0.24)), [(0, 0), (4, 0), (4, 3.6), (0, 3.6)], M_CDRK)
-            for lx_s in (15.0, 23.0, 31.0):
+            if li >= 1:
+                # OG1 & Roof soffits both cut cleanly over SE ramp channel bx=12.4..24.6, by=-17.5..-13.4
+                ab.add_quad(Vector((px_se_cut, py0 + 0.18, dz - 0.24)), Vector((px_step, py0 + 0.18, dz - 0.24)),
+                            Vector((px_step, _se_ramp_by_n, dz - 0.24)), Vector((px_se_cut, _se_ramp_by_n, dz - 0.24)),
+                            [(0, 0), (4, 0), (4, 3.3), (0, 3.3)], M_CDRK)
+                ab.add_quad(Vector((px_se_cut, _se_ramp_by_n, dz - 0.24)), Vector((_se_ramp_bx_e, _se_ramp_by_n, dz - 0.24)),
+                            Vector((_se_ramp_bx_e, py_mid, dz - 0.24)), Vector((px_se_cut, py_mid, dz - 0.24)),
+                            [(0, 0), (2, 0), (2, 0.75), (0, 0.75)], M_CDRK)
+            for lx_s in (25.2, 31.0):
                 ab.add_box((lx_s, -24.5, dz - 0.31), (lx_s + 3.0, -24.25, dz - 0.24), M_GLED)
         if is_roof:
             add_parking_stall_row_ultra(ab, px_step + 0.8, px_se_cut - 0.8, py0 + 0.45, py0 + 5.35, dz, M_ROOF_LINE, M_ROOF_WS, pitch=2.55)
-            add_parking_stall_row_ultra(ab, px_step + 0.8, px1 - 1.2, py_mid - 0.45, py_mid - 5.25, dz, M_ROOF_LINE, M_ROOF_WS, pitch=2.55)
+            add_parking_stall_row_ultra(ab, 24.8, px1 - 1.2, py_mid - 0.45, py_mid - 5.25, dz, M_ROOF_LINE, M_ROOF_WS, pitch=2.55)
 
-    # 1C. Central E-W Split-Level Dividing Wall (dark AO interior below roof, bright white precast parapet above roof!)
-    ab.add_box((px_sw_cut - 0.10, py_mid - 0.24, z_n_decks[0]), (5.95, py_mid + 0.24, z_n_decks[ROOF_IDX]), M_ANTH)
+    # 1C. Central E-W Split-Level Dividing Wall (bright precast concrete panels matching West ramp bay!)
+    ab.add_box((px_sw_cut - 0.10, py_mid - 0.24, z_n_decks[0]), (5.95, py_mid + 0.24, z_n_decks[ROOF_IDX]), M_CONC, uv_scale=2.8)
     ab.add_box((px_sw_cut - 0.10, py_mid - 0.26, z_n_decks[ROOF_IDX]), (px_step + 0.22, py_mid + 0.26, z_sw_decks[ROOF_IDX] + 0.94), M_CONC, uv_scale=2.8)
     ab.add_box((px_sw_cut - 0.14, py_mid - 0.30, z_sw_decks[ROOF_IDX] + 0.94), (px_step + 0.26, py_mid + 0.30, z_sw_decks[ROOF_IDX] + 1.01), M_GALV)
     ab.add_box((px_step + 0.22, py_mid - 0.20, z_n_decks[ROOF_IDX]), (px1 - 11.5, py_mid + 0.20, z_n_decks[ROOF_IDX] + 0.82), M_CONC, uv_scale=2.8)
     ab.add_box((px_step + 0.22, py_mid - 0.24, z_n_decks[ROOF_IDX] + 0.82), (px1 - 11.5, py_mid + 0.24, z_n_decks[ROOF_IDX] + 0.89), M_GALV)
-    ab.add_box((px_step - 0.20, py0, z_n_decks[0]), (px_step + 0.20, py_mid, z_n_decks[ROOF_IDX]), M_ANTH)
+    # N-S dividing wall at px_step (by=-34.85..-13.4, wz=-52.05..-73.5)
+    # Keep SE internal ramp channel by=-17.5..-13.4 (wz=-69.4..-73.5) 100% OPEN!
+    eg_sof_bz = z_n_decks[1] - 0.24
+    # 1) South segment wz=-52.05..-53.4 (by=py0..-33.5): solid EG..Roof
+    ab.add_box((px_step - 0.20, py0, z_n_decks[0]), (px_step + 0.20, -33.5, z_n_decks[ROOF_IDX]), M_CONC)
+    # 2) Above EG portal wz=-53.4..-67.4 (by=-33.5..-19.5): soffit at 210.85 up to Roof
+    ab.add_box((px_step - 0.20, -33.5, eg_sof_bz), (px_step + 0.20, -19.5, z_n_decks[ROOF_IDX]), M_CONC)
+    # 3) Solid segment south of SE ramp channel wz=-67.4..-69.4 (by=-19.5..-17.5): EG..Roof
+    ab.add_box((px_step - 0.20, -19.5, z_n_decks[0]), (px_step + 0.20, -17.5, z_n_decks[ROOF_IDX]), M_CONC)
+    # (by = -17.5 .. -13.4 / wz = -69.4 .. -73.5 is the OPEN SE Internal Ramp channel!)
     ab.add_box((px_step - 0.22, py0, z_n_decks[ROOF_IDX]), (px_step + 0.22, py_mid, z_sw_decks[ROOF_IDX] + 0.94), M_CONC, uv_scale=2.8)
     ab.add_box((px_step - 0.26, py0, z_sw_decks[ROOF_IDX] + 0.94), (px_step + 0.26, py_mid, z_sw_decks[ROOF_IDX] + 1.01), M_GALV)
     # Rooftop safety bollards flanking ramp opening & stair landings
@@ -885,7 +912,7 @@ def build_zob_visviva_parkhaus_v11():
     # along the Parkhaus long South facade (bx = px_sw_corner .. px_se_cut), flush-gridded with
     # the smooth precast white concrete spandrel bands (matching real_2_facade_pillars.png & foto2!)
     facade_pier_xs = [
-        px_sw_corner, -11.65, -7.65, -3.65, 0.35, 4.35, 8.35, px_step,
+        px_sw_corner, -11.65, -7.65, -3.65, 0.35, 4.35, px_step,
         16.8, 21.2, 25.6, 30.0, px_se_cut,
     ]
     pier_hw = 0.18  # 0.36 m wide uniform slim vertical concrete piers (#2)
@@ -1024,7 +1051,7 @@ def build_zob_visviva_parkhaus_v11():
         if is_top_ew:
             ab.add_box((px0 - 0.20, py_sw_cut, zt_p), (px0 + 0.20, py1, zt_p + 0.06), M_GALV)
 
-    for dpx in (-15.35, -7.8, 0.4, 8.8, 17.5, 26.2, 34.4):
+    for dpx in (-15.35, -7.8, 0.4, 17.5, 26.2, 34.4):
         z_t_p = 6.05 if dpx <= px_step else 4.88
         z_b_p = 1.00 if (5.6 <= dpx <= 12.6) else -1.35
         z_b_p = min(z_b_p, -2.40)

@@ -280,38 +280,34 @@ class AsphaltGuard:
 # SHARED STREETSCAPE GEOMETRY HELPERS
 # ==============================================================================
 def add_lush_organic_hedge(
-    ab, ts, pts_xz, width, height, core_mat, leaf_mat, seed=101,
-    card_size=0.58, wild_variation=0.0,
+    ab, ts, pts_xz, width, height, leaf_mat, inner_mat, seed=101,
+    card_size=0.58, wild_variation=0.0, mulch_mat=None,
 ):
     """
-    Z5-standard multi-layer organic alpha-MASK hedge along pts_xz:
-      - Inset shaded woody interior core following terrain slope
-      - Dense exterior skin of angled double-sided botanical leaf-cluster cards on ALL 4 sides,
-        crown & BOTH end caps (ZERO boxy Minecraft green bricks!).
+    Zero-core multi-layer organic alpha-MASK hedge along pts_xz:
+      - ZERO solid opaque box/prism/ellipsoid core geometry (100% alphaMode=MASK leaf cards)
+      - Outer leaf skin + darkened inner intersecting leaf-card layers + organic sprigs
+        + both end caps + optional thin dark soil/bark mulch ribbon at ground contact.
     """
     def z_fn_local(lx, ly):
         wx = ts.anc_wx + lx
         wz = ts.anc_wz - ly
         return ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y
 
-    for i in range(len(pts_xz) - 1):
-        p0 = uc.w2l_xy(ts, pts_xz[i][0], pts_xz[i][1])
-        p1 = uc.w2l_xy(ts, pts_xz[i + 1][0], pts_xz[i + 1][1])
-        h_use = height * (1.0 + random.Random(seed + i * 17).uniform(-wild_variation, wild_variation))
-        w_use = width * (1.0 + random.Random(seed + i * 29).uniform(-wild_variation * 0.5, wild_variation * 0.5))
-        uc.add_organic_trimmed_hedge_z5(
-            ab.bm, ab.uv, p0, p1, z_fn_local,
-            width=w_use, height=h_use,
-            core_mat_idx=core_mat, leaf_mat_idx=leaf_mat,
-            seed=seed + i * 31, leaf_card_size=card_size,
-        )
+    pts_local = [uc.w2l_xy(ts, px, pz) for px, pz in pts_xz]
+    uc._add_organic_hedge_cards(
+        ab.bm, ab.uv, pts_local, z_fn_local,
+        width=width, height=height, leaf_mat_idx=leaf_mat, inner_mat_idx=inner_mat,
+        seed=seed, card_size=card_size, wild_variation=wild_variation,
+        mulch_mat_idx=mulch_mat,
+    )
 
 
 def add_lush_shrub_mounds(
     ab, ts, ag, pts_xz, rx=0.95, ry=0.85, height=1.15,
-    core_mat=0, leaf_mat=1, seed=501, card_size=0.58, pad=0.75,
+    leaf_mat=1, inner_mat=None, seed=501, card_size=0.58, pad=0.75, mulch_mat=None,
 ):
-    """Places overlapping multi-lobe 3D botanical shrub domes strictly outside mat=0 asphalt."""
+    """Places overlapping multi-lobe 3D botanical shrub domes strictly outside mat=0 asphalt (ZERO solid cores)."""
     rng = random.Random(seed)
     placed = 0
     for i, (wx, wz) in enumerate(pts_xz):
@@ -324,8 +320,9 @@ def add_lush_shrub_mounds(
             radius_x=rx * rng.uniform(0.84, 1.18),
             radius_y=ry * rng.uniform(0.84, 1.16),
             height=height * rng.uniform(0.82, 1.18),
-            core_mat_idx=core_mat, leaf_mat_idx=leaf_mat,
+            leaf_mat_idx=leaf_mat, inner_mat_idx=inner_mat,
             seed=seed + i * 37, card_size=card_size,
+            mulch_mat_idx=mulch_mat, z_ground_local=z0,
         )
         placed += 1
     return placed
@@ -746,10 +743,10 @@ def create_west_street_materials():
     def add(k, m):
         M[k] = len(mats); mats.append(m)
 
-    # Poly Haven PBR ground & curb materials (512px diff + nor + 256px rough!)
-    add("CURB", uc.pbr_mat(
-        "UF2_WestGraniteCurb", "granite_tile_02_diff.jpg", "granite_tile_02_nor.jpg", "granite_tile_02_rough.jpg",
-        tint=(0.86, 0.87, 0.86), roughness=0.80, normal_strength=0.90, max_dim=512,
+    # Crisp neutral cool-grey BordsteinGranitDE flamed German granite curbs (ZERO brown cast)
+    add("CURB", uc.local_tex_mat(
+        "UF2_WestGraniteCurb", "uf2_bordstein_granit_de_diff.jpg", "uf2_bordstein_granit_de_nor.jpg",
+        "uf2_bordstein_granit_de_rough.jpg", roughness=0.80, metallic=0.02, normal_strength=0.65,
     ))
     add("GUTTER", uc.pbr_mat(
         "UF2_WestCobbleGutter", "cobblestone_03_diff.jpg", "cobblestone_03_nor.jpg", None,
@@ -781,14 +778,14 @@ def create_west_street_materials():
     ))
     add("GULLY", uc.local_tex_mat("UF2_WestGullyGrate", upk.ensure_gully_grate_jpg(), roughness=0.62, metallic=0.45))
 
-    # Multi-layer organic alpha-MASK privet hedge (dark core + double-sided botanical leaf cards!)
-    add("HEDGE_CORE", uc.pbr_mat(
-        "UF2_PrivetCoreDark", "park_grass_diff.jpg", "park_grass_nor.jpg", None,
-        tint=(0.30, 0.42, 0.22), roughness=0.94, normal_strength=0.85, max_dim=256,
-    ))
+    # Zero-core multi-layer organic alpha-MASK privet hedge (outer + darkened inner leaf cards only!)
     add("PRIVET_LEAF", uc.local_tex_mat(
         "UF2_PrivetLeafMask", "uf2_botanical_privet_512.png",
         roughness=0.80, alpha_mask=True, double_sided=True,
+    ))
+    add("PRIVET_INNER", uc.local_tex_mat(
+        "UF2_PrivetInnerDarkMask", "uf2_botanical_privet_512.png",
+        roughness=0.88, alpha_mask=True, double_sided=True,
     ))
     add("PVC_FENCE", uc.local_tex_mat(
         "UF2_PVCPrivacyFence", "uf2_pvc_fence_weave.jpg", "uf2_pvc_fence_nor.jpg",
@@ -1072,15 +1069,15 @@ def build_streetscape_west(data, ag, collisions):
 
     #    A. HERO #9 CONTINUOUS NEAT ~1.18m TRIMMED PRIVET HEDGE running right along the sidewalk front lawn x=299.0..344.0 (step_30!)
     pts_9sidewalk = [(float(x), _south_sw_edge_z(x) + 3.28) for x in np.linspace(299.0, 344.0, 14)]
-    add_lush_organic_hedge(ab, ts, pts_9sidewalk, width=0.86, height=1.18, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=908, card_size=0.42, wild_variation=0.04)
+    add_lush_organic_hedge(ab, ts, pts_9sidewalk, width=0.86, height=1.18, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=908, card_size=0.42, wild_variation=0.04)
     pts_9front_a = [(float(x), _south_sw_edge_z(x) + 3.35) for x in np.linspace(299.0, 312.0, 6)]
-    add_lush_organic_hedge(ab, ts, pts_9front_a, width=0.90, height=1.14, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=901, card_size=0.38)
+    add_lush_organic_hedge(ab, ts, pts_9front_a, width=0.90, height=1.14, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=901, card_size=0.38)
     #    B. HERO #9 SECOND-TIER TALL ROUNDED CORNER SHRUB behind the low stepped hedge (along footpath lane x=299.2, z=-304..-291!)
     z_fp0 = _south_sw_edge_z(299.0) + 5.2
     pts_9tier2_n = [(299.3, z_fp0 + 2.2), (301.8, z_fp0 + 2.6), (304.8, z_fp0 + 3.2)]
-    add_lush_organic_hedge(ab, ts, pts_9tier2_n, width=1.18, height=2.05, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=902, card_size=0.46, wild_variation=0.10)
+    add_lush_organic_hedge(ab, ts, pts_9tier2_n, width=1.18, height=2.05, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=902, card_size=0.46, wild_variation=0.10)
     pts_9tier2_w = [(299.25, z_fp0 + 2.0), (299.25, z_fp0 + 9.8)]
-    add_lush_organic_hedge(ab, ts, pts_9tier2_w, width=1.12, height=1.92, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=903, card_size=0.46, wild_variation=0.08)
+    add_lush_organic_hedge(ab, ts, pts_9tier2_w, width=1.12, height=1.92, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=903, card_size=0.46, wild_variation=0.08)
     #    C. WEST SIDE OF FOOTPATH CLIPPED PRIVET HEDGES INTERRUPTED BY WHITE-PAVED DRIVEWAY CUTOUTS (step_32_shot_1 RIGHT!)
     for h_i, (hz0, hz1, csz) in enumerate([
         (prof[293]["z_s"] + 4.10, -281.8, 0.42),
@@ -1090,15 +1087,15 @@ def build_streetscape_west(data, ag, collisions):
     ]):
         if hz1 > hz0 + 1.2:
             add_lush_organic_hedge(ab, ts, [(292.9, hz0), (292.9, hz1)], width=0.80, height=1.16,
-                                   core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=904 + h_i * 19, card_size=csz)
+                                   inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=904 + h_i * 19, card_size=csz)
     #    D. West frontage hedge (#11-#17) & East frontage hedge (#7) + low cross-hedges framing driveways
     pts_w1 = [(float(x), prof[int(x)]["z_s"] + 4.05) for x in np.linspace(266.0, 292.7, 7)]
-    add_lush_organic_hedge(ab, ts, pts_w1, width=0.80, height=1.16, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=905, card_size=0.58)
+    add_lush_organic_hedge(ab, ts, pts_w1, width=0.80, height=1.16, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=905, card_size=0.58)
     pts_e1 = [(float(x), prof[int(x)]["z_s"] + 2.95) for x in np.linspace(344.0, 386.0, 8)]
-    add_lush_organic_hedge(ab, ts, pts_e1, width=0.82, height=1.18, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=906, card_size=0.60)
+    add_lush_organic_hedge(ab, ts, pts_e1, width=0.82, height=1.18, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=906, card_size=0.60)
     for hz_c in (-281.8, -267.0, -252.0):
         add_lush_organic_hedge(ab, ts, [(286.2, hz_c), (292.9, hz_c)], width=0.70, height=1.10,
-                               core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=int(abs(hz_c) * 10), card_size=0.52)
+                               inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=int(abs(hz_c) * 10), card_size=0.52)
     stats["hedges"] += 9
     for hx0, hx1 in [(266, 292), (299, 336), (344, 386)]:
         mx = 0.5 * (hx0 + hx1)
@@ -1204,7 +1201,7 @@ def build_streetscape_west(data, ag, collisions):
         ab.add_obox(cp, u_pl, n_pl, -1.16, 1.16, -0.60, 0.60, zp + 0.48, zp + 0.56, M["CURB"], uv=1.0, skip_bottom=False)
         ab.add_obox(cp, u_pl, n_pl, -1.04, 1.04, -0.48, 0.48, zp + 0.54, zp + 0.58, M["SOIL_PIT"], uv=1.4, skip_bottom=False)
         add_lush_organic_hedge(ab, ts, [(pl_x - 0.82, pl_z - 0.08), (pl_x + 0.82, pl_z + 0.08)], width=0.82, height=0.82,
-                               core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=198, card_size=0.34, wild_variation=0.20)
+                               inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=None, seed=198, card_size=0.34, wild_variation=0.20)
         collisions.append(uc.make_obb_record("z3_second_home_planter", "planter", pl_x, pl_z, 2.3, 1.2, math.radians(9.0), ts.anc_y + zp, 0.72))
     # Tall bright-white vertical Kita Stadtpark monolith facing Camera 02 (yaw=99.4 deg so +n points straight at camera!)
     tt_x, tt_z = 198.2, prof[198]["z_n"] - 2.65
@@ -1235,7 +1232,7 @@ def build_streetscape_west(data, ag, collisions):
     add_lush_shrub_mounds(
         ab, ts, ag,
         [(float(x_ps), prof[int(round(x_ps))]["z_n"] - 7.8) for x_ps in np.linspace(198.0, 274.0, 12)],
-        rx=2.95, ry=2.35, height=3.35, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=2320, card_size=0.94, pad=1.2,
+        rx=2.95, ry=2.35, height=3.35, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=2320, card_size=0.94, pad=1.2,
     )
 
     # 6. 1.82m Dark Anthracite Woven PVC Privacy Fence — ENDS CLEANLY AT TREE TRUNK / BIOTONNE (x=189.6..199.6 OPEN!)
@@ -1310,7 +1307,7 @@ def build_streetscape_west(data, ag, collisions):
     add_lush_shrub_mounds(
         ab, ts, ag,
         [(166.5, -298.8), (169.8, -298.2), (173.2, -297.8), (176.6, -297.8)],
-        rx=1.85, ry=1.55, height=2.45, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=2023, card_size=0.46, pad=0.9,
+        rx=1.85, ry=1.55, height=2.45, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=2023, card_size=0.46, pad=0.9,
     )
 
     # 7. Rectangular & Trapezoidal Granite-Curb Tree Pits Framing Parking Bays (x=299..425, 0 baked trees!) + Foreground Blue P Sign!
@@ -1382,14 +1379,14 @@ def build_streetscape_west(data, ag, collisions):
 
     # 8. Unbroken Natural Park Forest Understory Shrubs + Recessed C-Platz Mesh Fence (step_30.png left!)
     pts_park_wall = [(float(x), prof[int(round(x))]["z_n"] - (4.35 + 0.55 * math.sin(x * 0.25))) for x in np.linspace(284.0, 404.0, 14)]
-    add_lush_organic_hedge(ab, ts, pts_park_wall, width=2.25, height=1.82, core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"],
+    add_lush_organic_hedge(ab, ts, pts_park_wall, width=2.25, height=1.82, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"],
                            seed=3005, card_size=0.94, wild_variation=0.32)
     park_bush_pts = [(291.5, prof[292]["z_n"] - 5.2), (296.5, prof[296]["z_n"] - 5.3), (302.0, prof[302]["z_n"] - 5.4)] + [
         (float(x), prof[int(round(x))]["z_n"] - 6.8) for x in np.linspace(286.0, 398.0, 16)
     ]
     stats["hedges"] += add_lush_shrub_mounds(
         ab, ts, ag, park_bush_pts, rx=3.15, ry=2.45, height=3.55,
-        core_mat=M["HEDGE_CORE"], leaf_mat=M["PRIVET_LEAF"], seed=3001, card_size=0.98, pad=1.2,
+        inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=3001, card_size=0.98, pad=1.2,
     )
 
     bs_pts = [(float(x), prof[x]["z_n"] - 13.8) for x in range(252, 413, 8) if not ag.hit_box(x, prof[x]["z_n"] - 13.8, pad=0.6)]
@@ -1460,10 +1457,10 @@ def create_east_street_materials():
     def add(k, m):
         M[k] = len(mats); mats.append(m)
 
-    # Full Poly Haven PBR ground & curb textures (512px diff + nor + 256px rough!)
-    add("CURB", uc.pbr_mat(
-        "UF2_EastGraniteCurb", "granite_tile_02_diff.jpg", "granite_tile_02_nor.jpg", "granite_tile_02_rough.jpg",
-        tint=(0.86, 0.87, 0.85), roughness=0.78, normal_strength=0.90, max_dim=512,
+    # Crisp neutral cool-grey BordsteinGranitDE flamed German granite curbs (ZERO brown cast)
+    add("CURB", uc.local_tex_mat(
+        "UF2_EastGraniteCurb", "uf2_bordstein_granit_de_diff.jpg", "uf2_bordstein_granit_de_nor.jpg",
+        "uf2_bordstein_granit_de_rough.jpg", roughness=0.80, metallic=0.02, normal_strength=0.65,
     ))
     add("GUTTER", uc.pbr_mat(
         "UF2_EastCobbleGutter", "cobblestone_03_diff.jpg", "cobblestone_03_nor.jpg", None,
@@ -1518,18 +1515,26 @@ def create_east_street_materials():
     add("GULLY", uc.local_tex_mat("UF2_EastGullyGrate", upk.ensure_gully_grate_jpg(), roughness=0.62, metallic=0.45))
     add("MANHOLE", uc.local_tex_mat("UF2_EastManhole", "uf2_manhole_castiron.jpg", roughness=0.65, metallic=0.42))
 
-    # Feathery wild organic alpha-MASK shrub border for EAM #3 FEA (step_58_shot_1 & 2!)
-    add("SHRUB_CORE", uc.pbr_mat(
-        "UF2_ShrubCoreDark", "park_grass_diff.jpg", "park_grass_nor.jpg", None,
-        tint=(0.28, 0.40, 0.24), roughness=0.94, max_dim=256,
-    ))
+    # Zero-core feathery wild organic alpha-MASK shrub border for EAM #3 FEA (outer + darkened inner cards only!)
     add("SHRUB_LEAF", uc.local_tex_mat(
         "UF2_ShrubLeafMask", "uf2_botanical_shrub_512.png",
         roughness=0.78, alpha_mask=True, double_sided=True,
     ))
+    add("SHRUB_INNER", uc.local_tex_mat(
+        "UF2_ShrubInnerDarkMask", "uf2_botanical_shrub_512.png",
+        roughness=0.88, alpha_mask=True, double_sided=True,
+    ))
     add("AUTUMN_LEAF", uc.local_tex_mat(
         "UF2_AutumnLeafMask", "uf2_botanical_autumn_512.png",
         roughness=0.80, alpha_mask=True, double_sided=True,
+    ))
+    add("AUTUMN_INNER", uc.local_tex_mat(
+        "UF2_AutumnInnerDarkMask", "uf2_botanical_autumn_512.png",
+        roughness=0.88, alpha_mask=True, double_sided=True,
+    ))
+    add("MULCH", uc.pbr_mat(
+        "UF2_EastMulchSoil", "park_dirt_diff.jpg", "park_dirt_nor.jpg", None,
+        tint=(0.56, 0.52, 0.45), roughness=0.94, normal_strength=0.85, max_dim=256,
     ))
 
     # Traffic lights, StVO signs, cycle crossings, street furniture (0.0 emission everywhere!)
@@ -1987,7 +1992,7 @@ def build_streetscape_east(data, ag, collisions):
                         [(0, 0), (1.1, 0), (1.1, 1.4), (0, 1.4)], ring_mats[ri])
         ab.add_tri(rings[4][nk], rings[4][k], v_ctr, [(0, 0), (1, 0), (0.5, 1)], M["GRASS"])
     rb_shrub_pts = [(rcx, rcz)] + [(rcx + math.cos(a) * 3.0, rcz + math.sin(a) * 3.0) for a in np.linspace(0, math.tau, 6, endpoint=False)]
-    add_lush_shrub_mounds(ab, ts, ag, rb_shrub_pts, rx=1.20, ry=1.10, height=0.92, core_mat=M["SHRUB_CORE"], leaf_mat=M["SHRUB_LEAF"], seed=7203, card_size=0.44, pad=1.2)
+    add_lush_shrub_mounds(ab, ts, ag, rb_shrub_pts, rx=1.20, ry=1.10, height=0.92, inner_mat=M["SHRUB_INNER"], leaf_mat=M["SHRUB_LEAF"], mulch_mat=M["MULCH"], seed=7203, card_size=0.44, pad=1.2)
     # Roundabout directional chevron boards & keep-right signs facing approaching East, West & North arms (step_75_shot_3!)
     for ch_ang_deg, ch_yaw in [(6.0, -90.0), (186.0, 90.0), (-84.0, 180.0)]:
         ar_c = math.radians(ch_ang_deg)
@@ -2049,14 +2054,14 @@ def build_streetscape_east(data, ag, collisions):
         u_w, n_w = uc.wing_basis(math.atan2(bz_w - az_w, bx_w - ax_w))
         zw0 = ts.surface_y(mx_w, mz_w, mode="max_ground") - ts.anc_y
         ab.add_obox(Vector((*uc.w2l_xy(ts, mx_w, mz_w), 0.0)), u_w, n_w, -wlen * 0.49, wlen * 0.49, -0.13, 0.13, zw0 - 0.45, zw0 + 1.02, M["CURB"], uv=1.8)
-    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, p3_shrub_pts, rx=1.25, ry=1.05, height=1.18, core_mat=M["SHRUB_CORE"], leaf_mat=M["AUTUMN_LEAF"], seed=7502, card_size=0.62, pad=0.65)
+    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, p3_shrub_pts, rx=1.25, ry=1.05, height=1.18, inner_mat=M["AUTUMN_INNER"], leaf_mat=M["AUTUMN_LEAF"], mulch_mat=M["MULCH"], seed=7502, card_size=0.62, pad=0.65)
     # Overhanging golden-orange November autumn canopy boughs on far-left margin of compare_04 (step_75_shot_3!)
     for aut_x, aut_z, aut_h in [(756.5, -340.6, 3.65), (753.2, -339.8, 4.15), (749.5, -338.8, 4.05)]:
         if not ag.hit_box(aut_x, aut_z, pad=1.2):
             za0 = ts.surface_y(aut_x, aut_z, mode="max_ground") - ts.anc_y + aut_h
             alx, aly = uc.w2l_xy(ts, aut_x, aut_z)
             uc.add_organic_shrub_mound(ab.bm, ab.uv, alx, aly, za0, radius_x=2.35, radius_y=2.05, height=2.25,
-                                       core_mat_idx=M["SHRUB_CORE"], leaf_mat_idx=M["AUTUMN_LEAF"], seed=int(aut_x * 13), card_size=0.82)
+                                       leaf_mat_idx=M["AUTUMN_LEAF"], inner_mat_idx=M["AUTUMN_INNER"], seed=int(aut_x * 13), card_size=0.82)
 
     # 4. FIXED EAM #3 LANDSCAPING (EXACT REAL-WORLD MATCH TO step_58_shot_1, step_58_shot_2 & step_50_shot_4!)
     #    A. FEATHERY MULTI-LOBE NATURAL ORGANIC ALPHA-MASK SHRUB BORDER RIGHT BEHIND BEIGE SIDEWALK (x=584..621.6!)
@@ -2072,8 +2077,8 @@ def build_streetscape_east(data, ag, collisions):
         eam_sw_shrubs.append((float(x_es), zf_s))
         if zm_s > zf_s + 0.8:
             eam_mid_shrubs.append((float(x_es), zm_s))
-    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, eam_sw_shrubs, rx=1.28, ry=1.18, height=1.42, core_mat=M["SHRUB_CORE"], leaf_mat=M["SHRUB_LEAF"], seed=5801, card_size=0.40, pad=0.80)
-    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, eam_mid_shrubs, rx=1.38, ry=1.28, height=1.54, core_mat=M["SHRUB_CORE"], leaf_mat=M["SHRUB_LEAF"], seed=5802, card_size=0.44, pad=0.80)
+    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, eam_sw_shrubs, rx=1.28, ry=1.18, height=1.42, inner_mat=M["SHRUB_INNER"], leaf_mat=M["SHRUB_LEAF"], mulch_mat=M["MULCH"], seed=5801, card_size=0.40, pad=0.80)
+    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, eam_mid_shrubs, rx=1.38, ry=1.28, height=1.54, inner_mat=M["SHRUB_INNER"], leaf_mat=M["SHRUB_LEAF"], mulch_mat=M["MULCH"], seed=5802, card_size=0.44, pad=0.80)
     # Continuous mowed green grass bed under EAM shrubs linking beige sidewalk cleanly to EAM brick plinth!
     eb_st = []
     cum_eb = 0.0
@@ -2164,7 +2169,7 @@ def build_streetscape_east(data, ag, collisions):
     # Low clipped green forecourt hedges in front of Polizeirevier white utility signs (step_75_shot_3 right!)
     pol_fg_shrubs = [(float(x_pf), -358.8) for x_pf in np.linspace(696.0, 712.0, 9)]
     stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, pol_fg_shrubs, rx=0.95, ry=0.75, height=0.68,
-                                             core_mat=M["SHRUB_CORE"], leaf_mat=M["SHRUB_LEAF"], seed=7509, card_size=0.38, pad=1.0)
+                                             inner_mat=M["SHRUB_INNER"], leaf_mat=M["SHRUB_LEAF"], mulch_mat=M["MULCH"], seed=7509, card_size=0.38, pad=1.0)
 
     # 5. RUDOLF-DIESEL-STRASSE / P4 SIGNALIZED JUNCTION (x=518..556, step_50_shot_1/3/4 & step_58_shot_3!)
     #    A. Flush red-painted asphalt cycle crossings (+0.016m paint overlay!) + white dashed borders & bike stencils!

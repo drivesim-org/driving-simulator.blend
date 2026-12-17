@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3979,
+    "size_mib": 2.4019,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -915,7 +915,7 @@
       "glb": "tree_broadleaf_lod1.glb",
       "x": 822.0,
       "z": -702.0,
-      "yOffset": -0.06,
+      "yOffset": 0.47,
       "groundAnchor": [
         822.0,
         -702.0
@@ -1096,66 +1096,66 @@
       {
         "name": "K1_north_winding",
         "max_curv_fine": 0.0125,
-        "max_curv_1m": 0.01248,
-        "max_step_1m": 0.1156,
+        "max_curv_1m": 0.01262,
+        "max_step_1m": 0.1082,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.1986
+        "max_gap_vs_fsb_kerb_m": 0.1694
       },
       {
         "name": "K2_central_lane",
-        "max_curv_fine": 0.01038,
-        "max_curv_1m": 0.01009,
-        "max_step_1m": 0.0524,
+        "max_curv_fine": 0.00493,
+        "max_curv_1m": 0.00492,
+        "max_step_1m": 0.0306,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.169
+        "max_gap_vs_fsb_kerb_m": 0.0999
       },
       {
         "name": "K3_east_slope",
-        "max_curv_fine": 0.0059,
-        "max_curv_1m": 0.00576,
-        "max_step_1m": 0.0158,
+        "max_curv_fine": 0.00719,
+        "max_curv_1m": 0.00705,
+        "max_step_1m": 0.0373,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.1428
+        "max_gap_vs_fsb_kerb_m": 0.1149
       },
       {
         "name": "K4_east_main",
-        "max_curv_fine": 0.00777,
-        "max_curv_1m": 0.00765,
-        "max_step_1m": 0.0474,
+        "max_curv_fine": 0.00847,
+        "max_curv_1m": 0.00743,
+        "max_step_1m": 0.0482,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.1626
+        "max_gap_vs_fsb_kerb_m": 0.1558
       },
       {
         "name": "K5_north_east_link",
-        "max_curv_fine": 0.00154,
-        "max_curv_1m": 0.00152,
-        "max_step_1m": 0.0105,
+        "max_curv_fine": 0.00158,
+        "max_curv_1m": 0.00158,
+        "max_step_1m": 0.0097,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.0548
+        "max_gap_vs_fsb_kerb_m": 0.0539
       },
       {
         "name": "K6_south_connector",
-        "max_curv_fine": 0.0125,
-        "max_curv_1m": 0.01209,
-        "max_step_1m": 0.0584,
+        "max_curv_fine": 0.00906,
+        "max_curv_1m": 0.0086,
+        "max_step_1m": 0.0547,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.1399
+        "max_gap_vs_fsb_kerb_m": 0.1568
       },
       {
         "name": "K7_central_link",
-        "max_curv_fine": 0.0125,
-        "max_curv_1m": 0.01246,
-        "max_step_1m": 0.0308,
+        "max_curv_fine": 0.00311,
+        "max_curv_1m": 0.003,
+        "max_step_1m": 0.0146,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.3123
+        "max_gap_vs_fsb_kerb_m": 0.1609
       },
       {
         "name": "K8_ne_diagonal",
-        "max_curv_fine": 0.0125,
-        "max_curv_1m": 0.01243,
-        "max_step_1m": 0.0504,
+        "max_curv_fine": 0.00799,
+        "max_curv_1m": 0.00647,
+        "max_step_1m": 0.0248,
         "min_gap_vs_fsb_kerb_m": 0.0375,
-        "max_gap_vs_fsb_kerb_m": 0.3427
+        "max_gap_vs_fsb_kerb_m": 0.1595
       }
     ],
     "bldg_custom_details": [
@@ -1697,14 +1697,14 @@
         "building": "mz16_central_courtyard_house",
         "face": "W",
         "u": 6.8,
-        "len": 8.1
+        "len": 8.5
       },
       {
         "name": "mz16_central_mid_row_walk",
         "building": "mz16_central_mid_row",
         "face": "W",
         "u": 6.2,
-        "len": 3.4
+        "len": 4.2
       },
       {
         "name": "mz16_east_high_house_walk",
@@ -1739,7 +1739,7 @@
         "building": "mz16_south_central_A",
         "face": "E",
         "u": 4.4,
-        "len": 9.8
+        "len": 6.2
       },
       {
         "name": "mz16_south_central_B_walk",

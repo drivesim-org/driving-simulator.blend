@@ -63,6 +63,11 @@ from mapkit.architecture import (
     _emit_face_box,
     _emit_face_entry_portal,
 )
+from mapkit.props import (
+    _nudge_off_asphalt_xy,
+    _add_oriented_box_world,
+    STVO_ATLAS_UV,
+)
 
 TILES = [(400, 398)]
 ANCHOR_XZ = (170.0, -745.0)
@@ -354,6 +359,7 @@ def add_smooth_curb_and_footpath(
     sgn = 1.0 if float(side) >= 0.0 else -1.0
 
     raw_fsb = np.zeros(n)
+    raw_full = np.zeros(n)
     outer_g = np.zeros(n)
     outer_min = np.zeros(n)
     for i in range(n):
@@ -373,14 +379,38 @@ def add_smooth_curb_and_footpath(
                 p_xz[i, 1] = wz + nz * sgn * push
                 wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
         vals = []
-        for d in (-0.02, 0.0, 0.05, 0.10, 0.16):
-            for st in (-0.15, 0.0, 0.15):
-                px = wx + nx * d + tx * st
-                pz = wz + nz * d + tz * st
-                vals.append(float(scene.fsb.surface_y(px, pz, mode="max_ground")))
-        raw_fsb[i] = max(vals)
-        ox = float(np.clip(wx + nx * sgn * foot_w, BBOX[0] + 0.02, BBOX[1] - 0.02))
-        oz = float(np.clip(wz + nz * sgn * foot_w, BBOX[2] + 0.02, BBOX[3] - 0.02))
+        # Sample strictly OUTWARD (side * normal), never toward the road!
+        nxo, nzo = nx * sgn, nz * sgn
+        if mode == "walk":
+            # Near-curb strip (curb line..curb width) controls the smooth curb top;
+            # full paver band (up to foot_w) controls outer paver edge clearance so
+            # ZERO native white GM_SIDEWALK concrete pokes out (defect MAP-06).
+            d_top = np.arange(-0.02, float(curb_w) + 0.011, 0.05)
+            for d in d_top:
+                for st in (-0.35, 0.0, 0.35):
+                    vals.append(float(scene.fsb.surface_y(
+                        wx + nxo * float(d) + tx * st,
+                        wz + nzo * float(d) + tz * st, mode="max_ground")))
+            raw_fsb[i] = max(vals)
+            vals_full = []
+            for d in np.arange(-0.02, float(foot_w) + 0.021, 0.05):
+                for st in (-0.35, 0.0, 0.35):
+                    vals_full.append(float(scene.fsb.surface_y(
+                        wx + nxo * float(d) + tx * st,
+                        wz + nzo * float(d) + tz * st, mode="max_ground")))
+            raw_full[i] = max(vals_full)
+        else:
+            d_list = (-0.02, 0.0, 0.05, 0.10, 0.16)
+            st_list = (-0.15, 0.0, 0.15)
+            for d in d_list:
+                for st in st_list:
+                    px = wx + nxo * float(d) + tx * st
+                    pz = wz + nzo * float(d) + tz * st
+                    vals.append(float(scene.fsb.surface_y(px, pz, mode="max_ground")))
+            raw_fsb[i] = max(vals)
+            raw_full[i] = raw_fsb[i]
+        ox = float(np.clip(wx + nxo * foot_w, BBOX[0] + 0.02, BBOX[1] - 0.02))
+        oz = float(np.clip(wz + nzo * foot_w, BBOX[2] + 0.02, BBOX[3] - 0.02))
         outer_g[i] = float(sample_ground_y(scene.fsb, ox, oz))
         ov = []
         for st in (-0.25, 0.0, 0.25):
@@ -400,6 +430,15 @@ def add_smooth_curb_and_footpath(
         hi = raw_fsb + float(cap)
     y_top = _qp_bounded_profile(s, lo, hi, iters=60000)
     y_top = np.clip(y_top, lo, hi)
+    if mode == "walk":
+        # Smooth outer paver edge strictly above the FULL native FSB sidewalk band.
+        lo_o = raw_full + 0.042
+        hi_o = raw_full + 0.115
+        y_sw_prof = _qp_bounded_profile(s, lo_o, hi_o, iters=60000)
+        y_sw_prof = np.clip(y_sw_prof, lo_o, hi_o)
+        y_sw_prof = np.maximum(y_sw_prof, y_top - 0.003)
+    else:
+        y_sw_prof = None
 
     max_curv_fine = float(np.max(np.abs(2.0 * np.diff(np.diff(y_top) / np.maximum(np.diff(s), 1e-4)) / (np.diff(s)[1:] + np.diff(s)[:-1])))) if n >= 3 else 0.0
     nbin = max(2, int(math.ceil(float(s[-1]) / 1.0)))
@@ -434,6 +473,29 @@ def add_smooth_curb_and_footpath(
     assert max_curv_1m <= 0.015 and max_curv_fine <= 0.015, f"Wavy curb {name}: curv={max_curv_1m}/{max_curv_fine}"
     assert max_step_1m <= 0.04, f"Wavy curb {name}: step={max_step_1m}"
     assert min_gap >= 0.035, f"Curb {name} below fsb+0.035: {min_gap}"
+    if mode == "walk":
+        # Dense guarantee: NO native FSB sidewalk vertex/face may poke above pavers
+        # across the full sloped top plane (curb line top_out -> outer edge sw_out).
+        worst = -1e9
+        cw_i = float(curb_w)
+        fw_i = float(foot_w)
+        for i in range(n):
+            wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
+            nx, nz, tx, tz = normals[i]
+            nxo, nzo = nx * sgn, nz * sgn
+            for dd in np.arange(0.0, fw_i + 0.001, 0.05):
+                if dd <= cw_i:
+                    yp = float(y_top[i])
+                else:
+                    tt = (float(dd) - cw_i) / max(1e-6, (fw_i - cw_i))
+                    yp = float(y_top[i]) + (float(y_sw_prof[i]) - float(y_top[i])) * tt
+                for st in (-0.35, 0.0, 0.35):
+                    px = wx + nxo * float(dd) + tx * st
+                    pz = wz + nzo * float(dd) + tz * st
+                    sy = float(scene.fsb.surface_y(px, pz, mode="max_ground"))
+                    if sy - yp > worst:
+                        worst = sy - yp
+        assert worst <= -0.028, f"{name} FSB sidewalk pokes above pavers: worst={worst:.4f}"
 
     bev = min(0.03, float(curb_w) * 0.25)
     n_side = [(normals[i][0] * sgn, normals[i][1] * sgn) for i in range(n)]
@@ -454,7 +516,12 @@ def add_smooth_curb_and_footpath(
         oz = wz + nz * float(foot_w)
         g_o = float(outer_g[i])
         # terrain-matched outer edge: never a vertical cliff, always grounded
-        y_sw_out = min(yt - 0.010, max(g_o + 0.020, yt - 0.30))
+        if mode == "walk":
+            # Outer paver edge follows smooth full-band QP profile strictly above
+            # native FSB mat7 sidewalk (zero white concrete poke-through).
+            y_sw_out = float(y_sw_prof[i])
+        else:
+            y_sw_out = min(yt - 0.010, max(g_o + 0.020, yt - 0.30))
         y_sw_out_arr[i] = y_sw_out
         sw_out.append((ox, y_sw_out, oz))
         sw_bot.append((ox, min(g_o, float(raw_fsb[i])) - 0.24, oz))
@@ -492,29 +559,9 @@ def add_smooth_curb_and_footpath(
 # ==============================================================================
 
 def add_gully_grate(scene, wx, wz, yaw_deg, y_top_world, length=0.46, width=0.34, name="gully"):
-    gy = float(y_top_world)
-    rad = math.radians(yaw_deg)
-    ca, sa = math.cos(rad), math.sin(rad)
-    hl, hw = 0.5 * length, 0.5 * width
-    corners = [(-hl, -hw), (hl, -hw), (hl, hw), (-hl, hw)]
-    world_top = []
-    world_bot = []
-    for su, sv in corners:
-        px = wx + su * ca - sv * sa
-        pz = wz + su * sa + sv * ca
-        world_top.append((px, gy + 0.004, pz))
-        world_bot.append((px, gy - 0.22, pz))
-    lt = [scene.to_local(*p) for p in world_top]
-    lb = [scene.to_local(*p) for p in world_bot]
-    _emit_poly(scene, world_top, "gully", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], up=True)
-    for i in range(4):
-        j = (i + 1) % 4
-        a, b, c, d = lt[i], lt[j], lb[j], lb[i]
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a, b, c, d)], "plinth_dark_de",
-                            uvs=[(0, 0), (1, 0), (1, 0.3), (0, 0.3)], smooth=False)
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a, d, c, b)], "plinth_dark_de",
-                            uvs=[(0, 0), (0, 0.3), (1, 0.3), (1, 0)], smooth=False)
-    MZ08_TELEMETRY["gullies"].append({"name": name, "xz": [round(wx, 2), round(wz, 2)]})
+    # Retained for API compatibility; MZ-08 keeps the footpath 100% continuous
+    # (no mid-sidewalk dark drain cutouts).
+    return None
 
 
 # ==============================================================================
@@ -1122,6 +1169,140 @@ def add_mz08_tree(scene, idx, pos_xz, species="linden", scale=0.78, yaw_deg=0.0,
     return scene.register_tree(tid, wx, wz, species=species, scale=scale, yaw_deg=yaw_deg, y_offset=y_offset)
 
 
+def add_stvo_sign_shaped(scene, pos_xz, yaw, code="Z205", height=2.30):
+    """Real 3D shaped German StVO sign (round disc or inverted triangle plate)
+    with ZERO black square background and correctly oriented left-to-right text.
+    Front faces use StvoSignsAtlasDE; backs and thin rims use SignBackDE.
+    """
+    wx, wz = _nudge_off_asphalt_xy(scene, float(pos_xz[0]), float(pos_xz[1]))
+    height = float(height)
+    gmin = footprint_min_ground_y(scene.fsb, wx, wz, footprint_r=0.45)
+    anchor_y = ground_prop_safely(scene.fsb, wx, wz, footprint_r=0.45, embed_m=0.24)
+    z_bot = anchor_y - scene.anchor_y
+    z_g = gmin - scene.anchor_y
+    c_loc = scene.to_local(wx, anchor_y, wz)
+    lx, ly = c_loc[0], c_loc[1]
+
+    uv_rect = STVO_ATLAS_UV.get(code)
+    if uv_rect is None:
+        raise ValueError(f"Unknown StVO sign code: {code}")
+    u0c, v0c, u1c, v1c = uv_rect
+    du = u1c - u0c
+    dv = v1c - v0c
+
+    def uv_px(px, py):
+        return (u0c + (px / 256.0) * du, v1c - (py / 256.0) * dv)
+
+    plate_cy = height - 0.40
+    plate_cz = z_g + plate_cy
+    # Top extent of the plate in local Z relative to plate center.
+    plate_top_b = 0.33 if code != "Z205" else (128.0 - 24.0) * (0.76 / 220.0)
+    # Pole stops 5 cm BELOW the top rim of the sign plate (never pokes above).
+    pole_top = plate_cy + plate_top_b - 0.05
+    scene.mesh.add_cylinder_world(lx, ly, z_bot, z_g + pole_top, 0.030, "GalvSteelDE", segs=10, cap_top=True)
+
+    rad = math.radians(float(yaw))
+    fx, fy = math.cos(rad), math.sin(rad)
+    # Viewer-right when facing the sign front: (-fy, fx) in local XY plane.
+    rx, ry = -fy, fx
+    # Plate sits cleanly IN FRONT of the 3 cm radius pole:
+    # back face at +0.038 m, front face at +0.050 m (pole surface ends at +0.030).
+    front_d = 0.050
+    back_d = 0.038
+
+    def P(a, b, d):
+        return (lx + rx * a + fx * d, ly + ry * a + fy * d, plate_cz + b)
+
+    def add_tri(p0, p1, p2, uv0, uv1, uv2, mat):
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (p0, p1, p2)],
+                            mat, uvs=[uv0, uv1, uv2], smooth=False)
+
+    def add_quad_2sided(p0, p1, p2, p3, mat):
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (p0, p1, p2, p3)], mat,
+                            uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (p0, p3, p2, p1)], mat,
+                            uvs=[(0, 0), (0, 1), (1, 1), (1, 0)], smooth=False)
+
+    if code == "Z205":
+        # Inverted Yield triangle plate matching atlas triangle pixels TL(18,24) TR(238,24) APEX(128,236)
+        s_m = 0.76 / 220.0
+        px_tl, py_tl = 18.0, 24.0
+        px_tr, py_tr = 238.0, 24.0
+        px_ap, py_ap = 128.0, 236.0
+        ctr_px, ctr_py = 128.0, 94.6666667
+        inset = 0.045
+
+        def ab_px(px, py):
+            return ((px - 128.0) * s_m, (128.0 - py) * s_m)
+
+        def uv_px_in(px, py):
+            return uv_px(px + (ctr_px - px) * inset, py + (ctr_py - py) * inset)
+
+        a_tl, b_tl = ab_px(px_tl, py_tl)
+        a_tr, b_tr = ab_px(px_tr, py_tr)
+        a_ap, b_ap = ab_px(px_ap, py_ap)
+        uv_tl = uv_px_in(px_tl, py_tl)
+        uv_tr = uv_px_in(px_tr, py_tr)
+        uv_ap = uv_px_in(px_ap, py_ap)
+        # Front face normal +f: order TL -> APEX -> TR
+        add_tri(P(a_tl, b_tl, front_d), P(a_ap, b_ap, front_d), P(a_tr, b_tr, front_d),
+                uv_tl, uv_ap, uv_tr, "StvoSignsAtlasDE")
+        # Back face normal -f
+        add_tri(P(a_tl, b_tl, back_d), P(a_tr, b_tr, back_d), P(a_ap, b_ap, back_d),
+                (0.0, 0.9), (1.0, 0.9), (0.5, 0.1), "SignBackDE")
+        # Thin rim around all 3 edges
+        cs = ((a_tl, b_tl), (a_tr, b_tr), (a_ap, b_ap))
+        for i in range(3):
+            a0, b0 = cs[i]
+            a1, b1 = cs[(i + 1) % 3]
+            add_quad_2sided(P(a0, b0, front_d), P(a1, b1, front_d),
+                            P(a1, b1, back_d), P(a0, b0, back_d), "SignBackDE")
+    else:
+        # 32-sided circular disc plate matching atlas circle (center 128,128 r_out 114 px)
+        r_plate = 0.33
+        sides = 32
+        r_uv_px = 110.0  # safely inside outer red ring (r_out 114 -> inner 86)
+        c_uv = uv_px(128.0, 128.0)
+        c_front = P(0.0, 0.0, front_d)
+        c_back = P(0.0, 0.0, back_d)
+        rim = []
+        for i in range(sides):
+            th = 2.0 * math.pi * i / sides
+            ca, sa = math.cos(th), math.sin(th)
+            rim.append((r_plate * ca, r_plate * sa, ca, sa,
+                        uv_px(128.0 + r_uv_px * ca, 128.0 - r_uv_px * sa)))
+        for i in range(sides):
+            a0, b0, ca0, sa0, uv0 = rim[i]
+            a1, b1, ca1, sa1, uv1 = rim[(i + 1) % sides]
+            # Front triangle normal +f
+            add_tri(c_front, P(a0, b0, front_d), P(a1, b1, front_d),
+                    c_uv, uv0, uv1, "StvoSignsAtlasDE")
+            # Back triangle normal -f
+            add_tri(c_back, P(a1, b1, back_d), P(a0, b0, back_d),
+                    (0.5, 0.5), (0.5 + 0.5 * ca1, 0.5 + 0.5 * sa1),
+                    (0.5 + 0.5 * ca0, 0.5 + 0.5 * sa0), "SignBackDE")
+            # Thin metallic rim
+            add_quad_2sided(P(a0, b0, front_d), P(a1, b1, front_d),
+                            P(a1, b1, back_d), P(a0, b0, back_d), "SignBackDE")
+
+    # Two stainless mounting clamps bridging the pole to the plate back.
+    # _add_oriented_box_world expects base_y in WORLD Y and cz relative to it;
+    # scene.anchor_y + plate_cz is the exact world Y of the sign plate center.
+    for dz in (-0.16, 0.16):
+        _add_oriented_box_world(scene, wx, wz, scene.anchor_y, yaw, 0.020, 0.0,
+                                plate_cz + dz - 0.02, plate_cz + dz + 0.02,
+                                0.070, 0.070, "GalvSteelDE")
+    scene.prop_anchors.append({
+        "kind": f"stvo_{code}",
+        "pos_xz": (round(wx, 2), round(wz, 2)),
+        "min_ground_y": round(gmin, 3),
+        "anchor_y": round(anchor_y, 3),
+        "bottom_y": round(anchor_y, 3),
+        "embed_m": 0.24,
+    })
+    return {"anchor_y": anchor_y, "min_ground_y": gmin}
+
+
 # ==============================================================================
 # 9. Build Full MZ-08 Scene
 # ==============================================================================
@@ -1188,7 +1369,10 @@ def build_scene():
 
     K1_FOOT = 1.58
     K2_FOOT = 1.58
-    K3_FOOT = 1.58
+    # Native FSB mat7 sidewalk along K3 is 1.80 m wide from curb line:
+    # extend warm-grey pavers to 1.92 m (1.80 + 0.12 m margin) so ZERO white
+    # native concrete pokes out from underneath (defect MAP-06).
+    K3_FOOT = 1.92
     CURB_W = 0.18
     K1_OFF = CURB_W + K1_FOOT
     K2_OFF = CURB_W + K2_FOOT
@@ -1212,7 +1396,7 @@ def build_scene():
     curb_k3 = add_smooth_curb_and_footpath(
         scene, k3_full, side=-1, foot_w=K3_FOOT, curb_w=CURB_W,
         paver=PAVER_MAT, style=CURB_MAT, name="K3_altenbauner_north_footpath",
-        mode="walk", clear=0.036, cap=0.044,
+        mode="walk", clear=0.036, cap=0.062,
     )
 
     def outer_z_on(prof, xq):
@@ -1266,21 +1450,8 @@ def build_scene():
                             pts[i][3] * (1 - t) + pts[i + 1][3] * t)
         return (xq, q[1], q[2], q[3])
 
-    # Drainage gullies flush in footpath field (grounded)
-    for gi, gx in enumerate((168.0, 194.0, 220.0, 246.0)):
-        px, pz, yt, ysw = point_and_y_on(curb_k1, 0.80, gx)
-        frac = max(0.0, min(1.0, (0.80 - CURB_W) / max(1e-6, K1_FOOT - CURB_W)))
-        gt = yt + frac * (ysw - yt) + 0.002
-        add_gully_grate(scene, px, pz, yaw_deg=13.0, y_top_world=gt, name=f"G1_k1_{gi}")
-    for gi, gx in enumerate((160.0, 184.0, 208.0)):
-        px, pz, yt, ysw = point_and_y_on(curb_k2e, 0.80, gx)
-        frac = max(0.0, min(1.0, (0.80 - CURB_W) / max(1e-6, K2_FOOT - CURB_W)))
-        gt = yt + frac * (ysw - yt) + 0.002
-        add_gully_grate(scene, px, pz, yaw_deg=13.0, y_top_world=gt, name=f"G2_k2_{gi}")
-    for gi, gx in enumerate((118.0, 142.0, 172.0, 190.0)):
-        px, pz, yt, ysw = point_and_y_on(curb_k3, 0.80, gx)
-        gt = yt + 0.002
-        add_gully_grate(scene, px, pz, yaw_deg=-6.0, y_top_world=gt, name=f"G3_k3_{gi}")
+    # Drainage gullies are omitted in MZ-08: footpaths stay 100% continuous (no
+    # mid-sidewalk dark drain cutouts; road-gutter basins belong on GM_ASPHALT).
 
     # ------------------------------------------------------------------
     # B) Detailed Hessian Roadside Buildings
@@ -1454,7 +1625,9 @@ def build_scene():
         ("walk_b41a", 198.65, -799.60, 0.90),
     ]:
         z0 = z_face + 0.62
-        z1 = k3_outer_z(xd) + 0.12
+        # overlap 0.12 m into the paver band measured from the true sw_out edge
+        # (outer_z_on adds curb_w; compensate so there is zero gap at walkways).
+        z1 = k3_outer_z(xd) + 0.12 + CURB_W
         add_flush_apron(scene, (xd - w_half, xd + w_half, z0, z1),
                         mat=PAVER_MAT, grid_step=1.3, name=wname, lift=WALK_LIFT)
     # Garage driveways (garage face S -> K3 outer edge, cobble)
@@ -1463,7 +1636,7 @@ def build_scene():
         ("drive_b41_garage", 194.225, -799.75, 1.445),
     ]:
         z0 = z_face + 0.03
-        z1 = k3_outer_z(xd) + 0.12
+        z1 = k3_outer_z(xd) + 0.12 + CURB_W
         add_flush_apron(scene, (xd - w_half, xd + w_half, z0, z1),
                         mat=COBBLE_MAT, grid_step=1.6, name=wname, lift=WALK_LIFT)
 
@@ -1557,10 +1730,10 @@ def build_scene():
     add_mz08_lamp(scene, l4x, l4z, height=8.0, arm_dir_deg=90.0)
 
     s1 = (133.0, k3_outer_z(133.0) - 0.32)
-    scene.add_stvo_sign(s1, yaw=180.0, code="Z274-30", height=2.32)
+    add_stvo_sign_shaped(scene, s1, yaw=180.0, code="Z274-30", height=2.32)
     MZ08_TELEMETRY["signs"].append({"code": "Z274-30", "xz": [round(s1[0], 2), round(s1[1], 2)]})
     s2 = (190.2, k3_outer_z(190.2) - 0.32)
-    scene.add_stvo_sign(s2, yaw=0.0, code="Z205", height=2.30)
+    add_stvo_sign_shaped(scene, s2, yaw=0.0, code="Z205", height=2.30)
     MZ08_TELEMETRY["signs"].append({"code": "Z205", "xz": [round(s2[0], 2), round(s2[1], 2)]})
 
     # ------------------------------------------------------------------

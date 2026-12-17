@@ -4,18 +4,18 @@
   "id": "bz_mz33_36_city_corridor",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_33_36_city_corridor/exports/bz_mz33_36_city_corridor.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz33_36_city_corridor.glb",
-  "size_mib": 2.4979,
+  "size_mib": 2.3984,
   "within_2_50_mib": true,
   "actual_bbox": [
-    640.82,
-    1102.13,
-    -205.82,
+    640.84,
+    1102.11,
+    -206.44,
     105.82
   ],
   "strict_bbox_clip_ok": true,
   "tha_excl_hits": 0,
-  "vertex_count": 49585,
-  "tri_count": 25075,
+  "vertex_count": 58643,
+  "tri_count": 29601,
   "road_hits": 0,
   "road_hit_samples": [],
   "mask_count": 0,
@@ -28,7 +28,7 @@
     "has_spandrel": true,
     "has_garage": true,
     "alpha_mask_mats": 3,
-    "normal_mats": 19,
+    "normal_mats": 20,
     "baked_trees": 0,
     "parked_cars": 0,
     "bad_emissive": 0
@@ -36,114 +36,114 @@
   "kerb_profiles": [
     {
       "name": "K1_KirchW_S",
-      "max_curv_1m": 0.01177,
-      "max_step_1m": 0.1065,
+      "max_curv_1m": 0.01277,
+      "max_step_1m": 0.0994,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.3645
+      "max_curb_h_m": 0.3931
     },
     {
       "name": "K2_KirchW_N",
-      "max_curv_1m": 0.00133,
-      "max_step_1m": 0.0109,
+      "max_curv_1m": 0.00182,
+      "max_step_1m": 0.011,
       "min_gap_vs_fsb_kerb_m": 0.1027,
-      "max_curb_h_m": 0.1379
+      "max_curb_h_m": 0.137
     },
     {
       "name": "K4_DuererE",
-      "max_curv_1m": 0.00722,
-      "max_step_1m": 0.0597,
-      "min_gap_vs_fsb_kerb_m": 0.1146,
-      "max_curb_h_m": 0.1839
+      "max_curv_1m": 0.01202,
+      "max_step_1m": 0.067,
+      "min_gap_vs_fsb_kerb_m": 0.0358,
+      "max_curb_h_m": 0.2788
     },
     {
       "name": "K5_CbSw",
-      "max_curv_1m": 0.00118,
+      "max_curv_1m": 0.00144,
       "max_step_1m": 0.0144,
-      "min_gap_vs_fsb_kerb_m": 0.0864,
-      "max_curb_h_m": 0.1396
+      "min_gap_vs_fsb_kerb_m": 0.0847,
+      "max_curb_h_m": 0.1384
     },
     {
       "name": "K6_MarktN",
-      "max_curv_1m": 0.00549,
+      "max_curv_1m": 0.00773,
       "max_step_1m": 0.0529,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.2351
+      "max_curb_h_m": 0.2274
     },
     {
       "name": "K10_CbCourt",
-      "max_curv_1m": 0.00114,
-      "max_step_1m": 0.0085,
-      "min_gap_vs_fsb_kerb_m": 0.0726,
-      "max_curb_h_m": 0.1416
+      "max_curv_1m": 0.00112,
+      "max_step_1m": 0.0084,
+      "min_gap_vs_fsb_kerb_m": 0.0736,
+      "max_curb_h_m": 0.1406
     },
     {
       "name": "K11_KirchE2_N",
-      "max_curv_1m": 0.0001,
-      "max_step_1m": 0.0006,
-      "min_gap_vs_fsb_kerb_m": 0.0903,
-      "max_curb_h_m": 0.1262
+      "max_curv_1m": 0.00014,
+      "max_step_1m": 0.0008,
+      "min_gap_vs_fsb_kerb_m": 0.092,
+      "max_curb_h_m": 0.1266
     },
     {
       "name": "K12_KirchE1_S",
-      "max_curv_1m": 0.00263,
-      "max_step_1m": 0.0199,
+      "max_curv_1m": 0.00393,
+      "max_step_1m": 0.0205,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.1997
+      "max_curb_h_m": 0.1926
     },
     {
       "name": "K13_KirchE5_W",
       "max_curv_1m": 0.00431,
-      "max_step_1m": 0.0276,
+      "max_step_1m": 0.0284,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.393
+      "max_curb_h_m": 0.4112
     },
     {
       "name": "K14_MZ36_se2_W",
-      "max_curv_1m": 0.00441,
-      "max_step_1m": 0.0175,
+      "max_curv_1m": 0.00577,
+      "max_step_1m": 0.0177,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.1963
+      "max_curb_h_m": 0.1959
     },
     {
       "name": "K15_MZ36_se3_N",
-      "max_curv_1m": 0.00057,
-      "max_step_1m": 0.0045,
+      "max_curv_1m": 0.00079,
+      "max_step_1m": 0.0044,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.1479
+      "max_curb_h_m": 0.148
     },
     {
       "name": "K16_MZ36_se1_S",
-      "max_curv_1m": 0.00071,
+      "max_curv_1m": 0.00084,
       "max_step_1m": 0.0047,
-      "min_gap_vs_fsb_kerb_m": 0.0704,
-      "max_curb_h_m": 0.1363
+      "min_gap_vs_fsb_kerb_m": 0.0706,
+      "max_curb_h_m": 0.1357
     },
     {
       "name": "K17_DuererE3_W",
-      "max_curv_1m": 0.00436,
-      "max_step_1m": 0.0368,
+      "max_curv_1m": 0.00509,
+      "max_step_1m": 0.0386,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.2722
+      "max_curb_h_m": 0.2688
     },
     {
       "name": "K18_MarktN2_E",
-      "max_curv_1m": 0.00189,
-      "max_step_1m": 0.0067,
+      "max_curv_1m": 0.00214,
+      "max_step_1m": 0.0065,
       "min_gap_vs_fsb_kerb_m": 0.0321,
-      "max_curb_h_m": 0.2093
+      "max_curb_h_m": 0.2111
     },
     {
       "name": "K19_KirchE4_W",
-      "max_curv_1m": 0.002,
-      "max_step_1m": 0.0147,
-      "min_gap_vs_fsb_kerb_m": 0.0615,
-      "max_curb_h_m": 0.1486
+      "max_curv_1m": 0.00268,
+      "max_step_1m": 0.0146,
+      "min_gap_vs_fsb_kerb_m": 0.0614,
+      "max_curb_h_m": 0.1469
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4979,
+    "size_mib": 2.3984,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -153,7 +153,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.01177,
+    "wavy_curb_max_curv": 0.01277,
     "max_parking_above_fsb_m": 0.021,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 44.64,
@@ -553,111 +553,126 @@
     "kerb_profiles": [
       {
         "name": "K1_KirchW_S",
-        "max_curv_1m": 0.01177,
-        "max_step_1m": 0.1065,
+        "max_curv_1m": 0.01277,
+        "max_step_1m": 0.0994,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.3645
+        "max_curb_h_m": 0.3931
       },
       {
         "name": "K2_KirchW_N",
-        "max_curv_1m": 0.00133,
-        "max_step_1m": 0.0109,
+        "max_curv_1m": 0.00182,
+        "max_step_1m": 0.011,
         "min_gap_vs_fsb_kerb_m": 0.1027,
-        "max_curb_h_m": 0.1379
+        "max_curb_h_m": 0.137
       },
       {
         "name": "K4_DuererE",
-        "max_curv_1m": 0.00722,
-        "max_step_1m": 0.0597,
-        "min_gap_vs_fsb_kerb_m": 0.1146,
-        "max_curb_h_m": 0.1839
+        "max_curv_1m": 0.01202,
+        "max_step_1m": 0.067,
+        "min_gap_vs_fsb_kerb_m": 0.0358,
+        "max_curb_h_m": 0.2788
       },
       {
         "name": "K5_CbSw",
-        "max_curv_1m": 0.00118,
+        "max_curv_1m": 0.00144,
         "max_step_1m": 0.0144,
-        "min_gap_vs_fsb_kerb_m": 0.0864,
-        "max_curb_h_m": 0.1396
+        "min_gap_vs_fsb_kerb_m": 0.0847,
+        "max_curb_h_m": 0.1384
       },
       {
         "name": "K6_MarktN",
-        "max_curv_1m": 0.00549,
+        "max_curv_1m": 0.00773,
         "max_step_1m": 0.0529,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.2351
+        "max_curb_h_m": 0.2274
       },
       {
         "name": "K10_CbCourt",
-        "max_curv_1m": 0.00114,
-        "max_step_1m": 0.0085,
-        "min_gap_vs_fsb_kerb_m": 0.0726,
-        "max_curb_h_m": 0.1416
+        "max_curv_1m": 0.00112,
+        "max_step_1m": 0.0084,
+        "min_gap_vs_fsb_kerb_m": 0.0736,
+        "max_curb_h_m": 0.1406
       },
       {
         "name": "K11_KirchE2_N",
-        "max_curv_1m": 0.0001,
-        "max_step_1m": 0.0006,
-        "min_gap_vs_fsb_kerb_m": 0.0903,
-        "max_curb_h_m": 0.1262
+        "max_curv_1m": 0.00014,
+        "max_step_1m": 0.0008,
+        "min_gap_vs_fsb_kerb_m": 0.092,
+        "max_curb_h_m": 0.1266
       },
       {
         "name": "K12_KirchE1_S",
-        "max_curv_1m": 0.00263,
-        "max_step_1m": 0.0199,
+        "max_curv_1m": 0.00393,
+        "max_step_1m": 0.0205,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.1997
+        "max_curb_h_m": 0.1926
       },
       {
         "name": "K13_KirchE5_W",
         "max_curv_1m": 0.00431,
-        "max_step_1m": 0.0276,
+        "max_step_1m": 0.0284,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.393
+        "max_curb_h_m": 0.4112
       },
       {
         "name": "K14_MZ36_se2_W",
-        "max_curv_1m": 0.00441,
-        "max_step_1m": 0.0175,
+        "max_curv_1m": 0.00577,
+        "max_step_1m": 0.0177,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.1963
+        "max_curb_h_m": 0.1959
       },
       {
         "name": "K15_MZ36_se3_N",
-        "max_curv_1m": 0.00057,
-        "max_step_1m": 0.0045,
+        "max_curv_1m": 0.00079,
+        "max_step_1m": 0.0044,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.1479
+        "max_curb_h_m": 0.148
       },
       {
         "name": "K16_MZ36_se1_S",
-        "max_curv_1m": 0.00071,
+        "max_curv_1m": 0.00084,
         "max_step_1m": 0.0047,
-        "min_gap_vs_fsb_kerb_m": 0.0704,
-        "max_curb_h_m": 0.1363
+        "min_gap_vs_fsb_kerb_m": 0.0706,
+        "max_curb_h_m": 0.1357
       },
       {
         "name": "K17_DuererE3_W",
-        "max_curv_1m": 0.00436,
-        "max_step_1m": 0.0368,
+        "max_curv_1m": 0.00509,
+        "max_step_1m": 0.0386,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.2722
+        "max_curb_h_m": 0.2688
       },
       {
         "name": "K18_MarktN2_E",
-        "max_curv_1m": 0.00189,
-        "max_step_1m": 0.0067,
+        "max_curv_1m": 0.00214,
+        "max_step_1m": 0.0065,
         "min_gap_vs_fsb_kerb_m": 0.0321,
-        "max_curb_h_m": 0.2093
+        "max_curb_h_m": 0.2111
       },
       {
         "name": "K19_KirchE4_W",
-        "max_curv_1m": 0.002,
-        "max_step_1m": 0.0147,
-        "min_gap_vs_fsb_kerb_m": 0.0615,
-        "max_curb_h_m": 0.1486
+        "max_curv_1m": 0.00268,
+        "max_step_1m": 0.0146,
+        "min_gap_vs_fsb_kerb_m": 0.0614,
+        "max_curb_h_m": 0.1469
       }
     ],
     "bldg_custom_details": [
+      {
+        "building": "mz33_duerer_w_1a",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_duerer_w_1a",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_duerer_w_1a",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
       {
         "building": "mz33_duerer_w_1a",
         "detail": "entry_door",
@@ -686,6 +701,26 @@
       },
       {
         "building": "mz33_duerer_w_1b1",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_duerer_w_1b1",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_duerer_w_1b1",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_duerer_w_1b1",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz33_duerer_w_1b1",
         "detail": "entry_door",
         "face": "N",
         "u": 4.25
@@ -706,6 +741,26 @@
       },
       {
         "building": "mz33_duerer_w_1b2",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_duerer_w_1b2",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_duerer_w_1b2",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_duerer_w_1b2",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz33_duerer_w_1b2",
         "detail": "entry_door",
         "face": "N",
         "u": 4.25
@@ -723,6 +778,26 @@
         "detail": "dormer",
         "face": "N",
         "u": 4.25
+      },
+      {
+        "building": "mz33_duerer_w_2",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_duerer_w_2",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_duerer_w_2",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_duerer_w_2",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_duerer_w_2",
@@ -752,6 +827,21 @@
       },
       {
         "building": "mz33_duerer_e_1",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_duerer_e_1",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_duerer_e_1",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz33_duerer_e_1",
         "detail": "entry_door",
         "face": "W",
         "u": 3.6
@@ -763,6 +853,21 @@
           832.0,
           76.0
         ]
+      },
+      {
+        "building": "mz33_duerer_e_2",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_duerer_e_2",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_duerer_e_2",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_duerer_e_2",
@@ -789,6 +894,21 @@
         "detail": "dormer",
         "face": "E",
         "u": 14.5
+      },
+      {
+        "building": "mz34_duerer_e_3",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz34_duerer_e_3",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz34_duerer_e_3",
+        "detail": "groundfront_glazing",
+        "face": "E"
       },
       {
         "building": "mz34_duerer_e_3",
@@ -824,6 +944,26 @@
       },
       {
         "building": "mz34_kirch_w_1",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz34_kirch_w_1",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz34_kirch_w_1",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz34_kirch_w_1",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz34_kirch_w_1",
         "detail": "entry_door",
         "face": "N",
         "u": 11.0
@@ -850,6 +990,21 @@
       },
       {
         "building": "mz34_kirch_w_2",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz34_kirch_w_2",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz34_kirch_w_2",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz34_kirch_w_2",
         "detail": "entry_door",
         "face": "E",
         "u": 5.2
@@ -861,6 +1016,26 @@
           903.0,
           -23.5
         ]
+      },
+      {
+        "building": "mz34_kirch_w_3",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz34_kirch_w_3",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz34_kirch_w_3",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz34_kirch_w_3",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz34_kirch_w_3",
@@ -890,6 +1065,26 @@
       },
       {
         "building": "mz34_kirch_w_4",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz34_kirch_w_4",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz34_kirch_w_4",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz34_kirch_w_4",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz34_kirch_w_4",
         "detail": "entry_door",
         "face": "N",
         "u": 11.0
@@ -901,6 +1096,26 @@
           951.0,
           -23.5
         ]
+      },
+      {
+        "building": "mz33_cb_court_1",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_cb_court_1",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_cb_court_1",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_cb_court_1",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_cb_court_1",
@@ -923,10 +1138,24 @@
         ]
       },
       {
-        "building": "mz33_cb_court_1",
-        "detail": "dormer",
-        "face": "N",
-        "u": 7.0
+        "building": "mz33_cb_sw_1a",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_cb_sw_1a",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_cb_sw_1a",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_cb_sw_1a",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_cb_sw_1a",
@@ -941,6 +1170,21 @@
           653.0,
           20.0
         ]
+      },
+      {
+        "building": "mz33_cb_sw_1b",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_cb_sw_1b",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_cb_sw_1b",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_cb_sw_1b",
@@ -970,8 +1214,23 @@
       },
       {
         "building": "mz33_markt_n_1a",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_markt_n_1a",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_markt_n_1a",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz33_markt_n_1a",
         "detail": "entry_door",
-        "face": "S",
+        "face": "N",
         "u": 6.25
       },
       {
@@ -983,15 +1242,24 @@
         ]
       },
       {
-        "building": "mz33_markt_n_1a",
-        "detail": "dormer",
-        "face": "S",
-        "u": 6.25
+        "building": "mz33_markt_n_1b",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_markt_n_1b",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_markt_n_1b",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_markt_n_1b",
         "detail": "entry_door",
-        "face": "S",
+        "face": "N",
         "u": 6.25
       },
       {
@@ -1007,6 +1275,26 @@
         "detail": "dormer",
         "face": "S",
         "u": 6.25
+      },
+      {
+        "building": "mz33_markt_n_2",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz33_markt_n_2",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz33_markt_n_2",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz33_markt_n_2",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz33_markt_n_2",
@@ -1030,6 +1318,21 @@
       },
       {
         "building": "mz35_kirch_e_1",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz35_kirch_e_1",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz35_kirch_e_1",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz35_kirch_e_1",
         "detail": "entry_door",
         "face": "N",
         "u": 16.0
@@ -1042,15 +1345,30 @@
       },
       {
         "building": "mz35_kirch_e_2",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz35_kirch_e_2",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz35_kirch_e_2",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz35_kirch_e_2",
         "detail": "entry_door",
-        "face": "W",
-        "u": 7.0
+        "face": "E",
+        "u": 5.0
       },
       {
         "building": "mz35_kirch_e_2",
         "detail": "garage_door",
         "face": "E",
-        "u": 5.0
+        "u": 10.0
       },
       {
         "building": "mz35_kirch_e_2",
@@ -1063,20 +1381,35 @@
       {
         "building": "mz35_kirch_e_2",
         "detail": "dormer",
-        "face": "W",
-        "u": 4.0
+        "face": "S",
+        "u": 5.0
       },
       {
         "building": "mz35_kirch_e_2",
         "detail": "dormer",
-        "face": "W",
-        "u": 10.2
+        "face": "S",
+        "u": 14.0
+      },
+      {
+        "building": "mz35_kirch_e_4",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz35_kirch_e_4",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz35_kirch_e_4",
+        "detail": "groundfront_glazing",
+        "face": "E"
       },
       {
         "building": "mz35_kirch_e_4",
         "detail": "entry_door",
-        "face": "W",
-        "u": 12.75
+        "face": "E",
+        "u": 8.0
       },
       {
         "building": "mz35_kirch_e_4",
@@ -1100,8 +1433,23 @@
       },
       {
         "building": "mz35_kirch_e_5",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz35_kirch_e_5",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz35_kirch_e_5",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz35_kirch_e_5",
         "detail": "entry_door",
-        "face": "W",
+        "face": "E",
         "u": 9.75
       },
       {
@@ -1126,9 +1474,44 @@
       },
       {
         "building": "mz36_se_2a",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz36_se_2a",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz36_se_2a",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz36_se_2a",
         "detail": "entry_door",
         "face": "E",
         "u": 9.0
+      },
+      {
+        "building": "mz36_se_2b",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz36_se_2b",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz36_se_2b",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz36_se_2b",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz36_se_2b",
@@ -1164,6 +1547,26 @@
       },
       {
         "building": "mz36_se_3",
+        "detail": "groundfront_glazing",
+        "face": "N"
+      },
+      {
+        "building": "mz36_se_3",
+        "detail": "groundfront_glazing",
+        "face": "S"
+      },
+      {
+        "building": "mz36_se_3",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz36_se_3",
+        "detail": "groundfront_glazing",
+        "face": "W"
+      },
+      {
+        "building": "mz36_se_3",
         "detail": "entry_door",
         "face": "S",
         "u": 11.25
@@ -1177,21 +1580,24 @@
         ]
       },
       {
-        "building": "mz36_se_3",
-        "detail": "dormer",
-        "face": "S",
-        "u": 6.0
+        "building": "mz36_se_1",
+        "detail": "groundfront_glazing",
+        "face": "N"
       },
       {
-        "building": "mz36_se_3",
-        "detail": "dormer",
-        "face": "S",
-        "u": 16.5
+        "building": "mz36_se_1",
+        "detail": "groundfront_glazing",
+        "face": "E"
+      },
+      {
+        "building": "mz36_se_1",
+        "detail": "groundfront_glazing",
+        "face": "W"
       },
       {
         "building": "mz36_se_1",
         "detail": "entry_door",
-        "face": "S",
+        "face": "N",
         "u": 6.75
       },
       {
@@ -1249,176 +1655,108 @@
           -153.8
         ],
         "max_above_fsb_m": 0.021
+      },
+      {
+        "name": "AP_se1_Wbase",
+        "rect": [
+          1016.7,
+          1018.4,
+          -177.8,
+          -159.7
+        ],
+        "max_above_fsb_m": 0.021
+      },
+      {
+        "name": "AP_DuererW_front",
+        "rect": [
+          770.5,
+          786.5,
+          64.8,
+          66.8
+        ],
+        "max_above_fsb_m": 0.021
+      },
+      {
+        "name": "AP_KirchE1_S",
+        "rect": [
+          1004.2,
+          1036.0,
+          -26.75,
+          -25.6
+        ],
+        "max_above_fsb_m": 0.021
+      },
+      {
+        "name": "AP_KirchE2_W",
+        "rect": [
+          1035.0,
+          1037.3,
+          -61.9,
+          -47.6
+        ],
+        "max_above_fsb_m": 0.021
       }
     ],
     "hedges": [
       {
         "p0": [
-          891.0,
-          -27.0
+          946.0,
+          -15.6
         ],
         "p1": [
-          891.0,
-          -19.5
+          956.0,
+          -15.6
         ],
         "height": 1.02,
         "seed": 3301
       },
       {
         "p0": [
-          915.0,
-          -27.5
+          1059.6,
+          -60.6
         ],
         "p1": [
-          915.0,
-          -19.5
+          1059.6,
+          -48.9
         ],
-        "height": 1.0,
+        "height": 1.05,
         "seed": 3302
       },
       {
         "p0": [
-          939.0,
-          -27.0
+          1034.9,
+          -175.5
         ],
         "p1": [
-          939.0,
-          -19.5
+          1034.9,
+          -161.5
         ],
         "height": 1.02,
         "seed": 3303
       },
       {
         "p0": [
-          665.8,
-          14.5
+          1071.4,
+          -186.2
         ],
         "p1": [
-          665.8,
-          25.0
+          1071.4,
+          -180.2
         ],
-        "height": 0.98,
+        "height": 0.96,
         "seed": 3304
       },
       {
         "p0": [
-          771.0,
-          76.1
+          1035.0,
+          40.0
         ],
         "p1": [
-          786.0,
-          76.1
-        ],
-        "height": 0.92,
-        "seed": 3305
-      },
-      {
-        "p0": [
-          771.5,
-          85.0
-        ],
-        "p1": [
-          785.5,
-          85.0
-        ],
-        "height": 0.92,
-        "seed": 3306
-      },
-      {
-        "p0": [
-          753.2,
-          -204.0
-        ],
-        "p1": [
-          753.2,
-          -183.5
-        ],
-        "height": 0.96,
-        "seed": 3307
-      },
-      {
-        "p0": [
-          917.2,
-          61.0
-        ],
-        "p1": [
-          917.2,
-          74.0
-        ],
-        "height": 1.0,
-        "seed": 3308
-      },
-      {
-        "p0": [
-          1101.3,
-          -80.0
-        ],
-        "p1": [
-          1101.3,
-          -58.0
-        ],
-        "height": 1.02,
-        "seed": 3309
-      },
-      {
-        "p0": [
-          1034.3,
-          39.5
-        ],
-        "p1": [
-          1034.3,
+          1035.0,
           55.0
         ],
-        "height": 0.98,
-        "seed": 3310
-      },
-      {
-        "p0": [
-          1033.3,
-          -176.0
-        ],
-        "p1": [
-          1033.3,
-          -161.0
-        ],
         "height": 1.0,
-        "seed": 3311
-      },
-      {
-        "p0": [
-          1070.3,
-          -187.0
-        ],
-        "p1": [
-          1070.3,
-          -180.0
-        ],
-        "height": 0.92,
-        "seed": 3312
-      },
-      {
-        "p0": [
-          1086.0,
-          -184.8
-        ],
-        "p1": [
-          1100.0,
-          -184.8
-        ],
-        "height": 0.95,
-        "seed": 3313
-      },
-      {
-        "p0": [
-          1006.0,
-          -44.5
-        ],
-        "p1": [
-          1034.0,
-          -44.5
-        ],
-        "height": 1.02,
-        "seed": 3314
+        "seed": 3305
       }
     ],
     "lamps": [

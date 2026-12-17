@@ -1,62 +1,8 @@
 {
   "zone": "Z5",
   "zone_id": "bz_zob_stadtmitte_v11",
-  "count": 73,
+  "count": 68,
   "boxes": [
-    {
-      "id": "z5_parkhaus_main_block",
-      "kind": "parking_garage",
-      "landmark_id": "zob_visviva_sports",
-      "cx": 648.1,
-      "cz": -73.35,
-      "length": 68.4,
-      "width": 33.5,
-      "yawDeg": 0.0,
-      "baseY": 208.88,
-      "height": 12.6,
-      "aabb": [
-        613.9,
-        682.3,
-        -90.1,
-        -56.6
-      ]
-    },
-    {
-      "id": "z5_parkhaus_ramp_wall_west",
-      "kind": "retaining_wall",
-      "landmark_id": "zob_visviva_sports",
-      "cx": 647.5,
-      "cz": -50.45,
-      "length": 12.7,
-      "width": 0.8,
-      "yawDeg": 90.0,
-      "baseY": 208.84,
-      "height": 1.6,
-      "aabb": [
-        647.1,
-        647.9,
-        -56.8,
-        -44.1
-      ]
-    },
-    {
-      "id": "z5_parkhaus_ramp_wall_east",
-      "kind": "retaining_wall",
-      "landmark_id": "zob_visviva_sports",
-      "cx": 654.3,
-      "cz": -50.45,
-      "length": 12.7,
-      "width": 0.8,
-      "yawDeg": 90.0,
-      "baseY": 208.79,
-      "height": 1.6,
-      "aabb": [
-        653.9,
-        654.7,
-        -56.8,
-        -44.1
-      ]
-    },
     {
       "id": "z5_parkhaus_sw_spiral_stair",
       "kind": "stair_tower",
@@ -793,42 +739,6 @@
         965.02,
         -88.78,
         -52.22
-      ]
-    },
-    {
-      "id": "z5_shell_station_shop",
-      "kind": "commercial",
-      "landmark_id": "zob_sector_east_towers",
-      "cx": 982.0,
-      "cz": -189.0,
-      "length": 20.0,
-      "width": 15.0,
-      "yawDeg": 0.0,
-      "baseY": 203.5,
-      "height": 5.2,
-      "aabb": [
-        972.0,
-        992.0,
-        -196.5,
-        -181.5
-      ]
-    },
-    {
-      "id": "z5_shell_station_canopy",
-      "kind": "canopy",
-      "landmark_id": "zob_sector_east_towers",
-      "cx": 980.0,
-      "cz": -176.5,
-      "length": 20.0,
-      "width": 8.0,
-      "yawDeg": 0.0,
-      "baseY": 203.45,
-      "height": 5.3,
-      "aabb": [
-        970.0,
-        990.0,
-        -180.5,
-        -172.5
       ]
     },
     {

@@ -61,7 +61,7 @@ from mapkit.architecture import (
 from mapkit.terrain_math import (
     sample_ground_y, sample_road_or_ground_y_safe, footprint_min_ground_y, is_asphalt,
 )
-from mapkit.streets import _emit_oriented_curb_strip, _add_vertical_cap
+from mapkit.streets import _emit_oriented_curb_strip, _add_vertical_cap, snap_polyline_to_asphalt_edge
 from mapkit import furniture_de as fde
 import build_mz37_helpers as H37
 import baunatal_core_fsb_utils as fsu
@@ -277,68 +277,82 @@ def install_compact_architecture():
 def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
                             frame_mat="DarkMetalFrameDE", door_mat="plinth_dark_de",
                             with_canopy=True):
-    """Compact recessed German front portal: door, sidelight, stone surround, step, canopy."""
+    """Prominent proud 3D German Haustuer portal (never coplanar or hidden behind wall):
+    granite surround (+0.08 m proud), anthracite/timber door leaf at +0.06 m with raised
+    panels, upper glazed pane (THA7WindowAtlasDE), stainless kickplate & pull handle,
+    frosted glass sidelight, grounded granite threshold/step and Vordach canopy."""
     fr = bld._resolve_face(face)
     u_c = float(center_u)
     y0 = bld.plinth_top_y
-    y_bg = bld.ground_y_min - 0.20
+    y_bg = bld.ground_y_min - 0.35
     y1 = y0 + height
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
-    rec = 0.18
-    _emit_face_quad(scene, fr, u0 - 0.16, u0, y_bg, y1 + 0.14, 0.06, "granite_de")
-    _emit_face_quad(scene, fr, u1, u1 + 0.16, y_bg, y1 + 0.14, 0.06, "granite_de")
-    _emit_face_quad(scene, fr, u0 - 0.18, u1 + 0.18, y1 + 0.02, y1 + 0.18, 0.08, "granite_de")
-    _emit_hdepth_quad(scene, fr, u0 - 0.16, u0, y1 + 0.02, 0.06, 0.0, "granite_de", facing_y_sign=-1.0)
-    _emit_hdepth_quad(scene, fr, u1, u1 + 0.16, y1 + 0.02, 0.06, 0.0, "granite_de", facing_y_sign=-1.0)
-    _emit_depth_quad(scene, fr, u0 - 0.16, y_bg, y1 + 0.02, 0.06, 0.0, "granite_de", facing_u_sign=+1.0)
-    _emit_depth_quad(scene, fr, u1 + 0.16, y_bg, y1 + 0.02, 0.06, 0.0, "granite_de", facing_u_sign=-1.0)
-
+    dw = 0.055  # door leaf plane strictly proud of the wall plane (+0.055 m)
+    # Granite/stone portal surround projecting +0.10 m
+    for su0, su1 in ((u0 - 0.16, u0), (u1, u1 + 0.16)):
+        _emit_face_box(scene, fr, su0, su1, y_bg, y1 + 0.16, 0.0, 0.10, "granite_de")
+    _emit_face_box(scene, fr, u0 - 0.19, u1 + 0.19, y1 + 0.02, y1 + 0.19, 0.0, 0.13, "granite_de")
+    # Anthracite door leaf cleanly proud of wall with real panel relief & upper glazing
     door_w = width * 0.68
     door_u0, door_u1 = u0 + 0.04, u0 + 0.04 + door_w
-    _emit_face_quad(scene, fr, door_u0, door_u1, y_bg, y1 - 0.02, -rec + 0.01, door_mat)
-    _emit_depth_quad(scene, fr, door_u0, y_bg, y1 - 0.02, 0.0, -rec + 0.01, "granite_de", facing_u_sign=+1.0)
-    _emit_depth_quad(scene, fr, door_u1, y_bg, y1 - 0.02, 0.0, -rec + 0.01, "granite_de", facing_u_sign=-1.0)
-    _emit_hdepth_quad(scene, fr, door_u0, door_u1, y1 - 0.02, 0.0, -rec + 0.01, "granite_de", facing_y_sign=-1.0)
-    _emit_face_quad(scene, fr, door_u0 + 0.04, door_u1 - 0.04, max(y_bg, y0 + 0.18), y0 + 0.98, -rec + 0.045, frame_mat)
-    _emit_face_quad(scene, fr, door_u0 + 0.04, door_u1 - 0.04, y0 + 1.12, y1 - 0.18, -rec + 0.045, frame_mat)
-    _emit_face_quad(scene, fr, door_u1 - 0.14, door_u1 - 0.07, y0 + 0.92, y0 + 1.16, -rec + 0.09, "GalvSteelDE")
-
+    _emit_face_box(scene, fr, door_u0, door_u1, y0 + 0.015, y1 - 0.02, 0.0, dw + 0.012, "DoorPanelBronzeDE")
+    # Door outer stile/rail frame (proud +0.012 over leaf)
+    _emit_face_box(scene, fr, door_u0, door_u0 + 0.065, y0 + 0.015, y1 - 0.02, dw, dw + 0.030, frame_mat)
+    _emit_face_box(scene, fr, door_u1 - 0.065, door_u1, y0 + 0.015, y1 - 0.02, dw, dw + 0.030, frame_mat)
+    _emit_face_box(scene, fr, door_u0, door_u1, y1 - 0.085, y1 - 0.02, dw, dw + 0.030, frame_mat)
+    _emit_face_box(scene, fr, door_u0, door_u1, y0 + 0.015, y0 + 0.080, dw, dw + 0.030, frame_mat)
+    # Raised lower timber panel + upper frosted glass pane with dark glazing frame
+    _emit_face_box(scene, fr, door_u0 + 0.11, door_u1 - 0.11, y0 + 0.16, y0 + 0.96, dw + 0.012, dw + 0.038, "DoorLeafAnthraciteDE")
+    _emit_face_quad(scene, fr, door_u0 + 0.115, door_u1 - 0.115, y0 + 1.10, y1 - 0.17, dw + 0.018, "THA7WindowAtlasDE",
+                    uv_rect=(0.05, 0.05, 0.45, 0.95))
+    for su0, su1 in ((door_u0 + 0.095, door_u0 + 0.135), (door_u1 - 0.135, door_u1 - 0.095),
+                     (door_u0 + 0.095, door_u1 - 0.095)):
+        pass
+    _emit_face_box(scene, fr, door_u0 + 0.095, door_u1 - 0.095, y1 - 0.195, y1 - 0.15, dw, dw + 0.032, frame_mat)
+    _emit_face_box(scene, fr, door_u0 + 0.095, door_u1 - 0.095, y0 + 1.075, y0 + 1.12, dw, dw + 0.032, frame_mat)
+    _emit_face_box(scene, fr, door_u0 + 0.095, door_u0 + 0.14, y0 + 1.075, y1 - 0.15, dw, dw + 0.032, frame_mat)
+    _emit_face_box(scene, fr, door_u1 - 0.14, door_u1 - 0.095, y0 + 1.075, y1 - 0.15, dw, dw + 0.032, frame_mat)
+    # Stainless kickplate + vertical pull handle
+    _emit_face_box(scene, fr, door_u0 + 0.08, door_u1 - 0.08, y0 + 0.085, y0 + 0.22, dw + 0.012, dw + 0.030, "GalvSteelDE")
+    _emit_face_box(scene, fr, door_u1 - 0.155, door_u1 - 0.090, y0 + 0.88, y0 + 1.16, dw + 0.025, dw + 0.085, "GalvSteelDE")
+    # Frosted glass sidelight with anthracite frame (proud +0.045 m)
     side_u0, side_u1 = door_u1 + 0.05, u1 - 0.04
     if side_u1 - side_u0 > 0.12:
-        _emit_face_quad(scene, fr, side_u0, side_u1, y_bg, y1 - 0.02, -rec + 0.015, "THA7WindowAtlasDE")
-    _emit_face_quad(scene, fr, u0 - 0.04, u1 + 0.04, y0 - 0.04, y0 + 0.045, 0.24, "granite_de")
-    _emit_face_quad(scene, fr, u0 - 0.18, u1 + 0.18, y_bg, y0 - 0.04, 0.24, "granite_de")
-    st_y = y0 - 0.14
-    _emit_face_quad(scene, fr, u0 - 0.18, u1 + 0.18, st_y, st_y + 0.02, 0.46, "granite_de")
-    _emit_face_quad(scene, fr, u0 - 0.18, u1 + 0.18, bld.ground_y_min - 0.20, st_y, 0.46, "granite_de")
-
+        _emit_face_quad(scene, fr, side_u0, side_u1, y0 + 0.03, y1 - 0.04, 0.045, "THA7WindowAtlasDE",
+                        uv_rect=(0.05, 0.05, 0.45, 0.95))
+        _emit_face_box(scene, fr, side_u0 - 0.025, side_u0 + 0.02, y0, y1 - 0.02, 0.0, 0.072, frame_mat)
+        _emit_face_box(scene, fr, side_u1 - 0.02, side_u1 + 0.025, y0, y1 - 0.02, 0.0, 0.072, frame_mat)
+    # Grounded granite threshold + retaining step down into terrain
+    _emit_face_box(scene, fr, u0 - 0.04, u1 + 0.04, y0 - 0.05, y0 + 0.045, 0.0, 0.26, "granite_de")
+    st_y = y0 - 0.05
+    _emit_face_box(scene, fr, u0 - 0.18, u1 + 0.18, y_bg, st_y, 0.0, 0.48, "granite_de")
     if with_canopy:
-        _emit_face_quad(scene, fr, u0 - 0.24, u1 + 0.24, y1 + 0.22, y1 + 0.27, 0.90, "roof_metal_de")
-        _emit_hdepth_quad(scene, fr, u0 - 0.24, u1 + 0.24, y1 + 0.22, 0.90, 0.0, "roof_metal_de", facing_y_sign=-1.0)
-        _emit_face_quad(scene, fr, u0 - 0.20, u0 - 0.14, y1 - 0.10, y1 + 0.22, 0.78, frame_mat)
-        _emit_face_quad(scene, fr, u1 + 0.14, u1 + 0.20, y1 - 0.10, y1 + 0.22, 0.78, frame_mat)
+        _emit_face_box(scene, fr, u0 - 0.24, u1 + 0.24, y1 + 0.21, y1 + 0.27, 0.0, 0.92, "roof_metal_de")
+        _emit_face_box(scene, fr, u0 - 0.20, u0 - 0.14, y1 - 0.10, y1 + 0.22, 0.0, 0.80, frame_mat)
+        _emit_face_box(scene, fr, u1 + 0.14, u1 + 0.20, y1 - 0.10, y1 + 0.22, 0.0, 0.80, frame_mat)
     TELEM["bldg_custom_details"].append(
-        {"building": bld.name, "detail": "recessed_door", "face": face, "u": round(u_c, 2)})
+        {"building": bld.name, "detail": "proud_door_portal", "face": face, "u": round(u_c, 2)})
 
 
 def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15):
-    """Ribbed steel sectional garage door (GarageDoorSteelDE) with concrete reveal."""
+    """Ribbed steel sectional garage door (GarageDoorSteelDE) sitting cleanly proud of the
+    facade (+0.05 m) with concrete reveal jambs, lintel and galvanized steel ribs."""
     fr = bld._resolve_face(face)
     u_c = float(center_u)
     y0 = bld.plinth_top_y
-    y_bg = bld.ground_y_min - 0.20
+    y_bg = bld.ground_y_min - 0.35
     y1 = y0 + height
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
-    rec = 0.12
-    for su0, su1 in ((u0 - 0.14, u0), (u1, u1 + 0.14)):
-        _emit_face_quad(scene, fr, su0, su1, y_bg, y1 + 0.14, 0.07, "concrete_conc")
-    _emit_face_quad(scene, fr, u0 - 0.16, u1 + 0.16, y1, y1 + 0.16, 0.085, "concrete_conc")
-    _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y_bg, y1 - 0.02, -rec, "GarageDoorSteelDE")
-    for k in range(1, 4):
-        yr = y0 + height * k / 4.0
-        _emit_face_quad(scene, fr, u0 + 0.04, u1 - 0.04, yr - 0.03, yr + 0.03, -rec + 0.03, "GalvSteelDE")
+    for su0, su1 in ((u0 - 0.16, u0), (u1, u1 + 0.16)):
+        _emit_face_box(scene, fr, su0, su1, y_bg, y1 + 0.16, 0.0, 0.085, "concrete_conc")
+    _emit_face_box(scene, fr, u0 - 0.18, u1 + 0.18, y1, y1 + 0.17, 0.0, 0.105, "concrete_conc")
+    _emit_face_box(scene, fr, u0 + 0.02, u1 - 0.02, y0 + 0.01, y1 - 0.02, 0.0, 0.050, "GarageDoorSteelDE")
+    for k in range(1, 5):
+        yr = y0 + (height - 0.03) * k / 5.0
+        _emit_face_box(scene, fr, u0 + 0.04, u1 - 0.04, yr - 0.028, yr + 0.028, 0.040, 0.072, "GalvSteelDE")
+    _emit_face_box(scene, fr, u0 + 0.02, u1 - 0.02, y0 - 0.02, y0 + 0.035, 0.0, 0.22, "concrete_conc")
     TELEM["bldg_custom_details"].append(
-        {"building": bld.name, "detail": "garage_door", "face": face, "u": round(u_c, 2)})
+        {"building": bld.name, "detail": "proud_garage_door", "face": face, "u": round(u_c, 2)})
 
 
 def add_compact_gutter(scene, bld, faces=("S", "N"), mat="GalvSteelDE"):
@@ -635,6 +649,17 @@ def build_scene():
         radius=RADIUS,
     )
     print(f"  [mz0107] anchor_y={scene.anchor_y:.3f} tiles={TILES}")
+    # Bright sunlit privet leaf mask texture (RGBA PNG, baseline, zero SOF2) so leaves
+    # read as crisp green foliage under EGL daylight rather than a pitch-black wall.
+    _bright_leaf = os.path.join(BASE_DIR, "mz0107_leaf_mask_bright.png")
+    if os.path.exists(_bright_leaf):
+        scene.mat_bank._proc_files["BotanicalLeafMaskDE"] = _bright_leaf
+        # ensure_procedural_textures() normally re-points the cache path to the dark default PNG;
+        # override here so botanical hedges export the sunlit bright privet RGBA mask texture.
+        scene.mat_bank._ensure_leaf_mask_tex = lambda _p=_bright_leaf: (
+            scene.mat_bank._proc_files.__setitem__("BotanicalLeafMaskDE", _p) or _p)
+    scene.mat_bank.register_solid_mat("DoorLeafAnthraciteDE", (0.075, 0.092, 0.115), roughness=0.42, metallic=0.18, spec=0.35)
+    scene.mat_bank.register_solid_mat("DoorPanelBronzeDE", (0.16, 0.12, 0.095), roughness=0.50, metallic=0.10, spec=0.28)
     _paver_spec = {
         "diff": "rectangular_paving_diff.jpg",
         "nor": "rectangular_paving_nor.jpg",
@@ -670,7 +695,10 @@ def build_scene():
 
     plan = json.load(open(PLAN_JSON, "r", encoding="utf-8"))
     buildings = plan["buildings"]
-    masks = plan["masks"]
+    # Masks v2: complete FSB bldg-triangle surgical cover (519 non-overlapping boxes,
+    # validated zero intra/global overlap, zero asphalt corners, Z1 guardrail maxX<=138.0
+    # except Wernher-von-Braun N-row box maxX<=146.6).
+    masks = json.load(open(os.path.join(BASE_DIR, "masks_v2_clean.json"), "r", encoding="utf-8"))
 
     # ------------------------------------------------------------------
     # A) 260 surgical masks (validated in build_plan.json: zero overlap
@@ -731,6 +759,12 @@ def build_scene():
     for b in sorted(buildings, key=lambda x: x["gap_idx"]):
         gi = int(b["gap_idx"])
         st = STYLE[gi]
+        # g50 and g51 sat directly behind existing north_altenritter EX1 house; their
+        # protruding annex roofs/walls caused the red roof shard & white FSB shark-fin
+        # defects in qa_mz03_nw. Skip them; v2 masks suppress all residual FSB there.
+        if gi in (50, 51):
+            print(f"    mz0107_g{gi:02d}: SKIPPED (behind existing EX1 house; v2 masks cover FSB)")
+            continue
         cx, cz, L, W, yaw = float(b["cx"]), float(b["cz"]), float(b["L"]), float(b["W"]), float(b["yaw"])
         a = math.radians(yaw)
         ux, uz = math.cos(a), math.sin(a)
@@ -895,17 +929,16 @@ def build_scene():
     # C) Crisp granite curb + warm-grey paver footpath chains (mz37 helper:
     #    proven smooth anti-wave profile, strictly off live asphalt)
     # ------------------------------------------------------------------
+    # Snapped seed chains: every station lies ~0.04 m outside the live FSB GM_ASPHALT
+    # edge with the sidewalk/footpath on the outer side away from the carriageway.
+    # K_Gl2627_W/E removed: no live asphalt exists near x=-194..-174, z=-330..-318
+    # (the true Glatzer Str. road edge is ~37 m west and fully occupied by FSB kerb).
     curb_chains = [
-        ("K_SDS_W_Wb", [(-478.0, -381.45), (-470.0, -380.00), (-462.0, -378.45), (-456.0, -377.70)], +1, 1.35),
-        ("K_SDS_S_W_a", [(-448.0, -359.45), (-444.0, -359.55), (-440.0, -359.65)], +1, 1.35),
-        ("K_SDS_S_W_b", [(-408.0, -352.45), (-400.0, -351.45), (-393.0, -350.90)], +1, 1.35),
-        ("K_Hir21_W", [(-194.0, -427.42), (-190.0, -430.92), (-186.0, -432.92), (-182.0, -434.92),
-                       (-178.0, -436.42), (-174.0, -438.42), (-172.0, -439.42)], +1, 1.35),
-        ("K_Hir21_E", [(-194.0, -421.08), (-190.0, -424.58), (-186.0, -427.58), (-182.0, -429.08),
-                       (-178.0, -431.08), (-174.0, -433.08), (-172.0, -434.08)], -1, 1.35),
-        ("K_Gl2627_W", [(-194.0, -329.92), (-190.0, -328.42), (-186.0, -326.92), (-182.0, -325.92)], +1, 1.35),
-        ("K_Gl2627_E", [(-194.0, -324.55), (-190.0, -323.05), (-186.0, -321.55), (-182.0, -320.55),
-                        (-178.0, -319.05), (-174.0, -318.05)], -1, 1.35),
+        ("K_SDS_S_W_b", [(-371.5, -355.0), (-383.0, -352.0), (-395.5, -348.9), (-406.25, -346.0)], +1, 1.35),
+        ("K_SDS_S_W_a", [(-406.25, -346.0), (-414.0, -344.0), (-419.75, -342.0), (-425.25, -340.0)], +1, 1.35),
+        ("K_SDS_W_Wb", [(-425.25, -340.0), (-431.0, -338.0), (-436.5, -336.0)], +1, 1.35),
+        ("K_Hir21_W", [(-170.05, -446.0), (-170.05, -440.0), (-170.05, -434.0), (-170.05, -428.0), (-170.05, -421.0)], +1, 1.35),
+        ("K_Hir21_E", [(-166.2, -441.0), (-166.2, -436.0), (-166.2, -431.0), (-166.2, -426.0), (-166.2, -420.0)], -1, 1.35),
     ]
     # Pre-check every chain against existing obstacle grid + asphalt over full curb/footpath strip
     def strip_clear(pts, side, foot_w, curb_w=0.18):
@@ -926,13 +959,20 @@ def build_scene():
                         return False
         return True
 
-    for cname, cpts, cside, cfw in curb_chains:
+    for cname, cpts_seed, cside, cfw in curb_chains:
+        cpts, cvalid = snap_polyline_to_asphalt_edge(
+            scene.fsb, cpts_seed, cside, target_gap=0.04,
+            search_max=2.5, step_m=0.02, smooth_sigma_m=1.5,
+        )
+        n_ok = sum(bool(v) for v in cvalid)
+        if n_ok < len(cpts):
+            print(f"    curb snap partial ({n_ok}/{len(cpts)}): {cname}")
         if not strip_clear(cpts, cside, cfw):
             print(f"    curb skip (occupied/asphalt): {cname}")
             continue
         try:
             add_curb_chain(scene, cpts, side=cside, foot_w=cfw, curb_w=0.18, name=cname)
-            print(f"    curb OK: {cname} tele={TELEM['kerb_profiles'][-1]['max_curv_1m']}/{TELEM['kerb_profiles'][-1]['max_step_1m']}")
+            print(f"    curb OK: {cname} pts={[(round(x,2),round(z,2)) for x,z in cpts]} tele={TELEM['kerb_profiles'][-1]['max_curv_1m']}/{TELEM['kerb_profiles'][-1]['max_step_1m']}")
         except Exception as e:
             print(f"    curb FAIL: {cname}: {e}")
 
@@ -957,6 +997,8 @@ def build_scene():
         st = STYLE[gi]
         if st["kind"] == "garage":
             continue
+        if gi in (30, 35, 37, 38, 40):
+            continue  # Wernher-N rows get explicit flush sidewalk + full street connectors below
         cx, cz, L, W, yaw = float(b["cx"]), float(b["cz"]), float(b["L"]), float(b["W"]), float(b["yaw"])
         a = math.radians(yaw)
         ux, uz = math.cos(a), math.sin(a)
@@ -978,9 +1020,66 @@ def build_scene():
             if rect_clear(x0, x1, z0, z1):
                 apron_specs.append((f"Walk_g{gi:02d}", (round(x0, 2), round(x1, 2), round(z0, 2), round(z1, 2))))
                 break
-    # Keep at most 14 walkways (hero street-facing houses) to protect byte budget
-    for anm, arect in apron_specs[:14]:
+    # Keep at most 9 automatic walkways (hero street-facing houses) to protect byte budget
+    for anm, arect in apron_specs[:9]:
         H37.add_flush_paver_apron(scene, arect, mat=PAVER_MAT, grid_step=1.8, name=anm)
+        ap = H37.MZ37_TELEMETRY["parking_aprons"][-1]
+        TELEM["aprons"].append(ap)
+        print(f"    apron {anm} {arect} above={ap['max_above_fsb_m']}")
+
+    # ------------------------------------------------------------------
+    # D2) Explicit flush paver walkways/driveways (validated 0 asphalt, 0 occ_exist):
+    #   - Wernher-von-Braun N-row: continuous east sidewalk + full connectors to every
+    #     Haustuer (g30, g35, g37 detouring south of existing garage, g38, g40)
+    #   - MZ-03 NW: garage driveway apron linking the existing 2-bay garage to the road,
+    #     and continuous paver connector from the existing north house/court pad to road
+    # ------------------------------------------------------------------
+    explicit_aprons = [
+        ("Walk_Wern_Sidewalk", (110.2, 112.0, -190.6, -155.6), False),
+        ("Walk_g30_Street", (112.0, 133.98, -188.62, -187.08), False),
+        ("Walk_g35_Street", (112.0, 133.92, -180.88, -179.45), False),
+        ("Walk_g37_StreetA", (112.0, 131.95, -173.20, -171.80), False),
+        ("Walk_g37_StreetB", (131.95, 133.90, -174.70, -171.80), False),
+        ("Walk_g38_Street", (112.0, 135.82, -167.85, -166.45), False),
+        ("Walk_g40_Street", (112.0, 135.75, -160.15, -158.75), False),
+        ("Walk_kr50_Conn", (-199.50, -196.55, -792.50, -784.00), False),
+        ("Walk_kr50_Step", (-199.95, -199.45, -793.45, -792.45), True),
+        ("Walk_kr50_Bridge", (-200.98, -199.40, -777.18, -770.28), True),
+        ("Drive_kr_Garage", (-212.35, -207.30, -797.05, -771.15), True),
+        # Road-mouth strips closing the 2-bay garage driveway flush into the road
+        # edge (each strip verified asphalt-free on the exact mesh vertex grid).
+        ("Drive_kr_Mouth00", (-212.35, -211.95, -771.15, -770.53), True),
+        ("Drive_kr_Mouth01", (-211.95, -211.55, -771.15, -770.58), True),
+        ("Drive_kr_Mouth02", (-211.55, -211.15, -771.15, -770.63), True),
+        ("Drive_kr_Mouth03", (-211.15, -210.75, -771.15, -770.68), True),
+        ("Drive_kr_Mouth04", (-210.75, -210.35, -771.15, -770.72), True),
+        ("Drive_kr_Mouth05", (-210.35, -209.95, -771.15, -770.77), True),
+        ("Drive_kr_Mouth06", (-209.95, -209.55, -771.15, -770.82), True),
+        ("Drive_kr_Mouth07", (-209.55, -209.15, -771.15, -770.86), True),
+        ("Drive_kr_Mouth08", (-209.15, -208.75, -771.15, -770.91), True),
+        ("Drive_kr_Mouth09", (-208.75, -208.35, -771.15, -770.96), True),
+        ("Drive_kr_Mouth10", (-208.35, -207.95, -771.15, -771.00), True),
+        ("Drive_kr_Mouth11", (-207.95, -207.55, -771.15, -771.05), True),
+        ("Drive_kr_Mouth12", (-207.55, -207.30, -771.15, -771.08), True),
+        # SDS continuous sidewalk / bus-shelter apron connectors (verified 0 asphalt)
+        ("Walk_SDS_SignConn", (-398.0, -392.5, -353.0, -350.5), True),
+        ("Walk_SDS_ShelterApron", (-426.0, -419.5, -350.0, -346.0), True),
+        ("Walk_SDS_ShelterConn", (-424.5, -419.5, -346.0, -342.8), True),
+    ]
+    def rect_asphalt_free(x0, x1, z0, z1, step=0.2):
+        for x in np.arange(x0, x1 + 1e-6, step):
+            for z in np.arange(z0, z1 + 1e-6, step):
+                if is_asphalt(scene.fsb, float(x), float(z)):
+                    return False
+        return True
+    for anm, arect, bypass_occ in explicit_aprons:
+        x0, x1, z0, z1 = arect
+        chk_step = 0.02 if anm.startswith("Drive_kr_") else 0.2
+        ok_rect = rect_asphalt_free(x0, x1, z0, z1, step=chk_step) if bypass_occ else rect_clear(x0, x1, z0, z1, step=0.25)
+        if not ok_rect:
+            print(f"    explicit apron skip (occupied/asphalt): {anm} {arect}")
+            continue
+        H37.add_flush_paver_apron(scene, arect, mat=PAVER_MAT, grid_step=1.6, name=anm)
         ap = H37.MZ37_TELEMETRY["parking_aprons"][-1]
         TELEM["aprons"].append(ap)
         print(f"    apron {anm} {arect} above={ap['max_above_fsb_m']}")
@@ -989,11 +1088,13 @@ def build_scene():
     # E) Grounded sandstone retaining walls with granite coping
     # ------------------------------------------------------------------
     wall_specs = [
-        ("W_wern1", [(132.0, -190.6), (132.0, -187.4)]),
-        ("W_wern2", [(132.0, -184.4), (132.0, -181.6)]),
-        ("W_wern3", [(132.0, -177.9), (132.0, -175.0)]),
-        ("W_wern4", [(132.0, -171.0), (132.0, -167.9)]),
-        ("W_wern5", [(132.0, -164.0), (132.0, -160.2)]),
+        # Wernher-N retaining walls strictly between door walkway gaps so every flush
+        # paver connector passes unobstructed to its Haustuer threshold.
+        ("W_wern1", [(132.0, -190.6), (132.0, -188.95)]),
+        ("W_wern2", [(132.0, -184.4), (132.0, -181.45)]),
+        ("W_wern3", [(132.0, -177.9), (132.0, -175.1)]),
+        ("W_wern4", [(132.0, -171.0), (132.0, -168.25)]),
+        ("W_wern5", [(132.0, -164.0), (132.0, -160.55)]),
         ("W_wernS1", [(103.5, -190.4), (103.5, -186.1)]),
         ("W_wernS2", [(103.5, -183.0), (103.5, -178.0)]),
         ("W_wernS3", [(103.5, -175.2), (103.5, -170.0)]),
@@ -1001,7 +1102,6 @@ def build_scene():
         ("W_wernS5", [(103.5, -160.0), (103.5, -156.0)]),
         ("W_gl45a", [(-459.5, -252.8), (-456.2, -256.7)]),
         ("W_gl45b", [(-461.8, -251.0), (-459.0, -254.2)]),
-        ("W_kr50", [(-194.5, -798.3), (-189.5, -798.3)]),
         ("W_hir32", [(-397.0, -177.2), (-402.0, -179.6)]),
         ("W_gl27", [(-341.8, -184.4), (-339.0, -185.4)]),
     ]
@@ -1043,18 +1143,20 @@ def build_scene():
         ("H_gh_south_a", [(-361.6, -419.2), (-360.5, -411.4)], 1.10, 0.80, 103),
         ("H_gh_south_b", [(-359.5, -403.6), (-357.0, -385.0)], 1.12, 0.82, 104),
         ("H_gh_outer", [(-395.1, -491.1), (-394.6, -486.2)], 1.02, 0.76, 105),
-        ("H_wernN_a", [(131.55, -190.8), (131.55, -186.0)], 1.10, 0.78, 111),
-        ("H_wernN_b", [(131.55, -179.2), (131.55, -174.5)], 1.10, 0.78, 112),
-        ("H_wernN_c", [(131.55, -169.8), (131.55, -165.2)], 1.08, 0.76, 113),
-        ("H_wernN_d", [(131.55, -163.0), (131.55, -157.6)], 1.10, 0.78, 114),
+        ("H_wernN_a1", [(131.55, -190.8), (131.55, -189.05)], 1.10, 0.78, 111),
+        ("H_wernN_a2", [(131.55, -186.80), (131.55, -184.7)], 1.10, 0.78, 115),
+        ("H_wernN_b1", [(131.55, -179.35), (131.55, -177.8)], 1.10, 0.78, 112),
+        ("H_wernN_b2", [(131.55, -176.7), (131.55, -174.85)], 1.10, 0.78, 116),
+        ("H_wernN_c1", [(131.55, -169.8), (131.55, -168.20)], 1.08, 0.76, 113),
+        ("H_wernN_c2", [(131.55, -166.10), (131.55, -165.2)], 1.08, 0.76, 117),
+        ("H_wernN_d1", [(131.55, -163.0), (131.55, -160.45)], 1.10, 0.78, 114),
+        ("H_wernN_d2", [(131.55, -158.60), (131.55, -157.6)], 1.10, 0.78, 118),
         ("H_wernS", [(103.8, -185.0), (103.8, -156.5)], 1.06, 0.74, 121),
         ("H_gl41", [(-447.8, -273.3), (-456.5, -265.4)], 1.08, 0.78, 131),
         ("H_gl41_b", [(-452.6, -241.1), (-455.0, -236.0)], 1.08, 0.76, 132),
         ("H_gl53", [(-316.5, -177.0), (-313.5, -189.5)], 1.06, 0.76, 133),
         ("H_hir32", [(-397.5, -176.5), (-402.8, -179.6)], 1.08, 0.76, 134),
         ("H_hir28", [(-437.0, -189.5), (-433.0, -188.0)], 1.06, 0.74, 135),
-        ("H_kr50a", [(-208.0, -797.6), (-201.5, -797.6)], 1.08, 0.76, 141),
-        ("H_kr50b", [(-194.0, -797.6), (-190.2, -797.6)], 1.06, 0.74, 142),
         ("H_kr47", [(-189.5, -799.5), (-171.0, -802.4)], 1.10, 0.78, 143),
     ]
     for hname, hpts, hh, hw, hseed in hedge_specs:

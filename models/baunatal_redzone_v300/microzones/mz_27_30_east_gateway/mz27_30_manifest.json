@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.333,
+    "size_mib": 2.4782,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,7 +20,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.01297,
+    "wavy_curb_max_curv": 0.0,
     "max_parking_above_fsb_m": 0.022,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 10.3,
@@ -1216,57 +1216,23 @@
     "kerb_profiles": [
       {
         "name": "K1_MZ27_East_1105",
-        "max_curv_fine": 0.00345,
-        "max_curv_1m": 0.00344,
-        "max_step_1m": 0.0151,
-        "min_gap_vs_fsb_kerb_m": 0.05,
-        "curb_above_road_m_min": 0.13,
-        "curb_above_road_m_max": 0.13
-      },
-      {
-        "name": "K2_MZ27_West_1133",
-        "max_curv_fine": 0.00072,
-        "max_curv_1m": 0.0007,
-        "max_step_1m": 0.0034,
-        "min_gap_vs_fsb_kerb_m": 0.1885,
-        "curb_above_road_m_min": 0.13,
-        "curb_above_road_m_max": 0.13
+        "max_curv_fine": 0.0,
+        "max_curv_1m": 0.0,
+        "max_step_1m": 0.027,
+        "min_gap_vs_fsb_kerb_m": 0.1638,
+        "curb_above_road_m_min": 0.125,
+        "curb_above_road_m_max": 0.125,
+        "road_edge_residual_m": 0.0074
       },
       {
         "name": "K4_MZ27_NEast_1096",
-        "max_curv_fine": 0.00257,
-        "max_curv_1m": 0.00255,
-        "max_step_1m": 0.0116,
-        "min_gap_vs_fsb_kerb_m": 0.0674,
-        "curb_above_road_m_min": 0.13,
-        "curb_above_road_m_max": 0.13
-      },
-      {
-        "name": "K7_MZ30_East_1205",
-        "max_curv_fine": 0.00401,
-        "max_curv_1m": 0.00411,
-        "max_step_1m": 0.0259,
-        "min_gap_vs_fsb_kerb_m": 0.034,
-        "curb_above_road_m_min": 0.185,
-        "curb_above_road_m_max": 0.244
-      },
-      {
-        "name": "K8_MZ30_West_1197",
-        "max_curv_fine": 0.01297,
-        "max_curv_1m": 0.01286,
-        "max_step_1m": 0.0262,
-        "min_gap_vs_fsb_kerb_m": 0.034,
-        "curb_above_road_m_min": 0.189,
-        "curb_above_road_m_max": 0.227
-      },
-      {
-        "name": "K10_MZ30_W2_1182",
-        "max_curv_fine": 0.01221,
-        "max_curv_1m": 0.01074,
-        "max_step_1m": 0.0258,
-        "min_gap_vs_fsb_kerb_m": 0.034,
-        "curb_above_road_m_min": 0.239,
-        "curb_above_road_m_max": 0.277
+        "max_curv_fine": 0.0,
+        "max_curv_1m": 0.0,
+        "max_step_1m": 0.0192,
+        "min_gap_vs_fsb_kerb_m": 0.1755,
+        "curb_above_road_m_min": 0.125,
+        "curb_above_road_m_max": 0.125,
+        "road_edge_residual_m": 0.0002
       }
     ],
     "bldg_custom_details": [
@@ -1275,7 +1241,8 @@
         "detail": "recessed_door",
         "face": "W",
         "u": 4.1,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_s1_ost_apotheke",
@@ -1289,14 +1256,17 @@
         "building": "mz27_s2_mitte_baeckerei",
         "detail": "garage_door",
         "face": "W",
-        "u": 4.0
+        "u": 4.0,
+        "sill_y": 205.312,
+        "ground_y": 205.28
       },
       {
         "building": "mz27_s2_mitte_baeckerei",
         "detail": "recessed_door",
         "face": "S",
         "u": 5.5,
-        "style": "timber"
+        "style": "timber",
+        "steps": 3
       },
       {
         "building": "mz27_s2_mitte_baeckerei",
@@ -1308,16 +1278,11 @@
       },
       {
         "building": "mz27_w0_round_nimet_markt",
-        "detail": "garage_door",
-        "face": "N",
-        "u": 4.0
-      },
-      {
-        "building": "mz27_w0_round_nimet_markt",
         "detail": "recessed_door",
         "face": "W",
         "u": 4.0,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_w0_round_nimet_markt",
@@ -1330,15 +1295,18 @@
       {
         "building": "mz27_w1_gartenhaus",
         "detail": "garage_door",
-        "face": "N",
-        "u": 4.0
+        "face": "E",
+        "u": 1.9,
+        "sill_y": 205.111,
+        "ground_y": 205.079
       },
       {
         "building": "mz27_w1_gartenhaus",
         "detail": "recessed_door",
         "face": "E",
         "u": 4.25,
-        "style": "timber"
+        "style": "timber",
+        "steps": 3
       },
       {
         "building": "mz27_w1_gartenhaus",
@@ -1352,14 +1320,17 @@
         "building": "mz27_w2_remise",
         "detail": "garage_door",
         "face": "E",
-        "u": 4.0
+        "u": 4.0,
+        "sill_y": 205.074,
+        "ground_y": 205.042
       },
       {
         "building": "mz27_w2_remise",
         "detail": "recessed_door",
         "face": "N",
         "u": 3.0,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_w2_remise",
@@ -1373,14 +1344,17 @@
         "building": "mz27_c1_insel_nord",
         "detail": "garage_door",
         "face": "E",
-        "u": 3.25
+        "u": 3.25,
+        "sill_y": 205.403,
+        "ground_y": 205.371
       },
       {
         "building": "mz27_c1_insel_nord",
         "detail": "recessed_door",
         "face": "W",
         "u": 3.25,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_c1_insel_nord",
@@ -1394,14 +1368,17 @@
         "building": "mz27_c1_insel_sued",
         "detail": "garage_door",
         "face": "E",
-        "u": 3.1
+        "u": 3.1,
+        "sill_y": 205.328,
+        "ground_y": 205.296
       },
       {
         "building": "mz27_c1_insel_sued",
         "detail": "recessed_door",
         "face": "W",
-        "u": 4.5,
-        "style": "anthracite"
+        "u": 3.1,
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_c1_insel_sued",
@@ -1415,14 +1392,17 @@
         "building": "mz27_c2_sued",
         "detail": "garage_door",
         "face": "W",
-        "u": 3.1
+        "u": 3.1,
+        "sill_y": 205.378,
+        "ground_y": 205.346
       },
       {
         "building": "mz27_c2_sued",
         "detail": "recessed_door",
         "face": "N",
         "u": 5.5,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_c2_sued",
@@ -1435,15 +1415,18 @@
       {
         "building": "mz27_c3_mitte",
         "detail": "garage_door",
-        "face": "N",
-        "u": 5.5
+        "face": "W",
+        "u": 1.45,
+        "sill_y": 205.432,
+        "ground_y": 205.4
       },
       {
         "building": "mz27_c3_mitte",
         "detail": "recessed_door",
         "face": "W",
-        "u": 3.75,
-        "style": "anthracite"
+        "u": 4.35,
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_c3_mitte",
@@ -1456,15 +1439,18 @@
       {
         "building": "mz27_c4_ost",
         "detail": "garage_door",
-        "face": "N",
-        "u": 4.75
+        "face": "W",
+        "u": 1.75,
+        "sill_y": 205.411,
+        "ground_y": 205.379
       },
       {
         "building": "mz27_c4_ost",
         "detail": "recessed_door",
         "face": "W",
-        "u": 3.6,
-        "style": "anthracite"
+        "u": 5.6,
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_c4_ost",
@@ -1477,15 +1463,18 @@
       {
         "building": "mz27_c5_extra",
         "detail": "garage_door",
-        "face": "E",
-        "u": 4.0
+        "face": "W",
+        "u": 3.8,
+        "sill_y": 205.362,
+        "ground_y": 205.33
       },
       {
         "building": "mz27_c5_extra",
         "detail": "recessed_door",
         "face": "N",
         "u": 6.0,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_c5_extra",
@@ -1498,15 +1487,18 @@
       {
         "building": "mz27_n1_nord",
         "detail": "garage_door",
-        "face": "N",
-        "u": 6.0
+        "face": "W",
+        "u": 6.2,
+        "sill_y": 204.766,
+        "ground_y": 204.734
       },
       {
         "building": "mz27_n1_nord",
         "detail": "recessed_door",
         "face": "S",
         "u": 6.0,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_n1_nord",
@@ -1519,15 +1511,18 @@
       {
         "building": "mz27_n2_alt",
         "detail": "garage_door",
-        "face": "W",
-        "u": 3.75
+        "face": "S",
+        "u": 5.5,
+        "sill_y": 205.056,
+        "ground_y": 205.024
       },
       {
         "building": "mz27_n2_alt",
         "detail": "recessed_door",
         "face": "E",
         "u": 3.75,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz27_n2_alt",
@@ -1539,16 +1534,11 @@
       },
       {
         "building": "mz30_sw1_praxis",
-        "detail": "garage_door",
-        "face": "N",
-        "u": 5.5
-      },
-      {
-        "building": "mz30_sw1_praxis",
         "detail": "recessed_door",
         "face": "E",
         "u": 2.4,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz30_sw1_praxis",
@@ -1562,14 +1552,17 @@
         "building": "mz30_sw2_wohn",
         "detail": "garage_door",
         "face": "E",
-        "u": 2.8
+        "u": 2.8,
+        "sill_y": 203.621,
+        "ground_y": 203.589
       },
       {
         "building": "mz30_sw2_wohn",
         "detail": "recessed_door",
         "face": "S",
         "u": 5.5,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz30_sw2_wohn",
@@ -1583,14 +1576,17 @@
         "building": "mz30_w1_nord",
         "detail": "garage_door",
         "face": "E",
-        "u": 2.5
+        "u": 2.5,
+        "sill_y": 205.59,
+        "ground_y": 205.558
       },
       {
         "building": "mz30_w1_nord",
         "detail": "recessed_door",
         "face": "S",
         "u": 4.75,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz30_w1_nord",
@@ -1604,14 +1600,17 @@
         "building": "mz30_n_garten",
         "detail": "garage_door",
         "face": "E",
-        "u": 2.4
+        "u": 2.4,
+        "sill_y": 205.981,
+        "ground_y": 205.949
       },
       {
         "building": "mz30_n_garten",
         "detail": "recessed_door",
         "face": "N",
         "u": 4.5,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz30_n_garten",
@@ -1624,15 +1623,18 @@
       {
         "building": "mz30_mid_infill",
         "detail": "garage_door",
-        "face": "E",
-        "u": 2.4
+        "face": "N",
+        "u": 5.45,
+        "sill_y": 204.973,
+        "ground_y": 204.941
       },
       {
         "building": "mz30_mid_infill",
         "detail": "recessed_door",
         "face": "S",
         "u": 5.5,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz30_mid_infill",
@@ -1645,15 +1647,18 @@
       {
         "building": "mz30_eck_infill",
         "detail": "garage_door",
-        "face": "S",
-        "u": 4.25
+        "face": "N",
+        "u": 1.6,
+        "sill_y": 204.582,
+        "ground_y": 204.55
       },
       {
         "building": "mz30_eck_infill",
         "detail": "recessed_door",
         "face": "N",
         "u": 4.25,
-        "style": "anthracite"
+        "style": "anthracite",
+        "steps": 3
       },
       {
         "building": "mz30_eck_infill",
@@ -1662,6 +1667,16 @@
           1176.5,
           -437.5
         ]
+      },
+      {
+        "detail": "corner_facade_overlay",
+        "front_plane_offset": 917.148,
+        "length_m": 19.6,
+        "depth_m": 8.0,
+        "floors": 3,
+        "windows": 14,
+        "forecourt_max_above_m": 0.022,
+        "mask_registered": false
       }
     ],
     "parking_aprons": [
@@ -1730,8 +1745,8 @@
         "rect": [
           1106.0,
           1107.42,
-          -437.2,
-          -436.0
+          -438.6,
+          -437.4
         ],
         "max_above_fsb_m": 0.022
       },
@@ -1750,8 +1765,8 @@
         "rect": [
           1113.0,
           1113.92,
-          -394.9,
-          -393.7
+          -394.3,
+          -393.1
         ],
         "max_above_fsb_m": 0.022
       },
@@ -1760,8 +1775,8 @@
         "rect": [
           1127.45,
           1129.17,
-          -410.6,
-          -409.4
+          -408.6,
+          -407.4
         ],
         "max_above_fsb_m": 0.022
       },
@@ -1857,215 +1872,535 @@
       },
       {
         "name": "DRV_s2_W",
-        "rect": [
-          1093.45,
-          1094.42,
-          -363.8,
-          -361.2
+        "house": "m27_s2_mitte",
+        "face": "W",
+        "u": 4.0,
+        "stops_m": [
+          2.74,
+          3.18,
+          3.62,
+          4.06,
+          4.54
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_w0_N",
-        "rect": [
-          1068.45,
-          1071.05,
-          -413.0,
-          -412.08
+        "name": "DRV_w1_E",
+        "house": "m27_w1_garten",
+        "face": "E",
+        "u": 1.9,
+        "stops_m": [
+          1.58,
+          1.82,
+          2.02,
+          2.26,
+          2.46
         ],
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "DRV_w1_N",
-        "rect": [
-          1080.45,
-          1083.05,
-          -460.5,
-          -458.08
-        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_w2_E",
-        "rect": [
-          1091.08,
-          1092.5,
-          -471.3,
-          -468.7
+        "house": "m27_w2_remise",
+        "face": "E",
+        "u": 4.0,
+        "stops_m": [
+          2.78,
+          3.1,
+          3.38,
+          3.66,
+          3.98
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_c1n_E",
-        "rect": [
-          1118.83,
-          1120.75,
-          -449.3,
-          -446.7
+        "house": "m27_c1_insel_n",
+        "face": "E",
+        "u": 3.25,
+        "stops_m": [
+          7.14,
+          7.46,
+          7.78,
+          8.1,
+          8.42
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_c1s_E",
-        "rect": [
-          1116.58,
-          1118.5,
-          -439.3,
-          -436.7
+        "house": "m27_c1_insel_s",
+        "face": "E",
+        "u": 3.1,
+        "stops_m": [
+          4.62,
+          4.94,
+          5.26,
+          5.58,
+          5.9
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_c2_W",
-        "rect": [
-          1101.7,
-          1103.42,
-          -375.8,
-          -373.2
+        "house": "m27_c2_sued",
+        "face": "W",
+        "u": 3.1,
+        "stops_m": [
+          3.7,
+          4.18,
+          4.62,
+          5.06,
+          5.5
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_c3_N",
-        "rect": [
-          1118.2,
-          1120.8,
-          -399.85,
-          -398.13
+        "name": "DRV_c3_W",
+        "house": "m27_c3_mitte",
+        "face": "W",
+        "u": 1.45,
+        "stops_m": [
+          1.14,
+          1.46,
+          1.78,
+          2.14,
+          2.46
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_c4_N",
-        "rect": [
-          1132.7,
-          1135.3,
-          -415.6,
-          -413.68
+        "name": "DRV_c4_W",
+        "house": "m27_c4_ost",
+        "face": "W",
+        "u": 1.75,
+        "stops_m": [
+          8.94,
+          9.26,
+          9.58,
+          9.9,
+          10.26
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_c5_E",
-        "rect": [
-          1137.58,
-          1139.3,
-          -419.8,
-          -417.2
+        "name": "DRV_c5_W",
+        "house": "m27_c5_extra",
+        "face": "W",
+        "u": 3.8,
+        "stops_m": [
+          1.82,
+          2.18,
+          2.5,
+          2.82,
+          3.14
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_n1_N",
-        "rect": [
-          1095.2,
-          1097.8,
-          -501.5,
-          -499.58
+        "name": "DRV_n1_W",
+        "house": "m27_n1_nord",
+        "face": "W",
+        "u": 6.2,
+        "stops_m": [
+          4.58,
+          3.86,
+          3.14,
+          2.42,
+          1.7
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_n2_W",
-        "rect": [
-          1116.7,
-          1117.42,
-          -472.3,
-          -469.7
+        "name": "DRV_n2_S",
+        "house": "m27_n2_alt",
+        "face": "S",
+        "u": 5.5,
+        "stops_m": [
+          4.02,
+          4.58,
+          5.14,
+          5.7,
+          6.22
         ],
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "DRV_sw1_N",
-        "rect": [
-          1156.7,
-          1159.3,
-          -457.9,
-          -455.98
-        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_sw2_E",
-        "rect": [
-          1196.58,
-          1198.5,
-          -450.3,
-          -447.7
+        "house": "m30_sw2_wohn",
+        "face": "E",
+        "u": 2.8,
+        "stops_m": [
+          5.78,
+          5.22,
+          4.62,
+          4.06,
+          3.46
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_w1n_E",
-        "rect": [
-          1162.83,
-          1163.85,
-          -388.8,
-          -386.2
+        "house": "m30_w1_nord",
+        "face": "E",
+        "u": 2.5,
+        "stops_m": [
+          2.1,
+          1.7,
+          1.42,
+          1.22,
+          1.1
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
         "name": "DRV_ng_E",
-        "rect": [
-          1166.08,
-          1167.9,
-          -368.8,
-          -366.2
+        "house": "m30_n_garten",
+        "face": "E",
+        "u": 2.4,
+        "stops_m": [
+          2.42,
+          2.58,
+          2.54,
+          2.62,
+          2.58
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_mid_E",
-        "rect": [
-          1168.58,
-          1170.5,
-          -440.8,
-          -438.2
+        "name": "DRV_mid_N",
+        "house": "m30_mid_infill",
+        "face": "N",
+        "u": 5.45,
+        "stops_m": [
+          1.58,
+          1.66,
+          1.78,
+          1.86,
+          1.98
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "DRV_eck_S",
-        "rect": [
-          1176.2,
-          1178.8,
-          -435.02,
-          -433.1
+        "name": "DRV_eck_N",
+        "house": "m30_eck_infill",
+        "face": "N",
+        "u": 1.6,
+        "stops_m": [
+          1.06,
+          1.14,
+          1.26,
+          1.34,
+          1.42
         ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      }
+    ],
+    "garage_driveways": [
+      {
+        "name": "DRV_s2_W",
+        "house": "m27_s2_mitte",
+        "face": "W",
+        "u": 4.0,
+        "stops_m": [
+          2.74,
+          3.18,
+          3.62,
+          4.06,
+          4.54
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_w1_E",
+        "house": "m27_w1_garten",
+        "face": "E",
+        "u": 1.9,
+        "stops_m": [
+          1.58,
+          1.82,
+          2.02,
+          2.26,
+          2.46
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_w2_E",
+        "house": "m27_w2_remise",
+        "face": "E",
+        "u": 4.0,
+        "stops_m": [
+          2.78,
+          3.1,
+          3.38,
+          3.66,
+          3.98
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_c1n_E",
+        "house": "m27_c1_insel_n",
+        "face": "E",
+        "u": 3.25,
+        "stops_m": [
+          7.14,
+          7.46,
+          7.78,
+          8.1,
+          8.42
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_c1s_E",
+        "house": "m27_c1_insel_s",
+        "face": "E",
+        "u": 3.1,
+        "stops_m": [
+          4.62,
+          4.94,
+          5.26,
+          5.58,
+          5.9
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_c2_W",
+        "house": "m27_c2_sued",
+        "face": "W",
+        "u": 3.1,
+        "stops_m": [
+          3.7,
+          4.18,
+          4.62,
+          5.06,
+          5.5
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_c3_W",
+        "house": "m27_c3_mitte",
+        "face": "W",
+        "u": 1.45,
+        "stops_m": [
+          1.14,
+          1.46,
+          1.78,
+          2.14,
+          2.46
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_c4_W",
+        "house": "m27_c4_ost",
+        "face": "W",
+        "u": 1.75,
+        "stops_m": [
+          8.94,
+          9.26,
+          9.58,
+          9.9,
+          10.26
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_c5_W",
+        "house": "m27_c5_extra",
+        "face": "W",
+        "u": 3.8,
+        "stops_m": [
+          1.82,
+          2.18,
+          2.5,
+          2.82,
+          3.14
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_n1_W",
+        "house": "m27_n1_nord",
+        "face": "W",
+        "u": 6.2,
+        "stops_m": [
+          4.58,
+          3.86,
+          3.14,
+          2.42,
+          1.7
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_n2_S",
+        "house": "m27_n2_alt",
+        "face": "S",
+        "u": 5.5,
+        "stops_m": [
+          4.02,
+          4.58,
+          5.14,
+          5.7,
+          6.22
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_sw2_E",
+        "house": "m30_sw2_wohn",
+        "face": "E",
+        "u": 2.8,
+        "stops_m": [
+          5.78,
+          5.22,
+          4.62,
+          4.06,
+          3.46
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_w1n_E",
+        "house": "m30_w1_nord",
+        "face": "E",
+        "u": 2.5,
+        "stops_m": [
+          2.1,
+          1.7,
+          1.42,
+          1.22,
+          1.1
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_ng_E",
+        "house": "m30_n_garten",
+        "face": "E",
+        "u": 2.4,
+        "stops_m": [
+          2.42,
+          2.58,
+          2.54,
+          2.62,
+          2.58
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_mid_N",
+        "house": "m30_mid_infill",
+        "face": "N",
+        "u": 5.45,
+        "stops_m": [
+          1.58,
+          1.66,
+          1.78,
+          1.86,
+          1.98
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "DRV_eck_N",
+        "house": "m30_eck_infill",
+        "face": "N",
+        "u": 1.6,
+        "stops_m": [
+          1.06,
+          1.14,
+          1.26,
+          1.34,
+          1.42
+        ],
+        "edge_gap_to_asphalt_m": 0.22,
+        "connected": true,
         "max_above_fsb_m": 0.022
       }
     ],
     "curbs": [
       {
         "name": "K1_MZ27_East_1105",
-        "side": "E",
-        "points": 12
-      },
-      {
-        "name": "K2_MZ27_West_1133",
-        "side": "W",
-        "points": 13
+        "style": "BordsteinGranitDE",
+        "width_m": 0.16,
+        "height_m": 0.125,
+        "points": 12,
+        "footpath": false
       },
       {
         "name": "K4_MZ27_NEast_1096",
-        "side": "E",
-        "points": 13
-      },
-      {
-        "name": "K7_MZ30_East_1205",
-        "side": "E",
-        "points": 27
-      },
-      {
-        "name": "K8_MZ30_West_1197",
-        "side": "W",
-        "points": 19
-      },
-      {
-        "name": "K10_MZ30_W2_1182",
-        "side": "W",
-        "points": 11
+        "style": "BordsteinGranitDE",
+        "width_m": 0.16,
+        "height_m": 0.125,
+        "points": 13,
+        "footpath": false
       }
     ],
     "walls": [
@@ -2117,7 +2452,7 @@
       },
       {
         "name": "hedge_w1_e",
-        "len": 6.0
+        "len": 3.4
       },
       {
         "name": "hedge_w2_e",
@@ -2137,7 +2472,7 @@
       },
       {
         "name": "hedge_n2_s",
-        "len": 9.0
+        "len": 2.4
       },
       {
         "name": "hedge_ng_s",

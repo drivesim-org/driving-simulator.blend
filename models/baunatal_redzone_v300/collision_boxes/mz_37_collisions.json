@@ -1,7 +1,7 @@
 {
   "zone": "mz_37",
   "zone_id": "bz_mz37_max_kolbe_detail",
-  "count": 14,
+  "count": 13,
   "boxes": [
     {
       "id": "bz_mz37_max_kolbe_detail_W2_B08_S_00",
@@ -306,42 +306,6 @@
         [
           937.5,
           137.5
-        ]
-      ]
-    },
-    {
-      "id": "mz37_b09_central_garden",
-      "kind": "building",
-      "landmark_id": "bz_mz37_max_kolbe_detail",
-      "cx": 984.5,
-      "cz": 54.25,
-      "length": 20.0,
-      "width": 14.5,
-      "yawDeg": 0.0,
-      "baseY": 202.69,
-      "height": 12.75,
-      "aabb": [
-        974.5,
-        994.5,
-        47.0,
-        61.5
-      ],
-      "footprint_xz": [
-        [
-          974.5,
-          61.5
-        ],
-        [
-          994.5,
-          61.5
-        ],
-        [
-          994.5,
-          47.0
-        ],
-        [
-          974.5,
-          47.0
         ]
       ]
     },

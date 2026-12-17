@@ -80,24 +80,24 @@
       "id": "bz_z4_streetscape_roundabouts",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_streetscape_roundabouts.blend",
-      "size_mib": 3.388,
-      "verts": 30886,
-      "polys": 19403,
+      "size_mib": 3.379,
+      "verts": 30825,
+      "polys": 19256,
       "materials": 35,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
         "errors": [],
-        "size_mib": 3.388,
+        "size_mib": 3.379,
         "image_count": 19,
         "mesh_count": 1,
-        "material_count": 29
+        "material_count": 28
       },
-      "medians": 325,
+      "medians": 326,
       "shelters": 3,
       "walls": 51,
       "guardrails": 24,
-      "lamps": 25,
-      "signs": 7,
+      "lamps": 30,
+      "signs": 8,
       "bollards": 57,
       "clear_trees": [
         {

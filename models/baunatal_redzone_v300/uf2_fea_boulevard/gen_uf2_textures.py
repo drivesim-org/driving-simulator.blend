@@ -221,12 +221,100 @@ def generate_botanical_shrub_png():
     _save_png(im, "uf2_botanical_shrub_512.png")
 
 
+def generate_bordstein_granit_de_textures():
+    """
+    Generate crisp neutral cool-grey flamed German granite curbstone PBR textures
+    (BordsteinGranitDE standard for UF-2 FEA curbs):
+      - 256x256 baseline SOF0 diffuse, tangent-space normal, roughness maps
+      - Neutral cool-grey flamed granite (mean RGB ~ [152, 155, 160], ZERO brown/beige cast)
+      - 1.0 m stone joint grooves along V boundary (matches UF-2 curb ribbon UVs)
+      - Subtle sawn top-front bevel highlight along U=0 edge
+    """
+    W = 256
+    rng_g = np.random.default_rng(7501)
+    arr = np.full((W, W, 3), [158.0, 161.0, 166.0], dtype=np.float32)
+
+    coarse = rng_g.normal(0.0, 8.5, size=(W // 4, W // 4))
+    coarse_im = Image.fromarray(np.clip(coarse * 8.0 + 128.0, 0, 255).astype(np.uint8), mode="L")
+    coarse_up = np.asarray(coarse_im.resize((W, W), Image.Resampling.BILINEAR), dtype=np.float32) - 128.0
+    medium = rng_g.normal(0.0, 7.0, size=(W // 2, W // 2))
+    medium_im = Image.fromarray(np.clip(medium * 8.0 + 128.0, 0, 255).astype(np.uint8), mode="L")
+    medium_up = np.asarray(medium_im.resize((W, W), Image.Resampling.BILINEAR), dtype=np.float32) - 128.0
+    fine = rng_g.normal(0.0, 6.5, size=(W, W))
+    grain = coarse_up * 0.45 + medium_up * 0.35 + fine * 0.55
+    fleck = rng_g.choice([-14.0, -7.0, 0.0, 0.0, 0.0, 7.0, 13.0], size=(W, W))
+    grain += fleck
+    arr[:, :, 0] += grain * 1.00
+    arr[:, :, 1] += grain * 1.01
+    arr[:, :, 2] += grain * 1.04
+
+    joint = np.zeros((W, W), dtype=np.float32)
+    edge_hi = np.zeros((W, W), dtype=np.float32)
+    for y in range(W):
+        dv = min(y, W - 1 - y)
+        if dv <= 3:
+            joint[y, :] = 1.0 - dv / 4.2
+        elif dv <= 8:
+            joint[y, :] = 0.25 * (1.0 - (dv - 4) / 5.0)
+        if 4 <= dv <= 10:
+            edge_hi[y, :] = (1.0 - abs(dv - 6.5) / 2.5) * 11.0
+
+    arr *= (1.0 - 0.62 * np.clip(joint, 0.0, 1.0))[:, :, None]
+    arr += edge_hi[:, :, None]
+
+    for x in range(W):
+        if x <= 7:
+            arr[:, x, :] += (1.0 - x / 8.0) * 12.0
+        elif x <= 14:
+            arr[:, x, :] += (1.0 - (x - 8) / 7.0) * 4.0
+        arr[:, x, :] *= 1.015 - 0.05 * (x / float(W - 1))
+        arr[:, x, :] *= 0.985 + 0.035 * math.sin(x * 0.045 + 0.8)
+    arr = np.clip(arr, 18.0, 245.0)
+    _save_jpg(Image.fromarray(arr.astype(np.uint8), mode="RGB"), "uf2_bordstein_granit_de_diff.jpg", quality=86)
+
+    height = np.full((W, W), 0.5, dtype=np.float32)
+    height += np.clip(grain * 0.0022, -0.025, 0.025)
+    for y in range(W):
+        dv = min(y, W - 1 - y)
+        if dv <= 4:
+            height[y, :] = 0.18 + dv * 0.065
+        elif dv <= 9:
+            t = (dv - 4) / 5.0
+            height[y, :] = 0.44 + t * 0.06
+    for x in range(W):
+        if x <= 7:
+            height[:, x] -= 0.14 * (1.0 - x / 8.0) ** 1.4
+    gx = np.zeros_like(height)
+    gy = np.zeros_like(height)
+    gx[:, 1:-1] = (height[:, 2:] - height[:, :-2]) * 1.8
+    gy[1:-1, :] = (height[2:, :] - height[:-2, :]) * 1.8
+    nx_ = -gx
+    ny_ = -gy
+    nz_ = np.ones_like(height)
+    inv_len = 1.0 / np.sqrt(nx_ * nx_ + ny_ * ny_ + nz_ * nz_)
+    nx_ *= inv_len
+    ny_ *= inv_len
+    nz_ *= inv_len
+    n_rgb = np.stack([
+        (nx_ * 0.5 + 0.5) * 255.0,
+        (ny_ * 0.5 + 0.5) * 255.0,
+        (nz_ * 0.5 + 0.5) * 255.0,
+    ], axis=-1)
+    _save_jpg(Image.fromarray(np.clip(n_rgb, 0, 255).astype(np.uint8)), "uf2_bordstein_granit_de_nor.jpg", quality=86)
+
+    rough = np.full((W, W), 0.80, dtype=np.float32) + np.clip(grain * 0.002, -0.05, 0.05)
+    rough = np.clip(rough + np.clip(joint, 0.0, 1.0) * 0.16 - np.clip(edge_hi / 11.0, 0.0, 1.0) * 0.14, 0.45, 0.98)
+    r_rgb = np.stack([rough * 255.0] * 3, axis=2)
+    _save_jpg(Image.fromarray(np.clip(r_rgb, 0, 255).astype(np.uint8)), "uf2_bordstein_granit_de_rough.jpg", quality=82)
+
+
 def generate_all():
     rng = random.Random(20261213)
     np_rng = np.random.default_rng(20261213)
 
     generate_botanical_privet_png()
     generate_botanical_shrub_png()
+    generate_bordstein_granit_de_textures()
 
     # 1. Second Home Jugendzentrum colorful mural + warm terracotta brick/plaster (step_23_shot_1)
     im = Image.new("RGB", (1024, 512), (148, 66, 48))

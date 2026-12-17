@@ -1,7 +1,7 @@
 {
   "zone": "mz_01_07",
   "zone_id": "bz_mz01_07_west_polish",
-  "count": 50,
+  "count": 47,
   "boxes": [
     {
       "id": "mz0107_g19",
@@ -1012,78 +1012,6 @@
       ]
     },
     {
-      "id": "mz0107_g50",
-      "kind": "building",
-      "landmark_id": "bz_mz01_07_west_polish",
-      "cx": -202.63,
-      "cz": -804.51,
-      "length": 12.32,
-      "width": 7.25,
-      "yawDeg": -5.99,
-      "baseY": 225.204,
-      "height": 8.4,
-      "aabb": [
-        -209.13,
-        -196.13,
-        -808.76,
-        -800.26
-      ],
-      "footprint_xz": [
-        [
-          -208.38,
-          -800.26
-        ],
-        [
-          -196.13,
-          -801.55
-        ],
-        [
-          -196.88,
-          -808.76
-        ],
-        [
-          -209.13,
-          -807.47
-        ]
-      ]
-    },
-    {
-      "id": "mz0107_g51",
-      "kind": "building",
-      "landmark_id": "bz_mz01_07_west_polish",
-      "cx": -194.4,
-      "cz": -804.6,
-      "length": 6.0,
-      "width": 2.2,
-      "yawDeg": 84.0,
-      "baseY": 224.493,
-      "height": 8.9,
-      "aabb": [
-        -195.81,
-        -192.99,
-        -807.7,
-        -801.5
-      ],
-      "footprint_xz": [
-        [
-          -195.81,
-          -807.47
-        ],
-        [
-          -195.18,
-          -801.5
-        ],
-        [
-          -192.99,
-          -801.73
-        ],
-        [
-          -193.62,
-          -807.7
-        ]
-      ]
-    },
-    {
       "id": "mz0107_g52",
       "kind": "building",
       "landmark_id": "bz_mz01_07_west_polish",
@@ -1160,17 +1088,17 @@
       "kind": "wall",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": 132.0,
-      "cz": -189.0,
-      "length": 3.2,
+      "cz": -189.77,
+      "length": 1.65,
       "width": 0.34,
       "yawDeg": 0.0,
       "baseY": 218.629,
       "height": 1.05,
       "aabb": [
-        130.4,
-        133.6,
-        -189.17,
-        -188.83
+        131.18,
+        132.82,
+        -189.94,
+        -189.6
       ]
     },
     {
@@ -1178,17 +1106,17 @@
       "kind": "wall",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": 132.0,
-      "cz": -183.0,
-      "length": 2.8,
+      "cz": -182.93,
+      "length": 2.95,
       "width": 0.34,
       "yawDeg": 0.0,
       "baseY": 218.714,
       "height": 1.05,
       "aabb": [
-        130.6,
-        133.4,
-        -183.17,
-        -182.83
+        130.52,
+        133.48,
+        -183.09,
+        -182.76
       ]
     },
     {
@@ -1196,17 +1124,17 @@
       "kind": "wall",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": 132.0,
-      "cz": -176.45,
-      "length": 2.9,
+      "cz": -176.5,
+      "length": 2.8,
       "width": 0.34,
       "yawDeg": 0.0,
       "baseY": 218.749,
       "height": 1.05,
       "aabb": [
-        130.55,
-        133.45,
-        -176.62,
-        -176.28
+        130.6,
+        133.4,
+        -176.67,
+        -176.33
       ]
     },
     {
@@ -1214,17 +1142,17 @@
       "kind": "wall",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": 132.0,
-      "cz": -169.45,
-      "length": 3.1,
+      "cz": -169.62,
+      "length": 2.75,
       "width": 0.34,
       "yawDeg": 0.0,
-      "baseY": 218.67,
+      "baseY": 218.678,
       "height": 1.05,
       "aabb": [
-        130.45,
-        133.55,
-        -169.62,
-        -169.28
+        130.62,
+        133.38,
+        -169.79,
+        -169.46
       ]
     },
     {
@@ -1232,17 +1160,17 @@
       "kind": "wall",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": 132.0,
-      "cz": -162.1,
-      "length": 3.8,
+      "cz": -162.28,
+      "length": 3.45,
       "width": 0.34,
       "yawDeg": 0.0,
-      "baseY": 218.202,
+      "baseY": 218.235,
       "height": 1.05,
       "aabb": [
-        130.1,
-        133.9,
-        -162.27,
-        -161.93
+        130.28,
+        133.72,
+        -162.44,
+        -162.11
       ]
     },
     {
@@ -1354,24 +1282,6 @@
       ]
     },
     {
-      "id": "bz_mz01_07_west_polish_W_kr50_00",
-      "kind": "wall",
-      "landmark_id": "bz_mz01_07_west_polish",
-      "cx": -192.0,
-      "cz": -798.3,
-      "length": 5.0,
-      "width": 0.34,
-      "yawDeg": 90.0,
-      "baseY": 225.83,
-      "height": 1.952,
-      "aabb": [
-        -192.17,
-        -191.83,
-        -800.8,
-        -795.8
-      ]
-    },
-    {
       "id": "bz_mz01_07_west_polish_W_hir32_00",
       "kind": "wall",
       "landmark_id": "bz_mz01_07_west_polish",
@@ -1408,7 +1318,7 @@
       ]
     },
     {
-      "id": "bz_mz01_07_west_polish_deutsche_post_box_47",
+      "id": "bz_mz01_07_west_polish_deutsche_post_box_44",
       "kind": "deutsche_post_box",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": -438.0,
@@ -1426,7 +1336,7 @@
       ]
     },
     {
-      "id": "bz_mz01_07_west_polish_deutsche_post_box_48",
+      "id": "bz_mz01_07_west_polish_deutsche_post_box_45",
       "kind": "deutsche_post_box",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": -469.8,
@@ -1444,7 +1354,7 @@
       ]
     },
     {
-      "id": "bz_mz01_07_west_polish_deutsche_post_box_49",
+      "id": "bz_mz01_07_west_polish_deutsche_post_box_46",
       "kind": "deutsche_post_box",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": 104.5,
@@ -1462,7 +1372,7 @@
       ]
     },
     {
-      "id": "bz_mz01_07_west_polish_deutsche_post_box_50",
+      "id": "bz_mz01_07_west_polish_deutsche_post_box_47",
       "kind": "deutsche_post_box",
       "landmark_id": "bz_mz01_07_west_polish",
       "cx": -391.0,

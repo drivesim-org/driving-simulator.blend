@@ -1003,3 +1003,450 @@ def add_mz37_tree(scene, idx, pos_xz, species="linden", scale=0.75, yaw_deg=0.0,
         raise RuntimeError(f"Tree {idx} placed on live asphalt: ({wx}, {wz})")
     tid = f"mz37_tree_{idx:02d}_{species}"
     return scene.register_tree(tid, wx, wz, species=species, scale=scale, yaw_deg=yaw_deg, y_offset=y_offset)
+
+
+# ==============================================================================
+# 6. HUNT09-01 / HUNT09-02: Junction ground mask, asphalt deck, muted median
+#    island and courtyard lawn fill (strictly ASCII, zero Cyrillic)
+# ==============================================================================
+
+# Snapped outward to the 2.0 m deck grid (gx0=990, gz0=26) so every deck cell
+# whose center is inside a box also has all four corners strictly inside.
+MZ37_GROUND_MASKS = [
+    # HUNT09-02 seam fix: extend box0 south to z=26.0 so the full road verge
+    # wedge is masked and resurfaced continuously (zero culled-FSB holes).
+    [992.0, 1036.0, 26.0, 66.0],
+    [992.0, 1000.0, 66.0, 72.0],
+    [1000.0, 1042.0, 66.0, 104.0],
+    [1012.0, 1046.0, 104.0, 122.0],
+    [1020.0, 1046.0, 122.0, 136.0],
+    [1030.0, 1050.0, 136.0, 142.0],
+]
+MZ37_GROUND_MASKS_DICT = [
+    {"minX": b[0], "maxX": b[1], "minZ": b[2], "maxZ": b[3]} for b in MZ37_GROUND_MASKS
+]
+
+# Smooth muted re-surfacing asphalt and muted olive German roadside lawn materials
+MZ37_OVERLAY_MATS = ("MZ37_AsphaltResurfaceDE", "mz37_lawn_de")
+
+
+def mz37_in_ground_mask(x, z, margin=0.0):
+    for x0, x1, z0, z1 in MZ37_GROUND_MASKS:
+        if x0 - margin <= x <= x1 + margin and z0 - margin <= z <= z1 + margin:
+            return True
+    return False
+
+
+def register_mz37_extra_materials(scene):
+    """Register muted asphalt resurfacing + olive lawn and trim heavy 512px
+    textures that have almost no geometry in MZ-37 (saves ~600 KB for GLB <= 2.50 MiB)."""
+    mb = scene.mat_bank
+    mb._tex_specs["MZ37_AsphaltResurfaceDE"] = {
+        "diff": "asphalt_02_diff.jpg",
+        "nor": "asphalt_02_nor.jpg",
+        "rough": None,
+        # Tone-matched to native FSB road asphalt (neutral grey ~RGB 118-126)
+        "tint": (1.02, 1.04, 1.14),
+        "roughness": 0.90,
+        "metallic": 0.0,
+        "nor_strength": 0.35,
+        "max_dim": 256,
+    }
+    mb._tex_specs["mz37_lawn_de"] = {
+        "diff": "park_grass_diff.jpg",
+        "nor": None,
+        "rough": None,
+        "tint": (0.76, 0.86, 0.88),
+        "roughness": 0.92,
+        "metallic": 0.0,
+        "max_dim": 256,
+    }
+    for heavy in ("roof_slate_de", "stone_wall_de", "brick_red_de", "roof_clay_de", "concrete_conc"):
+        if heavy in mb._tex_specs:
+            mb._tex_specs[heavy] = dict(mb._tex_specs[heavy])
+            mb._tex_specs[heavy]["max_dim"] = 256
+
+
+def _mz37_is_horiz(tri, thr=0.65):
+    n = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+    nl = float(np.linalg.norm(n))
+    return nl > 1e-9 and abs(float(n[1])) / nl >= thr
+
+
+def _mz37_road_controls(fsb):
+    """All horizontal GM_ASPHALT(0)/GM_ASPHALT_OLD(10) triangle centroids around corridor."""
+    ctrl = []
+    for i, tri in enumerate(fsb.tris):
+        if int(fsb.tri_mats[i]) not in (0, 10):
+            continue
+        if not _mz37_is_horiz(tri, 0.65):
+            continue
+        cx = float(tri[:, 0].mean())
+        cz = float(tri[:, 2].mean())
+        if 970.0 <= cx <= 1065.0 and 22.0 <= cz <= 150.0:
+            ctrl.append((cx, cz, float(tri[:, 1].mean())))
+    return np.asarray(ctrl, dtype=np.float64)
+
+
+def _mz37_smooth_y(ctrl, x, z, sigma=4.0):
+    d2 = (ctrl[:, 0] - x) ** 2 + (ctrl[:, 1] - z) ** 2
+    m = d2 <= (3.5 * sigma) ** 2
+    if not m.any():
+        m = np.ones(len(ctrl), dtype=bool)
+    w = np.exp(-d2[m] / (2.0 * sigma * sigma))
+    return float((w * ctrl[m, 2]).sum() / max(float(w.sum()), 1e-9))
+
+
+def _mz37_top_h_mat(fsb, x, z):
+    """Top horizontal FSB material id at (x, z), or None."""
+    cell = float(getattr(fsb, "cell_size", 4.0))
+    cx = int(math.floor(x / cell))
+    cz = int(math.floor(z / cell))
+    best = None
+    for tid in fsb.grid.get((cx, cz), ()):
+        tri = fsb.tris[tid]
+        y = fsb._bary_tri_y(tri, x, z)
+        if y is None:
+            continue
+        n = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+        nl = float(np.linalg.norm(n))
+        if nl < 1e-9 or abs(float(n[1])) / nl < 0.65:
+            continue
+        if best is None or y > best[0]:
+            best = (y, int(fsb.tri_mats[tid]))
+    return best
+
+
+def _mz37_fsb_y(fsb, x, z):
+    """Exact live FSB surface height at (x, z): max over all horizontal/generic
+    triangles containing the point, with a tiny-offset fallback for grid edges."""
+    cell = float(getattr(fsb, "cell_size", 4.0))
+
+    def _sample(px, pz):
+        cx = int(math.floor(px / cell))
+        cz = int(math.floor(pz / cell))
+        best = None
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                for tid in fsb.grid.get((cx + dx, cz + dz), ()):
+                    tri = fsb.tris[tid]
+                    n = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+                    nl = float(np.linalg.norm(n))
+                    if nl > 1e-9 and abs(float(n[1])) / nl < 0.65:
+                        continue
+                    y = fsb._bary_tri_y(tri, px, pz)
+                    if y is None:
+                        continue
+                    if best is None or y > best:
+                        best = float(y)
+        return best
+
+    best = _sample(x, z)
+    if best is None:
+        for ox, oz in ((0.05, 0.05), (-0.05, 0.05), (0.05, -0.05), (-0.05, -0.05)):
+            best = _sample(x + ox, z + oz)
+            if best is not None:
+                break
+    if best is None and hasattr(fsb, "hgt_at"):
+        try:
+            best = float(fsb.hgt_at(x, z))
+        except Exception:
+            best = None
+    return best
+
+
+def add_junction_asphalt_deck(scene):
+    """Crisp resurfaced asphalt deck covering all groundMask boxes (HUNT09-02),
+    with exact FSB-height boundary blending (<= 1 cm seam step at outer edge)
+    and large non-striped UV scale matching native FSB asphalt."""
+    fsb = scene.fsb
+    ctrl = _mz37_road_controls(fsb)
+    mesh = scene.mesh
+    cell = 2.0
+    gx0, gx1 = 990.0, 1053.0
+    gz0, gz1 = 26.0, 143.0
+    nx = int(round((gx1 - gx0) / cell))
+    nz = int(round((gz1 - gz0) / cell))
+    marked = set()
+    for i in range(nx):
+        x = gx0 + (i + 0.5) * cell
+        for j in range(nz):
+            z = gz0 + (j + 0.5) * cell
+            if mz37_in_ground_mask(x, z, 0.0):
+                marked.add((i, j))
+
+    # Exposed boundary segments (world XZ) of the marked deck union.
+    boundary_segs = []
+    for i, j in sorted(marked):
+        x0 = gx0 + i * cell
+        x1 = x0 + cell
+        z0 = gz0 + j * cell
+        z1 = z0 + cell
+        if (i, j - 1) not in marked:
+            boundary_segs.append((x0, z0, x1, z0))
+        if (i, j + 1) not in marked:
+            boundary_segs.append((x0, z1, x1, z1))
+        if (i - 1, j) not in marked:
+            boundary_segs.append((x0, z0, x0, z1))
+        if (i + 1, j) not in marked:
+            boundary_segs.append((x1, z0, x1, z1))
+
+    def _seg_dist(px, pz, ax, az, bx, bz):
+        vx = bx - ax
+        vz = bz - az
+        l2 = vx * vx + vz * vz
+        t = 0.0 if l2 <= 1e-12 else max(0.0, min(1.0, ((px - ax) * vx + (pz - az) * vz) / l2))
+        qx = ax + t * vx
+        qz = az + t * vz
+        return math.hypot(px - qx, pz - qz)
+
+    def _dist_boundary(px, pz):
+        d = 1e9
+        for ax, az, bx, bz in boundary_segs:
+            dd = _seg_dist(px, pz, ax, az, bx, bz)
+            if dd < d:
+                d = dd
+        return d
+
+    node_y_cache = {}
+
+    def node_y(i, j):
+        key = (i, j)
+        if key not in node_y_cache:
+            wx = gx0 + i * cell
+            wz = gz0 + j * cell
+            y_int = _mz37_smooth_y(ctrl, wx, wz) + 0.028
+            d = _dist_boundary(wx, wz)
+            t = min(1.0, max(0.0, d / 4.0))
+            if t < 1.0:
+                y_fsb = _mz37_fsb_y(fsb, wx, wz)
+                if y_fsb is None:
+                    y_fsb = y_int - 0.028
+                s = t * t * (3.0 - 2.0 * t)
+                y = (1.0 - s) * (y_fsb + 0.008) + s * y_int
+            else:
+                y = y_int
+            node_y_cache[key] = y
+        return node_y_cache[key]
+
+    vid = {}
+
+    def node(i, j):
+        key = (i, j)
+        if key not in vid:
+            wx = gx0 + i * cell
+            wz = gz0 + j * cell
+            wy = node_y(i, j)
+            vid[key] = mesh.add_vert(*scene.to_local(wx, wy, wz))
+        return vid[key]
+
+    uv_m = 6.0
+    n_cells = 0
+    for i, j in sorted(marked):
+        wx0 = gx0 + i * cell
+        wx1 = wx0 + cell
+        wz0 = gz0 + j * cell
+        wz1 = wz0 + cell
+        i00 = node(i, j)
+        i01 = node(i, j + 1)
+        i11 = node(i + 1, j + 1)
+        i10 = node(i + 1, j)
+        uvs = [(wx0 / uv_m, wz0 / uv_m), (wx0 / uv_m, wz1 / uv_m),
+               (wx1 / uv_m, wz1 / uv_m), (wx1 / uv_m, wz0 / uv_m)]
+        mesh.add_face([i00, i01, i11, i10], "MZ37_AsphaltResurfaceDE", uvs=uvs, smooth=True)
+        n_cells += 1
+    # Perimeter skirt (vertical drop 0.38 m) matching blended top edge
+    skirt_edges = 0
+    for i, j in sorted(marked):
+        edges = []
+        if (i, j - 1) not in marked: edges.append((i, j, i + 1, j))
+        if (i, j + 1) not in marked: edges.append((i, j + 1, i, j))
+        if (i - 1, j) not in marked: edges.append((i, j, i, j + 1))
+        if (i + 1, j) not in marked: edges.append((i + 1, j, i + 1, j + 1))
+        for (ia, ja, ib, jb) in edges:
+            wx0 = gx0 + ia * cell; wz0 = gz0 + ja * cell
+            wx1 = gx0 + ib * cell; wz1 = gz0 + jb * cell
+            wa = node_y(ia, ja)
+            wb = node_y(ib, jb)
+            pa_t = scene.to_local(wx0, wa, wz0)
+            pb_t = scene.to_local(wx1, wb, wz1)
+            pa_b = scene.to_local(wx0, wa - 0.38, wz0)
+            pb_b = scene.to_local(wx1, wb - 0.38, wz1)
+            ids = [mesh.add_vert(*pa_t), mesh.add_vert(*pb_t),
+                   mesh.add_vert(*pb_b), mesh.add_vert(*pa_b)]
+            mesh.add_face(ids, "MZ37_AsphaltResurfaceDE",
+                          uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 0.2), (0.0, 0.2)], smooth=False)
+            skirt_edges += 1
+    print(f"  [mz37] junction asphalt deck: cells={n_cells} verts={len(vid)} skirt_edges={skirt_edges}")
+    return n_cells
+
+
+def add_median_island(scene):
+    """Muted olive-grass raised median island with granite kerb from z=73.5 to 136.0,
+    matching real Street View (SV step_51_shot_2 h180) 1:1."""
+    fsb = scene.fsb
+    ctrl = _mz37_road_controls(fsb)
+    mesh = scene.mesh
+    # (z, center_x, half_width)
+    rows = [
+        (73.4, 1014.35, 0.22),
+        (74.6, 1014.95, 1.05),
+        (76.5, 1015.85, 1.28),
+        (80.0, 1017.00, 1.30),
+        (84.0, 1018.50, 1.32),
+        (90.0, 1020.90, 1.36),
+        (96.0, 1023.20, 1.42),
+        (102.0, 1025.60, 1.48),
+        (108.0, 1028.40, 1.50),
+        (114.0, 1031.10, 1.50),
+        (120.0, 1033.80, 1.50),
+        (126.0, 1036.60, 1.45),
+        (131.0, 1038.30, 1.30),
+        (136.0, 1040.60, 0.85),
+    ]
+    curb_w = 0.17
+    curb_h = 0.145
+    grass_drop = 0.028
+    skirt = 0.24
+
+    def loc(x, y, z):
+        return scene.to_local(x, y, z)
+
+    # shared vertices per row: L_out_top, L_out_bot, L_in_top, R_in_top, R_out_top, R_out_bot
+    row_v = []
+    for (z, cx, hw) in rows:
+        yr = _mz37_smooth_y(ctrl, cx, z)
+        yt = yr + curb_h
+        yb = yr - skirt
+        xl = cx - hw
+        xr = cx + hw
+        xli = cx - max(0.0, hw - curb_w)
+        xri = cx + max(0.0, hw - curb_w)
+        # local coords
+        d = {
+            "lo_t": mesh.add_vert(*loc(xl, yt, z)),
+            "lo_b": mesh.add_vert(*loc(xl, yb, z)),
+            "li_t": mesh.add_vert(*loc(xli, yt, z)),
+            "ri_t": mesh.add_vert(*loc(xri, yt, z)),
+            "ro_t": mesh.add_vert(*loc(xr, yt, z)),
+            "ro_b": mesh.add_vert(*loc(xr, yb, z)),
+            "yr": yr, "yt": yt, "xl": xl, "xr": xr, "xli": xli, "xri": xri,
+        }
+        row_v.append(d)
+    for k in range(len(rows) - 1):
+        a = row_v[k]
+        b = row_v[k + 1]
+        za = rows[k][0]
+        zb = rows[k + 1][0]
+        # Left outer curb wall: a.lo_t, a.lo_b, b.lo_b, b.lo_t
+        mesh.add_face([a["lo_t"], a["lo_b"], b["lo_b"], b["lo_t"]], "BordsteinGranitDE",
+                      uvs=[(0, 0), (0, 0.15), (zb - za, 0.15), (zb - za, 0)], smooth=False)
+        # Left curb cap top strip
+        mesh.add_face([a["lo_t"], b["lo_t"], b["li_t"], a["li_t"]], "BordsteinGranitDE",
+                      uvs=[(0, 0), (zb - za, 0), (zb - za, curb_w), (0, curb_w)], smooth=False)
+        # Right curb outer wall
+        mesh.add_face([a["ro_t"], a["ro_b"], b["ro_b"], b["ro_t"]], "BordsteinGranitDE",
+                      uvs=[(0, 0), (0, 0.15), (zb - za, 0.15), (zb - za, 0)], smooth=False)
+        # Right curb cap top strip
+        mesh.add_face([a["ri_t"], a["ro_t"], b["ro_t"], b["ri_t"]], "BordsteinGranitDE",
+                      uvs=[(0, 0), (curb_w, 0), (curb_w, zb - za), (0, zb - za)], smooth=False)
+        # Grass top (slightly below curb cap), per-node y evaluated at row nodes
+        xa_l, xa_r = a["xli"], a["xri"]
+        xb_l, xb_r = b["xli"], b["xri"]
+        ya = a["yt"] - grass_drop
+        yb_ = b["yt"] - grass_drop
+        g_verts = [mesh.add_vert(*loc(xa_l, ya, za)), mesh.add_vert(*loc(xb_l, yb_, zb)),
+                   mesh.add_vert(*loc(xb_r, yb_, zb)), mesh.add_vert(*loc(xa_r, ya, za))]
+        mesh.add_face(g_verts, "mz37_lawn_de",
+                      uvs=[(xa_l / 1.8, za / 1.8), (xb_l / 1.8, zb / 1.8),
+                           (xb_r / 1.8, zb / 1.8), (xa_r / 1.8, za / 1.8)], smooth=True)
+    # Nose & end caps (vertical faces of curb
+    for idx, sgn in ((0, -1.0), (len(rows) - 1, 1.0)):
+        d = row_v[idx]
+        z = rows[idx][0]
+        # outer end wall from lo_t/lo_b/ro_t/ro_b
+        mesh.add_face([d["lo_t"], d["lo_b"], d["ro_b"], d["ro_t"]], "BordsteinGranitDE",
+                      uvs=[(0, 0), (0, 0.15), (2.0, 0.15), (2.0, 0)], smooth=False)
+        # top cap across nose & end
+        mesh.add_face([d["lo_t"], d["li_t"], d["ri_t"], d["ro_t"]], "BordsteinGranitDE",
+                      uvs=[(0, 0), (curb_w, 0), (curb_w, 2.0), (0, 2.0)], smooth=False)
+        # grass nose closing tri/quad slightly below cap
+        y = d["yt"] - grass_drop
+        gv = [mesh.add_vert(*loc(d["xli"], y, z + sgn * 0.02)),
+              mesh.add_vert(*loc(d["xri"], y, z + sgn * 0.02)),
+              mesh.add_vert(*loc(d["xri"], y, z + sgn * 0.02)),
+              mesh.add_vert(*loc(d["xli"], y, z + sgn * 0.02))]
+        # tiny vertical closure strip along end grass
+    print(f"  [mz37] median island: rows={len(rows)} z=73.4..136.0")
+    return len(rows)
+
+
+def add_courtyard_lawn_fill(scene):
+    """Muted olive-grass ground fill over exposed FSB holes in the open courtyard
+    left behind after removing invented B09 house (HUNT09-01). Cell=2.0 m."""
+    fsb = scene.fsb
+    mesh = scene.mesh
+    cell = 2.0
+    x0, x1 = 956.0, 1000.0
+    z0, z1 = 36.0, 110.0
+    nx = int(round((x1 - x0) / cell))
+    nz = int(round((z1 - z0) / cell))
+
+    def has_ground(x, z):
+        c = float(getattr(fsb, "cell_size", 4.0))
+        cx = int(math.floor(x / c))
+        cz = int(math.floor(z / c))
+        for tid in fsb.grid.get((cx, cz), ()):
+            if fsb._bary_tri_y(fsb.tris[tid], x, z) is not None:
+                return True
+        return False
+
+    blds = [
+        (961.5, 981.8, 89.5, 109.5),  # B06
+        (950.5, 961.8, 56.5, 75.5),   # B10
+        (965.0, 979.0, 86.0, 89.2),   # A5_B06_Court apron
+        (958.2, 958.2, 94.0, 111.0),  # hedge 379 corridor
+    ]
+
+    def blocked(x, z):
+        if mz37_in_ground_mask(x, z, 0.45):
+            return True
+        for bx0, bx1, bz0, bz1 in blds:
+            if bx0 - 0.45 <= x <= bx1 + 0.45 and bz0 - 0.45 <= z <= bz1 + 0.45:
+                return True
+        return False
+
+    marked = set()
+    for i in range(nx):
+        for j in range(nz):
+            cx = x0 + (i + 0.5) * cell
+            cz = z0 + (j + 0.5) * cell
+            if blocked(cx, cz):
+                continue
+            pts = [(cx, cz), (cx - 1.0, cz - 1.0), (cx + 1.0, cz - 1.0),
+                   (cx + 1.0, cz + 1.0), (cx - 1.0, cz + 1.0)]
+            if all(not has_ground(px, pz) for px, pz in pts):
+                marked.add((i, j))
+    vid = {}
+
+    def node(i, j):
+        key = (i, j)
+        if key not in vid:
+            wx = x0 + i * cell
+            wz = z0 + j * cell
+            wy = float(fsb.hgt_at(wx, wz)) + 0.035
+            vid[key] = mesh.add_vert(*scene.to_local(wx, wy, wz))
+        return vid[key]
+
+    n_cells = 0
+    for i, j in sorted(marked):
+        wx0 = x0 + i * cell; wx1 = wx0 + cell
+        wz0 = z0 + j * cell; wz1 = wz0 + cell
+        i00 = node(i, j); i01 = node(i, j + 1)
+        i11 = node(i + 1, j + 1); i10 = node(i + 1, j)
+        uvs = [(wx0 / 2.0, wz0 / 2.0), (wx0 / 2.0, wz1 / 2.0),
+               (wx1 / 2.0, wz1 / 2.0), (wx1 / 2.0, wz0 / 2.0)]
+        mesh.add_face([i00, i01, i11, i10], "mz37_lawn_de", uvs=uvs, smooth=True)
+        n_cells += 1
+    print(f"  [mz37] courtyard lawn fill: cells={n_cells} verts={len(vid)}")
+    return n_cells

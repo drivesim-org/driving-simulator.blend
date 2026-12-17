@@ -321,6 +321,18 @@ def main():
         if kp["max_curv"] > kp["allowed"] + 1e-4:
             errors.append(f"Wavy kerb profile: {kp}")
 
+    # Surgical FSB stock-tree suppression: single stock tree at (769.8,-629.3)
+    # grows dead-center out of the Row B cobble apron blocking Bay 1 entry
+    # (MAP-07 tree-in-solid-pavement). Tight 3.4 x 3.4 m box around its trunk.
+    clear_trees = [
+        {"minX": 768.10, "maxX": 771.50, "minZ": -631.00, "maxZ": -627.60,
+         "label": "mz22_rowB_apron_tree_769p8_m629p3"},
+    ]
+    for cb in clear_trees:
+        assert BBOX[0] <= cb["minX"] < cb["maxX"] <= BBOX[1], f"clearTrees X OOB: {cb}"
+        assert BBOX[2] <= cb["minZ"] < cb["maxZ"] <= BBOX[3], f"clearTrees Z OOB: {cb}"
+        assert not (Z2_GUARD_X[0] <= cb["minX"] <= Z2_GUARD_X[1] and cb["maxZ"] > Z2_GUARD_MAX_Z)
+
     main_entry = {
         "id": LID,
         "glb": f"landmarks/{LID}.glb",
@@ -332,7 +344,7 @@ def main():
         "scale": 1.0,
         "radius": RADIUS,
         "masks": new_masks,
-        "clearTrees": [],
+        "clearTrees": clear_trees,
     }
     own_entries = [main_entry]
 

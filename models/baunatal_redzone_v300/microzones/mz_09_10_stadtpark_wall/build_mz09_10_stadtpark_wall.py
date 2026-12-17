@@ -30,7 +30,7 @@ native OSM footprint and exposed sliver in MZ-09 and MZ-10:
      on the west gable and 1-storey glazed curtain-wall entrance porch along
      the south facade.
   5. Northern MZ-16/MZ-10 boundary infill row: 2-storey house (S1), garage /
-     garden sheds (S2, S4, S5, C681), 2-storey corner annex house (S3), plus
+     garden sheds (S2, S4, C681), 2-storey corner annex house (S3), plus
      tiny riser masks & downspout/vent accessories for exposed sliver corners.
 
 Run via:
@@ -102,6 +102,38 @@ def _emit_hdepth_quad(scene, fr, u_a, u_b, y_c, d_outer, d_inner, mat_name, faci
     d_uv = abs(d_outer - d_inner) / scene.mesh.uv_meters
     scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], mat_name,
                         uvs=[(0, 0), (w_uv, 0), (w_uv, d_uv), (0, d_uv)], smooth=False)
+
+
+def _emit_face_quad_rev(scene, fr, u0, u1, y0, y1, out_d, mat_name):
+    """Wall-plane quad wound with REVERSED normal (-n_out), for interior-facing dormer backs."""
+    p_bl = scene.to_local(*_face_pt(fr, u0, y0, out_d))
+    p_br = scene.to_local(*_face_pt(fr, u1, y0, out_d))
+    p_tr = scene.to_local(*_face_pt(fr, u1, y1, out_d))
+    p_tl = scene.to_local(*_face_pt(fr, u0, y1, out_d))
+    uv_m = float(scene.mesh.uv_meters)
+    du = (u1 - u0) / uv_m
+    dv = (y1 - y0) / uv_m
+    idxs = [scene.mesh.add_vert(*p) for p in (p_bl, p_tl, p_tr, p_br)]
+    scene.mesh.add_face(idxs, mat_name,
+                        uvs=[(0.0, 0.0), (0.0, dv), (du, dv), (du, 0.0)], smooth=False)
+
+
+def _emit_dormer(scene, fr, u0, u1, d_f, d_b, y_bot_front, y_bot_deep, y_top, wall_mat, roof_mat):
+    """Dormer box deeply seated INTO a pitched roof slope: NO bottom face at all.
+    Front wall starts below the roof surface; side and back cheeks extend down to
+    y_bot_deep (below the roof plane) so the roof tiles intersect the dormer
+    sides seamlessly with zero exposed flat underside or overhang.
+    """
+    # Front face (u0..u1 at d_f)
+    _emit_face_quad(scene, fr, u0, u1, y_bot_front, y_top, d_f, wall_mat)
+    # Side cheeks at u0 (-u) and u1 (+u), spanning d_f back to d_b
+    _emit_depth_quad(scene, fr, u0, y_bot_deep, y_top, d_f, d_b, wall_mat, facing_u_sign=-1.0)
+    _emit_depth_quad(scene, fr, u1, y_bot_deep, y_top, d_f, d_b, wall_mat, facing_u_sign=+1.0)
+    # Back wall facing toward the ridge (reversed normal)
+    _emit_face_quad_rev(scene, fr, u0, u1, y_bot_deep, y_top, d_b, wall_mat)
+    # Thin roof cap slab directly on top of the dormer walls (roof material)
+    _emit_face_box(scene, fr, u0 - 0.07, u1 + 0.07, y_top, y_top + 0.10,
+                   d_b + 0.05, d_f + 0.12, roof_mat)
 
 
 def _compact_window_recessed(
@@ -307,8 +339,13 @@ BuildingHandle._emit_stairwell_bay = _compact_stairwell_bay
 BuildingHandle._emit_balcony_door_and_slab = _compact_balcony_door_and_slab
 
 
-def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=1.55):
-    """Dense organic alpha-MASK hedge with buried core (low-vertex compact version)."""
+def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=0.62):
+    """Dense organic alpha-MASK hedge built EXCLUSIVELY from overlapping
+    botanical leaf cards (NO solid opaque box core). Vertical double-sided
+    side layers on both faces + perpendicular cross-blades + organic tilted
+    crown cards + end caps; every card bottom extends down to -0.20 m below
+    local ground so no card floats.
+    """
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
     samples = []
@@ -326,32 +363,15 @@ def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=1
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.56
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1)
-        i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]
-        dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.18
-        yt = gy + height * 0.78
-        core_rows.append((
-            scene.to_local(wx + nx * hl, yb, wz + nz * hl),
-            scene.to_local(wx - nx * hl, yb, wz - nz * hl),
-            scene.to_local(wx - nx * hl * 0.80, yt, wz - nz * hl * 0.80),
-            scene.to_local(wx + nx * hl * 0.80, yt, wz + nz * hl * 0.80),
-        ))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-    card_sz = 0.68
+    leaf_mats = ("BotanicalLeafMaskDE", "BotanicalLeafDarkDE")
+
+    def local_min_ground(px, pz, half_extent):
+        vals = [float(sample_ground_y(scene.fsb, px, pz))]
+        for ox, oz in ((half_extent, 0.0), (-half_extent, 0.0), (0.0, half_extent), (0.0, -half_extent)):
+            vals.append(float(sample_ground_y(scene.fsb, px + ox, pz + oz)))
+        return min(vals)
+
+    # 1) Vertical double-sided side layers along both faces of the hedge
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1)
         i1 = min(n_s - 1, idx + 1)
@@ -360,22 +380,103 @@ def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=1
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
+        tang_yaw = math.atan2(uz, ux)
         for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.88 + rng.uniform(-0.04, 0.04))
-            px = wx + nx * lat + ux * rng.uniform(-0.08, 0.08)
-            pz = wz + nz * lat + uz * rng.uniform(-0.08, 0.08)
-            yaw_c = math.atan2(uz, ux) + side * 0.35 + rng.uniform(-0.30, 0.30)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            cy_w = gy + height * 0.54
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            scene.add_foliage_card(scene.to_local(px, cy_w, pz), (cy, sy, 0.0), (0.0, 0.0, 1.0),
-                                   card_sz * 0.52, height * 0.52, mat_name=mat_c)
-        px = wx + nx * rng.uniform(-0.06, 0.06)
-        pz = wz + nz * rng.uniform(-0.06, 0.06)
-        yaw_t = rng.uniform(0, math.tau)
-        scene.add_foliage_card(scene.to_local(px, gy + height * 0.95, pz),
-                               (math.cos(yaw_t), math.sin(yaw_t), 0.0), (0.0, 0.0, 1.0),
-                               card_sz * 0.46, card_sz * 0.34, mat_name="BotanicalLeafMaskDE")
+            for layer in (0.0, 1.0):
+                lat = side * (0.5 * width * (0.82 + 0.16 * layer) + rng.uniform(-0.04, 0.04))
+                px = wx + nx * lat + ux * rng.uniform(-0.18, 0.18)
+                pz = wz + nz * lat + uz * rng.uniform(-0.18, 0.18)
+                mg = local_min_ground(px, pz, 0.22)
+                y_bot = mg - 0.20
+                top_y = gy + height * rng.uniform(0.84, 1.04 if layer == 0.0 else 1.10)
+                hh = max(0.45, top_y - y_bot)
+                cy = y_bot + 0.5 * hh
+                yaw_c = tang_yaw + rng.uniform(-0.20, 0.20)
+                u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
+                v_vec = (0.0, 0.0, 1.0)
+                half_u = rng.uniform(0.42, 0.62)
+                mat_c = leaf_mats[(idx + (0 if side < 0 else 1) + int(layer)) % 2]
+                scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
+                                       half_u, 0.5 * hh, mat_name=mat_c)
+
+    # 2) Perpendicular cross-blades at every station for solid organic depth
+    for idx, (wx, wz, gy) in enumerate(samples):
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        nx, nz = -uz, ux
+        perp_yaw = math.atan2(nz, nx)
+        for kx, kt in ((0.0, 1.05), (-0.15, 0.94), (0.15, 0.94)):
+            px = wx + ux * kx
+            pz = wz + uz * kx
+            mg = local_min_ground(px, pz, 0.28)
+            y_bot = mg - 0.20
+            top_y = gy + height * kt * rng.uniform(0.92, 1.05)
+            hh = max(0.45, top_y - y_bot)
+            cy = y_bot + 0.5 * hh
+            yaw_c = perp_yaw + rng.uniform(-0.16, 0.16)
+            u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
+            v_vec = (0.0, 0.0, 1.0)
+            half_u = width * rng.uniform(0.46, 0.56)
+            mat_c = "BotanicalLeafMaskDE" if ((idx + int(round(abs(kx) * 100))) % 2 == 0) else "BotanicalLeafDarkDE"
+            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
+                                   half_u, 0.5 * hh, mat_name=mat_c)
+
+    # 3) Organic tilted crown cards along the full top ridge
+    for idx, (wx, wz, gy) in enumerate(samples):
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        nx, nz = -uz, ux
+        for j in range(2):
+            px = wx + nx * rng.uniform(-0.16, 0.16) + ux * rng.uniform(-0.12, 0.12)
+            pz = wz + nz * rng.uniform(-0.16, 0.16) + uz * rng.uniform(-0.12, 0.12)
+            mg = local_min_ground(px, pz, 0.30)
+            y_bot = mg - 0.20
+            top_y = gy + height * rng.uniform(0.96, 1.08)
+            hh = max(0.50, top_y - y_bot)
+            cy = y_bot + 0.5 * hh
+            yaw_c = rng.uniform(0.0, math.tau)
+            tilt_c = rng.uniform(-0.20, 0.20)
+            cyw, syw = math.cos(yaw_c), math.sin(yaw_c)
+            ct, st_ = math.cos(tilt_c), math.sin(tilt_c)
+            u_vec = (cyw * ct, syw * ct, st_)
+            v_vec = (-syw * 0.25, cyw * 0.25, 0.96)
+            half_u = width * rng.uniform(0.52, 0.68)
+            mat_c = leaf_mats[(idx + j) % 2]
+            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
+                                   half_u, 0.5 * hh, mat_name=mat_c)
+
+    # 4) End caps at both hedge ends
+    for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
+        wx, wz, gy = samples[idx]
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        nx, nz = -uz, ux
+        end_yaw = math.atan2(nz, nx)
+        for ox in (-0.10, 0.10):
+            px = wx + ux * sgn * 0.05 + nx * ox
+            pz = wz + uz * sgn * 0.05 + nz * ox
+            mg = local_min_ground(px, pz, 0.28)
+            y_bot = mg - 0.20
+            top_y = gy + height * rng.uniform(0.92, 1.04)
+            hh = max(0.45, top_y - y_bot)
+            cy = y_bot + 0.5 * hh
+            yaw_c = end_yaw + rng.uniform(-0.22, 0.22)
+            u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
+            v_vec = (0.0, 0.0, 1.0)
+            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
+                                   width * 0.56, 0.5 * hh, mat_name="BotanicalLeafMaskDE")
 
 
 # ------------------------------------------------------------------------------
@@ -397,28 +498,120 @@ def _pick_face(bld, nx, nz):
 
 
 def _add_roof_dormers_and_chimney(scene, bld, face, dormers=2, chim_face=None, chim_frac=0.28):
-    """Add real 3D gabled roof dormers (Dachgauben) + brick chimney to pitched roofs."""
-    fr = bld.faces[face]
-    L = fr["L"]
-    roof_h = bld.roof_h
-    eave_y = bld.eave_y
-    dorm_w = 1.45
-    dorm_h = 1.10
-    dorm_d = 0.92
-    y_base = eave_y + roof_h * 0.24
-    for i in range(dormers):
-        u_c = L * (i + 0.5) / float(dormers)
-        _emit_face_box(scene, fr, u_c - dorm_w * 0.5, u_c + dorm_w * 0.5, y_base, y_base + dorm_h, -0.15, dorm_d, bld.wall_mat)
-        _emit_face_box(scene, fr, u_c - dorm_w * 0.56, u_c + dorm_w * 0.56, y_base + dorm_h, y_base + dorm_h + 0.12, -0.20, dorm_d + 0.12, "roof_slate_de")
-        _emit_face_box(scene, fr, u_c - dorm_w * 0.34, u_c - dorm_w * 0.34 + 0.07, y_base + 0.18, y_base + dorm_h - 0.12, dorm_d - 0.02, dorm_d + 0.05, "WhiteFrameDE")
-        _emit_face_box(scene, fr, u_c + dorm_w * 0.34 - 0.07, u_c + dorm_w * 0.34, y_base + 0.18, y_base + dorm_h - 0.12, dorm_d - 0.02, dorm_d + 0.05, "WhiteFrameDE")
-        _emit_face_box(scene, fr, u_c - dorm_w * 0.34, u_c + dorm_w * 0.34, y_base + 0.18, y_base + 0.25, dorm_d - 0.02, dorm_d + 0.05, "WhiteFrameDE")
-        _emit_face_box(scene, fr, u_c - dorm_w * 0.34, u_c + dorm_w * 0.34, y_base + dorm_h - 0.19, y_base + dorm_h - 0.12, dorm_d - 0.02, dorm_d + 0.05, "WhiteFrameDE")
-        _emit_face_box(scene, fr, u_c - dorm_w * 0.28, u_c + dorm_w * 0.28, y_base + 0.25, y_base + dorm_h - 0.19, dorm_d - 0.03, dorm_d + 0.02, "THA7WindowAtlasDE")
-    cf = bld.faces[chim_face or "0"]
-    c_u = cf["L"] * chim_frac
-    _emit_face_box(scene, cf, c_u - 0.32, c_u + 0.32, eave_y + roof_h - 0.35, eave_y + roof_h + 0.92, -0.34, 0.34, "brick_sand_de")
-    _emit_face_box(scene, cf, c_u - 0.40, c_u + 0.40, eave_y + roof_h + 0.92, eave_y + roof_h + 1.06, -0.42, 0.42, "plinth_dark_de")
+    """Add real 3D gabled roof dormers (Dachgauben) deeply seated INTO the roof
+    slope (never perched on the eave) and a brick ridge chimney. Uses the exact
+    roof slope plane y(d) = y_e + (roof_h + 0.08) * (overhang - d) / (short_span/2 + overhang)
+    so dormer fronts sit recessed ~1.0 m inward from the eave line, side/back
+    cheeks drop to eave_y - 0.15 m inside the roof volume, and no flat dormer
+    bottom is ever exposed.
+    """
+    if bld.roof not in ("gable", "hip") or bld.n_edges != 4:
+        return
+    sc = scene
+    fp = bld.footprint
+    L0 = bld.faces["0"]["L"]
+    L1 = bld.faces["1"]["L"]
+    short_span = min(L0, L1)
+    long_len = max(L0, L1)
+    cx = float(fp[:, 0].mean())
+    cz = float(fp[:, 1].mean())
+    overhang = 0.32
+    y_e = bld.eave_y - 0.08
+    y_r = bld.eave_y + bld.roof_h
+    fr_long = bld.faces["0"] if L0 >= L1 else bld.faces["1"]
+    if bld.roof == "gable":
+        if L0 >= L1:
+            p_a = 0.5 * (fp[3] + fp[0])
+            p_b = 0.5 * (fp[1] + fp[2])
+        else:
+            p_a = 0.5 * (fp[0] + fp[1])
+            p_b = 0.5 * (fp[2] + fp[3])
+        r0 = (float(p_a[0]), float(p_a[1]))
+        r1 = (float(p_b[0]), float(p_b[1]))
+    else:
+        half_r = max(0.0, long_len * 0.5 - short_span * 0.5 + 0.4)
+        r0 = (cx - fr_long["ux"] * half_r, cz - fr_long["uz"] * half_r)
+        r1 = (cx + fr_long["ux"] * half_r, cz + fr_long["uz"] * half_r)
+
+    # Ridge chimney: sits along ridge line, base buried ~0.95 m below ridge
+    t_ch = max(0.12, min(0.88, float(chim_frac if chim_frac is not None else 0.28)))
+    ch_x = r0[0] + (r1[0] - r0[0]) * t_ch
+    ch_z = r0[1] + (r1[1] - r0[1]) * t_ch
+    _add_vent_box(scene, ch_x, ch_z, 0.62, 0.52, y_r - 0.95, y_r + 1.02, mat="brick_sand_de")
+
+    fr = bld.faces.get(face)
+    if fr is None or dormers <= 0:
+        return
+    # Only place dormers on long roof slopes (face normal perpendicular to ridge)
+    ridge_dx = r1[0] - r0[0]
+    ridge_dz = r1[1] - r0[1]
+    rl = math.hypot(ridge_dx, ridge_dz) or 1.0
+    rdx, rdz = ridge_dx / rl, ridge_dz / rl
+    if abs(fr["nx"] * rdx + fr["nz"] * rdz) > 0.35:
+        return
+    # Project ridge endpoints into face frame coordinates to keep dormers within ridge span
+    def _u_of(pt):
+        return (pt[0] - fr["p0"][0]) * fr["ux"] + (pt[1] - fr["p0"][1]) * fr["uz"]
+    ua, ub = _u_of(r0), _u_of(r1)
+    umin, umax = min(ua, ub), max(ua, ub)
+    half_r_span = (umax - umin) * 0.5
+    if half_r_span < 0.72:
+        return
+    roof_rise = bld.roof_h + 0.08
+    run_total = short_span * 0.5 + overhang
+
+    def _roof_y(d):
+        # Roof plane elevation at outward offset d from wall plane
+        return y_e + roof_rise * (overhang - d) / run_total
+
+    # Deeply seated dormer geometry (front pushed ~0.6..0.75 m inward from eave line;
+    # depth clamped so the dormer cap stays safely below the ridge on narrow roofs).
+    inset = min(1.0, max(0.55, short_span * 0.20))
+    d_f = overhang - inset
+    max_depth = min(1.55, max(0.85, short_span * 0.32))
+    # Max depth so back roof plane sits at least 0.24 m below ridge (cap stays below ridge)
+    max_rise_d = (bld.roof_h - 0.24) * run_total / max(roof_rise, 1e-3)
+    min_d_b = overhang - max_rise_d
+    d_b = max(d_f - max_depth, min_d_b, -(short_span * 0.5 - 0.30))
+    if d_b > d_f - 0.45:
+        d_b = d_f - 0.45
+    y_rf = _roof_y(d_f)
+    y_rb = _roof_y(d_b)
+    y_top = min(max(y_rf + 0.95, y_rb + 0.16), y_r - 0.06)
+    y_top = max(y_top, y_rf + 0.55)
+    y_bot_deep = bld.eave_y - 0.15
+    y_bot_front = min(y_rf - 0.10, y_top - 0.55)
+
+    dorm_w = min(1.38, max(0.95, half_r_span * 0.72))
+    margin = dorm_w * 0.5 + 0.28
+    avail = (umax - umin) - 2.0 * margin
+    n_max = int(avail / (dorm_w + 0.55)) + 1 if avail > 0 else 1
+    n_d = max(1, min(int(dormers), n_max))
+    u_lo = umin + margin
+    u_hi = umax - margin
+    if u_hi <= u_lo:
+        u_lo = u_hi = 0.5 * (umin + umax)
+        dorm_w = min(dorm_w, max(0.72, half_r_span * 1.6))
+    for i in range(n_d):
+        u_c = (0.5 * (u_lo + u_hi)) if n_d == 1 else (u_lo + (u_hi - u_lo) * i / float(n_d - 1))
+        u0, u1 = u_c - dorm_w * 0.5, u_c + dorm_w * 0.5
+        _emit_dormer(sc, fr, u0, u1, d_f, d_b, y_bot_front, y_bot_deep, y_top,
+                     bld.wall_mat, bld.roof_mat)
+        # Dormer front window (glass + white frame) proud on dormer front face
+        wu0, wu1 = u0 + 0.22, u1 - 0.22
+        wy0 = y_bot_front + 0.24
+        wy1 = min(y_top - 0.12, wy0 + 0.68)
+        if wy1 - wy0 < 0.30:
+            wy0 = max(y_bot_front + 0.08, y_top - 0.42)
+            wy1 = y_top - 0.10
+        _emit_face_quad(sc, fr, wu0, wu1, wy0, wy1, d_f + 0.014,
+                        "THA7WindowAtlasDE", uv_rect=(0.05, 0.05, 0.45, 0.95), smooth=False)
+        fw = 0.065
+        _emit_face_box(sc, fr, wu0 - fw, wu0, wy0 - fw, wy1 + fw, d_f, d_f + 0.035, "WhiteFrameDE")
+        _emit_face_box(sc, fr, wu1, wu1 + fw, wy0 - fw, wy1 + fw, d_f, d_f + 0.035, "WhiteFrameDE")
+        _emit_face_box(sc, fr, wu0, wu1, wy1, wy1 + fw, d_f, d_f + 0.035, "WhiteFrameDE")
+        _emit_face_box(sc, fr, wu0, wu1, wy0 - fw, wy0, d_f, d_f + 0.035, "WhiteFrameDE")
+        _emit_face_box(sc, fr, u_c - 0.022, u_c + 0.022, wy0, wy1, d_f, d_f + 0.032, "WhiteFrameDE")
 
 
 def _add_house_number_plaque(scene, bld, face, center_u, number_str=None):
@@ -430,23 +623,43 @@ def _add_house_number_plaque(scene, bld, face, center_u, number_str=None):
     _emit_face_box(scene, fr, u0 + 0.04, u1 - 0.04, y0 + 0.62, y0 + 0.82, 0.085, 0.095, "HouseNumPlateDE")
 
 
-def _add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15):
-    """Recessed steel sectional garage door (GarageDoorSteelDE) with concrete surround."""
+def _add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15, y_floor=None):
+    """Proud concrete-portal garage door with GarageDoorSteelDE sectional
+    panel offset cleanly in front of the solid wall (never hidden behind the
+    wall plane), galvanized seams, concrete threshold, and rain canopy.
+    Optional per-bay y_floor handles sloped courtyard garage floors.
+    """
     fr = bld.faces[face]
     u_c = float(center_u)
-    y0 = bld.plinth_top_y
-    y1 = y0 + height
+    y0 = float(bld.plinth_top_y if y_floor is None else y_floor)
+    y1 = y0 + float(height)
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
-    rec = 0.12
-    for su0, su1 in ((u0 - 0.14, u0), (u1, u1 + 0.14)):
-        _emit_face_box(scene, fr, su0, su1, y0 - 0.05, y1 + 0.14, -0.02, 0.08, "concrete_conc")
-    _emit_face_box(scene, fr, u0 - 0.16, u1 + 0.16, y1, y1 + 0.16, -0.02, 0.09, "concrete_conc")
-    _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y0, y1 - 0.02, -rec, "GarageDoorSteelDE")
+    # Proud concrete portal jambs + lintel (0.12 m thick read as deep garage surround)
+    for su0, su1 in ((u0 - 0.16, u0), (u1, u1 + 0.16)):
+        _emit_face_box(scene, fr, su0, su1, y0 - 0.05, y1 + 0.17, 0.0, 0.12, "concrete_conc")
+    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.18, 0.0, 0.14, "concrete_conc")
+    # Steel sectional door panel proud of the wall plane (d = +0.022)
+    _emit_face_quad(scene, fr, u0 + 0.015, u1 - 0.015, y0 + 0.010, y1 - 0.015, 0.022, "GarageDoorSteelDE")
+    # Dark inner frame reveal strips
+    _emit_face_box(scene, fr, u0, u0 + 0.05, y0, y1, 0.022, 0.050, "DarkMetalFrameDE")
+    _emit_face_box(scene, fr, u1 - 0.05, u1, y0, y1, 0.022, 0.050, "DarkMetalFrameDE")
+    _emit_face_box(scene, fr, u0, u1, y1 - 0.05, y1, 0.022, 0.050, "DarkMetalFrameDE")
+    # Horizontal galvanized sectional seams
     for k in range(1, 4):
-        yr = y0 + height * k / 4.0
-        _emit_face_box(scene, fr, u0 + 0.04, u1 - 0.04, yr - 0.03, yr + 0.03, -rec + 0.01, -rec + 0.035, "GalvSteelDE")
-    # Small rain canopy over garage door
-    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1 + 0.18, y1 + 0.26, 0.0, 0.70, "roof_metal_de")
+        yr = y0 + float(height) * k / 4.0
+        _emit_face_box(scene, fr, u0 + 0.03, u1 - 0.03, yr - 0.022, yr + 0.022, 0.022, 0.038, "GalvSteelDE")
+    # Concrete threshold ramp / sill bridging local ground up to door sill
+    g_pts = []
+    for su in (u0 + 0.12, u_c, u1 - 0.12):
+        pw = _face_pt(fr, su, 0.0, 0.30)
+        g_pts.append(float(sample_ground_y(scene.fsb, pw[0], pw[2])))
+    gy_bot = min(g_pts) - 0.25
+    if y0 + 0.012 > gy_bot + 0.01:
+        _emit_face_box(scene, fr, u0 - 0.14, u1 + 0.14, gy_bot, y0 + 0.012, 0.0, 0.72, "concrete_conc")
+    # Rain canopy over garage door
+    _emit_face_box(scene, fr, u0 - 0.22, u1 + 0.22, y1 + 0.20, y1 + 0.28, 0.0, 0.72, "roof_metal_de")
+    for bu in (u0 - 0.16, u1 + 0.16):
+        _emit_face_box(scene, fr, bu - 0.03, bu + 0.03, y1 - 0.02, y1 + 0.21, 0.04, 0.66, "DarkMetalFrameDE")
 
 
 def _add_vent_box(scene, wx, wz, width, depth, y_bot, y_top, mat="brick_sand_de"):
@@ -605,6 +818,192 @@ def _add_flush_paver_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.1, 
                                     uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
 
 
+def _add_flush_paver_strip(scene, p0_xz, p1_xz, width=1.5, mat="cobble_cool_de", step=0.45, lift=0.024):
+    """Oriented flush paver walkway strip from p0 to p1 (constant width).
+    Every vertex samples live ground height + lift and skips live GM_ASPHALT cells.
+    """
+    p0 = np.asarray(p0_xz, dtype=np.float64)
+    p1 = np.asarray(p1_xz, dtype=np.float64)
+    d = p1 - p0
+    L = float(np.linalg.norm(d))
+    if L < 0.2:
+        return
+    u = d / L
+    n = np.array([-u[1], u[0]])
+    ns = max(1, int(math.ceil(L / step)))
+    hw = 0.5 * float(width)
+    offs = (-hw, 0.0, hw)
+    pts = []
+    for i in range(ns + 1):
+        c = p0 + u * (L * i / ns)
+        row = []
+        for o in offs:
+            q = c + n * o
+            wx, wz = float(q[0]), float(q[1])
+            if scene.is_asphalt(wx, wz):
+                row.append(None)
+            else:
+                gy = sample_ground_y(scene.fsb, wx, wz)
+                row.append((wx, gy + lift, wz))
+        pts.append(row)
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    for i in range(ns):
+        for k in range(len(offs) - 1):
+            p00, p10, p11, p01 = pts[i][k], pts[i + 1][k], pts[i + 1][k + 1], pts[i][k + 1]
+            if None in (p00, p10, p11, p01):
+                continue
+            l00, l10, l11, l01 = [scene.to_local(*p) for p in (p00, p10, p11, p01)]
+            uvs = [(p00[0] * inv_uv, p00[2] * inv_uv), (p10[0] * inv_uv, p10[2] * inv_uv),
+                   (p11[0] * inv_uv, p11[2] * inv_uv), (p01[0] * inv_uv, p01[2] * inv_uv)]
+            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
+            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], mat, uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], mat,
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+
+
+def _add_flush_paver_quad(scene, corners_xz, mat="cobble_cool_de", lift=0.026, nu=3, nv=2):
+    """Flush paver quad between 4 ordered world corners (p00,p10,p11,p01) subdivided
+    bilinearly so it follows terrain; vertices on live asphalt are skipped."""
+    p00, p10, p11, p01 = [np.asarray(c, dtype=np.float64) for c in corners_xz]
+    pts = []
+    for i in range(nu + 1):
+        u = i / float(nu)
+        row = []
+        for j in range(nv + 1):
+            v = j / float(nv)
+            q = (p00 * (1 - u) + p10 * u) * (1 - v) + (p01 * (1 - u) + p11 * u) * v
+            wx, wz = float(q[0]), float(q[1])
+            if scene.is_asphalt(wx, wz):
+                row.append(None)
+            else:
+                gy = sample_ground_y(scene.fsb, wx, wz)
+                row.append((wx, gy + lift, wz))
+        pts.append(row)
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    for i in range(nu):
+        for j in range(nv):
+            p00_, p10_, p11_, p01_ = pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1]
+            if None in (p00_, p10_, p11_, p01_):
+                continue
+            l00, l10, l11, l01 = [scene.to_local(*p) for p in (p00_, p10_, p11_, p01_)]
+            uvs = [(p00_[0] * inv_uv, p00_[2] * inv_uv), (p10_[0] * inv_uv, p10_[2] * inv_uv),
+                   (p11_[0] * inv_uv, p11_[2] * inv_uv), (p01_[0] * inv_uv, p01_[2] * inv_uv)]
+            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
+            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], mat, uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], mat,
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+
+
+def _corridor_east_edge_x(fsb, z, x_probe0=754.0, x_probe1=766.0, mats=(0, 7, 8, 9)):
+    """Exact easternmost x of the live FSB corridor at horizontal line z,
+    computed by intersecting ground triangles (of the given material ids) with
+    the line and taking the max x hit."""
+    best = None
+    for tid, tri in enumerate(fsb.tris):
+        if fsb.tri_mats[tid] not in mats:
+            continue
+        xmax = float(tri[:, 0].max())
+        xmin = float(tri[:, 0].min())
+        if xmax < x_probe0 or xmin > x_probe1:
+            continue
+        zmin = min(float(tri[0, 2]), float(tri[1, 2]), float(tri[2, 2]))
+        zmax = max(float(tri[0, 2]), float(tri[1, 2]), float(tri[2, 2]))
+        if z < zmin - 1e-9 or z > zmax + 1e-9:
+            continue
+        for k in range(3):
+            a = tri[k]
+            b = tri[(k + 1) % 3]
+            az, bz = float(a[2]), float(b[2])
+            if abs(az - bz) < 1e-9:
+                continue
+            if (az - z) * (bz - z) <= 1e-12:
+                t = (z - az) / (bz - az)
+                xint = float(a[0]) + (float(b[0]) - float(a[0])) * t
+                if best is None or xint > best:
+                    best = xint
+    return best
+
+
+def _add_corridor_edge_fill(scene, z_south, z_north, width=1.5, mat="cobble_cool_de", lift=0.024, dz=0.35):
+    """Flush cobble apron bank hugging the exact diagonal east edge of the FSB
+    paved corridor (mats 0/7/8 = asphalt/sidewalk/kerb, EXCLUDING mat 9 grass
+    embankment skirt so the cobble covers that green slope flush instead of
+    leaving it exposed). West column sits at the sidewalk/kerb top elevation
+    (or just east of asphalt with zero GM_ASPHALT vertices -> road_hits == 0),
+    ramping gently down eastward to local ground level where it meets the main
+    cobble apron. Zero vertices on live asphalt.
+    """
+    n = max(1, int(math.ceil((z_north - z_south) / dz)))
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    cols = 3  # west (paved edge), mid, east
+    rows = []
+    for i in range(n + 1):
+        z = z_south + (z_north - z_south) * i / float(n)
+        xe = _corridor_east_edge_x(scene.fsb, z, mats=(0, 7, 8))
+        if xe is None:
+            rows.append(None)
+            continue
+        # West vertex: 5 cm overlap onto paved surface if non-asphalt, else 6 cm east of asphalt
+        xw = xe - 0.05
+        if scene.is_asphalt(xw, z):
+            xw = xe + 0.06
+            for _ in range(8):
+                if not scene.is_asphalt(xw, z):
+                    break
+                xw += 0.05
+        else:
+            for _ in range(8):
+                if not scene.is_asphalt(xw, z):
+                    break
+                xw += 0.05
+        # Top elevation at the paved edge (sample slightly onto the paved side)
+        y_top_edge = max(float(sample_ground_y(scene.fsb, xw, z)),
+                         float(sample_ground_y(scene.fsb, xe - 0.12 if not scene.is_asphalt(xe - 0.12, z) else xe + 0.10, z))) + lift
+        # East vertex: locally sampled terrain
+        xeast = xw + width
+        yeast = float(sample_ground_y(scene.fsb, xeast, z)) + lift
+        # Mid vertex: linear ramp, nudged off asphalt if needed
+        xm = 0.5 * (xw + xeast)
+        for _ in range(8):
+            if not scene.is_asphalt(xm, z):
+                break
+            xm += 0.05
+        ym = y_top_edge + (yeast - y_top_edge) * (xm - xw) / max(xeast - xw, 1e-3)
+        # Keep mid column strictly above the FSB grass embankment skirt (mat 9)
+        # so the bank never z-fights / pokes through the cobble ramp.
+        ym_ground = float(sample_ground_y(scene.fsb, xm, z)) + lift + 0.045
+        ym = max(ym, ym_ground)
+        rows.append(((xw, y_top_edge, z), (xm, ym, z), (xeast, yeast, z)))
+    for i in range(n):
+        r0, r1 = rows[i], rows[i + 1]
+        if r0 is None or r1 is None:
+            continue
+        if any(p is None for p in r0 + r1):
+            continue
+        if any(scene.is_asphalt(p[0], p[2]) for p in r0 + r1):
+            continue
+        for k in range(cols - 1):
+            a0, b0 = r0[k], r0[k + 1]
+            a1, b1 = r1[k], r1[k + 1]
+            corners = [a0, a1, b1, b0]
+            locs = [scene.to_local(*p) for p in corners]
+            e1 = (locs[1][0] - locs[0][0], locs[1][1] - locs[0][1], locs[1][2] - locs[0][2])
+            e2 = (locs[2][0] - locs[0][0], locs[2][1] - locs[0][1], locs[2][2] - locs[0][2])
+            ny = e1[2] * e2[0] - e1[0] * e2[2]
+            uvs = [(p[0] * inv_uv, p[2] * inv_uv) for p in corners]
+            if ny >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in locs], mat, uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (locs[0], locs[3], locs[2], locs[1])], mat,
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+
+
 # ------------------------------------------------------------------------------
 # Material setup: patch polyhaven resolver and cap texture dimensions
 # ------------------------------------------------------------------------------
@@ -719,6 +1118,7 @@ def build_scene():
         (611.805, 611.895, -668.45, -668.05, "mz10_c611_riser_sliver"),
         (777.780, 777.789, -714.00, -707.20, "mz10_c49_corner_sliver"),
         (795.79, 796.90, -632.49, -631.35, "mz66_sk_corner_sliver"),
+        (509.75, 518.25, -754.65, -750.15, "mz09_comp62_hillside_house"),
     ]
     for x0, x1, z0, z1, lbl in mask_specs:
         scene.register_mask(x0, x1, z0, z1, label=lbl)
@@ -739,7 +1139,7 @@ def build_scene():
     fp_a = uv_rect(-11.30, 12.30, -8.10, 2.60)
     b = scene.add_building(
         fp_a, floors=4, floor_h=2.80, roof="hip", roof_mat="roof_brown_de",
-        wall_mat="plaster_cream_de", plinth_h=0.75, mask=False, collider=True,
+        wall_mat="plaster_cream_de", plinth_h=1.08, mask=False, collider=True,
         name="mz54_amstadtpark12_wingA",
     )
     # Outward normals: +v = ESE (front), -v = WNW (rear, visible from west), +u = ENE/N, -u = SSW/S
@@ -748,24 +1148,40 @@ def build_scene():
     f_s = _pick_face(b, -ux, -uz)   # short side facing SSW
     f_n = _pick_face(b, ux, uz)     # short side facing NNE
     # W face (long, visible from Altenritter Str. / park): 6 bays, 4 floors, stairwell + entry + balconies
+    Lw = b.faces[f_w]["L"]
     b.add_window_grid(f_w, floors=4, bays=6, style="casement_de", recess=0.11)
-    b.add_stairwell_bay(f_w, center_u=b.faces[f_w]["L"] * 0.5, width=2.20, top="flat", grid=(2, 5))
-    b.add_entry_door(f_w, center_u=b.faces[f_w]["L"] * 0.5, width=1.10, height=2.25, with_canopy=True)
+    b.add_stairwell_bay(f_w, center_u=Lw * 0.5, width=2.20, top="flat", grid=(2, 5))
+    b.add_entry_door(f_w, center_u=Lw * 0.5 - 3.15, width=1.10, height=2.25, with_canopy=True)
     b.add_balcony_stack(f_w, bay_indices=[1, 4], floors=[1, 2, 3], depth=1.22, style="metal_railing", parapet_h=1.02, flowers="lush")
-    _add_house_number_plaque(scene, b, f_w, b.faces[f_w]["L"] * 0.5 + 0.98, "12")
+    _add_house_number_plaque(scene, b, f_w, Lw * 0.5 - 4.35, "12")
+    # Flush cobble entry landing pad right at the Wing A door steps + 1.5 m wide
+    # flush paver walkway connecting the entry directly to the FSB sidewalk tip
+    # at (760.68,-613.52) across the lawn (lift 0.025 m, 0 live asphalt hits).
+    fr_w = b.faces[f_w]
+    u_door = Lw * 0.5 - 3.15
+    pad_corners = []
+    for u, d in ((u_door - 0.95, 0.62), (u_door + 0.95, 0.62),
+                 (u_door + 0.95, 1.62), (u_door - 0.95, 1.62)):
+        pw = _face_pt(fr_w, u, 0.0, d)
+        pad_corners.append((float(pw[0]), float(pw[2])))
+    _add_flush_paver_quad(scene, pad_corners, mat="cobble_cool_de", lift=0.026, nu=3, nv=2)
+    p_pad_out = _face_pt(fr_w, u_door, 0.0, 1.58)
+    _add_flush_paver_strip(scene, (float(p_pad_out[0]), float(p_pad_out[2])), (761.18, -613.10),
+                           width=1.50, mat="cobble_cool_de", step=0.42, lift=0.026)
     # S short face: 3 bays, 4 floors, central balcony stack
     b.add_window_grid(f_s, floors=4, bays=3, style="casement_de", recess=0.10)
     b.add_balcony_stack(f_s, bay_indices=[1], floors=[1, 2, 3], depth=1.18, style="chamfered_concrete", parapet_h=1.00, flowers="lush")
     # N short face: 3 bays, 4 floors
     b.add_window_grid(f_n, floors=4, bays=3, style="casement_de", recess=0.10)
     _add_roof_dormers_and_chimney(scene, b, face=f_w, dormers=3, chim_face=f_s, chim_frac=0.30)
+    _add_roof_dormers_and_chimney(scene, b, face=f_e, dormers=2, chim_face=f_s, chim_frac=0.65)
     TELEM["buildings"].append({"name": b.name, "site": "COMP54_AmStadtpark12", "face_w": f_w, "face_e": f_e, "face_s": f_s, "face_n": f_n})
 
     # Wing B: 7.6 x 5.85 m east wing, 4 floors, warm stucco + brown clay hip roof
     fp_b = uv_rect(-7.60, 0.00, 2.65, 8.50)
     b2 = scene.add_building(
         fp_b, floors=4, floor_h=2.80, roof="hip", roof_mat="roof_brown_de",
-        wall_mat="plaster_warm_de", plinth_h=0.65, mask=False, collider=True,
+        wall_mat="plaster_warm_de", plinth_h=1.30, mask=False, collider=True,
         name="mz54_amstadtpark12_wingB",
     )
     fb_e = _pick_face(b2, vx, vz)     # ESE front face (away from Wing A)
@@ -796,7 +1212,8 @@ def build_scene():
         for iv in range(nv_a + 1):
             v = 2.72 + (9.35 - 2.72) * iv / nv_a
             wx, wz = P_uv(u, v)
-            if scene.is_asphalt(wx, wz):
+            in_wing_b = (-7.85 <= u <= 0.25) and (2.45 <= v <= 8.70)
+            if in_wing_b or scene.is_asphalt(wx, wz):
                 row.append(None)
             else:
                 gy = sample_ground_y(scene.fsb, wx, wz)
@@ -822,9 +1239,9 @@ def build_scene():
     # SECTION 3: MZ-09 ALTENRITTER STR. NORTH HILLSIDE HOUSE (BEHIND BUS STOP)
     # ==========================================================================
     bm = scene.add_building(
-        [(509.2, -751.80), (517.6, -751.80), (517.6, -756.20), (509.2, -756.20)],
-        floors=2, floor_h=2.78, roof="gable", roof_mat="roof_slate_de",
-        wall_mat="plaster_warm_de", plinth_h=1.15, mask=False, collider=True,
+        [(510.20, -750.60), (517.80, -750.60), (517.80, -754.20), (510.20, -754.20)],
+        floors=2, floor_h=2.75, roof="gable", roof_mat="roof_slate_de",
+        wall_mat="plaster_warm_de", plinth_h=1.55, mask=False, collider=True,
         name="mz09_house_north_altenritter",
     )
     fm_s = _pick_face(bm, 0.0, 1.0)    # street side (south toward Altenritter / bus stop)
@@ -833,12 +1250,12 @@ def build_scene():
     fm_w = _pick_face(bm, -1.0, 0.0)
     bm.add_window_grid(fm_s, floors=2, bays=2, style="casement_de", recess=0.10)
     bm.add_balcony_stack(fm_s, bay_indices=[1], floors=[1], depth=1.15, style="chamfered_concrete", parapet_h=0.98, flowers="lush")
-    bm.add_entry_door(fm_s, center_u=bm.faces[fm_s]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
+    bm.add_entry_door(fm_s, center_u=bm.faces[fm_s]["L"] * 0.5, width=0.96, height=2.18, with_canopy=True)
     bm.add_window_grid(fm_e, floors=2, bays=2, style="casement_de", recess=0.10)
     bm.add_window_grid(fm_w, floors=2, bays=2, style="casement_de", recess=0.10)
     bm.add_window_grid(fm_n, floors=2, bays=2, style="casement_de", recess=0.10)
     _add_roof_dormers_and_chimney(scene, bm, face=fm_s, dormers=2, chim_face=fm_e, chim_frac=0.40)
-    _add_house_number_plaque(scene, bm, fm_s, bm.faces[fm_s]["L"] * 0.5 + 0.90, "16")
+    _add_house_number_plaque(scene, bm, fm_s, bm.faces[fm_s]["L"] * 0.5 + 0.92, "16")
     TELEM["buildings"].append({"name": bm.name, "site": "MZ09_COMP62_house"})
 
     # ==========================================================================
@@ -858,47 +1275,75 @@ def build_scene():
     _add_recessed_garage_door(scene, ba, fa_w, center_u=ba.faces[fa_w]["L"] * 0.30, width=2.55, height=2.10)
     _add_recessed_garage_door(scene, ba, fa_w, center_u=ba.faces[fa_w]["L"] * 0.70, width=2.55, height=2.10)
     ba.add_entry_door(fa_s, center_u=ba.faces[fa_s]["L"] * 0.5, width=0.92, height=2.10, with_canopy=True)
-    _add_roof_dormers_and_chimney(scene, ba, face=fa_e, dormers=1, chim_face=fa_n, chim_frac=0.55)
+    _add_roof_dormers_and_chimney(scene, ba, face=fa_w, dormers=1, chim_face=fa_n, chim_frac=0.55)
     TELEM["buildings"].append({"name": ba.name, "site": "COMP66_EastGarageA"})
 
     # Row B: x=[775.15,779.92], z=[-631.95,-615.20], red clinker brick, 1F slate gable
+    # Stepped per-bay floor levels follow the 0.46 m courtyard slope so every
+    # steel sectional door sill sits cleanly on its local flush paver apron.
     bb = scene.add_building(
         [(775.15, -631.95), (779.92, -631.95), (779.92, -615.20), (775.15, -615.20)],
         floors=1, floor_h=2.85, roof="gable", roof_mat="roof_slate_de",
-        wall_mat="brick_red_de", plinth_h=0.35, mask=False, collider=True,
+        wall_mat="brick_red_de", plinth_h=0.06, mask=False, collider=True,
         name="mz10_east_garage_rowB",
     )
     fbb_w = _pick_face(bb, -1.0, 0.0)
     fbb_e = _pick_face(bb, 1.0, 0.0)
     fbb_s = _pick_face(bb, 0.0, 1.0)
     fbb_n = _pick_face(bb, 0.0, -1.0)
-    Lb = bb.faces[fbb_w]["L"]
-    for cu in (2.80, 6.10, 9.40, 12.70):
-        _add_recessed_garage_door(scene, bb, fbb_w, center_u=cu, width=2.55, height=2.10)
-    bb.add_entry_door(fbb_n, center_u=bb.faces[fbb_n]["L"] * 0.5, width=0.98, height=2.12, with_canopy=True)
-    bb.add_window_grid(fbb_s, floors=1, bays=2, style="casement_de", recess=0.09)
-    _add_roof_dormers_and_chimney(scene, bb, face=fbb_e, dormers=2, chim_face=fbb_s, chim_frac=0.50)
-    TELEM["buildings"].append({"name": bb.name, "site": "COMP22_EastGarageB"})
+    fr_bw = bb.faces[fbb_w]
+    Lb = fr_bw["L"]
+    # face fbb_w p0 is one corner; compute local ground along u at 0.35 m in front
+    bay_floor_ys = []
+    for b_idx, cu in enumerate((Lb * 0.17, Lb * 0.37, Lb * 0.63, Lb * 0.83)):
+        # bay spans 4.19 m along z; sample front ground across [cu-2.05..cu+2.05]
+        gvals = []
+        for du in np.linspace(-2.05, 2.05, 9):
+            pw = _face_pt(fr_bw, min(Lb - 0.1, max(0.1, cu + du)), 0.0, 0.35)
+            gvals.append(float(sample_ground_y(scene.fsb, pw[0], pw[2])))
+        y_fl = max(max(gvals) + 0.025, bb.plinth_top_y + 0.004)
+        bay_floor_ys.append((cu, y_fl))
+        _add_recessed_garage_door(scene, bb, fbb_w, center_u=cu, width=2.55, height=2.10, y_floor=y_fl)
+    TELEM["buildings"].append({"name": bb.name, "site": "COMP22_EastGarageB",
+                               "bay_floor_ys": [[round(c, 2), round(y, 3)] for c, y in bay_floor_ys]})
+    # South gable face: two compact windows flanking the proud side entry door
+    _compact_window_recessed(scene, bb.faces[fbb_s], 0.95, bb.plinth_top_y + 0.98, 0.76, 1.12,
+                             recess=0.09, style="casement_de", wall_mat=bb.wall_mat)
+    _compact_window_recessed(scene, bb.faces[fbb_s], bb.faces[fbb_s]["L"] - 0.95, bb.plinth_top_y + 0.98, 0.76, 1.12,
+                             recess=0.09, style="casement_de", wall_mat=bb.wall_mat)
+    bb.add_entry_door(fbb_s, center_u=bb.faces[fbb_s]["L"] * 0.5, width=0.92, height=2.08, with_canopy=True)
+    _add_roof_dormers_and_chimney(scene, bb, face=fbb_w, dormers=2, chim_face=fbb_s, chim_frac=0.50)
 
-    # Single granite curbs + pavers along west courtyard edge of both garage rows
-    _add_single_granite_curb(scene, [(776.72, -654.00), (776.72, -648.80), (776.72, -643.75)],
-                             side=+1.0, foot_w=0.22, name="C_EastGarageA_west")
-    _add_single_granite_curb(scene, [(774.78, -631.65), (774.78, -623.50), (774.78, -615.45)],
-                             side=+1.0, foot_w=0.30, name="C_EastGarageB_west")
-    # Connected flush paver driveways from curb to garage doors
-    _add_flush_paver_apron(scene, (775.10, 776.70, -653.90, -643.80), mat="cobble_cool_de", grid_step=1.2, lift=0.018)
-    _add_flush_paver_apron(scene, (774.95, 775.20, -631.60, -615.30), mat="cobble_cool_de", grid_step=1.0, lift=0.018)
-    # A short connecting driveway apron linking the two rows along courtyard
-    _add_flush_paver_apron(scene, (773.60, 776.70, -643.10, -632.40), mat="cobble_cool_de", grid_step=1.6, lift=0.016)
+    # Single granite curbs + continuous flush paved driveway connecting BOTH rows
+    # directly to the real FSB road / sidewalk on the west (asphalt/sidewalk east
+    # edge curves along x=761..762.7 for z=-626..-614, so our apron reaches right
+    # up to that edge while skipping every live GM_ASPHALT vertex).
+    _add_single_granite_curb(scene, [(776.74, -654.05), (776.74, -648.80), (776.74, -643.70)],
+                             side=+1.0, foot_w=0.24, name="C_EastGarageA_west")
+    _add_single_granite_curb(scene, [(775.12, -631.90), (775.12, -623.50), (775.12, -615.25)],
+                             side=+1.0, foot_w=0.24, name="C_EastGarageB_west")
+    # Row B wide continuous courtyard driveway from real road/sidewalk edge to garage doors.
+    # Fine 0.30 m grid + corridor-edge fill strip hugging the exact diagonal FSB
+    # sidewalk/asphalt boundary (x~762.9@-622.3 -> x~761.1@-615.2) so the apron meets
+    # the sidewalk edge flush with zero green bowtie notches and zero road_hits.
+    _add_flush_paver_apron(scene, (761.00, 774.76, -631.90, -615.22), mat="cobble_cool_de", grid_step=0.30, lift=0.022)
+    _add_corridor_edge_fill(scene, -623.26, -613.52, width=1.55, mat="cobble_cool_de", lift=0.024, dz=0.32)
+    # Row A forecourt apron from garage doors west to MZ16 courtyard edge
+    _add_flush_paver_apron(scene, (772.40, 776.50, -654.15, -643.60), mat="cobble_cool_de", grid_step=0.60, lift=0.022)
+    # Continuous north-south courtyard lane joining Row A apron to Row B driveway
+    _add_flush_paver_apron(scene, (770.20, 774.78, -643.65, -631.85), mat="cobble_cool_de", grid_step=0.70, lift=0.020)
+    # Flush threshold strip right in front of Row A doors (east of curb)
+    _add_flush_paver_apron(scene, (776.90, 777.10, -654.05, -643.70), mat="cobble_cool_de", grid_step=0.60, lift=0.022)
 
     # ==========================================================================
     # SECTION 5: MZ-10 AWO SW ANNEXES (COMP 39)
     # ==========================================================================
-    # West bay: narrow 4-storey white stucco stair/entrance bay attached to AWO west wall
+    # West bay: narrow 4-storey stucco stair/entrance bay fully abutting the existing
+    # AWO white south-wing west wall at x=727.30 (x=[723.78,727.36], z=[-640.8,-631.1])
     bw = scene.add_building(
-        [(723.78, -640.90), (725.12, -640.90), (725.12, -633.10), (723.78, -633.10)],
-        floors=4, floor_h=2.95, roof="flat", roof_mat="roof_metal_de",
-        wall_mat="plaster_cream_de", plinth_h=0.55, mask=False, collider=True,
+        [(723.78, -640.80), (727.36, -640.80), (727.36, -631.10), (723.78, -631.10)],
+        floors=4, floor_h=2.90, roof="flat", roof_mat="roof_metal_de",
+        wall_mat="plaster_cream_de", plinth_h=0.46, mask=False, collider=True,
         name="mz10_awo_west_entrance_bay",
     )
     fw_w = _pick_face(bw, -1.0, 0.0)
@@ -921,16 +1366,19 @@ def build_scene():
     )
     fp_s = _pick_face(bp, 0.0, 1.0)
     bp.add_window_grid(fp_s, floors=1, bays=4, style="curtain_wall", recess=0.10)
+    # Slim dark metal entrance canopy over the central double bay
+    _emit_face_box(scene, bp.faces[fp_s], 2.35, 5.85, bp.eave_y - 0.10, bp.eave_y - 0.02, 0.0, 0.62,
+                   "DarkMetalFrameDE")
     TELEM["buildings"].append({"name": bp.name, "site": "COMP39_AWO_SouthPorch"})
 
     # ==========================================================================
-    # SECTION 6: NORTHERN MZ-16/MZ-10 BOUNDARY INFILL ROW (S1..S5 + C681)
+    # SECTION 6: NORTHERN MZ-16/MZ-10 BOUNDARY INFILL ROW (S1..S4 + C681)
     # ==========================================================================
     # S1: 2-storey stucco house closing the northern row
     bs1 = scene.add_building(
         [(717.30, -805.80), (732.70, -804.90), (732.40, -798.10), (717.20, -798.40)],
-        floors=2, floor_h=2.80, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_cream_de", plinth_h=0.85, mask=False, collider=True,
+        floors=2, floor_h=2.75, roof="gable", roof_mat="roof_clay_de",
+        wall_mat="plaster_cream_de", plinth_h=1.32, mask=False, collider=True,
         name="mznorth_s1_house",
     )
     fs1_s = _pick_face(bs1, 0.0, 1.0)
@@ -939,23 +1387,15 @@ def build_scene():
     fs1_w = _pick_face(bs1, -1.0, 0.0)
     bs1.add_window_grid(fs1_s, floors=2, bays=4, style="casement_de", recess=0.11)
     bs1.add_balcony_stack(fs1_s, bay_indices=[1, 2], floors=[1], depth=1.16, style="metal_railing", parapet_h=1.00, flowers="lush")
-    bs1.add_entry_door(fs1_s, center_u=bs1.faces[fs1_s]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
+    bs1.add_entry_door(fs1_e, center_u=bs1.faces[fs1_e]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
     bs1.add_window_grid(fs1_n, floors=2, bays=4, style="casement_de", recess=0.11)
     bs1.add_window_grid(fs1_w, floors=2, bays=2, style="casement_de", recess=0.10)
-    bs1.add_window_grid(fs1_e, floors=2, bays=2, style="casement_de", recess=0.10)
     _add_roof_dormers_and_chimney(scene, bs1, face=fs1_s, dormers=3, chim_face=fs1_e, chim_frac=0.45)
     TELEM["buildings"].append({"name": bs1.name, "site": "MZ16_north_S1"})
 
-    # S5: small 1F garage between S1 and S2 line
-    bs5 = scene.add_building(
-        [(724.20, -797.40), (727.40, -797.40), (727.40, -793.50), (724.20, -793.50)],
-        floors=1, floor_h=2.80, roof="flat", roof_mat="roof_metal_de",
-        wall_mat="brick_sand_de", plinth_h=0.45, mask=False, collider=True,
-        name="mznorth_s5_garage",
-    )
-    fs5_s = _pick_face(bs5, 0.0, 1.0)
-    _add_recessed_garage_door(scene, bs5, fs5_s, center_u=bs5.faces[fs5_s]["L"] * 0.5, width=2.30, height=2.08)
-    TELEM["buildings"].append({"name": bs5.name, "site": "MZ16_north_S5"})
+    # S5 removed: the steep grass hillside between S1 and S2 has no road access,
+    # so no garage door may be placed there (MAP-07 zero landlocked garages).
+    # The large mznorth_infill_row1 mask already covers this slope cleanly.
 
     # S2: small 1F brick garage/annex west of existing courtyard garage
     bs2 = scene.add_building(
@@ -972,18 +1412,25 @@ def build_scene():
     bs3 = scene.add_building(
         [(711.20, -793.45), (716.15, -793.45), (716.15, -788.70), (711.20, -788.70)],
         floors=2, floor_h=2.65, roof="gable", roof_mat="roof_slate_de",
-        wall_mat="plaster_warm_de", plinth_h=0.55, mask=False, collider=True,
+        wall_mat="plaster_warm_de", plinth_h=0.82, mask=False, collider=True,
         name="mznorth_s3_annex_house",
     )
     fs3_s = _pick_face(bs3, 0.0, 1.0)
     fs3_n = _pick_face(bs3, 0.0, -1.0)
     fs3_e = _pick_face(bs3, 1.0, 0.0)
     fs3_w = _pick_face(bs3, -1.0, 0.0)
-    bs3.add_window_grid(fs3_s, floors=2, bays=2, style="casement_de", recess=0.10)
+    # South face (street/low side): two compact windows flanking proud entry door
+    for fl in (0, 1):
+        yb = bs3.plinth_top_y + fl * bs3.floor_h + 0.88
+        _compact_window_recessed(scene, bs3.faces[fs3_s], 1.10, yb, 0.88, 1.32,
+                                 recess=0.10, style="casement_de", wall_mat=bs3.wall_mat)
+        _compact_window_recessed(scene, bs3.faces[fs3_s], bs3.faces[fs3_s]["L"] - 1.10, yb, 0.88, 1.32,
+                                 recess=0.10, style="casement_de", wall_mat=bs3.wall_mat)
+    bs3.add_entry_door(fs3_s, center_u=bs3.faces[fs3_s]["L"] * 0.5, width=0.86, height=2.08, with_canopy=True)
     bs3.add_window_grid(fs3_n, floors=2, bays=2, style="casement_de", recess=0.10)
-    bs3.add_entry_door(fs3_e, center_u=bs3.faces[fs3_e]["L"] * 0.5, width=0.96, height=2.12, with_canopy=True)
+    bs3.add_window_grid(fs3_e, floors=2, bays=2, style="casement_de", recess=0.10)
     _compact_window_recessed(scene, bs3.faces[fs3_w], bs3.faces[fs3_w]["L"] * 0.5,
-                             bs3.plinth_top_y + 0.95, 0.85, 1.15, recess=0.09, style="casement_de",
+                             bs3.plinth_top_y + 3.55, 0.85, 1.15, recess=0.09, style="casement_de",
                              wall_mat=bs3.wall_mat)
     _add_roof_dormers_and_chimney(scene, bs3, face=fs3_s, dormers=1, chim_face=fs3_n, chim_frac=0.30)
     TELEM["buildings"].append({"name": bs3.name, "site": "MZ16_north_S3"})
@@ -992,13 +1439,13 @@ def build_scene():
     bs4 = scene.add_building(
         [(761.30, -793.85), (765.50, -793.85), (765.50, -792.45), (761.30, -792.45)],
         floors=1, floor_h=2.50, roof="flat", roof_mat="roof_clay_de",
-        wall_mat="plaster_grey_de", plinth_h=0.40, mask=False, collider=True,
+        wall_mat="plaster_grey_de", plinth_h=0.66, mask=False, collider=True,
         name="mznorth_s4_garden_shed",
     )
     fs4_s = _pick_face(bs4, 0.0, 1.0)
     fs4_e = _pick_face(bs4, 1.0, 0.0)
     bs4.add_window_grid(fs4_s, floors=1, bays=2, style="casement_de", recess=0.08)
-    bs4.add_entry_door(fs4_s, center_u=bs4.faces[fs4_s]["L"] * 0.5, width=0.86, height=2.02, with_canopy=True)
+    bs4.add_entry_door(fs4_s, center_u=bs4.faces[fs4_s]["L"] * 0.5, width=0.84, height=2.02, with_canopy=True)
     TELEM["buildings"].append({"name": bs4.name, "site": "MZ16_north_S4"})
 
     # C681: small 1F stucco annex shed abutting existing courtyard house south wall
@@ -1032,19 +1479,20 @@ def build_scene():
     # ==========================================================================
     # SECTION 8: ALPHA-MASK BOTANICAL HEDGES & GARDEN SCREENS
     # ==========================================================================
+    # All hedge runs kept strictly clear of garage doors, driveways, asphalt,
+    # and building entrances; built exclusively from alphaMode="MASK" leaf cards.
     hedge_runs = [
-        ([(774.50, -631.90), (774.50, -623.60)], 1.00, 0.62, 901),
-        ([(774.50, -623.20), (774.50, -615.10)], 0.95, 0.60, 902),
-        ([(776.35, -654.30), (776.35, -648.80)], 0.95, 0.60, 903),
-        ([(509.40, -751.55), (517.40, -751.55)], 0.92, 0.60, 904),
-        ([(721.60, -630.40), (721.60, -633.20)], 0.90, 0.58, 905),
-        ([(717.50, -798.10), (732.20, -797.85)], 0.95, 0.62, 906),
+        ([(509.50, -749.95), (513.20, -749.95)], 0.76, 0.52, 901),
+        ([(514.90, -749.95), (517.60, -749.95)], 0.76, 0.52, 902),
+        ([(717.60, -797.55), (723.60, -797.40)], 0.92, 0.58, 904),
+        ([(728.00, -797.35), (732.00, -797.20)], 0.92, 0.58, 905),
+        ([(712.80, -786.90), (715.90, -786.90)], 0.82, 0.52, 906),
     ]
     for pts_h, hh, hw, seed in hedge_runs:
         if any(scene.is_asphalt(p[0], p[1]) for p in pts_h):
             print(f"  [skip hedge seed={seed}] on asphalt")
             continue
-        _add_compact_hedge(scene, pts_h, height=hh, width=hw, seed=seed, spacing=1.55)
+        _add_compact_hedge(scene, pts_h, height=hh, width=hw, seed=seed, spacing=0.62)
         TELEM["hedges"].append({"p0": [round(pts_h[0][0], 1), round(pts_h[0][1], 1)],
                                 "p1": [round(pts_h[-1][0], 1), round(pts_h[-1][1], 1)]})
 

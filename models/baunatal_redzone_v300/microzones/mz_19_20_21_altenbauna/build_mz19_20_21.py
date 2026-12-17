@@ -16,7 +16,7 @@ Builds:
     (GarageDoorSteelDE), SpandrelPanelDE curtain-wall / stairwell bays,
     real balconies with galvanized picket or chamfered concrete parapets.
   - Connected flush cobble entry walkways / driveways (<= +0.022 m over FSB).
-  - Dense organic alphaMode=MASK leaf-card hedges (HedgeCoreDE core).
+  - Dense organic alphaMode=MASK leaf-card hedges (zero solid box core).
   - Grounded German streetlamps (deduped >= 10 m) and StVO signs.
   - Native mz19_20_21_tree_* manifest tree instances (0 baked 3D trees).
   - NO duplicate curbs (existing mz19 curbs stay single; no new double curbs).
@@ -439,6 +439,27 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
                 dd = 0.06 + (depth - 0.06) * k / nd
                 side_quad(dd, dd + 0.016, y_rb, y_rt)
 
+    # Structural steel cantilever brackets + corner posts under every balcony (compact)
+    fl_idx = int(round((floor_y - self.plinth_top_y) / max(self.floor_h, 0.1)))
+    y_bot_slab = floor_y - slab_thick
+    d_post = max(0.24, depth - 0.12)
+    for u_sup in (slab_u0 + 0.16, slab_u1 - 0.16):
+        # diagonal steel brace: 4 visible faces of slender box beam (8 tris each)
+        p_wall = _face_pt(fr, u_sup, y_bot_slab - 0.72, 0.025)
+        p_tip = _face_pt(fr, u_sup, y_bot_slab - 0.015, d_post)
+        _emit_beam_prism(sc, p_wall, p_tip, (fr["ux"], 0.0, fr["uz"]), 0.030, 0.030, "GalvSteelDE")
+        if fl_idx == 1:
+            fpx, _, fpz = _face_pt(fr, u_sup, 0.0, d_post)
+            gy_post = float(sample_ground_y(sc.fsb, fpx, fpz))
+            _emit_face_quad(sc, fr, u_sup - 0.042, u_sup + 0.042, gy_post - 0.30, y_bot_slab, d_post + 0.042, "GalvSteelDE")
+            _emit_depth_quad(sc, fr, u_sup - 0.042, gy_post - 0.30, y_bot_slab, d_post + 0.042, d_post - 0.042, "GalvSteelDE", facing_u_sign=+1.0)
+            _emit_depth_quad(sc, fr, u_sup + 0.042, gy_post - 0.30, y_bot_slab, d_post + 0.042, d_post - 0.042, "GalvSteelDE", facing_u_sign=-1.0)
+        elif fl_idx >= 2:
+            y_below = y_bot_slab - self.floor_h + 0.02
+            _emit_face_quad(sc, fr, u_sup - 0.042, u_sup + 0.042, y_below, y_bot_slab, d_post + 0.042, "GalvSteelDE")
+            _emit_depth_quad(sc, fr, u_sup - 0.042, y_below, y_bot_slab, d_post + 0.042, d_post - 0.042, "GalvSteelDE", facing_u_sign=+1.0)
+            _emit_depth_quad(sc, fr, u_sup + 0.042, y_below, y_bot_slab, d_post + 0.042, d_post - 0.042, "GalvSteelDE", facing_u_sign=-1.0)
+
     if cfg["flowers"] in ("lush", "normal", "planters"):
         plen = (slab_u1 - slab_u0) * 0.66
         p0 = uc - plen * 0.5
@@ -462,58 +483,105 @@ def install_compact_architecture():
 
 def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
                             frame_mat="DarkMetalFrameDE", door_mat=None,
-                            with_canopy=True, timber=False):
-    """Crisp German entry portal + stone surround + recessed leaf + canopy."""
+                            with_canopy=True, timber=False, stair_landing=False):
+    """German entry portal: deep dark reveal, glazed multi-panel leaf, steel frame,
+    stone surround, crisp 3-step granite stoop (or full stepped stair landing) + canopy."""
     fr = bld._resolve_face(face)
     u_c = float(center_u)
     y0 = bld.plinth_top_y
     y1 = y0 + height
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
-    d_face = 0.025
-    d_leaf = 0.045
-    d_trim = 0.065
-    d_port = 0.11
+    d_back = 0.022
+    d_leaf = 0.040
+    d_trim = 0.072
+    d_port = 0.145
     portal_mat = "PortalAnthraciteDE"
     leaf_mat = "DoorTimberDE" if timber else "DoorAnthraciteDE"
 
-    for su0, su1 in ((u0 - 0.18, u0), (u1, u1 + 0.18)):
-        _emit_face_box(scene, fr, su0, su1, y0, y1 + 0.18, 0.0, d_port, "granite_de")
-    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, "granite_de")
-    _emit_face_box(scene, fr, u0 - 0.05, u1 + 0.05, y0 - 0.05, y0 + 0.045, 0.0, 0.26, "granite_de")
+    # Protruding granite portal surround (0.145 m proud) + threshold sill (compact: front + side faces)
+    for (su0, su1, usgn) in ((u0 - 0.20, u0, -1.0), (u1, u1 + 0.20, 1.0)):
+        _emit_face_quad(scene, fr, su0, su1, y0, y1 + 0.20, d_port, "granite_de")
+        _emit_depth_quad(scene, fr, su1 if usgn < 0 else su0, y0, y1 + 0.20, 0.0, d_port, "granite_de", facing_u_sign=-usgn)
+    _emit_face_quad(scene, fr, u0, u1, y1, y1 + 0.22, d_port + 0.016, "granite_de")
+    _emit_hdepth_quad(scene, fr, u0, u1, y1, d_port + 0.016, 0.0, "granite_de", facing_y_sign=-1.0)
+    _emit_face_quad(scene, fr, u0 - 0.060, u1 + 0.060, y0 - 0.055, y0 + 0.055, 0.30, "granite_de")
+    _emit_hdepth_quad(scene, fr, u0 - 0.060, u1 + 0.060, y0 + 0.055, 0.0, 0.30, "granite_de", facing_y_sign=+1.0)
+    _emit_depth_quad(scene, fr, u0 - 0.060, y0 - 0.055, y0 + 0.055, 0.0, 0.30, "granite_de", facing_u_sign=-1.0)
+    _emit_depth_quad(scene, fr, u1 + 0.060, y0 - 0.055, y0 + 0.055, 0.0, 0.30, "granite_de", facing_u_sign=+1.0)
 
-    _emit_face_quad(scene, fr, u0, u1, y0 + 0.03, y1 - 0.01, d_face, portal_mat)
+    # Recessed portal: dark back plate + visible deep stone/anthracite jamb reveals from surround lip to leaf
+    _emit_face_quad(scene, fr, u0, u1, y0 + 0.04, y1 - 0.015, d_back, portal_mat)
+    _emit_depth_quad(scene, fr, u0 + 0.010, y0 + 0.04, y1 - 0.015, d_port - 0.010, d_leaf, "PortalAnthraciteDE", facing_u_sign=+1.0)
+    _emit_depth_quad(scene, fr, u1 - 0.010, y0 + 0.04, y1 - 0.015, d_port - 0.010, d_leaf, "PortalAnthraciteDE", facing_u_sign=-1.0)
+    _emit_hdepth_quad(scene, fr, u0 + 0.010, u1 - 0.010, y1 - 0.020, d_port - 0.010, d_leaf, "PortalAnthraciteDE", facing_y_sign=-1.0)
+    # inner metal frame return lip at front of surround (crisp shadow line)
+    _emit_depth_quad(scene, fr, u0 + 0.030, y0 + 0.06, y1 - 0.035, d_port + 0.004, d_port - 0.030, frame_mat, facing_u_sign=+1.0)
+    _emit_depth_quad(scene, fr, u1 - 0.030, y0 + 0.06, y1 - 0.035, d_port + 0.004, d_port - 0.030, frame_mat, facing_u_sign=-1.0)
+    _emit_hdepth_quad(scene, fr, u0 + 0.030, u1 - 0.030, y1 - 0.035, d_port + 0.004, d_port - 0.030, frame_mat, facing_y_sign=-1.0)
 
-    leaf_u0, leaf_u1 = u0 + 0.045, u1 - 0.045
-    _emit_face_quad(scene, fr, leaf_u0, leaf_u1, y0 + 0.145, y1 - 0.045, d_leaf, leaf_mat)
-    ins_u0, ins_u1 = u_c - 0.115, u_c + 0.115
-    _emit_face_quad(scene, fr, ins_u0, ins_u1, y0 + 1.02, y0 + 2.00, d_leaf + 0.008, "DoorFrostGlassDE")
-    for fu0, fu1 in ((ins_u0 - 0.032, ins_u0), (ins_u1, ins_u1 + 0.032)):
-        _emit_face_quad(scene, fr, fu0, fu1, y0 + 0.99, y0 + 2.03, d_leaf + 0.012, "DarkMetalFrameDE")
-    for fy0, fy1 in ((y0 + 0.99, y0 + 1.02), (y0 + 2.00, y0 + 2.03)):
-        _emit_face_quad(scene, fr, ins_u0 - 0.032, ins_u1 + 0.032, fy0, fy1, d_leaf + 0.012, "DarkMetalFrameDE")
-    _emit_face_quad(scene, fr, leaf_u0 + 0.035, leaf_u1 - 0.035, y0 + 0.21, y0 + 0.47, d_leaf + 0.010, "BrushedSteelDE")
-    h_u = leaf_u1 - 0.165
-    _emit_face_box(scene, fr, h_u - 0.022, h_u + 0.022, y0 + 0.88, y0 + 1.34, d_leaf + 0.005, d_leaf + 0.072, "BrushedSteelDE")
+    # Leaf: timber or anthracite with glazed panels/rails, set back 10.5 cm inside the stone portal
+    leaf_u0, leaf_u1 = u0 + 0.085, u1 - 0.085
+    lw = leaf_u1 - leaf_u0
+    _emit_face_quad(scene, fr, leaf_u0, leaf_u1, y0 + 0.115, y1 - 0.095, d_leaf, leaf_mat)
+    _emit_depth_quad(scene, fr, leaf_u0, y0 + 0.115, y1 - 0.095, d_leaf, d_back + 0.002, leaf_mat, facing_u_sign=+1.0)
+    _emit_depth_quad(scene, fr, leaf_u1, y0 + 0.115, y1 - 0.095, d_leaf, d_back + 0.002, leaf_mat, facing_u_sign=-1.0)
+    _emit_face_quad(scene, fr, leaf_u0, leaf_u1, y1 - 0.095, y1 - 0.068, d_leaf + 0.008, "DarkMetalFrameDE")
+    # kick panel bottom rail
+    _emit_face_quad(scene, fr, leaf_u0 + 0.025, leaf_u1 - 0.025, y0 + 0.13, y0 + 0.50, d_leaf + 0.010, "BrushedSteelDE")
+    gy0 = y0 + 0.68
+    gy1 = y1 - 0.22
+    gp_w = min(0.25, lw * 0.38)
+    gap = 0.055
+    g_mid = 0.5 * (leaf_u0 + leaf_u1)
+    frames = ((g_mid - gap * 0.5 - gp_w, g_mid - gap * 0.5),
+              (g_mid + gap * 0.5, g_mid + gap * 0.5 + gp_w))
+    for pu0, pu1 in frames:
+        _emit_face_quad(scene, fr, pu0, pu1, gy0, gy1, d_leaf + 0.008, "DoorFrostGlassDE")
+    # unified dark frame around both glazed panels (outer header/sill + outer stiles + centre mullion)
+    f_u0 = frames[0][0] - 0.028
+    f_u1 = frames[1][1] + 0.028
+    _emit_face_quad(scene, fr, f_u0, f_u0 + 0.028, gy0 - 0.03, gy1 + 0.03, d_leaf + 0.015, "DarkMetalFrameDE")
+    _emit_face_quad(scene, fr, f_u1 - 0.028, f_u1, gy0 - 0.03, gy1 + 0.03, d_leaf + 0.015, "DarkMetalFrameDE")
+    _emit_face_quad(scene, fr, f_u0, f_u1, gy0 - 0.03, gy0, d_leaf + 0.015, "DarkMetalFrameDE")
+    _emit_face_quad(scene, fr, f_u0, f_u1, gy1, gy1 + 0.03, d_leaf + 0.015, "DarkMetalFrameDE")
+    _emit_face_quad(scene, fr, g_mid - 0.022, g_mid + 0.022, gy0, gy1, d_leaf + 0.020, "DarkMetalFrameDE")
+    h_u = leaf_u1 - 0.155
+    _emit_face_box(scene, fr, h_u - 0.024, h_u + 0.024, y0 + 0.88, y0 + 1.36, d_leaf + 0.012, d_leaf + 0.090, "BrushedSteelDE")
+    # steel leaf frame (front quads only)
+    _emit_face_quad(scene, fr, u0 + 0.030, u0 + 0.085, y0 + 0.04, y1 - 0.02, d_trim + 0.020, frame_mat)
+    _emit_face_quad(scene, fr, u1 - 0.085, u1 - 0.030, y0 + 0.04, y1 - 0.02, d_trim + 0.020, frame_mat)
+    _emit_face_quad(scene, fr, u0 + 0.030, u1 - 0.030, y1 - 0.095, y1 - 0.020, d_trim + 0.020, frame_mat)
 
-    for fu0, fu1 in ((u0, u0 + 0.045), (u1 - 0.045, u1)):
-        _emit_face_box(scene, fr, fu0, fu1, y0 + 0.04, y1, d_face, d_trim + 0.015, frame_mat)
-    _emit_face_box(scene, fr, u0, u1, y1 - 0.045, y1, d_face, d_trim + 0.015, frame_mat)
-
-    side_u0, side_u1 = leaf_u1 + 0.035, u1 - 0.025
-    if side_u1 - side_u0 > 0.11:
-        _emit_face_quad(scene, fr, side_u0, side_u1, y0 + 0.20, y1 - 0.12, d_leaf, "DoorFrostGlassDE")
-
-    for step_i, (dz0, dz1, dy) in enumerate(((0.24, 0.56, -0.15), (0.56, 0.90, -0.30))):
-        _emit_face_box(scene, fr, u0 - 0.22 - 0.10 * step_i, u1 + 0.22 + 0.10 * step_i,
-                       bld.ground_y_min - 0.35, y0 + dy, dz0, dz1, "granite_de")
+    if stair_landing:
+        add_entry_stair_landing(scene, bld, face, center_u=u_c, width=width)
+    else:
+        gy_base = float(getattr(bld, "ground_y_min", y0 - 0.5))
+        # crisp compact 3-step granite stoop descending to local ground
+        steps = ((0.18, 0.52, 0.185), (0.52, 0.86, 0.370), (0.86, 1.18, 0.545))
+        for step_i, (dz0, dz1, dy) in enumerate(steps):
+            sy = y0 - dy
+            wxg, _, wzg = _face_pt(fr, u_c, sy, dz1)
+            gy0 = float(sample_ground_y(scene.fsb, wxg, wzg))
+            if sy <= gy0 + 0.035 and step_i > 0:
+                break
+            su0 = u0 - 0.18 - 0.07 * step_i
+            su1 = u1 + 0.18 + 0.07 * step_i
+            _emit_face_quad(scene, fr, su0, su1, sy - 0.14, sy - 0.032, dz1, "concrete_conc")
+            _emit_hdepth_quad(scene, fr, su0, su1, sy, dz0 - 0.014, dz1 + 0.016, "granite_de", facing_y_sign=+1.0)
+            _emit_face_quad(scene, fr, su0, su1, sy - 0.036, sy, dz1 + 0.016, "granite_de")
+            for su_side, usgn in ((su0, -1.0), (su1, 1.0)):
+                _emit_depth_quad(scene, fr, su_side, sy - 0.14, sy, dz0, dz1 + 0.016, "concrete_conc", facing_u_sign=usgn)
+        # entry threshold mat granites
+        _emit_face_quad(scene, fr, u0 - 0.10, u1 + 0.10, y0 - 0.14, y0 - 0.03, 0.20, "concrete_conc")
+        _emit_hdepth_quad(scene, fr, u0 - 0.10, u1 + 0.10, y0, 0.025, 0.22, "granite_de", facing_y_sign=+1.0)
 
     if with_canopy:
-        cw = width * 0.5 + 0.34
-        cy0, cy1 = y1 + 0.22, y1 + 0.30
-        _emit_face_box(scene, fr, u_c - cw, u_c + cw, cy0, cy1, 0.0, 1.04, "roof_metal_de")
-        _emit_face_box(scene, fr, u_c - cw - 0.02, u_c + cw + 0.02, cy1, cy1 + 0.035, 0.0, 1.07, "PortalAnthraciteDE")
+        cw = width * 0.5 + 0.36
+        cy0, cy1 = y1 + 0.24, y1 + 0.32
+        _emit_face_box(scene, fr, u_c - cw, u_c + cw, cy0, cy1, 0.0, 1.06, "roof_metal_de")
+        _emit_face_box(scene, fr, u_c - cw - 0.02, u_c + cw + 0.02, cy1, cy1 + 0.035, 0.0, 1.09, "PortalAnthraciteDE")
         for bu in (u_c - cw + 0.16, u_c + cw - 0.16):
-            _emit_face_box(scene, fr, bu - 0.040, bu + 0.040, y1 - 0.26, cy0 + 0.02, 0.04, 0.92, "PortalAnthraciteDE")
+            _emit_face_box(scene, fr, bu - 0.040, bu + 0.040, y1 - 0.26, cy0 + 0.02, 0.04, 0.94, "PortalAnthraciteDE")
     MZ19_20_21_TELEMETRY["bldg_custom_details"].append({
         "building": bld.name, "detail": "recessed_door", "face": face, "u": round(u_c, 2),
         "style": ("timber" if timber else "anthracite"),
@@ -654,11 +722,187 @@ def add_dormer(scene, bld, face, u_center, width=1.30, d_in=1.05, wall_h=0.68, r
 
 
 # ==============================================================================
-# 3. Dense Continuous Organic Alpha-MASK Hedge (HedgeCoreDE + leaf cards)
+# 3. Dense Continuous Organic Alpha-MASK Leaf-Card Hedge (NO solid box core!)
 # ==============================================================================
 
-def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0.76):
-    """Dense trimmed German garden hedge with opaque core + alphaMode=MASK leaf cards."""
+def _emit_beam_prism(scene, p0, p1, width_dir, half_w, half_t, mat):
+    """Slanted rectangular prism (beam/strut) between world points p0 and p1."""
+    p0 = np.asarray(p0, dtype=float)
+    p1 = np.asarray(p1, dtype=float)
+    wd = np.asarray(width_dir, dtype=float)
+    wd[1] = 0.0
+    wn = float(np.linalg.norm(wd)) or 1.0
+    wd = wd / wn
+    axis = p1 - p0
+    al = float(np.linalg.norm(axis)) or 1.0
+    axn = axis / al
+    perp = np.cross(axn, wd)
+    pn = float(np.linalg.norm(perp)) or 1.0
+    perp = perp / pn
+    corners = []
+    for pt in (p0, p1):
+        for sw in (-1.0, 1.0):
+            for st_ in (-1.0, 1.0):
+                corners.append(tuple(pt + wd * (sw * half_w) + perp * (st_ * half_t)))
+    cen = 0.5 * (p0 + p1)
+    # 4 visible faces only (skip hidden top/back) -> 8 tris per beam
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 2, 6, 4), (1, 5, 7, 3)]
+    for fi in faces:
+        pts = [corners[i] for i in fi]
+        fc = 0.25 * sum(np.asarray(p) for p in pts)
+        out = tuple(fc - cen)
+        _emit_poly(scene, pts, mat, up=False, out_w=out)
+
+
+def _footprint_stats(scene, fp, cx, cz):
+    """Return (gmin_est, ymax_fp) using the same gmin sampling as BuildingHandle."""
+    gmin_est = float(footprint_min_ground_y(scene.fsb, cx, cz, footprint_r=1.0))
+    pts = list(fp) + [(cx, cz)]
+    for i in range(len(fp)):
+        a, b = fp[i], fp[(i + 1) % len(fp)]
+        pts.append((0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])))
+    xs = [p[0] for p in pts]
+    zs = [p[1] for p in pts]
+    x0, x1, z0, z1 = min(xs), max(xs), min(zs), max(zs)
+    for px, pz in pts:
+        gy_ = footprint_min_ground_y(scene.fsb, px, pz, footprint_r=0.8)
+        if gy_ < gmin_est:
+            gmin_est = gy_
+    ymax_fp = -1e9
+    for fx in (x0, 0.25 * x0 + 0.75 * x1, 0.5 * (x0 + x1), 0.75 * x0 + 0.25 * x1, x1):
+        for fz in (z0, 0.25 * z0 + 0.75 * z1, 0.5 * (z0 + z1), 0.75 * z0 + 0.25 * z1, z1):
+            gy_ = float(sample_ground_y(scene.fsb, fx, fz))
+            if gy_ > ymax_fp:
+                ymax_fp = gy_
+    return gmin_est, ymax_fp
+
+
+def add_ashlar_plinth_dressing(scene, bld):
+    """Clad tall hillside plinth in terrain-following ashlar stone + granite stringcourses."""
+    sc = scene
+    top_y = bld.plinth_top_y
+    inv = 1.0 / sc.mesh.uv_meters
+    for fn in ("S", "E", "N", "W"):
+        fr = bld.faces.get(fn)
+        if fr is None:
+            continue
+        L = fr["L"]
+
+        def face_gy(u, d_off=0.18):
+            wx, _, wz = _face_pt(fr, u, 0.0, d_off)
+            return float(sample_ground_y(sc.fsb, wx, wz))
+
+        nb = max(2, int(round(L / 4.0)))
+        lo_y = 1e9
+        for k in range(nb):
+            ua = L * k / nb
+            ub = L * (k + 1) / nb
+            ya = face_gy(ua) - 0.16
+            yb = face_gy(ub) - 0.16
+            lo_y = min(lo_y, ya, yb)
+            if top_y - max(ya, yb) < 0.30:
+                continue
+            ya = min(ya, top_y - 0.25)
+            yb = min(yb, top_y - 0.25)
+            p0 = sc.to_local(*_face_pt(fr, ua, ya, 0.055))
+            p1 = sc.to_local(*_face_pt(fr, ub, yb, 0.055))
+            p2 = sc.to_local(*_face_pt(fr, ub, top_y, 0.055))
+            p3 = sc.to_local(*_face_pt(fr, ua, top_y, 0.055))
+            uvs = [(ua * inv, ya * inv), (ub * inv, yb * inv), (ub * inv, top_y * inv), (ua * inv, top_y * inv)]
+            onx, ony = fr["nx"], -fr["nz"]
+            e1 = (p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2])
+            e2 = (p3[0] - p0[0], p3[1] - p0[1], p3[2] - p0[2])
+            fnx = e1[1] * e2[2] - e1[2] * e2[1]
+            fny = e1[2] * e2[0] - e1[0] * e2[2]
+            if fnx * onx + fny * ony >= 0.0:
+                pts, uv = (p0, p1, p2, p3), uvs
+            else:
+                pts, uv = (p0, p3, p2, p1), [uvs[0], uvs[3], uvs[2], uvs[1]]
+            sc.mesh.add_face([sc.mesh.add_vert(*p) for p in pts], "stone_wall_de", uvs=uv, smooth=False)
+        # compact granite stringcourses (1 mid band + top coping band, front + bevel)
+        if lo_y < top_y - 1.0:
+            y_c = 0.5 * (top_y - 0.62 + max(lo_y, top_y - 1.85))
+            _emit_face_quad(sc, fr, 0.0, L, y_c - 0.065, y_c + 0.065, 0.090, "granite_de")
+            _emit_hdepth_quad(sc, fr, 0.0, L, y_c - 0.065, 0.0, 0.090, "granite_de", facing_y_sign=-1.0)
+        _emit_face_quad(sc, fr, 0.0, L, top_y - 0.14, top_y + 0.012, 0.102, "granite_de")
+        _emit_hdepth_quad(sc, fr, 0.0, L, top_y + 0.012, 0.0, 0.102, "granite_de", facing_y_sign=+1.0)
+
+
+def add_entry_stair_landing(scene, bld, face, center_u, width=1.05):
+    """Clean stepped concrete/granite landing + stair cut-down from local terrain to raised plinth."""
+    fr = bld._resolve_face(face)
+    sc = scene
+    y_floor = bld.plinth_top_y
+    landing_top = y_floor - 0.025
+    lw = max(1.85, width + 0.90)
+    u_c = float(center_u)
+    u0 = max(0.06, u_c - lw * 0.5)
+    u1 = min(fr["L"] - 0.06, u_c + lw * 0.5)
+    uc = 0.5 * (u0 + u1)
+    landing_d = 1.22
+    wx0, _, wz0 = _face_pt(fr, uc, landing_top, 0.25)
+    gy_face = float(sample_ground_y(sc.fsb, wx0, wz0))
+    wx1, _, wz1 = _face_pt(fr, uc, landing_top, landing_d + 0.12)
+    gy_out = float(sample_ground_y(sc.fsb, wx1, wz1))
+    base_l = min(gy_face, gy_out) - 0.45
+    # compact landing: front riser quad + top granite slab (sides enclosed by cheek walls)
+    _emit_face_quad(sc, fr, u0, u1, base_l, landing_top - 0.055, landing_d, "concrete_conc")
+    _emit_face_quad(sc, fr, u0, u1, landing_top - 0.055, landing_top, landing_d, "concrete_conc")
+    _emit_hdepth_quad(sc, fr, u0, u1, landing_top, 0.0, landing_d + 0.025, "granite_de", facing_y_sign=+1.0)
+    # steps: compact riser + granite tread quads until reaching actual terrain at each tread
+    riser = 0.175
+    tread_d = 0.30
+    n_steps = 0
+    step_rows = []
+    for i in range(1, 27):
+        top_y = landing_top - i * riser
+        d0 = landing_d + (i - 1) * tread_d
+        d1 = d0 + tread_d
+        wxm, _, wzm = _face_pt(fr, uc, 0.0, d1 - 0.14)
+        gy_here = float(sample_ground_y(sc.fsb, wxm, wzm))
+        step_rows.append((top_y, d0, d1, gy_here))
+        n_steps = i
+        if top_y <= gy_here + 0.055:
+            break
+    for idx_s, (top_y, d0, d1, gy_here) in enumerate(step_rows):
+        prev_top = landing_top if idx_s == 0 else step_rows[idx_s - 1][0]
+        _emit_face_quad(sc, fr, u0, u1, prev_top - 0.050, top_y, d1 + 0.018, "concrete_conc")
+        _emit_hdepth_quad(sc, fr, u0, u1, top_y, d0 - 0.014, d1 + 0.022, "granite_de", facing_y_sign=+1.0)
+    # stepped ashlar cheek walls flanking the flight (outer face + granite coping only)
+    total_d = landing_d + n_steps * tread_d + 0.14
+    n_seg = max(1, n_steps // 3 + 1)
+    cheek_top0 = landing_top + 0.42
+    for side_u in (u0 - 0.085, u1 + 0.085):
+        for k in range(n_seg):
+            da = total_d * k / n_seg
+            db = total_d * (k + 1) / n_seg
+            wxa, _, wza = _face_pt(fr, uc, 0.0, db)
+            gy_a = float(sample_ground_y(sc.fsb, wxa, wza))
+            top_a = cheek_top0 + (gy_a + 0.20 - cheek_top0) * ((k + 1.0) / n_seg)
+            wxb, _, wzb = _face_pt(fr, uc, 0.0, da)
+            gy_b = float(sample_ground_y(sc.fsb, wxb, wzb))
+            base_c = min(gy_a, gy_b) - 0.45
+            if top_a <= base_c + 0.06:
+                continue
+            p0 = sc.to_local(*_face_pt(fr, side_u, base_c, da))
+            p1 = sc.to_local(*_face_pt(fr, side_u, base_c, db))
+            p2 = sc.to_local(*_face_pt(fr, side_u, top_a, db))
+            p3 = sc.to_local(*_face_pt(fr, side_u, top_a, da))
+            invm = 1.0 / sc.mesh.uv_meters
+            uvs = [(da * invm, base_c * invm), (db * invm, base_c * invm), (db * invm, top_a * invm), (da * invm, top_a * invm)]
+            sc.mesh.add_face([sc.mesh.add_vert(*p) for p in (p0, p1, p2, p3)], "stone_wall_de", uvs=uvs, smooth=False)
+            _emit_hdepth_quad(sc, fr, side_u - 0.10, side_u + 0.10, top_a + 0.05, da - 0.01, db + 0.01, "granite_de", facing_y_sign=+1.0)
+            _emit_face_quad(sc, fr, side_u - 0.10, side_u + 0.10, top_a, top_a + 0.05, db + 0.01, "granite_de")
+    MZ19_20_21_TELEMETRY["bldg_custom_details"].append({
+        "building": bld.name, "detail": "stepped_plinth_stair", "face": face,
+        "u": round(u_c, 2), "steps": n_steps, "plinth_top_y": round(y_floor, 2),
+    })
+
+
+def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0.58):
+    """Dense trimmed German garden hedge built ONLY from overlapping alphaMode=MASK
+    organic leaf cards (crossed vertical/angled planes + inner cross-axis cards +
+    domed crown cards + end caps). ZERO solid box or prism core."""
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
     samples = []
@@ -676,73 +920,74 @@ def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_mat = "HedgeCoreDE"
-    core_w = width * 0.86
-    core_h = height * 0.90
-    core_hw = 0.5 * core_w
-    frames = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        nx, nz = -uz, ux
-        hw_r = core_hw * (1.0 + rng.uniform(-0.04, 0.04))
-        h_r = core_h * (1.0 + rng.uniform(-0.03, 0.04))
-        frames.append((ux, uz, nx, nz, hw_r, h_r))
+    hw = 0.5 * width
 
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        yb = gy - 0.30
-        yt = gy + h_r
-        ts_ = 0.88
-        la = scene.to_local(wx + nx * hw_r, yb, wz + nz * hw_r)
-        lb = scene.to_local(wx - nx * hw_r, yb, wz - nz * hw_r)
-        lc = scene.to_local(wx - nx * hw_r * ts_, yt, wz - nz * hw_r * ts_)
-        ld = scene.to_local(wx + nx * hw_r * ts_, yt, wz + nz * hw_r * ts_)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-    for idx in (0, n_s - 1):
-        la, lb, lc, ld = core_rows[idx]
-        for quad in ((la, lb, lc, ld), (la, ld, lc, lb)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in quad], core_mat,
-                                uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
-
-    def add_card(px, py, pz, yaw_rad, tilt_rad, half_u, half_v, mat_c):
+    def emit_card(px, py, pz, yaw_rad, tilt_rad, half_u, half_v, mat_c, roll=0.0):
         cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
         ct, st = math.cos(tilt_rad), math.sin(tilt_rad)
         u_vec = (cy * ct, sy * ct, st)
-        v_vec = (-sy * 0.10, cy * 0.10, 0.99)
+        cr = math.cos(roll)
+        v_vec = (-sy * 0.24 * cr, cy * 0.24 * cr, 0.97)
         scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, half_u, half_v, mat_name=mat_c)
 
     for idx, (wx, wz, gy) in enumerate(samples):
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        yt = gy + h_r
-        base_yaw = math.atan2(uz, ux)
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        nx, nz = -uz, ux
+        base_yaw = math.atan2(-uz, ux)  # local XY yaw (local Y is north = -world Z)
+        h_cur = height * (1.0 + rng.uniform(-0.045, 0.045))
+        w_cur = hw * (1.0 + rng.uniform(-0.05, 0.05))
+
+        # (1) Inner cross-axis vertical card fills the interior organically (NO solid core)
+        us = (0.0 if idx % 2 == 0 else 0.25) * spacing
+        px = wx + ux * us + nx * rng.uniform(-0.03, 0.03)
+        pz = wz + uz * us + nz * rng.uniform(-0.03, 0.03)
+        py = gy + h_cur * 0.52 + rng.uniform(-0.04, 0.04)
+        yaw_in = base_yaw + math.pi * 0.5 + rng.uniform(-0.34, 0.34)
+        mat_in = "BotanicalLeafDarkDE" if idx % 3 == 0 else "BotanicalLeafMaskDE"
+        emit_card(px, py, pz, yaw_in, rng.uniform(-0.18, 0.18),
+                  w_cur * 1.02 + 0.10, h_cur * 0.58, mat_in, rng.uniform(-0.20, 0.20))
+
+        # (2) Outer side cards: left & right flanks (alternating upper shoulder height)
         for side in (-1.0, 1.0):
-            frac = 0.50 if idx % 2 == 0 else 0.74
-            u_shift = rng.uniform(-0.12, 0.12)
-            lat = side * (hw_r * 0.93 + 0.035 + rng.uniform(0.0, 0.02))
-            px = wx + nx * lat + ux * u_shift
-            pz = wz + nz * lat + uz * u_shift
-            py = gy + core_h * frac + rng.uniform(-0.025, 0.025)
-            tilt = rng.uniform(-0.16, 0.16)
-            yaw_c = base_yaw + rng.uniform(-0.20, 0.20)
-            mat_c = "BotanicalLeafMaskDE" if idx % 3 != 0 else "BotanicalLeafDarkDE"
-            add_card(px, py, pz, yaw_c, tilt, 0.34, 0.30, mat_c)
-        yaw_t = rng.uniform(0, math.tau)
+            lat = side * (w_cur * 0.86 + rng.uniform(-0.02, 0.025))
+            px = wx + nx * lat + ux * rng.uniform(-0.10, 0.10)
+            pz = wz + nz * lat + uz * rng.uniform(-0.10, 0.10)
+            py = gy + h_cur * (0.48 if (idx + (side > 0)) % 2 == 0 else 0.60) + rng.uniform(-0.04, 0.04)
+            mat_c = "BotanicalLeafMaskDE" if (idx + int(side) + seed) % 3 != 0 else "BotanicalLeafDarkDE"
+            emit_card(px, py, pz, base_yaw + rng.uniform(-0.44, 0.44), rng.uniform(-0.18, 0.18),
+                      0.38, h_cur * 0.55, mat_c, side * rng.uniform(0.16, 0.44))
+
+        # (3) Domed crown top card (every sample; alternating cross yaw)
+        yaw_t = (idx * 1.13 + seed * 0.37) % math.tau
+        lat_t = rng.uniform(-0.10, 0.10)
+        px = wx + nx * lat_t + ux * rng.uniform(-0.14, 0.14)
+        pz = wz + nz * lat_t + uz * rng.uniform(-0.14, 0.14)
+        py = gy + h_cur + 0.010 + rng.uniform(-0.030, 0.018)
         ct, st = math.cos(yaw_t), math.sin(yaw_t)
         scene.add_foliage_card(
-            scene.to_local(wx, yt + 0.025 + rng.uniform(-0.01, 0.012), wz),
-            (ct, st, 0.08), (-st, ct, 0.03), 0.34, 0.28,
-            mat_name="BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE",
+            scene.to_local(px, py, pz),
+            (ct, st, 0.09), (-st * 0.90, ct * 0.90, 0.30), 0.39, 0.35,
+            mat_name="BotanicalLeafMaskDE" if idx % 3 != 0 else "BotanicalLeafDarkDE",
         )
+
+    # (4) End-cap organic leaf cards closing both hedge ends
+    for end_idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
+        wx, wz, gy = samples[end_idx]
+        i0 = max(0, end_idx - 1)
+        i1 = min(n_s - 1, end_idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        yaw_e = math.atan2(-uz, ux) + math.pi * 0.5
+        px = wx + ux * sgn * 0.09
+        pz = wz + uz * sgn * 0.09
+        emit_card(px, gy + height * 0.52, pz, yaw_e, 0.0, hw + 0.13, height * 0.53, "BotanicalLeafMaskDE")
 
 
 # ==============================================================================
@@ -784,7 +1029,6 @@ def build_scene():
     scene.mat_bank.register_solid_mat("DoorTimberDE", (0.165, 0.078, 0.036), 0.56, 0.0, 0.24)
     scene.mat_bank.register_solid_mat("DoorFrostGlassDE", (0.32, 0.40, 0.44), 0.22, 0.08, 0.58)
     scene.mat_bank.register_solid_mat("BrushedSteelDE", (0.62, 0.64, 0.68), 0.28, 0.82, 0.52)
-    scene.mat_bank.register_solid_mat("HedgeCoreDE", (0.022, 0.048, 0.016), 0.92, 0.0, 0.12)
 
     # ------------------------------------------------------------------
     # A) 27 Detailed Hessian Residential / Annex Buildings
@@ -792,7 +1036,7 @@ def build_scene():
     # ------------------------------------------------------------------
     HOUSES = {
         # MZ-19 (7 + dark-wall annex)
-        "mz19_dark_annex": (811.0, 818.5, -511.0, -499.2),
+        "mz19_dark_annex": (811.0, 818.5, -515.0, -499.2),
         "mz19_west_a":     (786.0, 798.0, -479.0, -467.0),
         "mz19_west_b":     (786.0, 798.0, -464.0, -451.0),
         "mz19_west_c":     (786.0, 798.0, -448.0, -436.0),
@@ -851,6 +1095,11 @@ def build_scene():
         x0, x1, z0, z1 = HOUSES[key]
         cx, cz, L, W = 0.5 * (x0 + x1), 0.5 * (z0 + z1), x1 - x0, z1 - z0
         fp = footprint_rect(cx, cz, L, W)
+        # Sloped-site detection: raise plinth so ground-floor doors/windows are NEVER buried in hillside grass
+        gmin_est, ymax_fp = _footprint_stats(scene, fp, cx, cz)
+        sloped = (ymax_fp - gmin_est) > 0.85
+        if sloped:
+            plinth_h = max(plinth_h, (ymax_fp - gmin_est) + 0.35)
         bld = scene.add_building(
             fp, floors=floors, floor_h=floor_h, roof=roof, roof_mat=roof_mat,
             wall_mat=wall_mat, plinth_h=plinth_h, mask=True, collider=True, name=name,
@@ -923,7 +1172,11 @@ def build_scene():
         df = door_face if door_face is not None else front_face
         fre = bld._resolve_face(df)
         du = fre["L"] * 0.5 if door_u is None else door_u
-        add_recessed_entry_door(scene, bld, df, center_u=du, with_canopy=door_canopy, timber=door_timber)
+        add_recessed_entry_door(scene, bld, df, center_u=du, with_canopy=door_canopy,
+                                timber=door_timber, stair_landing=sloped)
+
+        if sloped:
+            add_ashlar_plinth_dressing(scene, bld)
 
         if gutter_faces:
             add_compact_gutter(scene, bld, faces=gutter_faces)
@@ -1268,7 +1521,7 @@ def build_scene():
     # ------------------------------------------------------------------
     hedge_runs = [
         # Dark-wall annex privacy screen along its west sidewalk edge (x=810.2)
-        ("hedge_annex_w", [(810.25, -510.5), (810.25, -499.8)], 501, 1.05, 0.52),
+        ("hedge_annex_w", [(810.25, -514.3), (810.25, -499.8)], 501, 1.05, 0.54),
         # MZ-19 garden hedges
         ("hedge_19wa_n", [(787.0, -480.3), (797.0, -480.3)], 502, 0.92, 0.52),
         ("hedge_19sc_n", [(859.0, -392.0), (878.5, -392.0)], 505, 0.92, 0.54),
@@ -1282,7 +1535,7 @@ def build_scene():
         ("hedge_21sb_n", [(1005.5, -284.8), (1013.8, -284.8)], 517, 0.90, 0.50),
     ]
     for hname, hpts, hseed, hh, hw in hedge_runs:
-        add_compact_hedge(scene, hpts, height=hh, width=hw, seed=hseed, spacing=1.05)
+        add_compact_hedge(scene, hpts, height=hh, width=hw, seed=hseed, spacing=0.58)
         MZ19_20_21_TELEMETRY["hedges"].append({"name": hname, "len": round(math.hypot(hpts[-1][0] - hpts[0][0], hpts[-1][1] - hpts[0][1]), 1)})
 
     # ------------------------------------------------------------------
@@ -1317,7 +1570,7 @@ def build_scene():
     tree_specs = [
         ((892.0, -461.5), "linden", 0.86, 25.0),
         ((976.0, -443.0), "oak", 0.84, 115.0),
-        ((865.0, -296.5), "birch", 0.84, 210.0),
+        ((845.0, -294.0), "birch", 0.84, 210.0),
         ((801.5, -569.0), "linden", 0.82, 310.0),
         ((964.0, -683.5), "oak", 0.86, 65.0),
     ]

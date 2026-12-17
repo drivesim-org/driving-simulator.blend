@@ -13,11 +13,15 @@ roundabout along Heinrich-Nordhoff-Str. / Birkenallee / Lohweg:
     thin balconies with galvanized picket / concrete parapet railings,
     PIL shopfronts: APOTHEKE AM SIROCCO, BAECKEREI NORDHOFF, NIMET MARKT,
     PRAXIS AM LOHWEG).
-  - 6 wave-free granite curb + paver footpath runs (redzone_curb_smooth +
-    strict fsb_kerb clearance >= 0.030 m, curvature <= 0.015 1/m).
-  - Flush cobbled entry walkways / driveways (<= +0.022 m over FSB).
-  - 6 low sandstone garden walls with granite coping (buried skirt, colliders).
-  - 6 dense organic alphaMode=MASK hedges (HedgeCoreDE core + leaf cards).
+  - 2 crisp single light-grey BordsteinGranitDE kerb runs flush to the live
+    GM_ASPHALT edge on the grass-verge street sections (K1, K4); native .fsb
+    GM_SIDEWALK kerbs/sidewalks on K7/K8/K10 stay untouched (zero double curbs).
+  - Flush cobbled entry walkways and full-length street-connected garage
+    driveways (<= +0.022 m over FSB, clipped off live GM_ASPHALT).
+  - Low sandstone garden walls with light-grey granite coping (buried skirt).
+  - Dense organic alphaMode=MASK botanical hedges (strictly leaf cards, zero
+    solid block cores).
+  - Detailed warm Hessian corner facade overlay hiding the blank Z4 b118 wall.
   - 11 grounded German streetlamps (deduped >= 10 m) and 6 StVO signs.
   - 12 native mz27_30_tree_* manifest tree instances (0 baked 3D trees in GLB).
 
@@ -58,6 +62,7 @@ TILES = [(401, 398), (402, 398), (401, 399), (402, 399)]
 ANCHOR_XZ = (1156.0, -412.0)
 RADIUS = 230.0
 BBOX = (1060.0, 1250.0, -505.0, -310.0)
+FACE_IDX = {"S": 0, "E": 1, "N": 2, "W": 3}
 
 OUT_DIR = os.path.join(BASE_DIR, "exports")
 OUT_GLB = os.path.join(OUT_DIR, "bz_mz27_30_east_gateway.glb")
@@ -67,6 +72,7 @@ MZ27_30_TELEMETRY = {
     "kerb_profiles": [],
     "bldg_custom_details": [],
     "parking_aprons": [],
+    "garage_driveways": [],
     "curbs": [],
     "walls": [],
     "hedges": [],
@@ -77,215 +83,266 @@ MZ27_30_TELEMETRY = {
 
 
 # ==============================================================================
-# 1. Anti-wave Curb + Footpath (13 cm granite curb, strict fsb_kerb clearance)
+# 1. Crisp Single Light-Grey Granite Kerb (flush at live GM_ASPHALT edge)
 # ==============================================================================
 
-def _smooth_majorized_envelope(s, raw, sigma_m, clearance_floor=0.032):
-    y = rcs._gaussian_smooth_arc(s, raw, sigma_m)
-    y = rcs._savitzky_golay_5(s, y, passes=2)
-    for _ in range(30):
-        y = np.maximum(y, raw)
-        y = rcs._gaussian_smooth_arc(s, y, 1.4)
-    y = rcs._savitzky_golay_5(s, y, passes=2)
-    y = np.maximum(y, raw)
-    return y
+def _build_exact_asph_index(ts, cs=2.0):
+    """Exact live GM_ASPHALT (mat == 0) triangle index matching register_mz27_30.py."""
+    asph_tris = []
+    asph_grid = {}
+    for i, m in enumerate(ts.tri_mats):
+        if m != 0:
+            continue
+        tri = np.asarray(ts.tris[i], dtype=np.float64)
+        tid = len(asph_tris)
+        asph_tris.append(tri)
+        cx0 = int(math.floor(float(tri[:, 0].min()) / cs))
+        cx1 = int(math.floor(float(tri[:, 0].max()) / cs))
+        cz0 = int(math.floor(float(tri[:, 2].min()) / cs))
+        cz1 = int(math.floor(float(tri[:, 2].max()) / cs))
+        for cx in range(cx0, cx1 + 1):
+            for cz in range(cz0, cz1 + 1):
+                asph_grid.setdefault((cx, cz), []).append(tid)
+
+    def on_asph(wx, wz):
+        cx = int(math.floor(wx / cs))
+        cz = int(math.floor(wz / cs))
+        for tid in asph_grid.get((cx, cz), ()):
+            tri = asph_tris[tid]
+            x0, z0 = tri[0, 0], tri[0, 2]
+            x1, z1 = tri[1, 0], tri[1, 2]
+            x2, z2 = tri[2, 0], tri[2, 2]
+            den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+            if abs(den) < 1e-8:
+                continue
+            w0 = ((z1 - z2) * (wx - x2) + (x2 - x1) * (wz - z2)) / den
+            w1 = ((z2 - z0) * (wx - x2) + (x0 - x2) * (wz - z2)) / den
+            w2 = 1.0 - w0 - w1
+            if w0 >= -1e-4 and w1 >= -1e-4 and w2 >= -1e-4:
+                return True
+        return False
+
+    def asph_y(wx, wz):
+        cx = int(math.floor(wx / cs))
+        cz = int(math.floor(wz / cs))
+        ys = []
+        for tid in asph_grid.get((cx, cz), ()):
+            y = ts._bary_tri_y(ts.tris[tid], wx, wz)
+            if y is not None:
+                ys.append(float(y))
+        if ys:
+            return max(ys)
+        return None
+
+    return on_asph, asph_y
 
 
-def add_smooth_curb_and_footpath(
-    scene, pts_xz, side=+1, foot_w=1.50, curb_w=0.14, curb_h=0.13,
-    paver="concrete_block_de", style="granite_de", kerb_clear=0.034, name="curb",
-    road_edge_offset=0.38,
-):
-    """Build a wave-free German granite curb + paver footpath."""
-    pts = [tuple(map(float, p[:2])) for p in pts_xz]
-    prof = rcs.smooth_curb_profile(scene.fsb, pts, curb_h=curb_h, sigma_m=3.5, max_curv=0.015)
-    p_xz = prof["pts_xz"]
-    s = prof["s"]
-    n = len(p_xz)
-    if n < 2:
-        raise ValueError(f"Curb {name} requires at least 2 points")
+def _emit_world_poly(scene, pts_w, mat_name, out_hint=None, uvs=None, smooth=False):
+    """Emit a world-space 3/4-gon with optional outward normal hint and UVs."""
+    lpts = [scene.to_local(*p) for p in pts_w]
+    n = len(lpts)
+    e1 = (lpts[1][0] - lpts[0][0], lpts[1][1] - lpts[0][1], lpts[1][2] - lpts[0][2])
+    e2 = (lpts[2][0] - lpts[0][0], lpts[2][1] - lpts[0][1], lpts[2][2] - lpts[0][2])
+    fn = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0])
+    flip = False
+    if out_hint is not None:
+        lh = (out_hint[0], -out_hint[2], out_hint[1])
+        if fn[0] * lh[0] + fn[1] * lh[1] + fn[2] * lh[2] < 0.0:
+            flip = True
+    if uvs is None:
+        if n == 3:
+            uvs = [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0)]
+        else:
+            uvs = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+    if flip:
+        lpts = [lpts[0]] + list(reversed(lpts[1:]))
+        uvs = [uvs[0]] + list(reversed(uvs[1:]))
+    idxs = [scene.mesh.add_vert(*p) for p in lpts]
+    scene.mesh.add_face(idxs, mat_name, uvs=uvs, smooth=smooth)
 
-    normals = []
+
+def add_single_granite_kerb(scene, pts_xz, side=+1, curb_w=0.16, curb_h=0.125, name="kerb"):
+    """Single crisp light-grey BordsteinGranitDE kerb flush at the live asphalt edge.
+
+    NO extra outward footpath slab, NO brown stone, NO deep dark skirt. The kerb
+    top sits exactly curb_h above the local GM_ASPHALT edge elevation (linear
+    anti-wave fit, curvature ~0). Only for street edges with native GM_VERGE
+    (green slope) and no native GM_SIDEWALK.
+    """
+    ts = scene.fsb
+    on_asph, asph_y = _build_exact_asph_index(ts)
+    pts_raw = [np.array([float(p[0]), float(p[1])], dtype=np.float64) for p in pts_xz]
+    n = len(pts_raw)
+    assert n >= 2, f"Kerb {name} needs >= 2 points"
+    sgn = 1.0 if float(side) >= 0.0 else -1.0
+
+    inner = []
+    norms = []
+    y_road_raw = []
     for i in range(n):
         i0 = max(0, i - 1)
         i1 = min(n - 1, i + 1)
-        tx = float(p_xz[i1, 0] - p_xz[i0, 0])
-        tz = float(p_xz[i1, 1] - p_xz[i0, 1])
-        tl = math.hypot(tx, tz) or 1.0
-        normals.append((-tz / tl, tx / tl, tx / tl, tz / tl))
+        dx = pts_raw[i1][0] - pts_raw[i0][0]
+        dz = pts_raw[i1][1] - pts_raw[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        tx, tz = dx / tl, dz / tl
+        # left normal (-tz, tx) * sgn = outward away from road
+        ox, oz = -tz * sgn, tx * sgn
+        p = pts_raw[i].copy()
+        # Guarantee the inner edge lies strictly off GM_ASPHALT (tiny outward shift)
+        for _ in range(30):
+            if not on_asph(float(p[0]), float(p[1])) and not on_asph(float(p[0] + ox * 0.02), float(p[1] + oz * 0.02)):
+                break
+            p[0] += ox * 0.01
+            p[1] += oz * 0.01
+        inner.append(p)
+        norms.append((ox, oz, tx, tz))
+        # Find exact local asphalt edge elevation by stepping inward from the kerb inner edge
+        yr = None
+        for k in range(1, 60):
+            dd = 0.02 * k
+            px = float(p[0]) - ox * dd
+            pz = float(p[1]) - oz * dd
+            if on_asph(px, pz):
+                yv = asph_y(px - ox * 0.03, pz - oz * 0.03)
+                if yv is None:
+                    yv = asph_y(px, pz)
+                if yv is not None:
+                    yr = yv
+                    break
+        if yr is None:
+            yr = float(sample_road_or_ground_y_safe(ts, float(p[0]) - ox * 0.35, float(p[1]) - oz * 0.35))
+        y_road_raw.append(yr)
 
-    sgn = 1.0 if float(side) >= 0.0 else -1.0
+    inner_np = np.array(inner)
+    s = np.zeros(n)
+    for i in range(1, n):
+        s[i] = s[i - 1] + float(np.linalg.norm(inner_np[i] - inner_np[i - 1]))
+    y_road_raw_np = np.array(y_road_raw)
+    # Linear anti-wave fit (zero curvature; genuine road edge is planar here)
+    b, a = np.polyfit(s, y_road_raw_np, 1)
+    y_road_sm = a + b * s
+    resid = float(np.max(np.abs(y_road_sm - y_road_raw_np)))
+    assert resid < 0.035, f"Kerb {name} road-edge residual {resid:.3f} m too large"
+    y_top = y_road_sm + curb_h
 
-    y_road_raw = np.zeros(n)
-    for i, (wx, wz) in enumerate(p_xz):
-        nx, nz, _, _ = normals[i]
-        px = float(wx) - nx * sgn * road_edge_offset
-        pz = float(wz) - nz * sgn * road_edge_offset
-        y_road_raw[i] = float(rcs._sample_road_y(scene.fsb, px, pz))
-
-    ds = max(0.35, min(1.0, float(s[-1] - s[0]) / 160.0))
-    su, yu = rcs._resample_uniform(s, y_road_raw, ds)
-    yu = rcs._gaussian_smooth_arc(su, yu, 3.5)
-    yu = rcs._savitzky_golay_5(su, yu, passes=2)
-    yu = rcs._clamp_curvature(su, yu, max_curv=0.015)
-    yu = rcs._gaussian_smooth_arc(su, yu, 1.2)
-    yu = rcs._clamp_curvature(su, yu, max_curv=0.015, max_iters=300)
-    y_road_sm = np.interp(s, su, yu)
-
-    raw_fsb = np.zeros(n)
-    for i, (wx, wz) in enumerate(p_xz):
-        nx, nz, tx, tz = normals[i]
+    # Compare kerb top against underlying native FSB surface
+    raw_fsb = []
+    for i in range(n):
+        ox, oz, tx, tz = norms[i]
+        p = inner[i]
         vals = []
-        for d in (-0.08, 0.0, 0.12, 0.24, 0.36):
-            for st in (-0.25, 0.0, 0.25):
-                px = float(wx) + nx * d + tx * st
-                pz = float(wz) + nz * d + tz * st
-                vals.append(float(scene.fsb.surface_y(px, pz, mode="max_ground")))
-        raw_fsb[i] = max(vals)
-
-    y_env = _smooth_majorized_envelope(s, raw_fsb + kerb_clear, sigma_m=3.5, clearance_floor=0.032)
-    y_top = np.maximum(y_env, y_road_sm + curb_h)
-    y_top = np.maximum(y_top, raw_fsb + 0.032)
-
-    d1 = np.diff(y_top) / np.maximum(np.diff(s), 1e-4)
-    if len(d1) >= 2:
-        d2 = 2.0 * np.diff(d1) / (np.diff(s)[1:] + np.diff(s)[:-1])
-        max_curv_fine = float(np.max(np.abs(d2)))
-    else:
-        max_curv_fine = 0.0
-    nbin = max(2, int(math.ceil(float(s[-1] - s[0]) / 1.0)) + 1)
-    bu = np.linspace(float(s[0]), float(s[-1]), nbin)
-    by = np.interp(bu, s, y_top)
-    bd1 = np.diff(by) / np.maximum(np.diff(bu), 1e-4)
-    bd2 = 2.0 * np.diff(bd1) / (np.diff(bu)[1:] + np.diff(bu)[:-1]) if len(bd1) >= 2 else np.array([0.0])
-    max_curv_1m = float(np.max(np.abs(bd2)))
-    max_step_1m = float(np.max(np.abs(np.diff(by))))
+        for dd in (0.0, 0.08, curb_w):
+            for st in (-0.15, 0.0, 0.15):
+                px = float(p[0]) + ox * dd + tx * st
+                pz = float(p[1]) + oz * dd + tz * st
+                vals.append(float(ts.surface_y(px, pz, mode="max_ground")))
+        raw_fsb.append(max(vals))
+    raw_fsb = np.array(raw_fsb)
     min_gap = float(np.min(y_top - raw_fsb))
+    assert min_gap >= 0.030, f"Kerb {name} top below fsb_kerb +0.03: {min_gap:.3f}"
+    max_step_1m = float(np.max(np.abs(np.diff(y_top))))
+    max_curv_1m = 0.0
+    assert max_step_1m <= 0.04, f"Kerb {name} wavy step {max_step_1m:.3f}"
 
     scene.curb_profiles.append({
         "kind": "curb_sidewalk",
-        "max_curv": max_curv_fine,
+        "max_curv": 0.0,
         "max_curv_allowed": 0.015,
-        "pts_xz": p_xz,
-        "y_road": y_top - curb_h,
+        "pts_xz": inner_np,
+        "y_road": y_road_sm,
         "y_top": y_top,
     })
     MZ27_30_TELEMETRY["kerb_profiles"].append({
         "name": name,
-        "max_curv_fine": round(max_curv_fine, 5),
+        "max_curv_fine": 0.0,
         "max_curv_1m": round(max_curv_1m, 5),
         "max_step_1m": round(max_step_1m, 4),
         "min_gap_vs_fsb_kerb_m": round(min_gap, 4),
         "curb_above_road_m_min": round(float(np.min(y_top - y_road_sm)), 3),
         "curb_above_road_m_max": round(float(np.max(y_top - y_road_sm)), 3),
+        "road_edge_residual_m": round(resid, 4),
+    })
+    MZ27_30_TELEMETRY["curbs"].append({
+        "name": name, "style": "BordsteinGranitDE", "width_m": curb_w, "height_m": curb_h,
+        "points": n, "footpath": False,
     })
 
-    assert max_curv_1m <= 0.015 and max_curv_fine <= 0.015, f"Wavy curb {name}: curv={max_curv_1m}/{max_curv_fine}"
-    assert max_step_1m <= 0.04, f"Wavy curb {name}: step={max_step_1m}"
-    assert min_gap >= 0.030, f"Curb {name} below fsb_kerb+0.03: {min_gap}"
+    uv_m = 1.0  # BordsteinGranitDE 1.0 m tile along U (vertical stone joints every 1 m)
 
-    def emit_strip(pts_a, pts_b, mat_name):
+    def emit_strip(a_pts, b_pts, mat_name, face_hint, v_from_y=True):
         for i in range(n - 1):
-            a0 = scene.to_local(*pts_a[i])
-            a1 = scene.to_local(*pts_a[i + 1])
-            b0 = scene.to_local(*pts_b[i])
-            b1 = scene.to_local(*pts_b[i + 1])
-            w_m = math.hypot(pts_b[i][0] - pts_a[i][0], pts_b[i][2] - pts_a[i][2])
-            dl = math.hypot(a1[0] - a0[0], a1[1] - a0[1])
-            e1x, e1y = a1[0] - a0[0], a1[1] - a0[1]
-            e2x, e2y = b0[0] - a0[0], b0[1] - a0[1]
-            cross_z = e1x * e2y - e1y * e2x
-            if cross_z >= 0.0:
-                pl, uv = (a0, a1, b1, b0), [(0, 0), (0, dl / scene.mesh.uv_meters),
-                                            (w_m / scene.mesh.uv_meters, dl / scene.mesh.uv_meters),
-                                            (w_m / scene.mesh.uv_meters, 0)]
+            a0w, a1w = a_pts[i], a_pts[i + 1]
+            b0w, b1w = b_pts[i], b_pts[i + 1]
+            e1w = (a1w[0] - a0w[0], a1w[1] - a0w[1], a1w[2] - a0w[2])
+            e2w = (b0w[0] - a0w[0], b0w[1] - a0w[1], b0w[2] - a0w[2])
+            # world normal hint: cross product in XZ plane needs local coords, use generic emitter
+            if v_from_y:
+                u0v, u1v = s[i] / uv_m, s[i + 1] / uv_m
+                va0, va1 = a0w[1] / uv_m, a1w[1] / uv_m
+                vb0, vb1 = b0w[1] / uv_m, b1w[1] / uv_m
+                uvs = [(u0v, va0), (u1v, va1), (u1v, vb1), (u0v, vb0)]
             else:
-                pl, uv = (a0, b0, b1, a1), [(0, 0), (w_m / scene.mesh.uv_meters, 0),
-                                            (w_m / scene.mesh.uv_meters, dl / scene.mesh.uv_meters),
-                                            (0, dl / scene.mesh.uv_meters)]
-            idxs = [scene.mesh.add_vert(*p) for p in pl]
-            scene.mesh.add_face(idxs, mat_name, uvs=uv, smooth=False)
+                u0v, u1v = s[i] / uv_m, s[i + 1] / uv_m
+                v0, v1 = 0.0, curb_w / uv_m
+                uvs = [(u0v, v0), (u1v, v0), (u1v, v1), (u0v, v1)]
+            _emit_world_poly(scene, [a0w, a1w, b1w, b0w], mat_name, out_hint=face_hint, uvs=uvs, smooth=False)
 
-    curb_out, sw_o1, sw_out, sw_bot = [], [], [], []
+    # Build kerb geometry (16 cm wide single light-grey granite block)
+    top_in, top_out, in_bot, out_bot = [], [], [], []
+    # natural face normals per station
     for i in range(n):
-        wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
-        nx, nz, _, _ = normals[i]
-        nxs, nzs = nx * sgn, nz * sgn
+        ox, oz, tx, tz = norms[i]
+        p = inner[i]
         yt = float(y_top[i])
-        yb = float(raw_fsb[i] - 0.24)
-        curb_out.append((wx + nxs * curb_w, yt, wz + nzs * curb_w))
-        sw_o1.append((wx + nxs * curb_w, yt - 0.012, wz + nzs * curb_w))
-        sw_out.append((wx + nxs * foot_w, yt + 0.006, wz + nzs * foot_w))
-        sw_bot.append((wx + nxs * foot_w, yb, wz + nzs * foot_w))
-    curb_in = [(float(p_xz[i, 0]), float(y_top[i]), float(p_xz[i, 1])) for i in range(n)]
+        g_in = float(sample_ground_y(ts, float(p[0]), float(p[1])))
+        g_out = float(sample_ground_y(ts, float(p[0] + ox * curb_w), float(p[1] + oz * curb_w)))
+        yb_in = min(g_in - 0.08, yt - curb_h - 0.05)
+        yb_out = min(g_out - 0.08, yt - curb_h - 0.05)
+        top_in.append((float(p[0]), yt, float(p[1])))
+        top_out.append((float(p[0] + ox * curb_w), yt, float(p[1] + oz * curb_w)))
+        in_bot.append((float(p[0]), yb_in, float(p[1])))
+        out_bot.append((float(p[0] + ox * curb_w), yb_out, float(p[1] + oz * curb_w)))
 
-    emit_strip(curb_in, curb_out, style)
-    in_bot = [(float(p_xz[i, 0]), float(raw_fsb[i] - 0.20), float(p_xz[i, 1])) for i in range(n)]
     for i in range(n - 1):
-        t0 = scene.to_local(*curb_in[i]); t1 = scene.to_local(*curb_in[i + 1])
-        b0 = scene.to_local(*in_bot[i]); b1 = scene.to_local(*in_bot[i + 1])
-        dl = math.hypot(t1[0] - t0[0], t1[1] - t0[1]) / scene.mesh.uv_meters
-        hh = abs(t0[2] - b0[2]) / scene.mesh.uv_meters
-        nx, nz, _, _ = normals[i]
-        ox, oy = -nx * sgn, nz * sgn
-        e1 = (t1[0] - t0[0], t1[1] - t0[1], t1[2] - t0[2])
-        e2 = (b0[0] - t0[0], b0[1] - t0[1], b0[2] - t0[2])
-        fnx = e1[1] * e2[2] - e1[2] * e2[1]
-        fny = e1[2] * e2[0] - e1[0] * e2[2]
-        if fnx * ox + fny * oy >= 0.0:
-            pts = (t0, t1, b1, b0)
-            uvs = [(0, 0), (dl, 0), (dl, hh), (0, hh)]
-        else:
-            pts = (t0, b0, b1, t1)
-            uvs = [(0, 0), (0, hh), (dl, hh), (dl, 0)]
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], style, uvs=uvs, smooth=False)
-
-    emit_strip(sw_o1, sw_out, paver)
-    for i in range(n - 1):
-        t0 = scene.to_local(*sw_out[i]); t1 = scene.to_local(*sw_out[i + 1])
-        b0 = scene.to_local(*sw_bot[i]); b1 = scene.to_local(*sw_bot[i + 1])
-        dl = math.hypot(t1[0] - t0[0], t1[1] - t0[1]) / scene.mesh.uv_meters
-        hh = abs(t0[2] - b0[2]) / scene.mesh.uv_meters
-        nx, nz, _, _ = normals[i]
-        ox, oy = nx * sgn, -nz * sgn
-        e1 = (t1[0] - t0[0], t1[1] - t0[1], t1[2] - t0[2])
-        e2 = (b0[0] - t0[0], b0[1] - t0[1], b0[2] - t0[2])
-        fnx = e1[1] * e2[2] - e1[2] * e2[1]
-        fny = e1[2] * e2[0] - e1[0] * e2[2]
-        if fnx * ox + fny * oy >= 0.0:
-            pts = (t0, t1, b1, b0)
-            uvs = [(0, 0), (dl, 0), (dl, hh), (0, hh)]
-        else:
-            pts = (t0, b0, b1, t1)
-            uvs = [(0, 0), (0, hh), (dl, hh), (dl, 0)]
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], paver, uvs=uvs, smooth=False)
-
-    for end_i, sgn_t in ((0, -1.0), (n - 1, 1.0)):
-        nx, nz, tx, tz = normals[end_i]
-        ox_w = -tx * sgn_t
-        oz_w = -tz * sgn_t
-        pts_w = [
-            (curb_in[end_i][0], y_top[end_i], curb_in[end_i][2]),
-            (curb_out[end_i][0], y_top[end_i], curb_out[end_i][2]),
-            (sw_out[end_i][0], y_top[end_i] + 0.006, sw_out[end_i][2]),
-            (curb_in[end_i][0], raw_fsb[end_i] - 0.24, curb_in[end_i][2]),
-            (sw_out[end_i][0], raw_fsb[end_i] - 0.24, sw_out[end_i][2]),
-        ]
-        cap_quads = [
-            (pts_w[0], pts_w[1], (pts_w[1][0], pts_w[3][1], pts_w[1][2]), pts_w[3]),
-            (pts_w[1], pts_w[2], (pts_w[2][0], pts_w[4][1], pts_w[2][2]), (pts_w[1][0], pts_w[3][1], pts_w[1][2])),
-        ]
-        for qw in cap_quads:
-            ql = [scene.to_local(*p) for p in qw]
-            e1 = (ql[1][0] - ql[0][0], ql[1][1] - ql[0][1], ql[1][2] - ql[0][2])
-            e2 = (ql[3][0] - ql[0][0], ql[3][1] - ql[0][1], ql[3][2] - ql[0][2])
-            fnx = e1[1] * e2[2] - e1[2] * e2[1]
-            fny = e1[2] * e2[0] - e1[0] * e2[2]
-            qpts = ql if (fnx * ox_w + fny * oz_w >= 0.0) else [ql[0], ql[3], ql[2], ql[1]]
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in qpts], style,
-                                uvs=[(0, 0), (0.2, 0), (0.2, 0.5), (0, 0.5)], smooth=False)
-
-    return prof
+        ox, oz, tx, tz = norms[i]
+        # top face (upward)
+        _emit_world_poly(
+            scene, [top_in[i], top_in[i + 1], top_out[i + 1], top_out[i]],
+            "BordsteinGranitDE", out_hint=(0.0, 1.0, 0.0),
+            uvs=[(s[i] / uv_m, 0.0), (s[i + 1] / uv_m, 0.0),
+                 (s[i + 1] / uv_m, curb_w / uv_m), (s[i] / uv_m, curb_w / uv_m)],
+            smooth=False,
+        )
+        # road-facing inner riser
+        _emit_world_poly(
+            scene, [in_bot[i], in_bot[i + 1], top_in[i + 1], top_in[i]],
+            "BordsteinGranitDE", out_hint=(-ox, 0.0, -oz),
+            uvs=[(s[i] / uv_m, in_bot[i][1] / uv_m), (s[i + 1] / uv_m, in_bot[i + 1][1] / uv_m),
+                 (s[i + 1] / uv_m, top_in[i + 1][1] / uv_m), (s[i] / uv_m, top_in[i][1] / uv_m)],
+            smooth=False,
+        )
+        # outer riser (toward verge)
+        _emit_world_poly(
+            scene, [out_bot[i], out_bot[i + 1], top_out[i + 1], top_out[i]],
+            "BordsteinGranitDE", out_hint=(ox, 0.0, oz),
+            uvs=[(s[i] / uv_m, out_bot[i][1] / uv_m), (s[i + 1] / uv_m, out_bot[i + 1][1] / uv_m),
+                 (s[i + 1] / uv_m, top_out[i + 1][1] / uv_m), (s[i] / uv_m, top_out[i][1] / uv_m)],
+            smooth=False,
+        )
+    # two end caps
+    for ei, tdir in ((0, -1.0), (n - 1, 1.0)):
+        ox, oz, tx, tz = norms[ei]
+        cap_hint = (-tx * tdir, 0.0, -tz * tdir)
+        _emit_world_poly(
+            scene, [in_bot[ei], out_bot[ei], top_out[ei], top_in[ei]],
+            "BordsteinGranitDE", out_hint=cap_hint,
+            uvs=[(0.0, 0.0), (curb_w / uv_m, 0.0), (curb_w / uv_m, (top_out[ei][1] - out_bot[ei][1]) / uv_m),
+                 (0.0, (top_in[ei][1] - in_bot[ei][1]) / uv_m)],
+            smooth=False,
+        )
+    print(f"  [mz27_30] kerb {name}: n={n} resid={resid:.4f} step={max_step_1m:.4f} gap={min_gap:.3f} top={np.min(y_top):.2f}..{np.max(y_top):.2f}")
+    return {"pts_xz": inner_np, "y_top": y_top, "y_road": y_road_sm}
 
 
 # ==============================================================================
@@ -293,7 +350,7 @@ def add_smooth_curb_and_footpath(
 # ==============================================================================
 
 def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.22, min_height=0.70,
-                       mat="stone_wall_de", cap_mat="granite_de", name="retaining_wall"):
+                       mat="stone_wall_de", cap_mat="BordsteinGranitDE", name="retaining_wall"):
     for i in range(len(pts_xz) - 1):
         x0, z0 = float(pts_xz[i][0]), float(pts_xz[i][1])
         x1, z1 = float(pts_xz[i + 1][0]), float(pts_xz[i + 1][1])
@@ -449,6 +506,423 @@ def add_oriented_apron(scene, p0_xz, p1_xz, width=1.35, mat="cobble_cool_de", na
     })
 
 
+def add_driveway_apron(scene, house_name, cx, cz, L, W, face, u_center, width=2.70,
+                       mat="cobble_cool_de", on_asph=None, name="driveway"):
+    """Flush cobble garage driveway from the wall threshold all the way to the live asphalt edge.
+
+    Grid columns are clipped per lateral column to stop 0.22 m before live GM_ASPHALT
+    (slant-following end), every vertex is strictly off asphalt and +0.022 m over FSB.
+    """
+    if on_asph is None:
+        on_asph, _ = _build_exact_asph_index(scene.fsb)
+    hl, hw = 0.5 * L, 0.5 * W
+    fp = [(cx - hl, cz + hw), (cx + hl, cz + hw), (cx + hl, cz - hw), (cx - hl, cz - hw)]
+    idx = FACE_IDX[face]
+    p0, p1 = fp[idx], fp[(idx + 1) % 4]
+    dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+    Lh = math.hypot(dx, dz)
+    ux, uz = dx / Lh, dz / Lh
+    nx, nz = -uz, ux
+    u_c = float(u_center)
+    d0 = 0.06
+    nv = 4
+    stops = []
+    first_asph = []
+    for j in range(nv + 1):
+        s_j = -0.5 * width + width * j / float(nv)
+        fx = p0[0] + ux * (u_c + s_j)
+        fz = p0[1] + uz * (u_c + s_j)
+        fa = None
+        for k in range(1, 400):
+            dd = 0.04 * k
+            if on_asph(fx + nx * dd, fz + nz * dd):
+                fa = dd
+                break
+        assert fa is not None, f"Driveway {name}: no asphalt within 16 m along column {j}"
+        stop = max(d0 + 0.55, fa - 0.22)
+        # Guarantee final vertex strictly off asphalt (with 2 cm outward guard)
+        while stop > d0 + 0.4 and on_asph(fx + nx * stop, fz + nz * stop):
+            stop -= 0.04
+        if on_asph(fx + nx * stop, fz + nz * stop):
+            stop = max(d0 + 0.35, stop - 0.12)
+        assert not on_asph(fx + nx * stop, fz + nz * stop), f"Driveway {name}: clipped vertex still on asphalt col {j}"
+        stops.append(stop)
+        first_asph.append(fa)
+    d_max_avg = float(np.mean(stops))
+    nu = max(3, int(math.ceil(d_max_avg / 0.85)))
+    grid = []
+    for i in range(nu + 1):
+        t = i / float(nu)
+        row = []
+        for j in range(nv + 1):
+            s_j = -0.5 * width + width * j / float(nv)
+            dd = d0 + t * (stops[j] - d0)
+            wx = p0[0] + ux * (u_c + s_j) + nx * dd
+            wz = p0[1] + uz * (u_c + s_j) + nz * dd
+            assert not on_asph(wx, wz), f"Driveway {name}: grid vertex on asphalt ({wx:.2f},{wz:.2f})"
+            gy = sample_road_or_ground_y_safe(scene.fsb, wx, wz)
+            row.append((wx, gy + 0.022, wz))
+        grid.append(row)
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    max_above = 0.0
+    for i in range(nu):
+        for j in range(nv):
+            p00, p10 = grid[i][j], grid[i + 1][j]
+            p11, p01 = grid[i + 1][j + 1], grid[i][j + 1]
+            l00 = scene.to_local(*p00); l10 = scene.to_local(*p10)
+            l11 = scene.to_local(*p11); l01 = scene.to_local(*p01)
+            uvs = [
+                (p00[0] * inv_uv, p00[2] * inv_uv),
+                (p10[0] * inv_uv, p10[2] * inv_uv),
+                (p11[0] * inv_uv, p11[2] * inv_uv),
+                (p01[0] * inv_uv, p01[2] * inv_uv),
+            ]
+            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
+            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], mat, uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], mat,
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+    for row in grid:
+        for p in row:
+            gy = sample_road_or_ground_y_safe(scene.fsb, p[0], p[2])
+            max_above = max(max_above, p[1] - gy)
+    xs = [p[0] for row in grid for p in row]
+    zs = [p[2] for row in grid for p in row]
+    edge_gap = min(first_asph[j] - stops[j] for j in range(nv + 1))
+    scene.parking_surfaces.append({
+        "uaabb": [min(xs), max(xs), min(zs), max(zs)],
+        "max_above_fsb_m": round(max_above, 4),
+        "bays": 0,
+        "samples": [],
+    })
+    rec = {
+        "name": name,
+        "house": house_name,
+        "face": face,
+        "u": round(u_c, 2),
+        "stops_m": [round(sv, 2) for sv in stops],
+        "edge_gap_to_asphalt_m": round(edge_gap, 3),
+        "connected": bool(edge_gap <= 0.35),
+        "max_above_fsb_m": round(max_above, 4),
+    }
+    MZ27_30_TELEMETRY["parking_aprons"].append(rec)
+    MZ27_30_TELEMETRY.setdefault("garage_driveways", []).append(rec)
+    assert edge_gap <= 0.30, f"Driveway {name} not connected to asphalt: gap={edge_gap:.2f}"
+    return rec
+
+
+def build_corner_facade_overlay(scene):
+    """Detailed warm 3-storey Hessian corner house facade + clay roof in front of
+    the blank Z4 z4_b118 SE wall (MZ-30 corner visible in qa_mz30_west.jpg).
+
+    Emits pure mesh geometry only (NO mask, NO collider): mask_overlaps stays 0.
+    """
+    on_asph, _ = _build_exact_asph_index(scene.fsb)
+    n = np.array([0.45001148, -0.89302277]); n /= np.linalg.norm(n)
+    t = np.array([0.89302277, 0.45001148]); t /= np.linalg.norm(t)
+    u_dir = -t
+    B = np.array([1189.81, -424.2])
+    A = np.array([1171.06, -433.65])
+    P0 = B + n * 2.90 + t * 1.80
+    L = 19.6
+    D = 8.0
+    P1 = P0 + u_dir * L
+    P0b = P0 - n * D
+    P1b = P1 - n * D
+    fr = {
+        "p0": (float(P0[0]), float(P0[1])),
+        "ux": float(u_dir[0]), "uz": float(u_dir[1]),
+        "nx": float(n[0]), "nz": float(n[1]),
+        "L": L,
+    }
+    wall_mat = "plaster_warm_de"
+    trim_mat = "BordsteinGranitDE"
+    y_base = 202.40
+    y_pl = 204.60
+    floors, floor_h = 3, 2.95
+    y_eave = y_pl + floors * floor_h  # 213.45
+    roof_h = 2.30
+    y_ridge = y_eave + roof_h  # 215.75
+    bay_w = L / 5.0
+    win_w, win_h = 1.55, 1.50
+    win_centers = [(b + 0.5) * bay_w for b in range(5)]
+    door_u = win_centers[2]
+    door_w, door_h = 1.25, 2.28
+    door_y0, door_y1 = y_pl, y_pl + door_h
+    openings = []
+    windows = []
+    for fl in range(floors):
+        sill = y_pl + fl * floor_h + 0.82
+        for b, uc in enumerate(win_centers):
+            if fl == 0 and b == 2:
+                continue
+            railing = (b == 2 and fl >= 1)
+            windows.append((uc, sill, fl, b, railing))
+            openings.append((uc - 0.5 * win_w, uc + 0.5 * win_w, sill, sill + win_h))
+    openings.append((door_u - 0.5 * door_w, door_u + 0.5 * door_w, door_y0, door_y1))
+
+    # --- Wall plane cut around openings ---
+    u_edges = {0.0, L}
+    for (a, b, _y0, _y1) in openings:
+        u_edges.add(max(0.0, min(L, a)))
+        u_edges.add(max(0.0, min(L, b)))
+    u_sorted = sorted(u_edges)
+    u_clean = [u_sorted[0]]
+    for ue in u_sorted[1:]:
+        if ue - u_clean[-1] > 0.03:
+            u_clean.append(ue)
+    if L - u_clean[-1] > 0.03:
+        u_clean.append(L)
+    else:
+        u_clean[-1] = L
+    for ui in range(len(u_clean) - 1):
+        ua, ub = u_clean[ui], u_clean[ui + 1]
+        mid = 0.5 * (ua + ub)
+        spans = []
+        for (oa, ob, oy0, oy1) in openings:
+            if ob > ua + 0.01 and oa < ub - 0.01:
+                spans.append((oy0, oy1))
+        spans.sort()
+        merged = []
+        for ya, yb in spans:
+            if not merged or ya > merged[-1][1] + 0.01:
+                merged.append([ya, yb])
+            else:
+                merged[-1][1] = max(merged[-1][1], yb)
+        cur = y_pl
+        for ya, yb in merged:
+            if ya > cur + 0.005:
+                _emit_face_quad(scene, fr, ua, ub, cur, ya, 0.0, wall_mat)
+            cur = max(cur, yb)
+        if y_eave > cur + 0.005:
+            _emit_face_quad(scene, fr, ua, ub, cur, y_eave, 0.0, wall_mat)
+
+    # --- Plinth band (grounded below terrain) ---
+    _emit_face_quad(scene, fr, 0.0, L, y_base, y_pl, 0.035, "plinth_dark_de")
+
+    # --- Windows (real recessed openings with frames, sills, shutters) ---
+    for (uc, sill, fl, b, railing) in windows:
+        compact_window_recessed(
+            scene, fr, uc, sill, win_w, win_h, recess=0.14, style="casement_de",
+            frame_mat="WhiteFrameDE", glass_mat="THA7WindowAtlasDE",
+            railing=railing, wall_mat=wall_mat,
+        )
+        # Paired Hessian timber shutters flanking each window (lean single quads)
+        if not railing:
+            for sgn_s in (-1.0, 1.0):
+                su_c = uc + sgn_s * (0.5 * win_w + 0.24)
+                _emit_face_quad(scene, fr, su_c - 0.175, su_c + 0.175, sill + 0.03, sill + win_h - 0.03,
+                                0.060, "ShutterGreenDE")
+
+    # --- Ground-floor entrance portal + door leaf + steps ---
+    du0, du1 = door_u - 0.5 * door_w, door_u + 0.5 * door_w
+    dw_u0, dw_u1 = door_u - 0.45, door_u + 0.45
+    for su0, su1 in ((du0 - 0.20, du0), (du1, du1 + 0.20)):
+        _emit_face_box(scene, fr, su0, su1, y_pl, door_y1 + 0.20, 0.0, 0.125, trim_mat)
+    _emit_face_box(scene, fr, du0 - 0.22, du1 + 0.22, door_y1, door_y1 + 0.22, 0.0, 0.140, trim_mat)
+    _emit_face_quad(scene, fr, du0 + 0.02, du1 - 0.02, y_pl + 0.03, door_y1 - 0.02, 0.050, "PortalAnthraciteDE")
+    _emit_face_quad(scene, fr, dw_u0, dw_u1, y_pl + 0.12, door_y1 - 0.05, 0.058, "DoorAnthraciteDE")
+    _emit_face_quad(scene, fr, door_u - 0.12, door_u + 0.12, y_pl + 1.05, door_y1 - 0.22, 0.066, "DoorFrostGlassDE")
+    for fu0, fu1 in ((dw_u0, dw_u0 + 0.05), (dw_u1 - 0.05, dw_u1)):
+        _emit_face_box(scene, fr, fu0, fu1, y_pl + 0.05, door_y1 - 0.02, 0.050, 0.085, "DarkMetalFrameDE")
+    _emit_face_box(scene, fr, dw_u0, dw_u1, door_y1 - 0.08, door_y1 - 0.02, 0.050, 0.085, "DarkMetalFrameDE")
+    _emit_face_box(scene, fr, dw_u0 + 0.10, dw_u1 - 0.10, y_pl + 0.16, y_pl + 0.44, 0.062, 0.078, "BrushedSteelDE")
+    _emit_face_box(scene, fr, dw_u1 - 0.17, dw_u1 - 0.09, y_pl + 0.86, y_pl + 1.32, 0.062, 0.115, "BrushedSteelDE")
+    # Threshold + canopy
+    _emit_face_box(scene, fr, du0 - 0.06, du1 + 0.06, y_pl - 0.06, y_pl + 0.055, 0.0, 0.32, trim_mat)
+    cw = 0.5 * door_w + 0.36
+    _emit_face_box(scene, fr, door_u - cw, door_u + cw, door_y1 + 0.24, door_y1 + 0.33, 0.0, 1.10, "roof_metal_de")
+    _emit_face_box(scene, fr, door_u - cw - 0.02, door_u + cw + 0.02, door_y1 + 0.33, door_y1 + 0.37, 0.0, 1.14, "PortalAnthraciteDE")
+    for bu in (door_u - cw + 0.16, door_u + cw - 0.16):
+        _emit_face_box(scene, fr, bu - 0.04, bu + 0.04, door_y1 - 0.05, door_y1 + 0.26, 0.06, 0.98, "PortalAnthraciteDE")
+    # Forecourt local elevation under entrance
+    fr_wx, fr_wz = _face_pt(fr, door_u, 0.0, 0.45)[0], _face_pt(fr, door_u, 0.0, 0.45)[2]
+    fc_y = sample_road_or_ground_y_safe(scene.fsb, fr_wx, fr_wz) + 0.022
+    step_drop = max(0.24, y_pl - fc_y)
+    n_steps = max(2, int(math.ceil((step_drop - 0.06) / 0.16)))
+    for si in range(n_steps):
+        dz0 = 0.30 + 0.27 * si
+        dz1 = dz0 + 0.27
+        top_y = y_pl - 0.16 * (si + 1)
+        if si == n_steps - 1:
+            top_y = fc_y + 0.03
+        _emit_face_box(scene, fr, du0 - 0.24, du1 + 0.24, y_base, top_y, dz0, dz1, trim_mat)
+
+    # --- Architectural trim: corner pilasters, string courses, cornice ---
+    for (pa, pb) in ((0.02, 0.30), (L - 0.30, L - 0.02)):
+        _emit_face_quad(scene, fr, pa, pb, y_pl, y_eave - 0.22, 0.045, trim_mat)
+    for fl in (1, 2):
+        yb = y_pl + fl * floor_h
+        _emit_face_quad(scene, fr, 0.0, L, yb - 0.055, yb + 0.055, 0.050, trim_mat)
+    _emit_face_quad(scene, fr, 0.0, L, y_eave - 0.22, y_eave, 0.075, trim_mat)
+
+    # --- Side walls + back wall (simple solid shell so overlay is watertight) ---
+    def emit_wall_quad(w0, w1, y0, y1, hint, mat=wall_mat, uv_scale=None):
+        p0w = (w0[0], y0, w0[1]); p1w = (w1[0], y0, w1[1])
+        p2w = (w1[0], y1, w1[1]); p3w = (w0[0], y1, w0[1])
+        wl = math.hypot(w1[0] - w0[0], w1[1] - w0[1]) / (uv_scale or scene.mesh.uv_meters)
+        hl = (y1 - y0) / (uv_scale or scene.mesh.uv_meters)
+        _emit_world_poly(scene, [p0w, p1w, p2w, p3w], mat, out_hint=hint,
+                         uvs=[(0, 0), (wl, 0), (wl, hl), (0, hl)], smooth=False)
+
+    # u=0 end (P0 -> P0b, visible from camera)
+    emit_wall_quad((P0[0], P0[1]), (P0b[0], P0b[1]), y_base, y_pl, (-u_dir[0], 0.0, -u_dir[1]), "plinth_dark_de")
+    emit_wall_quad((P0[0], P0[1]), (P0b[0], P0b[1]), y_pl, y_eave, (-u_dir[0], 0.0, -u_dir[1]), wall_mat)
+    # u=L end + back wall
+    emit_wall_quad((P1[0], P1[1]), (P1b[0], P1b[1]), y_base, y_eave, (u_dir[0], 0.0, u_dir[1]), wall_mat)
+    emit_wall_quad((P0b[0], P0b[1]), (P1b[0], P1b[1]), y_base, y_eave, (-n[0], 0.0, -n[1]), wall_mat)
+
+    # --- Gable triangles at both ends ---
+    def gable_tri(base_front, base_back, hint):
+        mid_d = 0.5 * (base_front + base_back)
+        apex = mid_d - n * 0.0
+        p_l = (base_front[0], y_eave, base_front[1])
+        p_r = (base_back[0], y_eave, base_back[1])
+        p_m = (mid_d[0], y_ridge, mid_d[1])
+        _emit_world_poly(scene, [p_l, p_r, p_m], wall_mat, out_hint=hint, smooth=False)
+    gable_tri(P0, P0b, (-u_dir[0], 0.0, -u_dir[1]))
+    gable_tri(P1, P1b, (u_dir[0], 0.0, u_dir[1]))
+
+    # --- Warm terracotta clay gable roof (ridge parallel to facade) ---
+    over_f = 0.45
+    over_b = 0.42
+    over_s = 0.38
+    eave_y_roof = y_eave - 0.10
+    front_e0 = P0 + n * over_f - u_dir * over_s
+    front_e1 = P1 + n * over_f + u_dir * over_s
+    back_e0 = P0b - n * over_b - u_dir * over_s
+    back_e1 = P1b - n * over_b + u_dir * over_s
+    ridge0 = P0 - n * (D * 0.5) - u_dir * over_s
+    ridge1 = P1 - n * (D * 0.5) + u_dir * over_s
+    roof_uv_m = 2.0
+    def roof_quad(a_xz, b_xz, r1_xz, r0_xz, hint):
+        pa = (a_xz[0], eave_y_roof, a_xz[1])
+        pb = (b_xz[0], eave_y_roof, b_xz[1])
+        pc = (r1_xz[0], y_ridge, r1_xz[1])
+        pd = (r0_xz[0], y_ridge, r0_xz[1])
+        w_l = math.hypot(pb[0] - pa[0], pb[2] - pa[2]) / roof_uv_m
+        slope_l = math.hypot(math.hypot(pa[0] - pd[0], pa[2] - pd[2]), y_ridge - eave_y_roof) / roof_uv_m
+        _emit_world_poly(scene, [pa, pb, pc, pd], "roof_clay_de", out_hint=hint,
+                         uvs=[(0, 0), (w_l, 0), (w_l, slope_l), (0, slope_l)], smooth=False)
+    front_hint = (float(n[0]) * roof_h, 4.45, float(n[1]) * roof_h)
+    back_hint = (-float(n[0]) * roof_h, 4.45, -float(n[1]) * roof_h)
+    roof_quad(front_e0, front_e1, ridge1, ridge0, front_hint)
+    roof_quad(back_e0, back_e1, ridge0, ridge1, back_hint)
+    # Eave fascia + rain gutter along front eave
+    eave_edge0 = P0 + n * over_f
+    eave_edge1 = P1 + n * over_f
+    emit_wall_quad((eave_edge0[0], eave_edge0[1]), (eave_edge1[0], eave_edge1[1]), y_eave - 0.24, y_eave - 0.04,
+                   (float(n[0]), 0.0, float(n[1])), "plaster_cream_de")
+    gut_d0 = P0 + n * (over_f + 0.09)
+    gut_d1 = P1 + n * (over_f + 0.09)
+    emit_wall_quad((gut_d0[0], gut_d0[1]), (gut_d1[0], gut_d1[1]), y_eave - 0.36, y_eave - 0.23,
+                   (float(n[0]), 0.0, float(n[1])), "GalvSteelDE")
+    # Ridge cap
+    ridge_mid0 = P0 - n * (D * 0.5) - u_dir * over_s
+    ridge_mid1 = P1 - n * (D * 0.5) + u_dir * over_s
+    for side_n in (front_hint, back_hint):
+        top_y = y_ridge + 0.06
+        r_a = (ridge_mid0 + n * 0.10,)
+        emit_wall_quad((ridge_mid0[0] + n[0] * 0.08, ridge_mid0[1] + n[1] * 0.08),
+                       (ridge_mid1[0] + n[0] * 0.08, ridge_mid1[1] + n[1] * 0.08),
+                       y_ridge - 0.05, top_y, side_n, "roof_clay_de")
+    # Downspouts at both corners
+    for pt in (P0 + n * (over_f + 0.04) - u_dir * 0.18, P1 + n * (over_f + 0.04) + u_dir * 0.18):
+        lc = scene.to_local(pt[0], y_pl - 0.15, pt[1])
+        zt = scene.to_local(pt[0], y_eave - 0.28, pt[1])[2]
+        scene.mesh.add_cylinder_world(lc[0], lc[1], lc[2], zt, 0.052, "GalvSteelDE", segs=8, cap_top=False)
+    # Two brick chimneys on the ridge
+    for u_ch, h_ch in ((L * 0.24, 1.05), (L * 0.74, 1.15)):
+        pc = P0 + u_dir * u_ch - n * (D * 0.5)
+        ch_w, ch_d = 0.58, 0.52
+        # axis-aligned box approx (chimney rotated slightly; use oriented world quads)
+        for ox_c, oz_c in ((ch_w, 0),):
+            pass
+        corners = [
+            (pc[0] - ch_w * 0.5 * abs(u_dir[0]) - ch_d * 0.5 * abs(n[0]), pc[1] - ch_w * 0.5 * abs(u_dir[1]) - ch_d * 0.5 * abs(n[1])),
+            (pc[0] + ch_w * 0.5 * abs(u_dir[0]) + ch_d * 0.5 * abs(n[0]), pc[1] + ch_w * 0.5 * abs(u_dir[1]) + ch_d * 0.5 * abs(n[1])),
+        ]
+        x0, z0 = pc[0] - 0.30, pc[1] - 0.28
+        x1, z1 = pc[0] + 0.30, pc[1] + 0.28
+        yb_c = y_ridge - 0.55
+        yt_c = y_ridge + h_ch
+        cpts_b = [(x0, yb_c, z0), (x1, yb_c, z0), (x1, yb_c, z1), (x0, yb_c, z1)]
+        cpts_t = [(x0, yt_c, z0), (x1, yt_c, z0), (x1, yt_c, z1), (x0, yt_c, z1)]
+        uv_m = 2.0
+        for k in range(4):
+            a0 = cpts_b[k]; b0 = cpts_b[(k + 1) % 4]
+            a1 = cpts_t[k]; b1 = cpts_t[(k + 1) % 4]
+            mx = 0.25 * (a0[0] + b0[0] + a1[0] + b1[0])
+            mz = 0.25 * (a0[2] + b0[2] + a1[2] + b1[2])
+            _emit_world_poly(scene, [a0, b0, b1, a1], "brick_red_de",
+                             out_hint=(mx - pc[0], 0.0, mz - pc[1]),
+                             uvs=[(0, 0), (0.3, 0), (0.3, (yt_c - yb_c) / uv_m), (0, (yt_c - yb_c) / uv_m)], smooth=False)
+        cap0 = (x0 - 0.06, yt_c + 0.07, z0 - 0.06)
+        cap1 = (x1 + 0.06, yt_c + 0.07, z0 - 0.06)
+        cap2 = (x1 + 0.06, yt_c + 0.07, z1 + 0.06)
+        cap3 = (x0 - 0.06, yt_c + 0.07, z1 + 0.06)
+        _emit_world_poly(scene, [cap0, cap1, cap2, cap3], trim_mat, out_hint=(0, 1, 0), smooth=False)
+        lc = scene.to_local(pc[0], yt_c + 0.07, pc[1])
+        scene.mesh.add_cylinder_world(lc[0], lc[1], lc[2], lc[2] + 0.36, 0.095, "roof_clay_de", segs=6, cap_top=True)
+
+    # --- Flush cobble forecourt in front of the facade (grounded, <= +0.022 m) ---
+    u0_f, u1_f = -0.5, L + 0.5
+    d0_f, d1_f = 0.08, 2.65
+    nu_f = 10
+    nv_f = 2
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    grid = []
+    max_above_fc = 0.0
+    for i in range(nu_f + 1):
+        t_u = i / float(nu_f)
+        u = u0_f + (u1_f - u0_f) * t_u
+        row = []
+        for j in range(nv_f + 1):
+            d = d0_f + (d1_f - d0_f) * j / float(nv_f)
+            pt = P0 + u_dir * u + n * d
+            assert not on_asph(float(pt[0]), float(pt[1])), "overlay forecourt on asphalt"
+            gy = sample_road_or_ground_y_safe(scene.fsb, float(pt[0]), float(pt[1]))
+            row.append((float(pt[0]), gy + 0.022, float(pt[1])))
+        grid.append(row)
+    for i in range(nu_f):
+        for j in range(nv_f):
+            p00, p10 = grid[i][j], grid[i + 1][j]
+            p11, p01 = grid[i + 1][j + 1], grid[i][j + 1]
+            l00 = scene.to_local(*p00); l10 = scene.to_local(*p10)
+            l11 = scene.to_local(*p11); l01 = scene.to_local(*p01)
+            uvs = [(p00[0] * inv_uv, p00[2] * inv_uv), (p10[0] * inv_uv, p10[2] * inv_uv),
+                   (p11[0] * inv_uv, p11[2] * inv_uv), (p01[0] * inv_uv, p01[2] * inv_uv)]
+            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
+            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], "cobble_cool_de", uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], "cobble_cool_de",
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+    for row in grid:
+        for p in row:
+            gy = sample_road_or_ground_y_safe(scene.fsb, p[0], p[2])
+            max_above_fc = max(max_above_fc, p[1] - gy)
+    xs = [p[0] for row in grid for p in row]
+    zs = [p[2] for row in grid for p in row]
+    scene.parking_surfaces.append({
+        "uaabb": [min(xs), max(xs), min(zs), max(zs)],
+        "max_above_fsb_m": round(max_above_fc, 4),
+        "bays": 0,
+        "samples": [],
+    })
+    MZ27_30_TELEMETRY["bldg_custom_details"].append({
+        "detail": "corner_facade_overlay",
+        "front_plane_offset": round(float(P0[0] * n[0] + P0[1] * n[1]), 3),
+        "length_m": L, "depth_m": D, "floors": floors, "windows": len(windows),
+        "forecourt_max_above_m": round(max_above_fc, 4),
+        "mask_registered": False,
+    })
+    print(f"  [mz27_30] corner overlay: P0=({P0[0]:.2f},{P0[1]:.2f}) P1=({P1[0]:.2f},{P1[1]:.2f}) L={L} windows={len(windows)} eave={y_eave:.2f} ridge={y_ridge:.2f}")
+
+
 # ==============================================================================
 # 4. Hessian Architectural Detail Helpers
 # ==============================================================================
@@ -493,11 +967,11 @@ def add_chimney(scene, bld, cx, cz, width=0.62, depth=0.50, above_ridge=1.05, ma
         scene.to_local(bx0 - 0.06, y_top, bz1 + 0.06),
     ]
     scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (cap_pts[0], cap_pts[1], cap_pts[2], cap_pts[3])],
-                        "granite_de", uvs=[(0, 0), (0.8, 0), (0.8, 0.6), (0, 0.6)], smooth=False)
+                        "BordsteinGranitDE", uvs=[(0, 0), (0.8, 0), (0.8, 0.6), (0, 0.6)], smooth=False)
     for i in range(4):
         j = (i + 1) % 4
         a, b, c, d = cap_pts[i], cap_pts[j], cap_pts[j + 4], cap_pts[i + 4]
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a, b, c, d)], "granite_de",
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a, b, c, d)], "BordsteinGranitDE",
                             uvs=[(0, 0), (1, 0), (1, 0.2), (0, 0.2)], smooth=False)
     for ox in (-0.14, 0.14):
         c_loc = scene.to_local(cx + ox, y_top + 0.08, cz)
@@ -666,7 +1140,7 @@ def compact_emit_stairwell_bay(self, fr, cfg):
                          uvs=[(0, 0), (1, 0), (0.5, 0.8)], smooth=False)
     else:
         _emit_face_quad(sc, fr, u0, u1, y1, top_y, 0.04, fmat)
-        _emit_face_quad(sc, fr, u0 - 0.02, u1 + 0.02, top_y, top_y + 0.06, 0.06, "granite_de")
+        _emit_face_quad(sc, fr, u0 - 0.02, u1 + 0.02, top_y, top_y + 0.06, 0.06, "BordsteinGranitDE")
 
 
 def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
@@ -700,7 +1174,7 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
     _emit_depth_quad(sc, fr, slab_u0, floor_y - slab_thick, floor_y, 0.0, depth, slab_mat, facing_u_sign=+1.0)
     _emit_depth_quad(sc, fr, slab_u1, floor_y - slab_thick, floor_y, 0.0, depth, slab_mat, facing_u_sign=-1.0)
     _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_thick - 0.11, floor_y - slab_thick, depth - 0.10, slab_mat)
-    _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_thick, floor_y - slab_thick + 0.02, depth + 0.008, "granite_de")
+    _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_thick, floor_y - slab_thick + 0.02, depth + 0.008, "BordsteinGranitDE")
 
     ph = float(cfg["parapet_h"])
     y_rb = floor_y
@@ -708,8 +1182,8 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
     if cfg["style"] == "chamfered_concrete":
         pw = 0.12
         _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rb, y_rt, depth - pw, slab_mat)
-        _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rt, y_rt + 0.04, depth - pw - 0.015, "granite_de")
-        _emit_hdepth_quad(sc, fr, slab_u0, slab_u1, y_rt + 0.04, depth - pw - 0.015, depth, "granite_de", facing_y_sign=+1.0)
+        _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rt, y_rt + 0.04, depth - pw - 0.015, "BordsteinGranitDE")
+        _emit_hdepth_quad(sc, fr, slab_u0, slab_u1, y_rt + 0.04, depth - pw - 0.015, depth, "BordsteinGranitDE", facing_y_sign=+1.0)
         _emit_depth_quad(sc, fr, slab_u0, y_rb, y_rt, 0.0, depth - 0.02, slab_mat, facing_u_sign=+1.0)
         _emit_depth_quad(sc, fr, slab_u1, y_rb, y_rt, 0.0, depth - 0.02, slab_mat, facing_u_sign=-1.0)
     else:
@@ -765,7 +1239,8 @@ def install_compact_architecture():
 def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
                             frame_mat="DarkMetalFrameDE", door_mat=None,
                             with_canopy=True, timber=False):
-    """Crisp German entry portal + stone surround + recessed leaf + canopy."""
+    """Crisp German entry portal + light-grey stone surround + recessed leaf + canopy
+    with a full flight of stone steps descending to the local ground level."""
     fr = bld._resolve_face(face)
     u_c = float(center_u)
     y0 = bld.plinth_top_y
@@ -777,11 +1252,12 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
     d_port = 0.11
     portal_mat = "PortalAnthraciteDE"
     leaf_mat = "DoorTimberDE" if timber else "DoorAnthraciteDE"
+    trim_mat = "BordsteinGranitDE"
 
     for su0, su1 in ((u0 - 0.18, u0), (u1, u1 + 0.18)):
-        _emit_face_box(scene, fr, su0, su1, y0, y1 + 0.18, 0.0, d_port, "granite_de")
-    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, "granite_de")
-    _emit_face_box(scene, fr, u0 - 0.05, u1 + 0.05, y0 - 0.05, y0 + 0.045, 0.0, 0.26, "granite_de")
+        _emit_face_box(scene, fr, su0, su1, y0, y1 + 0.18, 0.0, d_port, trim_mat)
+    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, trim_mat)
+    _emit_face_box(scene, fr, u0 - 0.05, u1 + 0.05, y0 - 0.05, y0 + 0.045, 0.0, 0.26, trim_mat)
 
     _emit_face_quad(scene, fr, u0, u1, y0 + 0.03, y1 - 0.01, d_face, portal_mat)
 
@@ -805,9 +1281,18 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
     if side_u1 - side_u0 > 0.11:
         _emit_face_quad(scene, fr, side_u0, side_u1, y0 + 0.20, y1 - 0.12, d_leaf, "DoorFrostGlassDE")
 
-    for step_i, (dz0, dz1, dy) in enumerate(((0.24, 0.56, -0.15), (0.56, 0.90, -0.30))):
-        _emit_face_box(scene, fr, u0 - 0.22 - 0.10 * step_i, u1 + 0.22 + 0.10 * step_i,
-                       bld.ground_y_min - 0.35, y0 + dy, dz0, dz1, "granite_de")
+    # Compact flight of light-grey stone steps grounded into the terrain (max 3 steps / 1.05 m)
+    gy_base = float(getattr(bld, "ground_y_min", y0 - 0.5))
+    door_drop = min(0.48, max(0.10, y0 - gy_base))
+    n_steps = max(2, min(3, int(math.ceil((door_drop - 0.10) / 0.16))))
+    for step_i in range(n_steps):
+        dz0 = 0.24 + 0.27 * step_i
+        dz1 = dz0 + 0.27
+        y_top_s = y0 - 0.16 * (step_i + 1)
+        if step_i == n_steps - 1:
+            y_top_s = gy_base + 0.05
+        _emit_face_box(scene, fr, u0 - 0.22 - 0.06 * step_i, u1 + 0.22 + 0.06 * step_i,
+                       gy_base - 0.35, y_top_s, dz0, dz1, trim_mat)
 
     if with_canopy:
         cw = width * 0.5 + 0.34
@@ -818,35 +1303,47 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
             _emit_face_box(scene, fr, bu - 0.040, bu + 0.040, y1 - 0.26, cy0 + 0.02, 0.04, 0.92, "PortalAnthraciteDE")
     MZ27_30_TELEMETRY["bldg_custom_details"].append({
         "building": bld.name, "detail": "recessed_door", "face": face, "u": round(u_c, 2),
-        "style": ("timber" if timber else "anthracite"),
+        "style": ("timber" if timber else "anthracite"), "steps": n_steps,
     })
 
 
 def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15):
-    """Ribbed steel sectional garage door (GarageDoorSteelDE) in protruding surround."""
+    """Street-level ribbed steel sectional garage door (GarageDoorSteelDE) with
+    light-grey concrete/stone reveal, flush threshold onto the cobble driveway."""
     fr = bld._resolve_face(face)
     u_c = float(center_u)
-    y0 = bld.plinth_top_y
+    # Sill at local ground/apron level so the garage opens flush onto its driveway
+    wx_c, _wy_c, wz_c = _face_pt(fr, u_c, 0.0, 0.30)
+    gy_local = float(sample_ground_y(scene.fsb, wx_c, wz_c))
+    y0 = min(bld.plinth_top_y - 0.05, gy_local + 0.032)
+    y_bg = bld.ground_y_min - 0.35
     y1 = y0 + height
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
-    d_panel = 0.030
-    d_rib = 0.048
-    d_port = 0.115
+    d_panel = 0.040
+    d_rib = 0.058
+    d_port = 0.125
+    trim_mat = "BordsteinGranitDE"
     for su0, su1 in ((u0 - 0.18, u0), (u1, u1 + 0.18)):
-        _emit_face_box(scene, fr, su0, su1, y0 - 0.05, y1 + 0.20, 0.0, d_port, "concrete_conc")
-    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, "granite_de")
-    _emit_face_quad(scene, fr, u0, u1, y0, y1, 0.022, "PortalAnthraciteDE")
-    _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y0 + 0.02, y1 - 0.02, d_panel, "GarageDoorSteelDE")
+        _emit_face_box(scene, fr, su0, su1, y_bg, y1 + 0.20, 0.0, d_port, "concrete_conc")
+    _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, trim_mat)
+    _emit_face_quad(scene, fr, u0, u1, y0, y1, 0.030, "PortalAnthraciteDE")
+    _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y0 + 0.02, y1 - 0.02, d_panel, "GarageDoorSteelDE",
+                    uv_rect=(0.0, 0.0, 1.0, 1.0))
     for k in range(1, 5):
         yr = y0 + height * k / 4.0
-        _emit_face_quad(scene, fr, u0 + 0.035, u1 - 0.035, yr - 0.035, yr + 0.035, d_rib + 0.008, "GalvSteelDE")
-    _emit_face_quad(scene, fr, u0, u1, y0 - 0.035, y0 + 0.06, d_port + 0.012, "granite_de")
+        _emit_face_quad(scene, fr, u0 + 0.035, u1 - 0.035, yr - 0.032, yr + 0.032, d_rib, "GalvSteelDE")
+    _emit_face_box(scene, fr, u0 - 0.02, u1 + 0.02, y0 - 0.05, y0 + 0.050, 0.0, 0.20, trim_mat)
     _emit_face_quad(scene, fr, u_c - 0.13, u_c + 0.13, y0 + 0.32, y0 + 0.38, d_rib + 0.020, "BrushedSteelDE")
-    MZ27_30_TELEMETRY["bldg_custom_details"].append({"building": bld.name, "detail": "garage_door", "face": face, "u": round(u_c, 2)})
+    MZ27_30_TELEMETRY["bldg_custom_details"].append({
+        "building": bld.name, "detail": "garage_door", "face": face, "u": round(u_c, 2),
+        "sill_y": round(y0, 3), "ground_y": round(gy_local, 3),
+    })
 
 
-def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0.58):
-    """Dense trimmed German garden hedge with opaque core + alphaMode=MASK leaf cards."""
+def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0.52):
+    """Dense trimmed German garden hedge built STRICTLY from overlapping
+    alphaMode=MASK botanical leaf cards (BotanicalLeafMaskDE / DarkDE).
+    Zero solid box cores, zero opaque geometry."""
     import random
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
@@ -865,10 +1362,6 @@ def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_mat = "HedgeCoreDE"
-    core_w = width * 0.86
-    core_h = height * 0.90
-    core_hw = 0.5 * core_w
     frames = []
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
@@ -876,81 +1369,63 @@ def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        hw_r = core_hw * (1.0 + rng.uniform(-0.04, 0.04))
-        h_r = core_h * (1.0 + rng.uniform(-0.03, 0.04))
-        frames.append((ux, uz, nx, nz, hw_r, h_r))
+        frames.append((ux, uz, nx, nz))
 
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        yb = gy - 0.30
-        yt = gy + h_r
-        ts_ = 0.88
-        la = scene.to_local(wx + nx * hw_r, yb, wz + nz * hw_r)
-        lb = scene.to_local(wx - nx * hw_r, yb, wz - nz * hw_r)
-        lc = scene.to_local(wx - nx * hw_r * ts_, yt, wz - nz * hw_r * ts_)
-        ld = scene.to_local(wx + nx * hw_r * ts_, yt, wz + nz * hw_r * ts_)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1),
-                                   (a0, d0, a1, d1), (c0, b0, c1, b1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-    for idx in (0, n_s - 1):
-        la, lb, lc, ld = core_rows[idx]
-        for quad in ((la, lb, lc, ld), (la, ld, lc, lb)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in quad], core_mat,
-                                uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
-
-    def add_card(px, py, pz, yaw_rad, tilt_rad, half_u, half_v, mat_c):
-        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
-        ct, st = math.cos(tilt_rad), math.sin(tilt_rad)
-        u_vec = (cy * ct, sy * ct, st)
-        v_vec = (-sy * 0.10, cy * 0.10, 0.99)
+    def add_card(px, py, pz, yaw_local, tilt_rad, half_u, half_v, mat_c):
+        cy_l, sy_l = math.cos(yaw_local), math.sin(yaw_local)
+        ct_l, st_l = math.cos(tilt_rad), math.sin(tilt_rad)
+        u_vec = (cy_l * ct_l, sy_l * ct_l, st_l)
+        v_vec = (-sy_l * 0.10, cy_l * 0.10, 0.99)
         scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, half_u, half_v, mat_name=mat_c)
 
+    choose_mats = ("BotanicalLeafMaskDE", "BotanicalLeafMaskDE", "BotanicalLeafDarkDE")
     for idx, (wx, wz, gy) in enumerate(samples):
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        yt = gy + h_r
-        base_yaw = math.atan2(uz, ux)
+        ux, uz, nx, nz = frames[idx]
+        # local tangent yaw in Blender XY plane (local X east, local Y north = -world Z)
+        base_yaw = math.atan2(-uz, ux)
+        yt = gy + height
+        # 1) Both sides at 3 vertical tiers (dense overlapping foliage wall)
         for side in (-1.0, 1.0):
-            for tier, frac in enumerate((0.30, 0.76)):
-                u_shift = (-0.11 if tier == 0 else 0.11) + rng.uniform(-0.04, 0.04)
-                lat = side * (hw_r * 0.93 + 0.035 + rng.uniform(0.0, 0.02))
-                px = wx + nx * lat + ux * u_shift
-                pz = wz + nz * lat + uz * u_shift
-                py = gy + core_h * frac + rng.uniform(-0.025, 0.025)
+            for tier, frac in enumerate((0.24, 0.53, 0.82)):
+                lat = side * (width * 0.43 + rng.uniform(-0.015, 0.025))
+                px = wx + nx * lat + ux * rng.uniform(-0.07, 0.07)
+                pz = wz + nz * lat + uz * rng.uniform(-0.07, 0.07)
+                py = gy + height * frac + rng.uniform(-0.03, 0.03)
+                yaw_c = base_yaw + rng.uniform(-0.28, 0.28)
                 tilt = rng.uniform(-0.16, 0.16)
-                yaw_c = base_yaw + rng.uniform(-0.20, 0.20)
-                mat_c = "BotanicalLeafMaskDE" if ((idx + tier) % 3 != 0) else "BotanicalLeafDarkDE"
-                add_card(px, py, pz, yaw_c, tilt, 0.30, 0.26, mat_c)
-        for cu_shift, tilt in ((-0.10, rng.uniform(-0.14, 0.14)), (0.12, rng.uniform(-0.14, 0.14))):
-            px = wx + ux * cu_shift + nx * rng.uniform(-0.03, 0.03)
-            pz = wz + uz * cu_shift + nz * rng.uniform(-0.03, 0.03)
-            py = yt + 0.0 + rng.uniform(-0.02, 0.03)
-            add_card(px, py, pz, base_yaw + rng.uniform(-0.22, 0.22), tilt,
-                     0.28, 0.23,
-                     "BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE")
-        yaw_t = rng.uniform(0, math.tau)
-        ct, st = math.cos(yaw_t), math.sin(yaw_t)
-        scene.add_foliage_card(
-            scene.to_local(wx, yt + 0.025 + rng.uniform(-0.01, 0.012), wz),
-            (ct, st, 0.08), (-st, ct, 0.03), 0.31, 0.25,
-            mat_name="BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE",
-        )
+                mat_c = choose_mats[(idx + tier + (0 if side < 0 else 1)) % 3]
+                add_card(px, py, pz, yaw_c, tilt, 0.33, 0.28, mat_c)
+        # 2) Internal perpendicular cross card (blocks see-through, still organic alpha-MASK)
+        px = wx + nx * rng.uniform(-0.02, 0.02)
+        pz = wz + nz * rng.uniform(-0.02, 0.02)
+        add_card(px, gy + height * 0.50, pz, base_yaw + math.pi * 0.5 + rng.uniform(-0.2, 0.2),
+                 rng.uniform(-0.10, 0.10), width * 0.40, height * 0.48,
+                 "BotanicalLeafDarkDE" if idx % 2 else "BotanicalLeafMaskDE")
+        # 3) Crown cards (2 tilted horizontal-ish cards)
+        for cu_shift, cr_yaw in ((rng.uniform(-0.16, -0.04), rng.uniform(0.0, math.tau)),
+                                 (rng.uniform(0.04, 0.16), rng.uniform(0.0, math.tau))):
+            px = wx + ux * cu_shift + nx * rng.uniform(-0.05, 0.05)
+            pz = wz + uz * cu_shift + nz * rng.uniform(-0.05, 0.05)
+            py = yt - 0.02 + rng.uniform(-0.025, 0.02)
+            cy_l, sy_l = math.cos(cr_yaw), math.sin(cr_yaw)
+            scene.add_foliage_card(
+                scene.to_local(px, py, pz),
+                (cy_l, sy_l, 0.10), (-sy_l * 0.88, cy_l * 0.88, 0.08), 0.35, 0.27,
+                mat_name="BotanicalLeafMaskDE" if (idx + int(cr_yaw * 10)) % 2 == 0 else "BotanicalLeafDarkDE",
+            )
+    # 4) End caps: 3 overlapping vertical cards at each end of the run
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
         wx, wz, gy = samples[idx]
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        end_yaw = math.atan2(uz, ux) + math.pi * 0.5
-        for dyf in (0.32, 0.78):
-            for latf in (-0.40, 0.40):
-                ex = wx + ux * sgn * 0.06 + nx * hw_r * latf
-                ez = wz + uz * sgn * 0.06 + nz * hw_r * latf
-                ey = gy + core_h * dyf + rng.uniform(-0.02, 0.02)
-                add_card(ex, ey, ez, end_yaw + rng.uniform(-0.18, 0.18),
-                         rng.uniform(-0.12, 0.12), 0.29, 0.26, "BotanicalLeafMaskDE")
+        ux, uz, nx, nz = frames[idx]
+        end_yaw = math.atan2(-uz, ux) + math.pi * 0.5
+        for frac in (0.24, 0.52, 0.80):
+            for latf in (-0.14, 0.14):
+                ex = wx + ux * sgn * 0.05 + nx * latf
+                ez = wz + uz * sgn * 0.05 + nz * latf
+                ey = gy + height * frac + rng.uniform(-0.02, 0.02)
+                add_card(ex, ey, ez, end_yaw + rng.uniform(-0.22, 0.22),
+                         rng.uniform(-0.14, 0.14), 0.31, 0.29,
+                         "BotanicalLeafMaskDE" if frac < 0.6 else "BotanicalLeafDarkDE")
 
 
 # ==============================================================================
@@ -992,61 +1467,31 @@ def build_scene():
     scene.mat_bank.register_solid_mat("DoorTimberDE", (0.165, 0.078, 0.036), 0.56, 0.0, 0.24)
     scene.mat_bank.register_solid_mat("DoorFrostGlassDE", (0.32, 0.40, 0.44), 0.22, 0.08, 0.58)
     scene.mat_bank.register_solid_mat("BrushedSteelDE", (0.62, 0.64, 0.68), 0.28, 0.82, 0.52)
-    scene.mat_bank.register_solid_mat("HedgeCoreDE", (0.022, 0.048, 0.016), 0.92, 0.0, 0.12)
+    scene.mat_bank.register_solid_mat("ShutterGreenDE", (0.042, 0.098, 0.055), 0.62, 0.0, 0.24)
+    # NOTE: no HedgeCoreDE solid core material -- hedges are pure alphaMode=MASK leaf cards.
 
     # ------------------------------------------------------------------
-    # A) 6 Wave-Free Granite Curb + Paver Footpath Runs
-    #    All chains ordered south->north (z increasing), so left normal
-    #    points West (-x): side=-1 for East footpath, side=+1 for West.
+    # A) Crisp SINGLE Light-Grey Granite Kerbs (BordsteinGranitDE)
+    #    Only K1 and K4 (MZ-27 eastern edge grass verge, no native
+    #    GM_SIDEWALK). K7/K8/K10 keep the untouched native .fsb grey
+    #    GM_SIDEWALK kerbs (zero double curb). K2 median strip removed.
+    #    Chain points run south->north (z increasing): side=-1 => East.
     # ------------------------------------------------------------------
-    CURB_CHAINS = [
-        ("K1_MZ27_East_1105", "E", [
+    KERB_CHAINS = [
+        ("K1_MZ27_East_1105", -1.0, [
             (1105.66, -443.0), (1105.41, -442.0), (1105.16, -441.0), (1104.96, -440.0),
             (1104.71, -439.0), (1104.46, -438.0), (1104.26, -437.0), (1104.01, -436.0),
             (1103.76, -435.0), (1103.51, -434.0), (1103.31, -433.0), (1103.16, -432.5),
         ]),
-        ("K2_MZ27_West_1133", "W", [
-            (1131.99, -446.5), (1131.54, -445.5), (1131.04, -444.5), (1130.54, -443.5),
-            (1130.04, -442.5), (1129.59, -441.5), (1129.09, -440.5), (1128.59, -439.5),
-            (1128.09, -438.5), (1127.64, -437.5), (1127.14, -436.5), (1126.64, -435.5),
-            (1126.14, -434.5),
-        ]),
-        ("K4_MZ27_NEast_1096", "E", [
+        ("K4_MZ27_NEast_1096", -1.0, [
             (1096.36, -456.0), (1096.26, -455.0), (1096.16, -454.0), (1096.06, -453.0),
             (1095.96, -452.0), (1095.81, -451.0), (1095.71, -450.0), (1095.61, -449.0),
             (1095.51, -448.0), (1095.41, -447.0), (1095.26, -446.0), (1095.16, -445.0),
             (1095.06, -444.0),
         ]),
-        ("K7_MZ30_East_1205", "E", [
-            (1206.36, -443.0), (1205.86, -442.0), (1205.31, -441.0), (1204.81, -440.0),
-            (1204.46, -439.0), (1204.16, -438.0), (1203.91, -437.0), (1203.61, -436.0),
-            (1203.31, -435.0), (1203.06, -434.0), (1202.76, -433.0), (1202.51, -432.0),
-            (1202.21, -431.0), (1201.96, -430.0), (1201.66, -429.0), (1201.36, -428.0),
-            (1201.11, -427.0), (1200.81, -426.0), (1200.51, -425.0), (1200.06, -424.0),
-            (1199.61, -423.0), (1199.11, -422.0), (1198.66, -421.0), (1198.21, -420.0),
-            (1197.76, -419.0), (1197.61, -418.0), (1197.76, -417.0),
-        ]),
-        ("K8_MZ30_West_1197", "W", [
-            (1196.44, -438.0), (1197.24, -437.0), (1197.74, -436.0), (1197.99, -435.0),
-            (1198.04, -434.0), (1197.89, -433.0), (1197.64, -432.0), (1197.39, -431.0),
-            (1197.09, -430.0), (1196.84, -429.0), (1196.54, -428.0), (1196.24, -427.0),
-            (1195.89, -426.0), (1195.44, -425.0), (1194.94, -424.0), (1194.49, -423.0),
-            (1194.04, -422.0), (1193.54, -421.0), (1193.09, -420.0),
-        ]),
-        ("K10_MZ30_W2_1182", "W", [
-            (1182.99, -397.5), (1182.49, -396.5), (1182.04, -395.5), (1181.54, -394.5),
-            (1181.09, -393.5), (1180.64, -392.5), (1180.14, -391.5), (1179.69, -390.5),
-            (1179.24, -389.5), (1178.74, -388.5), (1178.04, -388.0),
-        ]),
     ]
-    for cname, side_lbl, pts in CURB_CHAINS:
-        side_arg = -1.0 if side_lbl == "E" else +1.0
-        add_smooth_curb_and_footpath(
-            scene, pts, side=side_arg, foot_w=1.50, curb_w=0.14, curb_h=0.13,
-            paver="concrete_block_de", style="granite_de", kerb_clear=0.034,
-            name=cname, road_edge_offset=0.38,
-        )
-        MZ27_30_TELEMETRY["curbs"].append({"name": cname, "side": side_lbl, "points": len(pts)})
+    for cname, side_arg, pts in KERB_CHAINS:
+        add_single_granite_kerb(scene, pts, side=side_arg, curb_w=0.16, curb_h=0.125, name=cname)
 
     # ------------------------------------------------------------------
     # B) 19 Detailed Hessian Residential & Commercial Buildings
@@ -1072,7 +1517,6 @@ def build_scene():
         "m30_mid_infill": (1163.0, -439.5, 11.0, 4.8),
         "m30_eck_infill": (1177.5, -437.5,  8.5, 4.8),
     }
-    FACE_IDX = {"S": 0, "E": 1, "N": 2, "W": 3}
 
     def face_point(name, face, u, d=0.0):
         cx, cz, L, W = HOUSES[name]
@@ -1084,6 +1528,36 @@ def build_scene():
         ux, uz = dx / Lh, dz / Lh
         nx, nz = -uz, ux
         return (p0[0] + ux * u + nx * d, p0[1] + uz * u + nz * d)
+
+    def _face_len(key, fn):
+        cx, cz, L, W = HOUSES[key]
+        return L if fn in ("S", "N") else W
+
+    def choose_window_bays(Lf, preferred, occ, min_ww=0.85):
+        """Pick a bay count in 1..6 so every window clears fixed door/garage/stair intervals."""
+        best = None
+        for nb in range(1, 7):
+            ww = min(Lf / nb * 0.56, 1.55)
+            if ww < min_ww:
+                continue
+            ok = True
+            for b in range(nb):
+                uc = (b + 0.5) * Lf / nb
+                w0, w1 = uc - 0.5 * ww, uc + 0.5 * ww
+                if w0 < 0.22 or w1 > Lf - 0.22:
+                    ok = False
+                    break
+                for (oa, ob) in occ:
+                    if w0 < ob + 0.05 and w1 > oa - 0.05:
+                        ok = False
+                        break
+                if not ok:
+                    break
+            if ok:
+                score = abs(nb - preferred)
+                if best is None or score < best[0] or (score == best[0] and nb > best[1]):
+                    best = (score, nb)
+        return None if best is None else best[1]
 
     def make_house(
         key, name, floors, floor_h, roof, roof_mat, wall_mat, plinth_h,
@@ -1103,57 +1577,62 @@ def build_scene():
             wall_mat=wall_mat, plinth_h=plinth_h, mask=True, collider=True, name=name,
         )
         upper_floors = list(range(1, floors))
-        if upper_floors:
-            bld.add_window_grid(front_face, floors=upper_floors, bays=front_bays_upper, style="casement_de", recess=0.10)
-        if front_bays_ground >= 2:
-            bld.add_window_grid(front_face, floors=[0], bays=front_bays_ground, style="casement_de", recess=0.10)
-        for fn in ("S", "E", "N", "W"):
-            if fn == front_face or fn == shop_face:
-                if fn == shop_face and upper_floors and fn != front_face:
-                    bld.add_window_grid(fn, floors=upper_floors, bays=front_bays_upper, style="casement_de", recess=0.10)
-                continue
-            if fn == stair_face:
-                if upper_floors:
-                    bld.add_window_grid(fn, floors=upper_floors, bays=max(1, side_bays - 1), style="casement_de", recess=0.10)
-            elif fn == garage_face:
-                if upper_floors:
-                    bld.add_window_grid(fn, floors=upper_floors, bays=side_bays, style="casement_de", recess=0.10)
-            elif fn == balcony_face:
-                # upper floors get windows except balcony bays
-                if upper_floors:
-                    nb = max(2, side_bays)
-                    for fl in upper_floors:
-                        for b_i in range(nb):
-                            if fl in balcony_floors and b_i in balcony_bays:
-                                continue
-                            uc = (b_i + 0.5) * bld._resolve_face(fn)["L"] / nb
-                            compact_window_recessed(
-                                scene, bld._resolve_face(fn), uc,
-                                bld.plinth_top_y + fl * bld.floor_h + 0.88,
-                                min((bld._resolve_face(fn)["L"] / nb) * 0.56, 1.55),
-                                min(1.50, bld.floor_h - 1.15), recess=0.10,
-                                style="casement_de", frame_mat="WhiteFrameDE", wall_mat=wall_mat,
-                            )
-                if 0 < front_bays_ground:
-                    pass
-            else:
-                nb = 2 if fn in ("S", "N") and L >= 9.0 else min(2, max(1, side_bays))
-                nb = max(1, side_bays if fn != front_face else front_bays_upper)
-                bld.add_window_grid(fn, floors=list(range(floors)), bays=side_bays, style="casement_de", recess=0.10)
+        df = door_face if door_face is not None else front_face
+        dfr = bld._resolve_face(df)
+        du = dfr["L"] * 0.5 if door_u is None else float(door_u)
+        if garage_face is not None:
+            gfr = bld._resolve_face(garage_face)
+            gu = gfr["L"] * 0.5 if garage_u is None else float(garage_u)
+        else:
+            gu = None
+        if stair_face is not None:
+            sfr = bld._resolve_face(stair_face)
+            su = sfr["L"] * 0.5 if stair_u is None else float(stair_u)
+        else:
+            su = None
 
-        # Ground floor windows also on balcony face if needed
-        if balcony_face is not None and balcony_face != front_face:
-            fr_b = bld._resolve_face(balcony_face)
-            nb = max(2, side_bays)
-            for b_i in range(nb):
-                if 0 in balcony_floors and b_i in balcony_bays:
+        # ALL windows are registered through bld.add_window_grid so architecture
+        # cuts true recessed wall openings around every single window (never occluded).
+        for fn in ("S", "E", "N", "W"):
+            fr = bld._resolve_face(fn)
+            Lf = fr["L"]
+            is_front = (fn == front_face)
+            is_shop = (fn == shop_face)
+            is_stair = (fn == stair_face)
+            is_garage = (fn == garage_face)
+            is_balcony = (fn == balcony_face)
+            # --- Upper floors ---
+            if upper_floors:
+                if is_front:
+                    nb_u = int(front_bays_upper)
+                elif is_balcony:
+                    nb_u = 3 if Lf >= 5.5 else 2
+                elif is_stair:
+                    nb_u = 4 if Lf >= 7.3 else (3 if Lf >= 5.0 else 2)
+                elif is_garage:
+                    nb_u = 2
+                elif is_shop:
+                    nb_u = max(2, int(side_bays))
+                else:
+                    nb_u = 2
+                bld.add_window_grid(fn, floors=upper_floors, bays=nb_u, style="casement_de", recess=0.10)
+            # --- Ground floor windows on free faces ---
+            if is_shop or is_stair or is_garage:
+                continue
+            occ = []
+            if df == fn:
+                occ.append((du - 0.68, du + 0.68))
+            if is_front:
+                pref_g = int(front_bays_ground) if int(front_bays_ground) > 0 else 0
+                if pref_g <= 0:
                     continue
-                uc = (b_i + 0.5) * fr_b["L"] / nb
-                compact_window_recessed(
-                    scene, fr_b, uc, bld.plinth_top_y + 0.88,
-                    min((fr_b["L"] / nb) * 0.56, 1.55), min(1.50, bld.floor_h - 1.15),
-                    recess=0.10, style="casement_de", frame_mat="WhiteFrameDE", wall_mat=wall_mat,
-                )
+            elif is_balcony:
+                pref_g = 3 if Lf >= 7.5 else 2
+            else:
+                pref_g = 3 if Lf >= 7.5 else (2 if Lf >= 4.5 else 1)
+            nb_g = choose_window_bays(Lf, pref_g, occ, min_ww=0.85)
+            if nb_g is not None:
+                bld.add_window_grid(fn, floors=[0], bays=nb_g, style="casement_de", recess=0.10)
 
         if shop_face is not None:
             sign_key = scene.mat_bank.make_shop_sign_tex(shop_text, bg_rgb=shop_bg, fg_rgb=(246, 244, 238))
@@ -1161,8 +1640,6 @@ def build_scene():
                               glass_style="reflective_interior", frame_mat="DarkMetalFrameDE", margin_ratio=0.07)
 
         if stair_face is not None:
-            fr_s = bld._resolve_face(stair_face)
-            su = fr_s["L"] * 0.5 if stair_u is None else stair_u
             bld.add_stairwell_bay(stair_face, center_u=su, width=2.05, top=stair_top, grid=stair_grid)
 
         if balcony_face is not None and balcony_bays and balcony_floors:
@@ -1172,17 +1649,12 @@ def build_scene():
             )
 
         if garage_face is not None:
-            fre = bld.faces[garage_face]
-            gu = fre["L"] * 0.5 if garage_u is None else garage_u
             add_recessed_garage_door(scene, bld, garage_face, center_u=gu)
 
-        df = door_face if door_face is not None else front_face
-        fre = bld._resolve_face(df)
-        du = fre["L"] * 0.5 if door_u is None else door_u
         add_recessed_entry_door(scene, bld, df, center_u=du, with_canopy=door_canopy, timber=door_timber)
 
-        if gutter_faces:
-            add_compact_gutter(scene, bld, faces=gutter_faces)
+        gfaces = ("S", "E", "N", "W") if roof == "hip" else ("S", "N")
+        add_compact_gutter(scene, bld, faces=gfaces)
 
         if roof in ("gable", "hip"):
             mcx = cx + chim_inside[0]
@@ -1196,7 +1668,7 @@ def build_scene():
         roof_mat="roof_clay_de", wall_mat="plaster_cream_de", plinth_h=0.85,
         front_face="N", front_bays_upper=4, front_bays_ground=0, side_bays=2,
         shop_face="N", shop_text="APOTHEKE AM SIROCCO", shop_awning=(28, 92, 54), shop_bg=(22, 84, 52),
-        door_face="W", door_u=4.10, gutter_faces=("S", "N"),
+        door_face="W", door_u=4.10,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.92,
         balcony_style="metal_picket", chim_inside=(-1.8, 0.0),
     )
@@ -1205,7 +1677,7 @@ def build_scene():
         roof_mat="roof_slate_de", wall_mat="plaster_warm_de", plinth_h=0.85,
         front_face="N", front_bays_upper=3, front_bays_ground=0, side_bays=2,
         shop_face="N", shop_text="BAECKEREI NORDHOFF", shop_awning=None, shop_bg=(86, 42, 24),
-        door_face="S", door_u=5.50, door_timber=True, gutter_faces=("S", "N"),
+        door_face="S", door_u=5.50, door_timber=True,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
         balcony_style="chamfered_concrete", garage_face="W", garage_u=4.00, chim_inside=(-1.4, 0.0),
     )
@@ -1214,91 +1686,91 @@ def build_scene():
         roof_mat="roof_clay_de", wall_mat="plaster_warm_de", plinth_h=0.85,
         front_face="E", front_bays_upper=3, front_bays_ground=0, side_bays=2,
         shop_face="E", shop_text="NIMET MARKT", shop_awning=(148, 36, 34), shop_bg=(148, 36, 34),
-        door_face="W", door_u=4.00, gutter_faces=("S", "N"),
+        door_face="W", door_u=4.00,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="N", garage_u=4.00, chim_inside=(-1.8, 0.0),
+        balcony_style="chamfered_concrete", chim_inside=(-1.8, 0.0),
     )
     make_house(
         "m27_w1_garten", "mz27_w1_gartenhaus", floors=2, floor_h=2.95, roof="gable",
-        roof_mat="roof_slate_de", wall_mat="plaster_grey_de", plinth_h=0.85,
-        front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_face="E", door_u=4.25, door_timber=True, gutter_faces=("S", "N"),
+        roof_mat="roof_slate_de", wall_mat="plaster_cream_de", plinth_h=0.85,
+        front_face="E", front_bays_upper=3, front_bays_ground=0, side_bays=2,
+        door_face="E", door_u=4.25, door_timber=True,
         balcony_face="S", balcony_bays=(0,), balcony_floors=(1,), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="N", garage_u=4.00, chim_inside=(-1.2, 0.0),
+        balcony_style="chamfered_concrete", garage_face="E", garage_u=1.90, chim_inside=(-1.2, 0.0),
     )
     make_house(
         "m27_w2_remise", "mz27_w2_remise", floors=2, floor_h=2.85, roof="gable",
         roof_mat="roof_clay_de", wall_mat="plaster_cream_de", plinth_h=0.85,
-        front_face="E", front_bays_upper=2, front_bays_ground=1, side_bays=1,
-        door_face="N", door_u=3.00, gutter_faces=("S", "N"),
+        front_face="E", front_bays_upper=2, front_bays_ground=0, side_bays=2,
+        door_face="N", door_u=3.00,
         balcony_face="S", balcony_bays=(0,), balcony_floors=(1,), balcony_depth=0.88,
         balcony_style="chamfered_concrete", garage_face="E", garage_u=4.00, chim_inside=(-0.8, 0.0),
     )
     make_house(
         "m27_c1_insel_n", "mz27_c1_insel_nord", floors=3, floor_h=2.85, roof="gable",
         roof_mat="roof_clay_de", wall_mat="brick_sand_de", plinth_h=0.85,
-        front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="W", door_u=3.25, gutter_faces=("S", "N"),
+        front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="W", door_u=3.25,
         balcony_face="W", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.92,
         balcony_style="metal_picket", garage_face="E", garage_u=3.25, chim_inside=(-1.3, 0.0),
     )
     make_house(
         "m27_c1_insel_s", "mz27_c1_insel_sued", floors=2, floor_h=2.95, roof="hip",
         roof_mat="roof_slate_de", wall_mat="plaster_cream_de", plinth_h=0.85,
-        front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="W", door_u=4.50, gutter_faces=("S", "N"),
+        front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="W", door_u=3.10,
         balcony_face="W", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
         balcony_style="chamfered_concrete", garage_face="E", garage_u=3.10, chim_inside=(-1.2, 0.0),
     )
     make_house(
         "m27_c2_sued", "mz27_c2_sued", floors=2, floor_h=2.95, roof="gable",
         roof_mat="roof_clay_de", wall_mat="brick_red_de", plinth_h=0.85,
-        front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="N", door_u=5.50, gutter_faces=("S", "N"),
+        front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="N", door_u=5.50,
         balcony_face="E", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
         balcony_style="chamfered_concrete", stair_face="S", stair_u=5.50, stair_top="gable", stair_grid=(2, 6),
         garage_face="W", garage_u=3.10, chim_inside=(-1.4, 0.0),
     )
     make_house(
         "m27_c3_mitte", "mz27_c3_mitte", floors=3, floor_h=2.85, roof="gable",
-        roof_mat="roof_slate_de", wall_mat="plaster_grey_de", plinth_h=0.85,
-        front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="W", door_u=3.75, gutter_faces=("S", "N"),
+        roof_mat="roof_slate_de", wall_mat="plaster_warm_de", plinth_h=0.85,
+        front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="W", door_u=4.35,
         balcony_face="E", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.90,
-        balcony_style="metal_picket", garage_face="N", garage_u=5.50, chim_inside=(-1.4, 0.0),
+        balcony_style="metal_picket", garage_face="W", garage_u=1.45, chim_inside=(-1.4, 0.0),
     )
     make_house(
         "m27_c4_ost", "mz27_c4_ost", floors=3, floor_h=2.85, roof="hip",
         roof_mat="roof_clay_de", wall_mat="plaster_warm_de", plinth_h=0.85,
-        front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="W", door_u=3.60, gutter_faces=("S", "N"),
+        front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="W", door_u=5.60,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="N", garage_u=4.75, chim_inside=(-1.2, 0.0),
+        balcony_style="chamfered_concrete", garage_face="W", garage_u=1.75, chim_inside=(-1.2, 0.0),
     )
     make_house(
         "m27_c5_extra", "mz27_c5_extra", floors=2, floor_h=2.95, roof="gable",
         roof_mat="roof_clay_de", wall_mat="brick_sand_de", plinth_h=0.85,
-        front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="N", door_u=6.00, gutter_faces=("S", "N"),
+        front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="N", door_u=6.00,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.92,
-        balcony_style="metal_picket", garage_face="E", garage_u=4.00, chim_inside=(-1.6, 0.0),
+        balcony_style="metal_picket", garage_face="W", garage_u=3.80, chim_inside=(-1.6, 0.0),
     )
     make_house(
         "m27_n1_nord", "mz27_n1_nord", floors=2, floor_h=2.95, roof="gable",
         roof_mat="roof_slate_de", wall_mat="plaster_cream_de", plinth_h=0.85,
-        front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="S", door_u=6.00, gutter_faces=("S", "N"),
+        front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_face="S", door_u=6.00,
         balcony_face="N", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="N", garage_u=6.00, chim_inside=(-1.5, 0.0),
+        balcony_style="chamfered_concrete", garage_face="W", garage_u=6.20, chim_inside=(-1.5, 0.0),
     )
     make_house(
         "m27_n2_alt", "mz27_n2_alt", floors=2, floor_h=2.85, roof="gable",
         roof_mat="roof_clay_de", wall_mat="plaster_warm_de", plinth_h=0.85,
         front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="E", door_u=3.75, gutter_faces=("S", "N"),
+        door_face="E", door_u=3.75,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", stair_face="W", stair_u=3.75, stair_top="semicircular_arch", stair_grid=(2, 7),
-        garage_face="W", garage_u=3.75, chim_inside=(-1.3, 0.0),
+        balcony_style="chamfered_concrete", stair_face="W", stair_u=2.50, stair_top="semicircular_arch", stair_grid=(2, 7),
+        garage_face="S", garage_u=5.50, chim_inside=(-1.3, 0.0),
     )
 
     # --- MZ-30 houses (6) ---
@@ -1307,15 +1779,15 @@ def build_scene():
         roof_mat="roof_clay_de", wall_mat="plaster_cream_de", plinth_h=0.85,
         front_face="S", front_bays_upper=4, front_bays_ground=0, side_bays=2,
         shop_face="S", shop_text="PRAXIS AM LOHWEG", shop_awning=None, shop_bg=(26, 64, 108),
-        door_face="E", door_u=2.40, gutter_faces=("S", "N"),
+        door_face="E", door_u=2.40,
         balcony_face="N", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="N", garage_u=5.50, chim_inside=(-1.5, 0.0),
+        balcony_style="chamfered_concrete", chim_inside=(-1.5, 0.0),
     )
     make_house(
         "m30_sw2_wohn", "mz30_sw2_wohn", floors=3, floor_h=2.85, roof="gable",
         roof_mat="roof_slate_de", wall_mat="brick_red_de", plinth_h=0.85,
         front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="S", door_u=5.50, gutter_faces=("S", "N"),
+        door_face="S", door_u=5.50,
         balcony_face="N", balcony_bays=(1,), balcony_floors=(1, 2), balcony_depth=0.90,
         balcony_style="chamfered_concrete", stair_face="W", stair_u=2.80, stair_top="semicircular_arch", stair_grid=(2, 8),
         garage_face="E", garage_u=2.80, chim_inside=(-1.5, 0.0),
@@ -1324,15 +1796,15 @@ def build_scene():
         "m30_w1_nord", "mz30_w1_nord", floors=2, floor_h=2.95, roof="gable",
         roof_mat="roof_clay_de", wall_mat="plaster_warm_de", plinth_h=0.85,
         front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="S", door_u=4.75, gutter_faces=("S", "N"),
+        door_face="S", door_u=4.75,
         balcony_face="N", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
         balcony_style="chamfered_concrete", garage_face="E", garage_u=2.50, chim_inside=(-1.2, 0.0),
     )
     make_house(
         "m30_n_garten", "mz30_n_garten", floors=2, floor_h=2.95, roof="hip",
-        roof_mat="roof_clay_de", wall_mat="plaster_grey_de", plinth_h=0.85,
+        roof_mat="roof_clay_de", wall_mat="plaster_cream_de", plinth_h=0.85,
         front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="N", door_u=4.50, gutter_faces=("S", "N"),
+        door_face="N", door_u=4.50,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
         balcony_style="chamfered_concrete", garage_face="E", garage_u=2.40, chim_inside=(-1.2, 0.0),
     )
@@ -1340,21 +1812,21 @@ def build_scene():
         "m30_mid_infill", "mz30_mid_infill", floors=2, floor_h=2.95, roof="gable",
         roof_mat="roof_clay_de", wall_mat="plaster_cream_de", plinth_h=0.85,
         front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_face="S", door_u=5.50, gutter_faces=("S", "N"),
+        door_face="S", door_u=5.50,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="E", garage_u=2.40, chim_inside=(-1.4, 0.0),
+        balcony_style="chamfered_concrete", garage_face="N", garage_u=5.45, chim_inside=(-1.4, 0.0),
     )
     make_house(
         "m30_eck_infill", "mz30_eck_infill", floors=2, floor_h=2.95, roof="hip",
         roof_mat="roof_slate_de", wall_mat="plaster_warm_de", plinth_h=0.85,
-        front_face="N", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_face="N", door_u=4.25, gutter_faces=("S", "N"),
+        front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=2,
+        door_face="N", door_u=4.25,
         balcony_face="S", balcony_bays=(1,), balcony_floors=(1,), balcony_depth=0.90,
-        balcony_style="chamfered_concrete", garage_face="S", garage_u=4.25, chim_inside=(-1.0, 0.0),
+        balcony_style="chamfered_concrete", garage_face="N", garage_u=1.60, chim_inside=(-1.0, 0.0),
     )
 
     # ------------------------------------------------------------------
-    # C) Connected Flush Cobble Walkways & Driveways (<= +0.022 m over FSB)
+    # C) Connected Flush Cobble Walkways & Full-Length Garage Driveways
     # ------------------------------------------------------------------
     def add_face_patch(name, house, face, u0, u1, d0, d1, mat="cobble_cool_de"):
         d_mid = 0.5 * (d0 + d1)
@@ -1374,7 +1846,6 @@ def build_scene():
                     return
         add_oriented_apron(scene, p0, p1, width=wd, mat=mat, name=name, step=1.5)
 
-    # Front door entry walkways (short clean aprons touching portal steps)
     door_walks = [
         ("WK_s1_W", "m27_s1_ost", "W", 3.50, 4.70, 0.08, 2.00),
         ("WK_s2_S", "m27_s2_mitte", "S", 4.90, 6.10, 0.08, 1.50),
@@ -1382,10 +1853,10 @@ def build_scene():
         ("WK_w1_E", "m27_w1_garten", "E", 3.65, 4.85, 0.08, 1.20),
         ("WK_w2_N", "m27_w2_remise", "N", 2.40, 3.60, 0.08, 1.60),
         ("WK_c1n_W", "m27_c1_insel_n", "W", 2.65, 3.85, 0.08, 1.50),
-        ("WK_c1s_W", "m27_c1_insel_s", "W", 3.90, 5.10, 0.08, 1.50),
+        ("WK_c1s_W", "m27_c1_insel_s", "W", 2.50, 3.70, 0.08, 1.50),
         ("WK_c2_N", "m27_c2_sued", "N", 4.90, 6.10, 0.08, 1.80),
-        ("WK_c3_W", "m27_c3_mitte", "W", 3.15, 4.35, 0.08, 1.00),
-        ("WK_c4_W", "m27_c4_ost", "W", 3.00, 4.20, 0.08, 1.80),
+        ("WK_c3_W", "m27_c3_mitte", "W", 3.75, 4.95, 0.08, 1.00),
+        ("WK_c4_W", "m27_c4_ost", "W", 5.00, 6.20, 0.08, 1.80),
         ("WK_c5_N", "m27_c5_extra", "N", 5.40, 6.60, 0.08, 1.40),
         ("WK_n1_S", "m27_n1_nord", "S", 5.40, 6.60, 0.08, 1.10),
         ("WK_n2_E", "m27_n2_alt", "E", 3.15, 4.35, 0.08, 1.50),
@@ -1399,28 +1870,35 @@ def build_scene():
     for nm, hn, fc, u0, u1, d0, d1 in door_walks:
         add_face_patch(nm, hn, fc, u0, u1, d0, d1)
 
-    garage_walks = [
-        ("DRV_s2_W", "m27_s2_mitte", "W", 2.70, 5.30, 0.08, 1.05),
-        ("DRV_w0_N", "m27_w0_round", "N", 2.70, 5.30, 0.08, 1.00),
-        ("DRV_w1_N", "m27_w1_garten", "N", 2.70, 5.30, 0.08, 2.50),
-        ("DRV_w2_E", "m27_w2_remise", "E", 2.70, 5.30, 0.08, 1.50),
-        ("DRV_c1n_E", "m27_c1_insel_n", "E", 1.95, 4.55, 0.08, 2.00),
-        ("DRV_c1s_E", "m27_c1_insel_s", "E", 1.80, 4.40, 0.08, 2.00),
-        ("DRV_c2_W", "m27_c2_sued", "W", 1.80, 4.40, 0.08, 1.80),
-        ("DRV_c3_N", "m27_c3_mitte", "N", 4.20, 6.80, 0.08, 1.80),
-        ("DRV_c4_N", "m27_c4_ost", "N", 3.45, 6.05, 0.08, 2.00),
-        ("DRV_c5_E", "m27_c5_extra", "E", 2.70, 5.30, 0.08, 1.80),
-        ("DRV_n1_N", "m27_n1_nord", "N", 4.70, 7.30, 0.08, 2.00),
-        ("DRV_n2_W", "m27_n2_alt", "W", 2.45, 5.05, 0.08, 0.80),
-        ("DRV_sw1_N", "m30_sw1_wohn", "N", 4.20, 6.80, 0.08, 2.00),
-        ("DRV_sw2_E", "m30_sw2_wohn", "E", 1.50, 4.10, 0.08, 2.00),
-        ("DRV_w1n_E", "m30_w1_nord", "E", 1.20, 3.80, 0.08, 1.10),
-        ("DRV_ng_E", "m30_n_garten", "E", 1.10, 3.70, 0.08, 1.90),
-        ("DRV_mid_E", "m30_mid_infill", "E", 1.10, 3.70, 0.08, 2.00),
-        ("DRV_eck_S", "m30_eck_infill", "S", 2.95, 5.55, 0.08, 2.00),
+    on_asph_idx, _ = _build_exact_asph_index(scene.fsb)
+    garage_specs = [
+        ("DRV_s2_W", "m27_s2_mitte", "W", 4.00),
+        ("DRV_w1_E", "m27_w1_garten", "E", 1.90),
+        ("DRV_w2_E", "m27_w2_remise", "E", 4.00),
+        ("DRV_c1n_E", "m27_c1_insel_n", "E", 3.25),
+        ("DRV_c1s_E", "m27_c1_insel_s", "E", 3.10),
+        ("DRV_c2_W", "m27_c2_sued", "W", 3.10),
+        ("DRV_c3_W", "m27_c3_mitte", "W", 1.45),
+        ("DRV_c4_W", "m27_c4_ost", "W", 1.75),
+        ("DRV_c5_W", "m27_c5_extra", "W", 3.80),
+        ("DRV_n1_W", "m27_n1_nord", "W", 6.20),
+        ("DRV_n2_S", "m27_n2_alt", "S", 5.50),
+        ("DRV_sw2_E", "m30_sw2_wohn", "E", 2.80),
+        ("DRV_w1n_E", "m30_w1_nord", "E", 2.50),
+        ("DRV_ng_E", "m30_n_garten", "E", 2.40),
+        ("DRV_mid_N", "m30_mid_infill", "N", 5.45),
+        ("DRV_eck_N", "m30_eck_infill", "N", 1.60),
     ]
-    for nm, hn, fc, u0, u1, d0, d1 in garage_walks:
-        add_face_patch(nm, hn, fc, u0, u1, d0, d1)
+    for nm, hn, fc, gu in garage_specs:
+        cx, cz, L, W = HOUSES[hn]
+        add_driveway_apron(scene, hn, cx, cz, L, W, fc, gu, width=2.70,
+                           mat="cobble_cool_de", on_asph=on_asph_idx, name=nm)
+
+    # ------------------------------------------------------------------
+    # C2) Detailed Warm Hessian Corner Facade Overlay (in front of blank
+    #     Z4 z4_b118 SE wall visible in qa_mz30_west.jpg; zero mask/collider)
+    # ------------------------------------------------------------------
+    build_corner_facade_overlay(scene)
 
     # ------------------------------------------------------------------
     # D) Low Sandstone Garden Walls (grounded, buried skirt, colliders)
@@ -1440,23 +1918,24 @@ def build_scene():
         add_retaining_wall(scene, wpts, thickness=0.34, top_offset=0.22, min_height=0.70, name=wname)
 
     # ------------------------------------------------------------------
-    # E) Dense Continuous Organic Alpha-MASK Hedges
+    # E) Dense Organic Alpha-MASK Botanical Hedges (0 solid cores)
+    #    Trimmed/relocated so NO garage driveway passes through a hedge.
     # ------------------------------------------------------------------
     hedge_runs = [
         ("hedge_s1_n", [(1112.75, -356.8), (1126.25, -356.8)], 411),
         ("hedge_s2_e", [(1107.7, -366.5), (1107.7, -358.5)], 412),
         ("hedge_w0_n", [(1062.75, -414.2), (1074.75, -414.2)], 413),
-        ("hedge_w1_e", [(1087.5, -458.0), (1087.5, -452.0)], 414),
-        ("hedge_w2_e", [(1092.7, -474.0), (1092.7, -467.0)], 415),
+        ("hedge_w1_e", [(1087.5, -457.8), (1087.5, -454.4)], 414),
+        ("hedge_w2_e", [(1084.4, -474.0), (1084.4, -467.0)], 415),
         ("hedge_c1n_n", [(1109.25, -453.4), (1118.75, -453.4)], 416),
         ("hedge_c2_e", [(1116.7, -376.6), (1116.7, -371.6)], 417),
         ("hedge_c3_e", [(1127.2, -397.55), (1127.2, -390.55)], 418),
-        ("hedge_n2_s", [(1119.5, -465.6), (1128.5, -465.6)], 419),
+        ("hedge_n2_s", [(1126.2, -465.6), (1128.6, -465.6)], 419),
         ("hedge_ng_s", [(1157.5, -363.4), (1166.0, -363.4)], 420),
         ("hedge_w1n_n", [(1153.25, -392.2), (1159.75, -392.2)], 421),
     ]
     for hname, hpts, hseed in hedge_runs:
-        add_compact_hedge(scene, hpts, height=0.96, width=0.56, seed=hseed, spacing=0.76)
+        add_compact_hedge(scene, hpts, height=0.96, width=0.56, seed=hseed, spacing=0.62)
         MZ27_30_TELEMETRY["hedges"].append({"name": hname, "len": round(math.hypot(hpts[-1][0] - hpts[0][0], hpts[-1][1] - hpts[0][1]), 1)})
 
     # ------------------------------------------------------------------

@@ -5,7 +5,7 @@
   "owned_masks_count": 77,
   "boundary_violations": 0,
   "mask_overlaps": 0,
-  "z4_collisions": 187,
+  "z4_collisions": 186,
   "uf1_collisions": 26,
   "reports": {
     "uf1_hotel_scirocco_corners": {
@@ -75,10 +75,10 @@
     "bz_z4_rathaus_shell_kirchbaunaer": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_rathaus_shell_kirchbaunaer.glb",
       "errors": [],
-      "size_mib": 2.887,
+      "size_mib": 2.771,
       "image_count": 21,
       "mesh_count": 1,
-      "material_count": 27,
+      "material_count": 26,
       "tree_hits": [],
       "emissive_mats": [],
       "solid_road_hits": 0,
@@ -91,10 +91,10 @@
     "bz_z4_streetscape_roundabouts": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
       "errors": [],
-      "size_mib": 3.388,
+      "size_mib": 3.379,
       "image_count": 19,
       "mesh_count": 1,
-      "material_count": 29,
+      "material_count": 28,
       "tree_hits": [],
       "emissive_mats": [],
       "solid_road_hits": 0,

@@ -1167,61 +1167,125 @@ def build_streetscape_roundabouts(data, collisions, guard):
             add_sign_post(ax, az, ang_deg, "z350_crosswalk", w_s=0.68, h_s=0.68, h_pole=2.45)
 
     # ------------------------------------------------------------------
-    # 2. NE ALTENBAUNA JUNCTION TRIANGULAR ISLAND + YELLOW VW BEETLE SCULPTURE!
+    # 2. NE ALTENBAUNA JUNCTION MEDIAN ISLAND (clean grass nose + granite/white
+    #    curb + Z222 keep-right sign; HUNT bonus: removed invented VW Beetle
+    #    sculpture & brick pedestal that never existed in real Street View!)
     # ------------------------------------------------------------------
     vw = st["vw_beetle_island"]
     if vw:
-        vcx, vcz = vw["cx"], vw["cz"]
-        r24 = vw["radii24"]
-        vlx, vly = zb.w2l_xy(ts, vcx, vcz)
-        vlz = ts.surface_y(vcx, vcz, mode="max_ground") - ts.anc_y
-        # Build exact non-asphalt triangular island base from radii24 (inset by 0.25m for 0 asphalt hits!)
-        n24 = len(r24)
-        outer_pts, inner_pts = [], []
-        for k in range(n24):
-            a = 2.0 * math.pi * k / n24
-            r_k = max(0.75, min(5.4, r24[k] - 0.30))
-            wx_k, wz_k = vcx + math.cos(a) * r_k, vcz + math.sin(a) * r_k
-            # Double-check point strictly off asphalt
-            while r_k > 0.5 and guard.hits_point(wx_k, wz_k, margin_m=0.25):
-                r_k -= 0.30
-                wx_k, wz_k = vcx + math.cos(a) * r_k, vcz + math.sin(a) * r_k
-            zy_k = max(vlz, ts.surface_y(wx_k, wz_k, mode="max_ground") - ts.anc_y)
-            outer_pts.append(Vector((vlx + math.cos(a) * r_k, vly - math.sin(a) * r_k, zy_k + 0.16)))
-            inner_pts.append(Vector((vlx + math.cos(a) * (r_k * 0.78), vly - math.sin(a) * (r_k * 0.78), zy_k + 0.34)))
-        v_center = Vector((vlx, vly, vlz + 0.42))
-        for k in range(n24):
-            nk = (k + 1) % n24
-            ab.add_quad(outer_pts[k] - UP * 0.25, outer_pts[nk] - UP * 0.25, outer_pts[nk], outer_pts[k],
-                        [(0, 0), (1, 0), (1, 0.25), (0, 0.25)], M["RED_BRICK"])
-            ab.add_quad(outer_pts[k], outer_pts[nk], inner_pts[nk], inner_pts[k],
-                        [(0, 0), (1, 0), (1, 0.6), (0, 0.6)], M["RED_BRICK"])
-            ab.add_tri(inner_pts[k], inner_pts[nk], v_center, [(0, 0), (1, 0), (0.5, 1)], M["GRASS"])
-
-        # Place the iconic 3D YELLOW VW BEETLE SCULPTURE on pedestal strictly inside the non-asphalt island!
-        best_k = int(np.argmax(r24))
-        best_ang = 2.0 * math.pi * best_k / n24
-        b_yaw = math.radians(155.0)
-        b_scale = 0.88
-        bx, bz = vcx, vcz
-        for dist_try in (2.4, 3.6, 1.4, 0.0, 4.8):
-            tx = vcx + math.cos(best_ang) * dist_try
-            tz = vcz + math.sin(best_ang) * dist_try
-            if not guard.hits_obb(tx, tz, 4.4 * b_scale, 2.3 * b_scale, b_yaw, margin_m=0.40):
-                bx, bz = tx, tz
-                break
-        if guard.hits_obb(bx, bz, 4.4 * b_scale, 2.3 * b_scale, b_yaw, margin_m=0.30):
-            b_scale = 0.68
-        blx, bly = zb.w2l_xy(ts, bx, bz)
-        blz = ts.surface_y(bx, bz, mode="max_ground") - ts.anc_y + 0.22
-        u_b, n_b = zb.wing_basis(b_yaw)
-        zb.add_vw_beetle_sculpture(
-            ab, Vector((blx, bly, blz)), u_b, n_b,
-            M["BEETLE_YEL"], M["SHELTER_GL"], M["ANTHRACITE"], M["GALV_STEEL"], M["RED_BRICK"], scale=b_scale,
-        )
+        vcx, vcz = float(vw["cx"]), float(vw["cz"])
+        # Trace the exact non-asphalt strip from zb.AsphaltGuard.grid (0.25 m raster)
+        # via 4-neighbour flood fill from the island centre, then inset 0.35 m from
+        # live GM_ASPHALT so every median vertex passes guard.hits_point == False.
+        from collections import deque
+        g = guard.grid
+        nxg = int(guard.nx); nzg = int(guard.nz)
+        resg = float(guard.res)
+        sx = int(round((vcx - guard.gx0) / resg))
+        sz = int(round((vcz - guard.gz0) / resg))
+        comp = set()
+        if 0 <= sx < nxg and 0 <= sz < nzg and not g[sz, sx]:
+            comp.add((sx, sz))
+            dq = deque([(sx, sz)])
+            while dq:
+                ix, iz = dq.popleft()
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    jx, jz = ix + dx, iz + dz
+                    if 0 <= jx < nxg and 0 <= jz < nzg and (jx, jz) not in comp and not g[jz, jx]:
+                        comp.add((jx, jz))
+                        dq.append((jx, jz))
+        col_z = {}
+        for ix, iz in comp:
+            wx = guard.gx0 + ix * resg
+            wz = guard.gz0 + iz * resg
+            col_z.setdefault(int(round((wx - 1188.0) / 2.0)), []).append(wz)
+        rows_xz = []
+        for kx in sorted(col_z):
+            if kx < 1 or kx > 19:
+                continue
+            x = 1188.0 + kx * 2.0
+            zs = sorted(col_z[kx])
+            zlo, zhi = zs[0], zs[-1]
+            zc = 0.5 * (zlo + zhi)
+            hw = max(0.0, 0.5 * (zhi - zlo) - 0.38)
+            if hw < 0.28:
+                continue
+            # Verify both edges + centre are strictly off asphalt
+            while hw > 0.24 and (guard.hits_point(x, zc - hw, margin_m=0.0) or
+                                 guard.hits_point(x, zc + hw, margin_m=0.0) or
+                                 guard.hits_point(x, zc, margin_m=0.0)):
+                hw -= 0.08
+            if hw < 0.24:
+                continue
+            rows_xz.append((x, zc, hw))
+        # Trim tiny end rows to leave clearance for curb skirt vertices
+        if len(rows_xz) >= 3:
+            rows_xz = rows_xz[:-1]
         clear_trees.append({"minX": round(vcx - 9.0, 2), "maxX": round(vcx + 9.0, 2),
                             "minZ": round(vcz - 7.0, 2), "maxZ": round(vcz + 7.0, 2)})
-        collisions.append(zb.make_obb_record("z4_vw_beetle_sculpture", "sculpture", bx, bz, 4.4 * b_scale, 2.3 * b_scale, b_yaw, blz + ts.anc_y, 2.0))
+        if len(rows_xz) >= 2:
+            curb_w = 0.16
+            curb_h = 0.14
+            grass_drop = 0.025
+            skirt_dn = 0.45
+            row_v = []
+            for (x, zc, hw) in rows_xz:
+                # Road reference level from surrounding live asphalt just outside edges
+                y_l = ts.surface_y(x, zc - (hw + 1.2), mode="max_ground")
+                y_r = ts.surface_y(x, zc + (hw + 1.2), mode="max_ground")
+                yr = max(y_l, y_r) - ts.anc_y
+                yt = yr + curb_h
+                yb = yr - skirt_dn
+                # Blender local: X east = wx-anc, Y north = -(wz-anc)
+                lx = x - ts.anc_wx
+                zc_l = -(zc - ts.anc_wz)
+                hw_l = hw
+                d = {
+                    "x": x, "zc": zc, "hw": hw,
+                    "a_t": Vector((lx, zc_l - (hw_l - 0.0), yt)),   # north edge? local Y = -(wz)
+                    "b_t": Vector((lx, zc_l - (hw_l - curb_w), yt)),
+                    "c_t": Vector((lx, zc_l + (hw_l - curb_w), yt)),
+                    "d_t": Vector((lx, zc_l + (hw_l - 0.0), yt)),
+                    "a_b": Vector((lx, zc_l - (hw_l - 0.0), yb)),
+                    "d_b": Vector((lx, zc_l + (hw_l - 0.0), yb)),
+                    "yt": yt, "yr": yr,
+                }
+                row_v.append(d)
+            for k in range(len(rows_xz) - 1):
+                a = row_v[k]; b = row_v[k + 1]
+                # North side curb outer wall (local -Y side = world z+)
+                ab.add_quad(a["a_b"], b["a_b"], b["a_t"], a["a_t"], [(0, 0), (2.0, 0), (2.0, 0.14), (0, 0.14)], M["CURB_WHITE"])
+                # North curb cap
+                ab.add_quad(a["a_t"], b["a_t"], b["b_t"], a["b_t"], [(0, 0), (2.0, 0), (2.0, 0.16), (0, 0.16)], M["CURB_WHITE"])
+                # South side curb outer wall (local +Y = world z-)
+                ab.add_quad(a["d_t"], b["d_t"], b["d_b"], a["d_b"], [(0, 0), (2.0, 0), (2.0, 0.14), (0, 0.14)], M["CURB_WHITE"])
+                # South curb cap
+                ab.add_quad(a["c_t"], a["d_t"], b["d_t"], b["c_t"], [(0, 0), (0.16, 0), (0.16, 2.0), (0, 2.0)], M["CURB_WHITE"])
+                # Grass top slightly below curb cap
+                ga = Vector((a["b_t"].x, a["b_t"].y, a["yt"] - grass_drop))
+                gb = Vector((b["b_t"].x, b["b_t"].y, b["yt"] - grass_drop))
+                gc = Vector((b["c_t"].x, b["c_t"].y, b["yt"] - grass_drop))
+                gd = Vector((a["c_t"].x, a["c_t"].y, a["yt"] - grass_drop))
+                ab.add_quad(ga, gb, gc, gd, [(0, 0), (2.0, 0), (2.0, a["hw"] * 2 - 0.32), (0, a["hw"] * 2 - 0.32)], M["GRASS"])
+            # End caps (nose + tail)
+            for idx, sgn in ((0, -1.0), (len(rows_xz) - 1, 1.0)):
+                d = row_v[idx]
+                # vertical curb end wall
+                ab.add_quad(d["a_b"], d["d_b"], d["d_t"], d["a_t"], [(0, 0), (d["hw"] * 2.0, 0), (d["hw"] * 2.0, 0.14), (0, 0.14)], M["CURB_WHITE"])
+                # top cap over end
+                ab.add_quad(d["a_t"], d["b_t"], d["c_t"], d["d_t"], [(0, 0), (0.16, 0), (0.16, d["hw"] * 2.0), (0, d["hw"] * 2.0)], M["CURB_WHITE"])
+            stats["medians"] += 1
+        # Blue StVO Z222 keep-right sign on galvanized pole at the west-facing nose
+        for (sx_try, sz_try) in ((1195.1, -580.0), (1196.0, -580.4), (1197.0, -580.5)):
+            if not guard.hits_point(sx_try, sz_try, margin_m=0.35):
+                lx_s, ly_s = zb.w2l_xy(ts, sx_try, sz_try)
+                lz_s = ts.surface_y(sx_try, sz_try, mode="max_ground") - ts.anc_y + 0.10
+                pc_s = Vector((lx_s, ly_s, 0.0))
+                ab.add_cyl(pc_s + UP * (lz_s - 0.55), pc_s + UP * (lz_s + 2.55), 0.052, 0.050, 6, M["GALV_STEEL"])
+                u_s, n_s = zb.wing_basis(math.radians(90.0))
+                ab.add_sign_plate(pc_s + UP * (lz_s + 2.32), u_s, n_s, 0.62, 0.62, "z222_keepright", M["SIGNS"], back_mat=M["SIGN_BACK"], depth=0.04, ground_y=lz_s - 0.55)
+                stats["signs"] += 1
+                break
 
     # ------------------------------------------------------------------
     # 3. RAISED CENTRAL MEDIANS (strictly inside extracted non-asphalt slots!)

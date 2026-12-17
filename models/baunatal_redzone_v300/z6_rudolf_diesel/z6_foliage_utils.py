@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 Organic alphaMode='MASK' botanical 3D hedge & multi-lobe shrub dome builders for Z6.
-Zero Minecraft rectangular green boxes and zero chunky solid icosphere blobs!
-Every vertex is checked against AsphaltGrid in world coordinates so road_hits == 0.
+Zero Minecraft rectangular green boxes, zero opaque hedge core geometry, and zero chunky
+solid icosphere blobs! Every foliage surface is a double-sided alphaMode='MASK' botanical
+leaf card. Every vertex is checked against AsphaltGrid in world coordinates so road_hits == 0.
 Strictly 0 Cyrillic anywhere in this module.
 """
 
@@ -11,7 +12,6 @@ import math
 import os
 import random
 from mathutils import Vector
-import ultra_pbr_kit as upk
 
 
 def make_flowering_shrub_foliage_mat(name="Z6FloweringShrubLeafMask", png_path=None):
@@ -40,6 +40,7 @@ def make_flowering_shrub_foliage_mat(name="Z6FloweringShrubLeafMask", png_path=N
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     if png_path is None or not os.path.exists(png_path):
+        import ultra_pbr_kit as upk
         png_path = upk.ensure_foliage_leaf_card_png()
     tex = nt.nodes.new("ShaderNodeTexImage")
     img = bpy.data.images.load(png_path, check_existing=True)
@@ -59,13 +60,17 @@ def make_flowering_shrub_foliage_mat(name="Z6FloweringShrubLeafMask", png_path=N
 
 def add_organic_trimmed_hedge_z6(
     ab, p0_wz, p1_wz, ts, anc_x, anc_z, anc_y,
-    core_mat_idx, leaf_mat_idx, asph=None,
+    leaf_mat_idx, asph=None,
     width=0.82, height=1.18, seed=1, leaf_card_size=0.54,
 ):
     """
     Build a realistic trimmed German Formhecke along world (wx, wz) segment p0_wz -> p1_wz
-    with inset dark foliage core + dense exterior skin of angled alpha-MASK botanical leaf cards
-    on ALL 4 sides + top (including both end caps!), strictly clear of live asphalt!
+    using PURE double-sided alphaMode='MASK' botanical leaf cards ONLY:
+      - Dense angled exterior leaf cards on both sides (grounded -0.20 m into terrain)
+      - Internal overlapping cross-planes for full opacity from every angle (zero solid box core!)
+      - Organic bumpy crown cards along top
+      - Dense end caps clothing both ends, grounded -0.20 m into terrain
+    Strictly clear of live asphalt!
     """
     wx0, wz0 = float(p0_wz[0]), float(p0_wz[1])
     wx1, wz1 = float(p1_wz[0]), float(p1_wz[1])
@@ -92,14 +97,6 @@ def add_organic_trimmed_hedge_z6(
         wz = anc_z - by
         return ts.surface_y(wx, wz, mode="max_ground") - anc_y
 
-    upk.add_organic_trimmed_hedge(
-        ab.bm, ab.uv, p0_xy, p1_xy, z_fn,
-        width=width, height=height,
-        core_mat_idx=core_mat_idx, leaf_mat_idx=leaf_mat_idx,
-        seed=seed, leaf_card_size=leaf_card_size,
-    )
-
-    # Clothe BOTH end caps densely so zero dark woody core rectangle ever shows!
     dx = p1_xy[0] - p0_xy[0]
     dy = p1_xy[1] - p0_xy[1]
     ux, uy = dx / L, dy / L
@@ -107,55 +104,120 @@ def add_organic_trimmed_hedge_z6(
     U = Vector((ux, uy, 0.0))
     N = Vector((nx, ny, 0.0))
     Z = Vector((0.0, 0.0, 1.0))
-    rng = random.Random(seed + 9091)
+    rng = random.Random(seed * 31 + 17)
 
-    n_w = max(2, int(math.ceil(width / (leaf_card_size * 0.55))))
-    n_h = max(2, int(math.ceil(height / (leaf_card_size * 0.55))))
+    def add_leaf_card(pos, cu, cv, hs, hu_scale=1.0):
+        hu = hs * hu_scale
+        ab.add_quad(
+            pos - cu * hu - cv * hs,
+            pos + cu * hu - cv * hs,
+            pos + cu * hu + cv * hs,
+            pos - cu * hu + cv * hs,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
+            leaf_mat_idx,
+        )
+
+    # 1. Dense exterior angled botanical leaf cards on both sides, grounded -0.20 m into terrain
+    step_s = max(0.30, leaf_card_size * 0.56)
+    n_along = max(2, int(math.ceil(L / step_s)))
+    n_vert = max(3, int(math.ceil((height + 0.20) / (leaf_card_size * 0.56))))
+    for i in range(n_along):
+        s = (i + rng.uniform(0.15, 0.85)) * (L / n_along)
+        cx = p0_xy[0] + ux * s
+        cy = p0_xy[1] + uy * s
+        z_g = z_fn(cx, cy)
+        z_base = z_g - 0.20
+        for side in (-1.0, 1.0):
+            for iv in range(n_vert):
+                zh = (iv + rng.uniform(0.18, 0.86)) * ((height + 0.20) / n_vert)
+                pos = Vector((cx, cy, z_base + zh)) + N * (side * width * rng.uniform(0.42, 0.57))
+                yaw = rng.uniform(-0.55, 0.55)
+                tilt = rng.uniform(-0.45, 0.45)
+                cu = (U * math.cos(yaw) + N * math.sin(yaw)).normalized()
+                cv = (Z * math.cos(tilt) + N * (side * math.sin(tilt)) + U * rng.uniform(-0.14, 0.14)).normalized()
+                hs = leaf_card_size * rng.uniform(0.46, 0.66)
+                add_leaf_card(pos, cu, cv, hs, hu_scale=1.08)
+
+    # 2. Internal overlapping cross-planes for full opacity (pure alphaMode='MASK' leaf cards, NO solid box!)
+    n_int = max(2, int(math.ceil(L / max(0.32, leaf_card_size * 0.62))))
+    for i in range(n_int):
+        s = (i + rng.uniform(0.25, 0.75)) * (L / n_int)
+        cx = p0_xy[0] + ux * s
+        cy = p0_xy[1] + uy * s
+        z_g = z_fn(cx, cy)
+        z_bot = z_g - 0.20
+        z_top = z_g + height * rng.uniform(0.90, 1.02)
+        zc = 0.5 * (z_bot + z_top)
+        hz = 0.5 * (z_top - z_bot) + leaf_card_size * 0.18
+        # Transverse internal plane spanning width (N) & height (Z)
+        yaw_t = rng.uniform(-0.28, 0.28)
+        cu_t = (N * math.cos(yaw_t) + U * math.sin(yaw_t)).normalized()
+        cv_t = (Z + U * rng.uniform(-0.10, 0.10) + N * rng.uniform(-0.08, 0.08)).normalized()
+        add_leaf_card(Vector((cx, cy, zc)), cu_t, cv_t, hz, hu_scale=(width * 0.46) / hz)
+        # Longitudinal/diagonal internal plane spanning along U/Z
+        yaw_l = rng.choice((-1.0, 1.0)) * rng.uniform(0.45, 0.95)
+        cu_l = (U * math.cos(yaw_l) + N * math.sin(yaw_l)).normalized()
+        cv_l = (Z * math.cos(rng.uniform(-0.25, 0.25)) + N * math.sin(rng.uniform(-0.35, 0.35))).normalized()
+        add_leaf_card(Vector((cx, cy, z_g + height * 0.48)), cu_l, cv_l, leaf_card_size * 0.72, hu_scale=1.0)
+
+    # 3. Organic bumpy crown cards along top (2 per station)
+    for i in range(n_along):
+        s = (i + rng.uniform(0.10, 0.90)) * (L / n_along)
+        cx = p0_xy[0] + ux * s
+        cy = p0_xy[1] + uy * s
+        z_g = z_fn(cx, cy)
+        pos_top = Vector((cx, cy, z_g + height * rng.uniform(0.84, 1.02))) + N * rng.uniform(-width * 0.26, width * 0.26)
+        ang = rng.uniform(0.0, math.pi)
+        cu = (U * math.cos(ang) + N * math.sin(ang) + Z * rng.uniform(-0.30, 0.30)).normalized()
+        cv = (-U * math.sin(ang) + N * math.cos(ang) + Z * rng.uniform(-0.28, 0.28)).normalized()
+        add_leaf_card(pos_top, cu, cv, leaf_card_size * rng.uniform(0.48, 0.66), hu_scale=1.05)
+        pos_top2 = Vector((cx, cy, z_g + height * rng.uniform(0.88, 1.05))) + N * rng.uniform(-width * 0.18, width * 0.18)
+        ang2 = ang + rng.uniform(0.9, 1.5)
+        cu2 = (U * math.cos(ang2) + N * math.sin(ang2)).normalized()
+        cv2 = (Z * 0.68 + (-U * math.sin(ang2) + N * math.cos(ang2)) * 0.65).normalized()
+        add_leaf_card(pos_top2, cu2, cv2, leaf_card_size * rng.uniform(0.46, 0.64), hu_scale=1.0)
+
+    # 4. Dense end caps clothing BOTH ends completely, grounded -0.20 m into terrain!
+    n_w = max(2, int(math.ceil(width / (leaf_card_size * 0.50))))
+    n_h = max(2, int(math.ceil((height + 0.20) / (leaf_card_size * 0.52))))
     for end_pt, sgn in ((p0_xy, -1.0), (p1_xy, +1.0)):
         ex, ey = end_pt[0], end_pt[1]
-        z0 = z_fn(ex, ey)
+        z0 = z_fn(ex, ey) - 0.20
         for iw in range(n_w):
-            tw = ((iw + 0.5) / n_w - 0.5) * width * 0.82
+            tw = ((iw + 0.5) / n_w - 0.5) * width * 0.85
             for ih in range(n_h):
-                zh = (ih + rng.uniform(0.25, 0.82)) * (height / n_h)
-                pos = Vector((ex, ey, z0 + zh)) + U * (sgn * rng.uniform(0.02, 0.13)) + N * (tw + rng.uniform(-0.07, 0.07))
+                zh = (ih + rng.uniform(0.20, 0.85)) * ((height + 0.20) / n_h)
+                pos = Vector((ex, ey, z0 + zh)) + U * (sgn * rng.uniform(0.02, 0.14)) + N * (tw + rng.uniform(-0.07, 0.07))
                 yaw = rng.uniform(-0.38, 0.38)
                 tilt = rng.uniform(-0.35, 0.35)
                 cu = (N * math.cos(yaw) + U * math.sin(yaw)).normalized()
                 cv = (Z * math.cos(tilt) + U * (sgn * math.sin(tilt))).normalized()
-                hs = leaf_card_size * rng.uniform(0.46, 0.60)
-                ab.add_quad(
-                    pos - cu * hs - cv * hs,
-                    pos + cu * hs - cv * hs,
-                    pos + cu * hs + cv * hs,
-                    pos - cu * hs + cv * hs,
-                    [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-                    leaf_mat_idx,
-                )
+                hs = leaf_card_size * rng.uniform(0.46, 0.62)
+                add_leaf_card(pos, cu, cv, hs, hu_scale=1.0)
 
 
 def add_organic_hedge_polyline_z6(
     ab, pts_wz, ts, anc_x, anc_z, anc_y,
-    core_mat_idx, leaf_mat_idx, asph=None,
+    leaf_mat_idx, asph=None,
     width=0.82, height=1.18, seed=100, leaf_card_size=0.54,
 ):
     for i in range(len(pts_wz) - 1):
         add_organic_trimmed_hedge_z6(
             ab, pts_wz[i], pts_wz[i + 1], ts, anc_x, anc_z, anc_y,
-            core_mat_idx=core_mat_idx, leaf_mat_idx=leaf_mat_idx, asph=asph,
+            leaf_mat_idx=leaf_mat_idx, asph=asph,
             width=width, height=height, seed=seed + i * 17, leaf_card_size=leaf_card_size,
         )
 
 
 def add_organic_shrub_dome_z6(
     ab, wx, wz, rx, ry, rz, ts, anc_x, anc_z, anc_y,
-    core_mat_idx, leaf_mat_idx, asph=None, seed=1, card_size=0.56, y_override=None,
+    leaf_mat_idx, asph=None, seed=1, card_size=0.56, y_override=None,
 ):
     """
     Build an organic multi-lobe natural German shrub bush (e.g. Spiraea / Potentilla / Cornus / Cotinus):
-      - Inset dark shaded organic dome core (70% radius) so interior is never hollow
-      - Dense exterior shell of overlapping angled alphaMode='MASK' botanical leaf-cluster cards
-        breaking up the silhouette into authentic feathery billowing foliage!
+      - Pure double-sided alphaMode='MASK' botanical leaf-cluster cards ONLY (zero opaque boulder core!)
+      - Internal overlapping cross-plane leaf cards provide full opacity from every viewing angle
+      - Dense exterior shell of overlapping angled leaf-cluster cards breaking up the silhouette
       - Supports y_override so shrubs climb naturally up sloped embankment berms!
     """
     max_r = max(rx, ry) + card_size * 0.65 + 0.16
@@ -166,15 +228,27 @@ def add_organic_shrub_dome_z6(
     center = Vector((wx - anc_x, -(wz - anc_z), gy - anc_y))
     rng = random.Random(seed * 73 + 19)
 
-    # 1. Deeply inset dark shadow core (34% radius so ZERO 8-sided polygonal drum faces can EVER peek through!)
-    ab.add_boulder(center, rx * 0.34, ry * 0.34, rz * 0.35, core_mat_idx, seed=seed)
+    # 1. Internal overlapping alpha-MASK cross-planes for dense volume & opacity (zero opaque core!)
+    for c_i in range(3):
+        ang_c = (c_i * math.pi / 3.0) + rng.uniform(-0.25, 0.25)
+        pos_c = center + Vector((rng.uniform(-0.14, 0.14) * rx, rng.uniform(-0.14, 0.14) * ry, rz * rng.uniform(0.28, 0.52)))
+        cu_c = Vector((math.cos(ang_c), math.sin(ang_c), rng.uniform(-0.25, 0.25))).normalized()
+        cv_c = Vector((-math.sin(ang_c), math.cos(ang_c), rng.uniform(-0.25, 0.25))).normalized()
+        hs_c = card_size * rng.uniform(0.66, 0.84)
+        ab.add_quad(
+            pos_c - cu_c * hs_c - cv_c * hs_c,
+            pos_c + cu_c * hs_c - cv_c * hs_c,
+            pos_c + cu_c * hs_c + cv_c * hs_c,
+            pos_c - cu_c * hs_c + cv_c * hs_c,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
+            leaf_mat_idx,
+        )
 
-    # 2. Multi-layered dense overlapping outer botanical alpha-MASK leaf cards (generous card overlap w/ compact vertex budget!)
+    # 2. Multi-layered dense overlapping outer botanical alpha-MASK leaf cards
     Z = Vector((0.0, 0.0, 1.0))
     rings = [
-        (0.20, 0.94, max(8, int(round(2.1 * math.pi * 0.5 * (rx + ry) / (card_size * 0.80))))),
-        (0.50, 0.84, max(7, int(round(1.8 * math.pi * 0.5 * (rx + ry) / (card_size * 0.84))))),
-        (0.78, 0.56, max(5, int(round(1.3 * math.pi * 0.5 * (rx + ry) / (card_size * 0.86))))),
+        (0.22, 0.96, max(7, int(round(1.9 * math.pi * 0.5 * (rx + ry) / (card_size * 1.02))))),
+        (0.62, 0.80, max(6, int(round(1.6 * math.pi * 0.5 * (rx + ry) / (card_size * 1.08))))),
     ]
     for z_fac, r_fac, n_cards in rings:
         a0 = rng.uniform(0.0, math.tau)
@@ -206,7 +280,7 @@ def add_organic_shrub_dome_z6(
             )
 
     # Top & interior volume crown cluster cards (seals top view & oblique embankment angles completely!)
-    for c_i in range(4):
+    for c_i in range(2):
         ang = rng.uniform(0.0, math.tau)
         r_cr = 0.16 + 0.20 * (c_i % 2)
         pos = center + Vector((rng.uniform(-r_cr, r_cr) * rx, rng.uniform(-r_cr, r_cr) * ry, rz * rng.uniform(0.72, 1.00)))
@@ -225,13 +299,12 @@ def add_organic_shrub_dome_z6(
 
 def add_organic_multilobe_shrub_z6(
     ab, wx, wz, rx, ry, rz, ts, anc_x, anc_z, anc_y,
-    core_mat_idx, leaf_mat_idx, asph=None, seed=1, card_size=0.58, y_override=None,
+    leaf_mat_idx, asph=None, seed=1, card_size=0.58, y_override=None,
     lobe_count=3,
 ):
     """
     Build an irregular, natural multi-lobe shrub cluster (2-3 overlapping offset sub-lobes
-    with varied radii & heights) so silhouettes read as organic billowing foliage instead
-    of uniform spheres. Keeps vertex count lean by using larger overlapping leaf cards.
+    with varied radii & heights) using pure alphaMode='MASK' leaf cards ONLY.
     """
     max_r = max(rx, ry) * 1.45 + card_size * 0.65 + 0.16
     if asph is not None and asph.hit(wx, wz, pad_m=max_r):
@@ -242,7 +315,6 @@ def add_organic_multilobe_shrub_z6(
     rng = random.Random(seed * 73 + 19)
     Z = Vector((0.0, 0.0, 1.0))
 
-    # Build overlapping sub-lobes with deterministic varied offsets & scales
     lobe_specs = []
     lobe_specs.append((0.0, 0.0, 0.86, 0.90, 0.98))
     if lobe_count >= 2:
@@ -258,13 +330,21 @@ def add_organic_multilobe_shrub_z6(
     for li, (ox_f, oy_f, sxy, sz, z_fac) in enumerate(lobe_specs):
         lc = base_center + Vector((rx * ox_f, ry * oy_f, rz * 0.10 * (1.0 if li == 0 else 0.75)))
         lrx, lry, lrz = rx * sxy, ry * sxy, rz * sz * z_fac
-        # Inset dark core
-        ab.add_boulder(lc, lrx * 0.32, lry * 0.32, lrz * 0.34, core_mat_idx, seed=seed + li * 11)
-        # 3 rings of overlapping alpha-MASK leaf cards with irregular coverage
+        # Internal overlapping cross-plane leaf cards for opacity (zero opaque boulder!)
+        for c_i in range(2):
+            ang_c = (c_i * math.pi * 0.5) + rng.uniform(-0.3, 0.3)
+            cu_c = Vector((math.cos(ang_c), math.sin(ang_c), rng.uniform(-0.25, 0.25))).normalized()
+            cv_c = Vector((-math.sin(ang_c), math.cos(ang_c), rng.uniform(-0.25, 0.25))).normalized()
+            hs_c = card_size * rng.uniform(0.66, 0.84)
+            ab.add_quad(
+                lc - cu_c * hs_c - cv_c * hs_c, lc + cu_c * hs_c - cv_c * hs_c,
+                lc + cu_c * hs_c + cv_c * hs_c, lc - cu_c * hs_c + cv_c * hs_c,
+                [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
+            )
+        # 2 rings of overlapping alpha-MASK leaf cards with irregular coverage
         rings = [
-            (0.18, 0.96, max(7, int(round(1.9 * math.pi * 0.5 * (lrx + lry) / (card_size * 0.82))))),
-            (0.52, 0.84, max(6, int(round(1.6 * math.pi * 0.5 * (lrx + lry) / (card_size * 0.86))))),
-            (0.80, 0.55, max(4, int(round(1.1 * math.pi * 0.5 * (lrx + lry) / (card_size * 0.88))))),
+            (0.20, 0.96, max(6, int(round(1.8 * math.pi * 0.5 * (lrx + lry) / (card_size * 1.04))))),
+            (0.62, 0.78, max(5, int(round(1.5 * math.pi * 0.5 * (lrx + lry) / (card_size * 1.10))))),
         ]
         for zf, rf, n_cards in rings:
             a0 = rng.uniform(0.0, math.tau)
@@ -287,45 +367,50 @@ def add_organic_multilobe_shrub_z6(
                 cv = (-tan_u * math.sin(roll) + tan_v * math.cos(roll)).normalized()
                 hs = card_size * rng.uniform(0.64, 0.84)
                 ab.add_quad(
-                    pos - cu * hs - cv * hs,
-                    pos + cu * hs - cv * hs,
-                    pos + cu * hs + cv * hs,
-                    pos - cu * hs + cv * hs,
-                    [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-                    leaf_mat_idx,
+                    pos - cu * hs - cv * hs, pos + cu * hs - cv * hs,
+                    pos + cu * hs + cv * hs, pos - cu * hs + cv * hs,
+                    [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
                 )
         # Crown cards on each lobe
-        for _ in range(2):
+        for _ in range(1):
             ang = rng.uniform(0.0, math.tau)
             pos = lc + Vector((rng.uniform(-0.24, 0.24) * lrx, rng.uniform(-0.24, 0.24) * lry, lrz * rng.uniform(0.74, 1.02)))
             cu = Vector((math.cos(ang), math.sin(ang), rng.uniform(-0.32, 0.32))).normalized()
             cv = Vector((-math.sin(ang), math.cos(ang), rng.uniform(-0.32, 0.32))).normalized()
             hs = card_size * rng.uniform(0.66, 0.82)
             ab.add_quad(
-                pos - cu * hs - cv * hs,
-                pos + cu * hs - cv * hs,
-                pos + cu * hs + cv * hs,
-                pos - cu * hs + cv * hs,
-                [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-                leaf_mat_idx,
+                pos - cu * hs - cv * hs, pos + cu * hs - cv * hs,
+                pos + cu * hs + cv * hs, pos - cu * hs + cv * hs,
+                [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
             )
 
 
 def add_trailing_balcony_foliage_z6(
-    ab, orig, u_dir, n_out, bx0, bx1, z_top, depth, core_mat_idx, leaf_mat_idx,
+    ab, orig, u_dir, n_out, bx0, bx1, z_top, depth, leaf_mat_idx,
     seed=1, card_size=0.34, drop=0.58,
 ):
     """
     Dense lush dark-green overflowing trailing balcony foliage & flower boxes hanging over a
-    raw exposed-concrete (Sichtbeton) balcony parapet.
+    raw exposed-concrete (Sichtbeton) balcony parapet using pure alphaMode='MASK' leaf cards.
     """
     rng = random.Random(seed * 97 + 31)
     u = Vector((u_dir.x, u_dir.y, 0.0)).normalized()
     n = Vector((n_out.x, n_out.y, 0.0)).normalized()
     Z = Vector((0.0, 0.0, 1.0))
     span = max(0.5, bx1 - bx0)
-    # Soil/green core blanket along top inner parapet (keeps interior dense)
-    ab.add_obox(orig, u, n, bx0 + 0.10, bx1 - 0.10, depth - 0.11, depth + 0.06, z_top - 0.04, z_top + 0.16, core_mat_idx, uv=1.0)
+    # Internal overlapping alpha-MASK leaf cards along top planter strip (zero opaque box!)
+    n_int_top = max(3, int(math.ceil(span / max(0.26, card_size * 0.72))))
+    for k in range(n_int_top):
+        xs = (bx0 + 0.08) + (span - 0.16) * ((k + 0.5) / float(n_int_top))
+        pos_i = orig + u * xs + n * (depth + rng.uniform(-0.06, 0.04)) + Z * (z_top + rng.uniform(0.00, 0.18))
+        cu_i = (u * rng.uniform(-0.4, 0.4) + n * rng.uniform(-0.4, 0.4) + Z * 0.15).normalized()
+        cv_i = (Z * 0.9 + n * rng.uniform(-0.25, 0.25)).normalized()
+        hs_i = card_size * rng.uniform(0.56, 0.78)
+        ab.add_quad(
+            pos_i - cu_i * hs_i - cv_i * hs_i, pos_i + cu_i * hs_i - cv_i * hs_i,
+            pos_i + cu_i * hs_i + cv_i * hs_i, pos_i - cu_i * hs_i + cv_i * hs_i,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
+        )
     # Overlapping dark foliage cards along top + cascading down front & ends
     n_top = max(4, int(round(span / (card_size * 0.66))))
     for k in range(n_top * 2):

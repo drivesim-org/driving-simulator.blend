@@ -38,6 +38,7 @@ AUDIT_JSON = os.path.join(BASE_DIR, "z7_audit_report.json")
 ASPH_GRID_NPY = os.path.join(BASE_DIR, "z7_asph_grid.npy")
 ASPH_META_JSON = os.path.join(BASE_DIR, "z7_asph_meta.json")
 COLL_JSON = os.path.join(rc.COLLISION_DIR, "z7_collisions.json")
+GROUND_MASKS_JSON = os.path.join(BASE_DIR, "z7_ground_masks.json")
 
 SACRED_THA57_IDS = {
     "theodor_heuss_allee_5_7",
@@ -297,7 +298,7 @@ def build_z7_entries(data, summary, non_z7_masks, grid, meta):
     # Streetscape GLB: 0 building masks, 0 clearTrees over THA 5-7!
     gs = by_id["bz_z7_tha_streetscape"]
     sax, saz = float(gs["anchor_x"]), float(gs["anchor_z"])
-    entries.append({
+    ent_sc = {
         "id": "bz_z7_tha_streetscape",
         "glb": gs["glb"],
         "x": round(sax, 2),
@@ -313,7 +314,23 @@ def build_z7_entries(data, summary, non_z7_masks, grid, meta):
             {"minX": 640.0, "maxX": 715.0, "minZ": 185.0, "maxZ": 200.0},
             {"minX": 965.0, "maxX": 1025.0, "minZ": 166.0, "maxZ": 178.0},
         ],
-    })
+    }
+    if os.path.exists(GROUND_MASKS_JSON):
+        with open(GROUND_MASKS_JSON, "r", encoding="utf-8") as _fgm:
+            _gm = json.load(_fgm)
+        gboxes = []
+        for _side_k in ("east", "west"):
+            for _bx in _gm.get(_side_k, []):
+                gb = {"minX": round(float(_bx[0]), 2), "maxX": round(float(_bx[1]), 2),
+                      "minZ": round(float(_bx[2]), 2), "maxZ": round(float(_bx[3]), 2)}
+                if gb["minZ"] < 120.8:
+                    raise RuntimeError(f"groundMask minZ < 120.8: {gb}")
+                ov_s, _, _ = _rects_overlap(gb, SACRED_KEEPOUT_BOX, eps=1e-3)
+                if ov_s:
+                    raise RuntimeError(f"groundMask overlaps sacred THA 5-7 keep-out: {gb}")
+                gboxes.append(gb)
+        ent_sc["groundMask"] = gboxes
+    entries.append(ent_sc)
 
     # Botanical LOD1 z7_tree_* entries (verified off live asphalt & outside sacred keep-out!)
     x0, z0, res = float(meta["x0"]), float(meta["z0"]), float(meta["res"])
@@ -363,7 +380,7 @@ def build_z7_entries(data, summary, non_z7_masks, grid, meta):
     return entries
 
 
-def update_landmarks_atomic(data, summary, grid, meta):
+def update_landmarks_atomic(data, summary, grid, meta, orig_sign_masks=None):
     use_inner_lock = ("--under-flock" not in sys.argv)
     lf = open(rc.LANDMARKS_LOCK, "w") if use_inner_lock else None
     if lf is not None:
@@ -375,6 +392,17 @@ def update_landmarks_atomic(data, summary, grid, meta):
 
             orig_buildings = lm_data.get("buildings", [])
             orig_count = len(orig_buildings)
+            # Preserve C++ engine signMasks on all Z7 entries whenever present in current landmarks.json
+            keep_sign_masks = {}
+            for b0 in orig_buildings:
+                if _is_owned_z7_id(b0.get("id", "")):
+                    for _k in ("signMasks", "signMask", "stopMasks", "stopMask"):
+                        if _k in b0 and b0[_k]:
+                            keep_sign_masks.setdefault(b0["id"], {})[_k] = b0[_k]
+            if orig_sign_masks:
+                for bid0, _sv in orig_sign_masks.items():
+                    for _k, _vv in _sv.items():
+                        keep_sign_masks.setdefault(bid0, {})[_k] = _vv
 
             # Retain EVERY non-Z7 entry 100% untouched!
             retained = [b for b in orig_buildings if not _is_owned_z7_id(b.get("id", ""))]
@@ -388,6 +416,10 @@ def update_landmarks_atomic(data, summary, grid, meta):
                 non_z7_masks.extend(_get_building_masks_only(b))
 
             z7_entries = build_z7_entries(data, summary, non_z7_masks, grid, meta)
+            for ent0 in z7_entries:
+                if ent0["id"] in keep_sign_masks:
+                    for _k, _vv in keep_sign_masks[ent0["id"]].items():
+                        ent0[_k] = _vv
             final_buildings = retained + z7_entries
 
             # Audit mask overlaps across the entire landmarks.json!
@@ -395,6 +427,23 @@ def update_landmarks_atomic(data, summary, grid, meta):
             global_overlaps = []
             z7_min_wz = 9999.0
             entry_masks = [(b["id"], _get_building_masks_only(b)) for b in final_buildings]
+            # Audit groundMask boxes: minZ >= 120.8, zero overlap with sacred THA 5-7
+            z7_ground_mask_count = 0
+            z7_ground_min_z = 9999.0
+            for b in final_buildings:
+                if not _is_owned_z7_id(b.get("id", "")):
+                    continue
+                gm_list = b.get("groundMask", [])
+                if isinstance(gm_list, dict):
+                    gm_list = [gm_list]
+                for gm0 in gm_list:
+                    z7_ground_mask_count += 1
+                    z7_ground_min_z = min(z7_ground_min_z, float(gm0["minZ"]))
+                    ov_g, _, _ = _rects_overlap(gm0, SACRED_KEEPOUT_BOX, eps=1e-3)
+                    if ov_g:
+                        raise RuntimeError(f"Z7 groundMask on {b['id']} overlaps sacred THA 5-7 keep-out: {gm0}")
+            if z7_ground_mask_count and z7_ground_min_z < 120.8:
+                raise RuntimeError(f"Z7 groundMask minZ < 120.8: {z7_ground_min_z}")
             for bid, ms in entry_masks:
                 if _is_owned_z7_id(bid):
                     for m in ms:
@@ -445,6 +494,8 @@ def update_landmarks_atomic(data, summary, grid, meta):
                 "added_z7_glbs": [e["id"] for e in z7_entries if e["id"].startswith("bz_z7_")],
                 "added_z7_trees_count": sum(1 for e in z7_entries if e["id"].startswith("z7_tree_")),
                 "z7_min_mask_wz": round(z7_min_wz, 2),
+                "z7_ground_mask_count": z7_ground_mask_count,
+                "z7_ground_mask_min_z": round(z7_ground_min_z, 2) if z7_ground_mask_count else None,
                 "z7_mask_overlaps": len(z7_overlaps),
                 "global_mask_overlaps": len(global_overlaps),
             }

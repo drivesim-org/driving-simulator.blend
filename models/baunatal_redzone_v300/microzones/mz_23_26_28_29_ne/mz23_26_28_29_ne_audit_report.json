@@ -4,7 +4,7 @@
   "id": "bz_mz23_26_28_29_ne_res",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_23_26_28_29_ne/exports/bz_mz23_26_28_29_ne_res.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz23_26_28_29_ne_res.glb",
-  "size_mib": 2.1687,
+  "size_mib": 2.4441,
   "within_2_50_mib": true,
   "actual_bbox": [
     958.0,
@@ -25,7 +25,7 @@
     "has_spandrel": true,
     "has_garage": true,
     "alpha_mask_mats": 2,
-    "normal_mats": 15,
+    "normal_mats": 14,
     "baked_trees": 0,
     "bad_emissive": 0
   },
@@ -65,12 +65,24 @@
       "max_gap_vs_fsb_kerb_m": 0.0335,
       "min_curb_h_above_road_m": 0.1345,
       "max_curb_h_above_road_m": 0.1626
+    },
+    {
+      "name": "K29_nordhoff_north_curb",
+      "n_pts": 148,
+      "length_m": 38.92,
+      "max_curv_fine": 0.00895,
+      "max_curv_1m": 0.00755,
+      "max_step_1m": 0.0265,
+      "min_gap_vs_fsb_kerb_m": 0.03,
+      "max_gap_vs_fsb_kerb_m": 0.035,
+      "min_curb_h_above_road_m": 0.1333,
+      "max_curb_h_above_road_m": 0.1611
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.1687,
+    "size_mib": 2.4441,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -80,7 +92,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00497,
+    "wavy_curb_max_curv": 0.00895,
     "max_parking_above_fsb_m": 0.0,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": null,

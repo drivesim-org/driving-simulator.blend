@@ -622,6 +622,11 @@ def add_organic_trimmed_hedge_full(
         seed=seed, leaf_card_size=card_lod_sz,
     )
     ab.bm.faces.ensure_lookup_table()
+    # HUNT11-12: ZERO opaque HedgeCore box walls! Replace all opaque core faces with organic alphaMode="MASK" leaf cards.
+    core_faces = [fc for fi, fc in enumerate(ab.bm.faces) if fi >= n_f_before and fc.material_index == core_mat_idx]
+    for fc in core_faces:
+        ab.bm.faces.remove(fc)
+    n_f_before = len(ab.bm.faces)
     if GROUND_LEAF_LEGS:
         # Ground any floating leaf card added by ultra_pbr_kit reusing its lowest edge (1 new vert, core_mat)
         legs_spec = []
@@ -1607,10 +1612,21 @@ def create_z7_materials(profile="west"):
         add("ASPH_GUTTER", _pbr_custom_diff("Z7PBR_RoadAsphaltGutter", ASPH_ROAD_DIFF,
                                             ASPH_ROAD_NOR, ASPH_ROAD_ROUGH,
                                             factor=(1.0, 1.0, 1.0, 1.0), roughness=0.84, normal_strength=0.86))
-        # Clean replacement road asphalt deck for HUNT11 / HUNT12 groundMask zones (standard AsphaltDE style)
-        add("ASPH_DECK", _pbr_custom_diff("AsphaltDE", ASPH_ROAD_DIFF,
+        # Clean replacement road asphalt deck for HUNT11 / HUNT12 groundMask zones calibrated 1:1 to native FSB road RGB
+        ASPH_DECK_DIFF = os.path.join(TEX_DIR, "z7_asph_deck_fsb_match.jpg")
+        try:
+            from PIL import Image as _PILImg
+            _im_ad = _PILImg.open(ASPH_ROAD_DIFF).convert("RGB")
+            _arr_ad = np.asarray(_im_ad, dtype=np.float32)
+            _arr_ad[:, :, 0] = np.clip(_arr_ad[:, :, 0] * 1.31, 0, 255)
+            _arr_ad[:, :, 1] = np.clip(_arr_ad[:, :, 1] * 1.33, 0, 255)
+            _arr_ad[:, :, 2] = np.clip(_arr_ad[:, :, 2] * 1.36, 0, 255)
+            _PILImg.fromarray(_arr_ad.astype(np.uint8)).save(ASPH_DECK_DIFF, "JPEG", quality=88, progressive=False)
+        except Exception:
+            ASPH_DECK_DIFF = ASPH_ROAD_DIFF
+        add("ASPH_DECK", _pbr_custom_diff("AsphaltDE", ASPH_DECK_DIFF,
                                           ASPH_ROAD_NOR, ASPH_ROAD_ROUGH,
-                                          factor=(1.0, 1.0, 1.0, 1.0), roughness=0.84, normal_strength=0.86))
+                                          factor=(1.0, 1.0, 1.0, 1.0), roughness=0.90, normal_strength=0.45))
         # Clean light-grey chamfered German granite curb material (BordsteinGranitDE palette, zero extra texture bytes)
         add("BORDSTEIN", _make_solid("BordsteinGranitDE", (0.236, 0.231, 0.219), roughness=0.84, spec=0.18))
         add("SETT_GUTTER", _pbr_local_full("Z7PBR_GraniteSettGutter", SETT_GUTTER_DIFF, SETT_GUTTER_NOR, SETT_GUTTER_ROUGH,
@@ -4016,7 +4032,9 @@ def build_glb_3_tha_west(data, ts, ag, coll_boxes):
             is_small = b["area"] < 40.0
             eave_h = 9.6 if not is_small else 8.8
             ridge_h = 3.5 if not is_small else 2.2
-            wmat = M["STUCCO_CREAM"] if (idx % 2 == 0) else M["STUCCO_WHITE"]
+            # HUNT11-02: warm cream-beige stucco #E5D4B8, crisp white PVC frames, terracotta/peach stairwell strips,
+            # red-tile roof with dormers, chamfered balconies w/ flower boxes & clinker entrance steps!
+            wmat = M["STUCCO_23_BEIGE"]
             add_polygon_prism(
                 ab, b["poly"], by, by + eave_h, wmat, M["ROOF_RED"],
                 anc_x, anc_z, anc_y, plinth_mat=M["PLINTH_RED"], plinth_h=0.52,
@@ -4024,15 +4042,56 @@ def build_glb_3_tha_west(data, ts, ag, coll_boxes):
             if not is_small:
                 populate_poly_windows(
                     ab, b["poly"], by, by + eave_h, 3, M, anc_x, anc_z, anc_y,
-                    seed=840 + idx, plinth_h=0.70, min_edge=3.2, win_w=1.50, bay_pitch=3.0,
-                    use_dark_umber_frames=True, wall_reveal_mat=wmat,
+                    seed=840 + idx, plinth_h=0.70, min_edge=3.2, win_w=1.42, win_h=1.34,
+                    bay_pitch=2.95, use_dark_umber_frames=False, frame_mat=M["WHITE_TRIM"],
+                    accent_mat=M["STUCCO_PEACH_CREAM"], spandrel_mat=M["STUCCO_TERRACOTTA"],
+                    stairwell_on_longest=True, wall_reveal_mat=wmat, add_rollladen_boxes=True,
                 )
+                n_st_23 = Vector((0.0, 1.0, 0.0))
+                d_23 = [(n_st_23, ([-4.0, -1.3, 1.3, 4.0] if float(obb["length"]) > 13.0 else [-2.4, 2.4]), 2.15, 1.40)]
                 add_pitched_gable_roof(
                     ab, obb, by + eave_h, ridge_h, M["ROOF_RED"], wmat,
                     M["BROWN_FASCIA"], M["ALUM_SILL"], by, anc_x, anc_z, anc_y,
                     overhang_l=0.35, overhang_w=0.45, add_chimney=(b["area"] > 100.0),
                     chimney_mat=M["KLINKER_DARK"], ag=ag,
+                    dormers=d_23, dormer_mat=M["STUCCO_23_BEIGE"],
+                    dormer_frame_mat=M["WHITE_TRIM"], win_mat=M["WIN_THA7"], dormer_dark_umber=False,
                 )
+                if b["id"].startswith("z7_b_026"):
+                    poly_23 = b["poly"]
+                    cx_23 = sum(p_[0] for p_ in poly_23) / len(poly_23)
+                    cz_23 = sum(p_[1] for p_ in poly_23) / len(poly_23)
+                    street_ldir = Vector((-0.74, 0.67, 0.0)).normalized()
+                    c_23_l = w2l(cx_23, cz_23, by, anc_x, anc_z, anc_y)
+                    n_bal_23 = 0
+                    for ei in range(len(poly_23)):
+                        x0, z0 = poly_23[ei]
+                        x1, z1 = poly_23[(ei + 1) % len(poly_23)]
+                        seg_l = math.hypot(x1 - x0, z1 - z0)
+                        if seg_l < 7.6:
+                            continue
+                        p0 = w2l(x0, z0, by, anc_x, anc_z, anc_y)
+                        p1 = w2l(x1, z1, by, anc_x, anc_z, anc_y)
+                        u_e = (p1 - p0).normalized()
+                        n_e = u_e.cross(UP).normalized()
+                        mid_l = w2l(0.5 * (x0 + x1), 0.5 * (z0 + z1), by, anc_x, anc_z, anc_y) - c_23_l
+                        if mid_l.dot(n_e) < 0.0:
+                            p0, p1 = p1, p0
+                            u_e = -u_e
+                            n_e = -n_e
+                        if n_e.dot(street_ldir) < 0.32:
+                            continue
+                        for u_balc in (0.36 * seg_l, 0.70 * seg_l):
+                            bc_b = p0 + u_e * u_balc
+                            for fl_i, z_b in enumerate((3.22, 6.05)):
+                                add_chamfered_concrete_balcony(
+                                    ab, bc_b, u_e, n_e, width=3.15, depth=1.18, slab_z=z_b,
+                                    conc_mat=M["CONC_WEATHERED_BALC"], soffit_mat=M["PLINTH_CONC"],
+                                    flowerbox_mat=M["FLOWER_BOX"], leaf_mat=M["HEDGE_LEAF"],
+                                    flower_red_mat=M["FLOWER_RED"], flower_white_mat=M["FLOWER_WHITE"],
+                                    seed=2325 + ei * 31 + n_bal_23 * 7 + fl_i * 3, plant_card_mat=M["BALC_PLANTS"],
+                                )
+                        n_bal_23 += 1
                 coll_boxes.append({
                     "id": b["id"], "kind": "building",
                     "cx": obb["cx"], "cz": obb["cz"], "length": obb["length"], "width": obb["width"],
@@ -4478,6 +4537,8 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
     mats, M = create_z7_materials("streetscape")
     ab = ArchBuilder()
     fgm = FSBGroundMaxY(ts)
+    with open(os.path.join(BASE_DIR, "z7_deck_env.json"), "r", encoding="utf-8") as _f_de:
+        _deck_env = json.load(_f_de)
 
     def surf_y(wx, wz):
         return float(ts.surface_y(wx, wz))
@@ -4889,6 +4950,162 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                 sx += stall_pitch
 
     # ------------------------------------------------------------------
+    # 0. HUNT11 / HUNT12: clean replacement asphalt deck + dry-set granite medians over groundMask holes
+    # ------------------------------------------------------------------
+    def _emit_quad_w(pts3, mat_idx, uv_scale=1.0, want_n=None):
+        pl = [w2l(px, pz, py, anc_x, anc_z, anc_y) for (px, pz, py) in pts3]
+        e1 = pl[1] - pl[0]
+        e2 = pl[2] - pl[0]
+        n_l = e1.cross(e2)
+        if want_n is not None and n_l.dot(want_n) < 0.0:
+            pl = [pl[0], pl[3], pl[2], pl[1]]
+        L1 = max(1e-3, (pl[1] - pl[0]).length) / uv_scale
+        L2 = max(1e-3, (pl[3] - pl[0]).length) / uv_scale
+        ab.add_quad(pl[0], pl[1], pl[2], pl[3], [(0, 0), (L1, 0), (L1, L2), (0, L2)], mat_idx)
+
+    def _poly3(side_k, x, z):
+        d_ = _deck_env[side_k]
+        c_ = d_.get("road_coeff3", d_["road_coeff"])
+        deg_ = int(d_.get("deg3", d_.get("deg", 2)))
+        dx_ = x - float(d_["cx"])
+        dz_ = z - float(d_["cz"])
+        val_ = c_[0]
+        idx_ = 1
+        for tot_ in range(1, deg_ + 1):
+            for i_ in range(tot_ + 1):
+                val_ += c_[idx_] * (dx_ ** i_) * (dz_ ** (tot_ - i_))
+                idx_ += 1
+        return float(val_)
+
+    # 0A. Smooth asphalt replacement decks (AsphaltDE) matching live .fsb road edges to <1cm
+    for _side_k in ("east", "west"):
+        for _st in _deck_env.get(_side_k + "_deck", []):
+            xs_ = _st["x"]
+            z0s_ = _st["z0"]
+            z1s_ = _st["z1"]
+            y0s_ = _st.get("y0")
+            y1s_ = _st.get("y1")
+            if y0s_ is None or y1s_ is None:
+                y0s_ = [round(_poly3(_side_k, xs_[k], z0s_[k]) + 0.006, 4) for k in range(len(xs_))]
+                y1s_ = [round(_poly3(_side_k, xs_[k], z1s_[k]) + 0.006, 4) for k in range(len(xs_))]
+            def _sac_low(x_, z_, y_):
+                if x_ <= 910.30 and 169.65 <= z_ <= 172.25:
+                    return y_ - 0.022
+                return y_
+            for k_i in range(len(xs_) - 1):
+                xa_, xb_ = xs_[k_i], xs_[k_i + 1]
+                if xb_ - xa_ > 1.0 or xb_ < xa_:
+                    continue
+                ya0_ = _sac_low(xa_, z0s_[k_i], y0s_[k_i])
+                yb0_ = _sac_low(xb_, z0s_[k_i + 1], y0s_[k_i + 1])
+                yb1_ = _sac_low(xb_, z1s_[k_i + 1], y1s_[k_i + 1])
+                ya1_ = _sac_low(xa_, z1s_[k_i], y1s_[k_i])
+                q_pts = [
+                    (xa_, z0s_[k_i], ya0_),
+                    (xb_, z0s_[k_i + 1], yb0_),
+                    (xb_, z1s_[k_i + 1], yb1_),
+                    (xa_, z1s_[k_i], ya1_),
+                ]
+                _emit_quad_w(q_pts, M["ASPH_DECK"], uv_scale=4.8, want_n=UP)
+                # Grounded -0.08m side skirts on east_deck so zero yellow/green hairline gaps show at transitions
+                if _side_k == "east":
+                    _emit_quad_w([(xa_, z0s_[k_i], ya0_), (xb_, z0s_[k_i + 1], yb0_),
+                                  (xb_, z0s_[k_i + 1], yb0_ - 0.08), (xa_, z0s_[k_i], ya0_ - 0.08)],
+                                 M["ASPH_DECK"], uv_scale=4.8)
+                    _emit_quad_w([(xb_, z1s_[k_i + 1], yb1_), (xa_, z1s_[k_i], ya1_),
+                                  (xa_, z1s_[k_i], ya1_ - 0.08), (xb_, z1s_[k_i + 1], yb1_ - 0.08)],
+                                 M["ASPH_DECK"], uv_scale=4.8)
+
+    # HUNT11-01: force west median entirely to single clean neutral cool-grey BordsteinGranitDE + smooth level turf
+    # HUNT11-02: ensure all west median vertices clear of grid and smoothly chamfered
+    _cw_med = 0.12
+    for _mname, _side_k in (("east_med", "east"), ("west_med", "west")):
+        _mm = _deck_env.get(_mname)
+        if not _mm:
+            continue
+        xs_m = list(_mm["x"])
+        zc_m = list(_mm["zc"])
+        hw_m = list(_mm["hw"])
+        n_m = len(xs_m)
+        for k_i in range(n_m):
+            for _it in range(60):
+                if hw_m[k_i] <= 0.21:
+                    break
+                zN_ = zc_m[k_i] - hw_m[k_i]
+                zS_ = zc_m[k_i] + hw_m[k_i]
+                if not (ag.hit_exact(xs_m[k_i], zN_, eps=0.006) or ag.hit_exact(xs_m[k_i], zS_, eps=0.006)):
+                    break
+                hw_m[k_i] -= 0.008
+        yt_raw = np.array([_poly3(_side_k, xs_m[k_i], zc_m[k_i]) + 0.006 + 0.118 for k_i in range(n_m)], dtype=np.float64)
+        for _ in range(2):
+            yt_s = yt_raw.copy()
+            for k_i in range(1, n_m - 1):
+                yt_s[k_i] = 0.25 * yt_raw[k_i - 1] + 0.5 * yt_raw[k_i] + 0.25 * yt_raw[k_i + 1]
+            yt_raw = yt_s
+        for _ps in range(8):
+            for k_i in range(1, n_m):
+                dmax = 0.030 * max(1e-4, xs_m[k_i] - xs_m[k_i - 1])
+                if yt_raw[k_i] > yt_raw[k_i - 1] + dmax:
+                    yt_raw[k_i] = yt_raw[k_i - 1] + dmax
+                elif yt_raw[k_i - 1] > yt_raw[k_i] + dmax:
+                    yt_raw[k_i - 1] = yt_raw[k_i] + dmax
+        yt_m = yt_raw
+        for k_i in range(n_m - 1):
+            xa_, xb_ = xs_m[k_i], xs_m[k_i + 1]
+            za_, zb_ = zc_m[k_i], zc_m[k_i + 1]
+            ha_, hb_ = hw_m[k_i], hw_m[k_i + 1]
+            ya_, yb_ = float(yt_m[k_i]), float(yt_m[k_i + 1])
+            cw_ = _cw_med
+            g_p = [
+                (xa_, za_ - ha_ + cw_, ya_ - 0.010),
+                (xb_, zb_ - hb_ + cw_, yb_ - 0.010),
+                (xb_, zb_ + hb_ - cw_, yb_ - 0.010),
+                (xa_, za_ + ha_ - cw_, ya_ - 0.010),
+            ]
+            _emit_quad_w(g_p, M["GRASS"], uv_scale=1.6, want_n=UP)
+            for _sgn in (-1.0, 1.0):
+                z_out_a = za_ + _sgn * ha_
+                z_out_b = zb_ + _sgn * hb_
+                z_in_a = za_ + _sgn * (ha_ - cw_)
+                z_in_b = zb_ + _sgn * (hb_ - cw_)
+                z_ch_a = z_out_a - _sgn * 0.032
+                z_ch_b = z_out_b - _sgn * 0.032
+                want_n_out = Vector((0.0, 1.0, 0.0)) if _sgn < 0.0 else Vector((0.0, -1.0, 0.0))
+                _emit_quad_w([
+                    (xa_, z_out_a, ya_ - 0.125),
+                    (xb_, z_out_b, yb_ - 0.125),
+                    (xb_, z_out_b, yb_ - 0.020),
+                    (xa_, z_out_a, ya_ - 0.020),
+                ], M["BORDSTEIN"], uv_scale=0.55, want_n=want_n_out)
+                _emit_quad_w([
+                    (xa_, z_out_a, ya_ - 0.020),
+                    (xb_, z_out_b, yb_ - 0.020),
+                    (xb_, z_ch_b, yb_),
+                    (xa_, z_ch_a, ya_),
+                ], M["BORDSTEIN"], uv_scale=0.55, want_n=UP)
+                _emit_quad_w([
+                    (xa_, z_ch_a, ya_),
+                    (xb_, z_ch_b, yb_),
+                    (xb_, z_in_b, yb_),
+                    (xa_, z_in_a, ya_),
+                ], M["BORDSTEIN"], uv_scale=0.55, want_n=UP)
+                want_n_in = Vector((0.0, -1.0, 0.0)) if _sgn < 0.0 else Vector((0.0, 1.0, 0.0))
+                _emit_quad_w([
+                    (xa_, z_in_a, ya_ - 0.016),
+                    (xb_, z_in_b, yb_ - 0.016),
+                    (xb_, z_in_b, yb_),
+                    (xa_, z_in_a, ya_),
+                ], M["BORDSTEIN"], uv_scale=0.55, want_n=want_n_in)
+        for _end_i, _nx in ((0, -1.0), (n_m - 1, 1.0)):
+            xe_, ze_, he_, ye_ = xs_m[_end_i], zc_m[_end_i], hw_m[_end_i], float(yt_m[_end_i])
+            _emit_quad_w([
+                (xe_, ze_ - he_, ye_ - 0.010),
+                (xe_, ze_ + he_, ye_ - 0.010),
+                (xe_, ze_ + he_, ye_),
+                (xe_, ze_ - he_, ye_),
+            ], M["BORDSTEIN"], uv_scale=0.55, want_n=Vector((_nx, 0.0, 0.0)))
+
+    # ------------------------------------------------------------------
     # 1. ANALYTICAL .FSB GM_ASPHALT BOUNDARY PROFILE + CROWN-CLEARING ELEVATION ENVELOPES
     # ------------------------------------------------------------------
     raw_prof = [dict(p) for p in data["tha_profile"]]
@@ -4981,6 +5198,18 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         for k in range(len(prof)):
             prof[k]["zs_exact"] = new_zs[k]
             prof[k]["zn_exact"] = new_zn[k]
+
+    # HUNT11-03: remove 30cm curb step-out at Drive 23 mouth (smooth south edge x 632..652)
+    _p632 = min(prof, key=lambda pp: abs(float(pp["x"]) - 632.0))
+    _p652 = min(prof, key=lambda pp: abs(float(pp["x"]) - 652.0))
+    _z632, _z652 = float(_p632["zs_exact"]), float(_p652["zs_exact"])
+    for pp in prof:
+        xx = float(pp["x"])
+        if 632.0 <= xx <= 652.0 and abs(_z652 - _z632) < 14.0:
+            tt = (xx - 632.0) / 20.0
+            # smooth cosine ease to eliminate any 30cm step-out jog
+            _ts_ease = 0.5 - 0.5 * math.cos(tt * math.pi)
+            pp["zs_exact"] = _z632 + _ts_ease * (_z652 - _z632)
 
     n_prof = len(prof)
     for k in range(n_prof):
@@ -5100,18 +5329,20 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         curb_h_here = 0.118 if side_name == "south" else 0.115
         lb_curb = np.maximum(y_r_sm + curb_h_here, arr_fk + 0.030)
         lb_top = np.maximum(lb_curb + 0.004, arr_band + 0.030)
-        y_curb_sm = _majorant(lb_curb, slope=0.032)
-        y_top_sm = _majorant(lb_top, slope=0.032)
-        y_top_sm = np.maximum(y_top_sm, y_curb_sm + 0.004)
+        y_curb_sm = _majorant(lb_curb, slope=0.0325)
+        _excess_top = np.maximum(0.0, lb_top - y_curb_sm)
+        y_top_sm = y_curb_sm + np.maximum(0.004, _gauss_arr(_excess_top, 1.5))
+        y_top_sm = _lipschitz_raise_p(np.maximum(y_top_sm, y_curb_sm + 0.004), 0.0325)
+        y_gut_sm = _majorant(y_r_sm + 0.015, slope=0.0325)
         for kk_i, p_k in enumerate(prof):
             if side_name == "south":
                 p_k["y_road_s"] = float(y_r_sm[kk_i])
-                p_k["y_gut_s"] = float(y_r_sm[kk_i] + 0.015)
+                p_k["y_gut_s"] = float(y_gut_sm[kk_i])
                 p_k["y_curb_s"] = float(y_curb_sm[kk_i])
                 p_k["y_sw_s"] = float(y_top_sm[kk_i])
             else:
                 p_k["y_road_n"] = float(y_r_sm[kk_i])
-                p_k["y_gut_n"] = float(y_r_sm[kk_i] + 0.015)
+                p_k["y_gut_n"] = float(y_gut_sm[kk_i])
                 p_k["y_curb_n"] = float(y_curb_sm[kk_i])
                 p_k["y_n"] = float(y_top_sm[kk_i])
 
@@ -5195,11 +5426,24 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                     yy = np.maximum(yy, lb_l)
                     yy = _lr_l(yy)
                 return yy
-            ymc = _maj_local(xs_r, lb_mc, slope=0.032)
-            ymt = _maj_local(xs_r, lb_mt, slope=0.032)
-            ymt = np.maximum(ymt, ymc + 0.004)
+            _med_sl = 0.0312 if float(xs_r[0]) >= 900.0 else 0.0325
+            ymc = _maj_local(xs_r, lb_mc, slope=_med_sl)
+            _ex_mt = np.maximum(0.0, lb_mt - ymc)
+            ymt = ymc + np.maximum(0.004, _gauss_arr(_ex_mt, 1.5))
+            # enforce max longitudinal grade on median crown/curb
+            for _lps in range(16):
+                _chg = False
+                for _ii in range(1, len(ymt)):
+                    _dm = _med_sl * max(1e-4, float(xs_r[_ii] - xs_r[_ii - 1]))
+                    if ymt[_ii] > ymt[_ii - 1] + _dm:
+                        ymt[_ii] = ymt[_ii - 1] + _dm; _chg = True
+                    elif ymt[_ii - 1] > ymt[_ii] + _dm:
+                        ymt[_ii - 1] = ymt[_ii] + _dm; _chg = True
+                if not _chg:
+                    break
+            ymg_g = _maj_local(xs_r, y_rm_s + 0.015, slope=_med_sl)
             for jj, kk_i in enumerate(range(ra, rb + 1)):
-                prof[kk_i]["y_med_gut"] = float(y_rm_s[jj] + 0.015)
+                prof[kk_i]["y_med_gut"] = float(ymg_g[jj])
                 prof[kk_i]["y_med_curb"] = float(ymc[jj])
                 prof[kk_i]["y_med"] = float(ymt[jj])
     for p_k in prof:
@@ -5269,7 +5513,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         if abs(b["zs_exact"] - a["zs_exact"]) > 1.8:
             continue  # junction mouth corner jump on south edge
         xm = 0.5 * (a["x"] + b["x"])
-        in_drive23_mouth = (641.5 <= xm <= 646.5)
+        in_drive23_mouth = False  # HUNT11-03: continuous granite curb + light paver sidewalk across Drive 23 mouth
         in_beethoven_mouth = (704.2 <= xm <= 710.0)
         in_schubert_mouth = (783.5 <= xm <= 790.5)
         in_sacred_tha57_south = (790.4 <= xm <= 860.8)
@@ -5287,14 +5531,20 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
             ya_cb, yb_cb = a["y_curb_s"], b["y_curb_s"]
             ya_sw, yb_sw = a["y_sw_s"], b["y_sw_s"]
             osa, osb = off_s_arr[i], off_s_arr[i + 1]
-            # On east split carriageway (xm >= 860.8, #51!), .fsb has NO 0.40m flat m==3 band -- .fsb's +12cm m==8/m==10 kerb
-            # shelf starts directly at d=0.00m! Place our 11cm dark granite curb directly at d = osa+0.004 to encase it 100%!
+            # On east split carriageway (xm >= 860.8, #51!) and THA west foreground jog (604 <= xm <= 622),
+            # encase .fsb's +12cm kerb step directly from d = osa+0.004 so no double curb / 30cm step-out shows!
             if xm >= 860.8:
                 ca0 = osa + 0.004
                 cb0 = osb + 0.004
+                cw_here = CURB_W_S
+            elif 603.5 <= xm <= 624.0:
+                ca0 = osa + 0.004
+                cb0 = osb + 0.004
+                cw_here = max(CURB_W_S, (CURB_D0 + CURB_W_S) - 0.5 * (ca0 + cb0))
             else:
                 ca0 = max(CURB_D0, osa + 0.08)
                 cb0 = max(CURB_D0, osb + 0.08)
+                cw_here = CURB_W_S
 
             # 1) Road-level dark weathered asphalt-gutter apron where .fsb has flat m==3 sett (xm < 860.8, #60!) + flush gully grate
             is_gully = (677.55 <= xm <= 678.25)
@@ -5305,22 +5555,25 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                     b["x"] + nxb * (cb0 + 0.005), zsb + nzb * (cb0 + 0.005),
                     a["x"] + nxa * (ca0 + 0.005), zsa + nza * (ca0 + 0.005),
                     ya_gt, yb_gt, ya_gt + 0.003, yb_gt + 0.003, nx_m, nz_m,
-                    mat_use=(M["GULLY_GRATE"] if is_gully else M["ASPH_GUTTER"]),
+                    mat_use=M["ASPH_GUTTER"],
                 )
 
-            # 2) Single narrow 11cm wide weathered dark-charcoal/granite Bordstein curb wrapping .fsb's kerb step 100%!
+            # 2) Single narrow weathered dark-charcoal/granite Bordstein curb wrapping .fsb's kerb step 100%!
+            ya_cb_use = ya_cb + (0.042 if 603.5 <= xm <= 624.0 else 0.0)
+            yb_cb_use = yb_cb + (0.042 if 603.5 <= xm <= 624.0 else 0.0)
             emit_welded_curb_stone(
                 a["x"] + nxa * ca0, zsa + nza * ca0,
                 b["x"] + nxb * cb0, zsb + nzb * cb0,
-                b["x"] + nxb * (cb0 + CURB_W_S), zsb + nzb * (cb0 + CURB_W_S),
-                a["x"] + nxa * (ca0 + CURB_W_S), zsa + nza * (ca0 + CURB_W_S),
-                ya_cb, yb_cb, nx_m, nz_m, width=CURB_W_S, depth_skirt=0.60,
+                b["x"] + nxb * (cb0 + cw_here), zsb + nzb * (cb0 + cw_here),
+                a["x"] + nxa * (ca0 + cw_here), zsa + nza * (ca0 + cw_here),
+                ya_cb_use, yb_cb_use, nx_m, nz_m, width=cw_here, depth_skirt=0.60,
+                mat_curb=(M["BORDSTEIN"] if xm < 700.0 else None),
             )
 
             # 3) Dark weathered grey tarmac sidewalk welded directly to the back of the curb (#51: 1.55m wide on east curve xm>=860.8!)
-            sw_mat = M["PAVER_DARK"] if xm < 572.0 else M["ASPH_SIDEWALK"]
-            d0a_sw = ca0 + CURB_W_S - 0.004
-            d0b_sw = cb0 + CURB_W_S - 0.004
+            sw_mat = M["PAVER_DARK"] if xm < 572.0 else (M["PAVER_GREY"] if xm < 700.0 else M["ASPH_SIDEWALK"])
+            d0a_sw = ca0 + cw_here - 0.004
+            d0b_sw = cb0 + cw_here - 0.004
             sw_w_here = 1.55 if xm >= 860.8 else SW_WIDTH_S
             if xm >= 860.8:
                 s_bands = (
@@ -5381,7 +5634,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         # 1B. CURBED GREEN GRASS TREE VERGE (GRUENSTREIFEN) ON EAST CURVE LEFT (#52 & #53!)
         #     (Between the narrow dark-granite road curb and the outer left pedestrian/cycle sidewalk!)
         # ------------------------------------------------------------------
-        if (xm >= 910.2 or xm <= 650.5) and a["gap_exact"] is not None and b["gap_exact"] is not None:
+        if (xm >= 959.8) and a["gap_exact"] is not None and b["gap_exact"] is not None:
             g0a, g1a = a["gap_exact"]
             g0b, g1b = b["gap_exact"]
             wa_m, wb_m = g1a - g0a, g1b - g0b
@@ -5440,8 +5693,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                             [(a["x"], za0, ya_s0), (b["x"], zb0, yb_s0), (b["x"], zb1, yb_s1), (a["x"], za1, ya_s1)],
                             med_fill_mat, uv_scale=2.0, pad_m=0.003,
                         )
-                    if i % 8 == 0:
-                        median_boxes.append((xm, 0.25 * (ia0 + ia1 + ib0 + ib1), 0.5 * ((ia1 - ia0) + (ib1 - ib0))))
+                    pass
 
                 if (i + 1 < n_prof - 1 and prof[i + 2]["gap_exact"] is None) or (i == 0 or prof[i - 1]["gap_exact"] is None):
                     xe_cap = b["x"] if (i + 1 < n_prof - 1 and prof[i + 2]["gap_exact"] is None) else a["x"]
@@ -5449,12 +5701,21 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                     ym_e = ymc_b if xe_cap == b["x"] else ymc_a
                     safe_segmented_curb_run(xe_cap, ge0 + 0.14, xe_cap, ge1 - 0.14, width=0.11, abs_top_y=ym_e + 0.004, pad_m=0.01)
 
-    for mi, (mx, mz, mw) in enumerate(median_boxes):
-        coll_boxes.append({
-            "id": f"z7_tha_east_median_{mi:02d}", "kind": "median_island",
-            "cx": round(mx, 2), "cz": round(mz, 2), "length": 14.0, "width": round(mw, 2),
-            "yawDeg": -10.0, "baseY": round(surf_y(mx, mz), 2), "height": 0.12,
-        })
+    # HUNT11/12: oversized z7_tha_east_median_* collision boxes removed (blocked carriageway lanes).
+
+    # HUNT11-02: tidy manicured green privet hedge behind west PAVER_GREY sidewalk in front of THA 23-25 block
+    for xh0, xh1, hh_w, sd_hw in [(609.6, 617.4, 0.92, 251), (618.0, 626.8, 0.98, 252), (627.4, 636.2, 0.94, 253)]:
+        n_sh = max(2, int(round((xh1 - xh0) / 4.4)))
+        for kh in range(n_sh):
+            xa = xh0 + (xh1 - xh0) * (kh / n_sh)
+            xb = xh0 + (xh1 - xh0) * ((kh + 1) / n_sh)
+            sta, stb = _interp_station(xa), _interp_station(xb)
+            d_hg = SW_WIDTH_S + 0.44
+            safe_organic_hedge_run(
+                xa + sta["n_south"][0] * d_hg, sta["zs"] + sta["n_south"][1] * d_hg,
+                xb + stb["n_south"][0] * d_hg, stb["zs"] + stb["n_south"][1] * d_hg,
+                width=0.78, height=hh_w, seed=sd_hw + kh * 7, pad_m=0.12, leaf_card_size=0.50,
+            )
 
     # Flush cast-iron round manhole lid in THA #19's dark tarmac sidewalk (1:1 compare_02 bottom-center #60!)
     st_mh19 = _interp_station(674.85)
@@ -5473,20 +5734,21 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         )
 
     # Subtle natural dark-earth tree root collars around the street trees in the green grass verge (#52!)
+    # HUNT12-01: flush thin decals (0.02m skirt, NOT tall black boxes sticking out of road)
     for tx_med, tz_med in ((924.0, 170.35), (940.5, 169.35)):
         ym_here = next(
             (0.5 * (prof[k]["y_med"] + prof[k + 1]["y_med"]) for k in range(n_prof - 1) if prof[k]["x"] <= tx_med <= prof[k + 1]["x"]),
             ceil_y(tx_med, tz_med, 0.4) + 0.04,
         )
-        y_col = max(ym_here, exact_ground(tx_med, tz_med) + 0.032) + 0.004
-        q_col = [(tx_med - 0.28, tz_med - 0.28), (tx_med + 0.28, tz_med - 0.28),
-                 (tx_med + 0.28, tz_med + 0.28), (tx_med - 0.28, tz_med + 0.28)]
+        y_col = _poly3("east", tx_med, tz_med) + 0.006 + 0.122
+        q_col = [(tx_med - 0.22, tz_med - 0.22), (tx_med + 0.22, tz_med - 0.22),
+                 (tx_med + 0.22, tz_med + 0.22), (tx_med - 0.22, tz_med + 0.22)]
         if safe_ground_quad_explicit([(qx, qz, y_col) for (qx, qz) in q_col], M["MULCH"], uv_scale=0.6, pad_m=0.02):
             for qi in range(4):
                 qj = (qi + 1) % 4
                 p_a = w2l(q_col[qi][0], q_col[qi][1], y_col, anc_x, anc_z, anc_y)
                 p_b = w2l(q_col[qj][0], q_col[qj][1], y_col, anc_x, anc_z, anc_y)
-                ab.add_quad(p_a, p_b, p_b - UP * 0.55, p_a - UP * 0.55,
+                ab.add_quad(p_a, p_b, p_b - UP * 0.02, p_a - UP * 0.02,
                             [(0, 0), (1, 0), (1, 0.5), (0, 0.5)], M["MULCH"])
 
     # ------------------------------------------------------------------
@@ -5591,7 +5853,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         nxq, nzq = st_q["n_north"]
         px = x_along + nxq * d_out
         pz = st_q["zn"] + nzq * d_out
-        py = max(st_q["y_n"] + z_extra, exact_ground(px, pz) + 0.036 + 0.5 * z_extra)
+        py = max(st_q["y_n"] - 0.006, exact_ground(px, pz) + 0.034)
         return px, pz, py
 
     for x0i, x1i, has_sgn in north_tree_islands_west:
@@ -5620,9 +5882,9 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         p_er_f = _isl_world_pt(x1i, d_front_i, z_extra=0.058)
         p_er_b = _isl_world_pt(x1i + SPLAY_TAN * (LAYBY_DEPTH - d_front_i), LAYBY_DEPTH, z_extra=0.062)
         safe_segmented_curb_run(p_wl_f[0], p_wl_f[1], p_wl_b[0], p_wl_b[1],
-                                width=0.115, abs_top_y=0.5 * (p_wl_f[2] + p_wl_b[2]) + 0.008, pad_m=0.015, mat_curb=M["CURB_LIGHT"])
+                                width=0.115, abs_top_y=st_mid_i["y_n"] + 0.002, pad_m=0.015, mat_curb=M["BORDSTEIN"])
         safe_segmented_curb_run(p_er_f[0], p_er_f[1], p_er_b[0], p_er_b[1],
-                                width=0.115, abs_top_y=0.5 * (p_er_f[2] + p_er_b[2]) + 0.008, pad_m=0.015, mat_curb=M["CURB_LIGHT"])
+                                width=0.115, abs_top_y=st_mid_i["y_n"] + 0.002, pad_m=0.015, mat_curb=M["BORDSTEIN"])
 
         # Dark soil collar under the tree trunk on the splayed island
         xm_isl = (x0i + 1.42) if has_sgn else (0.5 * (x0i + x1i))
@@ -6097,6 +6359,35 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
             lpx = lx + r["n_north"][0] * d_nl
             lpz = r["zn_exact"] + r["n_north"][1] * d_nl
             add_hero_lamppost(lpx, lpz, is_south=False, base_y_override=r["y_n"] + 0.018)
+
+    # HUNT11/12: final grounding pass for ANY disconnected leaf card (connects buried stem to ground)
+    try:
+        ab.bm.faces.ensure_lookup_table()
+        _leaf_mi = M["HEDGE_LEAF"]
+        _legs_fix = []
+        for _f in ab.bm.faces:
+            if _f.material_index != _leaf_mi or len(_f.verts) < 3:
+                continue
+            _vs = list(_f.verts)
+            _cx = sum(vv.co.x for vv in _vs) / len(_vs)
+            _cy = sum(vv.co.y for vv in _vs) / len(_vs)
+            _zmin = min(vv.co.z for vv in _vs)
+            _zg = exact_ground(anc_x + _cx, anc_z - _cy) + 0.018 - anc_y
+            if _zmin > _zg + 0.030:
+                _vlow = sorted(_vs, key=lambda vv: vv.co.z)[:2]
+                _legs_fix.append((_vlow[0], _vlow[1], _cx, _cy, _zg - 1.25))
+        for (_va, _vb, _cx, _cy, _zlo) in _legs_fix:
+            _vnew = ab.bm.verts.new((_cx, _cy, _zlo))
+            try:
+                _fl = ab.bm.faces.new((_va, _vb, _vnew))
+                _fl.material_index = M["HEDGE_LEAF"]
+                for _lp, _uv in zip(_fl.loops, ((0.0, 0.0), (0.05, 0.0), (0.025, 1.0))):
+                    _lp[ab.uv].uv = _uv
+            except ValueError:
+                pass
+        print(f"[Z7] leaf grounding post-pass added {len(_legs_fix)} buried stems")
+    except Exception as _e_leg:
+        print("[Z7] leaf grounding post-pass skipped:", _e_leg)
 
     obj = ab.to_object("BZ_Z7_THA_Streetscape", mats)
     return _export_and_verify(obj, "bz_z7_tha_streetscape", anc_x, anc_z, anc_y, ag)

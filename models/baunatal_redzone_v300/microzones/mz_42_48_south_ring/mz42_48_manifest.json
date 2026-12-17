@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3172,
+    "size_mib": 2.4946,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -21,7 +21,7 @@
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
     "wavy_curb_max_curv": 0.0,
-    "max_parking_above_fsb_m": 0.024,
+    "max_parking_above_fsb_m": 0.025,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 13.89,
     "mask_overlaps": 0,
@@ -258,7 +258,7 @@
       "width": 13.6,
       "yawDeg": 90.0,
       "baseY": 211.965,
-      "height": 15.95,
+      "height": 16.12,
       "aabb": [
         646.2,
         659.8,
@@ -294,7 +294,7 @@
       "width": 9.4,
       "yawDeg": 90.0,
       "baseY": 209.436,
-      "height": 12.2,
+      "height": 12.47,
       "aabb": [
         640.4,
         649.8,
@@ -330,7 +330,7 @@
       "width": 7.9,
       "yawDeg": 0.0,
       "baseY": 211.152,
-      "height": 11.81,
+      "height": 12.08,
       "aabb": [
         705.2,
         718.4,
@@ -366,7 +366,7 @@
       "width": 10.8,
       "yawDeg": 0.0,
       "baseY": 211.8,
-      "height": 12.62,
+      "height": 12.89,
       "aabb": [
         633.2,
         644.3,
@@ -402,7 +402,7 @@
       "width": 8.8,
       "yawDeg": 0.0,
       "baseY": 212.974,
-      "height": 9.13,
+      "height": 9.43,
       "aabb": [
         612.7,
         623.3,
@@ -438,7 +438,7 @@
       "width": 5.05,
       "yawDeg": -61.1,
       "baseY": 209.097,
-      "height": 11.06,
+      "height": 11.26,
       "aabb": [
         721.98,
         734.9,
@@ -474,7 +474,7 @@
       "width": 12.6,
       "yawDeg": 0.0,
       "baseY": 201.393,
-      "height": 12.95,
+      "height": 13.23,
       "aabb": [
         1030.2,
         1046.3,
@@ -510,7 +510,7 @@
       "width": 10.2,
       "yawDeg": 90.0,
       "baseY": 202.224,
-      "height": 9.346,
+      "height": 9.596,
       "aabb": [
         1016.2,
         1026.4,
@@ -546,7 +546,7 @@
       "width": 13.1,
       "yawDeg": 0.0,
       "baseY": 201.802,
-      "height": 12.79,
+      "height": 13.05,
       "aabb": [
         1004.2,
         1020.8,
@@ -582,7 +582,7 @@
       "width": 12.6,
       "yawDeg": 0.0,
       "baseY": 201.889,
-      "height": 12.98,
+      "height": 13.2,
       "aabb": [
         1004.7,
         1018.3,
@@ -812,11 +812,11 @@
       "id": "mz4248_tree_05_birch",
       "glb": "tree_birch_lod1.glb",
       "x": 553.5,
-      "z": 317.3,
+      "z": 318.3,
       "yOffset": -0.06,
       "groundAnchor": [
         553.5,
-        317.3
+        318.3
       ],
       "yawDeg": 200.0,
       "scale": 0.68,
@@ -825,12 +825,12 @@
     {
       "id": "mz4248_tree_06_linden",
       "glb": "tree_linden_lod1.glb",
-      "x": 558.6,
-      "z": 343.0,
+      "x": 560.6,
+      "z": 344.4,
       "yOffset": -0.06,
       "groundAnchor": [
-        558.6,
-        343.0
+        560.6,
+        344.4
       ],
       "yawDeg": 260.0,
       "scale": 0.72,
@@ -881,12 +881,12 @@
     {
       "id": "mz4248_tree_10_oak",
       "glb": "tree_oak_lod1.glb",
-      "x": 648.2,
-      "z": 237.2,
+      "x": 644.4,
+      "z": 237.4,
       "yOffset": -0.06,
       "groundAnchor": [
-        648.2,
-        237.2
+        644.4,
+        237.4
       ],
       "yawDeg": 50.0,
       "scale": 0.72,
@@ -965,12 +965,12 @@
     {
       "id": "mz4248_tree_16_birch",
       "glb": "tree_birch_lod1.glb",
-      "x": 1001.8,
-      "z": 259.8,
+      "x": 1000.5,
+      "z": 259.6,
       "yOffset": -0.06,
       "groundAnchor": [
-        1001.8,
-        259.8
+        1000.5,
+        259.6
       ],
       "yawDeg": 310.0,
       "scale": 0.7,
@@ -979,12 +979,12 @@
     {
       "id": "mz4248_tree_17_linden",
       "glb": "tree_linden_lod1.glb",
-      "x": 1002.2,
-      "z": 278.2,
+      "x": 1000.6,
+      "z": 278.7,
       "yOffset": -0.06,
       "groundAnchor": [
-        1002.2,
-        278.2
+        1000.6,
+        278.7
       ],
       "yawDeg": 80.0,
       "scale": 0.72,
@@ -993,8 +993,12 @@
   ],
   "lamp_positions": [
     [
-      544.2,
-      332.8
+      544.6,
+      335.0
+    ],
+    [
+      560.6,
+      339.6
     ],
     [
       646.8,
@@ -1021,21 +1025,25 @@
       352.2
     ],
     [
-      1028.6,
-      182.8
+      1028.2,
+      186.4
     ],
     [
       1002.2,
       242.6
     ],
     [
-      1002.6,
-      275.2
+      1000.4,
+      275.8
     ]
   ],
   "mz42_48_telemetry": {
     "kerb_profiles": [],
     "bldg_custom_details": [
+      {
+        "detail": "house_plaque",
+        "text": "1"
+      },
       {
         "building": "mz4248_wagner1",
         "detail": "entry_door",
@@ -1063,6 +1071,10 @@
         "u": 4.4
       },
       {
+        "detail": "house_plaque",
+        "text": "3"
+      },
+      {
         "building": "mz4248_wagner2",
         "detail": "entry_door",
         "face": "S",
@@ -1087,6 +1099,10 @@
         "detail": "dormer",
         "face": "E",
         "u": 5.0
+      },
+      {
+        "detail": "house_plaque",
+        "text": "5"
       },
       {
         "building": "mz4248_wagner4",
@@ -1116,6 +1132,17 @@
       },
       {
         "building": "mz4248_wagner6",
+        "detail": "stair_haustuer",
+        "face": "E",
+        "u": 4.6,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "7"
+      },
+      {
+        "building": "mz4248_wagner6",
         "detail": "entry_door",
         "face": "S",
         "u": 3.1
@@ -1135,6 +1162,10 @@
         ]
       },
       {
+        "detail": "house_plaque",
+        "text": "9"
+      },
+      {
         "building": "mz4248_wagner4r",
         "detail": "entry_door",
         "face": "E",
@@ -1145,6 +1176,10 @@
         "detail": "garage_door",
         "face": "S",
         "u": 2.1
+      },
+      {
+        "detail": "house_plaque",
+        "text": "11"
       },
       {
         "building": "mz4248_wagner6b_south",
@@ -1168,15 +1203,30 @@
       },
       {
         "building": "mz4248_beeth_north_apt",
+        "detail": "stair_haustuer",
+        "face": "S",
+        "u": 8.5,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "22"
+      },
+      {
+        "building": "mz4248_beeth_north_apt",
         "detail": "entry_door",
         "face": "S",
-        "u": 6.5
+        "u": 3.7
+      },
+      {
+        "detail": "house_plaque",
+        "text": "22"
       },
       {
         "building": "mz4248_beeth_north_apt",
         "detail": "entry_door",
         "face": "N",
-        "u": 6.5
+        "u": 3.7
       },
       {
         "building": "mz4248_beeth_north_apt",
@@ -1206,9 +1256,20 @@
       },
       {
         "building": "mz4248_mz43_north_duerer_apt",
+        "detail": "stair_haustuer",
+        "face": "S",
+        "u": 2.8,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "14"
+      },
+      {
+        "building": "mz4248_mz43_north_duerer_apt",
         "detail": "entry_door",
         "face": "S",
-        "u": 4.7
+        "u": 6.27
       },
       {
         "building": "mz4248_mz43_north_duerer_apt",
@@ -1229,6 +1290,17 @@
         "detail": "dormer",
         "face": "E",
         "u": 5.1
+      },
+      {
+        "building": "mz4248_mz43_duerer_house",
+        "detail": "stair_haustuer",
+        "face": "S",
+        "u": 4.2,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "16"
       },
       {
         "building": "mz4248_mz43_duerer_house",
@@ -1258,15 +1330,30 @@
       },
       {
         "building": "mz4248_mz43_kollwitz_corner",
+        "detail": "stair_haustuer",
+        "face": "E",
+        "u": 6.2,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "18"
+      },
+      {
+        "building": "mz4248_mz43_kollwitz_corner",
         "detail": "entry_door",
         "face": "S",
         "u": 3.6
       },
       {
+        "detail": "house_plaque",
+        "text": "18"
+      },
+      {
         "building": "mz4248_mz43_kollwitz_corner",
         "detail": "entry_door",
         "face": "E",
-        "u": 2.2
+        "u": 3.8
       },
       {
         "building": "mz4248_mz43_kollwitz_corner",
@@ -1287,6 +1374,10 @@
         "detail": "dormer",
         "face": "S",
         "u": 5.6
+      },
+      {
+        "detail": "house_plaque",
+        "text": "20"
       },
       {
         "building": "mz4248_mz43_kollwitz_south",
@@ -1316,6 +1407,27 @@
       },
       {
         "building": "mz4248_haydn20",
+        "detail": "stair_haustuer",
+        "face": "E",
+        "u": 4.2,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "20"
+      },
+      {
+        "building": "mz4248_haydn20",
+        "detail": "entry_door",
+        "face": "W",
+        "u": 10.14
+      },
+      {
+        "detail": "house_plaque",
+        "text": "20"
+      },
+      {
+        "building": "mz4248_haydn20",
         "detail": "entry_door",
         "face": "E",
         "u": 7.2
@@ -1342,9 +1454,24 @@
       },
       {
         "building": "mz4248_mozart_corner_house",
+        "detail": "stair_haustuer",
+        "face": "S",
+        "u": 4.6,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "2"
+      },
+      {
+        "building": "mz4248_mozart_corner_house",
         "detail": "entry_door",
         "face": "S",
         "u": 8.2
+      },
+      {
+        "detail": "house_plaque",
+        "text": "2"
       },
       {
         "building": "mz4248_mozart_corner_house",
@@ -1365,6 +1492,10 @@
           1038.0,
           173.5
         ]
+      },
+      {
+        "detail": "house_plaque",
+        "text": "4"
       },
       {
         "building": "mz4248_mz47_kirchbaunaer_north",
@@ -1388,9 +1519,24 @@
       },
       {
         "building": "mz4248_mozart7_west_block",
+        "detail": "stair_haustuer",
+        "face": "S",
+        "u": 8.5,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "7"
+      },
+      {
+        "building": "mz4248_mozart7_west_block",
         "detail": "entry_door",
         "face": "S",
         "u": 4.15
+      },
+      {
+        "detail": "house_plaque",
+        "text": "7"
       },
       {
         "building": "mz4248_mozart7_west_block",
@@ -1406,9 +1552,24 @@
       },
       {
         "building": "mz4248_mozart_south_house",
+        "detail": "stair_haustuer",
+        "face": "N",
+        "u": 4.2,
+        "number": null
+      },
+      {
+        "detail": "house_plaque",
+        "text": "7"
+      },
+      {
+        "building": "mz4248_mozart_south_house",
         "detail": "entry_door",
         "face": "S",
         "u": 6.7
+      },
+      {
+        "detail": "house_plaque",
+        "text": "7"
       },
       {
         "building": "mz4248_mozart_south_house",
@@ -1439,212 +1600,276 @@
     ],
     "parking_aprons": [
       {
-        "name": "A_Beeth_N_court",
+        "name": "A_Beeth_N",
         "rect": [
-          646.5,
-          659.5,
-          258.0,
-          262.5
+          648.6,
+          660.4,
+          235.86,
+          240.55
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "A_Duerer_S_court",
+        "name": "A_Beeth_S",
+        "rect": [
+          646.8,
+          659.3,
+          257.25,
+          262.0
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_NorthDuerer",
+        "rect": [
+          640.9,
+          650.2,
+          159.75,
+          162.3
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_Duerer_S",
         "rect": [
           705.8,
           717.8,
-          160.3,
+          159.75,
           163.2
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "A_KollwitzC_S_court",
+        "name": "A_KollwitzC",
         "rect": [
           634.0,
-          643.5,
-          181.8,
+          647.2,
+          181.4,
           184.2
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "A_KollwitzS_S_court",
+        "name": "A_KollwitzC_E",
+        "rect": [
+          644.4,
+          647.2,
+          173.8,
+          181.4
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_KollwitzS",
         "rect": [
           613.3,
           622.7,
-          191.5,
+          191.1,
           193.8
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "A_Mozart_S_court",
-        "rect": [
-          1004.8,
-          1018.2,
-          273.8,
-          277.8
-        ],
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "A_MozartCorner_S_court",
-        "rect": [
-          1030.5,
-          1045.5,
-          180.4,
-          183.8
-        ],
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "A_Haydn_E_court",
+        "name": "A_Haydn_E",
         "rect": [
           735.5,
           740.0,
           353.5,
           359.2
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "A_Wagner2_S_court",
+        "name": "A_MC_S_front",
         "rect": [
-          541.0,
-          544.5,
-          330.2,
-          332.8
+          1026.35,
+          1045.5,
+          179.85,
+          183.8
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_MC_S_west",
+        "rect": [
+          1017.3,
+          1026.35,
+          179.3,
+          183.8
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_MC_W_yard",
+        "rect": [
+          1026.45,
+          1030.15,
+          168.6,
+          179.7
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_M48_court",
+        "rect": [
+          1004.35,
+          1018.6,
+          257.35,
+          260.68
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_M48_W_walk",
+        "rect": [
+          1002.1,
+          1004.35,
+          257.35,
+          273.35
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_M48_S",
+        "rect": [
+          1002.0,
+          1018.1,
+          273.35,
+          277.8
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_M48_N_court",
+        "rect": [
+          1004.5,
+          1020.6,
+          241.4,
+          244.15
+        ],
+        "max_above_fsb_m": 0.025
+      },
+      {
+        "name": "A_M48_E_gar",
+        "rect": [
+          1018.4,
+          1021.2,
+          267.6,
+          270.6
+        ],
+        "max_above_fsb_m": 0.025
       },
       {
         "name": "W_Wagner_W_foot",
-        "max_above_fsb_m": 0.024
+        "max_above_fsb_m": 0.025
       },
       {
         "name": "W_Wagner_E_foot",
-        "max_above_fsb_m": 0.024
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_Wagner_court_link",
-        "max_above_fsb_m": 0.024
+        "name": "W_Wagner_E_entry",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_wagner1_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Wagner6_E2",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_wagner2_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Wagner_lane_a",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_wagner4_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Wagner_lane_b",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_wagner6_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Wagner2_S",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_beeth_north_apt_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Wagner4_S",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_beeth_north_apt_N",
-        "max_above_fsb_m": 0.024
+        "name": "W_W4R_E",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mz43_north_duerer_apt_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_W4R_S_front",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mz43_duerer_house_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_W4R_east",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mz43_kollwitz_corner_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Beeth_E_gar",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mz43_kollwitz_corner_E",
-        "max_above_fsb_m": 0.024
+        "name": "W_NorthD_link",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mz43_kollwitz_south_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_NorthD_E_gar",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_haydn20_E",
-        "max_above_fsb_m": 0.024
+        "name": "W_Duerer_link",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mozart_corner_house_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Duerer_W_gar",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mozart_corner_house_W",
-        "max_above_fsb_m": 0.024
+        "name": "W_KollW_link2",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mz47_kirchbaunaer_north_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_KollC_W_gar",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mozart7_west_block_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_KollS_link",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mozart7_west_block_N",
-        "max_above_fsb_m": 0.024
+        "name": "W_KollS_E_gar",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mozart_south_house_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Haydn_E_door",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "W_mz4248_mozart_south_house_N",
-        "max_above_fsb_m": 0.024
+        "name": "W_Haydn_E_stair",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "D_mz4248_wagner1_W",
-        "max_above_fsb_m": 0.024
+        "name": "W_Haydn_W_front",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "D_mz4248_wagner4r_S",
-        "max_above_fsb_m": 0.024
+        "name": "W_Haydn_N_gar",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "D_mz4248_beeth_north_apt_E",
-        "max_above_fsb_m": 0.024
+        "name": "W_MC_link_E",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "D_mz4248_mz43_north_duerer_apt_E",
-        "max_above_fsb_m": 0.024
+        "name": "W_M48_N_link",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "D_mz4248_mz43_kollwitz_corner_W",
-        "max_above_fsb_m": 0.024
+        "name": "W_M48_P_to_road",
+        "max_above_fsb_m": 0.025
       },
       {
-        "name": "D_mz4248_mz43_kollwitz_south_E",
-        "max_above_fsb_m": 0.024
-      },
-      {
-        "name": "D_mz4248_haydn20_N",
-        "max_above_fsb_m": 0.024
-      },
-      {
-        "name": "D_mz4248_mozart_corner_house_W",
-        "max_above_fsb_m": 0.024
-      },
-      {
-        "name": "D_mz4248_mozart7_west_block_N",
-        "max_above_fsb_m": 0.024
-      },
-      {
-        "name": "D_mz4248_mozart_south_house_E",
-        "max_above_fsb_m": 0.024
+        "name": "W_Haydn_retain",
+        "max_above_fsb_m": 0.025
       }
     ],
     "fences": [
@@ -1654,7 +1879,12 @@
         "height": 1.24
       },
       {
-        "name": "F_Wagner6_E",
+        "name": "F_Wagner6_E_n",
+        "segments": 1,
+        "height": 1.24
+      },
+      {
+        "name": "F_Wagner6_E_s",
         "segments": 1,
         "height": 1.24
       },
@@ -1669,7 +1899,12 @@
         "height": 1.3
       },
       {
-        "name": "F_Duerer_W",
+        "name": "F_Duerer_W_n",
+        "segments": 1,
+        "height": 1.25
+      },
+      {
+        "name": "F_Duerer_W_s",
         "segments": 1,
         "height": 1.25
       },
@@ -1682,11 +1917,6 @@
         "name": "F_Haydn_S",
         "segments": 1,
         "height": 1.2
-      },
-      {
-        "name": "F_MozartCorner_W",
-        "segments": 1,
-        "height": 1.28
       },
       {
         "name": "F_Mozart7_W",
@@ -1708,12 +1938,6 @@
         "width": 0.75
       },
       {
-        "seed": 4203,
-        "runs": 1,
-        "height": 1.12,
-        "width": 0.76
-      },
-      {
         "seed": 4204,
         "runs": 1,
         "height": 1.1,
@@ -1721,19 +1945,13 @@
       },
       {
         "seed": 4205,
-        "runs": 0,
+        "runs": 1,
         "height": 1.12,
         "width": 0.78
       },
       {
-        "seed": 4206,
-        "runs": 0,
-        "height": 1.08,
-        "width": 0.76
-      },
-      {
         "seed": 4207,
-        "runs": 0,
+        "runs": 1,
         "height": 1.1,
         "width": 0.76
       },
@@ -1744,10 +1962,10 @@
         "width": 0.75
       },
       {
-        "seed": 4209,
+        "seed": 4211,
         "runs": 1,
-        "height": 1.05,
-        "width": 0.74
+        "height": 1.12,
+        "width": 0.78
       },
       {
         "seed": 4210,
@@ -1756,34 +1974,10 @@
         "width": 0.78
       },
       {
-        "seed": 4211,
-        "runs": 0,
-        "height": 1.12,
-        "width": 0.78
-      },
-      {
-        "seed": 4212,
-        "runs": 0,
-        "height": 1.1,
-        "width": 0.76
-      },
-      {
         "seed": 4213,
-        "runs": 0,
+        "runs": 1,
         "height": 1.08,
         "width": 0.75
-      },
-      {
-        "seed": 4214,
-        "runs": 1,
-        "height": 1.05,
-        "width": 0.72
-      },
-      {
-        "seed": 4215,
-        "runs": 1,
-        "height": 1.05,
-        "width": 0.72
       }
     ]
   }

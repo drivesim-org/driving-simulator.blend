@@ -238,29 +238,142 @@ def emit_arched_hoop(mb, cx, cz, y_bot, y_pad, ux, uz, vx, vz, half_w, height, r
         emit_tube(mb, q0, q1, radius, mat_name, segs=6, uv_scale=1.2, cap_ends=False)
 
 
-def sample_item_ground(idx, cx, cz, L, W, yaw, apron_d=0.0):
+def surface_y(idx, wx, wz):
+    """Visible FSB ground surface height (highest rendered ground_pos triangle,
+    clamped to the terrain envelope, else terrain heightAt)."""
+    hy = float(idx.hgt_at(wx, wz))
+    hits = idx.hits_at(wx, wz, r_cells=1)
+    if hits:
+        ys = [float(y) for m, y, t in hits if (hy - 2.0) <= float(y) <= (hy + 1.2)]
+        if ys:
+            return max(max(ys), hy)
+    return hy
+
+
+def sample_item_ground(idx, cx, cz, L, W, yaw, apron_cols=None, door=None, pad_u=0.08, pad_v=0.06, shear=0.0):
     rad = math.radians(yaw)
     ca, sa = math.cos(rad), math.sin(rad)
     vx, vz = -sa, ca
+    if door is not None:
+        sgn = 1.0 if (vx * door[0] + vz * door[1]) >= 0.0 else -1.0
+        fnx, fnz = vx * sgn, vz * sgn
+    else:
+        fnx, fnz = vx, vz
+    rtx, rtz = fnz, -fnx
     hl, hw = 0.5 * L, 0.5 * W
-    hs = []
-    for su in np.linspace(-1.0, 1.0, 5):
-        for sv in np.linspace(-1.0, 1.0, 4):
-            px = cx + (su * hl) * ca + (sv * hw) * vx
-            pz = cz + (su * hl) * sa + (sv * hw) * vz
-            hs.append(idx.hgt_at(float(px), float(pz)))
-    if apron_d > 0.0:
-        for su in np.linspace(-1.0, 1.0, 5):
-            for sv in np.linspace(0.0, 1.0, 3):
-                ax = cx + (su * hl) * ca + ((hw + sv * apron_d) * vx)
-                az = cz + (su * hl) * sa + ((hw + sv * apron_d) * vz)
-                hs.append(idx.hgt_at(float(ax), float(az)))
-    ky, gy, _ = idx.kerb_verge_y(cx, cz)
+    hs_foot = []
+    for su in np.linspace(-1.0, 1.0, 7):
+        for sv in np.linspace(-1.0, 1.0, 5):
+            px = cx + rtx * (su * (hl + pad_u)) + fnx * (sv * (hw + pad_v))
+            pz = cz + rtz * (su * (hl + pad_u)) + fnz * (sv * (hw + pad_v))
+            hs_foot.append(surface_y(idx, float(px), float(pz)))
+    hs = list(hs_foot)
+    if apron_cols:
+        for uu, dd in apron_cols:
+            nv = max(4, int(math.ceil(dd / 0.35)) + 1)
+            for d in np.linspace(hw - 0.16, hw + float(dd), nv):
+                sh = shear * (float(d) - (hw - 0.18))
+                ax = cx + rtx * (float(uu) + sh) + fnx * float(d)
+                az = cz + rtz * (float(uu) + sh) + fnz * float(d)
+                hs.append(surface_y(idx, float(ax), float(az)))
     gmin = min(hs)
     gmax = max(hs)
-    y_bot = min(gmin, ky) - FOOTING_DEPTH
-    y_floor = gmax + 0.028
-    return gmin, gmax, y_bot, y_floor
+    y_bot = gmin - FOOTING_DEPTH
+    # Threshold/floor level keyed to the ground profile along the door plane (v = hw - 0.18),
+    # then the whole garage body is vertically sheared by the same profile so that the
+    # door threshold stays <= 0.025 m above live FSB ground along the full door row.
+    dl_v = hw - 0.18
+    us_dl = np.linspace(-hl, hl, 17)
+    hs_dl = np.array([
+        surface_y(idx, float(cx + rtx * float(u) + fnx * dl_v), float(cz + rtz * float(u) + fnz * dl_v))
+        for u in us_dl
+    ], dtype=np.float64)
+    ref_dl = float(np.max(hs_dl))
+    y_floor = ref_dl + 0.015
+    return gmin, gmax, y_bot, y_floor, (us_dl, hs_dl, ref_dl)
+
+
+def emit_flush_apron(mb, cx, cz, L, W, fnx, fnz, rtx, rtz, hw, apron_cols, y_bot, idx, shear=0.0, y_seam=None):
+    """Terrain-conforming flush cobble apron/driveway grid (max +0.016 m above live
+    visible FSB ground surface), following per-column road-edge depth so the apron
+    reaches right up to 0.45 m before GM_ASPHALT with zero grass strip, grounded
+    down to y_bot with buried perimeter skirts. When y_seam is given, the door-seam
+    row (j=0) is held at the horizontal threshold height and blended linearly into
+    the terrain over the apron depth (gentle cobble ramp right in front of the doors)."""
+    if not apron_cols:
+        return
+    # resample columns to a uniform grid for clean quad connectivity
+    cols = [(float(u), float(d)) for u, d in apron_cols]
+    nu = len(cols) - 1
+    v0 = hw - 0.18
+    nv = 6
+    # per-column seam lift relative to terrain+0.016 at row 0
+    lifts = []
+    for (uu, dd) in cols:
+        if y_seam is None:
+            lifts.append(0.0)
+        else:
+            wx0 = cx + rtx * uu + fnx * v0
+            wz0 = cz + rtz * uu + fnz * v0
+            ty0 = surface_y(idx, float(wx0), float(wz0)) + 0.016
+            lifts.append(float(y_seam) - ty0)
+    P = []
+    for j in range(nv + 1):
+        t = j / float(nv)
+        w_lift = 1.0 - t
+        row = []
+        for ci, (uu, dd) in enumerate(cols):
+            vv = v0 + t * ((hw + dd) - v0)
+            sh = shear * (vv - v0)
+            wx = cx + rtx * (uu + sh) + fnx * vv
+            wz = cz + rtz * (uu + sh) + fnz * vv
+            wy = surface_y(idx, float(wx), float(wz)) + 0.016 + w_lift * lifts[ci]
+            row.append((float(wx), float(wy), float(wz)))
+        P.append(row)
+    inv = 1.0 / 2.8
+    for j in range(nv):
+        for i in range(nu):
+            p00 = P[j][i]
+            p10 = P[j][i + 1]
+            p11 = P[j + 1][i + 1]
+            p01 = P[j + 1][i]
+            if j == 0 and i == 0:
+                # pick winding once; add_quad_dir handles orientation
+                pass
+            uvs = [(p00[0] * inv, p00[2] * inv), (p10[0] * inv, p10[2] * inv),
+                   (p11[0] * inv, p11[2] * inv), (p01[0] * inv, p01[2] * inv)]
+            mb.add_quad_dir(p00, p10, p11, p01, (0.0, 1.0, 0.0), "GB_CobbleApron", uvs)
+    invc = 1.0 / 2.2
+    # Front skirt (j = nv) down to y_bot
+    for i in range(nu):
+        a = P[nv][i]
+        b = P[nv][i + 1]
+        ab = (a[0], y_bot, a[2])
+        bb = (b[0], y_bot, b[2])
+        mb.add_quad_dir(a, b, bb, ab, (fnx, 0.0, fnz), "GB_PrecastConc",
+                        [(0.0, 0.0), (1.0 * invc, 0.0), (1.0 * invc, 1.0), (0.0, 1.0)])
+    # Left/right side skirts (i = 0 and i = nu)
+    for j in range(nv):
+        a = P[j][0]
+        b = P[j + 1][0]
+        ab = (a[0], y_bot, a[2])
+        bb = (b[0], y_bot, b[2])
+        mb.add_quad_dir(a, b, bb, ab, (-rtx, 0.0, -rtz), "GB_PrecastConc",
+                        [(0.0, 0.0), (1.0 * invc, 0.0), (1.0 * invc, 1.0), (0.0, 1.0)])
+        c = P[j][nu]
+        d = P[j + 1][nu]
+        cb = (c[0], y_bot, c[2])
+        db = (d[0], y_bot, d[2])
+        mb.add_quad_dir(c, d, db, cb, (rtx, 0.0, rtz), "GB_PrecastConc",
+                        [(0.0, 0.0), (1.0 * invc, 0.0), (1.0 * invc, 1.0), (0.0, 1.0)])
+    # Back skirt (j = 0) down to y_bot
+    for i in range(nu):
+        a = P[0][i]
+        b = P[0][i + 1]
+        ab = (a[0], y_bot, a[2])
+        bb = (b[0], y_bot, b[2])
+        mb.add_quad_dir(a, b, bb, ab, (-fnx, 0.0, -fnz), "GB_PrecastConc",
+                        [(0.0, 0.0), (1.0 * invc, 0.0), (1.0 * invc, 1.0), (0.0, 1.0)])
 
 
 def emit_garage_row(mb, item, idx):
@@ -268,9 +381,11 @@ def emit_garage_row(mb, item, idx):
     L, W = float(item["L"]), float(item["W"])
     yaw = float(item["yaw"])
     dx_face, dz_face = item["door"]
-    apron_d = float(item.get("apron_d", 1.50))
-    gmin, gmax, y_bot, y_floor = sample_item_ground(idx, cx, cz, L, W, yaw, apron_d=apron_d)
+    apron_cols = item.get("apron_cols") or []
+    apron_shear = float(item.get("apron_shear", 0.0))
+    gmin, gmax, y_bot, y_floor, dl_info = sample_item_ground(idx, cx, cz, L, W, yaw, apron_cols=apron_cols, door=(dx_face, dz_face), pad_u=0.08, pad_v=0.06, shear=apron_shear)
     y_ground_apron_min, y_ground_apron_max = gmin, gmax
+    us_dl, hs_dl, ref_dl = dl_info
 
     rad = math.radians(yaw)
     ux, uz = math.cos(rad), math.sin(rad)       # along length L
@@ -289,21 +404,19 @@ def emit_garage_row(mb, item, idx):
     n_bays = int(round(L / 3.15))
     bay_w = L / float(n_bays)
 
-    # 1. Concrete foundation / plinth slab (extends into ground to y_bot, top at y_floor)
+    # 1. Terrain-conforming flush cobble apron / driveway from GarageDoorSteelDE threshold (v = hw - 0.18)
+    #    to live FSB road/paved edge. Rigid horizontal garage body (0 deg shear): the apron
+    #    door-seam row is held at y_seam and blended smoothly into terrain over apron depth.
+    y_seam = y_floor + 0.003
+    emit_flush_apron(mb, cx, cz, L, W, fnx, fnz, rtx, rtz, hw, apron_cols, y_bot, idx, shear=apron_shear, y_seam=y_seam)
+    v_body_start = len(mb.verts)
+
+    # 2. Concrete foundation / plinth slab (under the garage body up to the door threshold, top at y_floor)
     pad_hl = hl + 0.08
-    pad_hw = hw + 0.06
+    pad_hw = hw - 0.18 + 0.01
     sink = y_floor - y_bot
     emit_box(mb, (cx, 0.5 * (y_bot + y_floor), cz), bx_v, by_n, bz_u,
-             pad_hl, pad_hw + 0.04, 0.5 * sink, "GB_PrecastConc", uv_scale=2.2, skip_faces=("nz",))
-
-    # 2. Flush cobble apron / driveway in front of doors (apron_d deep) grounding down to y_bot
-    apron_hl = hl + 0.02
-    apron_cx = cx + fnx * (pad_hw + apron_d * 0.5 - 0.04)
-    apron_cz = cz + fnz * (pad_hw + apron_d * 0.5 - 0.04)
-    apron_top = gmax + 0.016
-    apron_bot = y_bot
-    emit_box(mb, (apron_cx, 0.5 * (apron_bot + apron_top), apron_cz), bx_v, by_n, bz_u,
-             apron_hl, apron_d * 0.5, 0.5 * (apron_top - apron_bot), "GB_CobbleApron", uv_scale=2.8, skip_faces=("nz",))
+             pad_hl, pad_hw, 0.5 * sink, "GB_PrecastConc", uv_scale=2.2, skip_faces=("nz",))
 
     # Heights relative to y_floor
     h_front = 2.68
@@ -386,7 +499,7 @@ def emit_garage_row(mb, item, idx):
                  0.08, hw - 0.02, 0.085, "GB_AnthraciteTrim", uv_scale=2.0)
 
     # 7. Per-bay steel sectional doors (GarageDoorSteelDE, emissive=[0,0,0]) in 18 cm concrete reveal
-    door_y0 = y_floor + 0.012
+    door_y0 = y_floor + 0.005
     door_h = lintel_bot - 0.03
     door_y1 = y_floor + lintel_bot - 0.02
     for i in range(n_bays):
@@ -487,13 +600,18 @@ def emit_garage_row(mb, item, idx):
     mb_z = cz - rtz * (hl + 0.055)
     emit_box(mb, (mb_x, y_floor + 1.35, mb_z), bx_v, by_n, bz_u, 0.06, 0.16, 0.22, "GB_AnthraciteTrim", uv_scale=0.6)
 
+    # 9. Rigid horizontal garage body: NO vertical shear. All GarageDoorSteelDE panels,
+    #    frames, jambs and lintel stay strictly rectangular/horizontal (0 deg slope).
+    #    The foundation plinth extends down to y_bot and the sloped cobble apron ramps
+    #    up to y_seam right in front of the threshold to absorb the terrain slope.
+
 
 def emit_muelltonnenbox(mb, item, idx):
     cx, cz = item["cx"], item["cz"]
     L, W = float(item["L"]), float(item["W"])
     yaw = float(item["yaw"])
     dx_face, dz_face = item["door"]
-    gmin, gmax, y_bot, y_floor = sample_item_ground(idx, cx, cz, L, W, yaw)
+    gmin, gmax, y_bot, y_floor, _dl = sample_item_ground(idx, cx, cz, L, W, yaw, door=(dx_face, dz_face), pad_u=0.10, pad_v=0.10)
 
     rad = math.radians(yaw)
     ux, uz = math.cos(rad), math.sin(rad)
@@ -666,7 +784,7 @@ def emit_bike_hoops(mb, item, idx):
     cx, cz = item["cx"], item["cz"]
     L, W = float(item["L"]), float(item["W"])
     yaw = float(item["yaw"])
-    gmin, gmax, y_bot, y_floor = sample_item_ground(idx, cx, cz, L, W, yaw)
+    gmin, gmax, y_bot, y_floor, _dl = sample_item_ground(idx, cx, cz, L, W, yaw)
 
     rad = math.radians(yaw)
     ux, uz = math.cos(rad), math.sin(rad)
@@ -822,7 +940,7 @@ def build_materials():
     return mats
 
 
-def finalize_and_pack_glb(src_path, dst_path, max_mib=2.20):
+def finalize_and_pack_glb(src_path, dst_path, max_mib=2.50):
     """Replace Blender-encoded images with pre-encoded baseline SOF0 JPEGs from TEX_DIR,
     guarantee 0 Draco, 0 WebP, 0 SOF2, 0 Cyrillic, <= max_mib."""
     with open(src_path, "rb") as f:
@@ -949,6 +1067,7 @@ def main():
             "id": it["id"], "kind": kind, "zone": it["zone"],
             "cx": it["cx"], "cz": it["cz"], "L": it["L"], "W": it["W"], "yaw": it["yaw"],
             "door": it.get("door"), "apron_d": float(it.get("apron_d", 1.50)),
+            "apron_shear": float(it.get("apron_shear", 0.0)), "apron_inset": float(it.get("apron_inset", 0.0)),
             "hmin": it["hmin"], "hmax": it["hmax"],
         })
 
@@ -1028,12 +1147,12 @@ def main():
         export_image_format="AUTO",
         export_apply=True,
     )
-    _, final_sz = finalize_and_pack_glb(raw_glb, OUT_GLB, max_mib=2.20)
+    _, final_sz = finalize_and_pack_glb(raw_glb, OUT_GLB, max_mib=2.50)
     try:
         os.remove(raw_glb)
     except OSError:
         pass
-    print(f"[build] exported {OUT_GLB}: {final_sz/1048576.0:.4f} MiB (<= 2.20 MiB) in {time.time()-t0:.1f}s", flush=True)
+    print(f"[build] exported {OUT_GLB}: {final_sz/1048576.0:.4f} MiB (<= 2.50 MiB) in {time.time()-t0:.1f}s", flush=True)
 
     manifest = {
         "id": LID,

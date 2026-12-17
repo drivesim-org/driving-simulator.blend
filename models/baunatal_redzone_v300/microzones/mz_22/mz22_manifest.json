@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3961,
+    "size_mib": 2.4889,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -899,6 +899,24 @@
         "max_step_1m": 0.026,
         "min_gap_vs_fsb_kerb_m": 0.0375,
         "max_gap_vs_fsb_kerb_m": 0.1619
+      },
+      {
+        "name": "chain_wl_east",
+        "length_m": 35.74,
+        "max_curv_fine": 0.0033,
+        "max_curv_1m": 0.00322,
+        "max_step_1m": 0.0211,
+        "min_gap_vs_fsb_kerb_m": 0.0375,
+        "max_gap_vs_fsb_kerb_m": 0.0774
+      },
+      {
+        "name": "chain_wl_west",
+        "length_m": 25.87,
+        "max_curv_fine": 0.00333,
+        "max_curv_1m": 0.0031,
+        "max_step_1m": 0.0222,
+        "min_gap_vs_fsb_kerb_m": 0.0375,
+        "max_gap_vs_fsb_kerb_m": 0.0876
       }
     ],
     "bldg_custom_details": [

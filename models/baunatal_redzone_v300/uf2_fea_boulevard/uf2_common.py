@@ -977,156 +977,437 @@ def add_german_entrance(ab, orig, udir, x_center, z_ground, door_w, door_h, M, c
                        orig + u_vec * (x_center + sx) + n_out * 1.02 + UP * (zc + 0.06), 0.016, 0.016, 5, M["ALUM_SILL"])
 
 
+def _emit_leaf_quad(bm, uv_layer, center, u_vec, v_vec, hu, hv, mat_idx, rng):
+    """Emit one double-sided botanical alpha-MASK leaf card with varied UV orientation."""
+    v0 = bm.verts.new(center - u_vec * hu - v_vec * hv)
+    v1 = bm.verts.new(center + u_vec * hu - v_vec * hv)
+    v2 = bm.verts.new(center + u_vec * hu + v_vec * hv)
+    v3 = bm.verts.new(center - u_vec * hu + v_vec * hv)
+    uvs = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+    rot = int(rng.random() * 4.0) % 4
+    if rot == 1:
+        uvs = [(1.0, 0.0), (1.0, 1.0), (0.0, 1.0), (0.0, 0.0)]
+    elif rot == 2:
+        uvs = [(1.0, 1.0), (0.0, 1.0), (0.0, 0.0), (1.0, 0.0)]
+    elif rot == 3:
+        uvs = [(0.0, 1.0), (0.0, 0.0), (1.0, 0.0), (1.0, 1.0)]
+    try:
+        f = bm.faces.new((v0, v1, v2, v3))
+        f.material_index = int(mat_idx)
+        for lp, uv in zip(f.loops, uvs):
+            lp[uv_layer].uv = uv
+    except ValueError:
+        pass
+
+
 def add_organic_trimmed_hedge_z5(
     bm, uv_layer, p0_xy, p1_xy, z_fn,
-    width=0.80, height=1.18, core_mat_idx=0, leaf_mat_idx=1,
-    seed=1, leaf_card_size=0.52,
+    width=0.80, height=1.18, core_mat_idx=None, leaf_mat_idx=1,
+    seed=1, leaf_card_size=0.52, inner_mat_idx=None, mulch_mat_idx=None,
 ):
     """
-    Z5-standard organic trimmed Formhecke hedge:
-      - Deeply inset dark shaded woody core via ultra_pbr_kit.add_organic_trimmed_hedge
-      - Dense overlapping botanical alphaMode=MASK leaf-cluster cards on ALL 4 sides + crown
-        AND BOTH end caps (p0 and p1) + organic undulating crown clusters so ZERO blocky
-        rectangular core faces ever appear from any camera angle!
+    Z5-standard zero-core organic trimmed Formhecke hedge along p0->p1:
+      - ZERO solid opaque core/prism/box geometry (100% alphaMode=MASK leaf cards)
+      - Dense multi-layered outer skin + darkened inner cross/longitudinal leaf cards
+      - Organic crown clusters, ground-hugging base skirt & both end caps
+      - Optional thin dark soil/bark mulch ribbon at ground contact (+0.024 m)
     """
-    upk.add_organic_trimmed_hedge(
-        bm, uv_layer, p0_xy, p1_xy, z_fn,
-        width=width, height=height, core_mat_idx=core_mat_idx, leaf_mat_idx=leaf_mat_idx,
-        seed=seed, leaf_card_size=leaf_card_size,
-    )
-    dx = p1_xy[0] - p0_xy[0]
-    dy = p1_xy[1] - p0_xy[1]
-    L = math.hypot(dx, dy)
-    if L < 0.18:
+    rng = random.Random(seed)
+    pts = [tuple(map(float, p0_xy)), tuple(map(float, p1_xy))]
+    if math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) > 1e-4:
+        return _add_organic_hedge_cards(
+            bm, uv_layer, pts, z_fn,
+            width=width, height=height, leaf_mat_idx=leaf_mat_idx,
+            inner_mat_idx=inner_mat_idx, seed=seed, card_size=leaf_card_size,
+            wild_variation=0.0, mulch_mat_idx=mulch_mat_idx,
+        )
+
+
+def _add_organic_hedge_cards(
+    bm, uv_layer, pts_xz, z_fn,
+    width=0.80, height=1.18, leaf_mat_idx=1, inner_mat_idx=None,
+    seed=101, card_size=0.52, wild_variation=0.0, mulch_mat_idx=None,
+):
+    """
+    Emit dense multi-layered zero-core alphaMode=MASK leaf cards along a local XY polyline.
+    Layers: outer side/crown skin, crown shoulders, organic sprigs, inner darkened
+    longitudinal/cross/diagonal leaf cards, base skirt, and end caps.
+    """
+    UPV = Vector((0.0, 0.0, 1.0))
+    clean = [pts_xz[0]]
+    for p in pts_xz[1:]:
+        if math.hypot(p[0] - clean[-1][0], p[1] - clean[-1][1]) > 1e-4:
+            clean.append(p)
+    if len(clean) < 2:
         return
-    ux, uy = dx / L, dy / L
-    nx, ny = -uy, ux
-    U = Vector((ux, uy, 0.0))
-    N = Vector((nx, ny, 0.0))
-    Z = Vector((0.0, 0.0, 1.0))
-    rng = random.Random(seed + 9091)
+    segs = []
+    L_tot = 0.0
+    for i in range(len(clean) - 1):
+        x0, y0 = clean[i]
+        x1, y1 = clean[i + 1]
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L > 1e-6:
+            segs.append((x0, y0, x1, y1, L, L_tot))
+            L_tot += L
+    if L_tot < 0.18:
+        return
 
-    def _add_card(center, u_vec, v_vec, hu, hv):
-        v0 = bm.verts.new(center - u_vec * hu - v_vec * hv)
-        v1 = bm.verts.new(center + u_vec * hu - v_vec * hv)
-        v2 = bm.verts.new(center + u_vec * hu + v_vec * hv)
-        v3 = bm.verts.new(center - u_vec * hu + v_vec * hv)
-        try:
-            f = bm.faces.new((v0, v1, v2, v3))
-            f.material_index = int(leaf_mat_idx)
-            for lp, uv in zip(f.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
-                lp[uv_layer].uv = uv
-        except ValueError:
-            pass
+    def _pt_at(s_q):
+        n_sg = len(segs)
+        for idx_s in range(n_sg):
+            x0, y0, x1, y1, L, s0 = segs[idx_s]
+            if s_q <= s0 + L or idx_s == n_sg - 1:
+                t = max(0.0, min(1.0, (s_q - s0) / L))
+                return x0 + t * (x1 - x0), y0 + t * (y1 - y0), (x1 - x0) / L, (y1 - y0) / L
+        x0, y0, x1, y1, L, _ = segs[-1]
+        return x1, y1, (x1 - x0) / L, (y1 - y0) / L
 
-    # 1. Dense overlapping leaf cards across BOTH end caps (p0 and p1)
-    n_w = max(2, int(math.ceil(width / (leaf_card_size * 0.52))))
-    n_h = max(2, int(math.ceil(height / (leaf_card_size * 0.52))))
-    for end_pt, sgn in ((p0_xy, -1.0), (p1_xy, +1.0)):
-        ex, ey = end_pt[0], end_pt[1]
-        z0 = z_fn(ex, ey)
-        for iw in range(n_w):
-            tw = ((iw + 0.5) / n_w - 0.5) * width * 0.84
-            for ih in range(n_h):
-                zh = (ih + rng.uniform(0.24, 0.84)) * (height / n_h)
-                pos = Vector((ex, ey, z0 + zh)) + U * (sgn * rng.uniform(0.03, 0.16)) + N * (tw + rng.uniform(-0.08, 0.08))
-                yaw = rng.uniform(-0.42, 0.42)
-                tilt = rng.uniform(-0.38, 0.38)
-                cu = (N * math.cos(yaw) + U * math.sin(yaw)).normalized()
-                cv = (Z * math.cos(tilt) + U * (sgn * math.sin(tilt))).normalized()
-                hs = leaf_card_size * rng.uniform(0.48, 0.64)
-                _add_card(pos, cu, cv, hs, hs)
+    rng = random.Random(seed)
+    natural = (wild_variation >= 0.06 or width >= 1.35)
+    step_s = max(0.30, card_size * (0.62 if natural else 0.58))
+    n_st = max(2, int(math.ceil(L_tot / step_s)))
+    ds = L_tot / n_st
 
-    # 2. Extra angled cross-lobe leaf sprigs breaking up top/side edges organically
-    n_sprigs = max(2, int(L / 0.85))
-    for si in range(n_sprigs):
-        t = (si + rng.uniform(0.15, 0.85)) / float(n_sprigs)
-        sx = p0_xy[0] + dx * t
-        sy = p0_xy[1] + dy * t
-        z0 = z_fn(sx, sy)
-        pos = Vector((sx, sy, z0 + height * rng.uniform(0.72, 1.02))) + N * rng.uniform(-width * 0.34, width * 0.34)
+    def _add_card(center, u_vec, v_vec, hu, hv, mat_idx):
+        _emit_leaf_quad(bm, uv_layer, center, u_vec, v_vec, hu, hv, mat_idx, rng)
+
+    for k in range(n_st):
+        s = (k + 0.5) * ds
+        cx, cy, ux, uy = _pt_at(s)
+        nx, ny = -uy, ux
+        z0 = z_fn(cx, cy)
+        wf = 1.0 + wild_variation * (0.26 * math.sin(s * 1.15 + 0.7) + 0.22 * (rng.random() * 2.0 - 1.0))
+        hf = 1.0 + wild_variation * (0.46 * math.sin(s * 0.92 + 2.1) + 0.26 * (rng.random() * 2.0 - 1.0))
+        w_s = max(0.72 * width, min(1.28 * width, width * wf))
+        h_s = max(0.74 * height, min(1.28 * height, height * hf))
+        U = Vector((ux, uy, 0.0))
+        N = Vector((nx, ny, 0.0))
+        C = Vector((cx, cy, z0))
+
+        n_v = max(2, int(math.ceil(h_s / max(0.26, card_size * 0.68))))
+        # 1) Outer skin: both sides across full height
+        for side in (-1.0, 1.0):
+            for iv in range(n_v):
+                fra = (iv + 0.5) / n_v + rng.uniform(-0.08, 0.08)
+                zh = h_s * max(0.08, min(0.95, fra))
+                lat_jit = rng.uniform(-0.09, 0.09) * w_s if natural else rng.uniform(-0.03, 0.03) * w_s
+                lat = side * w_s * 0.46 + lat_jit
+                along_jit = rng.uniform(-0.12, 0.12) * card_size
+                pos = C + U * along_jit + N * lat + UPV * zh
+                yaw = rng.uniform(-0.62, 0.62) if natural else rng.uniform(-0.32, 0.32)
+                cu = (U * math.cos(yaw) + N * math.sin(yaw)).normalized()
+                cv_raw = UPV + N * (side * rng.uniform(-0.42, 0.42) * (1.3 if natural else 0.8)) + U * rng.uniform(-0.30, 0.30)
+                cv = (cv_raw - cu * cv_raw.dot(cu)).normalized()
+                hs_u = card_size * rng.uniform(0.44, 0.60)
+                hs_v = card_size * rng.uniform(0.42, 0.58)
+                _add_card(pos, cu, cv, hs_u, hs_v, leaf_mat_idx)
+
+        # 2) Crown top card + shoulder cards breaking top edge
+        pos_top = C + U * rng.uniform(-0.12, 0.12) * card_size + N * rng.uniform(-w_s * 0.24, w_s * 0.24) + UPV * (h_s + rng.uniform(-0.02, 0.04))
         ang = rng.uniform(0.0, math.tau)
-        tilt = rng.uniform(0.28, 0.72)
+        cu = Vector((math.cos(ang), math.sin(ang), rng.uniform(-0.22, 0.22))).normalized()
+        cv_raw = Vector((-math.sin(ang), math.cos(ang), rng.uniform(-0.26, 0.26)))
+        cv = (cv_raw - cu * cv_raw.dot(cu)).normalized()
+        _add_card(pos_top, cu, cv, card_size * rng.uniform(0.46, 0.62), card_size * rng.uniform(0.44, 0.58), leaf_mat_idx)
+        if natural or (k % 2 == 0):
+            side_sh = -1.0 if (k % 4 < 2) else 1.0
+            pos_sh = C + N * (side_sh * w_s * 0.34 + rng.uniform(-0.05, 0.05)) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * (h_s * 0.92 + rng.uniform(-0.03, 0.04))
+            yaw_sh = rng.uniform(-0.75, 0.75)
+            cu_sh = (U * math.cos(yaw_sh) + N * math.sin(yaw_sh)).normalized()
+            cv_sh_raw = UPV + N * (side_sh * rng.uniform(0.30, 0.85)) + U * rng.uniform(-0.3, 0.3)
+            cv_sh = (cv_sh_raw - cu_sh * cv_sh_raw.dot(cu_sh)).normalized()
+            _add_card(pos_sh, cu_sh, cv_sh, card_size * rng.uniform(0.42, 0.56), card_size * rng.uniform(0.40, 0.54), leaf_mat_idx)
+
+        # 3) Inner darkened alpha-MASK leaf cards (longitudinal side backing + cross + diagonal)
+        if inner_mat_idx is not None:
+            # 3a) Cross-plane card perpendicular to hedge axis (blocks sightline through hedge)
+            pos_cr = C + N * rng.uniform(-0.06, 0.06) + U * rng.uniform(-0.08, 0.08) + UPV * (h_s * 0.46)
+            yaw_cr = rng.uniform(-0.28, 0.28)
+            cu_cr = (N * math.cos(yaw_cr) - U * math.sin(yaw_cr)).normalized()
+            cv_cr_raw = UPV + U * rng.uniform(-0.16, 0.16)
+            cv_cr = (cv_cr_raw - cu_cr * cv_cr_raw.dot(cu_cr)).normalized()
+            _add_card(pos_cr, cu_cr, cv_cr, w_s * 0.42, h_s * 0.46, inner_mat_idx)
+            # 3b) Longitudinal darkened side backing every 2nd station on both sides
+            if k % 2 == 0:
+                for side_in in (-1.0, 1.0):
+                    pos_in = C + N * (side_in * w_s * 0.27 + rng.uniform(-0.04, 0.04)) + U * rng.uniform(-0.10, 0.10) * card_size + UPV * (h_s * rng.uniform(0.36, 0.64))
+                    cu_in = (U * math.cos(rng.uniform(-0.22, 0.22)) + N * math.sin(rng.uniform(-0.22, 0.22))).normalized()
+                    cv_in_raw = UPV + N * (side_in * rng.uniform(-0.18, 0.18))
+                    cv_in = (cv_in_raw - cu_in * cv_in_raw.dot(cu_in)).normalized()
+                    _add_card(pos_in, cu_in, cv_in, card_size * rng.uniform(0.54, 0.68), card_size * rng.uniform(0.48, 0.62), inner_mat_idx)
+            # 3c) Angled diagonal interior card every 3rd station
+            if k % 3 == 0:
+                pos_dg = C + N * rng.uniform(-w_s * 0.16, w_s * 0.16) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * (h_s * rng.uniform(0.28, 0.68))
+                ang_dg = rng.uniform(0.0, math.pi)
+                cu_dg = (U * math.cos(ang_dg) + N * math.sin(ang_dg)).normalized()
+                cv_dg_raw = UPV + U * rng.uniform(-0.45, 0.45) + N * rng.uniform(-0.25, 0.25)
+                cv_dg = (cv_dg_raw - cu_dg * cv_dg_raw.dot(cu_dg)).normalized()
+                _add_card(pos_dg, cu_dg, cv_dg, card_size * rng.uniform(0.42, 0.56), card_size * rng.uniform(0.42, 0.56), inner_mat_idx)
+
+        # 4) Ground-hugging base skirt leaf card
+        pos_sk = C + N * rng.uniform(-w_s * 0.44, w_s * 0.44) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * max(0.10, h_s * rng.uniform(0.16, 0.30))
+        side_sk = -1.0 if (k % 2 == 0) else 1.0
+        cu_sk = (U * math.cos(rng.uniform(-0.4, 0.4)) + N * math.sin(rng.uniform(-0.4, 0.4))).normalized()
+        cv_sk_raw = UPV * rng.uniform(0.55, 0.85) + N * (side_sk * rng.uniform(0.35, 0.75))
+        cv_sk = (cv_sk_raw - cu_sk * cv_sk_raw.dot(cu_sk)).normalized()
+        _add_card(pos_sk, cu_sk, cv_sk, card_size * rng.uniform(0.40, 0.52), card_size * rng.uniform(0.34, 0.46), leaf_mat_idx)
+
+    # 5) Organic sprigs breaking top/side outline at random positions along length
+    n_sprigs = int(round(n_st * (0.55 if wild_variation >= 0.15 else (0.32 if wild_variation >= 0.06 else 0.12))))
+    for _ in range(n_sprigs):
+        s = rng.uniform(0.0, L_tot)
+        cx, cy, ux, uy = _pt_at(s)
+        nx, ny = -uy, ux
+        z0 = z_fn(cx, cy)
+        U = Vector((ux, uy, 0.0))
+        N = Vector((nx, ny, 0.0))
+        side = -1.0 if rng.random() < 0.5 else 1.0
+        pos = Vector((cx, cy, z0 + height * rng.uniform(0.56, 1.03))) + N * (side * width * rng.uniform(0.28, 0.45)) + U * rng.uniform(-0.16, 0.16)
+        ang = rng.uniform(0.0, math.tau)
+        tilt = rng.uniform(0.25, 0.85)
         cu = Vector((math.cos(ang), math.sin(ang), 0.0))
         cv = Vector((-math.sin(ang) * math.sin(tilt), math.cos(ang) * math.sin(tilt), math.cos(tilt))).normalized()
-        hs = leaf_card_size * rng.uniform(0.46, 0.62)
-        _add_card(pos, cu, cv, hs, hs)
+        _add_card(pos, cu, cv, card_size * rng.uniform(0.40, 0.56), card_size * rng.uniform(0.40, 0.56), leaf_mat_idx)
+
+    # 6) Both true end caps (2 layers: outer leaf_mat + inner darkened inner_mat)
+    n_cw = max(2, int(math.ceil(width / max(0.26, card_size * 0.60))))
+    n_ch = max(2, int(math.ceil(height / max(0.30, card_size * 0.72))))
+    for end_idx, sgn in ((0, -1.0), (-1, 1.0)):
+        ex, ey, eux, euy = _pt_at(0.01 if end_idx == 0 else L_tot - 0.01)
+        if end_idx == 0:
+            ex, ey = clean[0]
+            eux, euy = segs[0][2] - segs[0][0], segs[0][3] - segs[0][1]
+            el = segs[0][4]
+            eux, euy = eux / el, euy / el
+        else:
+            ex, ey = clean[-1]
+            eux, euy = segs[-1][2] - segs[-1][0], segs[-1][3] - segs[-1][1]
+            el = segs[-1][4]
+            eux, euy = eux / el, euy / el
+        ez = z_fn(ex, ey)
+        Ue = Vector((eux, euy, 0.0))
+        Ne = Vector((-euy, eux, 0.0))
+        Ce = Vector((ex, ey, ez))
+        for iw in range(n_cw):
+            tw = ((iw + 0.5) / n_cw - 0.5) * width * 0.88
+            for ih in range(n_ch):
+                zh = (ih + 0.5) / n_ch * height * 0.94
+                # Outer end card
+                pos = Ce + Ue * (sgn * (0.04 + rng.uniform(0.0, 0.06))) + Ne * (tw + rng.uniform(-0.05, 0.05)) + UPV * (zh + rng.uniform(-0.05, 0.05))
+                yaw = rng.uniform(-0.42, 0.42)
+                cu = (Ne * math.cos(yaw) + Ue * math.sin(yaw)).normalized()
+                cv_raw = UPV + Ue * (sgn * rng.uniform(-0.35, 0.35))
+                cv = (cv_raw - cu * cv_raw.dot(cu)).normalized()
+                _add_card(pos, cu, cv, card_size * rng.uniform(0.44, 0.60), card_size * rng.uniform(0.44, 0.60), leaf_mat_idx)
+                # Inner darkened end card slightly inset
+                if inner_mat_idx is not None:
+                    pos_i = Ce - Ue * (sgn * rng.uniform(0.04, 0.10)) + Ne * (tw * 0.82 + rng.uniform(-0.04, 0.04)) + UPV * (zh + rng.uniform(-0.04, 0.04))
+                    cu_i = (Ne * math.cos(yaw + 0.3) + Ue * math.sin(yaw + 0.3)).normalized()
+                    cv_i = (UPV - cu_i * UPV.dot(cu_i)).normalized()
+                    _add_card(pos_i, cu_i, cv_i, card_size * rng.uniform(0.46, 0.62), card_size * rng.uniform(0.46, 0.62), inner_mat_idx)
+
+    # 7) Thin dark soil/bark mulch ribbon at ground contact (+0.024 m) when requested
+    if mulch_mat_idx is not None and mulch_mat_idx >= 0:
+        n_mq = max(1, int(math.ceil(L_tot / 2.2)))
+        mw = width * (0.60 if wild_variation >= 0.15 else 0.68)
+        prev_l = prev_r = None
+        cum_m = 0.0
+        prev_s = 0.0
+        for mi in range(n_mq + 1):
+            s = L_tot * mi / float(n_mq)
+            cx, cy, ux, uy = _pt_at(min(L_tot - 1e-4, max(1e-4, s)))
+            U = Vector((ux, uy, 0.0))
+            N = Vector((-uy, ux, 0.0))
+            pl = Vector((cx, cy, 0.0)) - N * (mw * 0.5)
+            pr = Vector((cx, cy, 0.0)) + N * (mw * 0.5)
+            zl = z_fn(pl.x, pl.y) + 0.024
+            zr = z_fn(pr.x, pr.y) + 0.024
+            pl.z = zl
+            pr.z = zr
+            if mi > 0:
+                cum_m += max(0.2, s - prev_s)
+                try:
+                    va = bm.verts.new(prev_l)
+                    vb = bm.verts.new(pr)
+                    vc = bm.verts.new(prev_r)
+                    vd = bm.verts.new(pl)
+                    f = bm.faces.new((va, vb, vd, vc))
+                    f.material_index = int(mulch_mat_idx)
+                    u_sc = mw / 1.8
+                    for lp, uv in zip(f.loops, [(0.0, prev_s / 1.8), (u_sc, prev_s / 1.8), (u_sc, s / 1.8), (0.0, s / 1.8)]):
+                        lp[uv_layer].uv = uv
+                except ValueError:
+                    pass
+            prev_l, prev_r = pl, pr
+            prev_s = s
 
 
 def add_organic_shrub_mound(
     bm, uv_layer, cx, cy, z0,
     radius_x=0.95, radius_y=0.85, height=1.15,
-    core_mat_idx=0, leaf_mat_idx=1, seed=101, card_size=0.58,
+    leaf_mat_idx=1, inner_mat_idx=None, seed=101, card_size=0.58,
+    mulch_mat_idx=None, z_ground_local=None, core_mat_idx=None,
 ):
     """
-    True multi-lobe 3D botanical shrub mound (ZERO exposed dark spikes/core triangles!):
-      - Tiny low recessed interior foliage shadow core tucked deep inside (12% radius, 20% height)
-      - Skirt ring of low ground-hugging angled leaf cards hiding the base 100%
-      - Full upper dome of dense intersecting angled double-sided alphaMode=MASK botanical leaf cards!
+    True multi-lobe 3D botanical shrub mound built 100% from alphaMode=MASK leaf cards:
+      - ZERO solid opaque cone/prism/box core geometry
+      - Ground-hugging skirt ring + dense mid-outer + upper dome + crown cap + sprigs
+      - Crossed darkened inner alpha-MASK leaf cards providing shaded interior depth
+      - Optional thin dark soil/bark mulch disc at ground contact (+0.024 m)
     """
     rng = random.Random(seed)
+    UPV = Vector((0.0, 0.0, 1.0))
 
-    # Tiny deeply-recessed interior 5-sided shadow core (strictly 12% radius & 20% height so NEVER pokes out!)
-    rc_x, rc_y, hc = radius_x * 0.12, radius_y * 0.12, height * 0.20
-    ring_b = [bm.verts.new((cx + math.cos(k * math.tau / 5.0) * rc_x, cy + math.sin(k * math.tau / 5.0) * rc_y, z0 - 0.04)) for k in range(5)]
-    v_top = bm.verts.new((cx, cy, z0 + hc))
-    for k in range(5):
-        nk = (k + 1) % 5
-        try:
-            f = bm.faces.new((ring_b[k], ring_b[nk], v_top))
-            f.material_index = int(core_mat_idx)
-            for lp, uv in zip(f.loops, [(0, 0), (1, 0), (0.5, 1)]):
-                lp[uv_layer].uv = uv
-        except ValueError:
-            pass
-
-    def _emit_leaf_card(px, py, pz, az, tilt_up, hs_u, hs_v):
-        n_out = Vector((math.cos(az) * math.cos(tilt_up), math.sin(az) * math.cos(tilt_up), math.sin(tilt_up))).normalized()
-        ref = Vector((0.0, 0.0, 1.0)) if abs(n_out.z) < 0.90 else Vector((1.0, 0.0, 0.0))
+    def _emit_card_xyz(pos, az, tilt_up, hs_u, hs_v, mat_idx, jitter_roll=0.0):
+        az_r = az + jitter_roll
+        n_out = Vector((
+            math.cos(az_r) * math.cos(tilt_up),
+            math.sin(az_r) * math.cos(tilt_up),
+            math.sin(tilt_up),
+        )).normalized()
+        ref = UPV if abs(n_out.z) < 0.90 else Vector((1.0, 0.0, 0.0))
         cu = ref.cross(n_out).normalized()
         cv = n_out.cross(cu).normalized()
-        c_pos = Vector((px, py, pz))
-        v0 = bm.verts.new(c_pos - cu * hs_u - cv * hs_v)
-        v1 = bm.verts.new(c_pos + cu * hs_u - cv * hs_v)
-        v2 = bm.verts.new(c_pos + cu * hs_u + cv * hs_v)
-        v3 = bm.verts.new(c_pos - cu * hs_u + cv * hs_v)
-        try:
-            f = bm.faces.new((v0, v1, v2, v3))
-            f.material_index = int(leaf_mat_idx)
-            for lp, uv in zip(f.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
-                lp[uv_layer].uv = uv
-        except ValueError:
-            pass
+        _emit_leaf_quad(bm, uv_layer, pos, cu, cv, hs_u, hs_v, mat_idx, rng)
 
-    # 1. Ground-hugging lower foliage skirt (10-16 cards right down to grass z0!)
-    n_skirt = max(10, min(16, int((radius_x + radius_y) * 6.0)))
+    k_sc = ((radius_x + radius_y) / 3.4) * (0.58 / max(0.32, float(card_size)))
+    k_sc = max(0.55, min(2.2, k_sc))
+    n_skirt = max(8, int(round(9.0 * k_sc)))
+    n_mid = max(10, int(round(14.0 * k_sc)))
+    n_upper = max(9, int(round(12.0 * k_sc)))
+    n_crown = 5
+    n_sprig = max(3, int(round(4.0 * k_sc)))
+    n_inner = max(8, int(round(12.0 * k_sc)))
+
+    # 1. Ground-hugging lower foliage skirt (cards right down to ground z0)
     for i in range(n_skirt):
-        az = (i / float(n_skirt)) * math.tau + rng.uniform(-0.22, 0.22)
-        rf = rng.uniform(0.58, 0.90)
+        az = (i / float(n_skirt)) * math.tau + rng.uniform(-0.25, 0.25)
+        rf = rng.uniform(0.50, 0.88)
         px = cx + math.cos(az) * radius_x * rf
         py = cy + math.sin(az) * radius_y * rf
-        pz = z0 + height * rng.uniform(0.18, 0.36)
-        _emit_leaf_card(px, py, pz, az, rng.uniform(0.22, 0.52), card_size * rng.uniform(0.56, 0.74), card_size * rng.uniform(0.48, 0.64))
+        pz = z0 + height * rng.uniform(0.12, 0.34)
+        _emit_card_xyz(
+            Vector((px, py, pz)), az, rng.uniform(0.18, 0.56),
+            card_size * rng.uniform(0.48, 0.64), card_size * rng.uniform(0.40, 0.56),
+            leaf_mat_idx, jitter_roll=rng.uniform(-0.45, 0.45),
+        )
 
-    # 2. Mid & upper multi-lobe dome (dense overlapping organic leaf clusters covering entire crown!)
-    n_dome = max(20, min(32, int((radius_x + radius_y) * 12.5)))
-    for i in range(n_dome):
-        az = (i / float(n_dome)) * math.tau + rng.uniform(-0.28, 0.28)
-        el = rng.uniform(0.25, 1.32)
-        rf = rng.uniform(0.24, 0.82) * math.cos(el * 0.52)
-        px = cx + math.cos(az) * radius_x * rf
-        py = cy + math.sin(az) * radius_y * rf
-        pz = z0 + height * rng.uniform(0.42, 0.90)
-        _emit_leaf_card(px, py, pz, az, rng.uniform(0.30, 1.15), card_size * rng.uniform(0.58, 0.78), card_size * rng.uniform(0.52, 0.72))
+    # 2. Mid-outer dome shell (dense overlapping foliage clusters)
+    for i in range(n_mid):
+        az = (i / float(n_mid)) * math.tau + rng.uniform(-0.32, 0.32)
+        el = rng.uniform(0.18, 0.78)
+        rf = rng.uniform(0.52, 0.86)
+        px = cx + math.cos(az) * radius_x * rf * math.cos(el * 0.72)
+        py = cy + math.sin(az) * radius_y * rf * math.cos(el * 0.72)
+        pz = z0 + height * (0.28 + 0.58 * math.sin(el))
+        _emit_card_xyz(
+            Vector((px, py, pz)), az, el * rng.uniform(0.75, 1.15),
+            card_size * rng.uniform(0.48, 0.64), card_size * rng.uniform(0.44, 0.60),
+            leaf_mat_idx, jitter_roll=rng.uniform(-0.55, 0.55),
+        )
 
-    # 3. Crown cap rosette (low horizontal/angled leaf cards blanketing apex)
-    for i in range(5):
+    # 3. Upper dome shell
+    for i in range(n_upper):
+        az = (i / float(n_upper)) * math.tau + rng.uniform(-0.35, 0.35)
+        el = rng.uniform(0.62, 1.35)
+        rf = rng.uniform(0.30, 0.70)
+        px = cx + math.cos(az) * radius_x * rf * math.cos(el)
+        py = cy + math.sin(az) * radius_y * rf * math.cos(el)
+        pz = z0 + height * (0.52 + 0.42 * math.sin(el))
+        _emit_card_xyz(
+            Vector((px, py, pz)), az, el * rng.uniform(0.80, 1.20),
+            card_size * rng.uniform(0.46, 0.62), card_size * rng.uniform(0.42, 0.58),
+            leaf_mat_idx, jitter_roll=rng.uniform(-0.50, 0.50),
+        )
+
+    # 4. Crown cap rosette blanketing apex
+    for i in range(n_crown):
         az = rng.uniform(0.0, math.tau)
         rr = rng.uniform(0.0, 0.42)
         px = cx + math.cos(az) * radius_x * rr
         py = cy + math.sin(az) * radius_y * rr
-        pz = z0 + height * rng.uniform(0.76, 0.94)
-        _emit_leaf_card(px, py, pz, az, rng.uniform(0.95, 1.35), card_size * rng.uniform(0.54, 0.70), card_size * rng.uniform(0.50, 0.66))
+        pz = z0 + height * rng.uniform(0.80, 0.96)
+        _emit_card_xyz(
+            Vector((px, py, pz)), az, rng.uniform(0.95, 1.38),
+            card_size * rng.uniform(0.46, 0.60), card_size * rng.uniform(0.42, 0.56),
+            leaf_mat_idx, jitter_roll=rng.uniform(-1.2, 1.2),
+        )
+
+    # 5. Organic sprig cards poking out of upper rim
+    for i in range(n_sprig):
+        az = (i / float(n_sprig)) * math.tau + rng.uniform(-0.4, 0.4)
+        el = rng.uniform(0.45, 1.10)
+        rf = rng.uniform(0.62, 0.98)
+        px = cx + math.cos(az) * radius_x * rf * math.cos(el)
+        py = cy + math.sin(az) * radius_y * rf * math.cos(el)
+        pz = z0 + height * rng.uniform(0.62, 0.98)
+        _emit_card_xyz(
+            Vector((px, py, pz)), az, el + rng.uniform(-0.4, 0.4),
+            card_size * rng.uniform(0.40, 0.54), card_size * rng.uniform(0.36, 0.50),
+            leaf_mat_idx, jitter_roll=rng.uniform(-0.8, 0.8),
+        )
+
+    # 6. Darkened inner alpha-MASK leaf cards (crossed radial & upright planes for interior depth)
+    if inner_mat_idx is not None:
+        for i in range(n_inner):
+            az = (i / float(n_inner)) * math.tau + rng.uniform(-0.3, 0.3)
+            if i % 3 == 0:
+                # Upright cross card centered in shrub interior
+                rf = rng.uniform(0.0, 0.25)
+                px = cx + math.cos(az) * radius_x * rf
+                py = cy + math.sin(az) * radius_y * rf
+                pz = z0 + height * rng.uniform(0.30, 0.56)
+                cu = Vector((math.cos(az), math.sin(az), rng.uniform(-0.15, 0.15))).normalized()
+                cv_raw = UPV + Vector((math.cos(az + 1.57), math.sin(az + 1.57), 0.0)) * rng.uniform(-0.25, 0.25)
+                cv = (cv_raw - cu * cv_raw.dot(cu)).normalized()
+                _emit_leaf_quad(
+                    bm, uv_layer, Vector((px, py, pz)), cu, cv,
+                    min(radius_x, radius_y) * rng.uniform(0.48, 0.66),
+                    height * rng.uniform(0.28, 0.40),
+                    inner_mat_idx, rng,
+                )
+            else:
+                # Angled interior shell card
+                el = rng.uniform(0.15, 1.05)
+                rf = rng.uniform(0.18, 0.52)
+                px = cx + math.cos(az) * radius_x * rf * math.cos(el)
+                py = cy + math.sin(az) * radius_y * rf * math.cos(el)
+                pz = z0 + height * (0.22 + 0.60 * math.sin(max(0.1, el)))
+                _emit_card_xyz(
+                    Vector((px, py, pz)), az, el * rng.uniform(0.6, 1.1),
+                    card_size * rng.uniform(0.46, 0.60), card_size * rng.uniform(0.42, 0.58),
+                    inner_mat_idx, jitter_roll=rng.uniform(-0.6, 0.6),
+                )
+
+    # 7. Optional thin dark soil/bark mulch disc at ground contact (+0.024 m)
+    if mulch_mat_idx is not None and mulch_mat_idx >= 0 and z_ground_local is not None:
+        n_seg = 8
+        mrx, mry = radius_x * 0.52, radius_y * 0.52
+        c_pt = Vector((cx, cy, z_ground_local + 0.024))
+        ring = []
+        for j in range(n_seg):
+            a = j * math.tau / n_seg
+            ring.append((math.cos(a) * mrx, math.sin(a) * mry))
+        for j in range(n_seg):
+            x0, y0 = ring[j]
+            x1, y1 = ring[(j + 1) % n_seg]
+            p0 = Vector((cx + x0, cy + y0, c_pt.z))
+            p1 = Vector((cx + x1, cy + y1, c_pt.z))
+            # Orient CCW when viewed from above (+Z): cross(p0-c, p1-c) must have +Z
+            if x0 * y1 - y0 * x1 >= 0.0:
+                tri_u = [c_pt, p0, p1]
+                uvs = [(0.5, 0.5), (0.5 + x0 * 0.5, 0.5 + y0 * 0.5), (0.5 + x1 * 0.5, 0.5 + y1 * 0.5)]
+            else:
+                tri_u = [c_pt, p1, p0]
+                uvs = [(0.5, 0.5), (0.5 + x1 * 0.5, 0.5 + y1 * 0.5), (0.5 + x0 * 0.5, 0.5 + y0 * 0.5)]
+            try:
+                vs = [bm.verts.new(p) for p in tri_u]
+                f = bm.faces.new(vs)
+                f.material_index = int(mulch_mat_idx)
+                for lp, uv in zip(f.loops, uvs):
+                    lp[uv_layer].uv = uv
+            except ValueError:
+                pass
 
 
 # ==============================================================================
@@ -1134,7 +1415,7 @@ def add_organic_shrub_mound(
 # ==============================================================================
 def _patch_glb_alpha_mask_and_audit(
     glb_path,
-    mask_mat_prefixes=("UF2_PrivetLeaf", "UF2_ShrubLeaf", "UF2_StVOSigns"),
+    mask_mat_prefixes=("UF2_PrivetLeaf", "UF2_PrivetInner", "UF2_ShrubLeaf", "UF2_ShrubInner", "UF2_AutumnLeaf", "UF2_AutumnInner", "UF2_StVOSigns"),
     blend_mat_prefixes=("UF2_WintergartenGlass", "UF2_BusShelterGlass"),
 ):
     """
@@ -1167,9 +1448,18 @@ def _patch_glb_alpha_mask_and_audit(
                 m["alphaMode"] = "MASK"
                 m["alphaCutoff"] = 0.45
                 changed = True
-            if mn.startswith(("UF2_PrivetLeaf", "UF2_ShrubLeaf")) and not m.get("doubleSided", False):
+            if mn.startswith(("UF2_PrivetLeaf", "UF2_PrivetInner", "UF2_ShrubLeaf", "UF2_ShrubInner", "UF2_AutumnLeaf", "UF2_AutumnInner")) and not m.get("doubleSided", False):
                 m["doubleSided"] = True
                 changed = True
+            if "InnerDark" in mn:
+                bcf = list(pbr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0]))
+                if len(bcf) < 4:
+                    bcf = [1.0, 1.0, 1.0, 1.0]
+                if bcf[0] > 0.48 or bcf[1] > 0.48 or bcf[2] > 0.48:
+                    # Multiplicative darkening factor for shaded interior foliage depth
+                    bcf = [0.36, 0.38, 0.34, 1.0]
+                    pbr["baseColorFactor"] = bcf
+                    changed = True
             n_mask += 1
         elif any(mn.startswith(px) for px in blend_mat_prefixes):
             bcf = list(pbr.get("baseColorFactor", [0.72, 0.84, 0.88, 0.20]))

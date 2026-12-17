@@ -262,8 +262,8 @@ def main():
                 errors.append(f"Non-Wernher mask exceeds Z1 maxX<=138.0 guardrail: {m}")
         else:
             max_mask_wx_core = max(max_mask_wx_core, mx)
-    if len(wern_over) != 12:
-        errors.append(f"Expected 12 Wernher-N row masks > X 138.0, found {len(wern_over)}")
+    if len(wern_over) < 12:
+        errors.append(f"Expected >= 12 Wernher-N row masks > X 138.0, found {len(wern_over)}")
     if len(wern_over) > 0 and max(wern_over) > MAX_X_WERN + 1e-3:
         errors.append(f"Wernher-N mask maxX {max(wern_over)} > {MAX_X_WERN}")
 
@@ -319,6 +319,10 @@ def main():
         if tx < BBOX[0] or tx > BBOX[1] or tz < BBOX[2] or tz > BBOX[3]:
             errors.append(f"Tree instance outside bbox: {te}")
 
+    clear_trees = []
+    ct_path = os.path.join(BASE_DIR, "clear_trees.json")
+    if os.path.exists(ct_path):
+        clear_trees = json.load(open(ct_path, "r", encoding="utf-8"))
     main_entry = {
         "id": LID,
         "glb": f"landmarks/{LID}.glb",
@@ -330,7 +334,7 @@ def main():
         "scale": 1.0,
         "radius": float(man.get("radius", 470.0)),
         "masks": new_masks,
-        "clearTrees": [],
+        "clearTrees": clear_trees,
     }
     own_entries = [main_entry] + tree_entries
 

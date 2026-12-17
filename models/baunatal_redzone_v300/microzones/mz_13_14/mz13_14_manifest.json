@@ -8,19 +8,9 @@
   "anchor_y": 213.36,
   "radius": 260.0,
   "hard_gates": {
-    "ok": false,
-    "errors": [
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.0445 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.0921 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.0477 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.0648 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.1580 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.0446 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.1352 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.0280 m",
-      "Parking/apron surface exceeds +0.026 m over FSB: 0.1033 m"
-    ],
-    "size_mib": 2.3208,
+    "ok": true,
+    "errors": [],
+    "size_mib": 2.186,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -31,7 +21,7 @@
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
     "wavy_curb_max_curv": 0.00536,
-    "max_parking_above_fsb_m": 0.158,
+    "max_parking_above_fsb_m": 0.02,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 35.61,
     "mask_overlaps": 0,
@@ -629,7 +619,7 @@
           -262.0
         ],
         "quads": 66,
-        "max_above_fsb_m": 0.0445
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "A1_cobble_south",
@@ -639,8 +629,8 @@
           -262.0,
           -248.9
         ],
-        "quads": 359,
-        "max_above_fsb_m": 0.0921
+        "quads": 32,
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "A1_link_1c",
@@ -650,8 +640,8 @@
           -276.0,
           -257.6
         ],
-        "quads": 196,
-        "max_above_fsb_m": 0.0477
+        "quads": 16,
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "A1_link_1b",
@@ -672,8 +662,8 @@
           -289.5,
           -248.0
         ],
-        "quads": 66,
-        "max_above_fsb_m": 0.0648
+        "quads": 27,
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "A3_cobble_court",
@@ -683,8 +673,8 @@
           -266.0,
           -226.0
         ],
-        "quads": 210,
-        "max_above_fsb_m": 0.158
+        "quads": 66,
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "A5_cobble_west1c",
@@ -694,8 +684,8 @@
           -291.0,
           -251.0
         ],
-        "quads": 51,
-        "max_above_fsb_m": 0.0446
+        "quads": 48,
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "P4_cobble_rd1",
@@ -706,7 +696,7 @@
           -174.7
         ],
         "quads": 21,
-        "max_above_fsb_m": 0.1352
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "P4_ramp_rds",
@@ -727,7 +717,7 @@
           -247.0
         ],
         "quads": 28,
-        "max_above_fsb_m": 0.028
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "P5_ramp_e_road",
@@ -748,7 +738,7 @@
           -252.8
         ],
         "quads": 10,
-        "max_above_fsb_m": 0.1033
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "P6_ramp_w_road",

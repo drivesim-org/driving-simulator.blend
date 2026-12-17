@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.1687,
+    "size_mib": 2.4441,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,7 +20,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00497,
+    "wavy_curb_max_curv": 0.00895,
     "max_parking_above_fsb_m": 0.0,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": null,
@@ -618,7 +618,7 @@
       "width": 8.0,
       "yawDeg": 0.0,
       "baseY": 207.157,
-      "height": 10.08,
+      "height": 9.16,
       "aabb": [
         1210.0,
         1220.5,
@@ -1501,6 +1501,18 @@
         "max_gap_vs_fsb_kerb_m": 0.0335,
         "min_curb_h_above_road_m": 0.1345,
         "max_curb_h_above_road_m": 0.1626
+      },
+      {
+        "name": "K29_nordhoff_north_curb",
+        "n_pts": 148,
+        "length_m": 38.92,
+        "max_curv_fine": 0.00895,
+        "max_curv_1m": 0.00755,
+        "max_step_1m": 0.0265,
+        "min_gap_vs_fsb_kerb_m": 0.03,
+        "max_gap_vs_fsb_kerb_m": 0.035,
+        "min_curb_h_above_road_m": 0.1333,
+        "max_curb_h_above_road_m": 0.1611
       }
     ],
     "bldg_custom_details": [
@@ -2032,9 +2044,9 @@
           -698.2,
           -690.2
         ],
-        "plinth_h": 1.78,
+        "plinth_h": 0.86,
         "gmin": 207.157,
-        "eave_y": 214.837,
+        "eave_y": 213.917,
         "roof_h": 2.4,
         "mask": {
           "minX": 1209.85,
@@ -2288,35 +2300,17 @@
           "maxZ": -571.6,
           "label": "mz26_gap_1125_shed"
         }
+      },
+      {
+        "building": "mz30_sw1_praxis",
+        "detail": "clean_sign_overlay",
+        "mat": "ShopSign_c30312dc09",
+        "text": "PRAXIS AM LOHWEG",
+        "font_px": 72,
+        "text_w_px": 262
       }
     ],
     "parking_aprons": [
-      {
-        "name": "Drive23_south_garage",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0443,
-        "rect": [
-          1015.5,
-          1018.3,
-          -640.32,
-          -638.8
-        ],
-        "mat": "cobble_cool_de",
-        "draped_lanes": false
-      },
-      {
-        "name": "Walk23_south_door",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
-        "rect": [
-          1011.45,
-          1012.75,
-          -640.32,
-          -638.8
-        ],
-        "mat": "block_warm_de",
-        "draped_lanes": false
-      },
       {
         "name": "Drive23_mitte_garage",
         "max_above_fsb_m": 0.0445,
@@ -2500,19 +2494,6 @@
         "draped_lanes": false
       },
       {
-        "name": "Drive28_east_garage",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
-        "rect": [
-          1211.3,
-          1213.9,
-          -690.2,
-          -685.2
-        ],
-        "mat": "cobble_cool_de",
-        "draped_lanes": false
-      },
-      {
         "name": "Walk28_east_door",
         "max_above_fsb_m": 0.04,
         "min_clearance_m": 0.012,
@@ -2630,17 +2611,56 @@
         "draped_lanes": false
       },
       {
-        "name": "Plaza29_tower_south_fore",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0387,
-        "rect": [
-          1174.9,
-          1184.8,
-          -453.45,
-          -451.2
+        "name": "Drive23_south_garage_ramp",
+        "sloped_overlay": true,
+        "mat": "cobble_cool_de",
+        "x_range": [
+          1015.25,
+          1018.55
         ],
+        "y_range": [
+          208.128,
+          208.345
+        ]
+      },
+      {
+        "name": "Walk23_south_door_ramp",
+        "sloped_overlay": true,
         "mat": "block_warm_de",
-        "draped_lanes": false
+        "x_range": [
+          1011.4,
+          1012.95
+        ],
+        "y_range": [
+          208.205,
+          208.345
+        ]
+      },
+      {
+        "name": "Drive28_east_garage_ramp",
+        "sloped_overlay": true,
+        "mat": "cobble_cool_de",
+        "x_range": [
+          1211.18,
+          1213.98
+        ],
+        "y_range": [
+          207.385,
+          208.012
+        ]
+      },
+      {
+        "name": "K29_nordhoff_north_pavement",
+        "sloped_overlay": true,
+        "mat": "block_warm_de",
+        "x_range": [
+          1151.0,
+          1189.5
+        ],
+        "y_range": [
+          204.001,
+          205.222
+        ]
       }
     ],
     "hedges": [
@@ -2648,73 +2668,85 @@
         "name": "hedge23_south_w",
         "height": 1.05,
         "width": 0.7,
-        "stations": 6
+        "stations": 6,
+        "card_only": true
       },
       {
         "name": "hedge23_south_e",
         "height": 1.05,
         "width": 0.7,
-        "stations": 6
+        "stations": 6,
+        "card_only": true
       },
       {
         "name": "hedge23_mitte_w",
         "height": 1.0,
         "width": 0.7,
-        "stations": 7
+        "stations": 7,
+        "card_only": true
       },
       {
         "name": "hedge23_mitte_e",
         "height": 1.0,
         "width": 0.7,
-        "stations": 7
+        "stations": 7,
+        "card_only": true
       },
       {
         "name": "hedge23_garage_e",
         "height": 0.95,
         "width": 0.68,
-        "stations": 6
+        "stations": 6,
+        "card_only": true
       },
       {
         "name": "hedge23_row_w",
         "height": 1.05,
         "width": 0.7,
-        "stations": 10
+        "stations": 10,
+        "card_only": true
       },
       {
         "name": "hedge26_center_w",
         "height": 1.02,
         "width": 0.7,
-        "stations": 8
+        "stations": 8,
+        "card_only": true
       },
       {
         "name": "hedge26_south_e",
         "height": 1.02,
         "width": 0.7,
-        "stations": 7
+        "stations": 7,
+        "card_only": true
       },
       {
         "name": "hedge29_nh_e",
         "height": 1.05,
         "width": 0.7,
-        "stations": 8
+        "stations": 8,
+        "card_only": true
       },
       {
         "name": "hedge29_bing_s",
         "height": 1.02,
         "width": 0.7,
-        "stations": 6
+        "stations": 6,
+        "card_only": true
       },
       {
         "name": "hedge29_bing_w",
         "height": 1.05,
         "width": 0.7,
-        "stations": 9
+        "stations": 9,
+        "card_only": true
       },
       {
         "name": "hedge29_north_s",
         "height": 1.05,
         "width": 0.7,
-        "stations": 10
+        "stations": 10,
+        "card_only": true
       }
     ],
     "fences": [
@@ -2748,6 +2780,16 @@
       }
     ],
     "walls": [
+      {
+        "name": "curb28_ramp_w",
+        "L": 7.64,
+        "side_curb": true
+      },
+      {
+        "name": "curb28_ramp_e",
+        "L": 6.78,
+        "side_curb": true
+      },
       {
         "name": "wall28_west_n_00",
         "mid": [

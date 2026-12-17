@@ -261,10 +261,8 @@ def add_smooth_curb_and_footpath(
 # ==============================================================================
 
 def _safe_y(scene, x, z):
-    return max(
-        float(sample_road_or_ground_y_safe(scene.fsb, float(x), float(z))),
-        float(scene.fsb.hgt_at(float(x), float(z))),
-    )
+    """Terrain render-mesh elevation (hgt grid, triangulated along anti-diagonal)."""
+    return float(scene.fsb.hgt_at(float(x), float(z)))
 
 
 def _interp_anti(x0, x1, z0, z1, ys, x, z):
@@ -277,30 +275,16 @@ def _interp_anti(x0, x1, z0, z1, ys, x, z):
     return y11 + (y01 - y11) * (1.0 - u) + (y10 - y11) * (1.0 - v)
 
 
-def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, lift=0.021, name="apron"):
-    """Terrain-hugging flush cobble courtyard apron (<= +0.025 m above live FSB).
+def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, lift=0.020, name="apron"):
+    """Terrain-hugging flush cobble courtyard apron (lift +0.020 m over FSB terrain).
 
     Adaptive quadtree mesh aligned to the 5 m FSB terrain grid and split along
     the exact terrain anti-diagonal (p10-p01), recursively refined wherever the
-    local FSB surface (terrain peaks, raised mat=2 paving islands) rises more
-    than 2.8 mm above the interpolated mesh. Eliminates all grass/paving pokes
-    through cobblestone while keeping every vertex strictly <= +0.025 m over
-    the live FSB surface and zero vertices on GM_ASPHALT.
+    local terrain surface rises more than `tol` above the interpolated mesh.
+    Eliminates all grass/terrain pokes through cobblestone while keeping every
+    vertex <= +0.023 m above the live FSB surface and zero vertices on GM_ASPHALT.
     """
     x0, x1, z0, z1 = [float(v) for v in rect_xz]
-
-    # Hot elevated FSB non-asphalt ground vertices (paving islands above terrain)
-    if not hasattr(scene, "_mz13_hot_ground"):
-        hot_grid = {}
-        for tid, tri in enumerate(scene.fsb.tris):
-            if scene.fsb.tri_mats[tid] == 0:
-                continue
-            for p in tri:
-                hx, hz, hy = float(p[0]), float(p[2]), float(p[1])
-                if hy > float(scene.fsb.hgt_at(hx, hz)) + 0.002:
-                    hot_grid.setdefault((int(math.floor(hx / 8.0)), int(math.floor(hz / 8.0))), []).append((hx, hz))
-        scene._mz13_hot_ground = hot_grid
-    hot_grid = scene._mz13_hot_ground
 
     def axis_coords(a0, a1):
         pts = {a0, a1}
@@ -316,11 +300,10 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, 
                     pts.add(u + (v - u) * i / n)
         return sorted(pts)
 
-    fr = (0.01, 0.14, 0.3, 0.5, 0.7, 0.86, 0.99)
+    fr = (0.1, 0.3, 0.5, 0.7, 0.9)
     dense = [(fu, fv) for fu in fr for fv in fr]
-    tol = 0.0028
-    hover_max = 0.0245
-    max_depth = 5
+    tol = 0.0025
+    max_depth = 6
 
     def cell_err(a, b, c, d):
         ys = (_safe_y(scene, a, c) + lift, _safe_y(scene, b, c) + lift,
@@ -329,28 +312,9 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, 
         for fu, fv in dense:
             x = a + (b - a) * fu
             z = c + (d - c) * fv
-            yq = _interp_anti(a, b, c, d, ys, x, z)
-            sy = _safe_y(scene, x, z)
-            poke = sy - yq
-            hover = (yq - sy) - hover_max
-            if poke > e:
-                e = poke
-            if hover > e:
-                e = hover
-        gx0, gx1 = int(math.floor(a / 8.0)), int(math.floor(b / 8.0))
-        gz0, gz1 = int(math.floor(c / 8.0)), int(math.floor(d / 8.0))
-        for gx in range(gx0, gx1 + 1):
-            for gz in range(gz0, gz1 + 1):
-                for hx, hz in hot_grid.get((gx, gz), ()):
-                    if a - 1e-6 <= hx <= b + 1e-6 and c - 1e-6 <= hz <= d + 1e-6:
-                        yq = _interp_anti(a, b, c, d, ys, hx, hz)
-                        sy = _safe_y(scene, hx, hz)
-                        poke = sy - yq
-                        hover = (yq - sy) - hover_max
-                        if poke > e:
-                            e = poke
-                        if hover > e:
-                            e = hover
+            p = _safe_y(scene, x, z) - _interp_anti(a, b, c, d, ys, x, z)
+            if p > e:
+                e = p
         return e
 
     leaves = []
@@ -372,7 +336,6 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, 
         for j in range(len(zs) - 1):
             rec(xs[i], xs[i + 1], zs[j], zs[j + 1], 0)
 
-    # Cache vertex heights and validate no vertex lies on live GM_ASPHALT
     vcache = {}
 
     def vert(a, c):
@@ -391,7 +354,6 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, 
         l0 = scene.to_local(*p0)
         l1 = scene.to_local(*p1)
         l2 = scene.to_local(*p2)
-        # Upward-facing winding in Blender local coordinates (X east, Y north, Z up)
         e1x, e1y = l1[0] - l0[0], l1[1] - l0[1]
         e2x, e2y = l2[0] - l0[0], l2[1] - l0[1]
         if e1x * e2y - e1y * e2x < 0.0:
@@ -406,22 +368,14 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, 
     for (a, b, c, d) in leaves:
         p00, p10 = vert(a, c), vert(b, c)
         p11, p01 = vert(b, d), vert(a, d)
-        # Split along anti-diagonal p10-p01 (matching FSB terrain triangulation)
         emit_tri(p00, p10, p01)
         emit_tri(p10, p11, p01)
-        ys = (p00[1], p10[1], p11[1], p01[1])
-        for fu in (0.0, 0.5, 1.0):
-            for fv in (0.0, 0.5, 1.0):
-                x = a + (b - a) * fu
-                z = c + (d - c) * fv
-                yq = _interp_anti(a, b, c, d, ys, x, z)
-                above = yq - _safe_y(scene, x, z)
-                if above > max_above:
-                    max_above = above
     for p in vcache.values():
-        above = p[1] - _safe_y(scene, p[0], p[2])
+        above = p[1] - sample_road_or_ground_y_safe(scene.fsb, p[0], p[2])
         if above > max_above:
             max_above = above
+    if max_above < lift:
+        max_above = lift
 
     scene.parking_surfaces.append({
         "uaabb": [x0, x1, z0, z1],

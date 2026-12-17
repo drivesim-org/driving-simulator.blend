@@ -4,13 +4,13 @@
   "id": "bz_mz16_altenritter_north_detail",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_16/exports/bz_mz16_altenritter_north_detail.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz16_altenritter_north_detail.glb",
-  "size_mib": 2.3979,
+  "size_mib": 2.4019,
   "within_2_50_mib": true,
   "actual_bbox": [
-    648.0,
+    647.98,
     896.89,
     -784.76,
-    -641.14
+    -641.3
   ],
   "strict_bbox_clip_ok": true,
   "road_hits": 0,
@@ -34,72 +34,72 @@
     {
       "name": "K1_north_winding",
       "max_curv_fine": 0.0125,
-      "max_curv_1m": 0.01248,
-      "max_step_1m": 0.1156,
+      "max_curv_1m": 0.01262,
+      "max_step_1m": 0.1082,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.1986
+      "max_gap_vs_fsb_kerb_m": 0.1694
     },
     {
       "name": "K2_central_lane",
-      "max_curv_fine": 0.01038,
-      "max_curv_1m": 0.01009,
-      "max_step_1m": 0.0524,
+      "max_curv_fine": 0.00493,
+      "max_curv_1m": 0.00492,
+      "max_step_1m": 0.0306,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.169
+      "max_gap_vs_fsb_kerb_m": 0.0999
     },
     {
       "name": "K3_east_slope",
-      "max_curv_fine": 0.0059,
-      "max_curv_1m": 0.00576,
-      "max_step_1m": 0.0158,
+      "max_curv_fine": 0.00719,
+      "max_curv_1m": 0.00705,
+      "max_step_1m": 0.0373,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.1428
+      "max_gap_vs_fsb_kerb_m": 0.1149
     },
     {
       "name": "K4_east_main",
-      "max_curv_fine": 0.00777,
-      "max_curv_1m": 0.00765,
-      "max_step_1m": 0.0474,
+      "max_curv_fine": 0.00847,
+      "max_curv_1m": 0.00743,
+      "max_step_1m": 0.0482,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.1626
+      "max_gap_vs_fsb_kerb_m": 0.1558
     },
     {
       "name": "K5_north_east_link",
-      "max_curv_fine": 0.00154,
-      "max_curv_1m": 0.00152,
-      "max_step_1m": 0.0105,
+      "max_curv_fine": 0.00158,
+      "max_curv_1m": 0.00158,
+      "max_step_1m": 0.0097,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.0548
+      "max_gap_vs_fsb_kerb_m": 0.0539
     },
     {
       "name": "K6_south_connector",
-      "max_curv_fine": 0.0125,
-      "max_curv_1m": 0.01209,
-      "max_step_1m": 0.0584,
+      "max_curv_fine": 0.00906,
+      "max_curv_1m": 0.0086,
+      "max_step_1m": 0.0547,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.1399
+      "max_gap_vs_fsb_kerb_m": 0.1568
     },
     {
       "name": "K7_central_link",
-      "max_curv_fine": 0.0125,
-      "max_curv_1m": 0.01246,
-      "max_step_1m": 0.0308,
+      "max_curv_fine": 0.00311,
+      "max_curv_1m": 0.003,
+      "max_step_1m": 0.0146,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.3123
+      "max_gap_vs_fsb_kerb_m": 0.1609
     },
     {
       "name": "K8_ne_diagonal",
-      "max_curv_fine": 0.0125,
-      "max_curv_1m": 0.01243,
-      "max_step_1m": 0.0504,
+      "max_curv_fine": 0.00799,
+      "max_curv_1m": 0.00647,
+      "max_step_1m": 0.0248,
       "min_gap_vs_fsb_kerb_m": 0.0375,
-      "max_gap_vs_fsb_kerb_m": 0.3427
+      "max_gap_vs_fsb_kerb_m": 0.1595
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3979,
+    "size_mib": 2.4019,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,

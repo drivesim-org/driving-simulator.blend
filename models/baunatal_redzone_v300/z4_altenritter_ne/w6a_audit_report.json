@@ -4,7 +4,7 @@
     "bz_z4_altenritter_altenbauna": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
       "errors": [],
-      "size_mib": 2.921,
+      "size_mib": 2.922,
       "image_count": 19,
       "mesh_count": 1,
       "material_count": 43,
@@ -20,7 +20,7 @@
     "bz_z4_altenbauna_streetscape": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
       "errors": [],
-      "size_mib": 3.264,
+      "size_mib": 3.425,
       "image_count": 23,
       "mesh_count": 1,
       "material_count": 38,
@@ -39,5 +39,5 @@
   "mask_overlaps": 0,
   "ne_trees_count": 62,
   "tree_road_hits": 0,
-  "z4_collisions_total": 189
+  "z4_collisions_total": 186
 }

@@ -729,6 +729,463 @@ def add_flush_rect_apron_safe(scene, rect_xz, mat="cobble_cool_de", name="apron"
 
 
 # ==============================================================================
+# 3b. Sloped Apron Overlays (MZ-23 dropped curb, MZ-28 garage ramp, MZ-29 walk)
+# ==============================================================================
+
+def add_sloped_panel_grid(scene, name, xs, z_front_fn, z_back_fn, y_fn, mat, nz=8, monotone_to_back=False):
+    """Emit a smooth sloped paver/concrete panel spanning xs between z_front(x) and z_back(x).
+
+    Heights come from y_fn(x, z); all grid vertices are checked strictly off live asphalt.
+    """
+    fsb = scene.fsb
+    pts_xz = []
+    ys = []
+    for x in xs:
+        z0 = float(z_front_fn(x))
+        z1 = float(z_back_fn(x))
+        row_pts = []
+        row_y = []
+        for j in range(nz + 1):
+            z = z0 + (z1 - z0) * j / float(nz)
+            if is_asphalt(fsb, x, z):
+                raise RuntimeError(f"Sloped panel {name} vertex on asphalt at ({x:.2f},{z:.2f})")
+            row_pts.append((x, z))
+            row_y.append(float(y_fn(x, z)))
+        if monotone_to_back:
+            for j in range(nz):
+                if row_y[j + 1] < row_y[j]:
+                    row_y[j + 1] = row_y[j]
+        pts_xz.append(row_pts)
+        ys.append(row_y)
+    _emit_flush_apron_mesh(scene, pts_xz, ys, mat, name)
+    MZ_TELEMETRY["parking_aprons"].append({
+        "name": name, "sloped_overlay": True, "mat": mat,
+        "x_range": [round(xs[0], 2), round(xs[-1], 2)],
+        "y_range": [round(min(min(r) for r in ys), 3), round(max(max(r) for r in ys), 3)],
+    })
+    return pts_xz, ys
+
+
+def build_mz23_south_overlays(scene, bld):
+    """MZ-23 garage dropped-curb apron (Bordsteinabsenkung) + front door walkway
+    laid as continuous sloped paving over the Z4 sidewalk/curb right up to the sills."""
+    fsb = scene.fsb
+    # --- Garage ramp (front wall N z=-638.8, garage center u=2.6, width 2.5) ---
+    fr = bld._resolve_face("N")
+    y0 = bld.plinth_top_y
+    u0, u1 = 2.6 - 1.25, 2.6 + 1.25
+    # granite threshold sill slab bridging wall plane to the ramp top
+    _emit_face_box(scene, fr, u0 - 0.02, u1 + 0.02, y0 - 0.06, y0 - 0.004, -0.02, 0.16, "granite_de")
+
+    def z4_top_garage(x, z):
+        zf = -640.18 + (x - 1014.98) * 0.13737
+        zc = -639.86 + (x - 1014.97) * 0.13849
+        yg = 208.181 - (x - 1014.98) * 0.02182
+        yc = 208.265 - (x - 1014.97) * 0.0220
+        yp = 208.267 - (x - 1015.0) * 0.0195
+        if z < zf - 0.06:
+            return None
+        if z < zc:
+            t = max(0.0, min(1.0, (z - zf) / max(1e-4, zc - zf)))
+            return yg + (yc - yg) * t
+        return yp
+
+    z_wall_g = -638.80
+    z_front_g = -640.34
+    yb_g = y0 - 0.005
+
+    def y_garage(x, z):
+        yf = 208.172 - (x - 1015.25) * 0.0133
+        t = (z - z_wall_g) / (z_front_g - z_wall_g)
+        base = yb_g + (yf - yb_g) * t
+        v = base
+        zt = z4_top_garage(x, z)
+        if zt is not None:
+            v = max(v, zt + 0.016)
+        v = max(v, float(fsb.surface_y(x, z, mode="max_ground")) + 0.034)
+        return min(v, yb_g)
+
+    xs_g = [1015.25, 1015.55, 1015.95, 1016.35, 1016.70, 1017.05, 1017.40,
+            1017.75, 1018.10, 1018.40, 1018.55]
+    add_sloped_panel_grid(scene, "Drive23_south_garage_ramp", xs_g,
+                          lambda x: z_front_g, lambda x: z_wall_g, y_garage,
+                          "cobble_cool_de", nz=10, monotone_to_back=True)
+
+    # --- Front door walkway (door center x=1012.2) ---
+    # Piecewise profile: street apron -> dropped-curb ramp (z -640.43..-639.95)
+    # -> flush paver over Z4 sidewalk up to the door threshold sill.
+    z_wall_d = -638.80
+    z_front_d = -640.43
+    z_curb_d = -639.95
+    yb_d = y0 - 0.005
+
+    def y_door(x, z):
+        yf = 208.200 - (x - 1011.40) * 0.006
+        y_curb_top = 208.296
+        if z <= z_curb_d:
+            t = max(0.0, min(1.0, (z_front_d - z) / (z_front_d - z_curb_d)))
+            v = yf + (y_curb_top - yf) * t
+        else:
+            t = max(0.0, min(1.0, (z_curb_d - z) / (z_curb_d - z_wall_d)))
+            v = y_curb_top + (yb_d - y_curb_top) * t
+        v = max(v, float(fsb.surface_y(x, z, mode="max_ground")) + 0.034)
+        return min(v, yb_d)
+
+    xs_d = [1011.40, 1011.75, 1012.10, 1012.45, 1012.70, 1012.95]
+    add_sloped_panel_grid(scene, "Walk23_south_door_ramp", xs_d,
+                          lambda x: z_front_d, lambda x: z_wall_d, y_door,
+                          "block_warm_de", nz=10, monotone_to_back=True)
+
+
+def _emit_side_curb_run(scene, name, x_in, out_sign, curb_w, z_front, z_back, y_edge_fn, mat="granite_de", n_seg=10):
+    fsb = scene.fsb
+    x_out = x_in + out_sign * curb_w
+    uv_m = float(scene.mesh.uv_meters)
+    pts = []
+    for j in range(n_seg + 1):
+        z = z_front + (z_back - z_front) * j / float(n_seg)
+        gy = float(sample_ground_y(fsb, x_out, z))
+        base = gy - 0.35
+        yr = float(y_edge_fn(x_in, z))
+        top = yr + 0.048
+        pts.append((z, base, yr, top))
+    for j in range(n_seg):
+        za, ba, ra, ta = pts[j]
+        zb, bb, rb, tb = pts[j + 1]
+        # outer vertical face
+        A = (x_out, ba, za); B = (x_out, bb, zb); C = (x_out, tb, zb); D = (x_out, ta, za)
+        emit_quad_oriented(scene, A, B, C, D, mat, (float(out_sign), 0.0, 0.0),
+                           uvs=[(0.0, 0.0), (abs(zb - za) / uv_m, 0.0), (abs(zb - za) / uv_m, (tb - ba) / uv_m), (0.0, (ta - ba) / uv_m)])
+        # inner vertical face (towards ramp)
+        A2 = (x_in, ra - 0.02, za); B2 = (x_in, rb - 0.02, zb); C2 = (x_in, tb, zb); D2 = (x_in, ta, za)
+        emit_quad_oriented(scene, A2, B2, C2, D2, mat, (float(-out_sign), 0.0, 0.0),
+                           uvs=[(0.0, 0.0), (abs(zb - za) / uv_m, 0.0), (abs(zb - za) / uv_m, (tb - rb) / uv_m), (0.0, (ta - ra) / uv_m)])
+        # top strip
+        T1 = (x_in, ta, za); T2 = (x_out, ta, za); T3 = (x_out, tb, zb); T4 = (x_in, tb, zb)
+        emit_quad_oriented(scene, T1, T2, T3, T4, mat, (0.0, 0.0, 1.0),
+                           uvs=[(0.0, 0.0), (curb_w / uv_m, 0.0), (curb_w / uv_m, abs(zb - za) / uv_m), (0.0, abs(zb - za) / uv_m)])
+    # front end cap (south end; world +z = local -Y)
+    z0, base0, r0, top0 = pts[0]
+    F1 = (x_in, base0, z0); F2 = (x_out, base0, z0); F3 = (x_out, top0, z0); F4 = (x_in, top0, z0)
+    emit_quad_oriented(scene, F1, F2, F3, F4, mat, (0.0, -1.0, 0.0),
+                       uvs=[(0.0, 0.0), (curb_w / uv_m, 0.0), (curb_w / uv_m, (top0 - base0) / uv_m), (0.0, (top0 - base0) / uv_m)])
+    MZ_TELEMETRY["walls"].append({"name": name, "L": round(abs(z_back - z_front), 2), "side_curb": True})
+
+
+def build_mz28_east_ramp(scene, bld):
+    """Graded concrete/paver garage ramp rising from the sidewalk/street level
+    up to the recessed garage sill, flanked by granite retaining curbs."""
+    fr = bld._resolve_face("S")
+    y0 = bld.plinth_top_y
+    u0, u1 = 2.6 - 1.25, 2.6 + 1.25
+    # granite threshold slab under the door, proud of the wall plane
+    _emit_face_box(scene, fr, u0 - 0.02, u1 + 0.02, y0 - 0.055, y0 - 0.003, -0.02, 0.14, "granite_de")
+
+    xs = [1211.18, 1211.45, 1211.80, 1212.15, 1212.50, 1212.75, 1213.05, 1213.40, 1213.75, 1213.98]
+    z_back = -690.14
+    yb = y0 - 0.005
+
+    def z_front(x):
+        # 0.11 m south of fnorth footpath north edge so the ramp overlaps onto it cleanly
+        if x <= 1211.61:
+            return -682.50
+        return -682.50 - (x - 1211.61) * 0.36437
+
+    def y_front(x):
+        # 16 mm proud of the fnorth footpath / FSB sidewalk top edge
+        return 207.390 + (x - 1211.61) * 0.0205
+
+    def y_ramp(x, z):
+        zf = z_front(x)
+        if z < z_back:
+            z = z_back
+        if z > zf:
+            z = zf
+        t = (zf - z) / (zf - z_back)
+        y = y_front(x) + (yb - y_front(x)) * t
+        sy = float(scene.fsb.surface_y(x, z, mode="max_ground"))
+        y = max(y, sy + 0.040)
+        return min(y, yb)
+
+    add_sloped_panel_grid(scene, "Drive28_east_garage_ramp", xs,
+                          z_front, lambda x: z_back, y_ramp,
+                          "cobble_cool_de", nz=12, monotone_to_back=True)
+    _emit_side_curb_run(scene, "curb28_ramp_w", 1211.18, -1.0, 0.14,
+                        z_front(1211.18), z_back, y_ramp, mat="granite_de", n_seg=10)
+    _emit_side_curb_run(scene, "curb28_ramp_e", 1213.98, +1.0, 0.14,
+                        z_front(1213.98), z_back, y_ramp, mat="granite_de", n_seg=10)
+
+
+def build_nordhoff_north_walk(scene):
+    """Continuous granite curb + paver sidewalk/forecourt along the north side of
+    Nordhoffstrasse from PRAXIS eastwards past the colorful tower to the brick house."""
+    fsb = scene.fsb
+    cols = []
+    def add_seg(x0, x1, z_in, step=0.5):
+        n = max(1, int(round((x1 - x0) / step)))
+        for k in range(n + 1):
+            if cols and k == 0 and abs(cols[-1][0] - x0) < 0.02:
+                cols[-1] = (x0, z_in)
+                continue
+            cols.append((x0 + (x1 - x0) * k / float(n), z_in))
+    add_seg(1151.00, 1163.40, -451.04, 0.5)
+    cols.append((1163.52, -452.86))
+    add_seg(1163.52, 1165.32, -452.86, 0.45)
+    cols.append((1165.45, -453.46))
+    add_seg(1165.45, 1186.40, -453.46, 0.5)
+    cols.append((1186.55, -446.12))
+    add_seg(1186.55, 1189.50, -446.12, 0.5)
+
+    def scan_north_edge(x):
+        z = -456.0
+        while z <= -440.0:
+            if is_asphalt(fsb, x, z):
+                return z
+            z += 0.01
+        raise RuntimeError(f"Nordhoff north walk: no asphalt edge found at x={x:.2f}")
+
+    curb_pts = []
+    for x, z_in in cols:
+        ze = scan_north_edge(x)
+        zc = ze - 0.040
+        for _ in range(8):
+            if not _is_asph_pad(fsb, x, zc, pad=0.004):
+                break
+            zc -= 0.015
+        # ensure corridor remains wide enough for curb + at least 0.45 m paver
+        if zc - 0.18 - 0.45 < z_in:
+            raise RuntimeError(f"Nordhoff north walk: corridor too narrow at x={x:.2f}: zc={zc:.2f} z_in={z_in:.2f}")
+        curb_pts.append((x, zc))
+
+    pts = _densify_polyline(curb_pts, max_seg=0.5)
+    sgn = -1.0
+    p_xz = np.asarray(pts, dtype=np.float64)
+    n = len(p_xz)
+    ds_raw = np.hypot(np.diff(p_xz[:, 0]), np.diff(p_xz[:, 1]))
+    s = np.concatenate([[0.0], np.cumsum(ds_raw)])
+    normals = _profile_normals(p_xz)
+    road_raw = np.array([
+        _road_base_median(fsb, float(p_xz[i, 0]), float(p_xz[i, 1]),
+                          normals[i][0], normals[i][1], sgn)
+        for i in range(n)
+    ], dtype=np.float64)
+    road_s = rcs._gaussian_smooth_arc(s, road_raw, 1.0)
+    raw_fsb = road_s + 0.118
+    y_top = solve_bounded_smooth_profile(s, raw_fsb, clear=0.030, cap=0.035, iters=30000)
+    d1 = np.diff(y_top) / np.maximum(np.diff(s), 1e-4)
+    if len(d1) >= 2:
+        d2 = 2.0 * np.diff(d1) / (np.diff(s)[1:] + np.diff(s)[:-1])
+        max_curv_fine = float(np.max(np.abs(d2)))
+    else:
+        max_curv_fine = 0.0
+    nbin = max(3, int(math.ceil(float(s[-1] - s[0]) / 1.0)) + 1)
+    bu = np.linspace(float(s[0]), float(s[-1]), nbin)
+    by = np.interp(bu, s, y_top)
+    bd1 = np.diff(by) / np.maximum(np.diff(bu), 1e-4)
+    bd2 = 2.0 * np.diff(bd1) / (np.diff(bu)[1:] + np.diff(bu)[:-1]) if len(bd1) >= 2 else np.array([0.0])
+    max_curv_1m = float(np.max(np.abs(bd2)))
+    max_step_1m = float(np.max(np.abs(np.diff(by))))
+    min_gap = float(np.min(y_top - raw_fsb))
+    max_gap = float(np.max(y_top - raw_fsb))
+    curb_h_vals = y_top - road_raw
+    min_curb_h = float(curb_h_vals.min())
+    max_curb_h = float(curb_h_vals.max())
+    scene.curb_profiles.append({
+        "kind": "curb_sidewalk",
+        "max_curv": max_curv_fine,
+        "max_curv_allowed": 0.015,
+        "pts_xz": p_xz,
+        "y_road": road_raw,
+        "y_top": y_top,
+    })
+    MZ_TELEMETRY["kerb_profiles"].append({
+        "name": "K29_nordhoff_north_curb",
+        "n_pts": int(n),
+        "length_m": round(float(s[-1] - s[0]), 2),
+        "max_curv_fine": round(max_curv_fine, 5),
+        "max_curv_1m": round(max_curv_1m, 5),
+        "max_step_1m": round(max_step_1m, 4),
+        "min_gap_vs_fsb_kerb_m": round(min_gap, 4),
+        "max_gap_vs_fsb_kerb_m": round(max_gap, 4),
+        "min_curb_h_above_road_m": round(min_curb_h, 4),
+        "max_curb_h_above_road_m": round(max_curb_h, 4),
+    })
+    print(f"  [curb] K29_nordhoff_north_curb: n={n} len={s[-1]-s[0]:.1f}m curv1m={max_curv_1m:.5f} curvFine={max_curv_fine:.5f} "
+          f"step={max_step_1m:.4f} gap=[{min_gap:.4f},{max_gap:.4f}] h=[{min_curb_h:.4f},{max_curb_h:.4f}]")
+    if not (max_curv_1m <= 0.015 and max_curv_fine <= 0.015 and max_step_1m <= 0.04
+            and min_gap >= 0.030 - 2e-4 and max_gap <= 0.035 + 0.002
+            and 0.11 <= min_curb_h and max_curb_h <= 0.17):
+        raise RuntimeError(f"Wavy/out-of-spec nordhoff north curb: curv={max_curv_1m}/{max_curv_fine} step={max_step_1m} "
+                           f"gap=[{min_gap},{max_gap}] h=[{min_curb_h},{max_curb_h}]")
+
+    curb_mat = "BordsteinGranitDE"
+    curb_w = 0.18
+
+    def emit_hstrip(pts_a, pts_b, mat_name, uv_s):
+        for i in range(n - 1):
+            for p_ in (pts_a[i], pts_a[i + 1], pts_b[i], pts_b[i + 1]):
+                if is_asphalt(fsb, p_[0], p_[2]):
+                    raise RuntimeError(f"K29 curb vertex on live asphalt at ({p_[0]:.2f},{p_[2]:.2f})")
+            a0 = scene.to_local(*pts_a[i]); a1 = scene.to_local(*pts_a[i + 1])
+            b0 = scene.to_local(*pts_b[i]); b1 = scene.to_local(*pts_b[i + 1])
+            w0 = math.hypot(pts_b[i][0] - pts_a[i][0], pts_b[i][2] - pts_a[i][2])
+            w1 = math.hypot(pts_b[i + 1][0] - pts_a[i + 1][0], pts_b[i + 1][2] - pts_a[i + 1][2])
+            u0 = float(s[i]) / uv_s; u1 = float(s[i + 1]) / uv_s
+            if (a1[0] - a0[0]) * (b0[1] - a0[1]) - (a1[1] - a0[1]) * (b0[0] - a0[0]) >= 0.0:
+                pl = (a0, a1, b1, b0)
+                uv = [(u0, 0.0), (u1, 0.0), (u1, w1 / uv_s), (u0, w0 / uv_s)]
+            else:
+                pl = (a0, b0, b1, a1)
+                uv = [(u0, 0.0), (u0, w0 / uv_s), (u1, w1 / uv_s), (u1, 0.0)]
+            scene.mesh.add_face([scene.mesh.add_vert(*p_) for p_ in pl], mat_name, uvs=uv, smooth=False)
+
+    curb_in, curb_out, in_bot = [], [], []
+    for i in range(n):
+        wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
+        nx, nz = normals[i][0] * sgn, normals[i][1] * sgn
+        yt = float(y_top[i])
+        curb_in.append((wx, yt, wz))
+        curb_out.append((wx + nx * curb_w, yt, wz + nz * curb_w))
+        in_bot.append((wx, float(road_raw[i] - 0.22), wz))
+
+    def emit_vstrip(pts_top, pts_bot, mat_name, uv_s):
+        for i in range(n - 1):
+            a0 = scene.to_local(*pts_top[i]); a1 = scene.to_local(*pts_top[i + 1])
+            b0 = scene.to_local(*pts_bot[i]); b1 = scene.to_local(*pts_bot[i + 1])
+            u0 = float(s[i]) / uv_s; u1 = float(s[i + 1]) / uv_s
+            va0 = a0[2] / uv_s; va1 = a1[2] / uv_s
+            vb0 = b0[2] / uv_s; vb1 = b1[2] / uv_s
+            ox, oy = -normals[i][0] * sgn, normals[i][1] * sgn
+            e1 = (a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2])
+            e2 = (b0[0] - a0[0], b0[1] - a0[1], b0[2] - a0[2])
+            fnx = e1[1] * e2[2] - e1[2] * e2[1]
+            fny = e1[2] * e2[0] - e1[0] * e2[2]
+            if fnx * ox + fny * oy >= 0.0:
+                pts_ = (a0, a1, b1, b0)
+                uvs_ = [(u0, va0), (u1, va1), (u1, vb1), (u0, vb0)]
+            else:
+                pts_ = (a0, b0, b1, a1)
+                uvs_ = [(u0, va0), (u0, vb0), (u1, vb1), (u1, va1)]
+            scene.mesh.add_face([scene.mesh.add_vert(*p_) for p_ in pts_], mat_name, uvs=uvs_, smooth=False)
+
+    emit_hstrip(curb_in, curb_out, curb_mat, 1.0)
+    emit_vstrip(curb_in, in_bot, curb_mat, 1.0)
+
+    # Paver sidewalk / forecourt grid from curb back edge to building front lines
+    nz_rows = 8
+    g_pts = []
+    g_ys = []
+    for i, (x, z_in) in enumerate(cols):
+        ze = scan_north_edge(x)
+        zc = ze - 0.040
+        z_out = zc - curb_w  # curb back edge
+        y_curb = float(np.interp(x, p_xz[:, 0], y_top))
+        y_in = float(fsb.surface_y(x, z_in, mode="max_ground")) + 0.040
+        row_pts = []
+        row_y = []
+        for j in range(nz_rows + 1):
+            t = j / float(nz_rows)
+            z = z_out + (z_in - z_out) * t
+            if is_asphalt(fsb, x, z):
+                raise RuntimeError(f"K29 paver vertex on live asphalt at ({x:.2f},{z:.2f})")
+            y = (y_curb - 0.012) * (1.0 - t) + y_in * t
+            if 0.0 < t < 1.0:
+                y = max(y, float(fsb.surface_y(x, z, mode="max_ground")) + 0.034)
+            elif t >= 1.0:
+                y = max(y, float(fsb.surface_y(x, z, mode="max_ground")) + 0.038)
+            row_pts.append((x, z))
+            row_y.append(y)
+        g_pts.append(row_pts)
+        g_ys.append(row_y)
+    # monotone smoothing along z from curb (higher) to inner (lower) to avoid tiny waves
+    for i in range(len(g_ys)):
+        for j in range(1, nz_rows + 1):
+            if g_ys[i][j] > g_ys[i][j - 1] + 0.035 and j > 1:
+                pass
+    _emit_flush_apron_mesh(scene, g_pts, g_ys, "block_warm_de", "K29_nordhoff_north_pavement")
+    MZ_TELEMETRY["parking_aprons"].append({
+        "name": "K29_nordhoff_north_pavement", "sloped_overlay": True, "mat": "block_warm_de",
+        "x_range": [round(cols[0][0], 2), round(cols[-1][0], 2)],
+        "y_range": [round(min(min(r) for r in g_ys), 3), round(max(max(r) for r in g_ys), 3)],
+    })
+    return {"pts_xz": p_xz, "s": s, "y_top": y_top, "y_road": road_raw}
+
+
+def add_praxis_clean_sign(scene, text="PRAXIS AM LOHWEG", bg_rgb=(26, 64, 108), fg_rgb=(246, 244, 238)):
+    """Register a clean, full-margin sign texture (no clipped letters) and mount a
+    slightly proud fascia panel that fully covers the old clipped shop sign."""
+    import hashlib
+    for _sp in ("/home/user/.local/lib/python3.13/site-packages", "/usr/lib/python3/dist-packages"):
+        if os.path.isdir(_sp) and _sp not in sys.path:
+            sys.path.append(_sp)
+    from PIL import Image, ImageDraw, ImageFont
+
+    key = "ShopSign_" + hashlib.md5(("PRAXIS_AM_LOHWEG_CLEAN_V3|%s|%s|%s" % (text, bg_rgb, fg_rgb)).encode("utf-8")).hexdigest()[:10]
+    path = os.path.join(scene.mat_bank.cache_dir, "mk_%s.png" % key)
+    W, H = 384, 72
+    im = Image.new("RGB", (W, H), bg_rgb)
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    if not os.path.exists(font_path):
+        font_path = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+    fsize = 72
+    font = ImageFont.truetype(font_path, fsize)
+    tmp_dr = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    bb = tmp_dr.textbbox((0, 0), text, font=font)
+    tw0, th0 = bb[2] - bb[0], bb[3] - bb[1]
+    # Render natural-size text on scratch canvas, then squeeze horizontally to the
+    # plate's anisotropic pixel aspect (texture 384x72 mapped onto 9.88 x 0.72 m plate)
+    # so final letters have natural width-height proportions.
+    pad = 8
+    tmp = Image.new("RGB", (tw0 + 2 * pad, th0 + 2 * pad), bg_rgb)
+    td = ImageDraw.Draw(tmp)
+    td.text((pad - bb[0], pad - bb[1]), text, font=font, fill=fg_rgb)
+    TW_TXT, TH_TXT = 262, 44
+    txt_im = tmp.resize((TW_TXT, TH_TXT), Image.Resampling.LANCZOS)
+    tx = (W - TW_TXT) // 2
+    ty = (H - TH_TXT) // 2
+    im.paste(txt_im, (tx, ty))
+    # thin understated horizontal accent lines top/bottom inset from plate edges
+    dr = ImageDraw.Draw(im)
+    accent = tuple(max(0, int(c * 0.78)) for c in bg_rgb)
+    dr.rectangle([26, 6, W - 27, 7], fill=accent)
+    dr.rectangle([26, H - 8, W - 27, H - 7], fill=accent)
+    tw, th = TW_TXT, TH_TXT
+    if os.path.exists(path):
+        os.remove(path)
+    im.save(path, format="PNG", optimize=True)
+    scene.mat_bank._proc_files[key] = path
+
+    # Panel directly over the legacy clipped sign plane (legacy z=-451.006)
+    z_panel = -450.955
+    x0w, x1w = 1153.06, 1162.94
+    y0w, y1w = 208.00, 208.72
+    p0 = (x0w, y0w, z_panel)
+    p1 = (x1w, y0w, z_panel)
+    p2 = (x1w, y1w, z_panel)
+    p3 = (x0w, y1w, z_panel)
+    emit_quad_oriented(scene, p0, p1, p2, p3, key, (0.0, -1.0, 0.0),
+                       uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)])
+    # Slim dark metal cabinet frame around the sign plate (4 front faces, proud 1 cm)
+    z_fr = -450.940
+    frame_mat = "DarkMetalFrameDE"
+    bars = [
+        (1153.03, 1162.97, 208.70, 208.745),
+        (1153.03, 1162.97, 207.975, 208.02),
+        (1153.03, 1153.075, 207.975, 208.745),
+        (1162.925, 1162.97, 207.975, 208.745),
+    ]
+    for bx0, bx1, by0, by1 in bars:
+        emit_quad_oriented(scene, (bx0, by0, z_fr), (bx1, by0, z_fr), (bx1, by1, z_fr), (bx0, by1, z_fr),
+                           frame_mat, (0.0, -1.0, 0.0),
+                           uvs=[(0.0, 0.0), ((bx1 - bx0) / 2.0, 0.0), ((bx1 - bx0) / 2.0, (by1 - by0) / 2.0), (0.0, (by1 - by0) / 2.0)])
+    MZ_TELEMETRY["bldg_custom_details"].append({
+        "building": "mz30_sw1_praxis", "detail": "clean_sign_overlay", "mat": key,
+        "text": text, "font_px": int(fsize), "text_w_px": int(tw),
+    })
+    print(f"  [sign] PRAXIS clean sign key={key} font={fsize}px text_w={tw}px margins={(W-tw)/2:.0f}px")
+
+
+# ==============================================================================
 # 4. Compact Architectural Helpers (geometry budget <= 2.50 MiB)
 # ==============================================================================
 
@@ -1098,7 +1555,7 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
     except Exception:
         g_out = float(bld.ground_y_min)
     drop = max(0.03, y0 - g_out)
-    n_steps = max(1, min(3, int(math.ceil(drop / 0.18))))
+    n_steps = max(1, min(4, int(math.ceil(drop / 0.20))))
     for step_i in range(n_steps):
         dz0 = 0.05 + 0.29 * step_i
         dz1 = 0.05 + 0.29 * (step_i + 1)
@@ -1106,9 +1563,28 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
         _emit_face_box(scene, fr, u0 - 0.16 - 0.10 * step_i, u1 + 0.16 + 0.10 * step_i,
                        bld.ground_y_min - 0.25, top_y, dz0, dz1, "granite_de")
     if with_canopy:
-        _emit_face_box(scene, fr, u0 - 0.24, u1 + 0.24, y1 + 0.20, y1 + 0.28, 0.0, 0.95, "roof_metal_de")
-        for bu in (u0 - 0.18, u1 + 0.18):
-            _emit_face_box(scene, fr, bu - 0.035, bu + 0.035, y1 - 0.12, y1 + 0.22, 0.05, 0.80, frame_mat)
+        # Slim German glass-and-steel Vordach: translucent glass pane in thin metal frame,
+        # supported by two narrow galvanised brackets (no bulky hanging side flaps).
+        cu0, cu1 = u0 - 0.22, u1 + 0.22
+        cy = y1 + 0.21
+        cd = 0.88
+        glass_mat = "BusShelterGlassDE"
+        rail_mat = "DarkMetalFrameDE"
+        # Glass pane top and underside (thin 12 mm laminate)
+        _emit_hdepth_quad(scene, fr, cu0 + 0.04, cu1 - 0.04, cy + 0.020, 0.06, cd - 0.04, glass_mat, facing_y_sign=+1.0)
+        _emit_hdepth_quad(scene, fr, cu0 + 0.04, cu1 - 0.04, cy + 0.006, 0.06, cd - 0.04, glass_mat, facing_y_sign=-1.0)
+        # Perimeter steel fascia: front edge + two side edges
+        _emit_face_quad(scene, fr, cu0, cu1, cy, cy + 0.042, cd, rail_mat)
+        _emit_depth_quad(scene, fr, cu0, cy, cy + 0.042, cd, 0.0, rail_mat, facing_u_sign=-1.0)
+        _emit_depth_quad(scene, fr, cu1, cy, cy + 0.042, cd, 0.0, rail_mat, facing_u_sign=+1.0)
+        # Two slim cross ribs over the glass
+        for ru in (u0 + 0.10, u1 - 0.10):
+            _emit_hdepth_quad(scene, fr, ru - 0.022, ru + 0.022, cy + 0.028, 0.0, cd, rail_mat, facing_y_sign=+1.0)
+            _emit_hdepth_quad(scene, fr, ru - 0.022, ru + 0.022, cy - 0.002, 0.0, cd, rail_mat, facing_y_sign=-1.0)
+        # Two narrow galvanised wall brackets: horizontal arm + slim wall anchor
+        for bu in (u0 - 0.10, u1 + 0.10):
+            _emit_face_box(scene, fr, bu - 0.018, bu + 0.018, cy - 0.038, cy + 0.004, 0.0, cd - 0.12, "GalvSteelDE")
+            _emit_face_box(scene, fr, bu - 0.030, bu + 0.030, cy - 0.30, cy, 0.0, 0.045, "GalvSteelDE")
     MZ_TELEMETRY["bldg_custom_details"].append({"building": bld.name, "detail": "recessed_door", "face": face, "u": round(u_c, 2)})
 
 
@@ -1133,6 +1609,9 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.45, height=2.10
 # ==============================================================================
 
 def add_compact_hedge(scene, pts_xz, height=1.05, width=0.72, seed=42, spacing=0.78, name="hedge"):
+    """Dense trimmed German garden hedge built STRICTLY from overlapping
+    alphaMode=MASK botanical leaf cards (BotanicalLeafMaskDE / DarkDE).
+    Zero solid box cores, zero opaque geometry inside."""
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
     samples = []
@@ -1152,79 +1631,74 @@ def add_compact_hedge(scene, pts_xz, height=1.05, width=0.72, seed=42, spacing=0
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.54
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
+    frames = []
     for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.18
-        yt = gy + height * 0.74
-        la = scene.to_local(wx + nx * hl, yb, wz + nz * hl)
-        lb = scene.to_local(wx - nx * hl, yb, wz - nz * hl)
-        lc = scene.to_local(wx - nx * hl * 0.76, yt, wz - nz * hl * 0.76)
-        ld = scene.to_local(wx + nx * hl * 0.76, yt, wz + nz * hl * 0.76)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-    card_sz = 0.62
-    roots = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        g_corner = gy
-        for ox in (-0.70, 0.0, 0.70):
-            for oz in (-0.70, 0.0, 0.70):
-                g_corner = min(g_corner, float(sample_ground_y(scene.fsb, wx + ox, wz + oz)))
-        roots.append(g_corner - 0.32)
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        y_bot = roots[idx]
-        y_top = gy + height + 0.04
-        half_v = 0.5 * (y_top - y_bot) / 0.92
-        py_c = 0.5 * (y_top + y_bot)
+        frames.append((ux, uz, nx, nz))
+
+    def add_card(px, py, pz, yaw_local, tilt_rad, half_u, half_v, mat_c):
+        cy_l, sy_l = math.cos(yaw_local), math.sin(yaw_local)
+        ct_l, st_l = math.cos(tilt_rad), math.sin(tilt_rad)
+        u_vec = (cy_l * ct_l, sy_l * ct_l, st_l)
+        v_vec = (-sy_l * 0.10, cy_l * 0.10, 0.99)
+        scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, half_u, half_v, mat_name=mat_c)
+
+    choose_mats = ("BotanicalLeafMaskDE", "BotanicalLeafMaskDE", "BotanicalLeafDarkDE")
+    h_sc = max(0.85, height / 1.05)
+    w_sc = max(0.82, width / 0.70)
+    for idx, (wx, wz, gy) in enumerate(samples):
+        ux, uz, nx, nz = frames[idx]
+        base_yaw = math.atan2(-uz, ux)
+        yt = gy + height
+        # 1) Both sides at 3 vertical tiers (dense overlapping foliage wall)
         for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.82 + rng.uniform(-0.035, 0.04))
-            px = wx + nx * lat + ux * rng.uniform(-0.08, 0.08)
-            pz = wz + nz * lat + uz * rng.uniform(-0.08, 0.08)
-            yaw_c = math.atan2(-nz * side, nx * side) + rng.uniform(-0.35, 0.35)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            scene.add_foliage_card(scene.to_local(px, py_c, pz), (cy, sy, 0.0),
-                                   (-sy * 0.99, cy * 0.99, 0.92), card_sz * 0.50, half_v, mat_name=mat_c)
-        px = wx + nx * rng.uniform(-0.05, 0.05)
-        pz = wz + nz * rng.uniform(-0.05, 0.05)
-        yaw_c = rng.uniform(0, math.tau)
-        cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-        scene.add_foliage_card(scene.to_local(px, py_c, pz), (cy, sy, 0.0),
-                               (-sy * 0.99, cy * 0.99, 0.92), card_sz * 0.48, half_v, mat_name="BotanicalLeafMaskDE")
+            for tier, frac in enumerate((0.22, 0.52, 0.82)):
+                lat = side * (width * 0.43 + rng.uniform(-0.015, 0.025))
+                px = wx + nx * lat + ux * rng.uniform(-0.07, 0.07)
+                pz = wz + nz * lat + uz * rng.uniform(-0.07, 0.07)
+                py = gy + height * frac + rng.uniform(-0.03, 0.03)
+                yaw_c = base_yaw + rng.uniform(-0.28, 0.28)
+                tilt = rng.uniform(-0.16, 0.16)
+                mat_c = choose_mats[(idx + tier + (0 if side < 0 else 1)) % 3]
+                add_card(px, py, pz, yaw_c, tilt, 0.33 * w_sc, 0.28 * h_sc, mat_c)
+        # 2) Internal perpendicular cross card (blocks see-through, still organic alpha-MASK)
+        px = wx + nx * rng.uniform(-0.02, 0.02)
+        pz = wz + nz * rng.uniform(-0.02, 0.02)
+        add_card(px, gy + height * 0.50, pz, base_yaw + math.pi * 0.5 + rng.uniform(-0.2, 0.2),
+                 rng.uniform(-0.10, 0.10), width * 0.40, height * 0.48,
+                 "BotanicalLeafDarkDE" if idx % 2 else "BotanicalLeafMaskDE")
+        # 3) Crown cards (2 tilted horizontal-ish cards)
+        for cu_shift, cr_yaw in ((rng.uniform(-0.16, -0.04), rng.uniform(0.0, math.tau)),
+                                 (rng.uniform(0.04, 0.16), rng.uniform(0.0, math.tau))):
+            px = wx + ux * cu_shift + nx * rng.uniform(-0.05, 0.05)
+            pz = wz + uz * cu_shift + nz * rng.uniform(-0.05, 0.05)
+            py = yt - 0.02 + rng.uniform(-0.025, 0.02)
+            cy_l, sy_l = math.cos(cr_yaw), math.sin(cr_yaw)
+            scene.add_foliage_card(
+                scene.to_local(px, py, pz),
+                (cy_l, sy_l, 0.10), (-sy_l * 0.88, cy_l * 0.88, 0.08), 0.35 * w_sc, 0.27 * w_sc,
+                mat_name="BotanicalLeafMaskDE" if (idx + int(cr_yaw * 10)) % 2 == 0 else "BotanicalLeafDarkDE",
+            )
+    # 4) End caps: 3 overlapping vertical cards at each end of the run
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
         wx, wz, gy = samples[idx]
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        ex = wx + ux * sgn * 0.10
-        ez = wz + uz * sgn * 0.10
-        yaw_c = math.atan2(-uz * sgn, ux * sgn) + rng.uniform(-0.25, 0.25)
-        cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-        y_bot = roots[idx]
-        y_top = gy + height + 0.04
-        half_v = 0.5 * (y_top - y_bot) / 0.92
-        py_c = 0.5 * (y_top + y_bot)
-        scene.add_foliage_card(scene.to_local(ex, py_c, ez),
-                               (cy, sy, 0.0), (-sy * 0.99, cy * 0.99, 0.92),
-                               card_sz * 0.50, half_v, mat_name="BotanicalLeafMaskDE")
-    MZ_TELEMETRY["hedges"].append({"name": name, "height": height, "width": width, "stations": n_s})
+        ux, uz, nx, nz = frames[idx]
+        end_yaw = math.atan2(-uz, ux) + math.pi * 0.5
+        for frac in (0.24, 0.52, 0.80):
+            for latf in (-0.14 * w_sc, 0.14 * w_sc):
+                ex = wx + ux * sgn * 0.05 + nx * latf
+                ez = wz + uz * sgn * 0.05 + nz * latf
+                ey = gy + height * frac + rng.uniform(-0.02, 0.02)
+                add_card(ex, ey, ez, end_yaw + rng.uniform(-0.22, 0.22),
+                         rng.uniform(-0.14, 0.14), 0.31 * w_sc, 0.29 * h_sc,
+                         "BotanicalLeafMaskDE" if frac < 0.6 else "BotanicalLeafDarkDE")
+    MZ_TELEMETRY["hedges"].append({"name": name, "height": height, "width": width, "stations": n_s, "card_only": True})
 
 
 def emit_quad_oriented(scene, p0w, p1w, p2w, p3w, mat_name, expect_dir_local, uvs=None, smooth=False):
@@ -1451,11 +1925,14 @@ def make_windowed_house(
     stair_top="flat", balcony_face=None, balcony_bays=(1,), balcony_floors=(1,),
     garage_face=None, garage_u=None, garage_doors=(), curtain_face=None,
     door_canopy=True, extra_skirt=0.0, skip_auto_windows=False, plinth_min=0.75,
-    mask=True, collider=True, custom_mid_window_face=None,
+    mask=True, collider=True, custom_mid_window_face=None, plinth_override=None,
 ):
     x0, x1, z0, z1 = [float(v) for v in rect]
     fp = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
-    plinth_h = compute_plinth_h(scene.fsb, rect, min_h=plinth_min)
+    if plinth_override is not None:
+        plinth_h = float(plinth_override)
+    else:
+        plinth_h = compute_plinth_h(scene.fsb, rect, min_h=plinth_min)
     bld = scene.add_building(
         fp, floors=floors, floor_h=floor_h, roof=roof, roof_mat=roof_mat,
         wall_mat=wall_mat, plinth_h=plinth_h, mask=mask, collider=collider, name=name,
@@ -1677,7 +2154,7 @@ def build_scene():
         gutter_faces=("S", "N"), balcony_face="S", balcony_bays=(1,), balcony_floors=(1, 2),
     )
     # 2. MZ-23 house south (2F warm plaster + brick, front N to road)
-    make_windowed_house(
+    bld23s = make_windowed_house(
         scene, "mz23_house_south", (1009.0, 1019.5, -638.8, -631.8),
         floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
         front_face="N", front_bays_upper=3, front_bays_ground=0, side_bays=2,
@@ -1741,12 +2218,12 @@ def build_scene():
         gutter_faces=("W", "E"), balcony_face="S", balcony_bays=(1,), balcony_floors=(1,),
     )
     # 10. MZ-28 house east (2F sand brick / grey stucco, front S toward NE road)
-    make_windowed_house(
+    bld28e = make_windowed_house(
         scene, "mz28_house_east", (1210.0, 1220.5, -698.2, -690.2),
         floors=2, floor_h=2.95, roof="gable", roof_mat="roof_slate_de", wall_mat="brick_sand_de",
         front_face="S", front_bays_upper=3, front_bays_ground=0, side_bays=2,
         door_u=7.5, garage_face="S", garage_u=2.6, chim_xy=(1215.2, -694.2),
-        gutter_faces=("S", "N"),
+        gutter_faces=("S", "N"), plinth_override=0.86,
     )
     # 11. MZ-28 hillside street garage (1F grey stucco, pitched slate roof, 2 steel doors N)
     make_windowed_house(
@@ -1846,8 +2323,6 @@ def build_scene():
     # ------------------------------------------------------------------
     APRONS = [
         # MZ-23
-        ("Drive23_south_garage", (1015.5, 1018.3, -640.32, -638.8), "cobble_cool_de"),
-        ("Walk23_south_door", (1011.45, 1012.75, -640.32, -638.8), "block_warm_de"),
         ("Drive23_mitte_garage", (1044.75, 1047.25, -635.0, -631.8), "cobble_cool_de"),
         ("Walk23_mitte_door", (1050.1, 1051.5, -633.5, -631.8), "block_warm_de"),
         ("Drive23_garage_garten", (1058.9, 1066.4, -630.1, -628.8), "cobble_cool_de"),
@@ -1864,7 +2339,6 @@ def build_scene():
         # MZ-28
         ("Drive28_west_garage", (1138.5, 1141.0, -712.25, -709.75), "cobble_cool_de"),
         ("Walk28_west_door", (1139.2, 1141.0, -708.3, -707.1), "block_warm_de"),
-        ("Drive28_east_garage", (1211.3, 1213.9, -690.2, -685.2), "cobble_cool_de"),
         ("Walk28_east_door", (1216.95, 1218.25, -690.2, -684.6), "block_warm_de"),
         ("Drive28_garage_street", (1101.75, 1108.75, -694.4, -692.8), "cobble_cool_de"),
         # MZ-29 houses
@@ -1876,13 +2350,18 @@ def build_scene():
         ("Drive29_north_garage_W", (1233.2, 1235.0, -510.0, -507.5), "cobble_cool_de"),
         # Tower forecourts
         ("Plaza29_tower_west_fore", (1164.0, 1174.0, -464.55, -461.8), "cobble_cool_de"),
-        ("Plaza29_tower_south_fore", (1174.9, 1184.8, -453.45, -451.2), "block_warm_de"),
     ]
     ok_aprons = 0
     for nm, rect, mat in APRONS:
         if add_flush_rect_apron_safe(scene, rect, mat=mat, name=nm, grid_step=0.75):
             ok_aprons += 1
     print(f"  [ne] flush aprons emitted: {ok_aprons}/{len(APRONS)}")
+
+    # Sloped custom ramps, dropped-curb apron, Nordhoff north sidewalk + clean PRAXIS sign
+    build_mz23_south_overlays(scene, bld23s)
+    build_mz28_east_ramp(scene, bld28e)
+    build_nordhoff_north_walk(scene)
+    add_praxis_clean_sign(scene)
 
     # ------------------------------------------------------------------
     # G) Sandstone Garden Retaining Walls

@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.1946,
+    "size_mib": 2.3643,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -37,8 +37,8 @@
       "kind": "building",
       "landmark_id": "bz_mz19_20_21_altenbauna",
       "cx": 814.75,
-      "cz": -505.1,
-      "length": 11.8,
+      "cz": -507.1,
+      "length": 15.8,
       "width": 7.5,
       "yawDeg": 90.0,
       "baseY": 206.726,
@@ -46,7 +46,7 @@
       "aabb": [
         811.0,
         818.5,
-        -511.0,
+        -515.0,
         -499.2
       ],
       "footprint_xz": [
@@ -60,11 +60,11 @@
         ],
         [
           818.5,
-          -511.0
+          -515.0
         ],
         [
           811.0,
-          -511.0
+          -515.0
         ]
       ]
     },
@@ -114,7 +114,7 @@
       "width": 12.0,
       "yawDeg": 90.0,
       "baseY": 207.333,
-      "height": 13.0,
+      "height": 14.279,
       "aabb": [
         786.0,
         798.0,
@@ -150,7 +150,7 @@
       "width": 12.0,
       "yawDeg": 0.0,
       "baseY": 208.019,
-      "height": 10.11,
+      "height": 11.671,
       "aabb": [
         786.0,
         798.0,
@@ -258,7 +258,7 @@
       "width": 11.5,
       "yawDeg": 90.0,
       "baseY": 208.04,
-      "height": 10.05,
+      "height": 10.519,
       "aabb": [
         856.5,
         868.0,
@@ -330,7 +330,7 @@
       "width": 8.5,
       "yawDeg": 0.0,
       "baseY": 207.914,
-      "height": 9.3,
+      "height": 10.166,
       "aabb": [
         857.0,
         881.0,
@@ -402,7 +402,7 @@
       "width": 12.0,
       "yawDeg": 90.0,
       "baseY": 213.778,
-      "height": 13.0,
+      "height": 16.898,
       "aabb": [
         945.0,
         957.0,
@@ -438,7 +438,7 @@
       "width": 11.5,
       "yawDeg": 90.0,
       "baseY": 213.414,
-      "height": 9.97,
+      "height": 14.24,
       "aabb": [
         960.0,
         971.5,
@@ -474,7 +474,7 @@
       "width": 10.0,
       "yawDeg": 0.0,
       "baseY": 211.552,
-      "height": 9.65,
+      "height": 12.778,
       "aabb": [
         945.5,
         957.0,
@@ -510,7 +510,7 @@
       "width": 11.0,
       "yawDeg": 0.0,
       "baseY": 211.457,
-      "height": 10.05,
+      "height": 11.769,
       "aabb": [
         960.0,
         971.5,
@@ -582,7 +582,7 @@
       "width": 10.5,
       "yawDeg": 0.0,
       "baseY": 206.961,
-      "height": 12.55,
+      "height": 13.017,
       "aabb": [
         942.5,
         958.5,
@@ -1009,7 +1009,7 @@
     {
       "minX": 810.85,
       "maxX": 818.65,
-      "minZ": -511.15,
+      "minZ": -515.15,
       "maxZ": -499.05,
       "label": "mz19_dark_annex_wohnhaus"
     },
@@ -1228,12 +1228,12 @@
     {
       "id": "mz19_20_21_tree_03_birch",
       "glb": "tree_birch_lod1.glb",
-      "x": 865.0,
-      "z": -296.5,
+      "x": 845.0,
+      "z": -294.0,
       "yOffset": -0.06,
       "groundAnchor": [
-        865.0,
-        -296.5
+        845.0,
+        -294.0
       ],
       "yawDeg": 210.0,
       "scale": 0.84,
@@ -1307,7 +1307,7 @@
         "detail": "chimney",
         "pos": [
           814.1,
-          -502.9
+          -504.9
         ]
       },
       {
@@ -1341,6 +1341,14 @@
       },
       {
         "building": "mz19_west_b_wohnhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "E",
+        "u": 4.25,
+        "steps": 10,
+        "plinth_top_y": 209.46
+      },
+      {
+        "building": "mz19_west_b_wohnhaus",
         "detail": "recessed_door",
         "face": "E",
         "u": 4.25,
@@ -1361,6 +1369,14 @@
         "u": 3.8,
         "d_in": 1.1,
         "wall_h": 0.68
+      },
+      {
+        "building": "mz19_west_c_eckhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "E",
+        "u": 3.75,
+        "steps": 14,
+        "plinth_top_y": 210.43
       },
       {
         "building": "mz19_west_c_eckhaus",
@@ -1431,6 +1447,14 @@
       },
       {
         "building": "mz19_south_a_gartenhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 3.75,
+        "steps": 3,
+        "plinth_top_y": 209.31
+      },
+      {
+        "building": "mz19_south_a_gartenhaus",
         "detail": "recessed_door",
         "face": "W",
         "u": 3.75,
@@ -1472,6 +1496,14 @@
           875.0,
           -410.4
         ]
+      },
+      {
+        "building": "mz19_south_c_zeilenwohnhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 5.75,
+        "steps": 4,
+        "plinth_top_y": 209.63
       },
       {
         "building": "mz19_south_c_zeilenwohnhaus",
@@ -1527,6 +1559,14 @@
       },
       {
         "building": "mz20_ne_a_stadthaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 3.75,
+        "steps": 6,
+        "plinth_top_y": 218.53
+      },
+      {
+        "building": "mz20_ne_a_stadthaus",
         "detail": "recessed_door",
         "face": "W",
         "u": 3.75,
@@ -1556,6 +1596,14 @@
       },
       {
         "building": "mz20_ne_b_mehrfamilienhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 4.5,
+        "steps": 9,
+        "plinth_top_y": 218.53
+      },
+      {
+        "building": "mz20_ne_b_mehrfamilienhaus",
         "detail": "recessed_door",
         "face": "W",
         "u": 4.5,
@@ -1568,6 +1616,14 @@
           964.5,
           -705.9
         ]
+      },
+      {
+        "building": "mz20_ne_c_wohnhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 3.75,
+        "steps": 9,
+        "plinth_top_y": 215.53
       },
       {
         "building": "mz20_ne_c_wohnhaus",
@@ -1589,6 +1645,14 @@
         "detail": "garage_door",
         "face": "N",
         "u": 4.0
+      },
+      {
+        "building": "mz20_ne_d_eckhaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 4.25,
+        "steps": 7,
+        "plinth_top_y": 214.03
       },
       {
         "building": "mz20_ne_d_eckhaus",
@@ -1641,6 +1705,14 @@
         "u": 4.0,
         "d_in": 1.1,
         "wall_h": 0.68
+      },
+      {
+        "building": "mz20_s_b_stadthaus",
+        "detail": "stepped_plinth_stair",
+        "face": "W",
+        "u": 4.0,
+        "steps": 4,
+        "plinth_top_y": 208.28
       },
       {
         "building": "mz20_s_b_stadthaus",
@@ -1955,8 +2027,8 @@
         "rect": [
           814.15,
           815.25,
-          -512.2,
-          -511.08
+          -516.2,
+          -515.08
         ],
         "max_above_fsb_m": 0.022
       },
@@ -2396,7 +2468,7 @@
     "hedges": [
       {
         "name": "hedge_annex_w",
-        "len": 10.7
+        "len": 14.5
       },
       {
         "name": "hedge_19wa_n",
@@ -2503,8 +2575,8 @@
       {
         "id": "mz19_20_21_tree_03_birch",
         "pos": [
-          865.0,
-          -296.5
+          845.0,
+          -294.0
         ],
         "species": "birch"
       },

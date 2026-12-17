@@ -20,7 +20,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00328,
+    "wavy_curb_max_curv": 0.00315,
     "max_parking_above_fsb_m": 0.022,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 22.62,
@@ -36,54 +36,54 @@
       "id": "bz_mz39_40_south_tram_W2_north_00",
       "kind": "wall",
       "landmark_id": "bz_mz39_40_south_tram",
-      "cx": 573.04,
+      "cx": 572.83,
       "cz": 296.85,
-      "length": 5.29,
+      "length": 5.27,
       "width": 0.34,
-      "yawDeg": 24.92,
-      "baseY": 213.035,
-      "height": 1.067,
+      "yawDeg": 24.43,
+      "baseY": 213.196,
+      "height": 0.95,
       "aabb": [
-        570.57,
-        575.52,
-        295.58,
-        298.12
+        570.36,
+        575.3,
+        295.61,
+        298.09
       ]
     },
     {
       "id": "bz_mz39_40_south_tram_W2_mid_00",
       "kind": "wall",
       "landmark_id": "bz_mz39_40_south_tram",
-      "cx": 576.09,
+      "cx": 575.81,
       "cz": 303.4,
-      "length": 3.64,
+      "length": 3.62,
       "width": 0.34,
-      "yawDeg": 24.87,
-      "baseY": 212.896,
+      "yawDeg": 24.44,
+      "baseY": 213.056,
       "height": 0.95,
       "aabb": [
-        574.36,
-        577.81,
-        302.48,
-        304.32
+        574.09,
+        577.53,
+        302.5,
+        304.3
       ]
     },
     {
       "id": "bz_mz39_40_south_tram_W2_south_00",
       "kind": "wall",
       "landmark_id": "bz_mz39_40_south_tram",
-      "cx": 579.49,
+      "cx": 579.16,
       "cz": 310.75,
-      "length": 4.85,
+      "length": 4.83,
       "width": 0.34,
-      "yawDeg": 24.87,
-      "baseY": 212.761,
+      "yawDeg": 24.44,
+      "baseY": 212.913,
       "height": 0.95,
       "aabb": [
-        577.22,
-        581.76,
-        309.58,
-        311.92
+        576.89,
+        581.43,
+        309.6,
+        311.9
       ]
     },
     {
@@ -391,25 +391,25 @@
       },
       {
         "name": "K3a_THA_North",
-        "max_curv_fine": 0.0118,
-        "max_curv_1m": 0.00328,
-        "max_step_1m": 0.0199,
+        "max_curv_fine": 0.01173,
+        "max_curv_1m": 0.00315,
+        "max_step_1m": 0.0195,
         "min_gap_vs_fsb_kerb_m": 0.0261,
-        "max_gap_vs_fsb_kerb_m": 0.149,
-        "max_curb_h_m": 0.2825,
-        "curb_top_above_road_max_m": 0.2825,
-        "curb_top_max_y_m": 213.666
+        "max_gap_vs_fsb_kerb_m": 0.1445,
+        "max_curb_h_m": 0.2836,
+        "curb_top_above_road_max_m": 0.2836,
+        "curb_top_max_y_m": 213.67
       },
       {
         "name": "K3b_THA_South",
-        "max_curv_fine": 0.00093,
-        "max_curv_1m": 0.00023,
-        "max_step_1m": 0.0059,
+        "max_curv_fine": 0.00069,
+        "max_curv_1m": 0.00021,
+        "max_step_1m": 0.0073,
         "min_gap_vs_fsb_kerb_m": 0.0261,
-        "max_gap_vs_fsb_kerb_m": 0.0846,
-        "max_curb_h_m": 0.3088,
-        "curb_top_above_road_max_m": 0.3088,
-        "curb_top_max_y_m": 213.293
+        "max_gap_vs_fsb_kerb_m": 0.0862,
+        "max_curb_h_m": 0.3203,
+        "curb_top_above_road_max_m": 0.3203,
+        "curb_top_max_y_m": 213.304
       }
     ],
     "bldg_custom_details": [
@@ -569,7 +569,7 @@
         "name": "walkway_tha_door",
         "kind": "walkway_strip",
         "rect": [
-          573.94,
+          573.72,
           580.62,
           299.55,
           301.45
@@ -580,7 +580,7 @@
         "name": "driveway_tha_garage",
         "kind": "walkway_strip",
         "rect": [
-          575.1,
+          574.8,
           581.02,
           305.4,
           308.55

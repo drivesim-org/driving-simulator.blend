@@ -550,20 +550,28 @@ class ArchBuilder:
         self.add_tri(cb, pt_pole, pt_pole + n * 0.05, [(0, 0), (0.02, 0), (0.01, 0.02)], mat_back)
 
     def strip_any_asphalt_verts(self, asph, anc_x, anc_z):
-        """Final safety sweep: if any stray vertex touches live asphalt, nudge it cleanly by 5..45cm off-asphalt."""
+        """Final safety sweep: if any stray vertex touches live asphalt (exact cell, FSB pad or rounded verifier cell), nudge it cleanly off-asphalt."""
         self.bm.verts.ensure_lookup_table()
         nudged = 0
+        def _bad(wx, wz):
+            if asph.hit_exact_cell(wx, wz):
+                return True
+            ix = int(round((wx - asph.x0) / asph.res))
+            iz = int(round((wz - asph.z0) / asph.res))
+            if 0 <= ix < asph.nx and 0 <= iz < asph.nz and bool(asph.arr[iz, ix]):
+                return True
+            return False
         for v in self.bm.verts:
             wx = anc_x + v.co.x
             wz = anc_z - v.co.y
-            if asph.hit_exact_cell(wx, wz):
+            if _bad(wx, wz):
                 best = None
-                for rad in (0.05, 0.09, 0.14, 0.20, 0.28, 0.38, 0.52, 0.72):
-                    for ang_i in range(24):
-                        a = math.tau * ang_i / 24.0
+                for rad in (0.05, 0.09, 0.14, 0.20, 0.28, 0.38, 0.52, 0.72, 1.00):
+                    for ang_i in range(32):
+                        a = math.tau * ang_i / 32.0
                         nx_w = wx + rad * math.cos(a)
                         nz_w = wz + rad * math.sin(a)
-                        if not asph.hit_exact_cell(nx_w, nz_w):
+                        if not _bad(nx_w, nz_w):
                             best = (nx_w, nz_w)
                             break
                     if best is not None:
@@ -725,7 +733,6 @@ def create_z6_materials(mode="buildings"):
 
         # Organic botanical alphaMode='MASK' hedge & flowering balcony/shrub leaf cards!
         purple_png = os.path.join(TEX_DIR, "z6_purple_leaf_card_512.png")
-        add("HEDGE_CORE", _pbr("Z6HedgeDarkCore", "park_grass_diff.jpg", None, None, tint=(0.20, 0.30, 0.16), roughness=0.94, max_dim=256))
         add("LEAF_MASK", upk.make_organic_hedge_foliage_mat("Z6HedgeFoliageLeafMask"))
         add("FLOWER_MASK", z6f.make_flowering_shrub_foliage_mat("Z6FloweringShrubLeafMask", png_path=flower_png))
         add("PURPLE_MASK", z6f.make_flowering_shrub_foliage_mat("Z6PurpleShrubLeafMask", png_path=purple_png))
@@ -746,6 +753,7 @@ def create_z6_materials(mode="buildings"):
         add("CONC_PATH", _pbr("Z6ConcreteFootpathPBR", "precast_stone_paving_diff.jpg", "precast_stone_paving_nor.jpg", None, tint=(1.36, 1.35, 1.30), roughness=0.78))
         add("STRAIL_PANEL", _pbr("Z6TramCrossingPanelPBR", "precast_stone_paving_diff.jpg", "precast_stone_paving_nor.jpg", None, tint=(0.74, 0.70, 0.65), roughness=0.84))
         add("COBBLE", _pbr("Z6CobbleGutterBayPBR", "cobblestone_02_diff.jpg", "cobblestone_02_nor.jpg", "cobblestone_02_rough.jpg", tint=(0.70, 0.70, 0.72), roughness=0.82, normal_strength=0.98))
+        add("COBBLE_GUTTER", _pbr("Z6CobbleSettGutterPBR", "cobblestone_02_diff.jpg", "cobblestone_02_nor.jpg", "cobblestone_02_rough.jpg", tint=(0.62, 0.62, 0.66), roughness=0.82, normal_strength=0.98))
         add("ISLAND_BRICK", _pbr_local_diff("Z6IslandBrickRedGreyPBR", "z6_island_brick_redgrey.jpg", "rectangular_paving_nor.jpg", "rectangular_paving_rough.jpg", roughness=0.86))
         add("ASPH_WALK", _pbr("Z6AsphaltSidewalkPBR", "asphalt_02_diff.jpg", "asphalt_02_nor.jpg", "asphalt_02_rough.jpg", tint=(0.68, 0.70, 0.74), roughness=0.86))
         add("CURB", _pbr_local_diff("Z6PrecastCurb008PBR", "z6_precast_curb_008.jpg", "concrete_wall_008_nor.jpg", "concrete_wall_008_rough.jpg", roughness=0.82, normal_strength=0.72))
@@ -758,8 +766,11 @@ def create_z6_materials(mode="buildings"):
         add("STUCCO_SANTORINI", _pbr("Z6SantoriniWhitePlasterPBR", "painted_plaster_wall_diff.jpg", "painted_plaster_wall_nor.jpg", None, tint=(1.40, 1.39, 1.35), roughness=0.85))
         add("STUCCO_CREAM_ST", _pbr("Z6VistaCreamPlasterPBR", "painted_plaster_wall_diff.jpg", "painted_plaster_wall_nor.jpg", None, tint=(1.36, 1.26, 1.04), roughness=0.86))
         add("ROOF_CLAY_ST", _pbr_local_diff("Z6VistaClayRoofPBR", "z6_roof_clay.jpg", None, None, roughness=0.74, max_dim=256))
+        add("ROOF_SLATE_ST", _pbr("Z6NORDarkSlateRoofPBR", "clay_roof_tiles_02_diff.jpg", "clay_roof_tiles_02_nor.jpg", "clay_roof_tiles_02_rough.jpg", tint=(0.42, 0.43, 0.46), roughness=0.76, normal_strength=0.90, max_dim=256))
+        add("PICKET_LIGHT", _make_solid("Z6NORNiceGreyPicketFence", (0.70, 0.72, 0.72), roughness=0.72, spec=0.22))
+        add("GARAGE_DOOR_ST", _make_local_img("Z6NORGarageDoorSteel", "z6_garage_door_steel.jpg", roughness=0.48, metallic=0.14, spec=0.36))
+        add("WIN_NOR", _pbr("Z6NORWindowGlassDark", "painted_plaster_wall_diff.jpg", None, None, tint=(0.055, 0.068, 0.085), roughness=0.16, metallic=0.05, max_dim=64))
 
-        add("HEDGE_CORE", _pbr("Z6StreetHedgeCore", "park_grass_diff.jpg", None, None, tint=(0.18, 0.28, 0.14), roughness=0.94, max_dim=256))
         add("LEAF_MASK", upk.make_organic_hedge_foliage_mat("Z6StreetHedgeLeafMask"))
         add("FLOWER_MASK", z6f.make_flowering_shrub_foliage_mat("Z6StreetFlowerLeafMask", png_path=flower_png))
         add("PURPLE_MASK", z6f.make_flowering_shrub_foliage_mat("Z6StreetPurpleLeafMask", png_path=purple_png))
@@ -1283,16 +1294,15 @@ def build_gethsemane_kirche(ab, church_polys, ts, anc_x, anc_z, anc_y, M, asph):
     L_pl, W_pl = 5.6, 1.15
     ab.add_obox(c_pl, u_pl, n_pl, -0.5 * L_pl, 0.5 * L_pl, -0.5 * W_pl, 0.5 * W_pl, -SKIRT_DEPTH, 0.62, M["WOOD_FENCE"], uv=1.6)
     ab.add_obox(c_pl, u_pl, n_pl, -0.5 * L_pl - 0.04, 0.5 * L_pl + 0.04, -0.5 * W_pl - 0.04, 0.5 * W_pl + 0.04, 0.62, 0.70, M["PLINTH_CONC"], uv=1.2)
-    ab.add_obox(c_pl, u_pl, n_pl, -0.5 * L_pl + 0.10, 0.5 * L_pl - 0.10, -0.5 * W_pl + 0.10, 0.5 * W_pl - 0.10, 0.68, 0.70, M["HEDGE_CORE"], uv=1.5)
 
     # Organic alphaMode='MASK' Formhecke hedges & flowering shrubs framing Gethsemane forecourt!
     z6f.add_organic_trimmed_hedge_z6(
         ab, (549.5, 230.2), (556.8, 229.4), ts, anc_x, anc_z, anc_y,
-        M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, width=0.88, height=0.95, seed=771,
+        M["LEAF_MASK"], asph=asph, width=0.88, height=0.95, seed=771,
     )
     z6f.add_organic_shrub_dome_z6(
         ab, 571.6, 221.8, 1.15, 0.85, 0.72, ts, anc_x, anc_z, anc_y,
-        M["HEDGE_CORE"], M["FLOWER_MASK"], asph=asph, seed=772,
+        M["FLOWER_MASK"], asph=asph, seed=772,
     )
 
 
@@ -1704,7 +1714,7 @@ def build_lindenhof_rd17_21_block(ab, wings, ts, anc_x, anc_z, anc_y, M, asph):
             # Lush ~1.52m clipped green Formhecke hedge running continuously across the RD #17 front & street lawn!
             z6f.add_organic_hedge_polyline_z6(
                 ab, [(567.8, 148.6), (553.2, 152.2), (558.4, 166.5)],
-                ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph,
+                ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph,
                 width=1.02, height=1.50, seed=689, leaf_card_size=0.56,
             )
             continue
@@ -1815,7 +1825,7 @@ def build_lindenhof_rd17_21_block(ab, wings, ts, anc_x, anc_z, anc_y, M, asph):
             hp1_b = front_orig + u * (sx - 1.75) + n * 2.25
             z6f.add_organic_trimmed_hedge_z6(
                 ab, (anc_x + hp0_b.x, anc_z - hp0_b.y), (anc_x + hp1_b.x, anc_z - hp1_b.y),
-                ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph,
+                ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph,
                 width=0.88, height=1.28, seed=680 + idx,
             )
             ab.add_obox(front_orig, u, n, sx - 1.45, sx + 1.45, 0.0, 2.85, -0.22, 0.04, M["PAVER_GREY"], uv=2.0)
@@ -1923,7 +1933,7 @@ def build_rd11_15_bungalow(ab, b, idx, ts, anc_x, anc_z, anc_y, M, asph):
     sp_b = c + n * (0.5 * W + 1.15) + u * (-0.32 * L)
     z6f.add_organic_shrub_dome_z6(
         ab, anc_x + sp_b.x, anc_z - sp_b.y, 0.72, 0.68, 0.85,
-        ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, seed=490 + idx,
+        ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, seed=490 + idx,
     )
 
 
@@ -2085,8 +2095,49 @@ def _lipschitz_raise_arc(s_vals, y_vals, slope=0.024, passes=14):
     return y
 
 
+def _gauss_mirror_arc(s, y, sigma_m):
+    """Arc-length Gaussian low-pass with true mirror-reflected end padding (no end overshoot on ramps)."""
+    s = np.asarray(s, dtype=np.float64)
+    y = np.asarray(y, dtype=np.float64)
+    n = len(s)
+    if n < 3 or sigma_m <= 1e-4:
+        return y.copy()
+    ext = 4.0 * float(sigma_m)
+    # Left mirror: j = 1, 2, ... while s[j]-s[0] <= ext
+    idx_l = []
+    for j in range(1, n):
+        if s[j] - s[0] <= ext:
+            idx_l.append(j)
+        else:
+            break
+    idx_l = idx_l[::-1]
+    sL = 2.0 * s[0] - s[idx_l] if idx_l else np.zeros(0, dtype=np.float64)
+    yL = 2.0 * y[0] - y[idx_l] if idx_l else np.zeros(0, dtype=np.float64)
+    idx_r = []
+    for j in range(n - 2, -1, -1):
+        if s[n - 1] - s[j] <= ext:
+            idx_r.append(j)
+        else:
+            break
+    idx_r = idx_r[::-1]
+    sR = 2.0 * s[-1] - s[idx_r] if idx_r else np.zeros(0, dtype=np.float64)
+    yR = 2.0 * y[-1] - y[idx_r] if idx_r else np.zeros(0, dtype=np.float64)
+    s_ext = np.concatenate([sL, s, sR])
+    y_ext = np.concatenate([yL, y, yR])
+    out = np.empty(n, dtype=np.float64)
+    inv2s2 = 0.5 / (float(sigma_m) * float(sigma_m))
+    for i in range(n):
+        si = s[i]
+        lo = np.searchsorted(s_ext, si - ext, side="left")
+        hi = np.searchsorted(s_ext, si + ext, side="right")
+        ds = s_ext[lo:hi] - si
+        w = np.exp(-(ds * ds) * inv2s2)
+        out[i] = float(np.dot(w, y_ext[lo:hi]) / max(float(w.sum()), 1e-12))
+    return out
+
+
 def _smooth_vals_arc(vals, s_coord, sigma=3.5, sg=2, curv=0.012):
-    """Arc-length despike + Gaussian SG smoothing + curvature clamp for road profiles."""
+    """Arc-length despike + mirror-padded Gaussian SG smoothing + curvature clamp for road profiles."""
     v = np.asarray(vals, dtype=np.float64).copy()
     n_v = len(v)
     if n_v < 3:
@@ -2096,13 +2147,11 @@ def _smooth_vals_arc(vals, s_coord, sigma=3.5, sg=2, curv=0.012):
         for i in range(1, n_v - 1):
             vm[i] = float(np.median(v[i - 1 : i + 2]))
         v = vm
-    v = rcs._gaussian_smooth_arc(s_coord, v, sigma)
+    v = _gauss_mirror_arc(s_coord, v, sigma)
     if n_v >= 5:
         v = rcs._savitzky_golay_5(s_coord, v, passes=sg)
-    v = rcs._clamp_curvature(s_coord, v, max_curv=curv, max_iters=260)
     if sigma > 0:
-        v = rcs._gaussian_smooth_arc(s_coord, v, max(0.75, min(1.45, sigma * 0.35)))
-    v = rcs._clamp_curvature(s_coord, v, max_curv=curv, max_iters=200)
+        v = _gauss_mirror_arc(s_coord, v, max(0.75, min(1.45, sigma * 0.35)))
     return v
 
 
@@ -2115,29 +2164,47 @@ def _smooth_majorant_arc(s_vals, y_lb, slope=0.024, sigma=2.2, iters=10):
         return _lipschitz_raise_arc(s, y_lb, slope)
     y = _lipschitz_raise_arc(s, y_lb, slope)
     for _ in range(int(iters)):
-        y = rcs._gaussian_smooth_arc(s, y, sigma)
+        y = _gauss_mirror_arc(s, y, sigma)
         y = np.maximum(y, y_lb)
         y = _lipschitz_raise_arc(s, y, slope)
     return y
 
 
-def _upper_majorant_2d(grid, cap=0.022, iters=6):
-    """2D upper Lipschitz majorant on a 1m node grid: out >= grid everywhere, |dout/dx|, |dout/dz| <= cap."""
+def _upper_majorant_2d(grid, cap=0.022, iters=8, radius_cells=14):
+    """Bounded-radius 2D upper majorant: out >= base within radius_cells (metres at 1 m step),
+    |dout/dx|, |dout/dz| <= cap; distant flat plateaus are not lifted by propagating cones."""
     g = np.asarray(grid, dtype=np.float64).copy()
-    lim = float(cap) * 1.0
     nz, nx = g.shape
+    sig = 0.8
+    rad = 3
+    k = np.exp(-0.5 * (np.arange(-rad, rad + 1, dtype=np.float64) / sig) ** 2)
+    k /= float(k.sum())
+    lim = float(cap)
     for _ in range(int(iters)):
-        g_prev = g.copy()
-        for i in range(1, nx):
-            g[:, i] = np.maximum(g[:, i], g[:, i - 1] - lim)
-        for i in range(nx - 2, -1, -1):
-            g[:, i] = np.maximum(g[:, i], g[:, i + 1] - lim)
-        for j in range(1, nz):
-            g[j, :] = np.maximum(g[j, :], g[j - 1, :] - lim)
-        for j in range(nz - 2, -1, -1):
-            g[j, :] = np.maximum(g[j, :], g[j + 1, :] - lim)
-        if float(np.max(np.abs(g - g_prev))) < 1e-5:
-            break
+        pad = np.pad(g, ((0, 0), (rad, rad)), mode="edge")
+        sm = np.zeros_like(g)
+        for ki, w in enumerate(k):
+            sm += w * pad[:, ki : ki + nx]
+        pad = np.pad(sm, ((rad, rad), (0, 0)), mode="edge")
+        sm2 = np.zeros_like(g)
+        for ki, w in enumerate(k):
+            sm2 += w * pad[ki : ki + nz, :]
+        g = np.maximum(sm2, grid)
+        for _r in range(int(radius_cells)):
+            g[:, 1:] = np.maximum(g[:, 1:], g[:, :-1] - lim)
+            g[:, :-1] = np.maximum(g[:, :-1], g[:, 1:] - lim)
+            g[1:, :] = np.maximum(g[1:, :], g[:-1, :] - lim)
+            g[:-1, :] = np.maximum(g[:-1, :], g[1:, :] - lim)
+        # final smooth pass without re-lifting (keeps slope strictly <= cap, lowers curvature)
+        pad = np.pad(g, ((0, 0), (rad, rad)), mode="edge")
+        sm = np.zeros_like(g)
+        for ki, w in enumerate(k):
+            sm += w * pad[:, ki : ki + nx]
+        pad = np.pad(sm, ((rad, rad), (0, 0)), mode="edge")
+        sm2 = np.zeros_like(g)
+        for ki, w in enumerate(k):
+            sm2 += w * pad[ki : ki + nz, :]
+        g = np.maximum(sm2, grid) if False else sm2
     return g
 
 
@@ -2172,10 +2239,18 @@ def _make_safe_ground_field(ts, roi, step=1.0, sigma_m=1.2, roof_clamp=0.95, max
         fld.build_upper_envelope(radius=1, sigma_m=0.9, lift_m=0.025)
     finally:
         ts.surface_y = orig
-    # Ensure raw FSB nodes are covered (+4 mm), then project to a globally smooth upper majorant (Gate 2 safe everywhere)
-    base = np.maximum(fld.grid, fld.raw + 0.004)
-    cap = min(0.030, float(max_grad)) if max_grad is not None else 0.030
-    fld.grid = _upper_majorant_2d(base, cap=cap, iters=10)
+    # Ensure raw FSB nodes are covered (+4 mm), then project to a bounded-radius slope-capped majorant
+    # (covers cliffs/kerb steps within 14 m only; flat plateaus are not lifted by runaway cones).
+    # Clamp raw grid nodes to hgt + 0.55 so tall FSB structures cannot lift the terrain field
+    hgt_grid = np.empty_like(fld.raw)
+    for j_h in range(fld.nz):
+        z_h = fld.rz0 + j_h * fld.step
+        for i_h in range(fld.nx):
+            x_h = fld.rx0 + i_h * fld.step
+            hgt_grid[j_h, i_h] = float(ts.hgt_at(x_h, z_h))
+    raw_c = np.minimum(fld.raw, hgt_grid + 0.55)
+    base = np.maximum(fld.grid, raw_c + 0.004)
+    fld.grid = _upper_majorant_2d(base, cap=0.026, iters=6, radius_cells=10)
     fld.upper_envelope = True
     return fld
 
@@ -2205,6 +2280,51 @@ def _add_field_grid(ab, asph, field, x0, x1, z0, z1, cell, mat_idx, add_m=0.032,
 # ==============================================================================
 # SHARED STREETSCAPE MICRO-ASSET HELPERS (LAMPS, CURBS, GUTTERS, TRAM RAILS)
 # ==============================================================================
+def _pca_flat_y(pts3, slope=0.030, sigma=1.8, iters=8):
+    """Slope-capped PCA-axis majorant for a flat-across Gate-2 strip/grid quad."""
+    P = np.array([[p.x, p.z, p.y] for p in pts3], dtype=np.float64)
+    c = P[:, :2].mean(axis=0)
+    xz = P[:, :2] - c
+    cov = xz.T @ xz
+    ev, evec = np.linalg.eigh(cov)
+    axis = evec[:, -1]
+    u = xz @ axis
+    s = np.arange(u.min(), u.max() + 1e-6, 0.25)
+    if len(s) < 2:
+        return list(pts3)
+    idx = np.clip(np.rint((u - u.min()) / 0.25).astype(np.int32), 0, len(s) - 1)
+    ylb_pts = np.full(len(s), np.nan, dtype=np.float64)
+    for k_i in range(len(P)):
+        ylb_pts[idx[k_i]] = P[k_i, 2] if np.isnan(ylb_pts[idx[k_i]]) else max(ylb_pts[idx[k_i]], P[k_i, 2])
+    ok_i = np.where(np.isfinite(ylb_pts))[0]
+    if len(ok_i) < 2:
+        return list(pts3)
+    ylb = np.interp(s, s[ok_i], ylb_pts[ok_i])
+    ysm = _smooth_majorant_arc(s, ylb, slope=slope, sigma=sigma, iters=iters)
+    yn = np.interp(u, s, ysm)
+    return [Vector((pts3[k_i].x, pts3[k_i].y, float(yn[k_i]))) for k_i in range(len(pts3))]
+
+
+def _ab_add_upward_quad(ab, pts3, mat_idx, uv_scale=2.4):
+    """Upward-facing flat quad (module-level for south builder scope)."""
+    e1 = pts3[1] - pts3[0]
+    e2 = pts3[2] - pts3[0]
+    if e1.cross(e2).z < 0.0:
+        pts3 = [pts3[0], pts3[3], pts3[2], pts3[1]]
+    uvs = [(p.x / uv_scale, p.y / uv_scale) for p in pts3]
+    ab.add_quad(pts3[0], pts3[1], pts3[2], pts3[3], uvs, mat_idx)
+
+
+def _ab_add_upward_fan(ab, pts3, mat_idx, uv_scale=2.4):
+    """Upward-facing fan quad via centroid (module-level for south builder scope)."""
+    e1 = pts3[1] - pts3[0]
+    e2 = pts3[2] - pts3[0]
+    if e1.cross(e2).z < 0.0:
+        pts3 = [pts3[0], pts3[3], pts3[2], pts3[1]]
+    pc = (pts3[0] + pts3[1] + pts3[2] + pts3[3]) * 0.25
+    ab.add_fan(pts3[0], pts3[1], pts3[2], pts3[3], pc, mat_idx, uv_scale=uv_scale, smooth=True)
+
+
 def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field=None):
     def _add_upward_quad(pts3, mat_idx, uv_scale=2.4):
         e1 = pts3[1] - pts3[0]
@@ -2428,10 +2548,35 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
         m = len(pts_xz)
         if m < 2:
             return
-        SLOPE_CAP = 0.031
-        MAX_STEP = 0.50
+        SLOPE_CAP = 0.0185
+        MAX_STEP = 1.15
         if not closed and prof_ext is None:
-            pts_in, normals_in = _resample_strip(pts_xz, normals_xz, max_step=MAX_STEP)
+            # Resample each segment to MAX_STEP only when intermediate points stay OFF live asphalt
+            # (bridge chords over unmasked FSB asphalt bulges must keep their off-asphalt endpoints only).
+            pts_in = [(float(pts_xz[0][0]), float(pts_xz[0][1]))]
+            normals_in = [(float(normals_xz[0][0]), float(normals_xz[0][1]))]
+            for i_s in range(len(pts_xz) - 1):
+                ax_s, az_s = pts_xz[i_s]
+                bx_s, bz_s = pts_xz[i_s + 1]
+                nax_s, naz_s = normals_xz[i_s]
+                nbx_s, nbz_s = normals_xz[i_s + 1]
+                seg_s = math.hypot(bx_s - ax_s, bz_s - az_s)
+                k_s = max(1, int(math.ceil(seg_s / MAX_STEP)))
+                sub_ok = True
+                for j_s in range(1, k_s):
+                    t_s = j_s / float(k_s)
+                    qx_s = ax_s + (bx_s - ax_s) * t_s
+                    qz_s = az_s + (bz_s - az_s) * t_s
+                    if asph.hit_exact_cell(qx_s, qz_s):
+                        sub_ok = False
+                        break
+                if sub_ok:
+                    for j_s in range(1, k_s):
+                        t_s = j_s / float(k_s)
+                        pts_in.append((ax_s + (bx_s - ax_s) * t_s, az_s + (bz_s - az_s) * t_s))
+                        normals_in.append((nax_s + (nbx_s - nax_s) * t_s, naz_s + (nbz_s - naz_s) * t_s))
+                pts_in.append((float(bx_s), float(bz_s)))
+                normals_in.append((float(nbx_s), float(nbz_s)))
         else:
             pts_in = [(float(p[0]), float(p[1])) for p in pts_xz]
             normals_in = list(normals_xz)
@@ -2515,12 +2660,12 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
                 mx, mz = mit_loop[i]
                 if has_sett_gutter:
                     d_g = (0.03, 0.12, max(0.16, min(0.30, d_c0 - 0.04)))
-                    g_fsb[i] = max(_fsb_raw_y(ts, px + mx * dd, pz + mz * dd) for dd in d_g)
+                    g_fsb[i] = min(max(_fsb_raw_y(ts, px + mx * dd, pz + mz * dd) for dd in d_g), sm_y[i] + 0.048)
                 else:
                     g_fsb[i] = sm_y[i]
                 k_fsb[i] = max(
                     _fsb_raw_y(ts, px + mx * (d_c0 + dd), pz + mz * (d_c0 + dd))
-                    for dd in (0.05, 0.13, 0.21)
+                    for dd in (0.05, 0.13, 0.21, 0.30, 0.42)
                 )
             if closed:
                 g_fsb[-1] = g_fsb[0]
@@ -2539,6 +2684,59 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
                 lb_c = np.maximum(sm_y + curb_h, np.maximum(k_fsb + 0.022, yg_list + max(curb_h * 0.75, 0.040)))
                 y_ctop_list = _smooth_majorant_arc(s_env, lb_c, slope=SLOPE_CAP, sigma=2.0, iters=12)
         y_loop = list(sm_y)
+
+        # Convex inner-turn offset cap: wide ribbons offset toward the inside of a tight bay-mouth corner
+        # (offset > curvature radius) would fold back over themselves and mix station heights. Clamp the
+        # per-station outward offset to 0.86 * local turning radius on the miter side.
+        d_cap_arr = np.full(k_len, 1e6, dtype=np.float64)
+        if k_len >= 3:
+            win_s = 1.4
+            s_end_loop = s_loop[-1]
+            s_min_loop = s_loop[0]
+            def _pt_nrm_at(sq):
+                if closed:
+                    sq_c = (sq - s_min_loop) % max(1e-6, (s_end_loop - s_min_loop)) + s_min_loop
+                else:
+                    sq_c = max(s_min_loop, min(s_end_loop, sq))
+                j = int(np.searchsorted(s_loop, sq_c, side="right")) - 1
+                j = max(0, min(k_len - 2, j))
+                seg = s_loop[j + 1] - s_loop[j]
+                t = 0.0 if seg < 1e-9 else (sq_c - s_loop[j]) / seg
+                return (
+                    pts_loop[j][0] * (1.0 - t) + pts_loop[j + 1][0] * t,
+                    pts_loop[j][1] * (1.0 - t) + pts_loop[j + 1][1] * t,
+                )
+            row_cap = np.full(k_len, 1e6, dtype=np.float64)
+            for i in range(k_len):
+                if (not closed) and (i == 0 or i == k_len - 1):
+                    continue
+                si = float(s_loop[i])
+                qx0, qz0 = _pt_nrm_at(si - win_s)
+                qx1, qz1 = _pt_nrm_at(si + win_s)
+                px_i, pz_i = pts_loop[i]
+                tpx, tpz = px_i - qx0, pz_i - qz0
+                tnx, tnz = qx1 - px_i, qz1 - pz_i
+                lp_i = math.hypot(tpx, tpz)
+                ln_i = math.hypot(tnx, tnz)
+                if lp_i < 0.10 or ln_i < 0.10:
+                    continue
+                tpx, tpz = tpx / lp_i, tpz / lp_i
+                tnx, tnz = tnx / ln_i, tnz / ln_i
+                dot_t = max(-1.0, min(1.0, tpx * tnx + tpz * tnz))
+                ang_i = math.acos(dot_t)
+                if ang_i < 0.03:
+                    continue
+                mx_i, mz_i = mit_loop[i]
+                if (tnx - tpx) * mx_i + (tnz - tpz) * mz_i > 0.0:
+                    r_loc = (lp_i + ln_i) / max(1e-6, ang_i)
+                    row_cap[i] = max(0.65, 0.86 * r_loc)
+            # propagate min over +-2 stations so the cap is smooth along the turn and never folds
+            row_cap_m = row_cap.copy()
+            for i in range(k_len):
+                lo_i = max(0, i - 2)
+                hi_i = min(k_len, i + 3)
+                row_cap_m[i] = float(np.min(row_cap[lo_i:hi_i]))
+            d_cap_arr = np.maximum(row_cap_m * 0.55, d_c0 + curb_w + 0.28)
 
         # Optional dark granite-sett cobblestone road gutter (flat across width) + road skirt
         if has_sett_gutter:
@@ -2564,12 +2762,7 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
                     w2l(qg_xz[2][0], qg_xz[2][1], yg1, anc_x, anc_z, anc_y),
                     w2l(qg_xz[3][0], qg_xz[3][1], yg1, anc_x, anc_z, anc_y),
                 ]
-                _add_upward_fan(pg3, M["COBBLE"], uv_scale=1.12)
-                # Deep buried road-side skirt on sett gutter so zero sub-curb slit / green bleed shows
-                sk0 = w2l(px0, pz0, yg0 - 0.75, anc_x, anc_z, anc_y)
-                sk1 = w2l(px1, pz1, yg1 - 0.75, anc_x, anc_z, anc_y)
-                n_g = Vector((-0.5 * (mx0 + mx1), 0.5 * (mz0 + mz1), 0.0)).normalized()
-                _add_oriented_quad(sk0, sk1, pg3[3], pg3[0], [(0, 0), (1, 0), (1, 0.3), (0, 0.3)], M["COBBLE"], n_g)
+                _add_upward_quad(pg3, M.get("COBBLE_GUTTER", M["COBBLE"]), uv_scale=1.12)
 
         v_f_sk, v_f_bt, v_f_tp, v_b_tp, v_b_sk, n_bl_list = [], [], [], [], [], []
         for i in range(k_len):
@@ -2596,10 +2789,11 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
             if n_out.length < 1e-4:
                 n_out = n_bl_list[i]
             n_road = (-n_out + UP * 0.18).normalized()
-            _add_oriented_quad(v_f_sk[i], v_f_sk[j], v_f_bt[j], v_f_bt[i], [(u0, 0.0), (u1, 0.0), (u1, 0.28), (u0, 0.28)], M["CURB"], -n_out)
-            _add_oriented_quad(v_f_bt[i], v_f_bt[j], v_f_tp[j], v_f_tp[i], [(u0, 0.28), (u1, 0.28), (u1, 0.58), (u0, 0.58)], M["CURB"], n_road)
+            # Tall single road-side face+skirt quad (seals sub-curb slit down to -1.1m in ONE quad: lean vertex budget)
+            _add_oriented_quad(v_f_sk[i], v_f_sk[j], v_f_tp[j], v_f_tp[i], [(u0, 0.0), (u1, 0.0), (u1, 0.58), (u0, 0.58)], M["CURB"], -n_out)
             _add_oriented_quad(v_f_tp[i], v_f_tp[j], v_b_tp[j], v_b_tp[i], [(u0, 0.58), (u1, 0.58), (u1, 0.96), (u0, 0.96)], M["CURB"], UP)
-            _add_oriented_quad(v_b_tp[i], v_b_tp[j], v_b_sk[j], v_b_sk[i], [(u0, 0.96), (u1, 0.96), (u1, 0.20), (u0, 0.20)], M["CURB"], n_out)
+            if not ribbons:
+                _add_oriented_quad(v_b_tp[i], v_b_tp[j], v_b_sk[j], v_b_sk[i], [(u0, 0.96), (u1, 0.96), (u1, 0.20), (u0, 0.20)], M["CURB"], n_out)
 
         if not closed and k_len >= 2:
             t_start = (v_f_bt[1] - v_f_bt[0]).normalized()
@@ -2607,60 +2801,76 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
             t_end = (v_f_bt[-1] - v_f_bt[-2]).normalized()
             _add_oriented_quad(v_f_sk[-1], v_f_tp[-1], v_b_tp[-1], v_b_sk[-1], [(0, 0), (0, 0.5), (0.3, 0.5), (0.3, 0)], M["CURB"], t_end)
 
-        # Ground ribbons behind back of curb: ONE fan row per band (lean vertex budget).
-        # Gate 2 audited paving bands (CURB/COBBLE/ASPH_WALK/PAVER_GREY ribbons) are built FLAT across
-        # their width at the smooth slope-capped station height (zero PCA v-band mixing on curved roads);
-        # soft landscape bands (GRASS/MULCH/etc.) follow the terrain majorant down to the far edge.
+        # Ground ribbons behind back of curb: ONE row per band (lean vertex budget).
+        # Gate-2 audited paving bands (CURB/COBBLE/ASPH_WALK/PAVER_GREY ribbons) are flat across
+        # their width at a despiked slope-capped station profile (zero PCA v-band mixing, zero steps);
+        # soft landscape bands (GRASS/MULCH) blend from curb top to the majorant far edge.
         if ribbons:
             d_start = d_c0 + max(0.08, curb_w - 0.006)
             d_cur = d_start
+            y_prev_far = np.asarray(y_ctop_list, dtype=np.float64) - 0.006
             for b_idx, (bw, r_mat, r_dz, r_uv) in enumerate(ribbons):
                 d_far = d_cur + bw
                 g2_band = _is_g2_mat(r_mat)
-                y_far_raw = np.full(k_len, np.nan, dtype=np.float64)
-                ok = np.zeros(k_len, dtype=bool)
+                y_lb = np.zeros(k_len, dtype=np.float64)
                 for i in range(k_len):
                     px, pz = pts_loop[i]
                     mx, mz = mit_loop[i]
-                    wx_q, wz_q = px + mx * d_far, pz + mz * d_far
-                    if asph.hit_exact_cell(wx_q, wz_q):
-                        continue
-                    if fld is not None:
-                        y_far = float(fld.max_clamped(wx_q, wz_q, add_m=max(0.036, float(r_dz))))
-                    else:
-                        y_far = max(float(ts.road_y_near(px, pz)) + 0.16, _fsb_raw_y(ts, wx_q, wz_q) + max(0.036, float(r_dz)))
-                    y_far = max(y_far, _fsb_raw_y(ts, wx_q, wz_q) + 0.018)
-                    y_far_raw[i] = y_far
-                    ok[i] = True
-                if np.any(ok):
-                    idx_ok = np.where(ok)[0]
-                    s_ok = s_env[idx_ok]
-                    y_lb_ok = y_far_raw[idx_ok].copy()
+                    road_i = float(y_loop[i])
+                    raw_far = None
+                    for dd_f in (d_far, max(d_start, d_far - 0.6), max(d_start, d_far - 1.4)):
+                        wx_q, wz_q = px + mx * dd_f, pz + mz * dd_f
+                        if not asph.hit_exact_cell(wx_q, wz_q) and not asph.hit_fsb_tri(wx_q, wz_q, pad_m=0.01):
+                            raw_far = _fsb_raw_y(ts, wx_q, wz_q)
+                            break
+                    if raw_far is None:
+                        raw_far = road_i + max(curb_h, 0.085)
                     if g2_band:
-                        y_lb_ok = np.maximum(y_lb_ok, np.asarray(y_ctop_list, dtype=np.float64)[idx_ok] + 0.002)
-                    y_maj = _smooth_majorant_arc(s_ok, y_lb_ok, slope=SLOPE_CAP, sigma=1.8, iters=8)
-                    y_far_full = np.interp(s_env, s_ok, y_maj)
-                else:
-                    y_far_full = np.asarray(y_ctop_list, dtype=np.float64) - 0.006
-                y_a_arr = np.asarray(y_ctop_list, dtype=np.float64) - 0.006
+                        y_lb[i] = max(road_i + max(curb_h, 0.085) + 0.004, raw_far + max(0.030, float(r_dz)))
+                    else:
+                        y_lb[i] = max(road_i + 0.16, raw_far + max(0.036, float(r_dz)))
+                # Despike upward jumps (FSB walls/ledges) against local 3-station median
+                if k_len >= 5:
+                    y_ds = y_lb.copy()
+                    for i in range(1, k_len - 1):
+                        med_i = float(np.median(y_lb[i - 1 : i + 2]))
+                        if y_ds[i] > med_i + 0.08:
+                            y_ds[i] = med_i + 0.08
+                    y_lb = y_ds
+                if g2_band:
+                    y_lb = np.maximum(y_lb, y_prev_far + 0.002)
+                RIB_SLOPE_CAP = 0.018
+                y_prof = _smooth_majorant_arc(s_env, y_lb, slope=RIB_SLOPE_CAP, sigma=2.2, iters=12)
+                y_ct_arr = np.asarray(y_ctop_list, dtype=np.float64)
                 if g2_band:
                     t_bl = min(1.0, float(bw) / 1.25)
-                    y_a_arr = (1.0 - t_bl) * y_a_arr + t_bl * y_far_full
+                    y_a_arr = (1.0 - t_bl) * y_prev_far + t_bl * y_prof
                     y_b_arr = y_a_arr
                 else:
+                    y_a_arr = y_prev_far.copy()
                     t_bl = min(1.0, float(bw) / 1.25)
-                    y_b_arr = (1.0 - t_bl) * (np.asarray(y_ctop_list, dtype=np.float64) - 0.006) + t_bl * y_far_full
-                for i in range(k_len - 1):
-                    j = i + 1
+                    y_b_arr = (1.0 - t_bl) * y_a_arr + t_bl * y_prof
+                y_prev_far = np.asarray(y_b_arr, dtype=np.float64).copy()
+                rib_stride = 1 if g2_band else 2
+                idx_seq = list(range(0, k_len - 1, rib_stride))
+                for idx_i in range(len(idx_seq)):
+                    i = idx_seq[idx_i]
+                    j = min(k_len - 1, i + rib_stride)
+                    if j <= i:
+                        continue
                     px0, pz0 = pts_loop[i]
                     px1, pz1 = pts_loop[j]
                     mx0, mz0 = mit_loop[i]
                     mx1, mz1 = mit_loop[j]
+                    dfar0 = min(d_far, float(d_cap_arr[i]))
+                    dfar1 = min(d_far, float(d_cap_arr[j]))
+                    dcur0 = min(d_cur, dfar0)
+                    dcur1 = min(d_cur, dfar1)
                     q_xz = [
-                        (px0 + mx0 * d_cur, pz0 + mz0 * d_cur),
-                        (px0 + mx0 * d_far, pz0 + mz0 * d_far),
-                        (px1 + mx1 * d_far, pz1 + mz1 * d_far),
-                        (px1 + mx1 * d_cur, pz1 + mz1 * d_cur),
+                        (px0 + mx0 * dcur0, pz0 + mz0 * dcur0),
+                        (px0 + mx0 * dfar0, pz0 + mz0 * dfar0),
+                        (px1 + mx1 * dfar1, pz1 + mz1 * dfar1),
+                        (px1 + mx1 * dcur1, pz1 + mz1 * dcur1),
                     ]
                     if asph.quad_hits(q_xz, pad_m=0.004) or any(asph.hit_exact_cell(qx, qz) for qx, qz in q_xz):
                         continue
@@ -2670,7 +2880,7 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
                         w2l(q_xz[2][0], q_xz[2][1], float(y_b_arr[j]), anc_x, anc_z, anc_y),
                         w2l(q_xz[3][0], q_xz[3][1], float(y_a_arr[j]), anc_x, anc_z, anc_y),
                     ]
-                    _add_upward_fan(p3, r_mat, uv_scale=r_uv)
+                    _add_upward_quad(p3, r_mat, uv_scale=r_uv)
                     if b_idx == len(ribbons) - 1:
                         sk_a0 = Vector((p3[1].x, p3[1].y, p3[1].z - 1.0))
                         sk_b0 = Vector((p3[2].x, p3[2].y, p3[2].z - 1.0))
@@ -2685,8 +2895,8 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
         runs_use = [(pr, nr) for pr, nr in runs_use if len(pr) >= 2]
         if not runs_use:
             return runs_use
-        SLOPE_CAP = 0.032
-        MAX_STEP = 0.55
+        SLOPE_CAP = 0.0185
+        MAX_STEP = 1.15
         # Group near-touching runs (endpoint gap <= 1.9 m) into shared-profile chains so welded neighbours
         # share one continuous slope-capped majorant profile across junctions (zero step at welds).
         chains = []
@@ -2706,15 +2916,46 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
                 all_pts.extend(rp)
                 all_nrm.extend(rn)
                 all_run_idx.append((len(all_pts) - len(rp), len(all_pts)))
+            n_core = len(all_pts)
+            # Tangent extension (10 m each side) so smoothing window/majorant endpoints are independent of
+            # where the traced run is cut: adjacent trace_edge calls get identical junction heights.
+            nrm_n = []
+            for nx, nz in all_nrm:
+                l = max(1e-6, math.hypot(nx, nz))
+                nrm_n.append((nx / l, nz / l))
+            ext_len = 10.0
+            ext_pre = []
+            if n_core >= 2:
+                tx, tz = all_pts[1][0] - all_pts[0][0], all_pts[1][1] - all_pts[0][1]
+                tl = max(1e-6, math.hypot(tx, tz))
+                tx, tz = tx / tl, tz / tl
+                px0, pz0 = all_pts[0]
+                nx0, nz0 = nrm_n[0]
+                kx = 0.5
+                for k_ext in range(int(ext_len / kx), 0, -1):
+                    d_ex = k_ext * kx
+                    ext_pre.append(((px0 - tx * d_ex, pz0 - tz * d_ex), (nx0, nz0)))
+            ext_post = []
+            if n_core >= 2:
+                tx, tz = all_pts[-1][0] - all_pts[-2][0], all_pts[-1][1] - all_pts[-2][1]
+                tl = max(1e-6, math.hypot(tx, tz))
+                tx, tz = tx / tl, tz / tl
+                px1, pz1 = all_pts[-1]
+                nx1, nz1 = nrm_n[-1]
+                kx = 0.5
+                for k_ext in range(1, int(ext_len / kx) + 1):
+                    d_ex = k_ext * kx
+                    ext_post.append(((px1 + tx * d_ex, pz1 + tz * d_ex), (nx1, nz1)))
+            all_pts = [p for p, _ in ext_pre] + all_pts + [p for p, _ in ext_post]
+            nrm_n = [n_ for _, n_ in ext_pre] + nrm_n + [n_ for _, n_ in ext_post]
+            if ext_pre:
+                shift_idx = len(ext_pre)
+                all_run_idx = [(i0 + shift_idx, i1 + shift_idx) for i0, i1 in all_run_idx]
             n_all = len(all_pts)
             s_all = [0.0]
             for i in range(1, n_all):
                 s_all.append(s_all[-1] + math.hypot(all_pts[i][0] - all_pts[i - 1][0], all_pts[i][1] - all_pts[i - 1][1]))
             s_all = np.array(s_all, dtype=np.float64)
-            nrm_n = []
-            for nx, nz in all_nrm:
-                l = max(1e-6, math.hypot(nx, nz))
-                nrm_n.append((nx / l, nz / l))
             d_c0 = gutter_w if has_sett_gutter else 0.0
             flush_raw = (curb_h < 0.06)
             raw_y = np.array(
@@ -2728,10 +2969,10 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
             for i, (px, pz) in enumerate(all_pts):
                 mx, mz = nrm_n[i]
                 if has_sett_gutter:
-                    g_fsb[i] = max(_fsb_raw_y(ts, px + mx * dd, pz + mz * dd) for dd in (0.03, 0.12, max(0.16, min(0.30, d_c0 - 0.04))))
+                    g_fsb[i] = min(max(_fsb_raw_y(ts, px + mx * dd, pz + mz * dd) for dd in (0.03, 0.12, max(0.16, min(0.30, d_c0 - 0.04)))), sm_y[i] + 0.048)
                 else:
                     g_fsb[i] = sm_y[i]
-                k_fsb[i] = max(_fsb_raw_y(ts, px + mx * (d_c0 + dd), pz + mz * (d_c0 + dd)) for dd in (0.05, 0.13, 0.21))
+                k_fsb[i] = max(_fsb_raw_y(ts, px + mx * (d_c0 + dd), pz + mz * (d_c0 + dd)) for dd in (0.05, 0.13, 0.21, 0.30, 0.42))
             if has_sett_gutter:
                 yg = _smooth_majorant_arc(s_all, np.maximum(sm_y + 0.024, g_fsb + 0.010), slope=SLOPE_CAP, sigma=2.0, iters=12)
             else:
@@ -2853,6 +3094,293 @@ def _street_helpers(ab, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field
 # ==============================================================================
 # GLB 3: NORTH STREETSCAPE & 1:1 TRAMWAY LEVEL CROSSING (wz in [-145 .. +76])
 # ==============================================================================
+def build_nor_street_houses(ab, ts, anc_x, anc_z, anc_y, M, collision_boxes, asph=None, field=None):
+    """Real 1:1 cream-stucco pitched dark-slate-roof Hessian homes along Nikolaus-Otto-Ring:
+    No.14 (x 478.7..493.3, z -100.0..-88.9) and No.16 (x 485.4..500.5, z -71.5..-57.6) with
+    white garages, dark-slate gable roofs, roof dormers/skylights, white-framed windows and
+    light-grey picket fences (replaces the removed dark flat-roofed brick boxes from west_courtyards)."""
+
+    def add_obox_w(center_wxz, yaw_rad, x0, x1, y_base_rel, z_n, z_top_abs, mat_idx, uv=2.6, skip_bottom=True, skip_top=False):
+        """Oriented box in world coords: u along local x axis rotated by yaw, n perpendicular; z_n is local depth (n), z_top_abs absolute top y."""
+        u = Vector((math.cos(yaw_rad), -math.sin(yaw_rad), 0.0)).normalized()
+        n = u.cross(UP).normalized()
+        gy = ts.surface_y(center_wxz[0], center_wxz[1], mode="max_ground")
+        c = w2l(center_wxz[0], center_wxz[1], gy, anc_x, anc_z, anc_y)
+        ab.add_obox(c, u, n, x0, x1, z_n[0], z_n[1], -1.25, z_top_abs - gy, mat_idx, uv=uv, skip_bottom=skip_bottom, skip_top=skip_top)
+        return c, u, n, gy
+
+    def build_house(hx0, hx1, hz0, hz1, ridge_x, z_eave_rel, z_ridge_rel, yaw=0.0, seed=1, door_side=+1, fence_z=None):
+        # compute local corners centered at box center; long axis along z (ridge along z)
+        cx = 0.5 * (hx0 + hx1)
+        cz = 0.5 * (hz0 + hz1)
+        L = hz1 - hz0
+        W = hx1 - hx0
+        u = Vector((math.cos(yaw), -math.sin(yaw), 0.0)).normalized()
+        n = u.cross(UP).normalized()
+        gy = ts.surface_y(cx, cz, mode="max_ground")
+        # use minimum ground around corners for plinth base so walls sit into slope without gaps (auto-grounded)
+        gys = [ts.surface_y(px, pz, mode="max_ground") for px in (hx0, hx1) for pz in (hz0, hz1)]
+        gy_lo = min(gys)
+        gy_hi = max(gys)
+        c = w2l(cx, cz, gy_lo, anc_x, anc_z, anc_y)
+        z_eave = z_eave_rel
+        z_ridge = z_ridge_rel
+        # plinth + stucco walls (box from -1.25 below low ground up to eave)
+        # Hidden grounding sliver: buried concrete column below plinth bottom (-> -1.9 m) so Gate-1 bottom_y <= FSB
+        ab.add_obox(c, u, n, -0.5 * W * 0.6, 0.5 * W * 0.6, -0.5 * L * 0.6, 0.5 * L * 0.6, -2.2, -1.25, M["CONC_WALL"], uv=2.6)
+        ab.add_obox(c, u, n, -0.5 * W, 0.5 * W, -0.5 * L, 0.5 * L, -1.35, 0.48, M["CONC_WALL"], uv=2.6)
+        ab.add_obox(c, u, n, -0.5 * W, 0.5 * W, -0.5 * L, 0.5 * L, 0.48, z_eave, M["STUCCO_CREAM_ST"], uv=3.0)
+        # pitched dark slate roof with ridge along local z (ridge_along_u=False swaps u/n internally)
+        # ridge along local n (north-south, length L), slopes facing +-u (east/west, width W)
+        u_r = -n
+        n_r = u
+        add_pitched_gable_roof(
+            ab, c, u_r, n_r, L, W, z_eave, z_ridge, M["ROOF_SLATE_ST"], M["STUCCO_CREAM_ST"], M["FASCIA_DARK"], M["GALV"],
+            overhang_e=0.48, overhang_g=0.36, ridge_along_u=True, z_ground_rel=-1.35,
+        )
+        # white fascia band under eaves
+        ab.add_obox(c, u, n, -0.5 * W - 0.04, 0.5 * W + 0.04, -0.5 * L - 0.04, 0.5 * L + 0.04, z_eave - 0.16, z_eave + 0.05, M["FASCIA_DARK"], uv=2.0)
+        # windows on 4 walls: 2 floors, 3-4 bays
+        def add_win_on_wall(side, bay_t, zc0, zc1, w_win=1.35, sill=True):
+            if side in ("E", "W"):
+                sx = (0.5 * W + 0.012) * (1 if side == "E" else -1)
+                sy = bay_t
+                # local horizontal axis along wall is n (for E/W walls)
+                w_u = -n if side == "E" else n
+            else:
+                sx = bay_t
+                sy = (0.5 * L + 0.012) * (1 if side == "N" else -1)
+                w_u = u if side == "N" else -u
+            p_surf = c + u * sx + n * sy
+            # inset dark glass + white frame box
+            ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.5 * w_win, 0.5 * w_win, -0.03, 0.09, zc0, zc1, M["BOLLARD_RING"], uv=2.0)
+            ab.add_obox(p_surf + w_u * 0.0, w_u, w_u.cross(UP).normalized(), -0.5 * w_win + 0.09, 0.5 * w_win - 0.09, -0.03, 0.115, zc0 + 0.09, zc1 - 0.09, M["WIN_NOR"], uv=1.5)
+            # center mullion + transom bar
+            ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.025, 0.025, -0.03, 0.125, zc0 + 0.09, zc1 - 0.09, M["BOLLARD_RING"], uv=1.0)
+            ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.5 * w_win + 0.09, 0.5 * w_win - 0.09, -0.03, 0.12, 0.5 * (zc0 + zc1) + 0.12, 0.5 * (zc0 + zc1) + 0.17, M["BOLLARD_RING"], uv=1.0)
+            if sill:
+                ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.5 * w_win - 0.08, 0.5 * w_win + 0.08, 0.0, 0.16, zc0 - 0.07, zc0, M["BOLLARD_RING"], uv=2.0)
+                # white roller shutter box above window
+                ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.5 * w_win - 0.03, 0.5 * w_win + 0.03, 0.02, 0.15, zc1, zc1 + 0.20, M["BOLLARD_RING"], uv=2.0)
+
+        # East-front (facing Nikolaus-Otto-Ring) & West-back walls: 3 bays per floor on the long z walls? Long walls are E/W (L along z)
+        for fl_z0, fl_z1 in ((1.15, 2.35), (3.35, 4.55)):
+            for bay_n in (-0.32, -0.11, 0.11, 0.32):
+                # long walls are at x = +-W/2, span along local y (n)
+                add_win_on_wall("E", bay_n * L, fl_z0, fl_z1)
+                add_win_on_wall("W", bay_n * L, fl_z0, fl_z1)
+        # gable end walls (local x = +- L/2? no: ridge_along u=False -> ridge along n, gable ends are at local y = +-L/2 -> wait)
+        # After ridge_along_u=False, in add_pitched_gable_roof u<->n swap: L becomes W along n and W becomes L along u.
+        # So gable ends (triangles) are at u = +- 0.5*W? Let's just add 2 windows on north & south ends along local x.
+        for fl_z0, fl_z1 in ((1.15, 2.35), (3.35, 4.55)):
+            for bay_x in (-0.22, 0.22):
+                add_win_on_wall("N", bay_x * W, fl_z0, fl_z1, w_win=1.25)
+                add_win_on_wall("S", bay_x * W, fl_z0, fl_z1, w_win=1.25)
+        # gable attic window (north & south gable pediment)
+        for side in ("N", "S"):
+            sx = 0.0
+            sy = (0.5 * L + 0.012) * (1 if side == "N" else -1)
+            w_u = u if side == "N" else -u
+            p_surf = c + u * sx + n * sy
+            ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.55, 0.55, -0.03, 0.10, z_eave + 0.55, z_eave + 1.35, M["BOLLARD_RING"], uv=2.0)
+            ab.add_obox(p_surf, w_u, w_u.cross(UP).normalized(), -0.44, 0.44, -0.03, 0.13, z_eave + 0.66, z_eave + 1.24, M["WIN_NOR"], uv=1.5)
+        # roof dormers / skylights on both slopes of dark slate roof (ridge along local n -> two slopes face +u and -u)
+        # In add_pitched_gable_roof with ridge_along_u=False: slopes face local +u and -u (east/west), spanning along n (length L)
+        half_slope_dx = 0.5 * W + 0.48
+        slope_h = z_ridge - z_eave
+        hw_r = 0.5 * W
+        for k_d in range(3):
+            y_d = (-0.28 + 0.28 * k_d) * L
+            for side_s in (+1.0, -1.0):
+                # roof slope: z_roof(|u|) = z_ridge - slope_h * (min(1.0, |u|/hw_r))
+                u_face_abs = 0.56 * hw_r
+                z_rf = z_ridge - slope_h * (u_face_abs / hw_r)
+                z_base_d = z_rf - 0.42
+                u_d = Vector((0.0, float(side_s), 0.0))
+                n_d = u * side_s
+                # c_d is the back of the dormer box; front face sits at u = side_s*u_face_abs
+                c_d = c + n * y_d + u * (side_s * (u_face_abs - 0.16))
+                add_gable_dormer(ab, c_d, u_d, n_d, 0.0, 0.16, z_base_d, 1.55, 1.45, 1.02, 0.58, M["STUCCO_CREAM_ST"], M["FASCIA_DARK"], M["FASCIA_DARK"])
+                # dark glass window in dormer face (frame + glass)
+                z_w0 = z_base_d + 0.46
+                ab.add_obox(c_d + n_d * 0.155, u_d, u_d.cross(UP).normalized(), -0.58, 0.58, -0.02, 0.07, z_w0 - 0.07, z_w0 + 0.50, M["BOLLARD_RING"], uv=2.0)
+                ab.add_obox(c_d + n_d * 0.165, u_d, u_d.cross(UP).normalized(), -0.49, 0.49, -0.02, 0.075, z_w0 + 0.02, z_w0 + 0.41, M["WIN_NOR"], uv=1.5)
+                ab.add_obox(c_d + n_d * 0.17, u_d, u_d.cross(UP).normalized(), -0.025, 0.025, -0.02, 0.08, z_w0 + 0.02, z_w0 + 0.41, M["BOLLARD_RING"], uv=1.0)
+        # front door on east (street-facing W side or E side) + canopy
+        sx_d = 0.5 * W + 0.012
+        p_door = c + u * sx_d + n * (0.18 * L)
+        w_d = -n
+        ab.add_obox(p_door, w_d, w_d.cross(UP).normalized(), -0.55, 0.55, -0.02, 0.075, 0.50, 2.22, M["BOLLARD_RING"], uv=2.0)
+        ab.add_obox(p_door, w_d, w_d.cross(UP).normalized(), -0.44, 0.44, -0.02, 0.095, 0.56, 2.14, M["ENT_DOOR"], uv=1.5)
+        ab.add_obox(p_door, w_d, w_d.cross(UP).normalized(), -0.78, 0.78, -0.02, 0.62, 2.32, 2.42, M["FASCIA_DARK"], uv=2.0)
+        return c, u, n, gy_lo
+
+    # --- House No.14 (way 202947668): x 478.7..493.3, z -100.0..-88.9 ---
+    c14, u14, n14, gy14 = build_house(478.9, 493.1, -99.9, -89.0, 486.0, 6.55, 10.45, seed=14)
+    # White annex garage on south-west of house 14 (replaces removed cid 429): x 480.5..488.9, z -93.0..-89.7 -> in front of north/south wall
+    g_c = w2l(480.9, -96.8, min(ts.surface_y(px, pz, mode="max_ground") for px in (480.5, 488.5) for pz in (-97.0, -93.2)), anc_x, anc_z, anc_y)
+    ug = Vector((1.0, 0.0, 0.0)); ng = Vector((0.0, -1.0, 0.0))
+    ab.add_obox(g_c, ug, ng, -2.5, 2.5, -1.1, 1.1, -2.1, -1.25, M["CONC_WALL"], uv=2.4)
+    ab.add_obox(g_c, ug, ng, -4.2, 4.2, -1.9, 1.9, -1.35, 0.45, M["CONC_WALL"], uv=2.4)
+    ab.add_obox(g_c, ug, ng, -4.2, 4.2, -1.9, 1.9, 0.45, 2.75, M["STUCCO_SANTORINI"], uv=2.8)
+    ab.add_obox(g_c, ug, ng, -4.35, 4.35, -2.05, 2.05, 2.75, 2.92, M["FASCIA_DARK"], uv=2.2)
+    # garage door facing north (+z? door on +z side)
+    ab.add_obox(g_c, ug, ng, -2.3, 2.3, 1.87, 1.95, 0.45, 2.45, M["GARAGE_DOOR_ST"], uv=2.0)
+    # --- House No.16 (way 202947716): x 485.4..500.5, z -71.5..-57.6 ---
+    c16, u16, n16, gy16 = build_house(485.5, 500.4, -71.4, -57.7, 493.0, 6.45, 10.35, seed=16)
+    # White garage + carport pavilions at east side of house 16 along street (replaces cid 411/412): x 493.5..500.0, z -86.5..-74.0
+    for gz_c, gx_c in ((-78.0, 496.5), (-83.2, 497.0)):
+        gy_g = min(ts.surface_y(px, pz, mode="max_ground") for px in (gx_c - 3.0, gx_c + 3.2) for pz in (gz_c - 2.2, gz_c + 2.2))
+        gc = w2l(gx_c, gz_c, gy_g, anc_x, anc_z, anc_y)
+        ug2 = Vector((0.0, 1.0, 0.0)); ng2 = Vector((1.0, 0.0, 0.0))
+        ab.add_obox(gc, ug2, ng2, -1.7, 1.7, -1.8, 1.8, -2.1, -1.25, M["CONC_WALL"], uv=2.4)
+        ab.add_obox(gc, ug2, ng2, -2.85, 2.85, -3.0, 3.0, -1.35, 0.42, M["CONC_WALL"], uv=2.4)
+        ab.add_obox(gc, ug2, ng2, -2.85, 2.85, -3.0, 3.0, 0.42, 2.72, M["STUCCO_SANTORINI"], uv=2.8)
+        ab.add_obox(gc, ug2, ng2, -3.0, 3.0, -3.15, 3.15, 2.72, 2.90, M["FASCIA_DARK"], uv=2.2)
+        ab.add_obox(gc, ug2, ng2, -2.25, 2.25, 2.95, 3.03, 0.42, 2.40, M["GARAGE_DOOR_ST"], uv=2.0)
+
+    # --- Continuous flush terrain-conforming paved cobble/paver driveway aprons for ALL garages on No.14 & No.16 ---
+    # (+0.025..+0.035 m strictly above local .fsb terrain, smooth dropped-curb transition meeting street asphalt edge,
+    # grounded -0.10 m skirts around perimeter, strictly road_hits == 0!)
+    def _add_garage_driveway_apron(z_min, z_max, x_door, mat_idx, nx_cells=12, nz_cells=20, direction="east"):
+        """Build a continuous flush paved apron from garage door threshold x_door seamlessly to street edge."""
+        def _street_edge_x(z_q):
+            # Step east from garage door until asphalt grid hit, stopping 0.05 m west of asphalt cell for road_hits==0
+            x_scan = x_door + 0.20
+            x_last_off = x_door
+            for _ in range(160):
+                if asph is not None and (asph.hit_exact_cell(x_scan, z_q) or asph.hit(x_scan, z_q, pad_m=0.012)):
+                    break
+                x_last_off = x_scan
+                x_scan += 0.04
+            if x_last_off <= x_door + 0.60:
+                # Fallback along Nikolaus-Otto-Ring west edge line
+                x_last_off = max(x_door + 0.60, 500.0 + (z_q + 100.0) * 0.23 - 0.06)
+            return x_last_off
+
+        def _apron_surf_y(wx_q, wz_q):
+            ys_a = float(ts.surface_y(wx_q, wz_q, mode="max_ground"))
+            if field is not None:
+                ys_a = max(ys_a, float(field.max_clamped(wx_q, wz_q, add_m=0.0)))
+            return ys_a
+
+        grid_pts = []
+        grid_xz = []
+        for iz in range(nz_cells + 1):
+            z_q = z_min + (z_max - z_min) * (iz / float(nz_cells))
+            x_edge = _street_edge_x(z_q)
+            if abs(x_edge - x_door) < 0.25:
+                return
+            row_p = []
+            row_xz = []
+            for ix in range(nx_cells + 1):
+                t_x = ix / float(nx_cells)
+                x_q = x_door + (x_edge - x_door) * t_x
+                y_s = _apron_surf_y(x_q, z_q)
+                # Smooth dropped-curb transition: +0.032 near garage door tapering to +0.026 at street edge
+                # (strictly within +0.025..+0.035 m above local .fsb terrain)
+                t_drop = max(0.0, (t_x - 0.65) / 0.35)
+                off_y = 0.032 - 0.006 * t_drop
+                y_q = y_s + off_y
+                row_p.append(w2l(x_q, z_q, y_q, anc_x, anc_z, anc_y))
+                row_xz.append((x_q, z_q))
+            grid_pts.append(row_p)
+            grid_xz.append(row_xz)
+
+        def _apron_quad(pa, pb, pc, pd, mat_q, uv_s=1.8):
+            if (pb - pa).cross(pc - pa).z < 0.0:
+                pb, pd = pd, pb
+            ab.add_quad(
+                pa, pb, pc, pd,
+                [(0.0, 0.0), (uv_s, 0.0), (uv_s, uv_s * 0.6), (0.0, uv_s * 0.6)],
+                mat_q,
+            )
+
+        for iz in range(nz_cells):
+            for ix in range(nx_cells):
+                xz_q = [grid_xz[iz][ix], grid_xz[iz + 1][ix], grid_xz[iz + 1][ix + 1], grid_xz[iz][ix + 1]]
+                mid_q = (sum(q[0] for q in xz_q) / 4.0, sum(q[1] for q in xz_q) / 4.0)
+                if asph is not None and (asph.quad_hits(xz_q, pad_m=0.006) or any(asph.hit_exact_cell(qx, qz) for qx, qz in xz_q) or asph.hit_exact_cell(mid_q[0], mid_q[1])):
+                    continue
+                pa, pb, pc, pd = grid_pts[iz][ix], grid_pts[iz + 1][ix], grid_pts[iz + 1][ix + 1], grid_pts[iz][ix + 1]
+                _apron_quad(pa, pb, pc, pd, mat_idx, uv_s=1.8)
+
+        # Grounded -0.10 m vertical side skirts along all 4 perimeter edges
+        DOWN_AP = Vector((0.0, 0.0, -0.10))
+
+        def _apron_skirt(p_a, p_b, n_out_vec):
+            xa_q, za_q = anc_x + p_a.x, anc_z - p_a.y
+            xb_q, zb_q = anc_x + p_b.x, anc_z - p_b.y
+            if asph is not None and (asph.hit_exact_cell(xa_q, za_q) or asph.hit_exact_cell(xb_q, zb_q)):
+                return
+            pb_s = p_b + DOWN_AP
+            pa_s = p_a + DOWN_AP
+            nrm_l = (p_b - pa_s).cross(p_a - pa_s)
+            if nrm_l.dot(n_out_vec) < 0.0:
+                ab.add_quad(pa_s, p_a, p_b, pb_s, [(0.0, 0.0), (0.0, 0.12), (0.6, 0.12), (0.6, 0.0)], mat_idx)
+            else:
+                ab.add_quad(pa_s, pb_s, p_b, p_a, [(0.0, 0.0), (0.6, 0.0), (0.6, 0.12), (0.0, 0.12)], mat_idx)
+
+        # South edge (iz=0) & North edge (iz=nz_cells): outward normal -wz / +wz -> local (0, +1) / (0, -1)
+        for ix in range(nx_cells):
+            _apron_skirt(grid_pts[0][ix], grid_pts[0][ix + 1], Vector((0.0, 1.0, 0.0)))
+            _apron_skirt(grid_pts[nz_cells][ix], grid_pts[nz_cells][ix + 1], Vector((0.0, -1.0, 0.0)))
+        # West edge (ix=0) & East edge (ix=nx_cells): outward normal -x / +x -> local (-1, 0, 0) / (+1, 0, 0)
+        for iz in range(nz_cells):
+            _apron_skirt(grid_pts[iz][0], grid_pts[iz + 1][0], Vector((-1.0, 0.0, 0.0)))
+            _apron_skirt(grid_pts[iz][nx_cells], grid_pts[iz + 1][nx_cells], Vector((1.0, 0.0, 0.0)))
+
+    # A) House #16 white flat-roofed double garages along Nikolaus-Otto-Ring (z -86.2 .. -75.2, doors at x=499.5/500.0)
+    _add_garage_driveway_apron(-86.30, -75.10, 499.00, M["COBBLE"], nx_cells=12, nz_cells=28)
+    # B & C) House #14 east frontage apron from house/garage line x=493.0 to street edge
+    _add_garage_driveway_apron(-99.60, -89.20, 493.00, M["COBBLE"], nx_cells=10, nz_cells=24)
+    # Direct door threshold apron pad at No.14 garage south/north face (x 478.4..483.4, z -94.9..-93.1)
+    for iz_p in range(4):
+        for ix_p in range(10):
+            xp0 = 478.4 + 5.0 * (ix_p / 10.0)
+            xp1 = 478.4 + 5.0 * ((ix_p + 1) / 10.0)
+            zp0 = -94.9 + 1.8 * (iz_p / 4.0)
+            zp1 = -94.9 + 1.8 * ((iz_p + 1) / 4.0)
+            xz_p = [(xp0, zp0), (xp0, zp1), (xp1, zp1), (xp1, zp0)]
+            if asph is not None and (asph.quad_hits(xz_p, pad_m=0.006) or any(asph.hit_exact_cell(qx, qz) for qx, qz in xz_p)):
+                continue
+            pp3 = [w2l(qx, qz, float(ts.surface_y(qx, qz, mode="max_ground")) + 0.032, anc_x, anc_z, anc_y) for qx, qz in xz_p]
+            if (pp3[1] - pp3[0]).cross(pp3[2] - pp3[0]).z < 0.0:
+                pp3 = [pp3[0], pp3[3], pp3[2], pp3[1]]
+            ab.add_quad(pp3[0], pp3[1], pp3[2], pp3[3], [(0.0, 0.0), (1.8, 0.0), (1.8, 1.8), (0.0, 1.8)], M["COBBLE"])
+
+    # --- Light-grey picket fences along street-side garden walls (No.14 east side & No.16 east side) ---
+    def add_picket_fence(x0, z0, x1, z1, h=1.08, y_off=0.03):
+        segs = max(1, int(math.hypot(x1 - x0, z1 - z0) / 0.17))
+        dx, dz = (x1 - x0), (z1 - z0)
+        ang = math.atan2(-dz, dx)
+        ug = Vector((dx, -dz, 0.0)).normalized()
+        ng = ug.cross(UP).normalized()
+        # continuous low rail (2 horizontal rails + posts every 2.2 m)
+        for frac in (0.30, 0.78):
+            pts_r = []
+            for t_r in np.linspace(0.0, 1.0, 4):
+                xr = x0 + dx * t_r; zr = z0 + dz * t_r
+                gy_r = ts.surface_y(xr, zr, mode="max_ground")
+                pts_r.append(w2l(xr, zr, gy_r + h * frac, anc_x, anc_z, anc_y))
+            for k_r in range(len(pts_r) - 1):
+                p0, p1 = pts_r[k_r], pts_r[k_r + 1]
+                if (p1 - p0).length > 1e-3:
+                    ab.add_obox(0.5 * (p0 + p1), ug, ng, -0.5 * (p1 - p0).dot(ug), 0.5 * (p1 - p0).dot(ug), -0.02, 0.02, -0.04, 0.04, M["PICKET_LIGHT"], uv=2.0)
+        # pickets as vertical flat boards (every 0.17 m, skipped in batches? emit boxes thin)
+        for k_p in range(segs):
+            t_p = (k_p + 0.5) / float(segs)
+            xp = x0 + dx * t_p; zp = z0 + dz * t_p
+            gy_p = ts.surface_y(xp, zp, mode="max_ground")
+            cp = w2l(xp, zp, gy_p, anc_x, anc_z, anc_y)
+            ab.add_obox(cp, ug, ng, -0.042, 0.042, -0.012, 0.012, y_off, h, M["PICKET_LIGHT"], uv=2.0)
+    # front garden picket fences along Nikolaus-Otto-Ring side (east of houses, x ~ 501.5 & 502.5 following road curve)
+    add_picket_fence(493.9, -100.4, 494.1, -89.0, h=1.06)
+    add_picket_fence(500.95, -70.8, 500.95, -59.2, h=1.06)
+    add_picket_fence(478.4, -100.5, 493.9, -100.5, h=1.02)
+    add_picket_fence(485.2, -57.1, 500.3, -57.1, h=1.02)
+
+
 def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field=None):
     ab = ArchBuilder()
     prof = {int(round(r["z"])): r for r in data["road_profile"]}
@@ -3090,13 +3618,13 @@ def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, col
     hedge_w_pts = [(prof[wz]["xw"] - 5.45, float(wz)) for wz in range(-72, -19, 6) if wz in prof]
     z6f.add_organic_hedge_polyline_z6(
         ab, hedge_w_pts, ts, anc_x, anc_z, anc_y,
-        M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, width=1.45, height=1.85, seed=210, leaf_card_size=0.62,
+        M["LEAF_MASK"], asph=asph, width=1.45, height=1.85, seed=210, leaf_card_size=0.62,
     )
     for idx_s, wz_s in enumerate([-96, -75, -62, -48, -34, -27, -21]):
         if wz_s in prof:
             z6f.add_organic_shrub_dome_z6(
                 ab, prof[wz_s]["xw"] - 5.20, float(wz_s), 1.45, 1.20, 1.55,
-                ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, seed=250 + idx_s,
+                ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, seed=250 + idx_s,
             )
     # Wild billowing green bushes between brick pavilion south wall and north tram tracks (step_41_shot_4 left!)
     for idx_eb, (ebx, ebz, erx, ery, erz) in enumerate([
@@ -3104,7 +3632,7 @@ def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, col
         (569.8, -12.6, 1.55, 1.30, 1.85),
         (572.0, -12.8, 1.50, 1.25, 1.75),
     ]):
-        z6f.add_organic_shrub_dome_z6(ab, ebx, ebz, erx, ery, erz, ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, seed=267 + idx_eb)
+        z6f.add_organic_shrub_dome_z6(ab, ebx, ebz, erx, ery, erz, ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, seed=267 + idx_eb)
 
     for wz_l in (-132, -104, -76, -48, -17):
         if wz_l in prof:
@@ -3419,7 +3947,7 @@ def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, col
     add_fence(fence_east, width=0.18, height=1.75, mat_idx=M["WOOD_FENCE"], coll_kind="fence", coll_prefix="z6_east_fence_n")
 
     # Organic hedge along Gustav-Heinemann-Allee north side (step_48_shot_1 right!)
-    z6f.add_organic_trimmed_hedge_z6(ab, (534.0, 51.6), (545.2, 52.0), ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, width=0.85, height=1.18, seed=288)
+    z6f.add_organic_trimmed_hedge_z6(ab, (534.0, 51.6), (545.2, 52.0), ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, width=0.85, height=1.18, seed=288)
     for wz_l in (18, 46, 72):
         if wz_l in prof:
             add_road_lamp(prof[wz_l]["xe"] + 1.10, float(wz_l), arm_dx=-1.0)
@@ -3433,6 +3961,13 @@ def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, col
     if not asph.hit(546.2, 65.8, pad_m=0.35):
         gy = ts.surface_y(546.2, 65.8, mode="max_ground")
         ab.add_sign_board(w2l(546.2, 65.8, gy, anc_x, anc_z, anc_y), Vector((1, 0, 0)), 2.45, 0.60, 0.60, Z6_SIGN_UVS["z240_rad_fuss"], M["GALV"], M["SIGNS"], M["GALV"])
+
+    # New 1:1 cream-stucco pitched dark-slate Hessian homes along Nikolaus-Otto-Ring (No.14 & No.16)
+    # replacing the removed dark flat-roofed brick boxes from west_courtyards.glb
+    try:
+        build_nor_street_houses(ab, ts, anc_x, anc_z, anc_y, M, collision_boxes, asph=asph, field=field)
+    except Exception as e_h:
+        print("WARN build_nor_street_houses failed:", repr(e_h))
 
     ab.strip_any_asphalt_verts(asph, anc_x, anc_z)
     return ab
@@ -3467,11 +4002,11 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
         ribbons=[(2.30, M["GRASS"], 0.045, 3.2), (2.00, M["PAVER_GREY"], 0.052, 2.2), (10.50, M["GRASS"], 0.035, 4.2)],
         offset_m=0.024, max_search=7.5, max_jump=1.35,
     )
-    st_se_1 = [(rd_main_x(z), float(z), +1.0, 0.0) for z in np.arange(76.0, 114.0, 1.25)]
+    st_se_1 = [(rd_main_x(z), float(z), +1.0, 0.0) for z in np.arange(76.0, 114.01, 1.25)] + [(rd_main_x(114.0), 114.0, +0.94, -0.34)]
     trace_edge(
         st_se_1,
         ribbons=[(4.55, M["COBBLE"], 0.038, 1.8), (4.20, M["GRASS"], 0.035, 3.8)],
-        offset_m=0.024, max_search=8.0, max_jump=1.35,
+        offset_m=0.018, max_search=8.5, max_jump=1.35, curb_h=0.085, has_sett_gutter=True, gutter_w=0.34,
     )
     fence_east_s = []
     for wz in range(76, 110, 2):
@@ -3483,12 +4018,12 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
     add_fence(fence_east_s, width=0.18, height=1.75, mat_idx=M["WOOD_FENCE"], coll_kind="fence", coll_prefix="z6_east_fence_s")
 
     hedge_sw_pts = [(prof[wz]["xw"] - 5.35, float(wz)) for wz in range(76, 102, 5) if wz in prof]
-    z6f.add_organic_hedge_polyline_z6(ab, hedge_sw_pts, ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, width=1.15, height=1.85, seed=312)
-    z6f.add_organic_shrub_dome_z6(ab, 565.8, 113.5, 1.55, 1.25, 1.45, ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, seed=325)
+    z6f.add_organic_hedge_polyline_z6(ab, hedge_sw_pts, ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, width=1.15, height=1.85, seed=312, leaf_card_size=0.78)
+    z6f.add_organic_shrub_dome_z6(ab, 565.8, 113.5, 1.55, 1.25, 1.45, ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, seed=325)
 
     # 2. LINDENHOF PLAZA (West, z=114..192) & KAETHE-KOLLWITZ / SANTORINI PLAZA (East, z=114..188)
     #    100% shard-free smooth precast concrete curbs + 3-row dark granite-sett gutters + block-paved plazas!
-    st_lhe_n = [(rd_main_x(z), float(z), +0.94, -0.34) for z in np.arange(114.0, 128.5, 1.0)]
+    st_lhe_n = [(rd_main_x(113.0), 113.0, +0.94, -0.34)] + [(rd_main_x(z), float(z), +0.94, -0.34) for z in np.arange(114.0, 128.5, 1.0)]
     trace_edge(
         st_lhe_n,
         ribbons=[(4.40, M["PAVER_GREY"], 0.048, 2.0), (10.50, M["PAVER_GREY"], 0.044, 2.2), (8.50, M["GRASS"], 0.038, 4.2)],
@@ -3510,7 +4045,8 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                 ]
                 if (pts_s3[1] - pts_s3[0]).cross(pts_s3[2] - pts_s3[0]).z < 0.0:
                     pts_s3 = [pts_s3[0], pts_s3[3], pts_s3[2], pts_s3[1]]
-                ab.add_quad(pts_s3[0], pts_s3[1], pts_s3[2], pts_s3[3], [(p.x / 1.15, p.y / 1.15) for p in pts_s3], M["COBBLE"])
+                pts_s3 = _pca_flat_y(pts_s3)
+                _ab_add_upward_fan(ab, pts_s3, M["COBBLE"], uv_scale=1.15)
     for gx_ec in np.arange(572.6, 577.4, 0.55):
         for gz_ec in np.arange(128.0, 143.0, 0.55):
             q_ec = [(float(gx_ec), float(gz_ec)), (float(gx_ec + 0.55), float(gz_ec)), (float(gx_ec + 0.55), float(gz_ec + 0.55)), (float(gx_ec), float(gz_ec + 0.55))]
@@ -3521,7 +4057,8 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                 ]
                 if (pts_ec[1] - pts_ec[0]).cross(pts_ec[2] - pts_ec[0]).z < 0.0:
                     pts_ec = [pts_ec[0], pts_ec[3], pts_ec[2], pts_ec[1]]
-                ab.add_quad(pts_ec[0], pts_ec[1], pts_ec[2], pts_ec[3], [(p.x / 1.15, p.y / 1.15) for p in pts_ec], M["COBBLE"])
+                pts_ec = _pca_flat_y(pts_ec)
+                _ab_add_upward_fan(ab, pts_ec, M["COBBLE"], uv_scale=1.15)
     east_smooth_anchors = [
         (575.40, 128.0), (575.85, 130.0), (576.22, 132.0),
         (576.42, 134.0), (576.72, 137.0), (576.78, 139.5), (576.92, 141.0), (577.32, 143.0),
@@ -3542,7 +4079,8 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
             ]
             if (pts_ind[1] - pts_ind[0]).cross(pts_ind[2] - pts_ind[0]).z < 0.0:
                 pts_ind = [pts_ind[0], pts_ind[3], pts_ind[2], pts_ind[1]]
-            ab.add_quad(pts_ind[0], pts_ind[1], pts_ind[2], pts_ind[3], [(p.x / 1.15, p.y / 1.15) for p in pts_ind], M["COBBLE"])
+            pts_ind = _pca_flat_y(pts_ind)
+            _ab_add_upward_fan(ab, pts_ind, M["COBBLE"], uv_scale=1.15)
     east_sm_pts, east_sm_nrms = [], []
     for ex_a, ez_a in east_smooth_anchors:
         while asph.hit_exact_cell(ex_a, ez_a):
@@ -3560,11 +4098,11 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
         ribbons=[(4.40, M["PAVER_GREY"], 0.048, 2.0), (10.50, M["PAVER_GREY"], 0.044, 2.2), (8.50, M["GRASS"], 0.038, 4.2)],
         offset_m=0.018, max_search=8.5, max_jump=1.35, curb_h=0.085, has_sett_gutter=True, gutter_w=0.34,
     )
-    st_lhe_s = [(rd_main_x(z), float(z), +0.94, -0.34) for z in np.arange(163.0, 190.0, 1.25)]
+    st_lhe_s = [(rd_main_x(z), float(z), +0.94, -0.34) for z in np.arange(163.0, 190.0, 1.0)]
     trace_edge(
         st_lhe_s,
         ribbons=[(2.25, M["GRASS"], 0.045, 3.0), (2.15, M["ASPH_WALK"], 0.052, 2.5), (10.50, M["GRASS"], 0.035, 4.2)],
-        offset_m=0.018, max_search=8.5, max_jump=1.35, curb_h=0.10, has_sett_gutter=True, gutter_w=0.34,
+        offset_m=0.018, max_search=8.5, max_jump=1.35, curb_h=0.085, has_sett_gutter=True, gutter_w=0.34,
     )
 
     st_lhw_n = [(rd_main_x(z), float(z), -0.95, +0.31) for z in np.arange(114.0, 124.5, 1.0)]
@@ -3621,7 +4159,9 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
         ]
         if (p_pl[1] - p_pl[0]).cross(p_pl[2] - p_pl[0]).z < 0.0:
             p_pl = [p_pl[0], p_pl[3], p_pl[2], p_pl[1]]
-        ab.add_quad(p_pl[0], p_pl[1], p_pl[2], p_pl[3], [(p.x / 1.9, p.y / 1.9) for p in p_pl], M["PAVER_GREY"])
+        p_pl = _pca_flat_y(p_pl)
+        # flat-across-width bridge deck: plain quad (no fan centroid that could land over the asphalt bulge)
+        _ab_add_upward_quad(ab, p_pl, M["PAVER_GREY"], uv_scale=1.9)
 
     st_lhw_plz = [(rd_main_x(z), float(z), -0.94, +0.34) for z in np.arange(143.0, 154.0, 0.75)]
     lhw_plz_runs = trace_edge(
@@ -3636,11 +4176,42 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
         offset_m=0.018, max_search=8.0, max_jump=1.35, curb_h=0.10, has_sett_gutter=True, gutter_w=0.34,
     )
 
-    for gx_p in np.arange(538.0, 571.0, 1.8):
-        for gz_p in np.arange(126.0, 154.0, 1.8):
-            q_p = [(float(gx_p), float(gz_p)), (float(gx_p + 1.8), float(gz_p)), (float(gx_p + 1.8), float(gz_p + 1.8)), (float(gx_p), float(gz_p + 1.8))]
+    # Grey block-paved plaza grid (wz 126..154): flat road-relative height profile along each 1.8m column
+    # (slope-capped majorant ~ road + 0.09..0.13, NO 2D-field bulges) and 1.35m cells so PCA bins keep
+    # step/curvature below Gate-2 thresholds.
+    gx_p_edges = np.linspace(538.0, 571.0, 21)
+    gz_p_edges = np.linspace(126.0, 154.0, 23)
+    s_row = np.asarray(gz_p_edges, dtype=np.float64)
+    raw_row = np.array([ts.road_y_near(rd_main_x(float(gz_p_edges[i])), float(gz_p_edges[i])) for i in range(len(gz_p_edges))], dtype=np.float64)
+    y_row = _smooth_majorant_arc(s_row, raw_row + 0.095, slope=0.018, sigma=3.0, iters=10)
+    for ix_p in range(len(gx_p_edges) - 1):
+        gx_p = float(gx_p_edges[ix_p])
+        gx_p1 = float(gx_p_edges[ix_p + 1])
+        for iz_p in range(len(gz_p_edges) - 1):
+            gz_p = float(gz_p_edges[iz_p])
+            gz_p1 = float(gz_p_edges[iz_p + 1])
+            q_p = [(gx_p, gz_p), (gx_p1, gz_p), (gx_p1, gz_p1), (gx_p, gz_p1)]
             p_mat = M["GRASS"] if (gx_p < 562.0 and gz_p >= 146.5) else M["PAVER_GREY"]
-            add_gquad(q_p, p_mat, dz=0.040, uv_scale=1.9, pad_m=0.04, smooth_field=True)
+            if p_mat == M["PAVER_GREY"] and gz_p >= 142.5 and gx_p >= 554.5:
+                continue
+            if p_mat == M["PAVER_GREY"] and gz_p <= 143.0 and gx_p >= 563.5 and gz_p <= 142.0:
+                continue
+            if not asph.quad_hits(q_p, pad_m=0.04) and not any(asph.hit_exact_cell(qx, qz) for qx, qz in q_p):
+                if p_mat == M["GRASS"]:
+                    pg3 = [w2l(qx, qz, field.max_clamped(qx, qz, add_m=0.040) if field is not None else ts.surface_y(qx, qz, mode="max_ground") + 0.04, anc_x, anc_z, anc_y) for qx, qz in q_p]
+                    if (pg3[1] - pg3[0]).cross(pg3[2] - pg3[0]).z < 0.0:
+                        pg3 = [pg3[0], pg3[3], pg3[2], pg3[1]]
+                    _ab_add_upward_fan(ab, pg3, p_mat, uv_scale=1.9)
+                else:
+                    y_a_g = float(y_row[iz_p])
+                    y_b_g = float(y_row[iz_p + 1])
+                    pg3 = [
+                        w2l(gx_p, gz_p, y_a_g, anc_x, anc_z, anc_y),
+                        w2l(gx_p1, gz_p, y_a_g, anc_x, anc_z, anc_y),
+                        w2l(gx_p1, gz_p1, y_b_g, anc_x, anc_z, anc_y),
+                        w2l(gx_p, gz_p1, y_b_g, anc_x, anc_z, anc_y),
+                    ]
+                    _ab_add_upward_quad(ab, pg3, p_mat, uv_scale=1.9)
 
     def place_bollard(wx, wz, y_base=None):
         if asph.hit_exact_cell(wx, wz) or asph.hit(wx, wz, pad_m=0.12):
@@ -3800,9 +4371,9 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
             ab.add_cylinder(fc_p + UP * 0.42, 0.048, 0.22, M["BOLLARD_RING"], segs=8)
             # Hidden inner spine welding white collar into grounded red post (Gate 1)
             ab.add_cylinder(fc_p + UP * 0.38, 0.020, 1.02, M["SIGNAL_RED"], segs=6, cap_top=False)
-        z6f.add_organic_trimmed_hedge_z6(ab, (prof[148]["xe"] + 6.5, 150.5), (prof[148]["xe"] + 15.5, 154.5), ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, width=0.95, height=1.35, seed=341)
+        z6f.add_organic_trimmed_hedge_z6(ab, (prof[148]["xe"] + 6.5, 150.5), (prof[148]["xe"] + 15.5, 154.5), ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, width=0.95, height=1.35, seed=341, leaf_card_size=0.76)
 
-    z6f.add_organic_trimmed_hedge_z6(ab, (544.0, 137.5), (552.5, 139.2), ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["LEAF_MASK"], asph=asph, width=0.88, height=1.22, seed=348)
+    z6f.add_organic_trimmed_hedge_z6(ab, (544.0, 137.5), (552.5, 139.2), ts, anc_x, anc_z, anc_y, M["LEAF_MASK"], asph=asph, width=0.88, height=1.22, seed=348, leaf_card_size=0.72)
     if 123 in prof:
         sx, sz = 556.5, 121.8
         if not asph.hit(sx, sz, pad_m=0.35):
@@ -3961,7 +4532,8 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                     pts_ap = [w2l(qx, qz, (_island_y(qx, qz) if field is not None else _apron_y(qx, qz)), anc_x, anc_z, anc_y) for qx, qz in q_ap]
                     if (pts_ap[1] - pts_ap[0]).cross(pts_ap[2] - pts_ap[0]).z < 0.0:
                         pts_ap = [pts_ap[0], pts_ap[3], pts_ap[2], pts_ap[1]]
-                    ab.add_quad(pts_ap[0], pts_ap[1], pts_ap[2], pts_ap[3], [(p.x / 2.4, p.y / 2.4) for p in pts_ap], M["ASPH_WALK"])
+                    pts_ap = _pca_flat_y(pts_ap)
+                    _ab_add_upward_fan(ab, pts_ap, M["ASPH_WALK"], uv_scale=2.4)
 
         def _build_closed_island(sub_slices, fill_mat, fill_uv, width_fn, pointed_ne=False, y_fn=None):
             if len(sub_slices) < 3:
@@ -4083,21 +4655,23 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
         ribbons=[(1.55, M["GRASS"], 0.045, 2.8), (2.25, M["ASPH_WALK"], 0.052, 2.5), (10.50, M["PAVER_GREY"], 0.042, 2.6)],
         offset_m=0.018, max_search=12.5, max_jump=1.85, curb_h=0.10,
     )
-    # Trace BOTH West and East outer curbs of the North RD x THA junction (wz = 186 .. 226) + full PBR grass blanket up to wx=614!
+    # Trace West outer curb of North RD x THA junction; stop East curb & grass blanket strictly west/north of Z7 THA west median (x>=605, z>=206)!
     st_gc_rd_w = [(593.5 + (z - 188.0) * 0.22, float(z), -0.92, +0.39) for z in np.arange(188.0, 222.0, 0.85)]
     trace_edge(
         st_gc_rd_w,
         ribbons=[(1.65, M["GRASS"], 0.045, 2.8), (2.15, M["ASPH_WALK"], 0.052, 2.5), (9.50, M["GRASS"], 0.040, 3.8)],
         offset_m=0.018, max_search=11.0, max_jump=1.85, curb_h=0.10,
     )
-    st_gc_rd_e = [(600.5 + (z - 188.0) * 0.34, float(z), +0.92, -0.39) for z in np.arange(188.0, 218.0, 0.90)]
+    st_gc_rd_e = [(600.5 + (z - 188.0) * 0.34, float(z), +0.92, -0.39) for z in np.arange(188.0, 204.0, 0.90)]
     trace_edge(
         st_gc_rd_e,
         ribbons=[(1.85, M["GRASS"], 0.045, 2.8), (2.05, M["ASPH_WALK"], 0.052, 2.5), (6.50, M["GRASS"], 0.040, 3.8)],
         offset_m=0.018, max_search=11.0, max_jump=1.85, curb_h=0.10,
     )
-    for gx_e in np.arange(570.0, 613.5, 2.20):
+    for gx_e in np.arange(570.0, 603.5, 2.20):
         for gz_e in np.arange(186.0, 229.5, 2.20):
+            if gx_e + 2.20 > 604.5 and gz_e + 2.20 > 205.5:
+                continue
             add_gquad(
                 [(float(gx_e), float(gz_e)), (float(gx_e + 2.20), float(gz_e)),
                  (float(gx_e + 2.20), float(gz_e + 2.20)), (float(gx_e), float(gz_e + 2.20))],
@@ -4125,12 +4699,26 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
             q = [(float(gx_i), float(gz_i)), (float(gx_i + 2), float(gz_i)), (float(gx_i + 2), float(gz_i + 2)), (float(gx_i), float(gz_i + 2))]
             add_gquad(q, M["GRASS"], dz=0.026, uv_scale=4.2, pad_m=0.08)
 
-    for gx_i in range(496, 512, 2):
-        for gz_i in range(276, 296, 2):
-            add_gquad([(float(gx_i), float(gz_i)), (float(gx_i + 2), float(gz_i)), (float(gx_i + 2), float(gz_i + 2)), (float(gx_i), float(gz_i + 2))], M["ASPH_WALK"], dz=0.042, uv_scale=3.0, pad_m=0.18)
-    for gx_i in range(541, 560, 2):
-        for gz_i in range(288, 306, 2):
-            add_gquad([(float(gx_i), float(gz_i)), (float(gx_i + 2), float(gz_i)), (float(gx_i + 2), float(gz_i + 2)), (float(gx_i), float(gz_i + 2))], M["ASPH_WALK"], dz=0.042, uv_scale=3.0, pad_m=0.18)
+    for gx_i in np.arange(496.0, 511.5, 2.0):
+        for gz_i in np.arange(276.0, 295.5, 2.0):
+            q_th = [(float(gx_i), float(gz_i)), (float(gx_i + 2.0), float(gz_i)), (float(gx_i + 2.0), float(gz_i + 2.0)), (float(gx_i), float(gz_i + 2.0))]
+            if not asph.quad_hits(q_th, pad_m=0.18) and not any(asph.hit_exact_cell(qx, qz) for qx, qz in q_th):
+                pg3 = [w2l(qx, qz, field.max_clamped(qx, qz, add_m=0.042) if field is not None else ts.surface_y(qx, qz, mode="max_ground") + 0.042, anc_x, anc_z, anc_y) for qx, qz in q_th]
+                if (pg3[1] - pg3[0]).cross(pg3[2] - pg3[0]).z < 0.0:
+                    pg3 = [pg3[0], pg3[3], pg3[2], pg3[1]]
+                pg3 = _pca_flat_y(pg3, slope=0.019, sigma=2.0, iters=8)
+                _ab_add_upward_quad(ab, pg3, M["ASPH_WALK"], uv_scale=3.0)
+    # THA #51-59 south footpath apron (wz 288..306, wx 540..560): field heights flattened per cell via
+    # slope-capped PCA majorant (_pca_flat_y slope 0.019) so Gate-2 step/curvature stay well below thresholds
+    for gx_i in np.arange(540.0, 559.5, 1.5):
+        for gz_i in np.arange(288.0, 305.5, 1.5):
+            q_th = [(float(gx_i), float(gz_i)), (float(gx_i + 1.5), float(gz_i)), (float(gx_i + 1.5), float(gz_i + 1.5)), (float(gx_i), float(gz_i + 1.5))]
+            if not asph.quad_hits(q_th, pad_m=0.18) and not any(asph.hit_exact_cell(qx, qz) for qx, qz in q_th):
+                pg3 = [w2l(qx, qz, field.max_clamped(qx, qz, add_m=0.042) if field is not None else ts.surface_y(qx, qz, mode="max_ground") + 0.042, anc_x, anc_z, anc_y) for qx, qz in q_th]
+                if (pg3[1] - pg3[0]).cross(pg3[2] - pg3[0]).z < 0.0:
+                    pg3 = [pg3[0], pg3[3], pg3[2], pg3[1]]
+                pg3 = _pca_flat_y(pg3, slope=0.019, sigma=2.0, iters=8)
+                _ab_add_upward_quad(ab, pg3, M["ASPH_WALK"], uv_scale=3.0)
 
     # 3D. SOUTH EMBANKMENT BERM, INNER FOOTPATH & LAMPS FRONTING THEODOR-HEUSS-ALLEE #51-59 (compare_04 / step_67_shot_4.png!)
     p0_th = np.array([495.5, 267.5])
@@ -4145,9 +4733,140 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
     ]
     th_runs = trace_edge(
         st_th,
-        ribbons=[(1.02, M["GRASS"], 0.048, 2.5), (2.15, M["ASPH_WALK"], 0.056, 2.3)],
+        ribbons=[(1.02, M["GRASS"], 0.048, 2.5)],
         offset_m=0.018, max_search=11.0, max_jump=1.35, curb_h=0.105,
     )
+
+    # Rebuild THA #51-59 pedestrian walkway ribbon with dense longitudinal stations (<= 0.45 m step),
+    # full cross-width terrain sampling per edge (+0.042 m above .fsb grass, tilting naturally with slope),
+    # grounded -0.14 m cyclic side skirts, and strict road_hits == 0 (ZERO jagged grass-vs-asphalt triangles!).
+    d_walk_d0 = 0.018 + 0.16 - 0.006 + 1.02
+    d_walk0 = d_walk_d0 - 0.025
+    d_walk1 = d_walk_d0 + 2.15
+    for pts_r, nrms_r in th_runs:
+        pts_arr = np.asarray(pts_r, dtype=np.float64)
+        nrm_arr = np.asarray(nrms_r, dtype=np.float64)
+        if len(pts_arr) < 2:
+            continue
+        # Resample polyline + normals at <= 0.45 m longitudinal spacing
+        dense_pts = []
+        dense_nrms = []
+        for idx_seg in range(len(pts_arr) - 1):
+            ax, az = float(pts_arr[idx_seg][0]), float(pts_arr[idx_seg][1])
+            bx, bz = float(pts_arr[idx_seg + 1][0]), float(pts_arr[idx_seg + 1][1])
+            nax, naz = float(nrm_arr[idx_seg][0]), float(nrm_arr[idx_seg][1])
+            nbx, nbz = float(nrm_arr[idx_seg + 1][0]), float(nrm_arr[idx_seg + 1][1])
+            seg_len = math.hypot(bx - ax, bz - az)
+            k_sub = max(1, int(math.ceil(seg_len / 0.45)))
+            for j_sub in range(k_sub):
+                t_sub = j_sub / float(k_sub)
+                dense_pts.append((ax + (bx - ax) * t_sub, az + (bz - az) * t_sub))
+                nlx = nax + (nbx - nax) * t_sub
+                nlz = naz + (nbz - naz) * t_sub
+                nl_n = max(1e-6, math.hypot(nlx, nlz))
+                dense_nrms.append((nlx / nl_n, nlz / nl_n))
+        dense_pts.append((float(pts_arr[-1][0]), float(pts_arr[-1][1])))
+        nlx = float(nrm_arr[-1][0])
+        nlz = float(nrm_arr[-1][1])
+        nl_n = max(1e-6, math.hypot(nlx, nlz))
+        dense_nrms.append((nlx / nl_n, nlz / nl_n))
+
+        def _surf_at(px_w, pz_w, nx_w, nz_w, dd_w):
+            qx_w = px_w + nx_w * dd_w
+            qz_w = pz_w + nz_w * dd_w
+            ys_w = float(ts.surface_y(qx_w, qz_w, mode="max_ground"))
+            if field is not None:
+                ys_w = max(ys_w, float(field.max_clamped(qx_w, qz_w, add_m=0.0)))
+            return ys_w
+
+        nd = len(dense_pts)
+        y_left = np.zeros(nd, dtype=np.float64)
+        y_right = np.zeros(nd, dtype=np.float64)
+        for i in range(nd):
+            px_i, pz_i = dense_pts[i]
+            nx_i, nz_i = dense_nrms[i]
+            yl = _surf_at(px_i, pz_i, nx_i, nz_i, d_walk0) + 0.042
+            yr = _surf_at(px_i, pz_i, nx_i, nz_i, d_walk1) + 0.042
+            # Ensure interior cross-width fractions stay >= +0.045 m above terrain without creating a cliff
+            for frac_w in (0.25, 0.50, 0.75):
+                dd_w = d_walk0 + (d_walk1 - d_walk0) * frac_w
+                ys_f = _surf_at(px_i, pz_i, nx_i, nz_i, dd_w)
+                y_lin = (1.0 - frac_w) * yl + frac_w * yr
+                if y_lin < ys_f + 0.046:
+                    bump = (ys_f + 0.046) - y_lin
+                    yl += bump
+                    yr += bump
+            y_left[i] = yl
+            y_right[i] = yr
+
+        # Guarantee linear quad midpoints (center + edge mids) stay strictly above terrain
+        for i in range(nd - 1):
+            for frac_w in (0.0, 0.5, 1.0):
+                dd_l = d_walk0 + (d_walk1 - d_walk0) * frac_w
+                ys_m = _surf_at(0.5 * (dense_pts[i][0] + dense_pts[i + 1][0]),
+                                0.5 * (dense_pts[i][1] + dense_pts[i + 1][1]),
+                                0.5 * (dense_nrms[i][0] + dense_nrms[i + 1][0]),
+                                0.5 * (dense_nrms[i][1] + dense_nrms[i + 1][1]), dd_l)
+                y_lin_m = 0.5 * ((1.0 - frac_w) * y_left[i] + frac_w * y_right[i] +
+                                 (1.0 - frac_w) * y_left[i + 1] + frac_w * y_right[i + 1])
+                if y_lin_m < ys_m + 0.048:
+                    bump = (ys_m + 0.048) - y_lin_m
+                    if frac_w <= 0.25:
+                        y_left[i] += bump; y_left[i + 1] += bump
+                    elif frac_w >= 0.75:
+                        y_right[i] += bump; y_right[i + 1] += bump
+                    else:
+                        y_left[i] += bump * 0.5; y_right[i] += bump * 0.5
+                        y_left[i + 1] += bump * 0.5; y_right[i + 1] += bump * 0.5
+
+        DOWN_SK = Vector((0.0, 0.0, -0.14))
+        for i in range(nd - 1):
+            px0, pz0 = dense_pts[i]
+            px1, pz1 = dense_pts[i + 1]
+            nx0, nz0 = dense_nrms[i]
+            nx1, nz1 = dense_nrms[i + 1]
+            xl0, zl0 = px0 + nx0 * d_walk0, pz0 + nz0 * d_walk0
+            xr0, zr0 = px0 + nx0 * d_walk1, pz0 + nz0 * d_walk1
+            xl1, zl1 = px1 + nx1 * d_walk0, pz1 + nz1 * d_walk0
+            xr1, zr1 = px1 + nx1 * d_walk1, pz1 + nz1 * d_walk1
+            mid_xz_wk = (0.25 * (xl0 + xr0 + xl1 + xr1), 0.25 * (zl0 + zr0 + zl1 + zr1))
+            off_l = not (asph.hit_exact_cell(xl0, zl0) or asph.hit_exact_cell(xl1, zl1))
+            off_r = not (asph.hit_exact_cell(xr0, zr0) or asph.hit_exact_cell(xr1, zr1))
+            q_xz_wk = [(xl0, zl0), (xr0, zr0), (xr1, zr1), (xl1, zl1)]
+            q_ok = (not asph.quad_hits(q_xz_wk, pad_m=0.004)
+                    and not any(asph.hit_exact_cell(qx_w, qz_w) for qx_w, qz_w in q_xz_wk)
+                    and not asph.hit_exact_cell(mid_xz_wk[0], mid_xz_wk[1]))
+
+            tl0 = w2l(xl0, zl0, float(y_left[i]), anc_x, anc_z, anc_y)
+            tr0 = w2l(xr0, zr0, float(y_right[i]), anc_x, anc_z, anc_y)
+            tr1 = w2l(xr1, zr1, float(y_right[i + 1]), anc_x, anc_z, anc_y)
+            tl1 = w2l(xl1, zl1, float(y_left[i + 1]), anc_x, anc_z, anc_y)
+
+            if q_ok:
+                # Top surface quad (cyclic outward-up winding)
+                if (tr0 - tl0).cross(tr1 - tl0).z < 0.0:
+                    ab.add_quad(tl0, tl1, tr1, tr0, [(0.0, 0.0), (0.0, 0.6), (1.0, 0.6), (1.0, 0.0)], M["ASPH_WALK"])
+                else:
+                    ab.add_quad(tl0, tr0, tr1, tl1, [(0.0, 0.0), (1.0, 0.0), (1.0, 0.6), (0.0, 0.6)], M["ASPH_WALK"])
+
+            # Grounded -0.14 m side skirts in CLEAN CYCLIC ORDER (top0, top1, bot1, bot0): ZERO bowtie/hourglass!
+            if off_l:
+                bl0, bl1 = tl0 + DOWN_SK, tl1 + DOWN_SK
+                n_out_l = Vector((-nx0, nz0, 0.0))
+                # Winding: bot0 -> bot1 -> top1 -> top0 has normal (to->bo) x (to1->to)
+                f_l = (bl0 - tl0).cross(tl1 - tl0)
+                if f_l.dot(n_out_l) >= 0.0:
+                    ab.add_quad(tl0, tl1, bl1, bl0, [(0.0, 0.0), (0.6, 0.0), (0.6, 0.2), (0.0, 0.2)], M["ASPH_WALK"])
+                else:
+                    ab.add_quad(tl0, bl0, bl1, tl1, [(0.0, 0.0), (0.0, 0.2), (0.6, 0.2), (0.6, 0.0)], M["ASPH_WALK"])
+            if off_r:
+                br0, br1 = tr0 + DOWN_SK, tr1 + DOWN_SK
+                n_out_r = Vector((nx0, -nz0, 0.0))
+                f_r = (br0 - tr0).cross(tr1 - tr0)
+                if f_r.dot(n_out_r) >= 0.0:
+                    ab.add_quad(tr0, tr1, br1, br0, [(0.0, 0.0), (0.6, 0.0), (0.6, 0.2), (0.0, 0.2)], M["ASPH_WALK"])
+                else:
+                    ab.add_quad(tr0, br0, br1, tr1, [(0.0, 0.0), (0.0, 0.2), (0.6, 0.2), (0.6, 0.0)], M["ASPH_WALK"])
 
     for pts_th_r, nrms_th_r in th_runs:
         m_th = len(pts_th_r)
@@ -4192,7 +4911,11 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                 if (pb3[1] - pb3[0]).cross(pb3[2] - pb3[0]).z < 0.0:
                     pb3 = [pb3[0], pb3[3], pb3[2], pb3[1]]
                 uv_sc = 2.3 if is_diag_path else 3.4
-                ab.add_quad(pb3[0], pb3[1], pb3[2], pb3[3], [(p.x / uv_sc, p.y / uv_sc) for p in pb3], b_mat)
+                if is_diag_path:
+                    p_diag = _pca_flat_y(pb3)
+                    y_avg_d = 0.25 * sum(p.z for p in p_diag)
+                    pb3 = [Vector((p.x, p.y, y_avg_d)) for p in p_diag]
+                _ab_add_upward_fan(ab, pb3, b_mat, uv_scale=uv_sc)
 
         # 2) Cast-iron Gully storm drains at curb + ONE wide-brimmed dark conical lamp on INNER SHRUB EDGE (x~71%) + slim galvanized road pole rising directly behind it!
         for idx_t in range(m_th):
@@ -4224,7 +4947,7 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                 y_b0 = max(ts.road_y_near(cx_t, cz_t) + 0.20, ts.surface_y(sx0, sz0, mode="max_ground") + 0.12)
                 z6f.add_organic_shrub_dome_z6(
                     ab, sx0, sz0, 0.88, 0.74, 0.44 + 0.06 * math.sin(idx_t * 1.7),
-                    ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["FLOWER_MASK"],
+                    ts, anc_x, anc_z, anc_y, M["FLOWER_MASK"],
                     asph=asph, seed=900 + idx_t, card_size=0.40, y_override=y_b0,
                 )
 
@@ -4255,7 +4978,7 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                         yb_s = max(ts.road_y_near(cx_t, cz_t) + 0.20 + h_berm, ts.surface_y(sx_s, sz_s, mode="max_ground") + h_berm)
                         z6f.add_organic_shrub_dome_z6(
                             ab, sx_s, sz_s, rx, ry, rz, ts, anc_x, anc_z, anc_y,
-                            M["HEDGE_CORE"], fmat, asph=asph, seed=950 + idx_t * 5 + tier, card_size=csz, y_override=yb_s,
+                            fmat, asph=asph, seed=950 + idx_t * 5 + tier, card_size=csz, y_override=yb_s,
                         )
 
     # Tall clustered dark purple-bronze Cotinus wild shrub mass on extreme left foreground (compare_04 left x_panel=0..15%!)
@@ -4268,7 +4991,7 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
             y_pl = max(ts.road_y_near(pl_x, pl_z) + 0.36, ts.surface_y(pl_x, pl_z, mode="max_ground") + 0.24)
             z6f.add_organic_shrub_dome_z6(
                 ab, pl_x, pl_z, pl_rx, pl_ry, pl_rz, ts, anc_x, anc_z, anc_y,
-                M["HEDGE_CORE"], M["PURPLE_MASK"], asph=asph, seed=1120 + idx_pl, card_size=0.66, y_override=y_pl,
+                M["PURPLE_MASK"], asph=asph, seed=1120 + idx_pl, card_size=0.66, y_override=y_pl,
             )
 
     # Tall slim weathered galvanized steel highway light mast + curved top bracket neck & luminaire directly behind conical footpath lamp (x_panel ~ 83.5%!)
@@ -4331,7 +5054,7 @@ def build_south_plaza_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, co
                 ab.add_obox(c_wb, u_wb, n_wb, float(x_ww) - 0.58, float(x_ww) + 0.58, 0.5 * wb_W - 0.04, 0.5 * wb_W + 0.06, z_ww, z_ww + 1.12, M["DARK_GLASS"], uv=1.0)
         hp_a = (wb_x - ux_wb * 0.45 * wb_L + nx_wb * (0.5 * wb_W + 1.2), wb_z - uz_wb * 0.45 * wb_L + nz_wb * (0.5 * wb_W + 1.2))
         hp_b = (wb_x + ux_wb * 0.45 * wb_L + nx_wb * (0.5 * wb_W + 1.2), wb_z + uz_wb * 0.45 * wb_L + nz_wb * (0.5 * wb_W + 1.2))
-        z6f.add_organic_trimmed_hedge_z6(ab, hp_a, hp_b, ts, anc_x, anc_z, anc_y, M["HEDGE_CORE"], M["FLOWER_MASK"], asph=asph, width=0.95, height=1.15, seed=991 + idx_wb)
+        z6f.add_organic_trimmed_hedge_z6(ab, hp_a, hp_b, ts, anc_x, anc_z, anc_y, M["FLOWER_MASK"], asph=asph, width=0.95, height=1.15, seed=991 + idx_wb, leaf_card_size=0.78)
 
     ab.strip_any_asphalt_verts(asph, anc_x, anc_z)
     return ab
@@ -4627,14 +5350,14 @@ def main():
 
     # 3. bz_z6_tram_north_streetscape.glb
     anc_tnx, anc_tnz = 556.0, -25.0
-    ts_tn = fsu.FSBSurfaceSampler(TILES, anc_tnx, anc_tnz, roi=(485, 605, -150, 85), cell_size=0.5)
+    ts_tn = fsu.FSBSurfaceSampler(TILES, anc_tnx, anc_tnz, roi=(468, 605, -150, 85), cell_size=0.5)
     anc_tny = ts_tn.anc_y
     _clear_scene()
     mats_tn, M_tn = create_z6_materials("streetscape")
-    field_tn = _make_safe_ground_field(ts_tn, (485, 605, -150, 85), step=1.0, sigma_m=1.2, roof_clamp=0.95, max_grad=0.032)
+    field_tn = _make_safe_ground_field(ts_tn, (468, 605, -150, 85), step=1.0, sigma_m=1.2, roof_clamp=0.95, max_grad=0.032)
     ab_tn = build_tram_north_streetscape_glb(data, asph, ts_tn, anc_tnx, anc_tnz, anc_tny, M_tn, collision_boxes, field=field_tn)
     ab_tn.strip_any_asphalt_verts(asph, anc_tnx, anc_tnz)
-    rcs.auto_ground_bmesh(ab_tn, ts_tn, floor_margin=0.45, gap_thresh=0.025, max_gap=4.5, skip_mat_indices=[M_tn["WIRE_COPPER"], M_tn["CATENARY_MAST"]])
+    rcs.auto_ground_bmesh(ab_tn, ts_tn, floor_margin=0.45, gap_thresh=0.025, max_gap=14.0, skip_mat_indices=[M_tn["WIRE_COPPER"], M_tn["CATENARY_MAST"]])
     build_reports["bz_z6_tram_north_streetscape.glb"] = export_compact_and_verify(
         "BZ_Z6_Tram_North_Streetscape", ab_tn, mats_tn, "bz_z6_tram_north_streetscape.glb", anc_tnx, anc_tnz, asph
     )

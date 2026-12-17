@@ -214,6 +214,11 @@ def main():
         tris = g["tris"]
         uvs = g["uvs"]
         for tri, tuv in zip(tris, uvs):
+            if mname == "RM_ManholeCastIron":
+                cx_m = (float(tri[0][0]) + float(tri[1][0]) + float(tri[2][0])) / 3.0
+                cz_m = (float(tri[0][2]) + float(tri[1][2]) + float(tri[2][2])) / 3.0
+                if 915.0 <= cx_m <= 935.0 and 168.0 <= cz_m <= 180.0:
+                    continue
             vids = []
             for p, (u, v) in zip(tri, tuv):
                 wx, wy, wz = p

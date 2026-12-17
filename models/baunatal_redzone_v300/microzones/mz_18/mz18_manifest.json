@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.7363,
+    "size_mib": 1.7895,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,7 +20,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00341,
+    "wavy_curb_max_curv": 0.00529,
     "max_parking_above_fsb_m": 0.036,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 20.1,
@@ -495,42 +495,42 @@
       {
         "name": "K0_west_62941_62940_62939",
         "n_pts": 144,
-        "length_m": 143.39,
-        "max_curv_fine": 0.00328,
-        "max_curv_1m": 0.00329,
-        "max_step_1m": 0.0335,
-        "min_gap_vs_fsb_kerb_m": 0.036,
-        "max_gap_vs_fsb_kerb_m": 0.044
+        "length_m": 143.57,
+        "max_curv_fine": 0.00529,
+        "max_curv_1m": 0.00506,
+        "max_step_1m": 0.0342,
+        "min_gap_vs_fsb_kerb_m": 0.038,
+        "max_gap_vs_fsb_kerb_m": 0.042
       },
       {
         "name": "K1_east_3671_3670_62941",
         "n_pts": 162,
-        "length_m": 160.94,
-        "max_curv_fine": 0.00313,
-        "max_curv_1m": 0.00308,
-        "max_step_1m": 0.0373,
-        "min_gap_vs_fsb_kerb_m": 0.036,
-        "max_gap_vs_fsb_kerb_m": 0.044
+        "length_m": 162.86,
+        "max_curv_fine": 0.00447,
+        "max_curv_1m": 0.00442,
+        "max_step_1m": 0.0375,
+        "min_gap_vs_fsb_kerb_m": 0.038,
+        "max_gap_vs_fsb_kerb_m": 0.042
       },
       {
         "name": "K2a_east_62939_62940",
         "n_pts": 112,
-        "length_m": 110.87,
-        "max_curv_fine": 0.00341,
-        "max_curv_1m": 0.00327,
-        "max_step_1m": 0.0121,
-        "min_gap_vs_fsb_kerb_m": 0.036,
-        "max_gap_vs_fsb_kerb_m": 0.044
+        "length_m": 112.14,
+        "max_curv_fine": 0.00527,
+        "max_curv_1m": 0.00526,
+        "max_step_1m": 0.0153,
+        "min_gap_vs_fsb_kerb_m": 0.038,
+        "max_gap_vs_fsb_kerb_m": 0.042
       },
       {
         "name": "K2b_north_3670_3671",
         "n_pts": 58,
-        "length_m": 56.93,
-        "max_curv_fine": 0.0025,
-        "max_curv_1m": 0.0023,
-        "max_step_1m": 0.0165,
-        "min_gap_vs_fsb_kerb_m": 0.036,
-        "max_gap_vs_fsb_kerb_m": 0.0424
+        "length_m": 57.51,
+        "max_curv_fine": 0.00378,
+        "max_curv_1m": 0.00352,
+        "max_step_1m": 0.0162,
+        "min_gap_vs_fsb_kerb_m": 0.038,
+        "max_gap_vs_fsb_kerb_m": 0.042
       }
     ],
     "bldg_custom_details": [
@@ -725,12 +725,12 @@
         "max_above_fsb_m": 0.036
       },
       {
-        "name": "Drive4Bay_bridge",
+        "name": "Drive4Bay_courtyard",
         "rect": [
-          852.8,
-          863.8,
-          -567.3,
-          -559.3
+          844.08,
+          865.77,
+          -571.4,
+          -553.2
         ],
         "mat": "paver_warm_de",
         "max_above_fsb_m": 0.036

@@ -1,0 +1,967 @@
+{
+  "zone": "Z5",
+  "zone_id": "bz_marktplatz_arcade_interior",
+  "count": 48,
+  "boxes": [
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_00",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 884.76,
+      "cz": -48.25,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        884.6,
+        884.92,
+        -48.41,
+        -48.09
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_01",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 889.48,
+      "cz": -48.25,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        889.32,
+        889.64,
+        -48.41,
+        -48.09
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_02",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 894.2,
+      "cz": -48.25,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        894.04,
+        894.36,
+        -48.41,
+        -48.09
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_03",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 898.92,
+      "cz": -48.25,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        898.76,
+        899.08,
+        -48.41,
+        -48.09
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_04",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 884.8,
+      "cz": -43.97,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        884.64,
+        884.96,
+        -44.13,
+        -43.81
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_05",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 889.6,
+      "cz": -43.97,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        889.44,
+        889.76,
+        -44.13,
+        -43.81
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_06",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 894.4,
+      "cz": -43.97,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        894.24,
+        894.56,
+        -44.13,
+        -43.81
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pillar_07",
+      "kind": "tg_pillar",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 899.2,
+      "cz": -43.97,
+      "length": 0.32,
+      "width": 0.32,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        899.04,
+        899.36,
+        -44.13,
+        -43.81
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_ramp_curb_08",
+      "kind": "ramp_curb",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 912.6,
+      "cz": -48.99,
+      "length": 15.8,
+      "width": 0.18,
+      "yawDeg": 0.0,
+      "baseY": 203.73,
+      "height": 1.03,
+      "minY": 203.73,
+      "maxY": 204.76,
+      "aabb": [
+        904.7,
+        920.5,
+        -49.08,
+        -48.9
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_ramp_curb_09",
+      "kind": "ramp_curb",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 912.6,
+      "cz": -44.11,
+      "length": 15.8,
+      "width": 0.18,
+      "yawDeg": 0.0,
+      "baseY": 203.73,
+      "height": 1.03,
+      "minY": 203.73,
+      "maxY": 204.76,
+      "aabb": [
+        904.7,
+        920.5,
+        -44.2,
+        -44.02
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_pylon_10",
+      "kind": "tg_pylon",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 906.9,
+      "cz": -42.95,
+      "length": 0.88,
+      "width": 0.88,
+      "yawDeg": 0.0,
+      "baseY": 203.834,
+      "height": 3.9,
+      "minY": 203.834,
+      "maxY": 207.734,
+      "aabb": [
+        906.46,
+        907.34,
+        -43.39,
+        -42.51
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_schranke_pedestal_11",
+      "kind": "schranke_pedestal",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 905.7,
+      "cz": -43.75,
+      "length": 0.44,
+      "width": 0.44,
+      "yawDeg": 0.0,
+      "baseY": 203.864,
+      "height": 1.42,
+      "minY": 203.864,
+      "maxY": 205.284,
+      "aabb": [
+        905.48,
+        905.92,
+        -43.97,
+        -43.53
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_bollard_12",
+      "kind": "bollard",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 920.9,
+      "cz": -49.32,
+      "length": 0.22,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 203.904,
+      "height": 0.99,
+      "minY": 203.904,
+      "maxY": 204.894,
+      "aabb": [
+        920.79,
+        921.01,
+        -49.43,
+        -49.21
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_bollard_13",
+      "kind": "bollard",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 920.9,
+      "cz": -43.78,
+      "length": 0.22,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 203.772,
+      "height": 0.99,
+      "minY": 203.772,
+      "maxY": 204.762,
+      "aabb": [
+        920.79,
+        921.01,
+        -43.89,
+        -43.67
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_west_n_14",
+      "kind": "tg_wall_west_n",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 881.75,
+      "cz": -50.125,
+      "length": 0.3,
+      "width": 5.05,
+      "yawDeg": 0.0,
+      "baseY": 203.4,
+      "height": 3.9,
+      "minY": 203.4,
+      "maxY": 207.3,
+      "aabb": [
+        881.6,
+        881.9,
+        -52.65,
+        -47.6
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_west_s_15",
+      "kind": "tg_wall_west_s",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 881.75,
+      "cz": -44.525,
+      "length": 0.3,
+      "width": 2.15,
+      "yawDeg": 0.0,
+      "baseY": 203.4,
+      "height": 3.9,
+      "minY": 203.4,
+      "maxY": 207.3,
+      "aabb": [
+        881.6,
+        881.9,
+        -45.6,
+        -43.45
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_west_lintel_16",
+      "kind": "tg_wall_west_lintel",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 881.75,
+      "cz": -46.6,
+      "length": 0.3,
+      "width": 2.0,
+      "yawDeg": 0.0,
+      "baseY": 206.59,
+      "height": 0.71,
+      "minY": 206.59,
+      "maxY": 207.3,
+      "aabb": [
+        881.6,
+        881.9,
+        -47.6,
+        -45.6
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_lobby_backdrop_17",
+      "kind": "tg_lobby_backdrop",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 881.66,
+      "cz": -46.6,
+      "length": 0.24,
+      "width": 2.0,
+      "yawDeg": 0.0,
+      "baseY": 204.44,
+      "height": 2.86,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "aabb": [
+        881.54,
+        881.78,
+        -47.6,
+        -45.6
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_north_18",
+      "kind": "tg_wall_north",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 893.22,
+      "cz": -52.5,
+      "length": 23.24,
+      "width": 0.3,
+      "yawDeg": 0.0,
+      "baseY": 203.4,
+      "height": 4.15,
+      "minY": 203.4,
+      "maxY": 207.55,
+      "aabb": [
+        881.6,
+        904.84,
+        -52.65,
+        -52.35
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_south_19",
+      "kind": "tg_wall_south",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 893.275,
+      "cz": -43.6,
+      "length": 23.35,
+      "width": 0.3,
+      "yawDeg": 0.0,
+      "baseY": 203.4,
+      "height": 4.15,
+      "minY": 203.4,
+      "maxY": 207.55,
+      "aabb": [
+        881.6,
+        904.95,
+        -43.75,
+        -43.45
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_east_n_20",
+      "kind": "tg_wall_east_n",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 904.725,
+      "cz": -50.85,
+      "length": 0.45,
+      "width": 3.6,
+      "yawDeg": 0.0,
+      "baseY": 203.4,
+      "height": 4.95,
+      "minY": 203.4,
+      "maxY": 208.35,
+      "aabb": [
+        904.5,
+        904.95,
+        -52.65,
+        -49.05
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_wall_east_s_21",
+      "kind": "tg_wall_east_s",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 904.725,
+      "cz": -43.75,
+      "length": 0.45,
+      "width": 0.6,
+      "yawDeg": 0.0,
+      "baseY": 203.4,
+      "height": 4.95,
+      "minY": 203.4,
+      "maxY": 208.35,
+      "aabb": [
+        904.5,
+        904.95,
+        -44.05,
+        -43.45
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_tg_portal_lintel_22",
+      "kind": "tg_portal_lintel",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 904.61,
+      "cz": -46.55,
+      "length": 0.42,
+      "width": 5.0,
+      "yawDeg": 0.0,
+      "baseY": 206.95,
+      "height": 1.4,
+      "minY": 206.95,
+      "maxY": 208.35,
+      "aabb": [
+        904.4,
+        904.82,
+        -49.05,
+        -44.05
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_glass_23",
+      "kind": "arcade_glass",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 862.44,
+      "cz": -112.95,
+      "length": 0.22,
+      "width": 6.1,
+      "yawDeg": 0.0,
+      "baseY": 205.72,
+      "height": 3.9,
+      "minY": 205.72,
+      "maxY": 209.62,
+      "aabb": [
+        862.33,
+        862.55,
+        -116.0,
+        -109.9
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_backwall_24",
+      "kind": "arcade_backwall",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 858.2,
+      "cz": -112.95,
+      "length": 0.3,
+      "width": 6.1,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 5.32,
+      "minY": 204.0,
+      "maxY": 209.32,
+      "aabb": [
+        858.05,
+        858.35,
+        -116.0,
+        -109.9
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_glass_25",
+      "kind": "arcade_glass",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 862.44,
+      "cz": -106.59,
+      "length": 0.22,
+      "width": 6.18,
+      "yawDeg": 0.0,
+      "baseY": 205.511,
+      "height": 3.9,
+      "minY": 205.511,
+      "maxY": 209.411,
+      "aabb": [
+        862.33,
+        862.55,
+        -109.68,
+        -103.5
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_backwall_26",
+      "kind": "arcade_backwall",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 858.2,
+      "cz": -106.59,
+      "length": 0.3,
+      "width": 6.18,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 5.111,
+      "minY": 204.0,
+      "maxY": 209.111,
+      "aabb": [
+        858.05,
+        858.35,
+        -109.68,
+        -103.5
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_glass_27",
+      "kind": "arcade_glass",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 862.44,
+      "cz": -100.115,
+      "length": 0.22,
+      "width": 6.33,
+      "yawDeg": 0.0,
+      "baseY": 205.331,
+      "height": 3.9,
+      "minY": 205.331,
+      "maxY": 209.231,
+      "aabb": [
+        862.33,
+        862.55,
+        -103.28,
+        -96.95
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_backwall_28",
+      "kind": "arcade_backwall",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 858.2,
+      "cz": -100.115,
+      "length": 0.3,
+      "width": 6.33,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 4.931,
+      "minY": 204.0,
+      "maxY": 208.931,
+      "aabb": [
+        858.05,
+        858.35,
+        -103.28,
+        -96.95
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_partition_29",
+      "kind": "arcade_partition",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 860.4,
+      "cz": -116.12,
+      "length": 4.2,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 5.635,
+      "minY": 204.0,
+      "maxY": 209.635,
+      "aabb": [
+        858.3,
+        862.5,
+        -116.23,
+        -116.01
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_partition_30",
+      "kind": "arcade_partition",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 860.4,
+      "cz": -109.79,
+      "length": 4.2,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 5.544,
+      "minY": 204.0,
+      "maxY": 209.544,
+      "aabb": [
+        858.3,
+        862.5,
+        -109.9,
+        -109.68
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_partition_31",
+      "kind": "arcade_partition",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 860.4,
+      "cz": -103.39,
+      "length": 4.2,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 5.451,
+      "minY": 204.0,
+      "maxY": 209.451,
+      "aabb": [
+        858.3,
+        862.5,
+        -103.5,
+        -103.28
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_partition_32",
+      "kind": "arcade_partition",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 860.4,
+      "cz": -96.82,
+      "length": 4.2,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 204.0,
+      "height": 5.356,
+      "minY": 204.0,
+      "maxY": 209.356,
+      "aabb": [
+        858.3,
+        862.5,
+        -96.93,
+        -96.71
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_33",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -116.1,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 205.134,
+      "height": 4.311,
+      "minY": 205.134,
+      "maxY": 209.445,
+      "aabb": [
+        867.14,
+        867.56,
+        -116.31,
+        -115.89
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_34",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -112.55,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 205.039,
+      "height": 4.355,
+      "minY": 205.039,
+      "maxY": 209.394,
+      "aabb": [
+        867.14,
+        867.56,
+        -112.76,
+        -112.34
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_35",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -109.79,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 204.987,
+      "height": 4.367,
+      "minY": 204.987,
+      "maxY": 209.354,
+      "aabb": [
+        867.14,
+        867.56,
+        -110.0,
+        -109.58
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_36",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -106.59,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 205.085,
+      "height": 4.223,
+      "minY": 205.085,
+      "maxY": 209.308,
+      "aabb": [
+        867.14,
+        867.56,
+        -106.8,
+        -106.38
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_37",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -103.39,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 205.126,
+      "height": 4.135,
+      "minY": 205.126,
+      "maxY": 209.261,
+      "aabb": [
+        867.14,
+        867.56,
+        -103.6,
+        -103.18
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_38",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -100.11,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 205.176,
+      "height": 4.038,
+      "minY": 205.176,
+      "maxY": 209.214,
+      "aabb": [
+        867.14,
+        867.56,
+        -100.32,
+        -99.9
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_arcade_pier_39",
+      "kind": "arcade_pier",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 867.35,
+      "cz": -96.85,
+      "length": 0.42,
+      "width": 0.42,
+      "yawDeg": 0.0,
+      "baseY": 204.943,
+      "height": 4.224,
+      "minY": 204.943,
+      "maxY": 209.167,
+      "aabb": [
+        867.14,
+        867.56,
+        -97.06,
+        -96.64
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_wayfinding_kiosk_40",
+      "kind": "wayfinding_kiosk",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 881.5,
+      "cz": -108.85,
+      "length": 1.52,
+      "width": 0.44,
+      "yawDeg": 0.0,
+      "baseY": 204.687,
+      "height": 2.27,
+      "minY": 204.687,
+      "maxY": 206.957,
+      "aabb": [
+        880.74,
+        882.26,
+        -109.07,
+        -108.63
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_planter_41",
+      "kind": "planter",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 874.0,
+      "cz": -115.9,
+      "length": 2.0,
+      "width": 0.85,
+      "yawDeg": 0.0,
+      "baseY": 204.865,
+      "height": 1.18,
+      "minY": 204.865,
+      "maxY": 206.045,
+      "aabb": [
+        873.0,
+        875.0,
+        -116.325,
+        -115.475
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_planter_42",
+      "kind": "planter",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 886.0,
+      "cz": -115.9,
+      "length": 2.0,
+      "width": 0.85,
+      "yawDeg": 0.0,
+      "baseY": 204.721,
+      "height": 1.18,
+      "minY": 204.721,
+      "maxY": 205.901,
+      "aabb": [
+        885.0,
+        887.0,
+        -116.325,
+        -115.475
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_bench_43",
+      "kind": "bench",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 875.6,
+      "cz": -108.95,
+      "length": 1.84,
+      "width": 0.52,
+      "yawDeg": 0.0,
+      "baseY": 204.856,
+      "height": 1.03,
+      "minY": 204.856,
+      "maxY": 205.886,
+      "aabb": [
+        874.68,
+        876.52,
+        -109.21,
+        -108.69
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_bench_44",
+      "kind": "bench",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 889.6,
+      "cz": -108.95,
+      "length": 1.84,
+      "width": 0.52,
+      "yawDeg": 0.0,
+      "baseY": 204.156,
+      "height": 1.03,
+      "minY": 204.156,
+      "maxY": 205.186,
+      "aabb": [
+        888.68,
+        890.52,
+        -109.21,
+        -108.69
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_cart_sign_45",
+      "kind": "cart_sign",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 870.6,
+      "cz": -108.95,
+      "length": 1.04,
+      "width": 0.2,
+      "yawDeg": 0.0,
+      "baseY": 205.091,
+      "height": 1.97,
+      "minY": 205.091,
+      "maxY": 207.061,
+      "aabb": [
+        870.08,
+        871.12,
+        -109.05,
+        -108.85
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_planter_46",
+      "kind": "planter",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 866.2,
+      "cz": -92.6,
+      "length": 0.64,
+      "width": 1.3,
+      "yawDeg": 0.0,
+      "baseY": 205.242,
+      "height": 1.16,
+      "minY": 205.242,
+      "maxY": 206.402,
+      "aabb": [
+        865.88,
+        866.52,
+        -93.25,
+        -91.95
+      ]
+    },
+    {
+      "id": "bz_marktplatz_arcade_interior_planter_47",
+      "kind": "planter",
+      "landmark_id": "bz_marktplatz_arcade_interior",
+      "cx": 866.2,
+      "cz": -74.8,
+      "length": 0.64,
+      "width": 1.3,
+      "yawDeg": 0.0,
+      "baseY": 204.976,
+      "height": 1.16,
+      "minY": 204.976,
+      "maxY": 206.136,
+      "aabb": [
+        865.88,
+        866.52,
+        -75.45,
+        -74.15
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "errors": [],
+  "id": "bz_marktplatz_arcade_interior",
+  "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/exports/bz_marktplatz_arcade_interior.glb",
+  "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_marktplatz_arcade_interior.glb",
+  "size_mib": 1.7964,
+  "within_3_45_mib": true,
+  "actual_bbox": [
+    858.2,
+    958.0,
+    -116.8,
+    -41.0
+  ],
+  "strict_bbox_clip_ok": true,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "mask_count": 0,
+  "intra_mask_overlaps": 0,
+  "global_mask_overlaps": 0,
+  "fs_drivable_nodes": [
+    "FS_DRIVABLE_ArcadeWalkway",
+    "FS_DRIVABLE_ForecourtPave",
+    "FS_DRIVABLE_TGDeck",
+    "FS_DRIVABLE_TGRamp"
+  ],
+  "fs_collider_nodes": [],
+  "fs_drivable_tris": 7506,
+  "declarative_collision_boxes": 48,
+  "declarative_drivable_decks": 2,
+  "clear_volume_blocking": {},
+  "materials": {
+    "normal_mats": [
+      "MZ_Concrete",
+      "MZ_Galv",
+      "FS_DRIVABLE_WalkPaving",
+      "FS_DRIVABLE_PavePaving"
+    ],
+    "blend_mats": [
+      [
+        "MZ_GlassClear",
+        true
+      ]
+    ],
+    "baked_trees": 0,
+    "origami_cars": 0,
+    "bad_emissive": 0,
+    "total_materials": 49
+  },
+  "hard_gates_rc": {
+    "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/exports/bz_marktplatz_arcade_interior.glb",
+    "errors": [],
+    "size_mib": 1.796,
+    "image_count": 27,
+    "mesh_count": 5,
+    "material_count": 49
+  },
+  "anchor_xz": [
+    893.0,
+    -48.0
+  ],
+  "anchor_y": 204.072,
+  "radius": 96.0,
+  "registered_entry_summary": {
+    "id": "bz_marktplatz_arcade_interior",
+    "x": 893.0,
+    "z": -48.0,
+    "radius": 96.0,
+    "collisionBoxes": 48,
+    "drivableDecks": 2
+  }
+}

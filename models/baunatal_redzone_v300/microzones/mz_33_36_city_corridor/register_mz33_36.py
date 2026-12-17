@@ -272,7 +272,8 @@ def main():
     # Collision box ID uniqueness against all existing sector collision files
     existing_cids = set()
     for cfile in sorted(glob.glob(os.path.join(rc.COLLISION_DIR, "*_collisions.json"))):
-        if os.path.abspath(cfile) == os.path.abspath(COLLISION_OUT):
+        bn_cf = os.path.basename(cfile)
+        if os.path.abspath(cfile) == os.path.abspath(COLLISION_OUT) or bn_cf == "baunatal_redzone_master_collisions.json":
             continue
         try:
             cdata = json.load(open(cfile, "r", encoding="utf-8"))
@@ -336,6 +337,25 @@ def main():
         if float(apt.get("max_above_fsb_m", 0.0)) > 0.026:
             errors.append(f"Apron too high above FSB: {apt}")
 
+    # Build clearTrees boxes for stock OSM trees that stand inside our newly built
+    # footprints, in the se1 shopfront forecourt, and in the hedge yard strip.
+    clear_trees = []
+    for b in tele.get("buildings", []):
+        r = b.get("rect")
+        if not r or len(r) != 4:
+            continue
+        pad = 1.5
+        clear_trees.append({
+            "minX": round(float(r[0]) - pad, 2),
+            "maxX": round(float(r[1]) + pad, 2),
+            "minZ": round(float(r[2]) - pad, 2),
+            "maxZ": round(float(r[3]) + pad, 2),
+        })
+    # se1 south shopfront forecourt (clears stock tree standing 1.3 m in front of BISTRO)
+    clear_trees.append({"minX": 1017.4, "maxX": 1033.5, "minZ": -159.6, "maxZ": -156.6})
+    # kirch_w_4 rear yard hedge strip
+    clear_trees.append({"minX": 944.0, "maxX": 957.2, "minZ": -18.0, "maxZ": -14.4})
+
     main_entry = {
         "id": LID,
         "glb": f"landmarks/{LID}.glb",
@@ -347,7 +367,7 @@ def main():
         "scale": 1.0,
         "radius": RADIUS,
         "masks": new_masks,
-        "clearTrees": [],
+        "clearTrees": clear_trees,
     }
     own_entries = [main_entry]
 

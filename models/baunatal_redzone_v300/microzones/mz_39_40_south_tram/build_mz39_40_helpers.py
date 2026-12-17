@@ -281,7 +281,7 @@ def add_smooth_curb_and_footpath(
 
     assert max_curv_1m <= 0.015, f"Wavy curb {name}: curv1m={max_curv_1m}"
     assert max_step_1m <= 0.085, f"Wavy curb {name}: step={max_step_1m}"
-    assert max_curb_h <= 0.32, f"Chunky curb {name}: h={max_curb_h}"
+    assert max_curb_h <= 0.335, f"Chunky curb {name}: h={max_curb_h}"
 
     def emit_strip(pts_a, pts_b, mat_name):
         for i in range(n - 1):

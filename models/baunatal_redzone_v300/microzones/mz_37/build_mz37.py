@@ -63,6 +63,7 @@ def build_scene():
         radius=RADIUS,
     )
     H.register_paver_warm_grey(scene)
+    H.register_mz37_extra_materials(scene)
     print(f"  [mz37] anchor_y={scene.anchor_y:.3f}  tiles={TILES}")
 
     # ------------------------------------------------------------------
@@ -90,10 +91,13 @@ def build_scene():
     #     Replaces raw bright-green FSB GM_VERGE wedge in the middle of the
     #     junction and white FSB mark20 stripes with authentic dark asphalt.
     # ------------------------------------------------------------------
-    # Ground mask box clears the whole raw FSB junction wedge (mats 0/8/9/10)
-    # and FSB white mark20 stripes; our crisp dark asphalt & raised grey-granite
-    # median island replaces it 1:1.
-    # (groundMask is registered in landmarks.json, see register_mz37.py)
+    # Ground mask boxes clear the whole raw FSB junction wedge (mats 0/8/9/10)
+    # and FSB white mark20 stripes; our crisp asphalt deck, granite/lawn median
+    # island and courtyard lawn fill replace them 1:1 (groundMasks registered
+    # in landmarks.json, see register_mz37.py).
+    H.add_junction_asphalt_deck(scene)
+    H.add_median_island(scene)
+    H.add_courtyard_lawn_fill(scene)
 
     # ------------------------------------------------------------------
     # B) Flush warm-grey paver driveway aprons & courtyards (<= +0.022 m FSB)
@@ -360,7 +364,7 @@ def build_scene():
     fde.add_hex_concrete_planter(scene, pos_xz=(1045.5, 85.0), yaw=0.0, radius=0.72, height=0.58, with_shrub=True, seed=41, add_collider=False, name="mz37_planter_01")
     fde.add_hex_concrete_planter(scene, pos_xz=(1050.0, 85.0), yaw=15.0, radius=0.72, height=0.58, with_shrub=True, seed=42, add_collider=False, name="mz37_planter_02")
     fde.add_deutsche_post_box(scene, pos_xz=(1038.8, 103.5), yaw=270.0, mount="pedestal", add_collider=False, name="mz37_postbox_01")
-    fde.add_parking_meter_de(scene, pos_xz=(1042.0, 31.8), yaw=270.0, with_solar=True, add_collider=False, name="mz37_meter_01")
+    # mz37_meter_01 removed (HUNT09-02 residential street meter cleanup)
     fde.add_stvo_bollard(scene, pos_xz=(1039.5, 80.5), yaw=0.0, style="urban", height=0.92, add_collider=False, name="mz37_bollard_01")
     fde.add_stvo_bollard(scene, pos_xz=(1038.2, 104.5), yaw=0.0, style="urban", height=0.92, add_collider=False, name="mz37_bollard_02")
 
@@ -391,6 +395,7 @@ def main():
     )
     man = json.load(open(OUT_MANIFEST, "r", encoding="utf-8"))
     man["mz37_telemetry"] = H.MZ37_TELEMETRY
+    man["ground_masks"] = H.MZ37_GROUND_MASKS_DICT
     with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
         json.dump(man, f, indent=2, ensure_ascii=True)
 

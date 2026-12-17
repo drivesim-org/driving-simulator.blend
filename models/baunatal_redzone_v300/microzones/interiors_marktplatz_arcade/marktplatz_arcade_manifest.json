@@ -1,0 +1,668 @@
+{
+  "id": "bz_marktplatz_arcade_interior",
+  "module": "interiors_marktplatz_arcade",
+  "title": "Marktplatz Baunatal Covered Arkaden (Baeckerei/Apotheke/Cafe Interiors) & Drivable Tiefgarage Portal + Illuminated Parking Hall",
+  "anchor_xz": [
+    893.0,
+    -48.0
+  ],
+  "anchor_y": 204.072,
+  "radius": 96.0,
+  "glb": "landmarks/bz_marktplatz_arcade_interior.glb",
+  "glb_size_mib": 1.7964,
+  "total_verts": 19695,
+  "total_tris": 12150,
+  "road_hits": 0,
+  "road_hit_samples": [],
+  "actual_bbox": [
+    858.2,
+    958.0,
+    -116.8,
+    -41.0
+  ],
+  "masks": [],
+  "collision_boxes": [
+    {
+      "minX": 884.6,
+      "maxX": 884.92,
+      "minZ": -48.41,
+      "maxZ": -48.09,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 889.32,
+      "maxX": 889.64,
+      "minZ": -48.41,
+      "maxZ": -48.09,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 894.04,
+      "maxX": 894.36,
+      "minZ": -48.41,
+      "maxZ": -48.09,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 898.76,
+      "maxX": 899.08,
+      "minZ": -48.41,
+      "maxZ": -48.09,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 884.64,
+      "maxX": 884.96,
+      "minZ": -44.13,
+      "maxZ": -43.81,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 889.44,
+      "maxX": 889.76,
+      "minZ": -44.13,
+      "maxZ": -43.81,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 894.24,
+      "maxX": 894.56,
+      "minZ": -44.13,
+      "maxZ": -43.81,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 899.04,
+      "maxX": 899.36,
+      "minZ": -44.13,
+      "maxZ": -43.81,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_pillar"
+    },
+    {
+      "minX": 904.7,
+      "maxX": 920.5,
+      "minZ": -49.08,
+      "maxZ": -48.9,
+      "minY": 203.73,
+      "maxY": 204.76,
+      "kind": "ramp_curb"
+    },
+    {
+      "minX": 904.7,
+      "maxX": 920.5,
+      "minZ": -44.2,
+      "maxZ": -44.02,
+      "minY": 203.73,
+      "maxY": 204.76,
+      "kind": "ramp_curb"
+    },
+    {
+      "minX": 906.46,
+      "maxX": 907.34,
+      "minZ": -43.39,
+      "maxZ": -42.51,
+      "minY": 203.834,
+      "maxY": 207.734,
+      "kind": "tg_pylon"
+    },
+    {
+      "minX": 905.48,
+      "maxX": 905.92,
+      "minZ": -43.97,
+      "maxZ": -43.53,
+      "minY": 203.864,
+      "maxY": 205.284,
+      "kind": "schranke_pedestal"
+    },
+    {
+      "minX": 920.79,
+      "maxX": 921.01,
+      "minZ": -49.43,
+      "maxZ": -49.21,
+      "minY": 203.904,
+      "maxY": 204.894,
+      "kind": "bollard"
+    },
+    {
+      "minX": 920.79,
+      "maxX": 921.01,
+      "minZ": -43.89,
+      "maxZ": -43.67,
+      "minY": 203.772,
+      "maxY": 204.762,
+      "kind": "bollard"
+    },
+    {
+      "minX": 881.6,
+      "maxX": 881.9,
+      "minZ": -52.65,
+      "maxZ": -47.6,
+      "minY": 203.4,
+      "maxY": 207.3,
+      "kind": "tg_wall_west_n"
+    },
+    {
+      "minX": 881.6,
+      "maxX": 881.9,
+      "minZ": -45.6,
+      "maxZ": -43.45,
+      "minY": 203.4,
+      "maxY": 207.3,
+      "kind": "tg_wall_west_s"
+    },
+    {
+      "minX": 881.6,
+      "maxX": 881.9,
+      "minZ": -47.6,
+      "maxZ": -45.6,
+      "minY": 206.59,
+      "maxY": 207.3,
+      "kind": "tg_wall_west_lintel"
+    },
+    {
+      "minX": 881.54,
+      "maxX": 881.78,
+      "minZ": -47.6,
+      "maxZ": -45.6,
+      "minY": 204.44,
+      "maxY": 207.3,
+      "kind": "tg_lobby_backdrop"
+    },
+    {
+      "minX": 881.6,
+      "maxX": 904.84,
+      "minZ": -52.65,
+      "maxZ": -52.35,
+      "minY": 203.4,
+      "maxY": 207.55,
+      "kind": "tg_wall_north"
+    },
+    {
+      "minX": 881.6,
+      "maxX": 904.95,
+      "minZ": -43.75,
+      "maxZ": -43.45,
+      "minY": 203.4,
+      "maxY": 207.55,
+      "kind": "tg_wall_south"
+    },
+    {
+      "minX": 904.5,
+      "maxX": 904.95,
+      "minZ": -52.65,
+      "maxZ": -49.05,
+      "minY": 203.4,
+      "maxY": 208.35,
+      "kind": "tg_wall_east_n"
+    },
+    {
+      "minX": 904.5,
+      "maxX": 904.95,
+      "minZ": -44.05,
+      "maxZ": -43.45,
+      "minY": 203.4,
+      "maxY": 208.35,
+      "kind": "tg_wall_east_s"
+    },
+    {
+      "minX": 904.4,
+      "maxX": 904.82,
+      "minZ": -49.05,
+      "maxZ": -44.05,
+      "minY": 206.95,
+      "maxY": 208.35,
+      "kind": "tg_portal_lintel"
+    },
+    {
+      "minX": 862.33,
+      "maxX": 862.55,
+      "minZ": -116.0,
+      "maxZ": -109.9,
+      "minY": 205.72,
+      "maxY": 209.62,
+      "kind": "arcade_glass"
+    },
+    {
+      "minX": 858.05,
+      "maxX": 858.35,
+      "minZ": -116.0,
+      "maxZ": -109.9,
+      "minY": 204.0,
+      "maxY": 209.32,
+      "kind": "arcade_backwall"
+    },
+    {
+      "minX": 862.33,
+      "maxX": 862.55,
+      "minZ": -109.68,
+      "maxZ": -103.5,
+      "minY": 205.511,
+      "maxY": 209.411,
+      "kind": "arcade_glass"
+    },
+    {
+      "minX": 858.05,
+      "maxX": 858.35,
+      "minZ": -109.68,
+      "maxZ": -103.5,
+      "minY": 204.0,
+      "maxY": 209.111,
+      "kind": "arcade_backwall"
+    },
+    {
+      "minX": 862.33,
+      "maxX": 862.55,
+      "minZ": -103.28,
+      "maxZ": -96.95,
+      "minY": 205.331,
+      "maxY": 209.231,
+      "kind": "arcade_glass"
+    },
+    {
+      "minX": 858.05,
+      "maxX": 858.35,
+      "minZ": -103.28,
+      "maxZ": -96.95,
+      "minY": 204.0,
+      "maxY": 208.931,
+      "kind": "arcade_backwall"
+    },
+    {
+      "minX": 858.3,
+      "maxX": 862.5,
+      "minZ": -116.23,
+      "maxZ": -116.01,
+      "minY": 204.0,
+      "maxY": 209.635,
+      "kind": "arcade_partition"
+    },
+    {
+      "minX": 858.3,
+      "maxX": 862.5,
+      "minZ": -109.9,
+      "maxZ": -109.68,
+      "minY": 204.0,
+      "maxY": 209.544,
+      "kind": "arcade_partition"
+    },
+    {
+      "minX": 858.3,
+      "maxX": 862.5,
+      "minZ": -103.5,
+      "maxZ": -103.28,
+      "minY": 204.0,
+      "maxY": 209.451,
+      "kind": "arcade_partition"
+    },
+    {
+      "minX": 858.3,
+      "maxX": 862.5,
+      "minZ": -96.93,
+      "maxZ": -96.71,
+      "minY": 204.0,
+      "maxY": 209.356,
+      "kind": "arcade_partition"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -116.31,
+      "maxZ": -115.89,
+      "minY": 205.134,
+      "maxY": 209.445,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -112.76,
+      "maxZ": -112.34,
+      "minY": 205.039,
+      "maxY": 209.394,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -110.0,
+      "maxZ": -109.58,
+      "minY": 204.987,
+      "maxY": 209.354,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -106.8,
+      "maxZ": -106.38,
+      "minY": 205.085,
+      "maxY": 209.308,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -103.6,
+      "maxZ": -103.18,
+      "minY": 205.126,
+      "maxY": 209.261,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -100.32,
+      "maxZ": -99.9,
+      "minY": 205.176,
+      "maxY": 209.214,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 867.14,
+      "maxX": 867.56,
+      "minZ": -97.06,
+      "maxZ": -96.64,
+      "minY": 204.943,
+      "maxY": 209.167,
+      "kind": "arcade_pier"
+    },
+    {
+      "minX": 880.74,
+      "maxX": 882.26,
+      "minZ": -109.07,
+      "maxZ": -108.63,
+      "minY": 204.687,
+      "maxY": 206.957,
+      "kind": "wayfinding_kiosk"
+    },
+    {
+      "minX": 873.0,
+      "maxX": 875.0,
+      "minZ": -116.325,
+      "maxZ": -115.475,
+      "minY": 204.865,
+      "maxY": 206.045,
+      "kind": "planter"
+    },
+    {
+      "minX": 885.0,
+      "maxX": 887.0,
+      "minZ": -116.325,
+      "maxZ": -115.475,
+      "minY": 204.721,
+      "maxY": 205.901,
+      "kind": "planter"
+    },
+    {
+      "minX": 874.68,
+      "maxX": 876.52,
+      "minZ": -109.21,
+      "maxZ": -108.69,
+      "minY": 204.856,
+      "maxY": 205.886,
+      "kind": "bench"
+    },
+    {
+      "minX": 888.68,
+      "maxX": 890.52,
+      "minZ": -109.21,
+      "maxZ": -108.69,
+      "minY": 204.156,
+      "maxY": 205.186,
+      "kind": "bench"
+    },
+    {
+      "minX": 870.08,
+      "maxX": 871.12,
+      "minZ": -109.05,
+      "maxZ": -108.85,
+      "minY": 205.091,
+      "maxY": 207.061,
+      "kind": "cart_sign"
+    },
+    {
+      "minX": 865.88,
+      "maxX": 866.52,
+      "minZ": -93.25,
+      "maxZ": -91.95,
+      "minY": 205.242,
+      "maxY": 206.402,
+      "kind": "planter"
+    },
+    {
+      "minX": 865.88,
+      "maxX": 866.52,
+      "minZ": -75.45,
+      "maxZ": -74.15,
+      "minY": 204.976,
+      "maxY": 206.136,
+      "kind": "planter"
+    }
+  ],
+  "drivable_decks": [
+    {
+      "surface": "concrete",
+      "points": [
+        [
+          881.9,
+          204.44,
+          -52.35
+        ],
+        [
+          904.5,
+          204.44,
+          -52.35
+        ],
+        [
+          904.5,
+          204.44,
+          -43.75
+        ],
+        [
+          881.9,
+          204.44,
+          -43.75
+        ]
+      ]
+    },
+    {
+      "surface": "concrete",
+      "points": [
+        [
+          904.4,
+          204.44,
+          -48.9
+        ],
+        [
+          904.4,
+          204.44,
+          -44.2
+        ],
+        [
+          920.5,
+          203.83,
+          -44.2
+        ],
+        [
+          920.5,
+          203.83,
+          -48.9
+        ]
+      ]
+    }
+  ],
+  "per_object": {
+    "bz_marktplatz_arcade_interior_Visual": {
+      "verts": 9072,
+      "tris": 4644
+    },
+    "FS_DRIVABLE_ArcadeWalkway": {
+      "verts": 8808,
+      "tris": 6284
+    },
+    "FS_DRIVABLE_ForecourtPave": {
+      "verts": 1795,
+      "tris": 1212
+    },
+    "FS_DRIVABLE_TGDeck": {
+      "verts": 4,
+      "tris": 2
+    },
+    "FS_DRIVABLE_TGRamp": {
+      "verts": 16,
+      "tris": 8
+    }
+  },
+  "materials": {
+    "count": 49,
+    "normal_texture_materials": 4,
+    "blend_materials": 1,
+    "names": [
+      "FS_DRIVABLE_PavePaving",
+      "FS_DRIVABLE_TGFloorConcrete",
+      "FS_DRIVABLE_TGRampConcrete",
+      "FS_DRIVABLE_WalkPaving",
+      "MZ_ApothekeBlue",
+      "MZ_ApothekeGreen",
+      "MZ_ApothekeRed",
+      "MZ_ArcadeFascia",
+      "MZ_BakeryCream",
+      "MZ_BakeryGold",
+      "MZ_CafeBlue",
+      "MZ_CafeRed",
+      "MZ_CafeYellow",
+      "MZ_CartSign",
+      "MZ_ClockStele",
+      "MZ_Concrete",
+      "MZ_CreamCounter",
+      "MZ_DarkMetal",
+      "MZ_Galv",
+      "MZ_GlassClear",
+      "MZ_GreenLight",
+      "MZ_Hazard",
+      "MZ_LobbyInt",
+      "MZ_PierStone",
+      "MZ_PillarWhite",
+      "MZ_PlinthDark",
+      "MZ_RoofGravel",
+      "MZ_RoofSlate",
+      "MZ_ShopFloor",
+      "MZ_ShopInt_bakery",
+      "MZ_ShopInt_cafe",
+      "MZ_ShopInt_pharmacy",
+      "MZ_ShopPlinth",
+      "MZ_ShopSigns",
+      "MZ_ShopWall",
+      "MZ_Shrub",
+      "MZ_SignFrame",
+      "MZ_TG_Barrier",
+      "MZ_TG_CeilingWhite",
+      "MZ_TG_Chevrons",
+      "MZ_TG_ExitSign",
+      "MZ_TG_Numbers",
+      "MZ_TG_SignBlue",
+      "MZ_TG_SignFrei",
+      "MZ_TG_SignPylon",
+      "MZ_TG_WallWhite",
+      "MZ_Timber",
+      "MZ_WarmLightBar",
+      "MZ_WhiteCounter"
+    ]
+  },
+  "features": {
+    "tiefgarage": {
+      "slab_x": [
+        881.9,
+        904.5
+      ],
+      "slab_z": [
+        -52.35,
+        -43.75
+      ],
+      "deck_y": 204.44,
+      "ceiling_y": 207.3,
+      "roof_y": 207.66,
+      "headhouse_y": 208.35,
+      "ramp_x": [
+        904.4,
+        920.5
+      ],
+      "ramp_z": [
+        -48.9,
+        -44.2
+      ],
+      "ramp_grade_pct": 3.79,
+      "pillars": 8,
+      "floor_stalls_texture_rect": [
+        881.9,
+        904.5,
+        -52.35,
+        -43.75
+      ]
+    },
+    "arcade": {
+      "bays": [
+        {
+          "key": "bakery",
+          "z": [
+            -116.0,
+            -109.9
+          ],
+          "floor": 205.82,
+          "ceil": 208.92
+        },
+        {
+          "key": "pharmacy",
+          "z": [
+            -109.68,
+            -103.5
+          ],
+          "floor": 205.611,
+          "ceil": 208.711
+        },
+        {
+          "key": "cafe",
+          "z": [
+            -103.28,
+            -96.95
+          ],
+          "floor": 205.431,
+          "ceil": 208.531
+        }
+      ],
+      "x_back": 858.3,
+      "x_glass": 862.45,
+      "x_pier": 867.35,
+      "roof_under_north": 209.44,
+      "roof_under_south": 209.151
+    },
+    "collision_boxes_count": 48,
+    "drivable_decks_count": 2
+  },
+  "hard_gates": {
+    "size_mib": 1.7964,
+    "sof2": 0,
+    "webp": 0,
+    "draco": 0,
+    "cyrillic": 0,
+    "baked_trees": 0,
+    "origami_cars": 0,
+    "emissive_nonzero": 0
+  }
+}

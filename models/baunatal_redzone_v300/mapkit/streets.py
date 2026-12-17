@@ -507,9 +507,151 @@ def add_sidewalk(
     return prof
 
 
-def add_tree_pit_baumscheibe(scene, wx, wz, size=1.4, depth=0.04, edge_w=0.10, frame_mat="BordsteinGranitDE", soil_mat=None):
+def snap_polyline_to_asphalt_edge(fsb, pts_xz, side, target_gap=0.025, search_max=2.2,
+                                  step_m=0.02, smooth_sigma_m=2.2):
+    """Snap a kerb centerline polyline so that every station lies exactly
+    `target_gap` metres outside the live FSB GM_ASPHALT (mat == 0) boundary.
+
+    `side` follows the mapkit convention: the outward (sidewalk) normal is
+    (-tz, tx) / |t| * sign(side), i.e. the road lies on the -n_side side.
+    A Gauss-smoothed longitudinal offset is applied first and then each station
+    is verified/clamped so: (a) no station sits on asphalt, and
+    (b) distance from the asphalt edge stays in [target_gap-0.015, target_gap+0.03].
+    Returns (snapped_pts_xz, snapped_mask)."""
+    pts = [tuple(map(float, p[:2])) for p in pts_xz]
+    n = len(pts)
+    if n < 2:
+        return pts, [False] * n
+    sgn = 1.0 if float(side) >= 0.0 else -1.0
+    out = [list(p) for p in pts]
+
+    def normals_of(cur):
+        nrm = []
+        m = len(cur)
+        for i in range(m):
+            i0 = max(0, i - 1); i1 = min(m - 1, i + 1)
+            tx = cur[i1][0] - cur[i0][0]; tz = cur[i1][1] - cur[i0][1]
+            tl = math.hypot(tx, tz) or 1.0
+            nrm.append((-tz / tl * sgn, tx / tl * sgn, tx / tl, tz / tl))
+        return nrm
+
+    # 1) Measure current offset to edge along outward normal
+    nrm = normals_of(out)
+    deltas = [0.0] * n
+    valid = [False] * n
+    for i, (wx, wz) in enumerate(out):
+        nx, nz = nrm[i][0], nrm[i][1]
+        if is_asphalt(fsb, wx, wz):
+            # push outward until leaving asphalt
+            d = 0.0
+            for _ in range(int(search_max / step_m) + 1):
+                d += step_m
+                if not is_asphalt(fsb, wx + nx * d, wz + nz * d):
+                    break
+            else:
+                continue
+            deltas[i] = d + float(target_gap)
+            valid[i] = True
+        else:
+            d = 0.0
+            found = False
+            for k in range(1, int(search_max / step_m) + 1):
+                d = k * step_m
+                if is_asphalt(fsb, wx - nx * d, wz - nz * d):
+                    found = True
+                    break
+            if found:
+                deltas[i] = float(target_gap) - d
+                valid[i] = True
+            else:
+                deltas[i] = 0.0
+                valid[i] = False
+
+    # 2) Smooth longitudinal offset (Gaussian on arc length) for wave-free kerb line
+    if any(valid):
+        s_acc = [0.0]
+        for i in range(1, n):
+            s_acc.append(s_acc[-1] + math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]))
+        sm = list(deltas)
+        if smooth_sigma_m > 1e-3:
+            for i in range(n):
+                if not valid[i]:
+                    continue
+                wsum = 0.0; dsum = 0.0
+                for j in range(n):
+                    if not valid[j]:
+                        continue
+                    ds = s_acc[j] - s_acc[i]
+                    if abs(ds) > 4.0 * smooth_sigma_m:
+                        continue
+                    w = math.exp(-0.5 * (ds / smooth_sigma_m) ** 2)
+                    wsum += w; dsum += w * deltas[j]
+                if wsum > 1e-9:
+                    sm[i] = dsum / wsum
+        for i in range(n):
+            if valid[i]:
+                out[i][0] = pts[i][0] + nrm[i][0] * sm[i]
+                out[i][1] = pts[i][1] + nrm[i][1] * sm[i]
+
+    # 3) Per-station exact verification / clamp
+    for it in range(8):
+        nrm = normals_of(out)
+        changed = False
+        for i in range(n):
+            wx, wz = out[i]
+            nx, nz = nrm[i][0], nrm[i][1]
+            if is_asphalt(fsb, wx, wz):
+                # step outward 0.03 until clear
+                for _ in range(14):
+                    if not is_asphalt(fsb, wx, wz):
+                        break
+                    wx += nx * 0.03; wz += nz * 0.03
+                out[i][0] = wx + nx * float(target_gap)
+                out[i][1] = wz + nz * float(target_gap)
+                changed = True
+                continue
+            d = 0.0; found = False
+            for k in range(1, int((search_max + 0.5) / 0.015) + 1):
+                d = k * 0.015
+                if is_asphalt(fsb, wx - nx * d, wz - nz * d):
+                    found = True
+                    break
+            if found:
+                if d > float(target_gap) + 0.025:
+                    shift = d - float(target_gap)
+                    out[i][0] = wx - nx * shift
+                    out[i][1] = wz - nz * shift
+                    changed = True
+                elif d < max(0.008, float(target_gap) - 0.018):
+                    shift = float(target_gap) - d
+                    out[i][0] = wx + nx * shift
+                    out[i][1] = wz + nz * shift
+                    changed = True
+        if not changed:
+            break
+    # final safety: any remaining asphalt station nudged outward
+    nrm = normals_of(out)
+    for i in range(n):
+        wx, wz = out[i]
+        nx, nz = nrm[i][0], nrm[i][1]
+        if is_asphalt(fsb, wx, wz):
+            for _ in range(16):
+                if not is_asphalt(fsb, wx, wz):
+                    break
+                wx += nx * 0.03; wz += nz * 0.03
+            out[i][0] = wx + nx * float(target_gap)
+            out[i][1] = wz + nz * float(target_gap)
+    return [(float(p[0]), float(p[1])) for p in out], valid
+
+
+def add_tree_pit_baumscheibe(scene, wx, wz, size=1.4, depth=0.04, edge_w=0.10,
+                             frame_mat="BordsteinGranitDE", soil_mat=None,
+                             base_y=None, pad_lift=0.036, soil_lift=None, skirt_depth=0.25):
     """Add a recessed dark soil/mulch tree pit (Baumscheibe) with flush granite edge curb
     around an urban street tree at (wx, wz), so no trunk ever sticks out of flat concrete.
+    Optional `base_y` pins the local paved pad elevation (e.g. when a neighbour pad sits
+    higher than FSB) and `pad_lift` / `soil_lift` keep the granite border and soil bed
+    visibly proud of that pad; outer vertical skirts bury into the ground.
     """
     wx, wz = float(wx), float(wz)
     half = 0.5 * float(size)
@@ -518,9 +660,13 @@ def add_tree_pit_baumscheibe(scene, wx, wz, size=1.4, depth=0.04, edge_w=0.10, f
         gy = float(scene.fsb.surface_y(wx, wz, mode="max_ground"))
     except Exception:
         gy = float(scene.fsb.hgt_at(wx, wz))
-    y_pave = gy + 0.036
-    y_soil = y_pave - float(depth)
-    # Outer granite curb frame (top face + inner lip + outer lip)
+    pad_y = float(base_y) if base_y is not None else gy
+    y_pave = pad_y + float(pad_lift)
+    if soil_lift is not None:
+        y_soil = pad_y + float(soil_lift)
+    else:
+        y_soil = y_pave - float(depth)
+    # Outer granite curb frame (top face + inner lip + outer skirt)
     o0, o1 = -half - ew, half + ew
     i0, i1 = -half, half
     # Top ring: 4 granite border strips
@@ -554,6 +700,25 @@ def add_tree_pit_baumscheibe(scene, wx, wz, size=1.4, depth=0.04, edge_w=0.10, f
         pts = (t0, t1, b1, b0) if (nx * (sc[0] - mx) + ny * (sc[1] - my) >= 0.0) else (t0, b0, b1, t1)
         scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], frame_mat,
                             uvs=[(0, 0), (1.0, 0), (1.0, depth), (0, depth)], smooth=False)
+    # 4 outer vertical skirt faces buried into the surrounding ground/pad
+    y_bot = min(gy, pad_y) - float(skirt_depth)
+    oc = [(wx + dx, wz + dz) for dx, dz in ((o0, o0), (o1, o0), (o1, o1), (o0, o1))]
+    for k in range(4):
+        ax, az = oc[k]; bx, bz = oc[(k + 1) % 4]
+        mx_w, mz_w = 0.5 * (ax + bx), 0.5 * (az + bz)
+        # outward direction from pit centre
+        ox, oz = mx_w - wx, mz_w - wz
+        t0 = scene.to_local(ax, y_pave, az); t1 = scene.to_local(bx, y_pave, bz)
+        b0 = scene.to_local(ax, y_bot, az); b1 = scene.to_local(bx, y_bot, bz)
+        e1 = (t1[0] - t0[0], t1[1] - t0[1], t1[2] - t0[2])
+        e2 = (b0[0] - t0[0], b0[1] - t0[1], b0[2] - t0[2])
+        nx = e1[1] * e2[2] - e1[2] * e2[1]; ny = e1[2] * e2[0] - e1[0] * e2[2]
+        # local x = world x, local y = -world z (MapScene convention: to_local flips z)
+        lox, loy = ox, -oz
+        pts = (t0, t1, b1, b0) if (nx * lox + ny * loy >= 0.0) else (t0, b0, b1, t1)
+        sl = math.hypot(bx - ax, bz - az)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], frame_mat,
+                            uvs=[(0, 0), (sl, 0), (sl, y_pave - y_bot), (0, y_pave - y_bot)], smooth=False)
     # Dark recessed soil/mulch bed (custom dark earth material or plinth_dark_de)
     smat = soil_mat
     if smat is None:
@@ -1227,73 +1392,118 @@ def add_crosswalk(scene, p0, p1, width=3.2, style="zebra"):
 # Central Median
 # ==============================================================================
 
-def add_median(scene, pts_xz, width=1.8, curb_h=0.12, surface="block_warm_de", curb_style="granite_de"):
+def add_median(scene, pts_xz, width=1.8, curb_h=0.12, surface="block_warm_de", curb_style="granite_de",
+               y_top_override=None, y_road_override=None, width_override=None,
+               curb_w=0.18, bevel=0.035, skirt=0.30, record_profile=True):
     """
     Add a smooth continuous raised central traffic median / divider island along `pts_xz`.
+
+    Optional overrides allow an external host median (e.g. Z4) to be cleanly
+    encapsulated: `y_top_override` / `y_road_override` are per-station world Y arrays,
+    `width_override` is a scalar or per-station total width array (already including
+    any overlap into neighbouring GM_ASPHALT), and `curb_w` / `bevel` / `skirt`
+    control the beveled BordsteinGranitDE profile.
     """
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     if len(pts) < 2:
         raise ValueError("Median requires at least 2 polyline points")
 
-    prof = smooth_road_edge_y(scene.fsb, pts, sigma_m=3.5, max_curv=0.015, curb_h=curb_h)
-    scene.curb_profiles.append({
-        "kind": "median",
-        "max_curv": prof["max_curv"],
-        "max_curv_allowed": prof["max_curv_allowed"],
-        "pts_xz": prof["pts_xz"],
-        "y_road": prof["y_road"],
-        "y_top": prof["y_top"],
-    })
+    if y_top_override is not None or y_road_override is not None:
+        arr = np.asarray(pts, dtype=np.float64)
+        p_xz = arr[:, :2].copy()
+        segd = np.hypot(np.diff(p_xz[:, 0]), np.diff(p_xz[:, 1]))
+        s_med = np.concatenate([[0.0], np.cumsum(segd)])
+        if y_top_override is None:
+            yr = np.asarray(y_road_override, dtype=np.float64)
+            y_top = yr + float(curb_h)
+        else:
+            y_top = np.asarray(y_top_override, dtype=np.float64)
+        if y_road_override is None:
+            y_road = y_top - float(curb_h)
+        else:
+            y_road = np.asarray(y_road_override, dtype=np.float64)
+        if len(y_top) != len(p_xz) or len(y_road) != len(p_xz):
+            raise ValueError("Median override arrays must match pts_xz length")
+        prof = {
+            "pts_xz": p_xz,
+            "s": s_med,
+            "y_road": y_road,
+            "y_top": y_top,
+            "max_curv": 0.0,
+            "max_curv_allowed": 0.015,
+        }
+    else:
+        prof = smooth_road_edge_y(scene.fsb, pts, sigma_m=3.5, max_curv=0.015, curb_h=curb_h)
+
+    if record_profile:
+        scene.curb_profiles.append({
+            "kind": "median",
+            "max_curv": prof["max_curv"],
+            "max_curv_allowed": prof["max_curv_allowed"],
+            "pts_xz": prof["pts_xz"],
+            "y_road": prof["y_road"],
+            "y_top": prof["y_top"],
+        })
 
     p_xz = prof["pts_xz"]
     normals = _polyline_normals(p_xz)
-    hw = 0.5 * float(width)
+    n_st = len(p_xz)
+    if width_override is not None:
+        if np.isscalar(width_override):
+            hw_arr = np.full(n_st, 0.5 * float(width_override), dtype=np.float64)
+        else:
+            wa = np.asarray(width_override, dtype=np.float64)
+            if len(wa) != n_st:
+                raise ValueError("width_override array must match pts_xz length")
+            hw_arr = 0.5 * wa
+    else:
+        hw_arr = np.full(n_st, 0.5 * float(width), dtype=np.float64)
     y_road = prof["y_road"]
     y_top = prof["y_top"]
-    curb_w = 0.16
-    skirt = 0.25
+    curb_w = float(curb_w)
+    skirt = float(skirt)
+    bevel = float(bevel)
+    cmat = _curb_material(curb_style)
+    n_l_out = [(normals[i][0], normals[i][1]) for i in range(n_st)]
+    n_r_out = [(-normals[i][0], -normals[i][1]) for i in range(n_st)]
 
-    # Build beveled median: outer curb edge, beveled top, inner surface
-    l_out, l_mid, r_mid, r_out = [], [], [], []
-    l_sk, r_sk = [], []
-    for i in range(len(p_xz)):
+    # Build beveled median: outer riser/skirt -> bevel -> flat granite border -> inner surface
+    l_out, l_mid, r_mid, r_out, l_sk, r_sk = [], [], [], [], [], []
+    in_l, in_r = [], []
+    for i in range(n_st):
         wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
         nx, nz = normals[i]
         yt = float(y_top[i])
         yr = float(y_road[i])
-        bevel = 0.04
-        l_out.append((wx + nx * hw, yt - 0.015, wz + nz * hw))
-        l_mid.append((wx + nx * (hw - bevel), yt, wz + nz * (hw - bevel)))
-        r_mid.append((wx - nx * (hw - bevel), yt, wz - nz * (hw - bevel)))
-        r_out.append((wx - nx * hw, yt - 0.015, wz - nz * hw))
+        hw = float(hw_arr[i])
+        hw_c = max(hw - bevel, 0.08)
+        hw_in = max(hw - curb_w, 0.05)
+        l_out.append((wx + nx * hw, yt - max(0.015, bevel * 0.45), wz + nz * hw))
+        l_mid.append((wx + nx * hw_c, yt, wz + nz * hw_c))
+        in_l.append((wx + nx * hw_in, yt + 0.003, wz + nz * hw_in))
+        in_r.append((wx - nx * hw_in, yt + 0.003, wz - nz * hw_in))
+        r_mid.append((wx - nx * hw_c, yt, wz - nz * hw_c))
+        r_out.append((wx - nx * hw, yt - max(0.015, bevel * 0.45), wz - nz * hw))
         l_sk.append((wx + nx * hw, yr - skirt, wz + nz * hw))
         r_sk.append((wx - nx * hw, yr - skirt, wz - nz * hw))
 
-    # Beveled granite edges (metric UVs, BordsteinGranitDE)
-    cmat = _curb_material(curb_style)
-    n_l_out = [(normals[i][0], normals[i][1]) for i in range(len(p_xz))]
-    n_r_out = [(-normals[i][0], -normals[i][1]) for i in range(len(p_xz))]
-    _emit_oriented_curb_strip(scene, l_out, l_mid, cmat, n_l_out, uv_s=1.0, v_from_z=False)
-    _emit_oriented_curb_strip(scene, r_mid, r_out, cmat, n_r_out, uv_s=1.0, v_from_z=False)
-
+    # Outer vertical risers/skirts down into the carriageway (metric s, z UVs)
+    _emit_oriented_curb_strip(scene, l_sk, l_out, cmat, n_l_out, uv_s=1.0, v_from_z=True)
+    _emit_oriented_curb_strip(scene, r_sk, r_out, cmat, n_r_out, uv_s=1.0, v_from_z=True)
+    # Beveled granite edges (metric UVs)
+    _emit_oriented_curb_strip(scene, l_out, l_mid, cmat, n_l_out, uv_s=1.0, v_from_z=True)
+    _emit_oriented_curb_strip(scene, r_mid, r_out, cmat, n_r_out, uv_s=1.0, v_from_z=True)
     # Flat granite border tops between bevel and inner surface (no gaps)
-    in_l = [(float(p_xz[k, 0]) + normals[k][0] * (hw - curb_w), float(y_top[k]) + 0.003,
-             float(p_xz[k, 1]) + normals[k][1] * (hw - curb_w)) for k in range(len(p_xz))]
-    in_r = [(float(p_xz[k, 0]) - normals[k][0] * (hw - curb_w), float(y_top[k]) + 0.003,
-             float(p_xz[k, 1]) - normals[k][1] * (hw - curb_w)) for k in range(len(p_xz))]
     _emit_oriented_curb_strip(scene, l_mid, in_l, cmat, n_l_out, uv_s=1.0, v_from_z=False)
     _emit_oriented_curb_strip(scene, in_r, r_mid, cmat, n_r_out, uv_s=1.0, v_from_z=False)
-    # Inner median surface (warm block or grass), strictly flush with granite top
+    # Inner median surface (warm block or grass), strictly flush with granite border
     _emit_oriented_curb_strip(scene, in_l, in_r, surface, n_l_out, uv_s=2.0, v_from_z=False)
 
-    # Side risers / skirts (single non-overlapping riser per side, metric UVs)
-    l_vert_top = [(wx + nx * hw, float(y_top[i]) - 0.015, wz + nz * hw) for i, (wx, wz, nx, nz) in enumerate([(float(p_xz[k, 0]), float(p_xz[k, 1]), normals[k][0], normals[k][1]) for k in range(len(p_xz))])]
-    r_vert_top = [(wx - nx * hw, float(y_top[i]) - 0.015, wz - nz * hw) for i, (wx, wz, nx, nz) in enumerate([(float(p_xz[k, 0]), float(p_xz[k, 1]), normals[k][0], normals[k][1]) for k in range(len(p_xz))])]
-    _emit_oriented_curb_strip(scene, l_sk, l_vert_top, cmat, n_l_out, uv_s=1.0, v_from_z=True)
-    _emit_oriented_curb_strip(scene, r_sk, r_vert_top, cmat, n_r_out, uv_s=1.0, v_from_z=True)
+    # End caps (vertical closure at both ends)
+    _add_vertical_cap(scene, l_out[0], r_out[0], l_sk[0], r_sk[0],
+                      (l_out[0][0] - l_out[1][0], l_out[0][2] - l_out[1][2]), cmat)
+    _add_vertical_cap(scene, l_out[-1], r_out[-1], l_sk[-1], r_sk[-1],
+                      (l_out[-1][0] - l_out[-2][0], l_out[-1][2] - l_out[-2][2]), cmat)
 
-    # End caps
-    _add_vertical_cap(scene, l_out[0], r_out[0], l_sk[0], r_sk[0], (l_out[0][0] - l_out[1][0], l_out[0][2] - l_out[1][2]), cmat)
-    _add_vertical_cap(scene, l_out[-1], r_out[-1], l_sk[-1], r_sk[-1], (l_out[-1][0] - l_out[-2][0], l_out[-1][2] - l_out[-2][2]), cmat)
-
+    prof["pts_xz"] = p_xz
     return prof

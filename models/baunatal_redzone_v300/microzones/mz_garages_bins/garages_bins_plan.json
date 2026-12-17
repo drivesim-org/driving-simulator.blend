@@ -14,68 +14,28 @@
     "Z7"
   ],
   "counts": {
-    "total_items": 36,
+    "total_items": 20,
     "by_kind": {
-      "garage_4bay": 6,
-      "garage_2bay": 6,
-      "bins_4col": 11,
-      "bike_hoops_4": 10,
-      "garage_3bay": 3
+      "bins_4col": 8,
+      "bike_hoops_4": 7,
+      "garage_3bay": 1,
+      "garage_4bay": 2,
+      "garage_2bay": 2
     }
   },
   "global_bbox": [
-    71.58,
-    1009.85,
-    -648.85,
+    76.28,
+    1006.42,
+    -642.85,
     303.72
   ],
   "items": [
     {
-      "id": "gb_garage_z1_fea_north",
-      "kind": "garage_4bay",
-      "zone": "Z1",
-      "cx": 78.0,
-      "cz": -267.0,
-      "L": 12.6,
-      "W": 5.4,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        -1.0
-      ],
-      "apron_d": 1.5,
-      "hmin": 218.876,
-      "hmax": 219.136,
-      "hrange": 0.26,
-      "min_bldg_m": 1.5,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z1_fea_south",
-      "kind": "garage_2bay",
-      "zone": "Z1",
-      "cx": 145.0,
-      "cz": -313.0,
-      "L": 6.3,
-      "W": 5.4,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        -1.0
-      ],
-      "apron_d": 1.55,
-      "hmin": 218.015,
-      "hmax": 218.04,
-      "hrange": 0.025,
-      "min_bldg_m": 2.5,
-      "min_tree_m": 99.0
-    },
-    {
       "id": "gb_bins_z1_fea_north",
       "kind": "bins_4col",
       "zone": "Z1",
-      "cx": 87.8,
-      "cz": -268.8,
+      "cx": 78.0,
+      "cz": -272.5,
       "L": 3.2,
       "W": 1.25,
       "yaw": 0.0,
@@ -83,36 +43,40 @@
         0.0,
         1.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 218.81,
-      "hmax": 218.861,
-      "hrange": 0.051,
-      "min_bldg_m": 1.58,
+      "apron_cols": [],
+      "hmin": 219.185,
+      "hmax": 219.234,
+      "hrange": 0.05,
+      "min_bldg_m": 6.43,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_bikes_z1_fea_north",
       "kind": "bike_hoops_4",
       "zone": "Z1",
-      "cx": 113.2,
-      "cz": -274.2,
+      "cx": 114.5,
+      "cz": -272.5,
       "L": 3.0,
       "W": 0.65,
       "yaw": 90.0,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 218.412,
-      "hmax": 218.434,
-      "hrange": 0.022,
-      "min_bldg_m": 99.0,
+      "apron_cols": [],
+      "hmin": 218.64,
+      "hmax": 218.655,
+      "hrange": 0.015,
+      "min_bldg_m": 7.18,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_bins_z1_fea_south",
       "kind": "bins_4col",
       "zone": "Z1",
-      "cx": 138.0,
-      "cz": -318.5,
+      "cx": 136.0,
+      "cz": -316.0,
       "L": 3.2,
       "W": 1.25,
       "yaw": 0.0,
@@ -120,11 +84,13 @@
         0.0,
         1.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 218.043,
-      "hmax": 218.069,
-      "hrange": 0.026,
-      "min_bldg_m": 1.5,
+      "apron_cols": [],
+      "hmin": 218.321,
+      "hmax": 218.34,
+      "hrange": 0.019,
+      "min_bldg_m": 5.23,
       "min_tree_m": 99.0
     },
     {
@@ -137,39 +103,43 @@
       "W": 0.65,
       "yaw": 0.0,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 218.192,
-      "hmax": 218.216,
-      "hrange": 0.024,
-      "min_bldg_m": 3.0,
+      "apron_cols": [],
+      "hmin": 218.451,
+      "hmax": 218.478,
+      "hrange": 0.027,
+      "min_bldg_m": 7.77,
       "min_tree_m": 99.0
     },
     {
-      "id": "gb_garage_z2_stadtpark_s",
-      "kind": "garage_2bay",
+      "id": "gb_bins_z2_stadtpark",
+      "kind": "bins_4col",
       "zone": "Z2",
-      "cx": 557.0,
-      "cz": -354.0,
-      "L": 6.3,
-      "W": 5.4,
-      "yaw": 90.0,
+      "cx": 528.25,
+      "cz": -396.1,
+      "L": 3.2,
+      "W": 1.25,
+      "yaw": -8.5,
       "door": [
-        1.0,
-        0.0
+        0.0,
+        1.0
       ],
-      "apron_d": 1.5,
-      "hmin": 214.434,
-      "hmax": 214.449,
-      "hrange": 0.015,
-      "min_bldg_m": 2.5,
+      "apron_mode": "none",
+      "apron_d": 0.0,
+      "apron_cols": [],
+      "hmin": 215.481,
+      "hmax": 215.57,
+      "hrange": 0.089,
+      "min_bldg_m": 99.0,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_garage_z2_stadtpark_e",
       "kind": "garage_3bay",
       "zone": "Z2",
-      "cx": 643.0,
-      "cz": -644.0,
+      "cx": 643.5,
+      "cz": -638.0,
       "L": 9.45,
       "W": 5.4,
       "yaw": 90.0,
@@ -177,56 +147,88 @@
         -1.0,
         0.0
       ],
-      "apron_d": 1.7,
-      "hmin": 209.189,
-      "hmax": 209.499,
-      "hrange": 0.31,
-      "min_bldg_m": 99.0,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bins_z2_stadtpark",
-      "kind": "bins_4col",
-      "zone": "Z2",
-      "cx": 536.2,
-      "cz": -397.2,
-      "L": 3.2,
-      "W": 1.25,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        -1.0
+      "apron_mode": "road",
+      "apron_d": 2.68,
+      "apron_shear": 0.0,
+      "apron_inset": 0.0,
+      "apron_cols": [
+        [
+          -4.745,
+          2.68
+        ],
+        [
+          -4.112,
+          2.58
+        ],
+        [
+          -3.48,
+          2.53
+        ],
+        [
+          -2.847,
+          2.43
+        ],
+        [
+          -2.214,
+          2.38
+        ],
+        [
+          -1.582,
+          2.33
+        ],
+        [
+          -0.949,
+          2.23
+        ],
+        [
+          -0.316,
+          2.18
+        ],
+        [
+          0.316,
+          2.08
+        ],
+        [
+          0.949,
+          2.03
+        ],
+        [
+          1.582,
+          1.93
+        ],
+        [
+          2.214,
+          1.88
+        ],
+        [
+          2.847,
+          1.83
+        ],
+        [
+          3.48,
+          1.73
+        ],
+        [
+          4.112,
+          1.68
+        ],
+        [
+          4.745,
+          1.58
+        ]
       ],
-      "apron_d": 0.0,
-      "hmin": 215.043,
-      "hmax": 215.207,
-      "hrange": 0.164,
-      "min_bldg_m": 1.5,
+      "hmin": 209.106,
+      "hmax": 209.65,
+      "hrange": 0.544,
+      "min_bldg_m": 6.44,
       "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bikes_z2_stadtpark",
-      "kind": "bike_hoops_4",
-      "zone": "Z2",
-      "cx": 551.0,
-      "cz": -355.5,
-      "L": 3.0,
-      "W": 0.65,
-      "yaw": 90.0,
-      "door": null,
-      "apron_d": 0.0,
-      "hmin": 214.405,
-      "hmax": 214.411,
-      "hrange": 0.005,
-      "min_bldg_m": 2.5,
-      "min_tree_m": 4.47
     },
     {
       "id": "gb_garage_z3_fea_west",
       "kind": "garage_4bay",
       "zone": "Z3",
       "cx": 302.0,
-      "cz": -237.0,
+      "cz": -236.85,
       "L": 12.6,
       "W": 5.4,
       "yaw": 0.0,
@@ -234,71 +236,100 @@
         0.0,
         1.0
       ],
-      "apron_d": 1.55,
-      "hmin": 214.773,
-      "hmax": 214.954,
-      "hrange": 0.181,
-      "min_bldg_m": 1.5,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z3_fea_central",
-      "kind": "garage_4bay",
-      "zone": "Z3",
-      "cx": 324.0,
-      "cz": -242.0,
-      "L": 12.6,
-      "W": 5.4,
-      "yaw": 90.0,
-      "door": [
-        1.0,
-        0.0
+      "apron_mode": "uniform",
+      "apron_d": 1.8,
+      "apron_shear": 0.0,
+      "apron_inset": 0.0,
+      "apron_cols": [
+        [
+          -6.32,
+          1.8
+        ],
+        [
+          -5.688,
+          1.8
+        ],
+        [
+          -5.056,
+          1.8
+        ],
+        [
+          -4.424,
+          1.8
+        ],
+        [
+          -3.792,
+          1.8
+        ],
+        [
+          -3.16,
+          1.8
+        ],
+        [
+          -2.528,
+          1.8
+        ],
+        [
+          -1.896,
+          1.8
+        ],
+        [
+          -1.264,
+          1.8
+        ],
+        [
+          -0.632,
+          1.8
+        ],
+        [
+          -0.0,
+          1.8
+        ],
+        [
+          0.632,
+          1.8
+        ],
+        [
+          1.264,
+          1.8
+        ],
+        [
+          1.896,
+          1.8
+        ],
+        [
+          2.528,
+          1.8
+        ],
+        [
+          3.16,
+          1.8
+        ],
+        [
+          3.792,
+          1.8
+        ],
+        [
+          4.424,
+          1.8
+        ],
+        [
+          5.056,
+          1.8
+        ],
+        [
+          5.688,
+          1.8
+        ],
+        [
+          6.32,
+          1.8
+        ]
       ],
-      "apron_d": 2.2,
-      "hmin": 214.504,
-      "hmax": 214.668,
-      "hrange": 0.164,
-      "min_bldg_m": 1.5,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z3_fea_east",
-      "kind": "garage_3bay",
-      "zone": "Z3",
-      "cx": 354.0,
-      "cz": -236.8,
-      "L": 9.45,
-      "W": 5.4,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        -1.0
-      ],
-      "apron_d": 1.55,
-      "hmin": 214.13,
-      "hmax": 214.212,
-      "hrange": 0.082,
-      "min_bldg_m": 99.0,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z3_fea_rd2",
-      "kind": "garage_4bay",
-      "zone": "Z3",
-      "cx": 369.0,
-      "cz": -242.0,
-      "L": 12.6,
-      "W": 5.4,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        1.0
-      ],
-      "apron_d": 1.55,
-      "hmin": 213.917,
-      "hmax": 214.077,
-      "hrange": 0.16,
-      "min_bldg_m": 1.5,
+      "hmin": 214.786,
+      "hmax": 215.21,
+      "hrange": 0.424,
+      "min_bldg_m": 1.17,
       "min_tree_m": 99.0
     },
     {
@@ -306,7 +337,7 @@
       "kind": "bins_4col",
       "zone": "Z3",
       "cx": 312.0,
-      "cz": -236.5,
+      "cz": -234.6,
       "L": 3.2,
       "W": 1.25,
       "yaw": 0.0,
@@ -314,11 +345,13 @@
         0.0,
         1.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 214.702,
-      "hmax": 214.754,
-      "hrange": 0.051,
-      "min_bldg_m": 4.0,
+      "apron_cols": [],
+      "hmin": 214.961,
+      "hmax": 215.002,
+      "hrange": 0.041,
+      "min_bldg_m": 5.44,
       "min_tree_m": 99.0
     },
     {
@@ -326,7 +359,7 @@
       "kind": "garage_4bay",
       "zone": "Z4",
       "cx": 1000.0,
-      "cz": -371.0,
+      "cz": -370.8,
       "L": 12.6,
       "W": 5.4,
       "yaw": 0.0,
@@ -334,52 +367,101 @@
         0.0,
         1.0
       ],
-      "apron_d": 1.75,
-      "hmin": 206.101,
-      "hmax": 206.381,
-      "hrange": 0.28,
-      "min_bldg_m": 1.5,
+      "apron_mode": "road",
+      "apron_d": 5.08,
+      "apron_shear": 0.0,
+      "apron_inset": 0.0,
+      "apron_cols": [
+        [
+          -6.32,
+          2.33
+        ],
+        [
+          -5.688,
+          2.43
+        ],
+        [
+          -5.056,
+          2.58
+        ],
+        [
+          -4.424,
+          2.73
+        ],
+        [
+          -3.792,
+          2.88
+        ],
+        [
+          -3.16,
+          2.98
+        ],
+        [
+          -2.528,
+          3.13
+        ],
+        [
+          -1.896,
+          3.28
+        ],
+        [
+          -1.264,
+          3.43
+        ],
+        [
+          -0.632,
+          3.58
+        ],
+        [
+          -0.0,
+          3.68
+        ],
+        [
+          0.632,
+          3.83
+        ],
+        [
+          1.264,
+          3.98
+        ],
+        [
+          1.896,
+          4.13
+        ],
+        [
+          2.528,
+          4.23
+        ],
+        [
+          3.16,
+          4.38
+        ],
+        [
+          3.792,
+          4.53
+        ],
+        [
+          4.424,
+          4.68
+        ],
+        [
+          5.056,
+          4.78
+        ],
+        [
+          5.688,
+          4.93
+        ],
+        [
+          6.32,
+          5.08
+        ]
+      ],
+      "hmin": 206.099,
+      "hmax": 206.447,
+      "hrange": 0.348,
+      "min_bldg_m": 1.06,
       "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z4_rathaus_b",
-      "kind": "garage_3bay",
-      "zone": "Z4",
-      "cx": 1005.0,
-      "cz": -270.0,
-      "L": 9.45,
-      "W": 5.4,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        -1.0
-      ],
-      "apron_d": 1.75,
-      "hmin": 204.204,
-      "hmax": 204.47,
-      "hrange": 0.265,
-      "min_bldg_m": 1.5,
-      "min_tree_m": 3.35
-    },
-    {
-      "id": "gb_garage_z4_rathaus_c",
-      "kind": "garage_4bay",
-      "zone": "Z4",
-      "cx": 935.0,
-      "cz": -385.0,
-      "L": 12.6,
-      "W": 5.4,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        -1.0
-      ],
-      "apron_d": 1.6,
-      "hmin": 207.091,
-      "hmax": 207.4,
-      "hrange": 0.309,
-      "min_bldg_m": 99.0,
-      "min_tree_m": 3.16
     },
     {
       "id": "gb_bins_z4_rathaus_a",
@@ -394,11 +476,13 @@
         0.0,
         -1.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 207.328,
-      "hmax": 207.351,
-      "hrange": 0.023,
-      "min_bldg_m": 1.5,
+      "apron_cols": [],
+      "hmin": 207.366,
+      "hmax": 207.386,
+      "hrange": 0.021,
+      "min_bldg_m": 1.58,
       "min_tree_m": 99.0
     },
     {
@@ -414,11 +498,13 @@
         0.0,
         -1.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
+      "apron_cols": [],
       "hmin": 207.24,
-      "hmax": 207.24,
-      "hrange": 0.0,
-      "min_bldg_m": 1.5,
+      "hmax": 207.286,
+      "hrange": 0.046,
+      "min_bldg_m": 1.12,
       "min_tree_m": 99.0
     },
     {
@@ -431,11 +517,13 @@
       "W": 0.65,
       "yaw": 0.0,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 207.322,
-      "hmax": 207.366,
-      "hrange": 0.045,
-      "min_bldg_m": 1.5,
+      "apron_cols": [],
+      "hmin": 207.366,
+      "hmax": 207.386,
+      "hrange": 0.02,
+      "min_bldg_m": 1.16,
       "min_tree_m": 99.0
     },
     {
@@ -448,18 +536,20 @@
       "W": 0.65,
       "yaw": 0.0,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 207.232,
-      "hmax": 207.24,
-      "hrange": 0.008,
-      "min_bldg_m": 1.5,
+      "apron_cols": [],
+      "hmin": 207.23,
+      "hmax": 207.27,
+      "hrange": 0.04,
+      "min_bldg_m": 1.16,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_garage_z6_rd_south",
       "kind": "garage_2bay",
       "zone": "Z6",
-      "cx": 505.2,
+      "cx": 504.78,
       "cz": 30.2,
       "L": 6.3,
       "W": 5.4,
@@ -468,105 +558,101 @@
         0.0,
         1.0
       ],
-      "apron_d": 1.5,
-      "hmin": 211.456,
-      "hmax": 211.651,
-      "hrange": 0.194,
-      "min_bldg_m": 99.0,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z6_rd_mid",
-      "kind": "garage_2bay",
-      "zone": "Z6",
-      "cx": 558.5,
-      "cz": -152.8,
-      "L": 6.3,
-      "W": 3.1,
-      "yaw": 90.0,
-      "door": [
-        -1.0,
-        0.0
+      "apron_mode": "uniform",
+      "apron_d": 1.8,
+      "apron_shear": 0.4,
+      "apron_inset": 0.4,
+      "apron_cols": [
+        [
+          -2.77,
+          1.8
+        ],
+        [
+          -2.216,
+          1.8
+        ],
+        [
+          -1.662,
+          1.8
+        ],
+        [
+          -1.108,
+          1.8
+        ],
+        [
+          -0.554,
+          1.8
+        ],
+        [
+          0.0,
+          1.8
+        ],
+        [
+          0.554,
+          1.8
+        ],
+        [
+          1.108,
+          1.8
+        ],
+        [
+          1.662,
+          1.8
+        ],
+        [
+          2.216,
+          1.8
+        ],
+        [
+          2.77,
+          1.8
+        ]
       ],
-      "apron_d": 1.5,
-      "hmin": 210.314,
-      "hmax": 210.371,
-      "hrange": 0.057,
-      "min_bldg_m": 99.0,
+      "hmin": 211.491,
+      "hmax": 211.921,
+      "hrange": 0.43,
+      "min_bldg_m": 5.02,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_bins_z6_rd_south",
       "kind": "bins_4col",
       "zone": "Z6",
-      "cx": 500.5,
-      "cz": 23.2,
+      "cx": 499.65,
+      "cz": 24.82,
       "L": 3.2,
       "W": 1.25,
-      "yaw": 90.0,
+      "yaw": 68.2,
       "door": [
         1.0,
         0.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 211.346,
-      "hmax": 211.404,
-      "hrange": 0.059,
-      "min_bldg_m": 5.66,
+      "apron_cols": [],
+      "hmin": 211.626,
+      "hmax": 211.674,
+      "hrange": 0.048,
+      "min_bldg_m": 4.04,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_bikes_z6_rd_south",
       "kind": "bike_hoops_4",
       "zone": "Z6",
-      "cx": 505.2,
-      "cz": 35.8,
+      "cx": 501.74,
+      "cz": 20.22,
       "L": 3.0,
       "W": 0.65,
-      "yaw": 0.0,
+      "yaw": 68.2,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 211.645,
-      "hmax": 211.69,
-      "hrange": 0.045,
-      "min_bldg_m": 1.5,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bins_z6_rd_mid",
-      "kind": "bins_4col",
-      "zone": "Z6",
-      "cx": 553.0,
-      "cz": -145.0,
-      "L": 3.2,
-      "W": 1.25,
-      "yaw": 0.0,
-      "door": [
-        0.0,
-        1.0
-      ],
-      "apron_d": 0.0,
-      "hmin": 210.238,
-      "hmax": 210.279,
-      "hrange": 0.041,
-      "min_bldg_m": 3.35,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bikes_z6_rd_mid",
-      "kind": "bike_hoops_4",
-      "zone": "Z6",
-      "cx": 554.0,
-      "cz": -158.5,
-      "L": 3.0,
-      "W": 0.65,
-      "yaw": 0.0,
-      "door": null,
-      "apron_d": 0.0,
-      "hmin": 210.424,
-      "hmax": 210.493,
-      "hrange": 0.069,
-      "min_bldg_m": 99.0,
+      "apron_cols": [],
+      "hmin": 211.56,
+      "hmax": 211.611,
+      "hrange": 0.051,
+      "min_bldg_m": 6.49,
       "min_tree_m": 99.0
     },
     {
@@ -574,16 +660,18 @@
       "kind": "bike_hoops_4",
       "zone": "Z6",
       "cx": 490.8,
-      "cz": 5.0,
+      "cz": 4.8,
       "L": 3.0,
       "W": 0.65,
       "yaw": 0.0,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 211.176,
-      "hmax": 211.214,
-      "hrange": 0.037,
-      "min_bldg_m": 1.5,
+      "apron_cols": [],
+      "hmin": 211.171,
+      "hmax": 211.258,
+      "hrange": 0.087,
+      "min_bldg_m": 3.36,
       "min_tree_m": 99.0
     },
     {
@@ -599,38 +687,67 @@
         0.0,
         -1.0
       ],
-      "apron_d": 1.55,
-      "hmin": 207.584,
-      "hmax": 207.723,
-      "hrange": 0.14,
-      "min_bldg_m": 2.0,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_garage_z7_mozart_w",
-      "kind": "garage_2bay",
-      "zone": "Z7",
-      "cx": 857.2,
-      "cz": 260.2,
-      "L": 6.3,
-      "W": 5.4,
-      "yaw": 90.0,
-      "door": [
-        -1.0,
-        0.0
+      "apron_mode": "road",
+      "apron_d": 5.14,
+      "apron_shear": 0.0,
+      "apron_inset": 0.0,
+      "apron_cols": [
+        [
+          -3.17,
+          5.14
+        ],
+        [
+          -2.536,
+          4.81
+        ],
+        [
+          -1.902,
+          4.48
+        ],
+        [
+          -1.268,
+          4.38
+        ],
+        [
+          -0.634,
+          4.23
+        ],
+        [
+          0.0,
+          4.13
+        ],
+        [
+          0.634,
+          3.98
+        ],
+        [
+          1.268,
+          3.88
+        ],
+        [
+          1.902,
+          3.73
+        ],
+        [
+          2.536,
+          3.63
+        ],
+        [
+          3.17,
+          3.48
+        ]
       ],
-      "apron_d": 1.5,
-      "hmin": 206.04,
-      "hmax": 206.04,
-      "hrange": 0.0,
-      "min_bldg_m": 2.5,
+      "hmin": 207.58,
+      "hmax": 208.012,
+      "hrange": 0.432,
+      "min_bldg_m": 2.14,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_bins_z7_tha_south",
       "kind": "bins_4col",
       "zone": "Z7",
-      "cx": 806.5,
+      "cx": 804.5,
       "cz": 302.0,
       "L": 3.2,
       "W": 1.25,
@@ -639,85 +756,32 @@
         -1.0,
         0.0
       ],
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 207.777,
-      "hmax": 207.793,
+      "apron_cols": [],
+      "hmin": 208.034,
+      "hmax": 208.05,
       "hrange": 0.016,
-      "min_bldg_m": 1.5,
+      "min_bldg_m": 1.38,
       "min_tree_m": 99.0
     },
     {
       "id": "gb_bikes_z7_tha_south",
       "kind": "bike_hoops_4",
       "zone": "Z7",
-      "cx": 803.5,
-      "cz": 301.2,
+      "cx": 802.75,
+      "cz": 300.75,
       "L": 3.0,
       "W": 0.65,
       "yaw": 90.0,
       "door": null,
+      "apron_mode": "none",
       "apron_d": 0.0,
-      "hmin": 207.715,
-      "hmax": 207.8,
-      "hrange": 0.085,
-      "min_bldg_m": 2.5,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bins_z7_mozart_w",
-      "kind": "bins_4col",
-      "zone": "Z7",
-      "cx": 862.4,
-      "cz": 260.2,
-      "L": 3.2,
-      "W": 1.25,
-      "yaw": 90.0,
-      "door": [
-        -1.0,
-        0.0
-      ],
-      "apron_d": 0.0,
-      "hmin": 206.04,
-      "hmax": 206.04,
-      "hrange": 0.0,
-      "min_bldg_m": 99.0,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bikes_z7_mozart_w",
-      "kind": "bike_hoops_4",
-      "zone": "Z7",
-      "cx": 862.4,
-      "cz": 265.0,
-      "L": 3.0,
-      "W": 0.65,
-      "yaw": 0.0,
-      "door": null,
-      "apron_d": 0.0,
-      "hmin": 206.04,
-      "hmax": 206.04,
-      "hrange": 0.0,
-      "min_bldg_m": 1.5,
-      "min_tree_m": 99.0
-    },
-    {
-      "id": "gb_bins_z7_mozart_n",
-      "kind": "bins_4col",
-      "zone": "Z7",
-      "cx": 893.8,
-      "cz": 129.2,
-      "L": 3.2,
-      "W": 1.25,
-      "yaw": 90.0,
-      "door": [
-        -1.0,
-        0.0
-      ],
-      "apron_d": 0.0,
-      "hmin": 206.571,
-      "hmax": 206.604,
-      "hrange": 0.033,
-      "min_bldg_m": 3.5,
+      "apron_cols": [],
+      "hmin": 208.012,
+      "hmax": 208.04,
+      "hrange": 0.028,
+      "min_bldg_m": 2.75,
       "min_tree_m": 99.0
     }
   ]

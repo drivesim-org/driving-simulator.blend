@@ -88,14 +88,16 @@ OUT_DIR = os.path.join(BASE_DIR, "exports")
 OUT_GLB = os.path.join(OUT_DIR, f"{LID}.glb")
 OUT_MANIFEST = os.path.join(BASE_DIR, "mz39_40_manifest.json")
 
-# Straight THA south road-edge centerline: x = K3_A*z + K3_B, length factor K3_L
-K3_A = 0.4639
-K3_B = 433.3742
+# Straight THA south road-edge centerline: x = K3_A*z + K3_B at native GM_KERB top edge,
+# length factor K3_L. Our granite kerb sits 0.035 m outward on that exact line,
+# cleanly covering the native FSB kerb with zero double-step.
+K3_A = 0.4551
+K3_B = 435.742
 K3_L = math.hypot(1.0, K3_A)
 
 
 def k3_x(z, offset_m=0.0):
-    """World x on a line parallel to straight K3 curb, offset_m outward (east)."""
+    """World x on a line parallel to K3 native kerb edge, offset_m outward (east)."""
     return K3_A * z + K3_B + offset_m * K3_L
 
 
@@ -280,8 +282,8 @@ def build_scene():
     # ------------------------------------------------------------------
     K1_TRAM_A = [(578.0, 8.30), (593.7, 7.90)]
     K2_TRAM_B = [(602.4, 7.60), (624.8, 6.95)]
-    K3A_THA_NORTH = [(round(k3_x(294.45), 3), 294.45), (round(k3_x(305.15), 3), 305.15)]
-    K3B_THA_SOUTH = [(round(k3_x(308.45), 3), 308.45), (round(k3_x(313.0), 3), 313.0)]
+    K3A_THA_NORTH = [(round(k3_x(294.45, 0.035), 3), 294.45), (round(k3_x(305.15, 0.035), 3), 305.15)]
+    K3B_THA_SOUTH = [(round(k3_x(308.45, 0.035), 3), 308.45), (round(k3_x(313.0, 0.035), 3), 313.0)]
     H.add_smooth_curb_and_footpath(
         scene, K1_TRAM_A, side=+1, foot_w=1.45, curb_w=0.18, curb_h=0.13,
         paver="paver_warm_grey_de", style="BordsteinGranitDE", kerb_clear=0.030, name="K1_TramEast_A",
@@ -317,12 +319,12 @@ def build_scene():
 
     # THA front door walkway: straight flush trap from K3 sidewalk (x_left) to front door (580.62)
     H.add_flush_paver_walkway_strip(
-        scene, 299.55, 301.45, lambda z: k3_x(z, 1.46), 580.62,
+        scene, 299.55, 301.45, lambda z: k3_x(z, 1.50), 580.62,
         mat="paver_warm_grey_de", nx=6, nz=10, name="walkway_tha_door",
     )
     # THA south garage driveway: flush strip from slanted K3 curb cut (z 305.40..308.55) to garage N door
     H.add_flush_paver_walkway_strip(
-        scene, 305.40, 308.55, lambda z: k3_x(z, 0.05), 581.02,
+        scene, 305.40, 308.55, lambda z: k3_x(z, 0.06), 581.02,
         mat="paver_warm_grey_de", nx=8, nz=14, name="driveway_tha_garage",
     )
     # RD annex front courtyard + garage entry court: flush warm-grey pad x 452.0..458.8, z 116.15..120.6
@@ -346,9 +348,9 @@ def build_scene():
         ("W1a_east", [(586.40, 9.87), (591.90, 9.73)]),
         ("W1b_west", [(602.50, 9.38), (613.15, 9.07)]),
         ("W1b_east", [(615.55, 9.00), (624.70, 8.73)]),
-        ("W2_north", [(round(k3_x(294.45, 1.78), 2), 294.45), (round(k3_x(299.25, 1.78), 2), 299.25)]),
-        ("W2_mid", [(round(k3_x(301.75, 1.78), 2), 301.75), (round(k3_x(305.05, 1.78), 2), 305.05)]),
-        ("W2_south", [(round(k3_x(308.55, 1.78), 2), 308.55), (round(k3_x(312.95, 1.78), 2), 312.95)]),
+        ("W2_north", [(round(k3_x(294.45, 1.815), 2), 294.45), (round(k3_x(299.25, 1.815), 2), 299.25)]),
+        ("W2_mid", [(round(k3_x(301.75, 1.815), 2), 301.75), (round(k3_x(305.05, 1.815), 2), 305.05)]),
+        ("W2_south", [(round(k3_x(308.55, 1.815), 2), 308.55), (round(k3_x(312.95, 1.815), 2), 312.95)]),
     ]
     for wname, wpts in wall_specs:
         H.add_retaining_wall(scene, wpts, thickness=0.34, top_offset=0.20, min_height=0.60,
@@ -442,14 +444,14 @@ def build_scene():
         ("H1b_tram", [(578.2, 12.7), (583.6, 12.7)], 1.10, 0.76, 392),
         ("H2a_tram", [(603.6, 12.8), (613.0, 12.8)], 1.12, 0.78, 393),
         ("H2b_tram", [(615.5, 12.8), (624.2, 12.8)], 1.08, 0.76, 394),
-        ("H3n_tha", [(round(k3_x(294.7, 2.55), 2), 294.7), (round(k3_x(298.8, 2.55), 2), 298.8)], 1.12, 0.78, 395),
-        ("H3s_tha", [(round(k3_x(302.2, 2.55), 2), 302.2), (round(k3_x(312.10, 2.55), 2), 312.10)], 1.10, 0.78, 396),
+        ("H3n_tha", [(round(k3_x(294.7, 2.585), 2), 294.7), (round(k3_x(298.8, 2.585), 2), 298.8)], 1.12, 0.78, 395),
+        ("H3s_tha", [(round(k3_x(302.2, 2.585), 2), 302.2), (round(k3_x(312.10, 2.585), 2), 312.10)], 1.10, 0.78, 396),
         ("H4_rd", [(511.5, 142.0), (511.5, 148.5)], 1.14, 0.78, 397),
         ("H_rd113", [(452.22, 117.9), (452.22, 120.3)], 1.12, 0.78, 398),
         ("H_rd113_n", [(452.72, 120.90), (458.30, 120.90)], 1.10, 0.78, 399),
         ("H_rd113_e", [(457.90, 116.20), (457.90, 120.20)], 1.10, 0.76, 400),
-        ("H_rd_drive_w", [(458.28, 122.2), (458.28, 133.0)], 1.08, 0.74, 401),
-        ("H_rd_drive_e", [(461.95, 122.2), (461.95, 131.6)], 1.08, 0.74, 402),
+        ("H_rd_drive_w", [(457.42, 122.2), (457.42, 133.0)], 1.08, 0.74, 401),
+        ("H_rd_drive_e", [(462.85, 122.2), (462.85, 131.6)], 1.08, 0.74, 402),
     ]
     for hname, hpts, hh, hw, hseed in hedge_specs:
         H.add_compact_hedge(scene, hpts, height=hh, width=hw, seed=hseed, spacing=0.78)

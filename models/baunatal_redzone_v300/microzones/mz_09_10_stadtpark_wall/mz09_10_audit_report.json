@@ -4,23 +4,23 @@
   "id": "bz_mz09_10_stadtpark_wall",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_09_10_stadtpark_wall/exports/bz_mz09_10_stadtpark_wall.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz09_10_stadtpark_wall.glb",
-  "size_mib": 1.8053,
+  "size_mib": 2.2252,
   "within_2_50_mib": true,
   "actual_bbox": [
-    508.88,
+    508.92,
     796.53,
     -806.16,
     -585.85
   ],
   "actual_y": [
     205.98,
-    230.7
+    231.03
   ],
   "strict_bbox_clip_ok": true,
   "z2_guardrail_hits": 0,
   "road_hits": 0,
   "road_hit_samples": [],
-  "mask_count": 14,
+  "mask_count": 15,
   "intra_mask_overlaps": 0,
   "global_mask_overlaps": 0,
   "global_overlap_details": [],
@@ -55,20 +55,20 @@
     {
       "name": "C_EastGarageA_west",
       "n_pts": 3,
-      "max_curv": 0.00049,
+      "max_curv": 0.00051,
       "allowed": 0.015
     },
     {
       "name": "C_EastGarageB_west",
       "n_pts": 3,
-      "max_curv": 0.00584,
+      "max_curv": 0.00612,
       "allowed": 0.015
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.8053,
+    "size_mib": 2.2252,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -96,7 +96,7 @@
   ],
   "anchor_y": 209.6,
   "radius": 190.0,
-  "collision_boxes_count": 13,
+  "collision_boxes_count": 12,
   "telemetry": {
     "buildings": [
       {
@@ -123,7 +123,25 @@
       },
       {
         "name": "mz10_east_garage_rowB",
-        "site": "COMP22_EastGarageB"
+        "site": "COMP22_EastGarageB",
+        "bay_floor_ys": [
+          [
+            2.85,
+            208.64
+          ],
+          [
+            6.2,
+            208.476
+          ],
+          [
+            10.55,
+            208.309
+          ],
+          [
+            13.9,
+            208.298
+          ]
+        ]
       },
       {
         "name": "mz10_awo_west_entrance_bay",
@@ -136,10 +154,6 @@
       {
         "name": "mznorth_s1_house",
         "site": "MZ16_north_S1"
-      },
-      {
-        "name": "mznorth_s5_garage",
-        "site": "MZ16_north_S5"
       },
       {
         "name": "mznorth_s2_garage_annex",
@@ -168,65 +182,65 @@
       {
         "name": "C_EastGarageA_west",
         "n_pts": 3,
-        "max_curv": 0.00049,
+        "max_curv": 0.00051,
         "allowed": 0.015
       },
       {
         "name": "C_EastGarageB_west",
         "n_pts": 3,
-        "max_curv": 0.00584,
+        "max_curv": 0.00612,
         "allowed": 0.015
       }
     ],
     "hedges": [
       {
         "p0": [
-          774.5,
-          -631.9
+          509.5,
+          -750.0
         ],
         "p1": [
-          774.5,
-          -623.6
+          513.2,
+          -750.0
         ]
       },
       {
         "p0": [
-          774.5,
-          -623.2
+          514.9,
+          -750.0
         ],
         "p1": [
-          774.5,
-          -615.1
+          517.6,
+          -750.0
         ]
       },
       {
         "p0": [
-          776.4,
-          -654.3
+          717.6,
+          -797.5
         ],
         "p1": [
-          776.4,
-          -648.8
+          723.6,
+          -797.4
         ]
       },
       {
         "p0": [
-          509.4,
-          -751.5
+          728.0,
+          -797.4
         ],
         "p1": [
-          517.4,
-          -751.5
+          732.0,
+          -797.2
         ]
       },
       {
         "p0": [
-          717.5,
-          -798.1
+          712.8,
+          -786.9
         ],
         "p1": [
-          732.2,
-          -797.9
+          715.9,
+          -786.9
         ]
       }
     ],

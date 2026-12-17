@@ -674,6 +674,26 @@ def main():
             json.dump({"items": items}, f, indent=1)
         print(f"[build] saved plan: {len(items)} items")
 
+    # HUNT09-02: remove MZ-37 junction items that sit inside the new groundMask
+    # asphalt resurfacing zone (they would float on the new smooth deck / conflict
+    # with the cleaned junction 1:1 to real Baunatal); MZ-47 items untouched.
+    # HUNT11-01 / HUNT12-02: remove misplaced tactile pads overlapping Z7 west
+    # median nose (X=608..610.5, Z=210..212.5) and misplaced storm gully sitting
+    # in the middle of the eastbound asphalt lane (X=905.5..907.5, Z=173..175).
+    def _is_filtered_item(it):
+        lab = str(it.get("label", ""))
+        x = float(it.get("x", 0.0)); z = float(it.get("z", 0.0))
+        if "MZ-37" in lab and (992.0 <= x <= 1050.0) and (38.0 <= z <= 142.0):
+            return True
+        if (608.0 <= x <= 610.5) and (210.0 <= z <= 212.5):
+            return True
+        if (905.5 <= x <= 907.5) and (173.0 <= z <= 175.0):
+            return True
+        return False
+    n_before = len(items)
+    items = [it for it in items if not _is_filtered_item(it)]
+    print(f"[build] filtered {n_before - len(items)} conflicting items (HUNT09-02 / HUNT11-01 / HUNT12-02)")
+
     # 3) Exact FSB index for anchor height + in-build audit
     idx = fx.ExactFSBIndex()
     ay = idx.hgt_at(ANCHOR_X, ANCHOR_Z)

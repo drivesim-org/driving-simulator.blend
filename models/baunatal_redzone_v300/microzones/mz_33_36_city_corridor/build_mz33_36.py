@@ -22,9 +22,9 @@ Coverage:
   - 15 clean single chamfered granite Bordsteine (BordsteinGranitDE) + smooth
     warm-grey paver footpaths (block_warm_grey_de), anti-wave curvature <= 0.015 1/m,
     strictly off live GM_ASPHALT and clear of existing .fsb curbs (no double curbs).
-  - 4 flush cobble courtyard/parking aprons (cobble_cool_de, <= +0.022 m over FSB),
-    dark steel bollards, 13 dense organic alphaMode="MASK" leaf-card hedges,
-    6 grounded galvanized LED streetlamps (dedup >= 11 m) and 5 StVO signs.
+  - 8 flush cobble courtyard/parking aprons (cobble_cool_de, <= +0.022 m over FSB),
+    dark steel bollards, 5 dense organic alphaMode="MASK" leaf-card hedges on open
+    front/garden strips, 6 grounded galvanized LED streetlamps (dedup >= 11 m) and 5 StVO signs.
 
 Hard boundaries:
   - All footprints strictly outside zob_*.glb, interiors_marktplatz_arcade and sacred
@@ -44,6 +44,10 @@ import random
 import sys
 
 import numpy as np
+for _sp in ("/home/user/.local/lib/python3.13/site-packages", "/usr/lib/python3/dist-packages"):
+    if os.path.isdir(_sp) and _sp not in sys.path:
+        sys.path.append(_sp)
+from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REDZONE_DIR = os.path.dirname(os.path.dirname(BASE_DIR))
@@ -86,6 +90,9 @@ TELEMETRY = {
 # 1. Materials (varied warm stucco / brick PBR, textures capped at 256 px)
 # ==============================================================================
 
+PLINTH_MAT_OVERRIDE = {}
+
+
 def setup_materials(scene):
     mb = scene.mat_bank
     for k, spec in mb._tex_specs.items():
@@ -113,9 +120,19 @@ def setup_materials(scene):
         "roughness": 0.82, "metallic": 0.0, "nor_strength": 0.85, "max_dim": 256,
     }
     mb._tex_specs["clad_modern_grey"] = {
+        "diff": "painted_plaster_wall_diff.jpg", "nor": "painted_plaster_wall_nor.jpg",
+        "rough": "painted_plaster_wall_rough.jpg", "tint": (1.28, 1.27, 1.24),
+        "roughness": 0.72, "metallic": 0.0, "nor_strength": 0.40, "max_dim": 256,
+    }
+    mb._tex_specs["concrete_conc"] = {
         "diff": "concrete_wall_008_diff.jpg", "nor": "concrete_wall_008_nor.jpg",
-        "rough": "concrete_wall_008_rough.jpg", "tint": (0.86, 0.88, 0.92),
-        "roughness": 0.78, "metallic": 0.04, "nor_strength": 0.65, "max_dim": 256,
+        "rough": "concrete_wall_008_rough.jpg", "tint": (1.05, 1.03, 1.00),
+        "roughness": 0.86, "metallic": 0.0, "nor_strength": 0.52, "max_dim": 256,
+    }
+    mb._tex_specs["plinth_stone_de"] = {
+        "diff": "painted_plaster_wall_diff.jpg", "nor": "painted_plaster_wall_nor.jpg",
+        "rough": "painted_plaster_wall_rough.jpg", "tint": (0.86, 0.86, 0.88),
+        "roughness": 0.84, "metallic": 0.0, "nor_strength": 0.62, "max_dim": 256,
     }
     mb._tex_specs["block_warm_grey_de"] = {
         "diff": "rectangular_paving_diff.jpg", "nor": "rectangular_paving_nor.jpg",
@@ -124,6 +141,92 @@ def setup_materials(scene):
     }
     mb.register_solid_mat("HouseNumPlaqueDE", (0.14, 0.15, 0.17), 0.44, 0.42, 0.38)
     mb.register_solid_mat("HouseNumPlateDE", (0.92, 0.90, 0.84), 0.38, 0.08, 0.36)
+    mb.register_solid_mat("SilverFrameDE", (0.64, 0.67, 0.70), 0.30, 0.50, 0.46)
+    mb._solid_specs["DarkMetalFrameDE"] = ((0.17, 0.18, 0.21), 0.38, 0.56, 0.40)
+    mb._solid_specs["WhiteFrameDE"] = ((0.93, 0.93, 0.91), 0.40, 0.02, 0.36)
+    mb.ensure_procedural_textures()
+    tex_dir = os.path.join(BASE_DIR, "textures")
+    os.makedirs(tex_dir, exist_ok=True)
+    sp_path = os.path.join(tex_dir, "mz33_36_spandrel_light.jpg")
+    if not os.path.exists(sp_path):
+        arr = np.full((256, 256, 3), [142.0, 148.0, 154.0], dtype=np.float32)
+        for y in (0, 128):
+            arr[y:y + 4, :, :] *= 0.72
+        for x in (0, 128):
+            arr[:, x:x + 3, :] *= 0.78
+        rng_sp = np.random.default_rng(8801)
+        arr = np.clip(arr + rng_sp.normal(0.0, 4.5, size=arr.shape), 60, 235)
+        Image.fromarray(arr.astype(np.uint8), mode="RGB").save(sp_path, format="JPEG", quality=84, progressive=False, subsampling=0)
+    mb._proc_files["SpandrelPanelDE"] = sp_path
+    # Dark tinted German shopfront glazing texture: charcoal-slate glass with subtle
+    # soft warm interior display glow (smooth vertical gradient, NO horizontal bars).
+    sg_path = os.path.join(tex_dir, "mz33_36_shopglass_de.jpg")
+    if not os.path.exists(sg_path):
+        W = 256
+        yy = np.linspace(0.0, 1.0, W)[:, None]  # 0 = top, 1 = bottom
+        xx = np.linspace(0.0, 1.0, W)[None, :]
+        arr = np.zeros((W, W, 3), dtype=np.float32)
+        # Cool charcoal-slate sky reflection at top fading into dark interior
+        arr[:, :, 0] = 13.0 + 13.0 * (1.0 - yy)
+        arr[:, :, 1] = 16.5 + 16.5 * (1.0 - yy)
+        arr[:, :, 2] = 22.5 + 21.0 * (1.0 - yy)
+        # Subtle diagonal sky sheen across pane
+        sheen = np.exp(-((xx - 0.30 - 0.20 * yy) ** 2) / 0.030) * 11.0
+        arr[:, :, 0] += sheen * 0.55
+        arr[:, :, 1] += sheen * 0.72
+        arr[:, :, 2] += sheen * 0.95
+        # Soft warm interior display glow in lower-middle zone (broad, no stripes)
+        warm_v = np.exp(-((yy - 0.62) / 0.20) ** 2)
+        warm_h = 0.60 + 0.40 * np.cos((xx - 0.35) * math.tau * 0.9)
+        warm = warm_v * np.clip(warm_h, 0.0, 1.0) * 17.0
+        arr[:, :, 0] += warm * 1.15
+        arr[:, :, 1] += warm * 0.78
+        arr[:, :, 2] += warm * 0.34
+        # Faint dark vertical mullion shadow hints (thin, low-contrast)
+        for xc in (0.25, 0.75):
+            arr[:, int(xc * W) - 2:int(xc * W) + 2, :] *= 0.72
+        rng_sg = np.random.default_rng(8817)
+        arr = np.clip(arr + rng_sg.normal(0.0, 1.8, size=arr.shape), 6, 96)
+        Image.fromarray(arr.astype(np.uint8), mode="RGB").save(sg_path, format="JPEG", quality=86, progressive=False, subsampling=0)
+
+    def _build_shopglass_mat(name):
+        import bpy
+        mat = bpy.data.materials.new(name=name)
+        mat.use_nodes = True
+        mat.use_backface_culling = True
+        nt = mat.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(sg_path, check_existing=True)
+        tex.image.colorspace_settings.name = "sRGB"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+        bsdf.inputs["Roughness"].default_value = 0.18
+        bsdf.inputs["Metallic"].default_value = 0.10
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.50
+        if "Emission Strength" in bsdf.inputs:
+            bsdf.inputs["Emission Strength"].default_value = 0.0
+        if "Emission Color" in bsdf.inputs:
+            bsdf.inputs["Emission Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+        return mat
+
+    _orig_mb_get = mb.get
+
+    def _patched_mb_get(name):
+        if str(name) == "ShopLitGlassDE":
+            import bpy
+            if name in bpy.data.materials:
+                mb._blender_mats[name] = name
+                return bpy.data.materials[name]
+            mat = _build_shopglass_mat(name)
+            mb._blender_mats[name] = name
+            return mat
+        return _orig_mb_get(name)
+
+    mb.get = _patched_mb_get
 
 
 # ==============================================================================
@@ -164,36 +267,56 @@ def _emit_hdepth_quad(scene, fr, u_a, u_b, y_c, d_outer, d_inner, mat_name, faci
 
 def compact_window_recessed(scene, frame, u_center, y_bot, width, height,
                             recess=0.10, style="casement_de", frame_mat="WhiteFrameDE",
-                            glass_mat="THA7WindowAtlasDE", railing=False, wall_mat="plaster_cream_de"):
-    """Compact recessed German window: glass, 3 reveals, slim frame, mullion, sill."""
+                            glass_mat="THA7WindowAtlasDE", railing=False, wall_mat="plaster_cream_de",
+                            proud=False):
+    """Compact German window: solid dark glass pane, slim frame, mullions, transom, sill.
+    When proud=True (glazing applied over a solid stucco/concrete wall face with no wall
+    opening cut), the glass pane is emitted cleanly proud of the wall plane so it is fully
+    visible inside the frame."""
     if width < 0.15 or height < 0.15:
         return
     u0, u1 = u_center - 0.5 * width, u_center + 0.5 * width
     y0, y1 = y_bot, y_bot + height
     rec = float(recess)
     fw = 0.060
-    fd1 = 0.026
-    _emit_face_quad(scene, frame, u0 + 0.012, u1 - 0.012, y0 + 0.012, y1 - 0.012, -rec,
-                    glass_mat, uv_rect=(0.05, 0.05, 0.45, 0.95), smooth=False)
-    _emit_depth_quad(scene, frame, u0, y0, y1, 0.0, -rec, wall_mat, facing_u_sign=+1.0)
-    _emit_depth_quad(scene, frame, u1, y0, y1, 0.0, -rec, wall_mat, facing_u_sign=-1.0)
-    _emit_hdepth_quad(scene, frame, u0, u1, y0, 0.0, -rec, wall_mat, facing_y_sign=+1.0)
-    _emit_hdepth_quad(scene, frame, u0, u1, y1, 0.0, -rec, wall_mat, facing_y_sign=-1.0)
+    if proud:
+        gd = 0.014
+        fd1 = 0.038
+        if style == "shop_lit":
+            _emit_face_quad(scene, frame, u0 + 0.006, u1 - 0.006, y0 + 0.006, y1 - 0.006, gd,
+                            "ShopLitGlassDE", uv_rect=(0.0, 0.0, 1.0, 1.0), smooth=False)
+        else:
+            _emit_face_quad(scene, frame, u0 + 0.006, u1 - 0.006, y0 + 0.006, y1 - 0.006, gd,
+                            glass_mat, uv_rect=(0.05, 0.05, 0.45, 0.95), smooth=False)
+    else:
+        fd1 = 0.026
+        _emit_face_quad(scene, frame, u0 + 0.012, u1 - 0.012, y0 + 0.012, y1 - 0.012, -rec,
+                        glass_mat, uv_rect=(0.05, 0.05, 0.45, 0.95), smooth=False)
+        _emit_depth_quad(scene, frame, u0, y0, y1, 0.0, -rec, wall_mat, facing_u_sign=+1.0)
+        _emit_depth_quad(scene, frame, u1, y0, y1, 0.0, -rec, wall_mat, facing_u_sign=-1.0)
     _emit_face_quad(scene, frame, u0, u0 + fw, y0, y1, fd1, frame_mat)
     _emit_face_quad(scene, frame, u1 - fw, u1, y0, y1, fd1, frame_mat)
     _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y1 - fw, y1, fd1, frame_mat)
+    _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0, y0 + fw, fd1, frame_mat)
     if style == "curtain_wall":
-        nm = max(1, int(round((width - 2 * fw) / 1.8)))
+        nm = max(1, int(round((width - 2 * fw) / 3.6)))
         for k in range(1, nm + 1):
             um = u0 + fw + (width - 2 * fw) * k / (nm + 1)
             _emit_face_quad(scene, frame, um - 0.022, um + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
-        yt = y0 + height * 0.52
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, yt - 0.020, yt + 0.020, fd1, frame_mat)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0 + fw, y0 + min(0.38, height * 0.22),
-                        -rec + 0.012, "SpandrelPanelDE")
     elif style == "ribbon":
         ym = 0.5 * (y0 + y1)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ym - 0.020, ym + 0.020, fd1, frame_mat)
+        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ym - 0.024, ym + 0.024, fd1, frame_mat)
+    elif style == "shop_lit":
+        # Realistic German storefront glazing: full-height dark tinted pane subdivided by
+        # slim vertical aluminium mullions and a thin lower rail / high transom.
+        nm = max(2, int(round((width - 2 * fw) / 1.35)))
+        for k in range(1, nm):
+            um = u0 + fw + (width - 2 * fw) * k / nm
+            _emit_face_quad(scene, frame, um - 0.026, um + 0.026, y0 + fw, y1 - fw, fd1, frame_mat)
+        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0 + 0.40, y0 + 0.47, fd1, frame_mat)
+        if height > 1.95:
+            ytr = y0 + fw + (height - 2 * fw) * 0.74
+            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ytr - 0.026, ytr + 0.026, fd1, frame_mat)
     else:
         _emit_face_quad(scene, frame, u_center - 0.022, u_center + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
         if height > 1.56:
@@ -220,7 +343,7 @@ def compact_emit_stairwell_bay(self, fr, cfg):
     fmat = cfg["frame_mat"]
     cols, rows = cfg["grid"]
     cols = min(2, int(cols))
-    rows = min(5, int(rows))
+    rows = min(3, int(rows))
     rec = 0.12
     _emit_face_quad(sc, fr, u0 + 0.04, u1 - 0.04, y0 + 0.05, y1 - 0.04, -rec, "THA7WindowAtlasDE")
     for fl in range(self.floors):
@@ -240,7 +363,7 @@ def compact_emit_stairwell_bay(self, fr, cfg):
     _emit_face_quad(sc, fr, u1 - 0.07, u1, y0, y1, 0.035, fmat)
     if cfg.get("top") == "semicircular_arch":
         r_arch = w * 0.5
-        n_arc = 6
+        n_arc = 4
         for k in range(n_arc):
             a0 = math.pi * k / n_arc
             a1 = math.pi * (k + 1) / n_arc
@@ -266,7 +389,7 @@ def compact_emit_stairwell_bay(self, fr, cfg):
 
 
 def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
-    """Compact German balcony: recessed French door, 0.16 m slab, slender picket railing, planter card."""
+    """Open German balcony: recessed French door, slim 0.12 m slab, dark steel balustrade with open gaps."""
     sc = self.scene
     fmat = cfg.get("frame_mat", "WhiteFrameDE")
     dw = max(0.90, ww - 0.16)
@@ -274,11 +397,11 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
                             frame_mat=fmat, wall_mat=self.wall_mat)
     _emit_face_quad(sc, fr, uc - 0.025, uc + 0.025, dy0 + 0.06, dy0 + dh - 0.06, 0.03, fmat)
     depth = float(cfg["depth"])
-    slab_w = ww + 0.46
+    slab_w = ww + 0.30
     slab_u0 = max(0.06, uc - slab_w * 0.5)
     slab_u1 = min(fr["L"] - 0.06, uc + slab_w * 0.5)
     floor_y = dy0 - 0.06
-    slab_mat = "concrete_conc" if "concrete" in cfg["style"] else "plinth_dark_de"
+    slab_mat = "plinth_stone_de" if "concrete" in cfg["style"] else "plinth_dark_de"
     p00 = sc.to_local(*_face_pt(fr, slab_u0, floor_y, 0.0))
     p10 = sc.to_local(*_face_pt(fr, slab_u1, floor_y, 0.0))
     p11 = sc.to_local(*_face_pt(fr, slab_u1, floor_y, depth))
@@ -288,45 +411,50 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
     q = (p00, p10, p11, p01) if (e1x * e2y - e1y * e2x) >= 0 else (p00, p01, p11, p10)
     sc.mesh.add_face([sc.mesh.add_vert(*p) for p in q], slab_mat,
                      uvs=[(0, 0), (1.8, 0), (1.8, 1.1), (0, 1.1)], smooth=False)
-    _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - 0.16, floor_y, depth, slab_mat)
-    _emit_depth_quad(sc, fr, slab_u0, floor_y - 0.16, floor_y, 0.0, depth, slab_mat, facing_u_sign=+1.0)
-    _emit_depth_quad(sc, fr, slab_u1, floor_y - 0.16, floor_y, 0.0, depth, slab_mat, facing_u_sign=-1.0)
+    slab_t = 0.12
+    _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_t, floor_y, depth, slab_mat)
+    _emit_depth_quad(sc, fr, slab_u0, floor_y - slab_t, floor_y, 0.0, depth, slab_mat, facing_u_sign=+1.0)
+    _emit_depth_quad(sc, fr, slab_u1, floor_y - slab_t, floor_y, 0.0, depth, slab_mat, facing_u_sign=-1.0)
     ph = float(cfg.get("parapet_h", 1.0))
     y_rb = floor_y
     y_rt = floor_y + ph
-    rmat = "DarkMetalFrameDE" if "metal" in cfg["style"] or "steel" in cfg["style"] else "GalvSteelDE"
-    _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rt - 0.04, y_rt, depth, rmat)
-    _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rb + 0.10, y_rb + 0.14, depth, rmat)
+    rmat = "DarkMetalFrameDE"
+    _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rt - 0.045, y_rt, depth, rmat)
     _emit_depth_quad(sc, fr, slab_u0 + 0.02, y_rb, y_rt, 0.0, depth, rmat, facing_u_sign=+1.0)
     _emit_depth_quad(sc, fr, slab_u1 - 0.02, y_rb, y_rt, 0.0, depth, rmat, facing_u_sign=-1.0)
     nb = max(3, int(round((slab_u1 - slab_u0) / 0.72)))
     for k in range(nb + 1):
         ub = slab_u0 + (slab_u1 - slab_u0) * k / nb
-        _emit_face_quad(sc, fr, ub - 0.013, ub + 0.013, y_rb, y_rt, depth, rmat)
+        _emit_face_quad(sc, fr, ub - 0.014, ub + 0.014, y_rb, y_rt - 0.045, depth, rmat)
     if cfg.get("flowers") in ("lush", "normal", "planters"):
-        plen = (slab_u1 - slab_u0) * 0.58
+        plen = (slab_u1 - slab_u0) * 0.52
         p0 = uc - plen * 0.5
-        _emit_face_quad(sc, fr, p0, p0 + plen, y_rt - 0.04, y_rt + 0.10, depth - 0.04, "plinth_dark_de")
+        _emit_face_quad(sc, fr, p0, p0 + plen, y_rt - 0.04, y_rt + 0.09, depth - 0.04, "plinth_dark_de")
         c_loc = sc.to_local(*_face_pt(fr, uc, y_rt + 0.14, depth - 0.14))
         sc.add_foliage_card(c_loc, (0.86, 0.50, 0.15), (-0.30, 0.60, 0.95),
-                            0.30, 0.22, mat_name="BotanicalLeafMaskDE")
+                            0.28, 0.20, mat_name="BotanicalLeafMaskDE")
 
 
 def compact_emit_shopfront_opening(self, fr, su0, su1, sy0, sh, cfg):
-    """Compact ground-floor glazed German storefront with fascia sign & awning."""
+    """Glazed German storefront: dark tinted full-pane ShopLitGlassDE glazing, stallriser, transom, slim vertical mullions, fascia sign & awning."""
     sc = self.scene
     w = su1 - su0
     fmat = cfg["frame_mat"]
-    rec = 0.13
-    _emit_face_quad(sc, fr, su0 + 0.04, su1 - 0.04, sy0 + 0.04, sy0 + sh - 0.04, -rec, "THA7WindowAtlasDE")
+    rec = 0.14
+    # Single uniform dark charcoal-slate tinted shopfront pane (no horizontal zebra stripes)
+    _emit_face_quad(sc, fr, su0 + 0.025, su1 - 0.025, sy0 + 0.020, sy0 + sh - 0.020, -rec + 0.012,
+                    "ShopLitGlassDE", uv_rect=(0.0, 0.0, 1.0, 1.0), smooth=False)
     _emit_depth_quad(sc, fr, su0, sy0, sy0 + sh, 0.0, -rec, fmat, facing_u_sign=+1.0)
     _emit_depth_quad(sc, fr, su1, sy0, sy0 + sh, 0.0, -rec, fmat, facing_u_sign=-1.0)
     _emit_face_quad(sc, fr, su0, su1, sy0, sy0 + 0.075, 0.05, fmat)
+    _emit_face_quad(sc, fr, su0, su1, sy0 + 0.075, sy0 + 0.42, 0.015, "plinth_stone_de")
     _emit_face_quad(sc, fr, su0, su1, sy0 + sh - 0.075, sy0 + sh, 0.05, fmat)
-    n_v = max(2, int(round(w / 2.6)))
+    if sh > 2.25:
+        _emit_face_quad(sc, fr, su0, su1, sy0 + 2.10, sy0 + 2.17, 0.055, fmat)
+    n_v = max(2, int(round(w / 2.8)))
     for k in range(1, n_v):
         um = su0 + w * k / n_v
-        _emit_face_quad(sc, fr, um - 0.04, um + 0.04, sy0, sy0 + sh, 0.05, fmat)
+        _emit_face_quad(sc, fr, um - 0.045, um + 0.045, sy0, sy0 + sh, 0.055, fmat)
     f0, f1 = sy0 + sh + 0.03, sy0 + sh + 0.59
     if cfg.get("sign_key"):
         _emit_face_quad(sc, fr, su0, su1, f0, f1, 0.09, cfg["sign_key"], uv_rect=(0.0, 0.0, 1.0, 1.0))
@@ -419,6 +547,15 @@ def install_compact_architecture():
     BuildingHandle._emit_stairwell_bay = compact_emit_stairwell_bay
     BuildingHandle._emit_balcony_door_and_slab = compact_emit_balcony_door_and_slab
     BuildingHandle._emit_shopfront_opening = compact_emit_shopfront_opening
+    _orig_build_plinth = BuildingHandle._build_plinth
+
+    def _patched_build_plinth(self):
+        ov = PLINTH_MAT_OVERRIDE.get(self.name)
+        if ov:
+            self.plinth_mat = ov
+        return _orig_build_plinth(self)
+
+    BuildingHandle._build_plinth = _patched_build_plinth
 
 
 # ==============================================================================
@@ -434,22 +571,23 @@ def add_entry_door(scene, bld, face, center_u=None, width=1.02, height=2.20,
 
 
 def add_garage_door(scene, bld, face, center_u, width=2.48, height=2.12):
-    """Compact ribbed steel sectional garage door (GarageDoorSteelDE) with concrete reveal."""
+    """Compact ribbed steel sectional garage door (GarageDoorSteelDE) proud of solid wall with concrete surround."""
     fr = bld._resolve_face(face)
     u_c = float(center_u)
     y0 = bld.plinth_top_y
     y1 = y0 + float(height)
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
-    rec = 0.12
     _emit_face_quad(scene, fr, u0 - 0.15, u0, y0 - 0.05, y1 + 0.15, 0.09, "concrete_conc")
     _emit_face_quad(scene, fr, u1, u1 + 0.15, y0 - 0.05, y1 + 0.15, 0.09, "concrete_conc")
     _emit_face_quad(scene, fr, u0 - 0.17, u1 + 0.17, y1, y1 + 0.16, 0.10, "concrete_conc")
-    _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y0, y1 - 0.02, -rec, "GarageDoorSteelDE")
-    _emit_depth_quad(scene, fr, u0, y0, y1, 0.02, -rec, "concrete_conc", facing_u_sign=+1.0)
-    _emit_depth_quad(scene, fr, u1, y0, y1, 0.02, -rec, "concrete_conc", facing_u_sign=-1.0)
+    _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y0, y1 - 0.02, 0.018, "GarageDoorSteelDE",
+                    uv_rect=(0.0, 0.0, 1.0, 1.0), smooth=False)
+    _emit_face_quad(scene, fr, u0, u0 + 0.045, y0, y1, 0.058, "DarkMetalFrameDE")
+    _emit_face_quad(scene, fr, u1 - 0.045, u1, y0, y1, 0.058, "DarkMetalFrameDE")
+    _emit_face_quad(scene, fr, u0, u1, y1 - 0.045, y1, 0.058, "DarkMetalFrameDE")
     for k in range(1, 4):
         yr = y0 + height * k / 4.0
-        _emit_face_quad(scene, fr, u0 + 0.04, u1 - 0.04, yr - 0.03, yr + 0.03, -rec + 0.025, "DarkMetalFrameDE")
+        _emit_face_quad(scene, fr, u0 + 0.05, u1 - 0.05, yr - 0.03, yr + 0.03, 0.044, "DarkMetalFrameDE")
     _emit_hdepth_quad(scene, fr, u0 - 0.04, u1 + 0.04, y0, 0.22, 0.0, "granite_de", facing_y_sign=+1.0)
     _emit_face_quad(scene, fr, u0 - 0.04, u1 + 0.04, y0 - 0.08, y0, 0.22, "granite_de")
     TELEMETRY["bldg_custom_details"].append(
@@ -517,7 +655,7 @@ def add_chimney(scene, bld, cx, cz, width=0.64, depth=0.52, above_ridge=1.02, ma
 
 def add_roof_dormer(scene, bld, face, center_u, width=1.32, height=0.98,
                     roof_mat="roof_slate_de", wall_mat="plaster_cream_de", frame_mat="WhiteFrameDE"):
-    """Compact German Dachgaube (gable dormer with side cheeks, pitched cap & recessed window)."""
+    """German Dachgaube: cheek walls + slate pitched cap + deep dark recessed window + frame/transom/sill."""
     fr = bld._resolve_face(face)
     roof_h = float(bld.roof_h)
     if roof_h < 1.2 or bld.n_edges != 4:
@@ -529,10 +667,18 @@ def add_roof_dormer(scene, bld, face, center_u, width=1.32, height=0.98,
             break
     if idx is None:
         return
+    if bld.roof == "gable":
+        L0 = float(bld.faces["0"]["L"])
+        L1 = float(bld.faces["1"]["L"])
+        gable_idx = {1, 3} if L0 >= L1 else {0, 2}
+        if idx in gable_idx:
+            return
     adj1 = float(bld.faces[str((idx + 1) % 4)]["L"])
     adj3 = float(bld.faces[str((idx + 3) % 4)]["L"])
     D = max(5.0, 0.5 * (adj1 + adj3))
-    d_f, d_eave = 0.42, 0.32
+    d_eave = 0.32
+    # Front plane sits on the roof slope at ~34% of the roof height (inward = negative out_d).
+    d_f = d_eave - 0.34 * (0.5 * D + d_eave)
     y_eave = float(bld.eave_y) - 0.08
 
     def y_main_roof(d):
@@ -547,10 +693,13 @@ def add_roof_dormer(scene, bld, face, center_u, width=1.32, height=0.98,
         return
     uc = 0.5 * (u0 + u1)
     y_top = y_base + float(height)
+    # Dark slate-wood cheeks (contrast with plaster facade)
+    cheek_mat = "roof_brown_de" if "sand" in wall_mat or "warm" in wall_mat or "ochre" in wall_mat or "brick" in wall_mat else "roof_slate_de"
     _emit_face_quad(scene, fr, u0, u1, y_base, y_top, d_f, wall_mat)
+    _emit_face_quad(scene, fr, u0 - 0.06, u1 + 0.06, y_base + float(height) * 0.48, y_base + float(height) * 0.48 + 0.02, d_f + 0.02, frame_mat)
     pl = _face_pt(fr, u0, y_top, d_f)
     pr = _face_pt(fr, u1, y_top, d_f)
-    ped = _face_pt(fr, uc, y_top + 0.28, d_f)
+    ped = _face_pt(fr, uc, y_top + 0.30, d_f)
     l0, l1, l2 = scene.to_local(*pl), scene.to_local(*pr), scene.to_local(*ped)
     e1 = (l1[0] - l0[0], l1[1] - l0[1], l1[2] - l0[2])
     e2 = (l2[0] - l0[0], l2[1] - l0[1], l2[2] - l0[2])
@@ -558,7 +707,7 @@ def add_roof_dormer(scene, bld, face, center_u, width=1.32, height=0.98,
     fny = e1[2] * e2[0] - e1[0] * e2[2]
     ox, oy = fr["nx"], -fr["nz"]
     tri_pts = (l0, l1, l2) if (fnx * ox + fny * oy >= 0.0) else (l0, l2, l1)
-    scene.mesh.add_face([scene.mesh.add_vert(*p) for p in tri_pts], wall_mat,
+    scene.mesh.add_face([scene.mesh.add_vert(*p) for p in tri_pts], cheek_mat,
                         uvs=[(0, 0), (1, 0), (0.5, 0.8)], smooth=False)
     y_meet = y_top + 0.08
     t_meet = (y_meet - y_eave) / (roof_h + 0.08)
@@ -578,7 +727,7 @@ def add_roof_dormer(scene, bld, face, center_u, width=1.32, height=0.98,
         ex = fr["ux"] * sgn
         ey = -fr["uz"] * sgn
         pts = (la, lb, lc, ld) if (fnx * ex + fny * ey >= 0.0) else (la, ld, lc, lb)
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], wall_mat,
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], cheek_mat,
                             uvs=[(0, 0), (1.6, 0), (1.6, 1.2), (0, 1.2)], smooth=False)
 
     def add_roof_quad(p0, p1, p2, p3):
@@ -598,24 +747,26 @@ def add_roof_dormer(scene, bld, face, center_u, width=1.32, height=0.98,
     br = _face_pt(fr, u1 + 0.10, y_top + 0.06, d_back)
     add_roof_quad(fl, r_f, r_b, bl)
     add_roof_quad(r_f, frr, br, r_b)
-    ww = max(0.55, min(0.92, (u1 - u0) - 0.36))
-    wh = max(0.52, float(height) - 0.34)
+    # Recessed dark dormer window with generous reveal and bold frame
+    ww = max(0.62, min(0.92, (u1 - u0) - 0.30))
+    wh = max(0.62, float(height) - 0.30)
     wx0, wx1 = uc - 0.5 * ww, uc + 0.5 * ww
-    wy0, wy1 = y_base + 0.13, y_base + 0.13 + wh
-    rec = 0.09
-    _emit_face_quad(scene, fr, wx0 + 0.01, wx1 - 0.01, wy0 + 0.01, wy1 - 0.01, d_f - rec,
+    wy0, wy1 = y_base + 0.12, y_base + 0.12 + wh
+    # Solid dark glazed pane proud of the dormer front panel (never hidden behind wall)
+    dg = d_f + 0.016
+    _emit_face_quad(scene, fr, wx0 + 0.008, wx1 - 0.008, wy0 + 0.008, wy1 - 0.008, dg,
                     "THA7WindowAtlasDE", uv_rect=(0.05, 0.05, 0.45, 0.95), smooth=False)
-    _emit_depth_quad(scene, fr, wx0, wy0, wy1, d_f, d_f - rec, wall_mat, facing_u_sign=+1.0)
-    _emit_depth_quad(scene, fr, wx1, wy0, wy1, d_f, d_f - rec, wall_mat, facing_u_sign=-1.0)
-    _emit_hdepth_quad(scene, fr, wx0, wx1, wy0, d_f, d_f - rec, "granite_de", facing_y_sign=+1.0)
-    fw = 0.060
-    fd = d_f + 0.024
+    fw = 0.066
+    fd = d_f + 0.046
     _emit_face_quad(scene, fr, wx0, wx0 + fw, wy0, wy1, fd, frame_mat)
     _emit_face_quad(scene, fr, wx1 - fw, wx1, wy0, wy1, fd, frame_mat)
     _emit_face_quad(scene, fr, wx0 + fw, wx1 - fw, wy1 - fw, wy1, fd, frame_mat)
+    _emit_face_quad(scene, fr, wx0 + fw, wx1 - fw, wy0, wy0 + fw, fd, frame_mat)
     um = 0.5 * (wx0 + wx1)
-    _emit_face_quad(scene, fr, um - 0.020, um + 0.020, wy0 + fw, wy1 - fw, fd, frame_mat)
-    _emit_face_quad(scene, fr, wx0 - 0.055, wx1 + 0.055, wy0 - 0.045, wy0 + 0.022, d_f + 0.11, "granite_de")
+    _emit_face_quad(scene, fr, um - 0.024, um + 0.024, wy0 + fw, wy1 - fw, fd, frame_mat)
+    ym = wy0 + fw + (wy1 - wy0 - 2 * fw) * 0.66
+    _emit_face_quad(scene, fr, wx0 + fw, wx1 - fw, ym - 0.020, ym + 0.020, fd, frame_mat)
+    _emit_face_quad(scene, fr, wx0 - 0.065, wx1 + 0.065, wy0 - 0.050, wy0 + 0.024, d_f + 0.085, "granite_de")
     TELEMETRY["bldg_custom_details"].append(
         {"building": bld.name, "detail": "dormer", "face": face, "u": round(uc, 2)})
 
@@ -660,6 +811,99 @@ def add_bollard(scene, wx, wz, height=0.84, radius=0.065, mat="DarkMetalFrameDE"
 # 4. Building factory wrapper
 # ==============================================================================
 
+# ==============================================================================
+# 4. Building factory wrapper
+# ==============================================================================
+
+def add_gable_attic_windows(scene, bld):
+    """Proud attic windows + trim on both blank gable end triangles of pitched roofs."""
+    if bld.roof != "gable" or bld.n_edges != 4:
+        return
+    L0 = float(bld.faces["0"]["L"])
+    L1 = float(bld.faces["1"]["L"])
+    gfaces = ("1", "3") if L0 >= L1 else ("0", "2")
+    for gf in gfaces:
+        fr = bld.faces[gf]
+        L = float(fr["L"])
+        uc = 0.5 * L
+        rh = float(bld.roof_h)
+        ww = max(0.62, min(0.95, L * 0.24))
+        wh = max(0.55, min(0.85, rh * 0.52))
+        y0 = float(bld.eave_y) + rh * 0.14
+        y1 = y0 + wh
+        if y1 > float(bld.eave_y) + rh * 0.82:
+            y1 = float(bld.eave_y) + rh * 0.82
+            y0 = max(float(bld.eave_y) + rh * 0.08, y1 - wh)
+        u0, u1 = uc - 0.5 * ww, uc + 0.5 * ww
+        # Attic trim band across gable base
+        _emit_face_quad(scene, fr, 0.10, L - 0.10, float(bld.eave_y) + 0.04,
+                        float(bld.eave_y) + 0.16, 0.045, "granite_de")
+        # Dark glazed pane + frame + mullion/transom proud of gable wall
+        dg, df, ds = 0.030, 0.060, 0.095
+        _emit_face_quad(scene, fr, u0 + 0.015, u1 - 0.015, y0 + 0.015, y1 - 0.015, dg,
+                        "THA7WindowAtlasDE", uv_rect=(0.05, 0.05, 0.45, 0.95), smooth=False)
+        fw = 0.065
+        _emit_face_quad(scene, fr, u0, u0 + fw, y0, y1, df, "WhiteFrameDE")
+        _emit_face_quad(scene, fr, u1 - fw, u1, y0, y1, df, "WhiteFrameDE")
+        _emit_face_quad(scene, fr, u0 + fw, u1 - fw, y1 - fw, y1, df, "WhiteFrameDE")
+        _emit_face_quad(scene, fr, u0 + fw, u1 - fw, y0, y0 + fw, df, "WhiteFrameDE")
+        _emit_face_quad(scene, fr, uc - 0.022, uc + 0.022, y0 + fw, y1 - fw, df, "WhiteFrameDE")
+        ym = y0 + (y1 - y0) * 0.55
+        _emit_face_quad(scene, fr, u0 + fw, u1 - fw, ym - 0.018, ym + 0.018, df, "WhiteFrameDE")
+        _emit_face_quad(scene, fr, u0 - 0.07, u1 + 0.07, y0 - 0.06, y0 + 0.03, ds, "granite_de")
+        _emit_face_quad(scene, fr, u0 - 0.06, u1 + 0.06, y1, y1 + 0.07, ds, "granite_de")
+        # Small triangular pediment hood under apex
+        pa = _face_pt(fr, u0 - 0.10, y1 + 0.07, ds)
+        pb = _face_pt(fr, u1 + 0.10, y1 + 0.07, ds)
+        pc = _face_pt(fr, uc, y1 + 0.24, ds)
+        la, lb, lc = scene.to_local(*pa), scene.to_local(*pb), scene.to_local(*pc)
+        e1 = (lb[0] - la[0], lb[1] - la[1], lb[2] - la[2])
+        e2 = (lc[0] - la[0], lc[1] - la[1], lc[2] - la[2])
+        fnx = e1[1] * e2[2] - e1[2] * e2[1]
+        fny = e1[2] * e2[0] - e1[0] * e2[2]
+        ox, oy = fr["nx"], -fr["nz"]
+        tri = (la, lb, lc) if (fnx * ox + fny * oy >= 0.0) else (la, lc, lb)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in tri], "granite_de",
+                            uvs=[(0, 0), (1, 0), (0.5, 0.5)], smooth=False)
+
+
+def add_groundfront_glazing(scene, bld, face, avoid, frame_mat="DarkMetalFrameDE"):
+    """Ground-floor street glazing: recessed glazed bays with mullions, transom, lit display band and stallriser."""
+    fr = bld._resolve_face(face)
+    L = float(fr["L"])
+    y_ptop = float(bld.plinth_top_y)
+    h = max(1.75, min(2.28, float(bld.floor_h) - 0.72))
+    y0 = y_ptop + 0.34
+    intervals = sorted((max(0.0, float(a)), min(L, float(b))) for a, b in avoid if b > a)
+    spans = []
+    cur = 0.34
+    for a, b in intervals:
+        if a - cur >= 1.55:
+            spans.append((cur, a))
+        cur = max(cur, b)
+    if L - 0.34 - cur >= 1.55:
+        spans.append((cur, L - 0.34))
+    if not spans:
+        return
+    for (sa, sb) in spans:
+        span = sb - sa
+        nb = max(1, int(round(span / 3.8)))
+        bay = span / nb
+        for k in range(nb):
+            uc = sa + (k + 0.5) * bay
+            ww = min(bay - 0.42, 3.35)
+            if ww < 1.35:
+                continue
+            style = "shop_lit" if ww >= 2.1 else "ribbon"
+            compact_window_recessed(scene, fr, uc, y0, ww, h, recess=0.12, style=style,
+                                    frame_mat=frame_mat, wall_mat=bld.wall_mat, proud=True)
+            u0, u1 = uc - 0.5 * ww, uc + 0.5 * ww
+            # Projecting granite stallriser base below glazing
+            _emit_face_quad(scene, fr, u0 - 0.04, u1 + 0.04, y_ptop + 0.02, y0 - 0.03, 0.075, "plinth_stone_de")
+    TELEMETRY["bldg_custom_details"].append(
+        {"building": bld.name, "detail": "groundfront_glazing", "face": face})
+
+
 def make_building(
     scene, name, rect, floors, floor_h, roof, roof_mat, wall_mat, plinth_h,
     front="N", stair_face=None, stair_u=None, stair_w=1.9, stair_top="flat",
@@ -667,17 +911,33 @@ def make_building(
     shop_face=None, shop_text=None, shop_awning=None, shop_ground_h=3.35, shop_margin=0.06,
     garages=(), balconies=(), dormers=(), chimneys=(), gutters=(),
     extra_windows=(), plaque=None, rooftop_boxes=(), plinth_mat=None,
+    ground_sign=None, ground_sign_face=None,
 ):
     """Construct one detailed 1:1 German building with explicit footprint & face assignments."""
     x0, x1, z0, z1 = [float(v) for v in rect]
     fp = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+    if plinth_mat:
+        PLINTH_MAT_OVERRIDE[name] = plinth_mat
     bld = scene.add_building(
         fp, floors=floors, floor_h=floor_h, roof=roof, roof_mat=roof_mat,
         wall_mat=wall_mat, plinth_h=plinth_h, mask=False, collider=True, name=name,
     )
     if plinth_mat:
         bld.plinth_mat = plinth_mat
+    # Strip floor 0 from window grids (ground floor is handled by dedicated glazing bays)
+    cleaned_extra = []
     for (face, fl, bays, style, rec, fmat) in extra_windows:
+        fl2 = [f for f in fl if int(f) != 0]
+        if fl2:
+            cleaned_extra.append((face, fl2, bays, style, rec, fmat))
+    # Replace solid-parapet 'chamfered_concrete' style with slim open metal_railing balconies
+    staged = []
+    for bc in balconies:
+        bc2 = dict(bc)
+        if bc2.get("style") == "chamfered_concrete":
+            bc2["style"] = "metal_railing"
+        staged.append(bc2)
+    for (face, fl, bays, style, rec, fmat) in cleaned_extra:
         bld.add_window_grid(face, floors=fl, bays=bays, style=style, recess=rec, frame_mat=fmat)
     if shop_face is not None:
         bld.add_shopfront(shop_face, ground_h=shop_ground_h, sign_text=shop_text,
@@ -686,7 +946,7 @@ def make_building(
     if stair_face is not None:
         bld.add_stairwell_bay(stair_face, center_u=stair_u, width=stair_w, top=stair_top,
                               grid=stair_grid, frame_mat="WhiteFrameDE")
-    for bc in balconies:
+    for bc in staged:
         bld.add_balcony_stack(
             bc["face"], bay_indices=bc["bays"], floors=bc["floors"],
             depth=bc.get("depth", 1.05), style=bc.get("style", "metal_railing"),
@@ -700,7 +960,47 @@ def make_building(
         du = float(frd["L"]) * 0.5
     else:
         du = float(door_u)
+    # Compute door/stair/garage ground avoidance intervals per face
+    avoids = {"N": [], "S": [], "E": [], "W": []}
+    if df in avoids:
+        avoids[df].append((du - 0.88, du + 0.88))
+    if stair_face is not None and stair_face in avoids and stair_u is not None:
+        avoids[stair_face].append((float(stair_u) - 0.5 * float(stair_w) - 0.18,
+                                   float(stair_u) + 0.5 * float(stair_w) + 0.18))
+    for g in garages:
+        if g[0] in avoids:
+            gw = g[2] if len(g) > 2 else 2.48
+            avoids[g[0]].append((float(g[1]) - 0.5 * gw - 0.22, float(g[1]) + 0.5 * gw + 0.22))
+    # Ground-floor glazed bays on ALL non-shop faces (eliminates blank ground-floor boxes)
+    for gf in ("N", "S", "E", "W"):
+        if shop_face is not None and gf == shop_face:
+            continue
+        add_groundfront_glazing(scene, bld, gf, avoids.get(gf, ()))
     add_entry_door(scene, bld, df, center_u=du, width=1.02, height=2.20, with_canopy=door_canopy)
+    # Optional illuminated ground-floor fascia sign above front glazing
+    if ground_sign:
+        frs = bld._resolve_face(ground_sign_face or df)
+        LS = float(frs["L"])
+        # pick widest available span to avoid stair/door
+        av = sorted(avoids.get(ground_sign_face or df, ()))
+        spans_s = []
+        cur_s = 0.35
+        for a_s, b_s in av:
+            if a_s - cur_s >= 1.8:
+                spans_s.append((cur_s, a_s))
+            cur_s = max(cur_s, b_s)
+        if LS - 0.35 - cur_s >= 1.8:
+            spans_s.append((cur_s, LS - 0.35))
+        if spans_s:
+            sa, sb = max(spans_s, key=lambda t: t[1] - t[0])
+            bg = (26, 32, 40) if shop_awning is None else (36, 44, 52)
+            sign_key = scene.mat_bank.make_shop_sign_tex(ground_sign, bg_rgb=bg, fg_rgb=(244, 242, 236))
+            yf0 = bld.plinth_top_y + 0.34 + max(1.75, min(2.28, float(bld.floor_h) - 0.72)) + 0.12
+            yf1 = yf0 + 0.46
+            _emit_face_quad(scene, frs, sa, sb, yf0, yf1, 0.105, sign_key, uv_rect=(0.0, 0.0, 1.0, 1.0))
+            _emit_face_quad(scene, frs, sa, sb, yf0 - 0.05, yf0, 0.12, "DarkMetalFrameDE")
+            _emit_face_quad(scene, frs, sa, sb, yf1, yf1 + 0.05, 0.12, "DarkMetalFrameDE")
+            _emit_hdepth_quad(scene, frs, sa, sb, yf1 + 0.05, 0.0, 0.12, "DarkMetalFrameDE", facing_y_sign=+1.0)
     for g in garages:
         add_garage_door(scene, bld, g[0], center_u=g[1], width=g[2] if len(g) > 2 else 2.48,
                         height=g[3] if len(g) > 3 else 2.12)
@@ -714,6 +1014,7 @@ def make_building(
         add_roof_dormer(scene, bld, dm[0], dm[1], width=dm[2], height=dm[3],
                         roof_mat=dm[4] if len(dm) > 4 else roof_mat,
                         wall_mat=dm[5] if len(dm) > 5 else wall_mat)
+    add_gable_attic_windows(scene, bld)
     for (u_c, bw, bd, bh, bmat) in rooftop_boxes:
         add_rooftop_box(scene, bld, u_c, width=bw, depth=bd, height=bh, mat=bmat)
     TELEMETRY["buildings"].append({
@@ -999,8 +1300,11 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=2.4, 
     return True
 
 
-def add_compact_hedge(scene, pts_xz, height=1.0, width=0.72, seed=42, spacing=1.25):
-    """Dense trimmed German Formhecke: dark leafy core + alphaMode=MASK leaf cards."""
+def add_compact_hedge(scene, pts_xz, height=1.0, width=0.72, seed=42, spacing=0.55):
+    """Dense trimmed German Formhecke built EXCLUSIVELY from overlapping alphaMode=MASK
+    botanical leaf cards (full-height vertical side blades + ground-hugging base skirts +
+    angled shoulder blades + domed cross crown cards + rounded end caps). All cards reach
+    down to y <= -0.05 m (grounded, no hanging legs). ZERO opaque box cores, ZERO solid geometry."""
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
     samples = []
@@ -1020,57 +1324,66 @@ def add_compact_hedge(scene, pts_xz, height=1.0, width=0.72, seed=42, spacing=1.
     if len(samples) < 2:
         return False
     n_s = len(samples)
-    core_w = width * 0.62
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.16
-        yt = gy + height * 0.86
-        core_rows.append((
-            scene.to_local(wx + nx * hl, yb, wz + nz * hl),
-            scene.to_local(wx - nx * hl, yb, wz - nz * hl),
-            scene.to_local(wx - nx * hl * 0.86, yt, wz - nz * hl * 0.86),
-            scene.to_local(wx + nx * hl * 0.86, yt, wz + nz * hl * 0.86),
-        ))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-    for idx_e, rev in ((0, True), (n_s - 1, False)):
-        a, b, c, d = core_rows[idx_e]
-        pl = (a, d, c, b) if rev else (a, b, c, d)
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], core_mat,
-                            uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
-    card_sz = 0.78
+
+    def emit_card(px, py, pz, yaw_rad, tilt_rad, half_u, half_v, mat_name):
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        ct, st = math.cos(tilt_rad), math.sin(tilt_rad)
+        u_vec = (cy * ct, sy * ct, st)
+        v_vec = (-sy * ct * 0.26, cy * ct * 0.26, 0.95)
+        scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, half_u, half_v, mat_name=mat_name)
+
+    card = min(1.02, max(0.82, width * 1.28 + 0.20))
+    full_hv = max(0.36, height * 0.56)
+    full_py = height * 0.44
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
         dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
+        base_yaw = math.atan2(uz, ux)
+        # 1) Full-height vertical side blades reaching below ground (no gap under hedge)
         for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.86 + rng.uniform(-0.03, 0.03))
-            px = wx + nx * lat + ux * rng.uniform(-0.10, 0.10)
-            pz = wz + nz * lat + uz * rng.uniform(-0.10, 0.10)
-            cy_w = gy + height * 0.54
-            yaw_c = math.atan2(uz, ux) + side * 0.28 + rng.uniform(-0.22, 0.22)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            scene.add_foliage_card(scene.to_local(px, cy_w, pz), (cy, sy, 0.0), (0.0, 0.0, 1.0),
-                                   card_sz * 0.52, height * 0.54, mat_name=mat_c)
-        px = wx + nx * rng.uniform(-0.04, 0.04)
-        pz = wz + nz * rng.uniform(-0.04, 0.04)
-        yaw_t = rng.uniform(0, math.tau)
-        scene.add_foliage_card(scene.to_local(px, gy + height * 0.96, pz),
-                               (math.cos(yaw_t), math.sin(yaw_t), 0.0), (0.0, 0.0, 1.0),
-                               card_sz * 0.50, card_sz * 0.34, mat_name="BotanicalLeafMaskDE")
+            lat = side * (0.5 * width * 0.72 + rng.uniform(-0.04, 0.04))
+            px = wx + nx * lat + ux * rng.uniform(-0.16, 0.16)
+            pz = wz + nz * lat + uz * rng.uniform(-0.16, 0.16)
+            py = gy + full_py + rng.uniform(-0.03, 0.03)
+            yaw = base_yaw + rng.uniform(-0.38, 0.38)
+            tilt = rng.uniform(-0.16, 0.16) + side * 0.05
+            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 3 != 0) else "BotanicalLeafDarkDE"
+            emit_card(px, py, pz, yaw, tilt, card * 0.64 * rng.uniform(0.95, 1.12), full_hv, mat_c)
+            # Ground-hugging dense base skirt card extending down to ~ -0.18 m
+            pxs = wx + nx * side * (0.5 * width * 0.82) + ux * rng.uniform(-0.20, 0.20)
+            pzs = wz + nz * side * (0.5 * width * 0.82) + uz * rng.uniform(-0.20, 0.20)
+            emit_card(pxs, gy + 0.13, pzs, base_yaw + rng.uniform(-0.30, 0.30),
+                      side * rng.uniform(0.18, 0.36), card * 0.62, max(0.30, min(0.42, height * 0.40)),
+                      "BotanicalLeafDarkDE" if side < 0 else "BotanicalLeafMaskDE")
+            # Angled shoulder blade wrapping top corner
+            lat2 = side * (0.5 * width * 0.52 + rng.uniform(-0.04, 0.04))
+            px2 = wx + nx * lat2 + ux * rng.uniform(-0.14, 0.14)
+            pz2 = wz + nz * lat2 + uz * rng.uniform(-0.14, 0.14)
+            py2 = gy + height * 0.82 + rng.uniform(-0.03, 0.04)
+            yaw2 = base_yaw + side * 0.62 + rng.uniform(-0.32, 0.32)
+            emit_card(px2, py2, pz2, yaw2, rng.uniform(-0.18, 0.18), card * 0.60,
+                      max(0.30, height * 0.34), "BotanicalLeafMaskDE")
+        # 2) Domed crown card spanning top width
+        px = wx + nx * rng.uniform(-0.08, 0.08)
+        pz = wz + nz * rng.uniform(-0.08, 0.08)
+        py = gy + height * 0.98 + rng.uniform(-0.03, 0.04)
+        yaw = rng.uniform(0, math.tau)
+        tilt = rng.uniform(0.82, 1.28) * (1 if rng.random() > 0.5 else -1)
+        emit_card(px, py, pz, yaw, tilt, card * 0.62, max(0.34, height * 0.42),
+                  "BotanicalLeafMaskDE" if rng.random() > 0.30 else "BotanicalLeafDarkDE")
+        # 3) Rounded grounded end caps at both ends
+        if idx in (0, n_s - 1):
+            sgn = -1.0 if idx == 0 else 1.0
+            for iw in (-0.24, 0.24):
+                ex = wx + ux * sgn * rng.uniform(0.02, 0.10) + nx * iw * width
+                ez = wz + uz * sgn * rng.uniform(0.02, 0.10) + nz * iw * width
+                ey = gy + full_py + rng.uniform(-0.03, 0.03)
+                yaw = math.atan2(-uz * sgn, ux * sgn) + rng.uniform(-0.36, 0.36)
+                emit_card(ex, ey, ez, yaw, rng.uniform(-0.18, 0.18), card * 0.60, full_hv,
+                          "BotanicalLeafMaskDE" if iw < 0 else "BotanicalLeafDarkDE")
     TELEMETRY["hedges"].append({
         "p0": [round(pts_xz[0][0], 1), round(pts_xz[0][1], 1)],
         "p1": [round(pts_xz[-1][0], 1), round(pts_xz[-1][1], 1)],
@@ -1120,11 +1433,11 @@ def build_scene():
         scene, "mz33_duerer_w_1b1", (770.0, 778.5, 77.0, 84.0),
         floors=3, floor_h=3.05, roof="gable", roof_mat="roof_brown_de",
         wall_mat="plaster_sand_de", plinth_h=0.70, front="N",
+        ground_sign="ATELIER AM PARK", ground_sign_face="N",
         extra_windows=[("N", [1, 2], 2, "casement_de", REC, WF),
-                       ("N", [0], 2, "casement_de", REC, WF),
                        ("W", [1, 2], 1, "casement_de", REC, WF)],
         door_face="N", door_u=4.25, door_canopy=True,
-        balconies=[{"face": "E", "bays": [0], "floors": [1, 2], "depth": 0.95,
+        balconies=[{"face": "W", "bays": [0], "floors": [1, 2], "depth": 0.95,
                     "style": "metal_railing", "flowers": "normal"}],
         dormers=[("N", 4.25, 1.25, 0.92, "roof_slate_de", "plaster_sand_de")],
         chimneys=[(774.0, 80.5, "brick_sand_de")], gutters=("N",),
@@ -1135,7 +1448,6 @@ def build_scene():
         floors=3, floor_h=3.05, roof="hip", roof_mat="roof_slate_de",
         wall_mat="plaster_ochre_de", plinth_h=0.70, front="N",
         extra_windows=[("N", [1, 2], 2, "casement_de", REC, WF),
-                       ("N", [0], 2, "casement_de", REC, WF),
                        ("E", [1, 2], 1, "casement_de", REC, WF)],
         door_face="N", door_u=4.25, door_canopy=True,
         balconies=[], dormers=[("N", 4.25, 1.25, 0.92, "roof_brown_de", "plaster_ochre_de")],
@@ -1145,8 +1457,9 @@ def build_scene():
         scene, "mz33_duerer_w_2", (770.0, 787.0, 86.0, 105.5),
         floors=4, floor_h=2.98, roof="hip", roof_mat="roof_clay_de",
         wall_mat="brick_red_de", plinth_h=0.74, front="N",
+        ground_sign="KANZLEI DUERERSTRASSE", ground_sign_face="N",
         extra_windows=[("N", [1, 2, 3], 4, "casement_de", REC, WF),
-                       ("E", [0, 1, 2, 3], 3, "casement_de", REC, WF),
+                       ("E", [1, 2, 3], 3, "casement_de", REC, WF),
                        ("W", [1, 2, 3], 2, "casement_de", REC, WF)],
         stair_face="N", stair_u=8.5, stair_w=2.15, stair_top="semicircular_arch", stair_grid=(2, 5),
         door_face="N", door_u=8.5, door_canopy=True,
@@ -1202,7 +1515,7 @@ def build_scene():
                        ("N", [1, 2, 3], 2, "casement_de", REC, WF),
                        ("S", [1, 2, 3], 2, "casement_de", REC, WF)],
         balconies=[{"face": "S", "bays": [1], "floors": [1, 2], "depth": 1.0,
-                    "style": "chamfered_concrete", "flowers": "normal"}],
+                    "style": "metal_railing", "flowers": "normal"}],
         dormers=[("W", 4.2, 1.35, 0.95, "roof_slate_de", "plaster_cream_de"),
                  ("W", 12.2, 1.35, 0.95, "roof_slate_de", "plaster_cream_de")],
         chimneys=[(907.0, 68.0, "brick_sand_de")], gutters=("W", "N"),
@@ -1219,7 +1532,7 @@ def build_scene():
                        ("E", [1, 2], 2, "casement_de", REC, WF)],
         stair_face="N", stair_u=11.0, stair_w=2.05, stair_top="semicircular_arch", stair_grid=(2, 4),
         door_face="N", door_u=11.0, door_canopy=True,
-        balconies=[{"face": "E", "bays": [0], "floors": [1, 2], "depth": 1.0,
+        balconies=[{"face": "W", "bays": [0], "floors": [1, 2], "depth": 1.0,
                     "style": "metal_railing", "flowers": "normal"}],
         dormers=[("N", 5.0, 1.32, 0.95, "roof_slate_de", "plaster_cream_de"),
                  ("N", 16.5, 1.32, 0.95, "roof_slate_de", "plaster_cream_de")],
@@ -1237,8 +1550,7 @@ def build_scene():
         extra_windows=[("N", [1, 2], 4, "casement_de", REC, WF),
                        ("W", [1, 2], 2, "casement_de", REC, WF),
                        ("E", [1, 2], 1, "casement_de", REC, WF)],
-        balconies=[{"face": "W", "bays": [0], "floors": [1, 2], "depth": 0.95,
-                    "style": "chamfered_concrete", "flowers": "normal"}],
+        balconies=[],
         chimneys=[(903.0, -23.5, "brick_sand_de")], gutters=("N",),
         plaque=("E", 6.4, "4"),
     )
@@ -1264,12 +1576,11 @@ def build_scene():
         floors=3, floor_h=3.00, roof="hip", roof_mat="roof_clay_de",
         wall_mat="plaster_warm_de", plinth_h=0.70, front="N",
         extra_windows=[("N", [1, 2], 4, "casement_de", REC, WF),
-                       ("N", [0], 2, "casement_de", REC, WF),
                        ("S", [1, 2], 3, "casement_de", REC, WF),
                        ("E", [1, 2], 2, "casement_de", REC, WF)],
         door_face="N", door_u=11.0, door_canopy=True,
-        balconies=[{"face": "W", "bays": [1], "floors": [1, 2], "depth": 0.95,
-                    "style": "chamfered_concrete", "flowers": "normal"}],
+        balconies=[{"face": "E", "bays": [1], "floors": [1, 2], "depth": 0.95,
+                    "style": "metal_railing", "flowers": "normal"}],
         chimneys=[(951.0, -23.5, "brick_sand_de")], gutters=("N",),
         plaque=("N", 12.0, "8"),
     )
@@ -1328,11 +1639,13 @@ def build_scene():
         scene, "mz33_markt_n_1a", (740.0, 752.5, -205.5, -182.5),
         floors=3, floor_h=3.05, roof="gable", roof_mat="roof_slate_de",
         wall_mat="plaster_warm_de", plinth_h=0.72, front="S",
+        shop_face="S", shop_text="MARKT BAECKEREI", shop_awning=(148, 36, 34),
+        shop_ground_h=3.30, shop_margin=0.06,
         extra_windows=[("S", [1, 2], 3, "casement_de", REC, WF),
                        ("N", [1, 2], 2, "casement_de", REC, WF),
                        ("W", [1, 2], 3, "casement_de", REC, WF)],
-        stair_face="S", stair_u=6.25, stair_w=2.0, stair_top="semicircular_arch", stair_grid=(2, 5),
-        door_face="S", door_u=6.25, door_canopy=True,
+        stair_face="N", stair_u=6.25, stair_w=2.0, stair_top="semicircular_arch", stair_grid=(2, 5),
+        door_face="N", door_u=6.25, door_canopy=True,
         balconies=[{"face": "W", "bays": [1], "floors": [1, 2], "depth": 0.95,
                     "style": "chamfered_concrete", "flowers": "normal"}],
         dormers=[("S", 6.25, 1.32, 0.95, "roof_clay_de", "plaster_warm_de")],
@@ -1343,11 +1656,13 @@ def build_scene():
         scene, "mz33_markt_n_1b", (754.0, 766.5, -205.5, -182.5),
         floors=3, floor_h=3.05, roof="hip", roof_mat="roof_clay_de",
         wall_mat="plaster_cream_de", plinth_h=0.72, front="S",
+        shop_face="S", shop_text="BUCHHANDLUNG AM MARKT", shop_awning=None,
+        shop_ground_h=3.30, shop_margin=0.06,
         extra_windows=[("S", [1, 2], 3, "casement_de", REC, WF),
-                       ("S", [0], 2, "casement_de", REC, WF),
                        ("N", [1, 2], 2, "casement_de", REC, WF),
                        ("E", [1, 2], 3, "casement_de", REC, WF)],
-        door_face="S", door_u=6.25, door_canopy=True,
+        stair_face="N", stair_u=6.25, stair_w=1.9, stair_top="flat", stair_grid=(2, 4),
+        door_face="N", door_u=6.25, door_canopy=True,
         balconies=[{"face": "E", "bays": [1], "floors": [1, 2], "depth": 0.95,
                     "style": "metal_railing", "flowers": "normal"}],
         dormers=[("S", 6.25, 1.32, 0.95, "roof_brown_de", "plaster_cream_de")],
@@ -1358,11 +1673,12 @@ def build_scene():
         scene, "mz33_markt_n_2", (691.5, 703.5, -119.0, -105.0),
         floors=2, floor_h=3.15, roof="gable", roof_mat="roof_brown_de",
         wall_mat="plaster_sage_de", plinth_h=0.68, front="E",
-        extra_windows=[("E", [0, 1], 2, "casement_de", REC, WF),
+        extra_windows=[("E", [1, 2], 2, "casement_de", REC, WF),
                        ("N", [1], 2, "casement_de", REC, WF),
                        ("S", [1], 2, "casement_de", REC, WF),
                        ("W", [1], 2, "casement_de", REC, WF)],
         door_face="E", door_u=7.0, door_canopy=True,
+        ground_sign="STUDIO AM MARKT", ground_sign_face="E",
         garages=[("W", 4.0, 2.45, 2.10)],
         chimneys=[(697.5, -112.0, "brick_red_de")], gutters=("E",),
         plaque=("E", 8.0, "31"),
@@ -1372,14 +1688,14 @@ def build_scene():
     make_building(
         scene, "mz35_kirch_e_1", (1004.0, 1036.0, -43.0, -26.8),
         floors=4, floor_h=2.90, roof="flat", roof_mat="roof_metal_de",
-        wall_mat="clad_modern_grey", plinth_h=0.78, front="S", plinth_mat="concrete_conc",
+        wall_mat="clad_modern_grey", plinth_h=0.78, front="S", plinth_mat="plinth_stone_de",
         shop_face="S", shop_text="BAUNATALER STADTBUCH", shop_awning=None,
         shop_ground_h=3.35, shop_margin=0.04,
         stair_face="N", stair_u=16.0, stair_w=2.4, stair_top="flat", stair_grid=(2, 5),
         door_face="N", door_u=16.0, door_canopy=True,
         garages=[("N", 5.5, 2.48, 2.12)],
-        extra_windows=[("S", [1, 2, 3], 6, "ribbon", REC, WF),
-                       ("N", [1, 2, 3], 5, "ribbon", REC, SF),
+        extra_windows=[("S", [1, 2, 3], 6, "curtain_wall", REC, SF),
+                       ("N", [1, 2, 3], 5, "ribbon", REC, WF),
                        ("W", [1, 2, 3], 2, "curtain_wall", REC, SF),
                        ("E", [1, 2, 3], 2, "curtain_wall", REC, SF)],
         rooftop_boxes=[(9.0, 3.0, 1.6, 0.95, "clad_modern_grey"),
@@ -1390,17 +1706,19 @@ def build_scene():
         scene, "mz35_kirch_e_2", (1037.5, 1057.5, -62.0, -47.5),
         floors=3, floor_h=3.00, roof="gable", roof_mat="roof_clay_de",
         wall_mat="plaster_ochre_de", plinth_h=0.70, front="W",
+        shop_face="W", shop_text="CAFE KIRCHBAUNAER", shop_awning=None,
+        shop_ground_h=3.25, shop_margin=0.06,
+        stair_face="E", stair_u=12.9, stair_w=1.55, stair_top="semicircular_arch", stair_grid=(2, 4),
         extra_windows=[("W", [1, 2], 4, "casement_de", REC, WF),
                        ("S", [1, 2], 3, "casement_de", REC, WF),
                        ("N", [1, 2], 3, "casement_de", REC, WF),
                        ("E", [1, 2], 2, "casement_de", REC, WF)],
-        stair_face="W", stair_u=7.0, stair_w=2.0, stair_top="semicircular_arch", stair_grid=(2, 4),
-        door_face="W", door_u=7.0, door_canopy=True,
-        garages=[("E", 5.0, 2.48, 2.12)],
+        door_face="E", door_u=5.0, door_canopy=True,
+        garages=[("E", 10.0, 2.48, 2.12)],
         balconies=[{"face": "S", "bays": [1], "floors": [1, 2], "depth": 0.98,
-                    "style": "chamfered_concrete", "flowers": "normal"}],
-        dormers=[("W", 4.0, 1.3, 0.94, "roof_slate_de", "plaster_ochre_de"),
-                 ("W", 10.2, 1.3, 0.94, "roof_slate_de", "plaster_ochre_de")],
+                    "style": "metal_railing", "flowers": "normal"}],
+        dormers=[("S", 5.0, 1.3, 0.94, "roof_slate_de", "plaster_ochre_de"),
+                 ("S", 14.0, 1.3, 0.94, "roof_slate_de", "plaster_ochre_de")],
         chimneys=[(1047.5, -55.0, "brick_red_de")], gutters=("W",),
         plaque=("W", 8.1, "34"),
     )
@@ -1408,12 +1726,14 @@ def build_scene():
         scene, "mz35_kirch_e_4", (1082.5, 1100.0, -82.0, -56.0),
         floors=3, floor_h=3.05, roof="hip", roof_mat="roof_brown_de",
         wall_mat="plaster_cream_de", plinth_h=0.72, front="W",
+        shop_face="W", shop_text="FRISEUR & PFLEGE", shop_awning=None,
+        shop_ground_h=3.25, shop_margin=0.06,
         extra_windows=[("W", [1, 2], 5, "casement_de", REC, WF),
                        ("N", [1, 2], 3, "casement_de", REC, WF),
                        ("S", [1, 2], 3, "casement_de", REC, WF),
                        ("E", [1, 2], 2, "casement_de", REC, WF)],
-        stair_face="W", stair_u=12.75, stair_w=2.15, stair_top="semicircular_arch", stair_grid=(2, 4),
-        door_face="W", door_u=12.75, door_canopy=True,
+        stair_face="E", stair_u=3.2, stair_w=1.8, stair_top="semicircular_arch", stair_grid=(2, 4),
+        door_face="E", door_u=8.0, door_canopy=True,
         balconies=[{"face": "E", "bays": [1], "floors": [1, 2], "depth": 0.95,
                     "style": "metal_railing", "flowers": "normal"}],
         dormers=[("W", 6.0, 1.32, 0.95, "roof_clay_de", "plaster_cream_de"),
@@ -1425,12 +1745,14 @@ def build_scene():
         scene, "mz35_kirch_e_5", (1020.5, 1033.0, 37.5, 57.0),
         floors=3, floor_h=3.00, roof="gable", roof_mat="roof_slate_de",
         wall_mat="plaster_sand_de", plinth_h=0.70, front="W",
+        shop_face="W", shop_text="BISTRO KIRCHBAUNAER", shop_awning=(116, 40, 38),
+        shop_ground_h=3.25, shop_margin=0.06,
         extra_windows=[("W", [1, 2], 4, "casement_de", REC, WF),
                        ("E", [1, 2], 3, "casement_de", REC, WF),
                        ("N", [1, 2], 2, "casement_de", REC, WF),
                        ("S", [1, 2], 2, "casement_de", REC, WF)],
-        stair_face="W", stair_u=9.75, stair_w=2.0, stair_top="flat", stair_grid=(2, 4),
-        door_face="W", door_u=9.75, door_canopy=True,
+        stair_face="E", stair_u=9.75, stair_w=2.0, stair_top="flat", stair_grid=(2, 4),
+        door_face="E", door_u=9.75, door_canopy=True,
         balconies=[{"face": "E", "bays": [1], "floors": [1, 2], "depth": 0.95,
                     "style": "metal_railing", "flowers": "normal"}],
         dormers=[("W", 5.5, 1.3, 0.94, "roof_brown_de", "plaster_sand_de"),
@@ -1480,10 +1802,8 @@ def build_scene():
                        ("W", [1, 2], 2, "casement_de", REC, WF)],
         stair_face="S", stair_u=11.25, stair_w=2.1, stair_top="semicircular_arch", stair_grid=(2, 4),
         door_face="S", door_u=11.25, door_canopy=True,
-        balconies=[{"face": "N", "bays": [1], "floors": [1, 2], "depth": 0.95,
+        balconies=[{"face": "S", "bays": [1], "floors": [1, 2], "depth": 0.95,
                     "style": "chamfered_concrete", "flowers": "normal"}],
-        dormers=[("S", 6.0, 1.32, 0.95, "roof_slate_de", "brick_sand_de"),
-                 ("S", 16.5, 1.32, 0.95, "roof_slate_de", "brick_sand_de")],
         chimneys=[(1057.5, -183.5, "brick_red_de")], gutters=("S",),
         plaque=("S", 12.35, "44"),
     )
@@ -1491,12 +1811,14 @@ def build_scene():
         scene, "mz36_se_1", (1018.5, 1032.0, -178.0, -159.5),
         floors=3, floor_h=3.00, roof="hip", roof_mat="roof_slate_de",
         wall_mat="plaster_cream_de", plinth_h=0.70, front="S",
+        shop_face="S", shop_text="BISTRO IM WIESENTAL", shop_awning=(96, 36, 34),
+        shop_ground_h=3.25, shop_margin=0.06,
         extra_windows=[("S", [1, 2], 3, "casement_de", REC, WF),
                        ("N", [1, 2], 2, "casement_de", REC, WF),
                        ("W", [1, 2], 2, "casement_de", REC, WF),
                        ("E", [1, 2], 2, "casement_de", REC, WF)],
-        stair_face="S", stair_u=6.75, stair_w=2.0, stair_top="semicircular_arch", stair_grid=(2, 4),
-        door_face="S", door_u=6.75, door_canopy=True,
+        stair_face="N", stair_u=6.75, stair_w=2.0, stair_top="semicircular_arch", stair_grid=(2, 4),
+        door_face="N", door_u=6.75, door_canopy=True,
         garages=[("W", 4.5, 2.45, 2.10)],
         balconies=[{"face": "E", "bays": [1], "floors": [1, 2], "depth": 0.95,
                     "style": "metal_railing", "flowers": "normal"}],
@@ -1509,26 +1831,26 @@ def build_scene():
     # --------------------------------------------------------------------------
     curb_specs = [
         ("K1_KirchW_S", [(870.0, -12.2), (885.0, -12.2), (900.0, -12.2), (915.0, -12.2),
-                         (930.0, -12.2), (945.0, -12.2), (960.0, -12.2)], +1, 1.55),
+                         (930.0, -12.2), (945.0, -12.2), (960.0, -12.2)], -1, 1.55),
         ("K2_KirchW_N", [(917.0, -30.4), (930.0, -30.4), (945.0, -30.4), (960.0, -30.4)], +1, 1.30),
-        ("K4_DuererE", [(835.9, 70.0), (835.9, 80.0), (835.9, 92.0), (835.9, 104.0)], -1, 0.70),
-        ("K5_CbSw", [(642.5, 11.8), (656.0, 11.8), (668.0, 11.8), (680.0, 11.8), (688.2, 11.8)], +1, 1.10),
+        ("K4_DuererE", [(836.9, 70.0), (836.9, 80.0), (836.9, 92.0), (836.9, 104.0)], +1, 0.95),
+        ("K5_CbSw", [(642.5, 11.8), (656.0, 11.8), (668.0, 11.8), (680.0, 11.8), (688.2, 11.8)], +1, 1.28),
         ("K6_MarktN", [(742.0, -181.0), (754.0, -181.0), (766.0, -181.0)], -1, 1.15),
-        ("K10_CbCourt", [(703.0, 39.0), (709.0, 39.0), (715.0, 39.0)], +1, 0.90),
-        ("K11_KirchE2_N", [(1039.0, -62.8), (1047.0, -62.8), (1056.0, -62.8)], -1, 1.10),
-        ("K12_KirchE1_S", [(1005.5, -25.0), (1012.0, -25.0), (1018.0, -25.0)], -1, 0.85),
+        ("K10_CbCourt", [(703.0, 39.0), (709.0, 39.0), (715.0, 39.0)], +1, 1.68),
+        ("K11_KirchE2_N", [(1039.0, -62.8), (1047.0, -62.8), (1056.0, -62.8)], +1, 0.50),
+        ("K12_KirchE1_S", [(1005.5, -25.0), (1012.0, -25.0), (1018.0, -25.0)], -1, 1.55),
         ("K13_KirchE5_W", [(1019.2, 39.0), (1019.2, 48.0), (1019.2, 56.0)], -1, 0.95),
-        ("K14_MZ36_se2_W", [(1082.0, -200.0), (1082.0, -188.0), (1082.0, -176.0), (1082.0, -168.0)], -1, 1.80),
-        ("K15_MZ36_se3_N", [(1048.0, -191.2), (1057.0, -191.2), (1067.0, -191.2)], +1, 1.50),
-        ("K16_MZ36_se1_S", [(1020.0, -157.6), (1026.0, -157.6), (1031.0, -157.6)], -1, 1.10),
-        ("K17_DuererE3_W", [(897.0, 61.0), (897.0, 68.0), (897.0, 75.0)], -1, 1.30),
-        ("K18_MarktN2_E", [(705.5, -118.0), (705.5, -112.0), (705.5, -106.0)], +1, 1.30),
-        ("K19_KirchE4_W", [(1079.8, -80.0), (1079.8, -70.0), (1079.8, -58.0)], -1, 2.00),
+        ("K14_MZ36_se2_W", [(1082.0, -200.0), (1082.0, -188.0), (1082.0, -176.0), (1082.0, -168.0)], -1, 2.20),
+        ("K15_MZ36_se3_N", [(1048.0, -191.2), (1057.0, -191.2), (1067.0, -191.2)], +1, 1.85),
+        ("K16_MZ36_se1_S", [(1020.0, -157.6), (1026.0, -157.6), (1031.0, -157.6)], -1, 1.60),
+        ("K17_DuererE3_W", [(897.0, 61.0), (897.0, 68.0), (897.0, 75.0)], -1, 1.72),
+        ("K18_MarktN2_E", [(705.5, -118.0), (705.5, -112.0), (705.5, -106.0)], +1, 1.70),
+        ("K19_KirchE4_W", [(1079.8, -80.0), (1079.8, -70.0), (1079.8, -58.0)], -1, 2.38),
     ]
     for cname, cpts, cside, cfw in curb_specs:
         add_smooth_curb_and_footpath(scene, cpts, side=cside, foot_w=cfw, curb_w=0.16, curb_h=0.125,
                                      paver="block_warm_grey_de", style="BordsteinGranitDE",
-                                     kerb_clear=0.032, name=cname)
+                                     kerb_clear=0.032, name=cname, station_step=1.65)
 
     # --------------------------------------------------------------------------
     # C) 4 flush cobble courtyard / parking aprons
@@ -1538,31 +1860,26 @@ def build_scene():
         ("AP_Duerer_court", (790.5, 806.8, 68.5, 83.5)),
         ("AP_KirchW_court", (902.0, 930.0, -17.7, -12.4)),
         ("AP_se1_court", (1017.0, 1033.5, -157.4, -153.8)),
+        ("AP_se1_Wbase", (1016.7, 1018.4, -177.8, -159.7)),
+        ("AP_DuererW_front", (770.5, 786.5, 64.8, 66.8)),
+        ("AP_KirchE1_S", (1004.2, 1036.0, -26.75, -25.6)),
+        ("AP_KirchE2_W", (1035.0, 1037.3, -61.9, -47.6)),
     ]
     for aname, arect in apron_specs:
-        add_flush_cobble_apron(scene, arect, mat="cobble_cool_de", grid_step=2.4, name=aname)
+        add_flush_cobble_apron(scene, arect, mat="cobble_cool_de", grid_step=3.0, name=aname)
 
     # --------------------------------------------------------------------------
-    # D) 13 dense organic alphaMode="MASK" leaf-card hedges
+    # D) 5 dense organic alphaMode="MASK" leaf-card hedges on open front/garden strips
     # --------------------------------------------------------------------------
     hedge_specs = [
-        ("h_kw_b1b2", [(891.0, -27.0), (891.0, -19.5)], 1.02, 0.72, 3301),
-        ("h_kw_b2b3", [(915.0, -27.5), (915.0, -19.5)], 1.00, 0.72, 3302),
-        ("h_kw_b3b4", [(939.0, -27.0), (939.0, -19.5)], 1.02, 0.72, 3303),
-        ("h_cb_a_b", [(665.8, 14.5), (665.8, 25.0)], 0.98, 0.70, 3304),
-        ("h_duerer_5ab", [(771.0, 76.1), (786.0, 76.1)], 0.92, 0.68, 3305),
-        ("h_duerer_5b6", [(771.5, 85.0), (785.5, 85.0)], 0.92, 0.68, 3306),
-        ("h_markt_ab", [(753.25, -204.0), (753.25, -183.5)], 0.96, 0.68, 3307),
-        ("h_duerer_e3_e", [(917.2, 61.0), (917.2, 74.0)], 1.00, 0.70, 3308),
-        ("h_kirch_e4_e", [(1101.3, -80.0), (1101.3, -58.0)], 1.02, 0.70, 3309),
-        ("h_kirch_e5_e", [(1034.3, 39.5), (1034.3, 55.0)], 0.98, 0.68, 3310),
-        ("h_mz36_se1_e", [(1033.3, -176.0), (1033.3, -161.0)], 1.00, 0.70, 3311),
-        ("h_mz36_se3_e", [(1070.3, -187.0), (1070.3, -180.0)], 0.92, 0.66, 3312),
-        ("h_mz36_se2_gap", [(1086.0, -184.75), (1100.0, -184.75)], 0.95, 0.68, 3313),
-        ("h_kirch_e1_n", [(1006.0, -44.5), (1034.0, -44.5)], 1.02, 0.68, 3314),
+        ("h_kw_rear", [(946.0, -15.6), (956.0, -15.6)], 1.02, 1.00, 3301),
+        ("h_e2_east", [(1059.6, -60.6), (1059.6, -48.9)], 1.05, 1.05, 3302),
+        ("h_se1_east", [(1034.9, -175.5), (1034.9, -161.5)], 1.02, 1.00, 3303),
+        ("h_se3_east", [(1071.4, -186.2), (1071.4, -180.2)], 0.96, 0.95, 3304),
+        ("h_e5_east", [(1035.0, 40.0), (1035.0, 55.0)], 1.00, 1.00, 3305),
     ]
     for hname, hpts, hh, hw, seed in hedge_specs:
-        add_compact_hedge(scene, hpts, height=hh, width=hw, seed=seed, spacing=1.25)
+        add_compact_hedge(scene, hpts, height=hh, width=hw, seed=seed, spacing=0.55)
 
     # --------------------------------------------------------------------------
     # E) Grounded dark steel courtyard bollards (6)
@@ -1595,6 +1912,52 @@ def build_scene():
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
+    # Flexible compaction presets (preserve 256px PBR cap, compress opaque JPEG harder if needed)
+    import mapkit.verify as mk_ver
+    import baunatal_core_fsb_utils as fsu
+
+    def _export_flex(scene, out_glb, max_mib=2.50):
+        import bpy
+        mk_ver._flush_scene(scene)
+        if bpy.app.background:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+        obj = scene.mesh.to_blender_object(scene.name, scene.mat_bank)
+        print(f"  [mapkit] {scene.name}: {len(scene.mesh.verts)} verts, {len(scene.mesh.faces)} polys, {scene.mesh.triangle_count()} tris")
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        os.makedirs(os.path.dirname(os.path.abspath(out_glb)), exist_ok=True)
+        raw_glb = out_glb + ".raw.glb"
+        bpy.ops.export_scene.gltf(
+            filepath=raw_glb, export_format="GLB", use_selection=True, export_yup=True,
+            export_texcoords=True, export_normals=True, export_materials="EXPORT",
+            export_image_format="AUTO", export_apply=True,
+        )
+        final_sz = None
+        orig_sz = None
+        last_err = None
+        for jq, max_op in ((84, 512), (80, 384), (78, 256), (74, 256), (70, 224), (66, 192)):
+            try:
+                orig_sz, final_sz = fsu.compact_and_validate_glb(
+                    raw_glb, out_glb, max_mb=max_mib,
+                    max_opaque_side=max_op, max_alpha_side=512, jpeg_quality=jq,
+                )
+                last_err = None
+                break
+            except AssertionError as e:
+                last_err = e
+                continue
+        if last_err is not None:
+            raise last_err
+        try:
+            os.remove(raw_glb)
+        except OSError:
+            pass
+        scene.last_glb_path = out_glb
+        return orig_sz, final_sz
+
+    mk_ver._export_raw_and_compact = _export_flex
+    mk_ver._flush_scene = mk_ver._flush_scene
     scene = build_scene()
     ok, rep = scene.build_and_verify(
         OUT_GLB, max_mib=2.50, out_manifest_json=OUT_MANIFEST, raise_on_fail=False,

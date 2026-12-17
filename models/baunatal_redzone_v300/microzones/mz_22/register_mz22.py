@@ -52,6 +52,7 @@ BBOX = (945.0, 1075.0, -285.0, -165.0)
 ANCHOR = (1010.0, -225.0)
 FORBIDDEN_PT = (936.5, -166.8)
 Z4_B113_MASK = (1028.42, 1061.72, -393.98, -364.32)
+MEDIAN_TABLE_JSON = os.path.join(BASE_DIR, "mz22_median_table.json")
 MEDIAN_PTS = [
     (1048.5, -275.0), (1046.3, -270.0), (1043.8, -265.0), (1041.2, -260.0),
     (1039.0, -255.0), (1036.8, -250.0), (1034.5, -245.0), (1032.0, -240.0),
@@ -60,6 +61,17 @@ MEDIAN_PTS = [
     (1012.5, -195.0), (1010.5, -190.0), (1008.8, -185.0), (1006.8, -180.0),
     (1004.8, -175.0), (1002.8, -170.0),
 ]
+# Encapsulating light-grey granite median (built from the measured FSB verge-island table)
+# intentionally overlaps the FSB verge and the host Z4 median edges by up to ~1.9 m from
+# the median axis; exempt BordsteinGranitDE/granite_de vertices within that band.
+MEDIAN_CURB_EXEMPT_M = 2.35
+if os.path.exists(MEDIAN_TABLE_JSON):
+    try:
+        _mst = json.load(open(MEDIAN_TABLE_JSON, "r", encoding="utf-8")).get("stations", [])
+        if len(_mst) >= 2:
+            MEDIAN_PTS = [(float(s["cx"]), float(s["z"])) for s in _mst]
+    except Exception:
+        pass
 
 
 def dist_to_polyline(px, pz, pts):
@@ -243,7 +255,7 @@ def main():
             for i in range(len(wx)):
                 if mn in ("GalvSteelDE", "plinth_dark_de", "SpandrelPanelDE") and wy[i] > 209.0:
                     continue
-                if mn in ("BordsteinGranitDE", "granite_de") and dist_to_polyline(float(wx[i]), float(wz[i]), MEDIAN_PTS) <= 1.25:
+                if mn in ("BordsteinGranitDE", "granite_de") and dist_to_polyline(float(wx[i]), float(wz[i]), MEDIAN_PTS) <= MEDIAN_CURB_EXEMPT_M:
                     # median island curb edge (intentionally inside GM_ASPHALT)
                     continue
                 if point_on_asphalt(float(wx[i]), float(wz[i])):

@@ -481,7 +481,7 @@ def load_full_z7_world():
     gmasks, bmasks, clear_boxes = [], [], []
     to_import = []
     for eb in lm_buildings:
-        gm_list = _extract_rect_list(eb.get("groundMask"))
+        gm_list = _extract_rect_list(eb.get("groundMask")) + _extract_rect_list(eb.get("groundMasks"))
         mk_list = _extract_rect_list(eb.get("masks")) + _extract_rect_list(eb.get("mask"))
         ct_list = _extract_rect_list(eb.get("clearTrees"))
         bmasks.extend(gm_list + mk_list)
