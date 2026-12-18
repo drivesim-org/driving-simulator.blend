@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4889,
+    "size_mib": 2.0803,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -204,7 +204,7 @@
       "width": 7.4,
       "yawDeg": 0.0,
       "baseY": 204.082,
-      "height": 11.92,
+      "height": 8.97,
       "aabb": [
         1051.2,
         1063.4,
@@ -240,7 +240,7 @@
       "width": 6.4,
       "yawDeg": 0.0,
       "baseY": 204.52,
-      "height": 11.57,
+      "height": 8.62,
       "aabb": [
         976.2,
         989.2,
@@ -276,7 +276,7 @@
       "width": 7.0,
       "yawDeg": 0.0,
       "baseY": 204.438,
-      "height": 11.66,
+      "height": 8.71,
       "aabb": [
         1060.8,
         1072.6,
@@ -312,7 +312,7 @@
       "width": 6.4,
       "yawDeg": 0.0,
       "baseY": 203.998,
-      "height": 11.62,
+      "height": 8.67,
       "aabb": [
         1017.4,
         1029.6,
@@ -923,14 +923,14 @@
       {
         "building": "mz22_p1_friedhof_nord",
         "detail": "garage_door",
-        "face": "W",
-        "u": 3.7
+        "face": "S",
+        "u": 6.1
       },
       {
         "building": "mz22_p1_friedhof_nord",
         "detail": "entry_portal",
-        "face": "N",
-        "u": 6.1
+        "face": "W",
+        "u": 3.6
       },
       {
         "building": "mz22_p1_friedhof_nord",
@@ -943,7 +943,7 @@
       {
         "building": "mz22_p2_markt_west",
         "detail": "entry_portal",
-        "face": "S",
+        "face": "E",
         "u": 6.5
       },
       {
@@ -963,7 +963,7 @@
       {
         "building": "mz22_p3_friedhof_ost",
         "detail": "entry_portal",
-        "face": "E",
+        "face": "W",
         "u": 3.5
       },
       {
@@ -977,7 +977,7 @@
       {
         "building": "mz22_p4_sued_mitte",
         "detail": "entry_portal",
-        "face": "W",
+        "face": "E",
         "u": 3.2
       },
       {
@@ -991,7 +991,7 @@
       {
         "building": "mz22_p5_park_mitte",
         "detail": "entry_portal",
-        "face": "W",
+        "face": "E",
         "u": 2.95
       },
       {
@@ -1005,13 +1005,13 @@
       {
         "building": "mz22_p6_west_wohn",
         "detail": "garage_door",
-        "face": "N",
-        "u": 3.25
+        "face": "W",
+        "u": 3.15
       },
       {
         "building": "mz22_p6_west_wohn",
         "detail": "entry_portal",
-        "face": "S",
+        "face": "E",
         "u": 3.25
       },
       {
@@ -1045,7 +1045,7 @@
       {
         "building": "mz22_p8_east_wohn",
         "detail": "entry_portal",
-        "face": "N",
+        "face": "W",
         "u": 3.55
       },
       {
@@ -1059,7 +1059,7 @@
       {
         "building": "mz22_p9_mid_wohn",
         "detail": "entry_portal",
-        "face": "S",
+        "face": "E",
         "u": 3.05
       },
       {
@@ -1073,7 +1073,7 @@
       {
         "building": "mz22_p10_sw_wohn",
         "detail": "entry_portal",
-        "face": "N",
+        "face": "E",
         "u": 2.85
       },
       {

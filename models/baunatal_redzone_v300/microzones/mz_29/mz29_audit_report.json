@@ -4,7 +4,7 @@
   "id": "bz_mz29_altenbauna_east",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_29/exports/bz_mz29_altenbauna_east.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz29_altenbauna_east.glb",
-  "size_mib": 1.9152,
+  "size_mib": 2.0702,
   "within_2_50_mib": true,
   "actual_bbox": [
     1116.46,
@@ -13,7 +13,7 @@
     -468.76
   ],
   "strict_bbox_clip_ok": true,
-  "vertices_checked": 37778,
+  "vertices_checked": 42450,
   "redzone_mask_outside_vertices": 0,
   "redzone_mask_outside_samples": [],
   "road_hits": 0,
@@ -46,7 +46,7 @@
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.9152,
+    "size_mib": 2.0702,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -57,7 +57,7 @@
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
     "wavy_curb_max_curv": 0.00216,
-    "max_parking_above_fsb_m": 0.022,
+    "max_parking_above_fsb_m": 0.02,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 15.7,
     "mask_overlaps": 0,

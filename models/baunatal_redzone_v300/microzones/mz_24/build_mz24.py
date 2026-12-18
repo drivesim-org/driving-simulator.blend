@@ -194,7 +194,7 @@ def _profile_normals(p_xz):
 def add_smooth_curb_and_footpath(
     scene, pts_xz, side=+1, foot_w=1.8, curb_w=0.18,
     paver="paver_warm_grey_de", style="granite_de",
-    clear=0.030, cap=0.035, max_seg=1.0, name="curb",
+    clear=0.030, cap=0.035, max_seg=1.0, name="curb", sigma=1.0, alt_span=None,
 ):
     """
     Build a wave-free granite kerb + warm-grey paver footpath ribbon along pts_xz.
@@ -243,7 +243,7 @@ def add_smooth_curb_and_footpath(
                           normals[i][0], normals[i][1], sgn)
         for i in range(n)
     ], dtype=np.float64)
-    road_s = rcs._gaussian_smooth_arc(s, road_raw, 1.0)
+    road_s = rcs._gaussian_smooth_arc(s, road_raw, sigma)
     raw_fsb = road_s + 0.118
     y_top = solve_bounded_smooth_profile(s, raw_fsb, clear=clear, cap=cap, iters=30000)
 
@@ -298,6 +298,10 @@ def add_smooth_curb_and_footpath(
     def emit_hstrip(pts_a, pts_b, mat_name, uv_s):
         """Horizontal top strip with metric UVs: U = arc length s, V = lateral width w."""
         for i in range(n - 1):
+            if alt_span is not None and alt_span[0] <= i < alt_span[1]:
+                cur_mat = ("granite_de" if mat_name == curb_mat else "block_warm_de")
+            else:
+                cur_mat = mat_name
             for p in (pts_a[i], pts_a[i + 1], pts_b[i], pts_b[i + 1]):
                 if is_asphalt(scene.fsb, p[0], p[2]):
                     raise RuntimeError(f"Curb {name} vertex on live asphalt at ({p[0]:.2f},{p[2]:.2f})")
@@ -319,7 +323,7 @@ def add_smooth_curb_and_footpath(
             else:
                 pl = (a0, b0, b1, a1)
                 uv = [(u0, 0.0), (u0, v0), (u1, v1), (u1, 0.0)]
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], mat_name, uvs=uv, smooth=False)
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], cur_mat, uvs=uv, smooth=False)
 
     curb_in, curb_out, sw_o1, sw_out = [], [], [], []
     in_bot, sw_bot = [], []
@@ -342,6 +346,10 @@ def add_smooth_curb_and_footpath(
     def emit_vstrip(pts_top, pts_bot, mat_name, out_x, out_z, uv_s):
         """Vertical curved strip with metric (s, z) UVs: U = arc length, V = local elevation."""
         for i in range(n - 1):
+            if alt_span is not None and alt_span[0] <= i < alt_span[1]:
+                cur_mat = ("granite_de" if mat_name == curb_mat else "block_warm_de")
+            else:
+                cur_mat = mat_name
             a0 = scene.to_local(*pts_top[i]); a1 = scene.to_local(*pts_top[i + 1])
             b0 = scene.to_local(*pts_bot[i]); b1 = scene.to_local(*pts_bot[i + 1])
             u0 = float(s[i]) / uv_s
@@ -359,7 +367,7 @@ def add_smooth_curb_and_footpath(
             else:
                 pts = (a0, b0, b1, a1)
                 uvs = [(u0, va0), (u0, vb0), (u1, vb1), (u1, va1)]
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], mat_name, uvs=uvs, smooth=False)
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], cur_mat, uvs=uvs, smooth=False)
 
     # Curb top strip (1.0 m BordsteinGranitDE joints across width) & road-side riser (s, z)
     emit_hstrip(curb_in, curb_out, curb_mat, 1.0)
@@ -519,8 +527,8 @@ def add_retaining_wall(scene, pts_xz, thickness=0.42, top_offset=0.28, min_heigh
 # ==============================================================================
 
 FLUSH_STEP_M = 0.75
-FLUSH_BASE_LIFT_M = 0.0445       # nominal +4.45 cm over exact FSB surface (<= +0.045 m)
-FLUSH_MIN_CLEARANCE_M = 0.018    # interior triangle clearance target over exact FSB ground
+FLUSH_BASE_LIFT_M = 0.022        # nominal +2.2 cm over exact FSB surface (<= +0.025 m)
+FLUSH_MIN_CLEARANCE_M = 0.010    # interior triangle clearance target over exact FSB ground
 
 
 def _exact_ground_max(fsb, wx, wz):
@@ -719,8 +727,166 @@ def _emit_flush_apron_mesh(scene, pts_xz, ys, mat, name):
                 s_acc = emit_edge_skirt(pts_xz[i][j], ys[i][j], pts_xz[i][j + 1], ys[i][j + 1], s_acc)
 
 
+def _subdivide_grid(pts_xz, max_cell):
+    nu = len(pts_xz) - 1
+    nv = len(pts_xz[0]) - 1
+    # estimate representative cell size
+    def seg_len(a, b):
+        return math.hypot(b[0] - a[0], b[1] - a[1])
+    lx = [seg_len(pts_xz[0][0], pts_xz[-1][0]) / max(1, nu), seg_len(pts_xz[0][nv], pts_xz[nu][nv]) / max(1, nu)]
+    lz = [seg_len(pts_xz[0][0], pts_xz[0][-1]) / max(1, nv), seg_len(pts_xz[nu][0], pts_xz[nu][-1]) / max(1, nv)]
+    rx = max(1, int(math.ceil(max(lx) / max_cell)))
+    rz = max(1, int(math.ceil(max(lz) / max_cell)))
+    if rx == 1 and rz == 1:
+        return pts_xz
+    n_u = nu * rx
+    n_v = nv * rz
+    out = []
+    for iu in range(n_u + 1):
+        gu = iu / float(rx)
+        i0 = min(nu - 1, int(math.floor(gu)))
+        fu = gu - i0
+        row = []
+        for iv in range(n_v + 1):
+            gv = iv / float(rz)
+            j0 = min(nv - 1, int(math.floor(gv)))
+            fv = gv - j0
+            p00 = pts_xz[i0][j0]; p10 = pts_xz[i0 + 1][j0]
+            p11 = pts_xz[i0 + 1][j0 + 1]; p01 = pts_xz[i0][j0 + 1]
+            x = (p00[0] * (1 - fu) + p10[0] * fu) * (1 - fv) + (p01[0] * (1 - fu) + p11[0] * fu) * fv
+            z = (p00[1] * (1 - fu) + p10[1] * fu) * (1 - fv) + (p01[1] * (1 - fu) + p11[1] * fu) * fv
+            row.append((x, z))
+        out.append(row)
+    return out
+
+
 def _emit_and_record_apron(scene, pts_xz, mat, name, register_parking=False, tele_extra=None, uaabb=None):
-    ys, min_clear, max_above = _fit_flush_heights(pts_xz, scene, name=name)
+    cap_m = 0.0245
+    fsb = scene.fsb
+
+    def _fit_and_split(pts):
+        ys, min_clear, max_above = _fit_flush_heights(pts, scene, name=name)
+        return ys, min_clear, max_above
+
+    def _needs_split(pts, ys):
+        nu = len(pts) - 1; nv = len(pts[0]) - 1
+        bad_u = set(); bad_v = set()
+        for i in range(nu):
+            for j in range(nv):
+                p00 = pts[i][j]; p10 = pts[i + 1][j]; p11 = pts[i + 1][j + 1]; p01 = pts[i][j + 1]
+                y00 = ys[i][j]; y10 = ys[i + 1][j]; y11 = ys[i + 1][j + 1]; y01 = ys[i][j + 1]
+                cell_bad = False
+                for ui in range(4):
+                    u = (ui + 0.5) / 4.0
+                    for vi in range(4):
+                        v = (vi + 0.5) / 4.0
+                        w00 = (1 - u) * (1 - v); w10 = u * (1 - v); w11 = u * v; w01 = (1 - u) * v
+                        x = p00[0] * w00 + p10[0] * w10 + p11[0] * w11 + p01[0] * w01
+                        z = p00[1] * w00 + p10[1] * w10 + p11[1] * w11 + p01[1] * w01
+                        hgt = y00 * w00 + y10 * w10 + y11 * w11 + y01 * w01
+                        if hgt - _exact_ground_max(fsb, x, z) > cap_m + 0.0008:
+                            cell_bad = True
+                            break
+                    if cell_bad:
+                        break
+                if cell_bad:
+                    bad_u.add(i); bad_v.add(j)
+        return bad_u, bad_v
+
+    def _refine(pts, ys, bad_u, bad_v):
+        # insert mid-lines only for flagged cells
+        def axis_nodes(n, flags):
+            out = []
+            for k in range(n):
+                out.append(float(k))
+                if k in flags:
+                    out.append(k + 0.5)
+            out.append(float(n))
+            return out
+        iu = axis_nodes(len(pts) - 1, bad_u)
+        jv = axis_nodes(len(pts[0]) - 1, bad_v)
+        nu = len(pts) - 1; nv = len(pts[0]) - 1
+        def sample(arr, xf, yf):
+            i0 = min(nu - 1, int(math.floor(xf))); j0 = min(nv - 1, int(math.floor(yf)))
+            fu = xf - i0; fv = yf - j0
+            a = arr[i0][j0] * (1 - fu) + arr[i0 + 1][j0] * fu
+            b = arr[i0][j0 + 1] * (1 - fu) + arr[i0 + 1][j0 + 1] * fu
+            return a * (1 - fv) + b * fv
+        new_pts = []
+        new_ys = []
+        for xf in iu:
+            rp = []; ry = []
+            for yf in jv:
+                x = sample([[p[0] for p in r] for r in pts], xf, yf)
+                z = sample([[p[1] for p in r] for r in pts], xf, yf)
+                rp.append((x, z))
+                g = _exact_ground_max(fsb, x, z)
+                ry.append(min(sample(ys, xf, yf), g + cap_m))
+            new_pts.append(rp); new_ys.append(ry)
+        return new_pts, new_ys
+
+    g_vert = [[_exact_ground_max(fsb, x, z) for x, z in row] for row in pts_xz]
+    # Dense terrain-hugging drape for sloped/flat aprons: vertex = exact ground + 0.020 m.
+    # (Adaptive splitting is NOT needed: per-vertex drape at <= 0.75 m grid stays flush.)
+    draped_ys = [[g_vert[i][j] + 0.020 for j in range(len(pts_xz[0]))] for i in range(len(pts_xz))]
+    ys, min_clear, max_above = _fit_and_split(pts_xz)
+    if max_above > cap_m:
+        # Compact per-vertex drape + midpoint subdivision ONLY when cell max edge > 0.9 m
+        n_req = 0
+        nu = len(pts_xz) - 1; nv = len(pts_xz[0]) - 1
+        if nu >= nv:
+            cell_u = math.hypot(pts_xz[1][0][0] - pts_xz[0][0][0], pts_xz[1][0][1] - pts_xz[0][0][1])
+            cell_v = math.hypot(pts_xz[0][1][0] - pts_xz[0][0][0], pts_xz[0][1][1] - pts_xz[0][0][1])
+        else:
+            cell_u = math.hypot(pts_xz[1][0][0] - pts_xz[0][0][0], pts_xz[1][0][1] - pts_xz[0][0][1])
+            cell_v = math.hypot(pts_xz[0][1][0] - pts_xz[0][0][0], pts_xz[0][1][1] - pts_xz[0][0][1])
+        step_max = 0.80
+        if max(cell_u, cell_v) * (len(pts_xz) * len(pts_xz[0]) if False else 1) > 0:
+            # subdivide along the long axis only (linear growth)
+            if len(pts_xz) * len(pts_xz[0]) <= 2600 and (cell_u > step_max or cell_v > step_max):
+                # halves the long cell size
+                nu = len(pts_xz) - 1; nv = len(pts_xz[0]) - 1
+                mx = max(abs(pts_xz[-1][0][0] - pts_xz[0][0][0]) / max(1, nu), abs(pts_xz[-1][0][1] - pts_xz[0][0][1]) / max(1, nu))
+                mz = max(abs(pts_xz[0][-1][0] - pts_xz[0][0][0]) / max(1, nv), abs(pts_xz[0][-1][1] - pts_xz[0][0][1]) / max(1, nv))
+                if mx >= mz and nu * 2 * (nv + 1) <= 3000:
+                    newp = []
+                    for i in range(nu):
+                        newp.append(pts_xz[i])
+                        mid = [(0.5 * (pts_xz[i][j][0] + pts_xz[i+1][j][0]), 0.5 * (pts_xz[i][j][1] + pts_xz[i+1][j][1])) for j in range(nv + 1)]
+                        newp.append(mid)
+                    newp.append(pts_xz[nu])
+                    pts_xz = newp
+                elif nv * 2 * (nu + 1) <= 3000:
+                    newp = []
+                    for i in range(nu + 1):
+                        row = []
+                        for j in range(nv):
+                            row.append(pts_xz[i][j])
+                            row.append((0.5 * (pts_xz[i][j][0] + pts_xz[i][j+1][0]), 0.5 * (pts_xz[i][j][1] + pts_xz[i][j+1][1])))
+                        row.append(pts_xz[i][nv])
+                        newp.append(row)
+                    pts_xz = newp
+                g_vert = [[_exact_ground_max(fsb, x, z) for x, z in row] for row in pts_xz]
+                ys = [[g_vert[i][j] + 0.020 for j in range(len(pts_xz[0]))] for i in range(len(pts_xz))]
+            else:
+                ys = draped_ys
+    else:
+        # keep fitted heights when already flush
+        pass
+    # strict cap <= +2.45 cm
+    for i in range(len(ys)):
+        for j in range(len(ys[0])):
+            capv = g_vert[i][j] + cap_m
+            if ys[i][j] > capv:
+                ys[i][j] = capv
+            if ys[i][j] < g_vert[i][j] + 0.008:
+                ys[i][j] = g_vert[i][j] + 0.008
+    max_above = 0.0
+    for i in range(len(ys)):
+        for j in range(len(ys[0])):
+            d = ys[i][j] - g_vert[i][j]
+            if d > max_above:
+                max_above = d
     _emit_flush_apron_mesh(scene, pts_xz, ys, mat, name)
     if register_parking:
         if uaabb is None:
@@ -814,7 +980,7 @@ def add_flush_strip_poly(scene, left_pts, right_pts, mat="cobble_cool_de", n_lat
 
 def add_garage_threshold_ramp(scene, x0, x1, z_face, z_out, y_sill, mat="cobble_cool_de"):
     """Grounded cobble threshold ramp from a garage sill down to apron level outside (face S)."""
-    y_out = _exact_ground_max(scene.fsb, 0.5 * (x0 + x1), z_out) + 0.050
+    y_out = _exact_ground_max(scene.fsb, 0.5 * (x0 + x1), z_out) + 0.022
     if y_sill - y_out <= 0.012:
         return
     # Top sloped quad (z increases toward outside/south)
@@ -1157,9 +1323,11 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
     y1 = y0 + height
     u0, u1 = u_c - 0.5 * width, u_c + 0.5 * width
     rec = 0.12
-    # Concrete surround
+    y_embed = float(getattr(bld, "ground_y_min", y0 - 0.6)) - 0.35
+    y_jamb_bot = min(y0 - 0.05, y_embed)
+    # Concrete surround (grounded deeply below local terrain)
     for su0, su1 in ((u0 - 0.14, u0), (u1, u1 + 0.14)):
-        _emit_face_box(scene, fr, su0, su1, y0 - 0.05, y1 + 0.14, -0.02, 0.08, "concrete_conc")
+        _emit_face_box(scene, fr, su0, su1, y_jamb_bot, y1 + 0.14, -0.02, 0.08, "concrete_conc")
     _emit_face_box(scene, fr, u0 - 0.16, u1 + 0.16, y1, y1 + 0.16, -0.02, 0.09, "concrete_conc")
     # Proud ribbed steel garage door panel (1.4 cm in front of wall plane, never blank stucco)
     _emit_face_box(scene, fr, u0 + 0.02, u1 - 0.02, y0, y1 - 0.02, 0.004, 0.018, "GarageDoorSteelDE")
@@ -1167,6 +1335,9 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
     for k in range(1, 4):
         yr = y0 + height * k / 4.0
         _emit_face_box(scene, fr, u0 + 0.04, u1 - 0.04, yr - 0.03, yr + 0.03, 0.018, 0.042, "GalvSteelDE")
+    # Vertical door stiles weld all horizontal ribs to panel + grounded concrete surround
+    for st_u0, st_u1 in ((u0 + 0.035, u0 + 0.10), (u1 - 0.10, u1 - 0.035)):
+        _emit_face_box(scene, fr, st_u0, st_u1, y_jamb_bot, y1 - 0.02, 0.012, 0.044, "GalvSteelDE")
     MZ24_TELEMETRY["bldg_custom_details"].append({"building": bld.name, "detail": "garage_door", "face": face, "u": round(u_c, 2)})
 
 
@@ -1504,29 +1675,6 @@ def add_compact_hedge(scene, pts_xz, height=1.15, width=0.80, seed=42, spacing=0
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.54
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.18
-        yt = gy + height * 0.74
-        la = scene.to_local(wx + nx * hl, yb, wz + nz * hl)
-        lb = scene.to_local(wx - nx * hl, yb, wz - nz * hl)
-        lc = scene.to_local(wx - nx * hl * 0.76, yt, wz - nz * hl * 0.76)
-        ld = scene.to_local(wx + nx * hl * 0.76, yt, wz + nz * hl * 0.76)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-
     # Rooted full-height botanical cards: bottom buried below local footprint min ground
     # (slope-safe -> zero floating components while keeping a dense continuous hedge)
     card_sz = 0.66
@@ -1707,7 +1855,7 @@ def add_mz24_lawn_water_seals(scene, blds, mat_name="lawn_german_de"):
         ys = [[0.0] * (nz + 1) for _ in range(nx + 1)]
         for i in range(nx + 1):
             for j in range(nz + 1):
-                ys[i][j] = _exact_ground_max(scene.fsb, pts[i][j][0], pts[i][j][1]) + 0.036
+                ys[i][j] = _exact_ground_max(scene.fsb, pts[i][j][0], pts[i][j][1]) + 0.022
         for i in range(nx):
             for j in range(nz):
                 p00 = (pts[i][j][0], ys[i][j], pts[i][j][1])
@@ -1827,19 +1975,28 @@ def build_scene():
     # K24: West vertical lane kerb -> SW corner fillet -> south edge of horizontal lane (x=985..991)
     k24_pts = [(west_edge[z] - edge_off, float(z)) for z in range(-532, -558, -1)] + [
         (994.50 - edge_off, -557.0),
-        (994.20 - edge_off, -557.9),
-        (993.70 - edge_off - 0.04, -558.45),
-        (993.30 - edge_off, -558.95),
-        (992.6, -559.30),
-        (991.6, -559.55),
-        (990.0, -559.66),
-        (988.0, -559.76),
-        (985.0, -559.86),
+        (994.34, -557.25),
+        (994.20, -557.50),
+        (994.03, -557.75),
+        (993.84, -558.00),
+        (993.62, -558.25),
+        (993.38, -558.50),
+        (993.11, -558.73),
+        (992.80, -558.95),
+        (992.44, -559.14),
+        (992.05, -559.30),
+        (991.60, -559.44),
+        (991.10, -559.55),
+        (990.50, -559.63),
+        (989.50, -559.70),
+        (988.30, -559.75),
+        (985.00, -559.84),
     ]
     add_smooth_curb_and_footpath(
         scene, k24_pts, side=-1, foot_w=1.5, curb_w=0.18,
         paver="paver_warm_grey_de", style="granite_de",
-        clear=0.030, cap=0.035, max_seg=1.0, name="K24_west_sw_corner",
+        clear=0.030, cap=0.035, max_seg=1.0, name="K24_west_sw_corner", sigma=1.7,
+        alt_span=(49, 59),
     )
 
     # K35: East vertical lane kerb -> SE corner fillet -> south edge of horizontal lane (x=1002..1040)
@@ -1873,20 +2030,23 @@ def build_scene():
         ("walkA3_front", (1010.75, 1012.25, -508.10, -503.95)),
         ("walkA4_front", (1028.25, 1029.75, -508.10, -503.95)),
     ]:
-        add_flush_cobble_apron(scene, w_rect, mat="paver_warm_grey_de", grid_step=0.75, name=w_name, register_parking=False)
+        add_flush_cobble_apron(scene, w_rect, mat=("block_warm_de" if w_name in ("walkA2_front","walkA3_front") else "paver_warm_grey_de"), grid_step=0.75, name=w_name, register_parking=False)
 
     # C-row front pavers connecting C1/C2 steps directly to the carriageway footpath
-    add_flush_cobble_apron(scene, (1063.5, 1086.5, -477.10, -475.90), mat="paver_warm_grey_de", grid_step=0.75, name="DriveC_threshold_pavers", register_parking=False)
+    # Raised FSB sidewalk band occupies x=1073.65..1085.25 (z -477.1..-475.9): stay strictly outside it
+    add_flush_cobble_apron(scene, (1063.5, 1073.3, -477.10, -475.90), mat="block_warm_de", grid_step=0.35, name="DriveC_threshold_pavers", register_parking=False)
+    add_flush_cobble_apron(scene, (1085.6, 1086.5, -477.10, -475.90), mat="block_warm_de", grid_step=0.35, name="DriveC_threshold_pavers_e", register_parking=False)
 
     # Connected cobble driveways linking Parcel A/B/D compounds to the live carriageway
-    add_flush_quad_apron(scene, (1036.5, -497.5), (1062.45, -497.5), (1059.75, -494.0), (1036.5, -494.0),
+    # Corridor east limit = 0.25 m west of raised FSB sidewalk (clean up to x=1060.1@z-497.5 .. 1057.35@z-494.0)
+    add_flush_quad_apron(scene, (1036.5, -497.5), (1059.8, -497.5), (1057.05, -494.0), (1036.5, -494.0),
                          mat="cobble_cool_de", nu=12, nv=5, name="DriveA_east_connector")
     add_flush_cobble_apron(scene, (1023.5, 1026.5, -508.10, -503.95), mat="cobble_cool_de", grid_step=0.75, name="A4_garage_driveway", register_parking=False)
     # B3 south garage: cobble apron from the garage door (x 1096.15..1098.75, z -527..-521.8)
     # then a clear cobble strip along x 1098.75..1101.35 (east of legacy courtyard pavers,
     # max legacy x=1098.54) descending to the carriageway at z ~ -482 (all corners off asphalt)
     add_flush_cobble_apron(scene, (1096.15, 1098.75, -527.00, -521.80), mat="cobble_cool_de", grid_step=0.65, name="B3_garage_apron", register_parking=False)
-    add_flush_quad_apron(scene, (1098.75, -521.80), (1101.35, -521.80), (1101.35, -480.18), (1098.75, -482.47),
+    add_flush_quad_apron(scene, (1098.75, -521.80), (1101.35, -521.80), (1101.35, -485.25), (1098.75, -487.0),
                          mat="cobble_cool_de", nu=4, nv=12, name="B3_garage_driveway")
 
     # DriveB: parallel cobble parking bay in front of B1 + connected B2/B3 garden walkways
@@ -1900,10 +2060,10 @@ def build_scene():
         ("walkB2_front", (1085.40, 1088.02, -552.20, -550.80)),
         ("walkB3_front", (1085.40, 1088.02, -539.75, -538.25)),
     ]:
-        add_flush_cobble_apron(scene, w_rect, mat="paver_warm_grey_de", grid_step=0.75, name=w_name, register_parking=False)
+        add_flush_cobble_apron(scene, w_rect, mat=("block_warm_de" if w_name == "walkB_spine" else "paver_warm_grey_de"), grid_step=0.75, name=w_name, register_parking=False)
 
     # DriveB street link from bay west edge x=1084.0 to Am Erlenbach carriageway edge x~1048
-    add_flush_quad_apron(scene, (1048.92, -566.50), (1084.0, -566.50), (1084.0, -562.00), (1047.62, -562.00),
+    add_flush_quad_apron(scene, (1051.05, -566.50), (1084.0, -566.50), (1084.0, -562.00), (1049.85, -562.00),
                          mat="cobble_cool_de", nu=14, nv=5, name="DriveB_street_connector")
 
     # DriveD: cobble driveway west of D1 touching the recessed door steps
@@ -1915,9 +2075,9 @@ def build_scene():
 
     # DriveD street connector following exact curved carriageway edge (0.22 m clear of mat0) to bay x=1053.0
     driveD_road_pts = [
-        (1046.70, -434.60), (1047.45, -434.00), (1048.65, -433.00), (1049.90, -432.00),
-        (1051.15, -431.00), (1052.35, -430.00), (1051.75, -429.00), (1050.95, -428.00),
-        (1050.15, -427.00), (1049.35, -426.00),
+        (1046.75, -434.60), (1047.50, -434.00), (1048.70, -433.00), (1049.95, -432.00),
+        (1051.20, -431.00), (1052.40, -430.00), (1051.80, -429.00), (1051.00, -428.00),
+        (1050.20, -427.00), (1049.40, -426.00),
     ]
     driveD_bay_pts = [(1053.0, z) for _, z in driveD_road_pts]
     add_flush_strip_poly(scene, driveD_road_pts, driveD_bay_pts, mat="cobble_cool_de", n_lat=4, name="DriveD_street_connector")

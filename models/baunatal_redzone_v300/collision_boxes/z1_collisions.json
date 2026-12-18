@@ -1,7 +1,7 @@
 {
   "zone": "Z1",
   "zone_id": "bz_west_ring_parkstadion",
-  "count": 331,
+  "count": 333,
   "boxes": [
     {
       "id": "parkstadion_west_grandstand",
@@ -5057,16 +5057,16 @@
       "kind": "roundabout_island",
       "cx": -359.11,
       "cz": -707.47,
-      "length": 17.6,
-      "width": 17.6,
+      "length": 15.0,
+      "width": 15.0,
       "yawDeg": 0.0,
       "baseY": 229.26,
       "height": 4.9,
       "aabb": [
-        -367.91,
-        -350.31,
-        -716.27,
-        -698.67
+        -366.61,
+        -351.61,
+        -714.97,
+        -699.97
       ]
     },
     {
@@ -5074,16 +5074,16 @@
       "kind": "roundabout_island",
       "cx": -115.83,
       "cz": -676.78,
-      "length": 20.24,
-      "width": 20.24,
+      "length": 15.0,
+      "width": 15.0,
       "yawDeg": 0.0,
       "baseY": 225.21,
       "height": 2.5,
       "aabb": [
-        -125.95,
-        -105.71,
-        -686.9,
-        -666.66
+        -123.33,
+        -108.33,
+        -684.28,
+        -669.28
       ]
     },
     {
@@ -5628,6 +5628,40 @@
         -277.33,
         -188.07,
         -183.93
+      ]
+    },
+    {
+      "id": "eks_kunstrasen_pitch",
+      "kind": "sports_pitch",
+      "cx": -104.0,
+      "cz": -242.0,
+      "length": 17.0,
+      "width": 34.0,
+      "yawDeg": 0.0,
+      "baseY": 221.3,
+      "height": 3.35,
+      "aabb": [
+        -112.5,
+        -95.5,
+        -259.0,
+        -225.0
+      ]
+    },
+    {
+      "id": "sgt_red_clay_tennis_courts",
+      "kind": "sports_court",
+      "cx": 12.75,
+      "cz": -596.0,
+      "length": 81.56,
+      "width": 36.06,
+      "yawDeg": 0.0,
+      "baseY": 217.8,
+      "height": 3.42,
+      "aabb": [
+        -28.03,
+        53.53,
+        -614.03,
+        -577.97
       ]
     }
   ]

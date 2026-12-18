@@ -9,21 +9,21 @@
  "anchor_y": 210.76,
  "radius": 620.0,
  "glb": "landmarks/bz_baunatal_glass_interiors.glb",
- "glb_size_mib": 1.9308,
- "vertices": 43944,
- "triangles": 21812,
+ "glb_size_mib": 2.1113,
+ "vertices": 49352,
+ "triangles": 24516,
  "bbox_world": {
   "x": [
    364.78,
-   935.83
+   935.85
   ],
   "y": [
-   206.56,
-   221.13
+   203.7,
+   221.14
   ],
   "z": [
    -716.5,
-   -288.46
+   -288.36
   ]
  },
  "materials": [

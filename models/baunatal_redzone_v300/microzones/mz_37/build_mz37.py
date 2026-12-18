@@ -109,7 +109,7 @@ def build_scene():
         ("A5_B06_Court", (965.0, 979.0, 86.0, 89.2)),
     ]
     for aname, arect in aprons:
-        H.add_flush_paver_apron(scene, arect, mat="paver_warm_grey_de", grid_step=1.8, name=aname)
+        H.add_flush_paver_apron(scene, arect, mat="paving_gray_court_de", grid_step=1.8, name=aname)
 
     # ------------------------------------------------------------------
     # C) Grounded sandstone retaining walls with granite coping
@@ -334,8 +334,8 @@ def build_scene():
     # ------------------------------------------------------------------
     # Grounded German streetlamps on road verges (min sep >= 11 m)
     for lx, lz in [
-        (983.8, 8.2), (987.8, 20.2), (996.6, 54.5), (1001.2, 67.2),
-        (1004.2, 81.2), (1030.4, 78.2), (1036.2, 96.2), (1087.2, 102.2),
+        (983.8, 8.2), (987.8, 20.2), (990.0, 63.0), (998.0, 78.0),
+        (991.0, 92.0), (1030.4, 78.2), (1036.2, 96.2), (1087.2, 102.2),
     ]:
         if not scene.register_lamp(lx, lz, min_dedup_m=11.0):
             raise RuntimeError(f"Lamp dedup hit at ({lx}, {lz})")
@@ -354,19 +354,28 @@ def build_scene():
         )
 
     # Road-verge StVO signs ONLY (never in courtyards/lawns/parking lots!)
-    scene.add_stvo_sign((983.2, 30.5), yaw=180.0, code="Z205", height=2.30)
-    scene.add_stvo_sign((981.2, -1.0), yaw=180.0, code="Z274-30", height=2.20)
-    scene.add_stvo_sign((1025.2, 67.0), yaw=0.0, code="Z350", height=2.25)
-    scene.add_stvo_sign((1051.2, 134.5), yaw=180.0, code="Z205", height=2.30)
+    scene.add_stvo_sign((983.0, 35.0), yaw=180.0, code="Z205", height=2.30)
+    scene.add_stvo_sign((982.2, -1.0), yaw=180.0, code="Z274-30", height=2.20)
+    scene.add_stvo_sign((1025.7, 67.5), yaw=0.0, code="Z350", height=2.25)
+    scene.add_stvo_sign((1055.0, 136.0), yaw=180.0, code="Z205", height=2.30)
 
     # Authentic German furniture_de props on connected courts/sidewalk verges
-    fde.add_german_park_bench(scene, pos_xz=(1058.0, 85.2), yaw=0.0, length=1.80, add_collider=False, name="mz37_bench_01")
-    fde.add_hex_concrete_planter(scene, pos_xz=(1045.5, 85.0), yaw=0.0, radius=0.72, height=0.58, with_shrub=True, seed=41, add_collider=False, name="mz37_planter_01")
-    fde.add_hex_concrete_planter(scene, pos_xz=(1050.0, 85.0), yaw=15.0, radius=0.72, height=0.58, with_shrub=True, seed=42, add_collider=False, name="mz37_planter_02")
-    fde.add_deutsche_post_box(scene, pos_xz=(1038.8, 103.5), yaw=270.0, mount="pedestal", add_collider=False, name="mz37_postbox_01")
-    # mz37_meter_01 removed (HUNT09-02 residential street meter cleanup)
-    fde.add_stvo_bollard(scene, pos_xz=(1039.5, 80.5), yaw=0.0, style="urban", height=0.92, add_collider=False, name="mz37_bollard_01")
-    fde.add_stvo_bollard(scene, pos_xz=(1038.2, 104.5), yaw=0.0, style="urban", height=0.92, add_collider=False, name="mz37_bollard_02")
+    # All positions verified clear of road mats {0,10,1,13} and explicitly grounded
+    # to the minimum FSB surface across their footprint (zero levitation).
+    def _prop_base(px, pz, fr=1.15, embed=0.09):
+        return footprint_min_ground_y(scene.fsb, px, pz, footprint_r=fr) - embed
+    fde.add_german_park_bench(scene, pos_xz=(1058.0, 85.2), yaw=0.0, base_y=_prop_base(1058.0, 85.2, 1.25, 0.10),
+                              length=1.80, add_collider=False, name="mz37_bench_01")
+    fde.add_hex_concrete_planter(scene, pos_xz=(1045.5, 85.0), yaw=0.0, base_y=_prop_base(1045.5, 85.0, 0.95, 0.06),
+                                 radius=0.72, height=0.58, with_shrub=True, seed=41, add_collider=False, name="mz37_planter_01")
+    fde.add_hex_concrete_planter(scene, pos_xz=(1050.0, 85.0), yaw=15.0, base_y=_prop_base(1050.0, 85.0, 0.95, 0.06),
+                                 radius=0.72, height=0.58, with_shrub=True, seed=42, add_collider=False, name="mz37_planter_02")
+    fde.add_deutsche_post_box(scene, pos_xz=(1018.0, 124.0), yaw=270.0, base_y=_prop_base(1018.0, 124.0, 0.45, 0.06),
+                              mount="pedestal", add_collider=False, name="mz37_postbox_01")
+    fde.add_stvo_bollard(scene, pos_xz=(1039.5, 80.5), yaw=0.0, base_y=_prop_base(1039.5, 80.5, 0.30, 0.05),
+                         style="urban", height=0.92, add_collider=False, name="mz37_bollard_01")
+    fde.add_stvo_bollard(scene, pos_xz=(1018.0, 125.0), yaw=0.0, base_y=_prop_base(1018.0, 125.0, 0.30, 0.05),
+                         style="urban", height=0.92, add_collider=False, name="mz37_bollard_02")
 
     # ------------------------------------------------------------------
     # G) Native Tree Instances (mz37_tree_* prefix, 0 baked 3D trees)

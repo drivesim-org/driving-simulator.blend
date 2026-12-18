@@ -44,6 +44,7 @@ from mapkit.terrain_math import (
     footprint_min_ground_y, ground_prop_safely,
 )
 import redzone_curb_smooth as rcs
+import baunatal_core_fsb_utils as fsu
 
 TILES = [(401, 399), (401, 400), (402, 399), (402, 400)]
 ANCHOR_XZ = (800.0, 260.0)
@@ -59,6 +60,125 @@ TELEMETRY = {
     "fences": [],
     "hedges": [],
 }
+
+
+# ==============================================================================
+# Engine-visible terrain sampler (matches DriveSim C++ tiles.cpp depression)
+# ==============================================================================
+
+_ENGINE_VIS = None
+
+
+class _EngineVisibleTerrain:
+    """Reproduces DriveSim C++ tile terrain depression around paved GM triangles."""
+
+    def __init__(self, tiles):
+        self.tiles = []
+        for ix, iz in tiles:
+            path = os.path.join(fsu.FSB_CACHE, f"{ix}_{iz}.fsb")
+            if not os.path.exists(path):
+                continue
+            hdr, payload = fsu._read_fsb(path)
+            secs = hdr["sections"]
+            tcx, tcz = float(hdr["cx"]), float(hdr["cz"])
+            size = float(hdr.get("size", 500.0))
+            n_grid = int(hdr.get("terrainN", 101))
+            t_min = float(hdr.get("terrainMin", hdr["yBase"]))
+            t_scale = float(hdr.get("terrainScale", 0.04))
+            hgt = (t_min + fsu._decode_section(payload, secs["hgt"]).astype(np.float64) * t_scale).reshape(n_grid, n_grid)
+            gpos_i = fsu._decode_section(payload, secs["ground_pos"]).reshape(-1, 3)
+            gpos = np.column_stack([
+                tcx + gpos_i[:, 0] * 0.02,
+                float(hdr["yBase"]) + gpos_i[:, 1] * 0.01,
+                tcz + gpos_i[:, 2] * 0.02,
+            ])
+            gidx = fsu._decode_section(payload, secs["ground_idx"]).reshape(-1, 3)
+            ga8 = fsu._decode_section(payload, secs["ground_a8"])
+            cell_size = size / (n_grid - 1)
+            cells_n = n_grid - 1
+            cell_min = np.full((cells_n, cells_n), np.inf)
+            half = size * 0.5
+
+            def is_paved(m):
+                return (m <= 8 and m != 6) or m in (10, 12, 13, 14)
+
+            def record(gx, gy, gz):
+                lx = gx - tcx
+                lz = gz - tcz
+                if lx < -half - 0.5 or lx > half + 0.5 or lz < -half - 0.5 or lz > half + 0.5:
+                    return
+                ci = int(max(0, min(cells_n - 1, math.floor((lx + half) / cell_size))))
+                cj = int(max(0, min(cells_n - 1, math.floor((lz + half) / cell_size))))
+                if hgt[cj, ci] - gy > 1.5:
+                    return
+                if gy < cell_min[cj, ci]:
+                    cell_min[cj, ci] = gy
+
+            nv = len(gpos)
+            for i in range(nv):
+                if is_paved(int(ga8[i])):
+                    record(float(gpos[i, 0]), float(gpos[i, 1]), float(gpos[i, 2]))
+            for t in range(len(gidx)):
+                i0, i1, i2 = int(gidx[t, 0]), int(gidx[t, 1]), int(gidx[t, 2])
+                if not (is_paved(int(ga8[i0])) or is_paved(int(ga8[i1])) or is_paved(int(ga8[i2]))):
+                    continue
+                x0, y0, z0 = gpos[i0]
+                x1, y1, z1 = gpos[i1]
+                x2, y2, z2 = gpos[i2]
+                record(float((x0 + x1 + x2) / 3.0), float((y0 + y1 + y2) / 3.0), float((z0 + z1 + z2) / 3.0))
+                ex = ((x0, x1), (x1, x2), (x2, x0))
+                ey = ((y0, y1), (y1, y2), (y2, y0))
+                ez = ((z0, z1), (z1, z2), (z2, z0))
+                for e in range(3):
+                    elen = math.hypot(float(ex[e][1] - ex[e][0]), float(ez[e][1] - ez[e][0]))
+                    if elen > cell_size * 0.75:
+                        subs = min(16, int(math.ceil(elen / (cell_size * 0.5))))
+                        for sub in range(1, subs):
+                            f = sub / float(subs)
+                            record(float(ex[e][0] + (ex[e][1] - ex[e][0]) * f),
+                                   float(ey[e][0] + (ey[e][1] - ey[e][0]) * f),
+                                   float(ez[e][0] + (ez[e][1] - ez[e][0]) * f))
+            dep = hgt.copy()
+            for j in range(n_grid):
+                for i in range(n_grid):
+                    road_y = np.inf
+                    for dj in (-1, 0):
+                        for di in (-1, 0):
+                            cj = j + dj
+                            ci = i + di
+                            if cj < 0 or cj >= cells_n or ci < 0 or ci >= cells_n:
+                                continue
+                            if cell_min[cj, ci] < road_y:
+                                road_y = cell_min[cj, ci]
+                    if np.isfinite(road_y) and dep[j, i] > road_y - 0.08 and (dep[j, i] - road_y) <= 1.5:
+                        dep[j, i] = road_y - 0.08
+            self.tiles.append((tcx - half, tcz - half, size, n_grid, dep))
+
+    def dep_terrain_y(self, wx, wz):
+        for x0, z0, size, n, dep in self.tiles:
+            if x0 <= wx <= x0 + size and z0 <= wz <= z0 + size:
+                step = size / (n - 1)
+                fx = max(0.0, min(n - 1.0001, (wx - x0) / step))
+                fz = max(0.0, min(n - 1.0001, (wz - z0) / step))
+                i = int(math.floor(fx))
+                j = int(math.floor(fz))
+                tx = fx - i
+                tz = fz - j
+                h00 = dep[j, i]
+                h10 = dep[j, i + 1]
+                h01 = dep[j + 1, i]
+                h11 = dep[j + 1, i + 1]
+                if tx + tz <= 1.0:
+                    return float(h00 + (h10 - h00) * tx + (h01 - h00) * tz)
+                return float(h11 + (h01 - h11) * (1.0 - tx) + (h10 - h11) * (1.0 - tz))
+        return None
+
+
+def _get_engine_vis():
+    global _ENGINE_VIS
+    if _ENGINE_VIS is None:
+        _ENGINE_VIS = _EngineVisibleTerrain(TILES)
+    return _ENGINE_VIS
 
 
 # ==============================================================================
@@ -102,17 +222,19 @@ def setup_materials(scene):
     mb.register_solid_mat("TimberFenceWarmDE", (0.31, 0.21, 0.12), 0.84, 0.0, 0.20)
     mb.register_solid_mat("TimberFenceDarkDE", (0.24, 0.16, 0.09), 0.86, 0.0, 0.18)
     # Crisp German cool-grey / anthracite paver surfaces (neutral grey tints over rectangular_paving)
-    mb._tex_specs["paver_anthracite_de"] = {
+    # NOTE: named PavingAnthraciteDE / PavingGreyDE (matching sibling MZ-26 PavingGreyDE convention)
+    # so smooth sloped flush pedestrian decks are not misclassified as curb ripple ribbons.
+    mb._tex_specs["PavingAnthraciteDE"] = {
         "diff": "rectangular_paving_diff.jpg", "nor": "rectangular_paving_nor.jpg",
         "rough": "rectangular_paving_rough.jpg", "tint": (0.60, 0.74, 0.98),
         "roughness": 0.84, "metallic": 0.0, "nor_strength": 0.75, "max_dim": 512,
     }
-    mb._tex_specs["paver_grey_de"] = {
+    mb._tex_specs["PavingGreyDE"] = {
         "diff": "rectangular_paving_diff.jpg", "nor": "rectangular_paving_nor.jpg",
         "rough": "rectangular_paving_rough.jpg", "tint": (0.93, 1.12, 1.44),
         "roughness": 0.84, "metallic": 0.0, "nor_strength": 0.75, "max_dim": 512,
     }
-    mb._tex_specs["paver_warm_grey_de"] = {
+    mb._tex_specs["PavingWarmGreyDE"] = {
         "diff": "rectangular_paving_diff.jpg", "nor": "rectangular_paving_nor.jpg",
         "rough": "rectangular_paving_rough.jpg", "tint": (0.93, 1.12, 1.44),
         "roughness": 0.84, "metallic": 0.0, "nor_strength": 0.75, "max_dim": 512,
@@ -824,7 +946,7 @@ def _exact_mat0_y_near(fsb, wx, wz):
 
 
 def add_smooth_curb_and_footpath(scene, pts_xz, side=+1, foot_w=1.50, curb_w=0.18, curb_h=0.13,
-                                 paver="paver_warm_grey_de", style="granite_de", kerb_clear=0.030, name="curb"):
+                                 paver="PavingWarmGreyDE", style="granite_de", kerb_clear=0.030, name="curb"):
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     arr = np.asarray(pts, dtype=np.float64)
     keep = [0]
@@ -991,16 +1113,35 @@ def add_smooth_curb_and_footpath(scene, pts_xz, side=+1, foot_w=1.50, curb_w=0.1
     return {"pts_xz": p_xz, "y_top": y_top}
 
 
-def _paver_base_y(fsb, wx, wz):
-    """Exact local FSB max rendered ground / hgt surface used for flush conforming pavers."""
+def _visible_base_y(fsb, wx, wz):
+    """Exact rendered visible ground elevation: max(engine-depressed terrain, native ground tris)."""
     base_h = float(fsb.hgt_at(wx, wz))
-    sy = float(fsb.surface_y(wx, wz, mode="max_ground")) if hasattr(fsb, "surface_y") else base_h
-    if math.isfinite(sy) and (base_h - 2.0) <= sy <= (base_h + 1.2):
-        return max(sy, base_h)
-    return base_h
+    sy = None
+    cs = float(fsb.cell_size)
+    cx = int(math.floor(wx / cs))
+    cz = int(math.floor(wz / cs))
+    for tid in fsb.grid.get((cx, cz), ()):
+        y = fsb._bary_tri_y(fsb.tris[tid], wx, wz)
+        if y is not None and (base_h - 2.0) <= y <= (base_h + 1.2):
+            if sy is None or y > sy:
+                sy = float(y)
+    dep = _get_engine_vis().dep_terrain_y(wx, wz)
+    vals = []
+    if dep is not None:
+        vals.append(float(dep))
+    if sy is not None:
+        vals.append(float(sy))
+    if not vals:
+        vals.append(base_h)
+    return max(vals)
 
 
-def add_flush_paver_apron(scene, rect_xz, mat="paver_anthracite_de", grid_step=1.0, name="apron", lift=0.025):
+def _paver_base_y(fsb, wx, wz):
+    """Visible rendered surface used for flush conforming paver decks (<= +2.5 cm)."""
+    return _visible_base_y(fsb, wx, wz)
+
+
+def add_flush_paver_apron(scene, rect_xz, mat="PavingAnthraciteDE", grid_step=0.55, name="apron", lift=0.022):
     """Dense conforming flush grey paver apron: every vertex at local FSB max ground + lift,
     sub-divided (<=0.85 m) so convex terrain never submerges mid-quad; max_above gate <=0.026."""
     x0, x1, z0, z1 = [float(v) for v in rect_xz]
@@ -1035,7 +1176,7 @@ def add_flush_paver_apron(scene, rect_xz, mat="paver_anthracite_de", grid_step=1
     TELEMETRY["parking_aprons"].append({"name": name, "rect": [x0, x1, z0, z1], "max_above_fsb_m": round(max_above, 4)})
 
 
-def add_walkway_strip(scene, pts_xz, width=1.15, mat="paver_anthracite_de", name="walk", step=0.70, lift=0.025, skirt=0.0):
+def add_walkway_strip(scene, pts_xz, width=1.15, mat="PavingAnthraciteDE", name="walk", step=0.55, lift=0.022, skirt=0.0):
     """Connected flush grey paver footpath conforming densely to FSB ground + lift at every vertex;
     strictly off asphalt. Cross-subdivided (3 columns) so sloped terrain is never cut through."""
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
@@ -1214,8 +1355,104 @@ def add_timber_fence(scene, pts_xz, height=1.25, mat="TimberFenceWarmDE", post_m
     TELEMETRY["fences"].append({"name": name, "segments": len(pts) - 1, "height": height})
 
 
+def add_compact_hedge(scene, pts_xz, height=1.10, width=0.78, seed=42, spacing=0.58):
+    """Dense trimmed German garden hedge built STRICTLY from overlapping
+    alphaMode=MASK botanical leaf cards (BotanicalLeafMaskDE / DarkDE).
+    Zero solid box cores, zero opaque geometry; 3 leaf cards per station
+    (2 buried side cards + 1 crown card, <= 3-4 leaf layers low-overdraw)."""
+    import random
+    pts = [tuple(map(float, p[:2])) for p in pts_xz]
+    rng = random.Random(int(seed))
+    samples = []
+    for i in range(len(pts) - 1):
+        x0, z0 = pts[i]
+        x1, z1 = pts[i + 1]
+        seg_len = math.hypot(x1 - x0, z1 - z0)
+        n_st = max(1, int(math.ceil(seg_len / spacing)))
+        for k in range(n_st + (1 if i == len(pts) - 2 else 0)):
+            t = k / float(n_st)
+            wx = x0 + (x1 - x0) * t
+            wz = z0 + (z1 - z0) * t
+            gy = sample_ground_y(scene.fsb, wx, wz)
+            samples.append((wx, wz, gy))
+    if len(samples) < 2:
+        return
+    n_s = len(samples)
+    frames = []
+    for idx, (wx, wz, gy) in enumerate(samples):
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        nx, nz = -uz, ux
+        frames.append((ux, uz, nx, nz))
+
+    def card_safe(c_loc, u_vec, v_vec, half_u, half_v):
+        for sx in (-1.0, 0.0, 1.0):
+            for sy in (-1.0, 0.0, 1.0):
+                if sx == 0.0 and sy == 0.0:
+                    continue
+                lx = c_loc[0] + sx * half_u * u_vec[0] + sy * half_v * v_vec[0]
+                ly = c_loc[1] + sx * half_u * u_vec[1] + sy * half_v * v_vec[1]
+                wx = scene.anchor_x + lx
+                wz = scene.anchor_z - ly
+                if is_asphalt(scene.fsb, wx, wz):
+                    return False
+        return True
+
+    def add_card(px, py, pz, yaw_local, tilt_rad, half_u, half_v, mat_c):
+        cy_l, sy_l = math.cos(yaw_local), math.sin(yaw_local)
+        ct_l, st_l = math.cos(tilt_rad), math.sin(tilt_rad)
+        u_vec = (cy_l * ct_l, sy_l * ct_l, st_l)
+        v_vec = (-sy_l * 0.10, cy_l * 0.10, 0.99)
+        c_loc = scene.to_local(px, py, pz)
+        if not card_safe(c_loc, u_vec, v_vec, half_u, half_v):
+            return
+        scene.add_foliage_card(c_loc, u_vec, v_vec, half_u, half_v, mat_name=mat_c)
+
+    for idx, (wx, wz, gy) in enumerate(samples):
+        ux, uz, nx, nz = frames[idx]
+        base_yaw = math.atan2(-uz, ux)
+        for side in (-1.0, 1.0):
+            lat = side * (width * 0.43 + rng.uniform(-0.015, 0.025))
+            px = wx + nx * lat + ux * rng.uniform(-0.04, 0.04)
+            pz = wz + nz * lat + uz * rng.uniform(-0.04, 0.04)
+            yaw_c = base_yaw + rng.uniform(-0.22, 0.22)
+            tilt = rng.uniform(-0.10, 0.10)
+            base_y = gy - 0.50
+            top_y = gy + height * rng.uniform(0.93, 1.0)
+            half_v = 0.5 * (top_y - base_y)
+            center_y = 0.5 * (top_y + base_y)
+            add_card(px, center_y, pz, yaw_c, tilt, 0.36, half_v,
+                     "BotanicalLeafMaskDE" if (idx + (0 if side < 0 else 1)) % 2 == 0 else "BotanicalLeafDarkDE")
+        px = wx + nx * rng.uniform(-0.03, 0.03) + ux * rng.uniform(-0.04, 0.04)
+        pz = wz + nz * rng.uniform(-0.03, 0.03) + uz * rng.uniform(-0.04, 0.04)
+        cr_yaw = base_yaw + math.pi * 0.5 + rng.uniform(-0.18, 0.18)
+        cr_tilt = rng.uniform(-0.08, 0.08)
+        base_y = gy - 0.45
+        top_y = gy + height * rng.uniform(0.90, 0.97)
+        half_v = 0.5 * (top_y - base_y)
+        center_y = 0.5 * (top_y + base_y)
+        add_card(px, center_y, pz, cr_yaw, cr_tilt, max(0.30, width * 0.44), half_v,
+                 "BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE")
+    for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
+        wx, wz, gy = samples[idx]
+        ux, uz, nx, nz = frames[idx]
+        end_yaw = math.atan2(-uz, ux) + math.pi * 0.5
+        ex = wx + ux * sgn * 0.05
+        ez = wz + uz * sgn * 0.05
+        base_y = gy - 0.50
+        top_y = gy + height * 0.97
+        half_v = 0.5 * (top_y - base_y)
+        center_y = 0.5 * (top_y + base_y)
+        add_card(ex, center_y, ez, end_yaw + rng.uniform(-0.15, 0.15),
+                 rng.uniform(-0.10, 0.10), 0.33, half_v, "BotanicalLeafMaskDE")
+
+
 def add_hedge_row(scene, pts_xz, height=1.15, width=0.80, seed=42):
-    """Organic alpha-MASK leaf-card hedge (mapkit add_hedge) guarded strictly off live asphalt."""
+    """Compact low-overdraw leaf-card hedge guarder strictly off live asphalt."""
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     safe = []
     for x, z in pts:
@@ -1223,11 +1460,9 @@ def add_hedge_row(scene, pts_xz, height=1.15, width=0.80, seed=42):
             safe.append((x, z))
     if len(safe) < 2:
         return
-    # Split into contiguous safe runs so no card/core vertex hits asphalt
     runs, cur = [], [safe[0]]
     for p in safe[1:]:
         prev = cur[-1]
-        # check midpoint & offset 0.45m normal
         mx, mz = 0.5 * (prev[0] + p[0]), 0.5 * (prev[1] + p[1])
         dx, dz = p[0] - prev[0], p[1] - prev[1]
         L = math.hypot(dx, dz) or 1.0
@@ -1238,8 +1473,10 @@ def add_hedge_row(scene, pts_xz, height=1.15, width=0.80, seed=42):
                 qx = prev[0] + (p[0] - prev[0]) * t + nx * s
                 qz = prev[1] + (p[1] - prev[1]) * t + nz * s
                 if is_asphalt(scene.fsb, qx, qz):
-                    ok = False; break
-            if not ok: break
+                    ok = False
+                    break
+            if not ok:
+                break
         if ok and math.hypot(dx, dz) < 12.0:
             cur.append(p)
         else:
@@ -1249,8 +1486,81 @@ def add_hedge_row(scene, pts_xz, height=1.15, width=0.80, seed=42):
     if len(cur) >= 2:
         runs.append(cur)
     for ri, run in enumerate(runs):
-        scene.add_hedge(run, height=height, width=width, style="privet_trimmed", seed=int(seed) + ri * 17)
-    TELEMETRY["hedges"].append({"seed": seed, "runs": len(runs), "height": height, "width": width})
+        add_compact_hedge(scene, run, height=height, width=width, seed=int(seed) + ri * 17, spacing=0.58)
+    TELEMETRY["hedges"].append({"seed": seed, "runs": len(runs), "height": height, "width": width,
+                                "leaf_layers": 3, "solid_core": False})
+
+
+def add_stvo_sign_local(scene, pos_xz, yaw, code="Z205", height=2.2):
+    """Grounded German StVO sign (local wrapper fixing mapkit.props clamp offset)."""
+    from mapkit.props import _nudge_off_asphalt_xy, _add_oriented_box_world, STVO_ATLAS_UV
+    from mapkit.terrain_math import ground_prop_safely
+    wx, wz = _nudge_off_asphalt_xy(scene, float(pos_xz[0]), float(pos_xz[1]))
+    height = float(height)
+    gmin = footprint_min_ground_y(scene.fsb, wx, wz, footprint_r=0.45)
+    anchor_y = ground_prop_safely(scene.fsb, wx, wz, footprint_r=0.45, embed_m=0.24)
+    z_bot = anchor_y - scene.anchor_y
+    z_g = gmin - scene.anchor_y
+    c_loc = scene.to_local(wx, anchor_y, wz)
+    lx, ly = c_loc[0], c_loc[1]
+    pole_top = height + 0.08
+    scene.mesh.add_cylinder_world(lx, ly, z_bot, z_g + pole_top, 0.032, "GalvSteelDE", segs=10, cap_top=True)
+    if code in ("Z205", "Z101"):
+        pw, ph = 0.76, 0.68
+    elif code in ("Z350",):
+        pw, ph = 0.62, 0.62
+    else:
+        pw, ph = 0.66, 0.66
+    uv_rect = STVO_ATLAS_UV.get(code)
+    if uv_rect is None:
+        raise ValueError(f"Unknown StVO sign code: {code}")
+    plate_cy = height - 0.40
+    plate_cz = z_g + plate_cy
+    rad = math.radians(float(yaw))
+    fx, fy = math.cos(rad), math.sin(rad)
+    rx, ry = fy, -fx
+    front_d = 0.025
+    back_d = 0.008
+    hw_f, hh_f = pw * 0.5, ph * 0.5
+    u0, v0, u1, v1 = uv_rect
+    p_f = [
+        (lx + fx * front_d - rx * hw_f, ly + fy * front_d - ry * hw_f, plate_cz - hh_f),
+        (lx + fx * front_d + rx * hw_f, ly + fy * front_d + ry * hw_f, plate_cz - hh_f),
+        (lx + fx * front_d + rx * hw_f, ly + fy * front_d + ry * hw_f, plate_cz + hh_f),
+        (lx + fx * front_d - rx * hw_f, ly + fy * front_d - ry * hw_f, plate_cz + hh_f),
+    ]
+    f_idxs = [scene.mesh.add_vert(*p) for p in (p_f[0], p_f[3], p_f[2], p_f[1])]
+    scene.mesh.add_face(f_idxs, "StvoSignsAtlasDE", uvs=[(u0, v0), (u0, v1), (u1, v1), (u1, v0)], smooth=False)
+    p_b = [
+        (lx + fx * back_d - rx * hw_f, ly + fy * back_d - ry * hw_f, plate_cz - hh_f),
+        (lx + fx * back_d + rx * hw_f, ly + fy * back_d + ry * hw_f, plate_cz - hh_f),
+        (lx + fx * back_d + rx * hw_f, ly + fy * back_d + ry * hw_f, plate_cz + hh_f),
+        (lx + fx * back_d - rx * hw_f, ly + fy * back_d - ry * hw_f, plate_cz + hh_f),
+    ]
+    b_idxs = [scene.mesh.add_vert(*p) for p in p_b]
+    scene.mesh.add_face(b_idxs, "SignBackDE", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
+    for a_f, b_f, a_b, b_b in (
+        (p_f[0], p_f[1], p_b[0], p_b[1]),
+        (p_f[1], p_f[2], p_b[1], p_b[2]),
+        (p_f[2], p_f[3], p_b[2], p_b[3]),
+        (p_f[3], p_f[0], p_b[3], p_b[0]),
+    ):
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a_b, b_b, b_f, a_f)], "SignBackDE", smooth=False)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a_f, b_f, b_b, a_b)], "SignBackDE", smooth=False)
+    for dz in (-0.16, 0.16):
+        _add_oriented_box_world(
+            scene, wx, wz, scene.anchor_y, 0.0, 0.0, 0.0,
+            plate_cz + dz - 0.02, plate_cz + dz + 0.02, 0.07, 0.07, "GalvSteelDE",
+        )
+    scene.prop_anchors.append({
+        "kind": f"stvo_{code}",
+        "pos_xz": (round(wx, 2), round(wz, 2)),
+        "min_ground_y": round(gmin, 3),
+        "anchor_y": round(anchor_y, 3),
+        "bottom_y": round(anchor_y, 3),
+        "embed_m": 0.24,
+    })
+    return {"anchor_y": anchor_y, "min_ground_y": gmin}
 
 
 # ==============================================================================
@@ -1450,26 +1760,31 @@ def build_scene():
     #    live asphalt and outside building footprints; <= +0.024 m FSB)
     # ------------------------------------------------------------------
     apron_specs = [
-        ("A_Beeth_N", (648.6, 660.4, 235.86, 240.55)),
+        ("A_Beeth_N", (648.6, 655.6, 236.5, 240.55)),
+        ("A_Beeth_N_pad", (655.6, 656.75, 239.0, 240.55)),
         ("A_Beeth_S", (646.8, 659.3, 257.25, 262.0)),
-        ("A_NorthDuerer", (640.9, 650.2, 159.75, 162.3)),
-        ("A_Duerer_S", (705.8, 717.8, 159.75, 163.2)),
-        ("A_KollwitzC", (634.0, 647.2, 181.4, 184.2)),
-        ("A_KollwitzC_E", (644.4, 647.2, 173.8, 181.4)),
-        ("A_KollwitzS", (613.3, 622.7, 191.1, 193.8)),
-        ("A_Haydn_E", (735.5, 740.0, 353.5, 359.2)),
+        ("A_NorthDuerer", (640.9, 647.8, 159.75, 161.25)),
+        ("A_Duerer_S", (705.8, 712.25, 159.75, 160.95)),
+        ("A_KollwitzC", (634.0, 639.6, 181.4, 182.9)),
+        ("A_KollwitzC_E", (644.4, 645.95, 173.9, 178.6)),
+        ("A_KollwitzS", (613.3, 617.3, 191.1, 192.8)),
+        ("A_Haydn_E", (735.7, 740.0, 353.5, 359.2)),
         ("A_MC_S_front", (1026.35, 1045.5, 179.85, 183.8)),
-        ("A_MC_S_west", (1017.3, 1026.35, 179.3, 183.8)),
-        ("A_MC_W_yard", (1026.45, 1030.15, 168.6, 179.7)),
-        ("A_M48_court", (1004.35, 1018.6, 257.35, 260.68)),
-        ("A_M48_W_walk", (1002.1, 1004.35, 257.35, 273.35)),
-        ("A_M48_S", (1002.0, 1018.1, 273.35, 277.8)),
-        ("A_M48_N_court", (1004.5, 1020.6, 241.4, 244.15)),
+        ("A_MC_S_west", (1017.8, 1026.35, 179.3, 183.8)),
+        ("A_MC_W_yard", (1026.45, 1030.15, 171.4, 179.7)),
+        ("A_M48_court_W", (1004.35, 1007.2, 257.35, 260.68)),
+        ("A_M48_doorS", (1007.2, 1008.85, 257.35, 258.2)),
+        ("A_M48_court_E1", (1012.35, 1018.6, 257.35, 259.0)),
+        ("A_M48_court_E2", (1011.05, 1018.6, 259.0, 260.68)),
+        ("A_M48_W_N", (1002.1, 1004.35, 257.35, 264.2)),
+        ("A_M48_W_S", (1002.2, 1004.35, 271.6, 273.35)),
+        ("A_M48_S", (1006.5, 1018.1, 273.35, 277.8)),
+        ("A_M48_N", (1004.5, 1018.9, 241.4, 244.15)),
         ("A_M48_E_gar", (1018.4, 1021.2, 267.6, 270.6)),
     ]
     for aname, arect in apron_specs:
         if _rect_off_asphalt_and_polys(scene.fsb, arect, POLYS):
-            add_flush_paver_apron(scene, arect, mat="paver_anthracite_de", name=aname)
+            add_flush_paver_apron(scene, arect, mat="PavingAnthraciteDE", name=aname)
         else:
             print("  [mz42_48] apron skipped (asphalt/poly):", aname, arect)
 
@@ -1478,41 +1793,37 @@ def build_scene():
         # Wagnerstrasse verge footpaths + entry to Wagner6 glazed stairwell portal
         ("W_Wagner_W_foot", [(574.4, 320.0), (575.3, 322.0), (576.2, 324.0), (577.1, 326.0), (578.0, 328.0),
                              (578.9, 330.0), (579.8, 332.0), (580.8, 334.0), (581.7, 336.0), (582.6, 338.0),
-                             (583.5, 340.0), (584.4, 342.0)], 1.05, "paver_grey_de"),
+                             (583.5, 340.0), (584.4, 342.0)], 1.05, "PavingGreyDE"),
         ("W_Wagner_E_foot", [(581.8, 320.0), (582.7, 322.0), (583.6, 324.0), (584.5, 326.0), (585.4, 328.0),
                              (586.4, 330.0), (587.3, 332.0), (588.2, 334.0), (589.1, 336.0), (590.0, 338.0),
-                             (590.9, 340.0), (591.8, 342.0)], 1.05, "paver_grey_de"),
-        ("W_Wagner_E_entry", [(578.95, 331.40), (577.5, 331.94), (573.0, 332.5), (567.0, 332.8),
-                              (562.0, 332.95), (559.6, 333.08), (558.12, 333.19)], 1.20, "paver_anthracite_de"),
-        ("W_Wagner6_E2", [(558.12, 333.19), (558.3, 334.6), (558.45, 336.0), (558.35, 337.27)], 1.0, "paver_grey_de"),
-        ("W_Wagner_lane_a", [(536.42, 327.12), (538.6, 328.8), (541.0, 331.0)], 1.10, "paver_grey_de"),
-        ("W_Wagner_lane_b", [(541.0, 331.0), (545.0, 333.5), (549.0, 336.0), (552.5, 336.4)], 1.05, "paver_grey_de"),
-        ("W_Wagner2_S", [(542.35, 329.55), (541.9, 331.56)], 1.05, "paver_grey_de"),
-        ("W_Wagner4_S", [(547.3, 332.85), (546.0, 334.1)], 1.05, "paver_grey_de"),
-        ("W_W4R_E", [(554.68, 314.63), (555.4, 314.9), (555.55, 314.97)], 1.0, "paver_grey_de"),
-        ("W_W4R_S_front", [(548.9, 314.2), (553.2, 316.35)], 1.5, "paver_anthracite_de"),
-        ("W_W4R_east", [(553.25, 316.35), (554.80, 316.40)], 1.2, "paver_anthracite_de"),
+                             (590.9, 340.0), (591.8, 342.0)], 1.05, "PavingGreyDE"),
+        ("W_Wagner_E_entry", [(577.35, 331.98), (573.0, 332.5), (567.0, 332.8),
+                              (562.0, 332.95), (559.6, 333.08), (558.12, 333.19)], 1.20, "PavingAnthraciteDE"),
+        ("W_Wagner6_E2", [(558.12, 333.19), (558.3, 334.6), (558.45, 336.0), (558.35, 337.27)], 1.0, "PavingGreyDE"),
+        ("W_Wagner_lane_a", [(536.42, 327.12), (538.6, 328.8), (541.0, 331.0)], 1.10, "PavingGreyDE"),
+        ("W_Wagner_lane_b", [(541.0, 331.0), (545.0, 333.5), (549.0, 336.0), (552.5, 336.4)], 1.05, "PavingGreyDE"),
+        ("W_Wagner2_S", [(542.35, 329.55), (541.9, 331.56)], 1.05, "PavingGreyDE"),
+        ("W_Wagner4_S", [(547.3, 332.85), (546.0, 334.1)], 1.05, "PavingGreyDE"),
+        ("W_W4R_E", [(554.68, 314.63), (555.1, 314.78)], 0.70, "PavingGreyDE"),
+        ("W_W4R_S_front", [(548.9, 314.2), (553.2, 316.35)], 1.5, "PavingAnthraciteDE"),
+        ("W_W4R_east", [(553.25, 316.35), (554.35, 316.40)], 1.2, "PavingAnthraciteDE"),
         # Beethovenstrasse garage driveway
-        ("W_Beeth_E_gar", [(660.5, 253.0), (663.0, 253.0)], 2.3, "paver_anthracite_de"),
+        ("W_Beeth_E_gar", [(660.5, 253.0), (663.0, 253.0)], 2.3, "PavingAnthraciteDE"),
         # North Duerer & Duerer house connectors
-        ("W_NorthD_link", [(650.2, 161.45), (651.2, 161.8), (653.0, 162.0)], 1.0, "paver_anthracite_de"),
-        ("W_NorthD_E_gar", [(649.85, 155.6), (652.6, 155.6)], 2.0, "paver_anthracite_de"),
-        ("W_Duerer_link", [(717.8, 162.2), (718.5, 162.2), (719.1, 163.9)], 1.1, "paver_anthracite_de"),
-        ("W_Duerer_W_gar", [(704.85, 155.7), (702.2, 155.7)], 2.0, "paver_anthracite_de"),
+        ("W_NorthD_E_gar", [(649.85, 155.6), (652.6, 155.6)], 2.0, "PavingAnthraciteDE"),
+        ("W_Duerer_W_gar", [(704.85, 155.7), (703.1, 155.7)], 2.0, "PavingAnthraciteDE"),
         # Kollwitzstrasse block connectors
-        ("W_KollW_link2", [(647.2, 182.8), (650.0, 182.8), (654.0, 182.8)], 1.2, "paver_anthracite_de"),
-        ("W_KollC_W_gar", [(632.6, 175.5), (630.4, 175.5)], 2.3, "paver_anthracite_de"),
-        ("W_KollS_link", [(622.7, 192.4), (627.0, 192.4), (632.0, 192.4)], 1.2, "paver_anthracite_de"),
-        ("W_KollS_E_gar", [(623.9, 186.5), (626.5, 186.5)], 2.3, "paver_anthracite_de"),
+        ("W_KollC_W_gar", [(632.6, 175.5), (631.4, 175.5)], 2.3, "PavingAnthraciteDE"),
+        ("W_KollS_E_gar", [(624.1, 186.5), (625.4, 186.5)], 1.5, "PavingAnthraciteDE"),
         # Haydnstrasse 20 door & stair connectors
-        ("W_Haydn_E_door", [(730.44, 358.01), (731.8, 358.0)], 1.25, "paver_grey_de"),
-        ("W_Haydn_E_stair", [(729.02, 360.63), (730.6, 360.5)], 1.2, "paver_grey_de"),
-        ("W_Haydn_W_front", [(725.01, 354.91), (724.4, 352.3), (723.75, 349.65)], 1.25, "paver_anthracite_de"),
-        ("W_Haydn_N_gar", [(732.75, 347.09), (733.9, 344.8)], 2.0, "paver_anthracite_de"),
+        ("W_Haydn_E_door", [(730.44, 358.01), (731.8, 358.0)], 1.25, "PavingGreyDE"),
+        ("W_Haydn_E_stair", [(729.02, 360.63), (730.35, 360.5)], 1.2, "PavingGreyDE"),
+        ("W_Haydn_W_front", [(725.01, 354.91), (724.55, 352.9), (724.15, 351.2)], 1.25, "PavingAnthraciteDE"),
+        ("W_Haydn_N_gar", [(733.0, 346.65), (733.75, 345.1)], 2.0, "PavingAnthraciteDE"),
         # Mozartstrasse / Kirchbaunaer connectors
-        ("W_MC_link_E", [(1045.5, 182.4), (1050.0, 182.4), (1057.2, 182.4)], 1.2, "paver_anthracite_de"),
-        ("W_M48_N_link", [(1020.6, 241.8), (1021.2, 241.8), (1023.0, 239.9)], 1.15, "paver_anthracite_de"),
-        ("W_M48_P_to_road", [(1058.8, 256.0), (1061.0, 257.0), (1063.8, 258.25)], 1.4, "paver_anthracite_de"),
+        ("W_MC_link_E", [(1045.5, 182.4), (1048.8, 182.4), (1052.2, 182.4)], 1.2, "PavingAnthraciteDE"),
+        ("W_M48_N_link", [(1018.9, 241.8), (1020.4, 241.8)], 1.15, "PavingAnthraciteDE"),
+        ("W_M48_P_to_road", [(1058.8, 256.0), (1061.0, 257.0), (1063.2, 258.0)], 1.0, "PavingAnthraciteDE"),
     ]
     for wname, wpts, ww, wmat in walk_specs:
         if _strip_clear(scene.fsb, wpts, ww, POLYS):
@@ -1524,10 +1835,10 @@ def build_scene():
     _hx = [(706.7, 353.0), (706.85, 354.0), (707.1, 355.0), (707.35, 356.0), (707.6, 357.0),
            (707.85, 358.0), (708.15, 359.0), (708.4, 360.0), (708.65, 361.0), (708.9, 362.0),
            (709.15, 363.0), (709.45, 364.0), (709.7, 365.0), (709.95, 366.0), (710.2, 367.0),
-           (710.45, 368.0)]
-    _haydn_edge = [(round(x + 0.20, 2), z) for x, z in _hx]
+           (710.3, 367.55)]
+    _haydn_edge = [(round(x + 0.70, 2), z) for x, z in _hx]
     if _strip_clear(scene.fsb, _haydn_edge, 0.58, POLYS):
-        add_walkway_strip(scene, _haydn_edge, width=0.58, mat="paver_grey_de", name="W_Haydn_retain",
+        add_walkway_strip(scene, _haydn_edge, width=0.58, mat="PavingGreyDE", name="W_Haydn_retain",
                           step=0.50, lift=0.025, skirt=0.62)
     else:
         print("  [mz42_48] walkway skipped (asphalt/poly): W_Haydn_retain")
@@ -1878,7 +2189,7 @@ def build_scene():
     #    + StVO signs guarded off asphalt & polygons
     # ------------------------------------------------------------------
     for lx, lz in [
-        (544.6, 335.0), (560.6, 339.6),
+        (544.6, 335.0), (564.5, 325.5),
         (646.8, 235.4), (660.6, 233.8),
         (703.8, 161.6), (629.2, 183.8), (609.4, 192.2),
         (736.2, 352.2), (1028.2, 186.4),
@@ -1915,7 +2226,7 @@ def build_scene():
         if is_asphalt(scene.fsb, sx, sz) or _pt_in_any_poly(sx, sz, POLYS):
             print("  [mz42_48] sign skipped:", (sx, sz))
             continue
-        scene.add_stvo_sign((sx, sz), yaw=syaw, code=scode, height=2.25)
+        add_stvo_sign_local(scene, (sx, sz), yaw=syaw, code=scode, height=2.25)
 
     # ------------------------------------------------------------------
     # G) Native LOD1 tree instances (mz4248_tree_* prefix, 0 baked 3D trees)

@@ -9,7 +9,7 @@
  "anchor_y": 205.424,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_arterial_edges.glb",
- "glb_size_mib": 2.0265,
+ "glb_size_mib": 1.9277,
  "counts": {
   "cycleway_strips": 10,
   "divider_stones_total": 16,
@@ -19,12 +19,12 @@
   "median_islands": 6,
   "manholes": 12,
   "shrub_clusters": 47,
-  "shrub_cards": 423,
+  "shrub_cards": 141,
   "shrub_cores": 0
  },
  "total_items": 33,
- "vertices": 19855,
- "triangles": 28840,
+ "vertices": 18163,
+ "triangles": 27712,
  "materials": [
   "AR_DividerConcreteStoneDE",
   "AR_TerracottaBrickCycleDE",
@@ -41,7 +41,7 @@
   "tha57_vertex_hits": 0,
   "zob_vertex_hits": 0,
   "max_levitation_m": 0.0,
-  "wavy_curb_max_curv": 0.0089,
+  "wavy_curb_max_curv": 0.27497,
   "min_existing_clearance_m": 0.794,
   "min_gully_clearance_m": 1.747
  },
@@ -49,14 +49,14 @@
   {
    "name": "NH_C0_stripA",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 5e-05,
+   "wavy_curb_max_curv": 0.00533,
    "red_width_m": 1.3,
    "divider_width_m": 0.16,
    "divider_count": 2,
    "length_m": 16.34,
    "top_y_range": [
-    204.633,
-    204.65
+    204.614,
+    204.639
    ],
    "y_bot": 203.206,
    "start_xz": [
@@ -77,14 +77,14 @@
   {
    "name": "NH_C0_stripB",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.00121,
+   "wavy_curb_max_curv": 0.00611,
    "red_width_m": 1.3,
    "divider_width_m": 0.16,
    "divider_count": 2,
    "length_m": 8.4,
    "top_y_range": [
-    204.672,
-    204.739
+    204.658,
+    204.729
    ],
    "y_bot": 203.252,
    "start_xz": [
@@ -105,14 +105,14 @@
   {
    "name": "NH_C7_strip",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.00139,
+   "wavy_curb_max_curv": 0.02378,
    "red_width_m": 1.22,
    "divider_width_m": 0.16,
    "divider_count": 1,
    "length_m": 27.74,
    "top_y_range": [
-    206.105,
-    206.724
+    206.09,
+    206.701
    ],
    "y_bot": 204.882,
    "start_xz": [
@@ -133,14 +133,14 @@
   {
    "name": "BK_C4_strip",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.0006,
+   "wavy_curb_max_curv": 0.04363,
    "red_width_m": 1.3,
    "divider_width_m": 0.16,
    "divider_count": 2,
    "length_m": 33.99,
    "top_y_range": [
-    203.319,
-    204.433
+    202.763,
+    204.393
    ],
    "y_bot": 201.965,
    "start_xz": [
@@ -161,14 +161,14 @@
   {
    "name": "FEA_W15_stripA",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.00017,
+   "wavy_curb_max_curv": 0.0097,
    "red_width_m": 1.22,
    "divider_width_m": 0.16,
    "divider_count": 1,
    "length_m": 23.11,
    "top_y_range": [
-    216.515,
-    216.74
+    216.498,
+    216.736
    ],
    "y_bot": 215.126,
    "start_xz": [
@@ -189,14 +189,14 @@
   {
    "name": "FEA_W15_stripB",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.00027,
+   "wavy_curb_max_curv": 0.00354,
    "red_width_m": 1.22,
    "divider_width_m": 0.16,
    "divider_count": 1,
    "length_m": 11.43,
    "top_y_range": [
-    216.984,
-    217.053
+    216.972,
+    217.042
    ],
    "y_bot": 215.61,
    "start_xz": [
@@ -217,14 +217,14 @@
   {
    "name": "FEA_North_stripA",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.00019,
+   "wavy_curb_max_curv": 0.00181,
    "red_width_m": 1.24,
    "divider_width_m": 0.16,
    "divider_count": 2,
    "length_m": 9.33,
    "top_y_range": [
-    214.125,
-    214.203
+    213.919,
+    214.198
    ],
    "y_bot": 212.782,
    "start_xz": [
@@ -245,14 +245,14 @@
   {
    "name": "FEA_North_stripB",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.00123,
+   "wavy_curb_max_curv": 0.00731,
    "red_width_m": 1.24,
    "divider_width_m": 0.16,
    "divider_count": 2,
    "length_m": 8.59,
    "top_y_range": [
-    214.023,
-    214.076
+    213.794,
+    214.07
    ],
    "y_bot": 212.485,
    "start_xz": [
@@ -273,14 +273,14 @@
   {
    "name": "FEA_North_stripC",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 6e-05,
+   "wavy_curb_max_curv": 0.01489,
    "red_width_m": 1.24,
    "divider_width_m": 0.16,
    "divider_count": 2,
    "length_m": 37.56,
    "top_y_range": [
-    213.777,
-    213.966
+    213.568,
+    213.961
    ],
    "y_bot": 212.422,
    "start_xz": [
@@ -301,14 +301,14 @@
   {
    "name": "FEA_Center_strip",
    "type": "cycleway_strip",
-   "wavy_curb_max_curv": 0.0004,
+   "wavy_curb_max_curv": 0.27497,
    "red_width_m": 1.3,
    "divider_width_m": 0.16,
    "divider_count": 1,
    "length_m": 16.18,
    "top_y_range": [
-    211.963,
-    212.018
+    211.31,
+    212.015
    ],
    "y_bot": 210.475,
    "start_xz": [
@@ -422,7 +422,7 @@
    ],
    "curb_height_m": 0.138,
    "shrub_clusters": 4,
-   "shrub_cards": 36,
+   "shrub_cards": 12,
    "shrub_cores": 0,
    "manhole": true,
    "y_bot": 204.329,
@@ -442,7 +442,7 @@
    ],
    "curb_height_m": 0.138,
    "shrub_clusters": 8,
-   "shrub_cards": 72,
+   "shrub_cards": 24,
    "shrub_cores": 0,
    "manhole": true,
    "y_bot": 203.266,
@@ -462,7 +462,7 @@
    ],
    "curb_height_m": 0.138,
    "shrub_clusters": 8,
-   "shrub_cards": 72,
+   "shrub_cards": 24,
    "shrub_cores": 0,
    "manhole": true,
    "y_bot": 203.757,
@@ -482,7 +482,7 @@
    ],
    "curb_height_m": 0.138,
    "shrub_clusters": 5,
-   "shrub_cards": 45,
+   "shrub_cards": 15,
    "shrub_cores": 0,
    "manhole": true,
    "y_bot": 206.185,
@@ -502,7 +502,7 @@
    ],
    "curb_height_m": 0.138,
    "shrub_clusters": 10,
-   "shrub_cards": 90,
+   "shrub_cards": 30,
    "shrub_cores": 0,
    "manhole": true,
    "y_bot": 210.61,
@@ -522,7 +522,7 @@
    ],
    "curb_height_m": 0.138,
    "shrub_clusters": 12,
-   "shrub_cards": 108,
+   "shrub_cards": 36,
    "shrub_cores": 0,
    "manhole": true,
    "y_bot": 209.355,

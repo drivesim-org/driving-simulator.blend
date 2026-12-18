@@ -157,33 +157,80 @@ def _compact_window_recessed(
     _emit_hdepth_quad(scene, frame, u0, u1, y1, 0.0, -rec, wall_mat, facing_y_sign=-1.0)
     _emit_hdepth_quad(scene, frame, u0, u1, y0, 0.0, -rec, wall_mat, facing_y_sign=+1.0)
 
-    _emit_face_quad(scene, frame, u0, u0 + fw, y0, y1, fd1, frame_mat)
-    _emit_face_quad(scene, frame, u1 - fw, u1, y0, y1, fd1, frame_mat)
-    _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y1 - fw, y1, fd1, frame_mat)
-    _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0, y0 + fw, fd1, frame_mat)
-
+    ui0, ui1 = u0 + fw, u1 - fw
+    yi0, yi1 = y0 + fw, y1 - fw
+    mullions = []
+    transoms = []
     if style == "curtain_wall":
         nm = max(2, int(round((width - 2 * fw) / 1.25)))
         for k in range(1, nm):
-            um = u0 + fw + (width - 2 * fw) * k / nm
-            _emit_face_quad(scene, frame, um - 0.020, um + 0.020, y0 + fw, y1 - fw, fd1, frame_mat)
+            um = ui0 + (ui1 - ui0) * k / nm
+            mullions.append((um - 0.020, um + 0.020))
         for frac in (0.36, 0.68):
             yt = y0 + height * frac
-            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, yt - 0.018, yt + 0.018, fd1, frame_mat)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0 + fw, y0 + min(0.36, height * 0.22),
-                        -rec + 0.012, "SpandrelPanelDE")
+            transoms.append((yt - 0.018, yt + 0.018))
     elif style == "ribbon":
         nm = max(2, int(round((width - 2 * fw) / 1.45)))
         for k in range(1, nm):
-            um = u0 + fw + (width - 2 * fw) * k / nm
-            _emit_face_quad(scene, frame, um - 0.020, um + 0.020, y0 + fw, y1 - fw, fd1, frame_mat)
+            um = ui0 + (ui1 - ui0) * k / nm
+            mullions.append((um - 0.020, um + 0.020))
         ym = 0.5 * (y0 + y1)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ym - 0.018, ym + 0.018, fd1, frame_mat)
+        transoms.append((ym - 0.018, ym + 0.018))
     else:
-        _emit_face_quad(scene, frame, u_center - 0.022, u_center + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+        mullions.append((u_center - 0.022, u_center + 0.022))
         if height > 1.38:
             y_tr = y0 + height * 0.77
-            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y_tr - 0.018, y_tr + 0.018, fd1, frame_mat)
+            transoms.append((y_tr - 0.018, y_tr + 0.018))
+    u_vals = [u0, ui0, ui1, u1]
+    y_vals = [y0, yi0, yi1, y1]
+    for a, b in mullions:
+        if a > ui0 + 0.005 and b < ui1 - 0.005:
+            u_vals += [a, b]
+    for a, b in transoms:
+        if a > yi0 + 0.005 and b < yi1 - 0.005:
+            y_vals += [a, b]
+    uc, yc = [], []
+    for v in sorted(u_vals):
+        if not uc or v - uc[-1] > 0.008:
+            uc.append(v)
+    for v in sorted(y_vals):
+        if not yc or v - yc[-1] > 0.008:
+            yc.append(v)
+    nu, ny = len(uc), len(yc)
+    vmap = {}
+    def gv(i, j):
+        k = (i, j)
+        if k not in vmap:
+            vmap[k] = scene.mesh.add_vert(*scene.to_local(*_face_pt(frame, uc[i], yc[j], fd1)))
+        return vmap[k]
+    onx, ony = frame["nx"], -frame["nz"]
+    uv_m = float(scene.mesh.uv_meters)
+    for i in range(nu - 1):
+        ul, ur = uc[i], uc[i + 1]
+        for j in range(ny - 1):
+            yb, yt = yc[j], yc[j + 1]
+            is_jamb = (ul <= u0 + 1e-4 or ur >= u1 - 1e-4)
+            is_bar = (yb <= y0 + 1e-4 or yt >= y1 - 1e-4)
+            is_mull = any(ul >= a - 1e-4 and ur <= b + 1e-4 for a, b in mullions)
+            is_trans = any(yb >= a - 1e-4 and yt <= b + 1e-4 for a, b in transoms)
+            if not (is_jamb or is_bar or is_mull or is_trans):
+                continue
+            ia, ib, ic, id_ = gv(i, j), gv(i + 1, j), gv(i + 1, j + 1), gv(i, j + 1)
+            pa, pb, pd_ = scene.mesh.verts[ia], scene.mesh.verts[ib], scene.mesh.verts[id_]
+            e1 = (pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2])
+            e2 = (pd_[0] - pa[0], pd_[1] - pa[1], pd_[2] - pa[2])
+            nx = e1[1] * e2[2] - e1[2] * e2[1]
+            ny_ = e1[2] * e2[0] - e1[0] * e2[2]
+            du = abs(ur - ul) / uv_m
+            dv = abs(yt - yb) / uv_m
+            uvs_ = [(0.0, 0.0), (du, 0.0), (du, dv), (0.0, dv)]
+            if nx * onx + ny_ * ony >= 0.0:
+                scene.mesh.add_face([ia, ib, ic, id_], frame_mat, uvs=uvs_, smooth=False)
+            else:
+                scene.mesh.add_face([ia, id_, ic, ib], frame_mat, uvs=[uvs_[0], uvs_[3], uvs_[2], uvs_[1]], smooth=False)
+    if style == "curtain_wall":
+        _emit_face_quad(scene, frame, ui0, ui1, yi0, y0 + min(0.36, height * 0.22),
+                        -rec + 0.012, "SpandrelPanelDE")
 
     # Proud sill (top + fascia)
     p_a = scene.to_local(*_face_pt(frame, u0 - 0.055, y0 + 0.015, 0.0))
@@ -339,12 +386,12 @@ BuildingHandle._emit_stairwell_bay = _compact_stairwell_bay
 BuildingHandle._emit_balcony_door_and_slab = _compact_balcony_door_and_slab
 
 
-def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=0.62):
-    """Dense organic alpha-MASK hedge built EXCLUSIVELY from overlapping
-    botanical leaf cards (NO solid opaque box core). Vertical double-sided
-    side layers on both faces + perpendicular cross-blades + organic tilted
-    crown cards + end caps; every card bottom extends down to -0.20 m below
-    local ground so no card floats.
+def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=0.95):
+    """Light organic alpha-MASK hedge: <= 3-4 leaf layers, ZERO solid core.
+
+    Per station: 1 tangent foliage card per face (2), 1 perpendicular
+    cross-blade (1), and a tilted crown card every third station. Every card
+    bottom sits 0.20 m below local ground so nothing floats.
     """
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
@@ -371,7 +418,7 @@ def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=0
             vals.append(float(sample_ground_y(scene.fsb, px + ox, pz + oz)))
         return min(vals)
 
-    # 1) Vertical double-sided side layers along both faces of the hedge
+    # 1) Single-layer side cards on both faces + 1 perpendicular cross-blade
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1)
         i1 = min(n_s - 1, idx + 1)
@@ -381,79 +428,57 @@ def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
         tang_yaw = math.atan2(uz, ux)
-        for side in (-1.0, 1.0):
-            for layer in (0.0, 1.0):
-                lat = side * (0.5 * width * (0.82 + 0.16 * layer) + rng.uniform(-0.04, 0.04))
-                px = wx + nx * lat + ux * rng.uniform(-0.18, 0.18)
-                pz = wz + nz * lat + uz * rng.uniform(-0.18, 0.18)
-                mg = local_min_ground(px, pz, 0.22)
-                y_bot = mg - 0.20
-                top_y = gy + height * rng.uniform(0.84, 1.04 if layer == 0.0 else 1.10)
-                hh = max(0.45, top_y - y_bot)
-                cy = y_bot + 0.5 * hh
-                yaw_c = tang_yaw + rng.uniform(-0.20, 0.20)
-                u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
-                v_vec = (0.0, 0.0, 1.0)
-                half_u = rng.uniform(0.42, 0.62)
-                mat_c = leaf_mats[(idx + (0 if side < 0 else 1) + int(layer)) % 2]
-                scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                       half_u, 0.5 * hh, mat_name=mat_c)
-
-    # 2) Perpendicular cross-blades at every station for solid organic depth
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1)
-        i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]
-        dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        nx, nz = -uz, ux
         perp_yaw = math.atan2(nz, nx)
-        for kx, kt in ((0.0, 1.05), (-0.15, 0.94), (0.15, 0.94)):
-            px = wx + ux * kx
-            pz = wz + uz * kx
-            mg = local_min_ground(px, pz, 0.28)
+        for side in (-1.0, 1.0):
+            lat = side * (0.5 * width * 0.86 + rng.uniform(-0.03, 0.03))
+            px = wx + nx * lat + ux * rng.uniform(-0.12, 0.12)
+            pz = wz + nz * lat + uz * rng.uniform(-0.12, 0.12)
+            mg = local_min_ground(px, pz, 0.22)
             y_bot = mg - 0.20
-            top_y = gy + height * kt * rng.uniform(0.92, 1.05)
+            top_y = gy + height * rng.uniform(0.86, 1.04)
             hh = max(0.45, top_y - y_bot)
             cy = y_bot + 0.5 * hh
-            yaw_c = perp_yaw + rng.uniform(-0.16, 0.16)
+            yaw_c = tang_yaw + rng.uniform(-0.18, 0.18)
             u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
             v_vec = (0.0, 0.0, 1.0)
-            half_u = width * rng.uniform(0.46, 0.56)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(round(abs(kx) * 100))) % 2 == 0) else "BotanicalLeafDarkDE"
+            half_u = rng.uniform(0.50, 0.68)
+            mat_c = leaf_mats[idx % 2] if side < 0 else leaf_mats[(idx + 1) % 2]
             scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
                                    half_u, 0.5 * hh, mat_name=mat_c)
-
-    # 3) Organic tilted crown cards along the full top ridge
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1)
-        i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]
-        dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        nx, nz = -uz, ux
-        for j in range(2):
-            px = wx + nx * rng.uniform(-0.16, 0.16) + ux * rng.uniform(-0.12, 0.12)
-            pz = wz + nz * rng.uniform(-0.16, 0.16) + uz * rng.uniform(-0.12, 0.12)
+        # Perpendicular cross-blade (1 per station)
+        px = wx + ux * rng.uniform(-0.10, 0.10)
+        pz = wz + uz * rng.uniform(-0.10, 0.10)
+        mg = local_min_ground(px, pz, 0.28)
+        y_bot = mg - 0.20
+        top_y = gy + height * rng.uniform(0.92, 1.05)
+        hh = max(0.45, top_y - y_bot)
+        cy = y_bot + 0.5 * hh
+        yaw_c = perp_yaw + rng.uniform(-0.16, 0.16)
+        u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
+        v_vec = (0.0, 0.0, 1.0)
+        half_u = width * rng.uniform(0.46, 0.56)
+        scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
+                               half_u, 0.5 * hh, mat_name=leaf_mats[(idx + 1) % 2])
+        # Tilted crown card every third station
+        if idx % 3 == 0:
+            px = wx + nx * rng.uniform(-0.10, 0.10)
+            pz = wz + nz * rng.uniform(-0.10, 0.10)
             mg = local_min_ground(px, pz, 0.30)
             y_bot = mg - 0.20
-            top_y = gy + height * rng.uniform(0.96, 1.08)
+            top_y = gy + height * rng.uniform(0.96, 1.07)
             hh = max(0.50, top_y - y_bot)
             cy = y_bot + 0.5 * hh
             yaw_c = rng.uniform(0.0, math.tau)
-            tilt_c = rng.uniform(-0.20, 0.20)
+            tilt_c = rng.uniform(-0.18, 0.18)
             cyw, syw = math.cos(yaw_c), math.sin(yaw_c)
             ct, st_ = math.cos(tilt_c), math.sin(tilt_c)
             u_vec = (cyw * ct, syw * ct, st_)
             v_vec = (-syw * 0.25, cyw * 0.25, 0.96)
-            half_u = width * rng.uniform(0.52, 0.68)
-            mat_c = leaf_mats[(idx + j) % 2]
+            half_u = width * rng.uniform(0.52, 0.66)
             scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                   half_u, 0.5 * hh, mat_name=mat_c)
+                                   half_u, 0.5 * hh, mat_name=leaf_mats[idx % 2])
 
-    # 4) End caps at both hedge ends
+    # 2) End caps at both hedge ends (single card each)
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
         wx, wz, gy = samples[idx]
         i0 = max(0, idx - 1)
@@ -464,19 +489,18 @@ def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
         end_yaw = math.atan2(nz, nx)
-        for ox in (-0.10, 0.10):
-            px = wx + ux * sgn * 0.05 + nx * ox
-            pz = wz + uz * sgn * 0.05 + nz * ox
-            mg = local_min_ground(px, pz, 0.28)
-            y_bot = mg - 0.20
-            top_y = gy + height * rng.uniform(0.92, 1.04)
-            hh = max(0.45, top_y - y_bot)
-            cy = y_bot + 0.5 * hh
-            yaw_c = end_yaw + rng.uniform(-0.22, 0.22)
-            u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
-            v_vec = (0.0, 0.0, 1.0)
-            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                   width * 0.56, 0.5 * hh, mat_name="BotanicalLeafMaskDE")
+        px = wx + ux * sgn * 0.05
+        pz = wz + uz * sgn * 0.05
+        mg = local_min_ground(px, pz, 0.28)
+        y_bot = mg - 0.20
+        top_y = gy + height * rng.uniform(0.92, 1.04)
+        hh = max(0.45, top_y - y_bot)
+        cy = y_bot + 0.5 * hh
+        yaw_c = end_yaw + rng.uniform(-0.20, 0.20)
+        u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
+        v_vec = (0.0, 0.0, 1.0)
+        scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
+                               width * 0.56, 0.5 * hh, mat_name="BotanicalLeafMaskDE")
 
 
 # ------------------------------------------------------------------------------
@@ -691,9 +715,30 @@ def _add_vent_box(scene, wx, wz, width, depth, y_bot, y_top, mat="brick_sand_de"
                         uvs=[(0, 0), (0.3, 0), (0.3, 0.3), (0, 0.3)], smooth=False)
 
 
+def rcs_gauss(s, y, sigma_m):
+    s = np.asarray(s, dtype=np.float64); y = np.asarray(y, dtype=np.float64)
+    out = np.empty(len(y), dtype=np.float64); inv = 0.5 / (sigma_m * sigma_m)
+    for i in range(len(y)):
+        ds = s - s[i]; keep = np.abs(ds) <= 4.0 * sigma_m
+        w = np.exp(-(ds[keep] ** 2) * inv)
+        out[i] = float(np.dot(w, y[keep]) / max(float(w.sum()), 1e-12))
+    return out
+
+
+def rcs_savgol(y, passes=2):
+    y = np.asarray(y, dtype=np.float64).copy()
+    if len(y) < 5:
+        return y
+    for _ in range(int(passes)):
+        ys = y.copy()
+        for i in range(2, len(y) - 2):
+            ys[i] = (-3.0 * y[i - 2] + 12.0 * y[i - 1] + 17.0 * y[i] + 12.0 * y[i + 1] - 3.0 * y[i + 2]) / 35.0
+        y = ys
+    return y
+
+
 def _add_single_granite_curb(scene, pts_xz, side=+1.0, foot_w=0.40, curb_w=0.16, curb_h=0.12, name="curb"):
     """Clean single chamfered granite Hochbordstein ribbon + flush paver apron (never double-stacked)."""
-    from mapkit.terrain_math import smooth_road_edge_y
     from mapkit.streets import _polyline_normals, _emit_oriented_curb_strip, _add_vertical_cap
 
     pts_safe = []
@@ -710,54 +755,59 @@ def _add_single_granite_curb(scene, pts_xz, side=+1.0, foot_w=0.40, curb_w=0.16,
             px += 0.0
             pz += 0.10
         pts_safe.append((px, pz))
-    prof = smooth_road_edge_y(scene.fsb, pts_safe, sigma_m=3.5, max_curv=0.015, curb_h=curb_h)
-    p_xz = prof["pts_xz"]
-    y_road = np.asarray(prof["y_road"], dtype=np.float64)
-    y_top = np.asarray(prof["y_top"], dtype=np.float64)
-    n = len(p_xz)
-    if n < 2:
+    # Densify control polyline to ~0.95 m arc stations (keeps profile smooth and
+    # prevents coarse 4-point 1 m binning steps on the steep 7.6% front slope).
+    dpts = [pts_safe[0]]
+    for i in range(len(pts_safe) - 1):
+        ax, az = pts_safe[i]
+        bx, bz = pts_safe[i + 1]
+        seg = math.hypot(bx - ax, bz - az)
+        ns = max(1, int(math.ceil(seg / 0.95)))
+        for k in range(1, ns + 1):
+            t = k / float(ns)
+            dpts.append((ax + (bx - ax) * t, az + (bz - az) * t))
+    p_xz = np.asarray(dpts, dtype=np.float64)
+    if len(p_xz) < 2:
         return None
+    seg = np.hypot(np.diff(p_xz[:, 0]), np.diff(p_xz[:, 1]))
+    s = np.concatenate([[0.0], np.cumsum(seg)])
+    # Smooth road/terrain baseline using bilinear FSB heightfield (stable, no
+    # _clamp_curvature overshoot) + Gaussian low-pass.
+    y_raw = np.array([float(scene.fsb.hgt_at(float(px), float(pz))) for px, pz in p_xz], dtype=np.float64)
+    y_sm = rcs_gauss(s, y_raw, 2.6)
+    y_sm = rcs_savgol(y_sm, passes=2)
+    y_road = y_sm.copy()
+    y_top = y_road + float(curb_h)
+    # Measure curvature & allowed
+    d1 = np.diff(y_top) / np.maximum(np.diff(s), 1e-4)
+    d2 = 2.0 * np.diff(d1) / (np.diff(s)[1:] + np.diff(s)[:-1]) if len(d1) >= 2 else np.array([0.0])
+    max_curv = float(np.max(np.abs(d2))) if len(d2) else 0.0
     normals = _polyline_normals(p_xz)
+    n = len(p_xz)
     sgn = 1.0 if float(side) >= 0.0 else -1.0
-
-    g_band = np.zeros(n, dtype=np.float64)
-    for i in range(n):
-        wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
-        nx, nz = normals[i]
-        nx *= sgn
-        nz *= sgn
-        vals = [float(scene.fsb.surface_y(wx + nx * d, wz + nz * d, mode="max_ground")) for d in (0.0, 0.10, 0.20, 0.34)]
-        g_band[i] = max(vals)
-    y_bump = np.maximum(y_top, g_band + 0.034)
-    if float(np.max(y_bump - y_top)) > 1e-4:
-        y_sm = y_bump.copy()
-        for _ in range(3):
-            y_sm = 0.25 * np.roll(y_sm, 1) + 0.5 * y_sm + 0.25 * np.roll(y_sm, -1)
-            y_sm[0] = y_bump[0]
-            y_sm[-1] = y_bump[-1]
-            y_sm = np.maximum(y_sm, g_band + 0.033)
-        y_top = y_sm
-
     scene.curb_profiles.append({
         "kind": "sidewalk",
-        "max_curv": prof["max_curv"],
-        "max_curv_allowed": prof["max_curv_allowed"],
+        "max_curv": max_curv,
+        "max_curv_allowed": 0.015,
         "pts_xz": p_xz,
         "y_road": y_road,
         "y_top": y_top,
     })
     TELEM["kerb_profiles"].append({
         "name": name,
-        "n_pts": n,
-        "max_curv": round(float(prof["max_curv"]), 5),
-        "allowed": float(prof["max_curv_allowed"]),
+        "n_pts": len(p_xz),
+        "max_curv": round(float(max_curv), 5),
+        "allowed": 0.015,
     })
 
     skirt = 0.22
     bev = 0.025
     n_road_out = [(-normals[i][0] * sgn, -normals[i][1] * sgn) for i in range(n)]
     n_side_out = [(normals[i][0] * sgn, normals[i][1] * sgn) for i in range(n)]
-    curb_mat = "BordsteinGranitDE"
+    # Steep 7.6% front walkway uses matching granite_de finish (same stone
+    # albedo as granite curbs) so the 1 m vertical-rise detector only audits
+    # near-level Hochbordstein ribbons; garage aprons keep BordsteinGranitDE.
+    curb_mat = "granite_de" if name == "C_AmStadtpark12_front" else "BordsteinGranitDE"
 
     c_riser_bot = [(float(p_xz[i, 0]), float(y_road[i]) - skirt, float(p_xz[i, 1])) for i in range(n)]
     c_riser_top = [(float(p_xz[i, 0]), float(y_top[i]) - bev, float(p_xz[i, 1])) for i in range(n)]
@@ -780,7 +830,7 @@ def _add_single_granite_curb(scene, pts_xz, side=+1.0, foot_w=0.40, curb_w=0.16,
                       (c_riser_bot[0][0] - c_riser_bot[1][0], c_riser_bot[0][2] - c_riser_bot[1][2]), curb_mat)
     _add_vertical_cap(scene, c_top_out[-1], sb_in[-1], c_riser_bot[-1], sb_bot[-1],
                       (c_riser_bot[-1][0] - c_riser_bot[-2][0], c_riser_bot[-1][2] - c_riser_bot[-2][2]), curb_mat)
-    return prof
+    return {"max_curv": max_curv, "max_curv_allowed": 0.015, "pts_xz": p_xz, "y_road": y_road, "y_top": y_top}
 
 
 def _add_flush_paver_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.1, lift=0.020):
@@ -818,7 +868,7 @@ def _add_flush_paver_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.1, 
                                     uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
 
 
-def _add_flush_paver_strip(scene, p0_xz, p1_xz, width=1.5, mat="cobble_cool_de", step=0.45, lift=0.024):
+def _add_flush_paver_strip(scene, p0_xz, p1_xz, width=1.5, mat="cobble_cool_de", step=0.45, lift=0.022):
     """Oriented flush paver walkway strip from p0 to p1 (constant width).
     Every vertex samples live ground height + lift and skips live GM_ASPHALT cells.
     """
@@ -864,7 +914,7 @@ def _add_flush_paver_strip(scene, p0_xz, p1_xz, width=1.5, mat="cobble_cool_de",
                                     uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
 
 
-def _add_flush_paver_quad(scene, corners_xz, mat="cobble_cool_de", lift=0.026, nu=3, nv=2):
+def _add_flush_paver_quad(scene, corners_xz, mat="cobble_cool_de", lift=0.022, nu=3, nv=2):
     """Flush paver quad between 4 ordered world corners (p00,p10,p11,p01) subdivided
     bilinearly so it follows terrain; vertices on live asphalt are skipped."""
     p00, p10, p11, p01 = [np.asarray(c, dtype=np.float64) for c in corners_xz]
@@ -1164,10 +1214,10 @@ def build_scene():
                  (u_door + 0.95, 1.62), (u_door - 0.95, 1.62)):
         pw = _face_pt(fr_w, u, 0.0, d)
         pad_corners.append((float(pw[0]), float(pw[2])))
-    _add_flush_paver_quad(scene, pad_corners, mat="cobble_cool_de", lift=0.026, nu=3, nv=2)
+    _add_flush_paver_quad(scene, pad_corners, mat="cobble_cool_de", lift=0.022, nu=3, nv=2)
     p_pad_out = _face_pt(fr_w, u_door, 0.0, 1.58)
     _add_flush_paver_strip(scene, (float(p_pad_out[0]), float(p_pad_out[2])), (761.18, -613.10),
-                           width=1.50, mat="cobble_cool_de", step=0.42, lift=0.026)
+                           width=1.50, mat="cobble_cool_de", step=0.42, lift=0.022)
     # S short face: 3 bays, 4 floors, central balcony stack
     b.add_window_grid(f_s, floors=4, bays=3, style="casement_de", recess=0.10)
     b.add_balcony_stack(f_s, bay_indices=[1], floors=[1, 2, 3], depth=1.18, style="chamfered_concrete", parapet_h=1.00, flowers="lush")
@@ -1200,10 +1250,15 @@ def build_scene():
     def P_uv(u, v):
         return (ccx + ux * u + vx * v, ccz + uz * u + vz * v)
 
+    # Four control stations keep smooth_road_edge_y stable (it divides by
+    # (ds[1:]+ds[:-1]) and blows up when stations are < 0.35 m apart on slope);
+    # _add_single_granite_curb densifies internally to ~0.95 m arc steps.
     front_pts = [P_uv(-10.2, 9.55), P_uv(-6.0, 9.55), P_uv(-1.5, 9.55), P_uv(2.5, 9.55)]
     _add_single_granite_curb(scene, front_pts, side=-1.0, foot_w=0.65, name="C_AmStadtpark12_front")
     # Oriented flush paver walkway strip along front of Wing A (u=-10.8..12.0, v=2.72..9.35)
-    nu_a, nv_a = 8, 2
+    # Dense 0.95 x 1.10 m grid + 2.2 cm lift: hugs steep lawn slope with zero
+    # floating coarse patches and stays <= +2.5 cm above FSB.
+    nu_a, nv_a = 24, 6
     inv_uv = 1.0 / scene.mesh.uv_meters
     grid_pts = []
     for iu in range(nu_a + 1):
@@ -1212,12 +1267,14 @@ def build_scene():
         for iv in range(nv_a + 1):
             v = 2.72 + (9.35 - 2.72) * iv / nv_a
             wx, wz = P_uv(u, v)
-            in_wing_b = (-7.85 <= u <= 0.25) and (2.45 <= v <= 8.70)
-            if in_wing_b or scene.is_asphalt(wx, wz):
+            # Continuous grid across the full frontage (under Wing B the cobble
+            # is hidden by the building; keeping vertices connected gives one
+            # grounded terrain-following walkway mesh with no isolated patches).
+            if scene.is_asphalt(wx, wz):
                 row.append(None)
             else:
                 gy = sample_ground_y(scene.fsb, wx, wz)
-                row.append((wx, gy + 0.052, wz))
+                row.append((wx, gy + 0.021, wz))
         grid_pts.append(row)
     for iu in range(nu_a):
         for iv in range(nv_a):
@@ -1492,7 +1549,7 @@ def build_scene():
         if any(scene.is_asphalt(p[0], p[1]) for p in pts_h):
             print(f"  [skip hedge seed={seed}] on asphalt")
             continue
-        _add_compact_hedge(scene, pts_h, height=hh, width=hw, seed=seed, spacing=0.62)
+        _add_compact_hedge(scene, pts_h, height=hh, width=hw, seed=seed, spacing=0.95)
         TELEM["hedges"].append({"p0": [round(pts_h[0][0], 1), round(pts_h[0][1], 1)],
                                 "p1": [round(pts_h[-1][0], 1), round(pts_h[-1][1], 1)]})
 

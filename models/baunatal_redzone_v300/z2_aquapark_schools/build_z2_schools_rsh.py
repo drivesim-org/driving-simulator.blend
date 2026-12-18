@@ -294,6 +294,12 @@ def build_grundschule(ab, mb, ts, coll):
         pt_gs(hx - 4.2, hy + 0.04, z_top + 0.30), pt_gs(hx - 14.5, hy + 0.04, z_top + 0.30),
         "grundschule", M_SIGNS,
     )
+    # Corner polish: bold corner aluminum trim pilasters + projecting SE stair entry canopy
+    for _gx_c, _gy_c in ((-hx + 0.09, hy - 0.09), (hx - 0.09, hy - 0.09), (-hx + 0.09, -hy + 0.09), (hx - 0.09, -hy + 0.09)):
+        ab.add_obox(cg + u_gs * _gx_c + n_gs * _gy_c, u_gs, n_gs, -0.12, 0.12, -0.12, 0.12, z_gf_top - 0.05, z_top + 0.05, M_ALUM, uv=1.5)
+    ab.add_obox(cg + u_gs * (hx - 4.6) + n_gs * (hy + 1.15), u_gs, n_gs, -2.6, 2.6, -1.15, 0.08, z_gf_top - 0.18, z_gf_top + 0.04, M_CHAR, uv=2.0, skip_bottom=False, face_mats={"+z": M_GALV})
+    for _pc_s in (-2.25, 2.25):
+        ab.add_obox(cg + u_gs * (hx - 4.6 + _pc_s) + n_gs * (hy + 1.05), u_gs, n_gs, -0.09, 0.09, -0.09, 0.09, z_min - 0.3, z_gf_top - 0.16, M_GALV, uv=1.2)
 
     cx_c, cz_c = 644.5, -468.5
     z_mc, _, z_ac = lib.min_ground_z_rect(ts, cx_c, cz_c, 13.0, 14.0, yaw_gs)
@@ -403,6 +409,10 @@ def build_ths(ab, mb, ts, coll):
     # Bold white 'THS' corner lettering on public East/SE corner only (west courtyard facade is clean burnt-orange in step_257_shot_2!)
     ab.add_sign_quad(pt_n(nL * 0.5 - 5.2, nW * 0.5 + 0.04, z_top_n - 0.85), pt_n(nL * 0.5 - 0.5, nW * 0.5 + 0.04, z_top_n - 0.85), pt_n(nL * 0.5 - 0.5, nW * 0.5 + 0.04, z_top_n + 0.22), pt_n(nL * 0.5 - 5.2, nW * 0.5 + 0.04, z_top_n + 0.22), "ths_corner", M_SIGNS)
     ab.add_sign_quad(pt_n(nL * 0.5 + 0.04, nW * 0.5 - 0.5, z_top_n - 0.85), pt_n(nL * 0.5 + 0.04, nW * 0.5 - 5.2, z_top_n - 0.85), pt_n(nL * 0.5 + 0.04, nW * 0.5 - 5.2, z_top_n + 0.22), pt_n(nL * 0.5 + 0.04, nW * 0.5 - 0.5, z_top_n + 0.22), "ths_corner", M_SIGNS)
+    # Corner polish: crisp vertical aluminum corner trims on all 4 cantilevered THS corners + SW courtyard fascia corbel
+    for _tx_c, _ty_c in ((-nL * 0.5 + 0.06, -nW * 0.5 + 0.06), (-nL * 0.5 + 0.06, nW * 0.5 - 0.06), (nL * 0.5 - 0.06, -nW * 0.5 + 0.06), (nL * 0.5 - 0.06, nW * 0.5 - 0.06)):
+        ab.add_obox(cn + u_t * _tx_c + n_t * _ty_c, u_t, n_t, -0.10, 0.10, -0.10, 0.10, z_gf_n + 0.02, z_top_n - 0.04, M_ALUM, uv=1.6)
+    ab.add_obox(cn - u_t * (nL * 0.5 - 0.42) - n_t * (nW * 0.5 - 0.25), u_t, n_t, -0.14, 0.14, -0.14, 0.14, z_avg_n - 0.20, z_gf_n + 0.05, M_CONC, uv=1.8)
 
     for hx_u, hy_u in [(-16.0, -3.0), (8.0, 2.0), (19.0, -4.0)]:
         ab.add_obox(cn + u_t * hx_u + n_t * hy_u, u_t, n_t, -2.2, 2.2, -1.3, 1.3, z_top_n, z_top_n + 0.95, M_LGREY, uv=2.0, face_mats={"+z": M_GALV})
@@ -456,7 +466,9 @@ def build_ths(ab, mb, ts, coll):
         cm + u_t * (mL * 0.5), -n_t, -mW * 0.44, mW * 0.44, z_avg_m + 0.5, z_avg_m + 3.6,
         M_THA7, M_MULL, M_SPAND, mullion_step=1.15, fin_mats=[M_ORANGE], fin_every=3, seed=272, depth=0.18,
     )
-    lib.add_collision(coll, "z2_ths_central_courtyard_wings", "building", 664.0, -514.0, 48.0, mW, yaw_t, ts.anc_y + z_cm_base, cm_H + 0.4)
+    lib.add_collision(coll, "z2_ths_central_courtyard_wings", "building", mx, mz, mL, mW, yaw_t, ts.anc_y + z_cm_base, cm_H + 0.4)
+    # 1F dark glazed connector/foyer west front wall (comp 213 at 634.72,-518.38, size 0.47 x 9.66 x 3.22)
+    lib.add_collision(coll, "z2_ths_glazed_connector_foyer", "structure", 634.72, -518.38, 9.66, 1.0, math.radians(88.5), ts.anc_y + z_cm_base, 3.22)
 
     # 3. THS SOUTH MAIN 3-STORY DARK ANTHRACITE BUILDING (#4)
     # Sleek 3-story dark charcoal/slate wing matched to Street View step_257_shot_2:

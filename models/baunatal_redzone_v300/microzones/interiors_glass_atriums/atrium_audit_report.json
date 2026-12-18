@@ -5,26 +5,26 @@
  "blend_materials": 1,
  "glass_blend_doublesided": true,
  "atlas_glow_ok": true,
- "vertices": 43944,
+ "vertices": 49352,
  "primitives": 25,
  "world_bbox": {
   "x": [
    364.78,
-   935.83
+   935.85
   ],
   "y": [
-   206.56,
-   221.13
+   203.7,
+   221.14
   ],
   "z": [
    -716.5,
-   -288.46
+   -288.36
   ]
  },
  "site_vertex_counts": {
-  "cineplex": 6404,
-  "rathaus": 15780,
-  "aquapark": 21760
+  "cineplex": 7964,
+  "rathaus": 16968,
+  "aquapark": 23904
  },
  "site_extents": {
   "cineplex": {
@@ -37,14 +37,14 @@
     3.94
    ],
    "y": [
-    209.28,
+    209.1,
     217.54
    ]
   },
   "rathaus": {
    "u": [
-    -17.85,
-    23.83
+    -17.86,
+    23.85
    ],
    "o": [
     0.15,
@@ -52,7 +52,7 @@
    ],
    "y": [
     206.56,
-    221.13
+    221.14
    ]
   },
   "aquapark": {
@@ -71,42 +71,42 @@
   }
  },
  "grounding_cineplex": {
-  "y_min": 209.28,
-  "ground_min": 209.63,
+  "y_min": 209.1,
+  "ground_min": 209.5,
   "ground_max": 210.27,
-  "gap": -0.991
+  "gap": -1.171
  },
  "grounding_rathaus": {
   "y_min": 206.56,
-  "ground_min": 204.44,
-  "ground_max": 207.44,
-  "gap": -0.884
+  "ground_min": 204.74,
+  "ground_max": 207.45,
+  "gap": -0.887
  },
  "grounding_aquapark": {
   "y_min": 211.4,
-  "ground_min": 212.3,
+  "ground_min": 212.27,
   "ground_max": 213.25,
   "gap": -1.854
  },
  "ext_proximity_cineplex": {
-  "tested_verts": 22184,
+  "tested_verts": 25448,
   "min_vert_dist_m": 0.0215,
   "coincident_lt_2cm": 0
  },
  "ext_proximity_rathaus": {
-  "tested_verts": 15780,
-  "min_vert_dist_m": 0.171,
+  "tested_verts": 17484,
+  "min_vert_dist_m": 0.1045,
   "coincident_lt_2cm": 0
  },
  "ext_proximity_aquapark": {
-  "tested_verts": 21760,
+  "tested_verts": 23904,
   "min_vert_dist_m": 0.1473,
   "coincident_lt_2cm": 0
  },
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
  "masks_count": 0,
- "registered_entries": 2502,
+ "registered_entries": 2530,
  "cyrillic_module_files": [],
  "errors": [],
  "ok": true

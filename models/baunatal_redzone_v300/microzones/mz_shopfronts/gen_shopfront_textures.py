@@ -435,6 +435,122 @@ def build_misc_textures():
     return uv
 
 
+def generate_planter_greens_mask():
+    """Generate crisp alpha-MASK boxwood foliage card atlas (384x384 RGBA PNG).
+
+    Used by SF_PlanterGreensMaskDE for crossed/cap planter foliage cards.
+    Binary alpha (0/255) for clean WebGL2 alpha-test clipping, zero opaque box cores.
+    """
+    S = 384
+    rng = np.random.default_rng(2198)
+    rgb = np.zeros((S, S, 3), dtype=np.uint8)
+    rgb[:, :] = (26, 62, 24)
+    alpha = np.zeros((S, S), dtype=np.uint8)
+
+    im = Image.fromarray(rgb, mode="RGB")
+    dr = ImageDraw.Draw(im)
+    mask = Image.new("L", (S, S), 0)
+    dm = ImageDraw.Draw(mask)
+
+    # Soft rounded cushion silhouette bounds (leave 4% transparent border margin)
+    cx, cy = S * 0.5, S * 0.52
+    rx, ry = S * 0.455, S * 0.445
+
+    def inside_cushion(px, py, margin=0.0):
+        dx = (px - cx) / (rx * (1.0 - margin))
+        dy = (py - cy) / (ry * (1.0 - margin))
+        r2 = dx * dx + dy * dy
+        # Slight organic lobing / angular clipped-boxwood outline
+        ang = math.atan2(dy, dx)
+        lob = 1.0 + 0.045 * math.sin(ang * 5.0 + 0.7) + 0.03 * math.cos(ang * 8.0 - 0.4)
+        return r2 <= lob * lob
+
+    # 1. Dense opaque core silhouette of clipped boxwood (still leafy rim via leaf overdraw)
+    sil_pts = []
+    for k in range(96):
+        ang = 2.0 * math.pi * k / 96.0
+        lob = 1.0 + 0.045 * math.sin(ang * 5.0 + 0.7) + 0.03 * math.cos(ang * 8.0 - 0.4)
+        sil_pts.append((cx + rx * lob * math.cos(ang), cy + ry * lob * math.sin(ang)))
+    dr.polygon(sil_pts, fill=(24, 58, 22))
+    dm.polygon(sil_pts, fill=255)
+
+    # 2. Layered boxwood leaf clusters (thousands of small oval leaves, brightest toward top-left)
+    n_leaf = 2400
+    for k in range(n_leaf):
+        # Uniform sample inside cushion, biased slightly denser at perimeter for crisp silhouette
+        th = rng.uniform(0.0, 2.0 * math.pi)
+        rr = math.sqrt(rng.uniform(0.0, 1.0))
+        if rng.random() < 0.25:
+            rr = rng.uniform(0.80, 1.02)
+        px = cx + rx * rr * math.cos(th)
+        py = cy + ry * rr * math.sin(th)
+        if not inside_cushion(px, py, margin=-0.03):
+            continue
+        # Light direction top-left
+        lx = (px - cx) / rx
+        ly = (py - cy) / ry
+        shade = 0.50 + 0.32 * (-0.55 * lx - 0.65 * ly) + rng.normal(0.0, 0.11)
+        if rr > 0.86:
+            shade -= 0.12
+        shade = float(np.clip(shade, 0.0, 1.0))
+        # Boxwood greens: dark olive to sunlit mid-green
+        cr = int(22 + 74 * shade + rng.uniform(-6, 6))
+        cg = int(58 + 92 * shade + rng.uniform(-8, 8))
+        cb = int(20 + 40 * shade + rng.uniform(-4, 4))
+        cr = max(12, min(120, cr))
+        cg = max(42, min(164, cg))
+        cb = max(12, min(72, cb))
+        # Small leaf ellipse oriented outward + slight random rotation
+        ang = math.atan2(py - cy, px - cx) + rng.uniform(-0.9, 0.9)
+        lw = rng.uniform(5.2, 9.5)
+        lh = rng.uniform(2.8, 5.2)
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts = []
+        for j in range(10):
+            a = 2.0 * math.pi * j / 10.0
+            ex = lw * math.cos(a)
+            ey = lh * math.sin(a)
+            pts.append((px + ex * ca - ey * sa, py + ex * sa + ey * ca))
+        col = (cr, cg, cb)
+        dr.polygon(pts, fill=col)
+        dm.polygon(pts, fill=255)
+
+    # 3. Sparse bright leaf highlights near the top-left crown
+    for k in range(320):
+        th = rng.uniform(0.0, 2.0 * math.pi)
+        rr = rng.uniform(0.0, 0.82)
+        px = cx + rx * rr * math.cos(th)
+        py = cy + ry * rr * math.sin(th)
+        if (px - cx) / rx * 0.6 + (py - cy) / ry * 0.8 > 0.15:
+            continue
+        if not inside_cushion(px, py, margin=0.03):
+            continue
+        ang = rng.uniform(0.0, 2.0 * math.pi)
+        lw = rng.uniform(4.0, 7.2)
+        lh = rng.uniform(2.0, 3.6)
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts = []
+        for j in range(8):
+            a = 2.0 * math.pi * j / 8.0
+            ex = lw * math.cos(a)
+            ey = lh * math.sin(a)
+            pts.append((px + ex * ca - ey * sa, py + ex * sa + ey * ca))
+        col = (int(rng.uniform(96, 138)), int(rng.uniform(140, 178)), int(rng.uniform(58, 88)))
+        dr.polygon(pts, fill=col)
+        dm.polygon(pts, fill=255)
+
+    arr = np.asarray(im, dtype=np.uint8)
+    al = np.asarray(mask, dtype=np.uint8)
+    # Binary alpha for clean WebGL2 MASK clip; keep leaf-colored RGB in transparent texels
+    al = np.where(al >= 128, 255, 0).astype(np.uint8)
+    rgba = np.dstack([arr, al])
+    out = Image.fromarray(rgba, mode="RGBA")
+    p = os.path.join(TEX_DIR, "sf_planter_greens_mask.png")
+    save_png(out, p)
+    print(f"[tex] planter greens alpha-MASK generated: {p} cover={float((al > 0).mean()):.3f}")
+    return p
+
+
 # ==============================================================================
 # 5. PBR Material Maps (baseline SOF0 JPEG 256x256): Anthracite, Brushed Alu, Timber
 # ==============================================================================
@@ -513,6 +629,7 @@ def main():
     flag_uv, flag_sz = build_flag_atlas()
     misc_uv = build_misc_textures()
     generate_pbr_maps()
+    generate_planter_greens_mask()
     meta = {
         "pylon_uv": pylon_uv,
         "pylon_atlas_size": pylon_sz,

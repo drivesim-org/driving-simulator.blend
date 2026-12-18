@@ -34,14 +34,14 @@
       "id": "bz_z4_altenbauna_streetscape",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_altenbauna_streetscape.blend",
-      "size_mib": 3.425,
-      "verts": 71679,
-      "polys": 20264,
+      "size_mib": 2.894,
+      "verts": 57873,
+      "polys": 15662,
       "materials": 48,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
         "errors": [],
-        "size_mib": 3.425,
+        "size_mib": 2.894,
         "image_count": 23,
         "mesh_count": 1,
         "material_count": 38

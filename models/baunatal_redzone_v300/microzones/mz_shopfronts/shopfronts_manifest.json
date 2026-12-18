@@ -9,7 +9,7 @@
  "anchor_y": 213.5804,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_shopfronts_plazas.glb",
- "glb_size_mib": 1.1158,
+ "glb_size_mib": 1.159,
  "counts": {
   "total_items": 45,
   "cart_shelters": 6,
@@ -20,8 +20,8 @@
   "planters": 3,
   "ev_stations": 4
  },
- "vertices": 26616,
- "triangles": 12812,
+ "vertices": 26020,
+ "triangles": 12514,
  "materials": [
   "SF_GalvSteelDE",
   "SF_ConcreteDE",
@@ -39,7 +39,7 @@
   "SF_ParasolFabricDE",
   "SF_TimberDE",
   "SF_SoilDE",
-  "SF_PlanterGreensDE"
+  "SF_PlanterGreensMaskDE"
  ],
  "items": [
   {
@@ -70,11 +70,11 @@
    "id": "sw_ecenter_south_1",
    "kind": "cart_shelter",
    "zone": "ECenter/South",
-   "x": 945.0,
+   "x": 950.0,
    "z": -47.0,
    "yaw": 0,
-   "y_ref": 203.35,
-   "y_bot": 202.4,
+   "y_ref": 203.52,
+   "y_bot": 202.57,
    "L": 2.5,
    "W": 1.35
   },
@@ -539,10 +539,10 @@
    "kind": "pylon",
    "zone": "Kirchbaunaer",
    "x": 992.5,
-   "z": -285.0,
+   "z": -286.25,
    "yaw": 90,
-   "y_ref": 204.88,
-   "y_bot": 203.93,
+   "y_ref": 204.9,
+   "y_bot": 203.95,
    "L": 1.0,
    "W": 0.45
   },
@@ -563,10 +563,10 @@
    "kind": "ev_station",
    "zone": "Kirchbaunaer",
    "x": 1004.0,
-   "z": -275.5,
+   "z": -274.75,
    "yaw": 0,
-   "y_ref": 204.416,
-   "y_bot": 203.466,
+   "y_ref": 204.382,
+   "y_bot": 203.432,
    "L": 1.2,
    "W": 1.3
   },

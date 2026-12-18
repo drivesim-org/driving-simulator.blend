@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.186,
+    "size_mib": 2.0071,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,7 +20,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00536,
+    "wavy_curb_max_curv": 0.00539,
     "max_parking_above_fsb_m": 0.02,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 35.61,
@@ -582,8 +582,8 @@
         "name": "K1_ns_road_east",
         "n_pts": 39,
         "length_m": 76.0,
-        "max_curv_fine": 0.0014,
-        "max_curv_1m": 0.00279,
+        "max_curv_fine": 0.00142,
+        "max_curv_1m": 0.00283,
         "max_step_1m": 0.0146,
         "min_gap_vs_fsb_kerb_m": 0.036,
         "max_gap_vs_fsb_kerb_m": 0.044
@@ -592,8 +592,8 @@
         "name": "K2_branch_road_west",
         "n_pts": 46,
         "length_m": 92.57,
-        "max_curv_fine": 0.00536,
-        "max_curv_1m": 0.00883,
+        "max_curv_fine": 0.00539,
+        "max_curv_1m": 0.00895,
         "max_step_1m": 0.0249,
         "min_gap_vs_fsb_kerb_m": 0.036,
         "max_gap_vs_fsb_kerb_m": 0.044
@@ -606,7 +606,7 @@
         "max_curv_1m": 0.00041,
         "max_step_1m": 0.034,
         "min_gap_vs_fsb_kerb_m": 0.036,
-        "max_gap_vs_fsb_kerb_m": 0.0427
+        "max_gap_vs_fsb_kerb_m": 0.0426
       }
     ],
     "parking_aprons": [
@@ -939,8 +939,9 @@
           466.2,
           -288.4
         ],
-        "stations": 28,
+        "stations": 19,
         "len_m": 13.6,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -952,8 +953,9 @@
           466.8,
           -281.2
         ],
-        "stations": 14,
+        "stations": 10,
         "len_m": 6.6,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -965,8 +967,9 @@
           514.4,
           -260.2
         ],
-        "stations": 11,
+        "stations": 8,
         "len_m": 4.8,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -978,8 +981,9 @@
           524.8,
           -249.6
         ],
-        "stations": 20,
+        "stations": 14,
         "len_m": 9.4,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -991,8 +995,9 @@
           420.6,
           -282.0
         ],
-        "stations": 17,
+        "stations": 12,
         "len_m": 8.2,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -1004,8 +1009,9 @@
           420.6,
           -256.0
         ],
-        "stations": 40,
+        "stations": 27,
         "len_m": 20.2,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -1017,8 +1023,9 @@
           549.4,
           -181.6
         ],
-        "stations": 15,
+        "stations": 10,
         "len_m": 6.8,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -1030,8 +1037,9 @@
           660.8,
           -271.4
         ],
-        "stations": 11,
+        "stations": 8,
         "len_m": 5.0,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -1043,8 +1051,9 @@
           660.8,
           -247.2
         ],
-        "stations": 24,
+        "stations": 17,
         "len_m": 11.8,
+        "leaf_layers": 4,
         "solid_core": false
       },
       {
@@ -1056,8 +1065,9 @@
           629.8,
           -258.0
         ],
-        "stations": 32,
+        "stations": 22,
         "len_m": 16.0,
+        "leaf_layers": 4,
         "solid_core": false
       }
     ],

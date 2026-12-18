@@ -9,18 +9,18 @@
  "anchor_y": 208.82352,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_road_markings_v2.glb",
- "glb_size_mib": 2.4551,
+ "glb_size_mib": 2.3652,
  "counts": {
   "stop_lines": 23,
   "shark_teeth": 54,
-  "arrows": 102,
-  "manholes": 101,
-  "gullies": 79,
-  "tar_seams": 24
+  "arrows": 98,
+  "manholes": 67,
+  "gullies": 76,
+  "tar_seams": 21
  },
- "total_items": 383,
- "vertices": 24609,
- "triangles": 34254,
+ "total_items": 339,
+ "vertices": 22184,
+ "triangles": 31460,
  "materials": [
   "RM_WhiteThermoPaintMarking",
   "RM_GullyCastIron",
@@ -1056,58 +1056,6 @@
     "z": -659.53,
     "fwd": false,
     "lane_off": 1.62,
-    "spec": {
-     "through": true
-    },
-    "n_tris": 190
-   },
-   {
-    "kind": "Z297_arrow",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1026.02,
-    "z": 94.21,
-    "fwd": true,
-    "lane_off": 1.75,
-    "spec": {
-     "through": true
-    },
-    "n_tris": 190
-   },
-   {
-    "kind": "Z297_arrow",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1041.89,
-    "z": 128.85,
-    "fwd": true,
-    "lane_off": 1.75,
-    "spec": {
-     "through": true
-    },
-    "n_tris": 190
-   },
-   {
-    "kind": "Z297_arrow",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1029.26,
-    "z": 92.89,
-    "fwd": true,
-    "lane_off": -1.75,
-    "spec": {
-     "through": true
-    },
-    "n_tris": 190
-   },
-   {
-    "kind": "Z297_arrow",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1045.05,
-    "z": 127.33,
-    "fwd": true,
-    "lane_off": -1.75,
     "spec": {
      "through": true
     },
@@ -2292,26 +2240,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 180,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 813.76,
-    "z": -660.37,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2399,
-    "road_name": "Theodor-Heuss-Allee",
-    "x": 634.48,
-    "z": 197.33,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1024.37,
-    "z": 80.85,
+    "x": 813.46,
+    "z": -659.26,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2319,8 +2249,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 2483,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": -26.9,
-    "z": -680.33,
+    "x": -26.72,
+    "z": -679.18,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2328,8 +2258,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 2483,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 16.57,
-    "z": -687.1,
+    "x": 16.75,
+    "z": -685.96,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2337,8 +2267,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 2485,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -369.47,
-    "z": -622.16,
+    "x": -370.62,
+    "z": -622.26,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2346,71 +2276,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 2485,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -371.49,
+    "x": -372.65,
     "z": -583.09,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2557,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1061.16,
-    "z": -308.52,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2557,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1043.42,
-    "z": -271.57,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2557,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1026.42,
-    "z": -234.27,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2558,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1003.89,
-    "z": -180.52,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2559,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 985.4,
-    "z": -121.21,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 2559,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 980.06,
-    "z": -78.64,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 9399,
-    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1153.18,
-    "z": -502.59,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2418,17 +2285,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 9496,
     "road_name": "Rudolf-Diesel-Stra\u00dfe",
-    "x": 569.36,
-    "z": -104.08,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 9497,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 955.75,
-    "z": -360.06,
+    "x": 570.06,
+    "z": -104.02,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2436,8 +2294,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 15733,
     "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1085.65,
-    "z": 229.51,
+    "x": 1084.69,
+    "z": 230.0,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2445,8 +2303,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 30671,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 203.21,
-    "z": -728.16,
+    "x": 203.47,
+    "z": -727.03,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2454,8 +2312,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 30671,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 330.08,
-    "z": -748.81,
+    "x": 330.09,
+    "z": -747.65,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2463,8 +2321,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 30671,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 373.08,
-    "z": -749.23,
+    "x": 373.09,
+    "z": -748.08,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2472,8 +2330,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 62934,
     "road_name": "Rudolf-Diesel-Stra\u00dfe",
-    "x": 562.57,
-    "z": 82.68,
+    "x": 563.26,
+    "z": 82.57,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2481,8 +2339,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 71150,
     "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1118.63,
-    "z": 294.64,
+    "x": 1117.45,
+    "z": 295.27,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2490,8 +2348,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 72961,
     "road_name": "Rudolf-Diesel-Stra\u00dfe",
-    "x": 556.34,
-    "z": -201.38,
+    "x": 557.15,
+    "z": -201.56,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2499,44 +2357,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 72963,
     "road_name": "Rudolf-Diesel-Stra\u00dfe",
-    "x": 558.72,
-    "z": 36.82,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 73051,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 751.62,
-    "z": -347.06,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 73051,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 796.35,
-    "z": -351.71,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 81591,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 919.43,
-    "z": -641.49,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 81591,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 964.42,
-    "z": -642.02,
+    "x": 559.35,
+    "z": 36.85,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2544,8 +2366,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 81593,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 874.97,
-    "z": -645.97,
+    "x": 874.85,
+    "z": -644.83,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2553,17 +2375,17 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 91566,
     "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 989.9,
-    "z": -65.89,
+    "x": 992.48,
+    "z": -66.0,
     "radius_m": 0.325,
     "n_tris": 48
    },
    {
     "kind": "Kanaldeckel_DIN",
-    "edge_id": 113662,
+    "edge_id": 91566,
     "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1021.57,
-    "z": 124.86,
+    "x": 993.73,
+    "z": -111.02,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2571,8 +2393,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 144181,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 571.46,
-    "z": 233.14,
+    "x": 570.96,
+    "z": 232.1,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2580,8 +2402,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 144183,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 518.18,
-    "z": 258.75,
+    "x": 517.68,
+    "z": 257.71,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2589,8 +2411,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 144184,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 437.12,
-    "z": 297.1,
+    "x": 436.87,
+    "z": 296.58,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2598,8 +2420,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 144186,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 349.41,
-    "z": 331.3,
+    "x": 349.25,
+    "z": 330.74,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2607,17 +2429,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 144188,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 294.53,
-    "z": 344.79,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 144189,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1027.2,
-    "z": 113.72,
+    "x": 294.38,
+    "z": 343.85,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2625,35 +2438,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 144192,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 1041.52,
-    "z": -638.44,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 144956,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 567.93,
-    "z": -313.74,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 144956,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 606.33,
-    "z": -320.54,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 144956,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 644.73,
-    "z": -327.35,
+    "x": 1041.25,
+    "z": -637.32,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2661,8 +2447,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 148427,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 810.34,
-    "z": -357.77,
+    "x": 810.2,
+    "z": -360.35,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2670,17 +2456,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 148427,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 765.47,
-    "z": -354.42,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 149556,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 664.28,
-    "z": -338.63,
+    "x": 765.22,
+    "z": -356.99,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2688,53 +2465,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 153380,
     "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 993.69,
-    "z": -35.71,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 172464,
-    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1094.19,
-    "z": -371.01,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 172464,
-    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1116.09,
-    "z": -409.06,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 172876,
-    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1123.66,
-    "z": -437.39,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 172876,
-    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1105.11,
-    "z": -398.6,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 172876,
-    "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1081.66,
-    "z": -362.63,
+    "x": 994.96,
+    "z": -35.86,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2742,26 +2474,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 172885,
     "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1149.63,
-    "z": -474.68,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 173227,
-    "road_name": "Theodor-Heuss-Allee",
-    "x": 181.74,
-    "z": 394.4,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 173227,
-    "road_name": "Theodor-Heuss-Allee",
-    "x": 166.43,
-    "z": 435.65,
+    "x": 1150.6,
+    "z": -474.22,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2770,7 +2484,7 @@
     "edge_id": 173845,
     "road_name": "Friedrich-Ebert-Allee",
     "x": -175.84,
-    "z": -354.46,
+    "z": -353.38,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2778,8 +2492,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 173846,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": -128.42,
-    "z": -354.42,
+    "x": -128.44,
+    "z": -353.34,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2787,8 +2501,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 173846,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": -88.45,
-    "z": -353.31,
+    "x": -88.48,
+    "z": -352.23,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2797,7 +2511,7 @@
     "edge_id": 173846,
     "road_name": "Friedrich-Ebert-Allee",
     "x": -8.43,
-    "z": -351.07,
+    "z": -349.99,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2805,8 +2519,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 173848,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 188.32,
-    "z": -322.7,
+    "x": 188.15,
+    "z": -321.63,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2814,8 +2528,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -280.39,
-    "z": -214.58,
+    "x": -281.48,
+    "z": -214.2,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2823,8 +2537,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -262.18,
-    "z": -130.75,
+    "x": -263.31,
+    "z": -130.51,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2832,8 +2546,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -244.11,
-    "z": -46.67,
+    "x": -245.24,
+    "z": -46.43,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2841,8 +2555,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -238.4,
-    "z": -4.41,
+    "x": -239.56,
+    "z": -4.34,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2850,8 +2564,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -233.0,
-    "z": 81.42,
+    "x": -234.15,
+    "z": 81.49,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2859,8 +2573,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -232.01,
-    "z": 167.24,
+    "x": -233.17,
+    "z": 167.22,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2868,8 +2582,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -237.36,
-    "z": 252.91,
+    "x": -234.61,
+    "z": 209.98,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2877,8 +2591,17 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 201513,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -241.27,
-    "z": 295.73,
+    "x": -238.51,
+    "z": 252.81,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 201513,
+    "road_name": "Schulze-Delitzsch-Stra\u00dfe",
+    "x": -242.42,
+    "z": 295.63,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2886,8 +2609,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 208383,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 920.4,
-    "z": -365.88,
+    "x": 959.54,
+    "z": -368.33,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2895,8 +2618,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 208383,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 881.44,
-    "z": -363.72,
+    "x": 920.35,
+    "z": -366.95,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2904,8 +2627,17 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 208383,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 842.52,
-    "z": -361.18,
+    "x": 881.37,
+    "z": -364.8,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 208383,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 842.45,
+    "z": -362.26,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2913,8 +2645,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 215242,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -246.08,
-    "z": 324.73,
+    "x": -247.23,
+    "z": 324.59,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2923,16 +2655,7 @@
     "edge_id": 222323,
     "road_name": "Friedrich-Ebert-Allee",
     "x": -208.63,
-    "z": -354.41,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224132,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 619.14,
-    "z": -330.42,
+    "z": -353.33,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2940,8 +2663,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 224580,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 587.86,
-    "z": -715.67,
+    "x": 587.59,
+    "z": -714.55,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2949,8 +2672,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 224581,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 520.74,
-    "z": -730.59,
+    "x": 520.46,
+    "z": -729.47,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2958,8 +2681,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 224581,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 558.56,
-    "z": -721.09,
+    "x": 558.27,
+    "z": -719.97,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2967,8 +2690,17 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 224582,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 418.66,
-    "z": -745.91,
+    "x": 418.53,
+    "z": -744.76,
+    "radius_m": 0.325,
+    "n_tris": 48
+   },
+   {
+    "kind": "Kanaldeckel_DIN",
+    "edge_id": 224582,
+    "road_name": "Altenritter Stra\u00dfe",
+    "x": 458.27,
+    "z": -740.22,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2976,8 +2708,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 224584,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 670.2,
-    "z": -695.3,
+    "x": 669.92,
+    "z": -694.18,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -2985,62 +2717,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 224584,
     "road_name": "Altenritter Stra\u00dfe",
-    "x": 710.97,
-    "z": -685.24,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224597,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 1222.69,
-    "z": -583.23,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224603,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 1145.84,
-    "z": -616.17,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224605,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 1065.01,
-    "z": -643.94,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224605,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 1023.62,
-    "z": -650.52,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224606,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 977.62,
-    "z": -651.9,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 224606,
-    "road_name": "Altenritter Stra\u00dfe",
-    "x": 934.64,
-    "z": -650.7,
+    "x": 710.69,
+    "z": -684.12,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3048,8 +2726,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 225460,
     "road_name": "Rudolf-Diesel-Stra\u00dfe",
-    "x": 531.82,
-    "z": -290.36,
+    "x": 532.51,
+    "z": -290.52,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3057,8 +2735,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 229917,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -308.04,
-    "z": -288.13,
+    "x": -309.13,
+    "z": -287.75,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3066,8 +2744,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 229918,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -353.55,
-    "z": -423.79,
+    "x": -354.67,
+    "z": -423.54,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3075,35 +2753,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 229919,
     "road_name": "Schulze-Delitzsch-Stra\u00dfe",
-    "x": -369.91,
-    "z": -537.02,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 235237,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1022.47,
-    "z": -212.78,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 235237,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1039.95,
-    "z": -249.85,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 235237,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1057.62,
-    "z": -286.84,
+    "x": -371.06,
+    "z": -536.91,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3111,8 +2762,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 238623,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 259.1,
-    "z": -312.08,
+    "x": 258.94,
+    "z": -311.01,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3120,8 +2771,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 238787,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 321.25,
-    "z": -303.63,
+    "x": 321.14,
+    "z": -302.36,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3129,8 +2780,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 238788,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 351.49,
-    "z": -301.92,
+    "x": 351.44,
+    "z": -300.59,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3138,26 +2789,17 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 238789,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 416.68,
-    "z": -300.03,
+    "x": 416.66,
+    "z": -298.7,
     "radius_m": 0.325,
     "n_tris": 48
    },
    {
     "kind": "Kanaldeckel_DIN",
-    "edge_id": 261563,
-    "road_name": "Theodor-Heuss-Allee",
-    "x": 925.81,
-    "z": 174.87,
-    "radius_m": 0.325,
-    "n_tris": 48
-   },
-   {
-    "kind": "Kanaldeckel_DIN",
-    "edge_id": 261567,
-    "road_name": "Theodor-Heuss-Allee",
-    "x": 985.49,
-    "z": 169.95,
+    "edge_id": 238789,
+    "road_name": "Friedrich-Ebert-Allee",
+    "x": 460.91,
+    "z": -300.55,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3165,17 +2807,17 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 261567,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 1028.14,
-    "z": 158.71,
+    "x": 985.65,
+    "z": 170.72,
     "radius_m": 0.325,
     "n_tris": 48
    },
    {
     "kind": "Kanaldeckel_DIN",
-    "edge_id": 261575,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1058.54,
-    "z": 179.9,
+    "edge_id": 261567,
+    "road_name": "Theodor-Heuss-Allee",
+    "x": 1028.35,
+    "z": 159.46,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3183,8 +2825,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 262103,
     "road_name": "Heinrich-Nordhoff-Stra\u00dfe",
-    "x": 1135.99,
-    "z": -467.51,
+    "x": 1135.0,
+    "z": -467.95,
     "radius_m": 0.325,
     "n_tris": 48
    },
@@ -3192,8 +2834,8 @@
     "kind": "Kanaldeckel_DIN",
     "edge_id": 283109,
     "road_name": "Theodor-Heuss-Allee",
-    "x": 672.7,
-    "z": 191.57,
+    "x": 672.93,
+    "z": 192.23,
     "radius_m": 0.325,
     "n_tris": 48
    }
@@ -3245,16 +2887,6 @@
     "road_name": "Altenritter Stra\u00dfe",
     "x": 847.31,
     "z": -650.32,
-    "along_m": 0.5,
-    "width_m": 0.34,
-    "n_tris": 12
-   },
-   {
-    "kind": "Regeneinlauf_Gully",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1041.06,
-    "z": 115.98,
     "along_m": 0.5,
     "width_m": 0.34,
     "n_tris": 12
@@ -3833,16 +3465,6 @@
     "kind": "Regeneinlauf_Gully",
     "edge_id": 208383,
     "road_name": "Friedrich-Ebert-Allee",
-    "x": 961.58,
-    "z": -368.24,
-    "along_m": 0.5,
-    "width_m": 0.34,
-    "n_tris": 12
-   },
-   {
-    "kind": "Regeneinlauf_Gully",
-    "edge_id": 208383,
-    "road_name": "Friedrich-Ebert-Allee",
     "x": 931.38,
     "z": -367.42,
     "along_m": 0.5,
@@ -3855,16 +3477,6 @@
     "road_name": "Friedrich-Ebert-Allee",
     "x": 871.39,
     "z": -364.16,
-    "along_m": 0.5,
-    "width_m": 0.34,
-    "n_tris": 12
-   },
-   {
-    "kind": "Regeneinlauf_Gully",
-    "edge_id": 210448,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1001.02,
-    "z": 59.91,
     "along_m": 0.5,
     "width_m": 0.34,
     "n_tris": 12
@@ -4002,15 +3614,6 @@
    },
    {
     "kind": "TarSeamRepair",
-    "edge_id": 2400,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1038.1,
-    "z": 116.79,
-    "length_m": 9.0,
-    "n_tris": 96
-   },
-   {
-    "kind": "TarSeamRepair",
     "edge_id": 2559,
     "road_name": "Kirchbaunaer Stra\u00dfe",
     "x": 984.03,
@@ -4092,15 +3695,6 @@
    },
    {
     "kind": "TarSeamRepair",
-    "edge_id": 144189,
-    "road_name": "Kirchbaunaer Stra\u00dfe",
-    "x": 1030.39,
-    "z": 120.94,
-    "length_m": 13.8,
-    "n_tris": 148
-   },
-   {
-    "kind": "TarSeamRepair",
     "edge_id": 144192,
     "road_name": "Altenritter Stra\u00dfe",
     "x": 1048.42,
@@ -4170,15 +3764,6 @@
     "z": -496.57,
     "length_m": 9.0,
     "n_tris": 96
-   },
-   {
-    "kind": "TarSeamRepair",
-    "edge_id": 238623,
-    "road_name": "Friedrich-Ebert-Allee",
-    "x": 269.52,
-    "z": -312.16,
-    "length_m": 12.6,
-    "n_tris": 136
    },
    {
     "kind": "TarSeamRepair",

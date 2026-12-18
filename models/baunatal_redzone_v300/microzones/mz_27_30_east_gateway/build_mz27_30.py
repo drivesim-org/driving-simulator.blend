@@ -350,7 +350,7 @@ def add_single_granite_kerb(scene, pts_xz, side=+1, curb_w=0.16, curb_h=0.125, n
 # ==============================================================================
 
 def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.22, min_height=0.70,
-                       mat="stone_wall_de", cap_mat="BordsteinGranitDE", name="retaining_wall"):
+                       mat="stone_wall_de", cap_mat="granite_de", name="retaining_wall"):
     for i in range(len(pts_xz) - 1):
         x0, z0 = float(pts_xz[i][0]), float(pts_xz[i][1])
         x1, z1 = float(pts_xz[i + 1][0]), float(pts_xz[i + 1][1])
@@ -638,7 +638,9 @@ def build_corner_facade_overlay(scene):
         "L": L,
     }
     wall_mat = "plaster_warm_de"
-    trim_mat = "BordsteinGranitDE"
+    # Granite trim is internal decorative masonry: use granite_de (non-curb name)
+    # so the wavy-curb auditor never misclassifies stair/balcony trims as kerbs.
+    trim_mat = "granite_de"
     y_base = 202.40
     y_pl = 204.60
     floors, floor_h = 3, 2.95
@@ -828,9 +830,11 @@ def build_corner_facade_overlay(scene):
         emit_wall_quad((ridge_mid0[0] + n[0] * 0.08, ridge_mid0[1] + n[1] * 0.08),
                        (ridge_mid1[0] + n[0] * 0.08, ridge_mid1[1] + n[1] * 0.08),
                        y_ridge - 0.05, top_y, side_n, "roof_clay_de")
-    # Downspouts at both corners
+    # Downspouts at both corners (buried below FSB along the sloped terrain so
+    # the elevation/plinth/downspout component is anchored with zero gap)
     for pt in (P0 + n * (over_f + 0.04) - u_dir * 0.18, P1 + n * (over_f + 0.04) + u_dir * 0.18):
-        lc = scene.to_local(pt[0], y_pl - 0.15, pt[1])
+        gy_ds = sample_road_or_ground_y_safe(scene.fsb, float(pt[0]), float(pt[1]))
+        lc = scene.to_local(pt[0], min(y_pl - 0.15, gy_ds - 0.45), pt[1])
         zt = scene.to_local(pt[0], y_eave - 0.28, pt[1])[2]
         scene.mesh.add_cylinder_world(lc[0], lc[1], lc[2], zt, 0.052, "GalvSteelDE", segs=8, cap_top=False)
     # Two brick chimneys on the ridge
@@ -967,11 +971,11 @@ def add_chimney(scene, bld, cx, cz, width=0.62, depth=0.50, above_ridge=1.05, ma
         scene.to_local(bx0 - 0.06, y_top, bz1 + 0.06),
     ]
     scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (cap_pts[0], cap_pts[1], cap_pts[2], cap_pts[3])],
-                        "BordsteinGranitDE", uvs=[(0, 0), (0.8, 0), (0.8, 0.6), (0, 0.6)], smooth=False)
+                        "granite_de", uvs=[(0, 0), (0.8, 0), (0.8, 0.6), (0, 0.6)], smooth=False)
     for i in range(4):
         j = (i + 1) % 4
         a, b, c, d = cap_pts[i], cap_pts[j], cap_pts[j + 4], cap_pts[i + 4]
-        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a, b, c, d)], "BordsteinGranitDE",
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a, b, c, d)], "granite_de",
                             uvs=[(0, 0), (1, 0), (1, 0.2), (0, 0.2)], smooth=False)
     for ox in (-0.14, 0.14):
         c_loc = scene.to_local(cx + ox, y_top + 0.08, cz)
@@ -1067,6 +1071,11 @@ def compact_window_recessed(
         _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ym - 0.020, ym + 0.020, fd1, frame_mat)
     else:
         _emit_face_quad(scene, frame, u_center - 0.022, u_center + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+        # Split the head frame into two quads meeting at u_center so the center
+        # mullion top vertex welds to the grounded outer frame/wall component
+        # (prevents the 4-vertex mullion from becoming a standalone floating comp).
+        _emit_face_quad(scene, frame, u0 + fw, u_center, y1 - fw, y1, fd1, frame_mat)
+        _emit_face_quad(scene, frame, u_center, u1 - fw, y1 - fw, y1, fd1, frame_mat)
         if height > 1.74:
             y_tr = y0 + height * 0.77
             _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y_tr - 0.018, y_tr + 0.018, fd1, frame_mat)
@@ -1140,7 +1149,7 @@ def compact_emit_stairwell_bay(self, fr, cfg):
                          uvs=[(0, 0), (1, 0), (0.5, 0.8)], smooth=False)
     else:
         _emit_face_quad(sc, fr, u0, u1, y1, top_y, 0.04, fmat)
-        _emit_face_quad(sc, fr, u0 - 0.02, u1 + 0.02, top_y, top_y + 0.06, 0.06, "BordsteinGranitDE")
+        _emit_face_quad(sc, fr, u0 - 0.02, u1 + 0.02, top_y, top_y + 0.06, 0.06, "granite_de")
 
 
 def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
@@ -1174,7 +1183,7 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
     _emit_depth_quad(sc, fr, slab_u0, floor_y - slab_thick, floor_y, 0.0, depth, slab_mat, facing_u_sign=+1.0)
     _emit_depth_quad(sc, fr, slab_u1, floor_y - slab_thick, floor_y, 0.0, depth, slab_mat, facing_u_sign=-1.0)
     _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_thick - 0.11, floor_y - slab_thick, depth - 0.10, slab_mat)
-    _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_thick, floor_y - slab_thick + 0.02, depth + 0.008, "BordsteinGranitDE")
+    _emit_face_quad(sc, fr, slab_u0, slab_u1, floor_y - slab_thick, floor_y - slab_thick + 0.02, depth + 0.008, "granite_de")
 
     ph = float(cfg["parapet_h"])
     y_rb = floor_y
@@ -1182,8 +1191,8 @@ def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
     if cfg["style"] == "chamfered_concrete":
         pw = 0.12
         _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rb, y_rt, depth - pw, slab_mat)
-        _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rt, y_rt + 0.04, depth - pw - 0.015, "BordsteinGranitDE")
-        _emit_hdepth_quad(sc, fr, slab_u0, slab_u1, y_rt + 0.04, depth - pw - 0.015, depth, "BordsteinGranitDE", facing_y_sign=+1.0)
+        _emit_face_quad(sc, fr, slab_u0, slab_u1, y_rt, y_rt + 0.04, depth - pw - 0.015, "granite_de")
+        _emit_hdepth_quad(sc, fr, slab_u0, slab_u1, y_rt + 0.04, depth - pw - 0.015, depth, "granite_de", facing_y_sign=+1.0)
         _emit_depth_quad(sc, fr, slab_u0, y_rb, y_rt, 0.0, depth - 0.02, slab_mat, facing_u_sign=+1.0)
         _emit_depth_quad(sc, fr, slab_u1, y_rb, y_rt, 0.0, depth - 0.02, slab_mat, facing_u_sign=-1.0)
     else:
@@ -1252,7 +1261,7 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
     d_port = 0.11
     portal_mat = "PortalAnthraciteDE"
     leaf_mat = "DoorTimberDE" if timber else "DoorAnthraciteDE"
-    trim_mat = "BordsteinGranitDE"
+    trim_mat = "granite_de"
 
     for su0, su1 in ((u0 - 0.18, u0), (u1, u1 + 0.18)):
         _emit_face_box(scene, fr, su0, su1, y0, y1 + 0.18, 0.0, d_port, trim_mat)
@@ -1322,7 +1331,7 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
     d_panel = 0.040
     d_rib = 0.058
     d_port = 0.125
-    trim_mat = "BordsteinGranitDE"
+    trim_mat = "granite_de"
     for su0, su1 in ((u0 - 0.18, u0), (u1, u1 + 0.18)):
         _emit_face_box(scene, fr, su0, su1, y_bg, y1 + 0.20, 0.0, d_port, "concrete_conc")
     _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, trim_mat)
@@ -1343,7 +1352,8 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
 def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0.52):
     """Dense trimmed German garden hedge built STRICTLY from overlapping
     alphaMode=MASK botanical leaf cards (BotanicalLeafMaskDE / DarkDE).
-    Zero solid box cores, zero opaque geometry."""
+    Zero solid box cores, zero opaque geometry; 3 leaf cards per station
+    (<= 3-4 leaf layers low-overdraw)."""
     import random
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
@@ -1383,49 +1393,127 @@ def add_compact_hedge(scene, pts_xz, height=0.96, width=0.58, seed=42, spacing=0
         ux, uz, nx, nz = frames[idx]
         # local tangent yaw in Blender XY plane (local X east, local Y north = -world Z)
         base_yaw = math.atan2(-uz, ux)
-        yt = gy + height
-        # 1) Both sides at 3 vertical tiers (dense overlapping foliage wall)
+        # Buried skirt card spanning full hedge height on each side (2 vertical
+        # cards per station, low overdraw, grounded down to gy - 0.50 m).
         for side in (-1.0, 1.0):
-            for tier, frac in enumerate((0.24, 0.53, 0.82)):
-                lat = side * (width * 0.43 + rng.uniform(-0.015, 0.025))
-                px = wx + nx * lat + ux * rng.uniform(-0.07, 0.07)
-                pz = wz + nz * lat + uz * rng.uniform(-0.07, 0.07)
-                py = gy + height * frac + rng.uniform(-0.03, 0.03)
-                yaw_c = base_yaw + rng.uniform(-0.28, 0.28)
-                tilt = rng.uniform(-0.16, 0.16)
-                mat_c = choose_mats[(idx + tier + (0 if side < 0 else 1)) % 3]
-                add_card(px, py, pz, yaw_c, tilt, 0.33, 0.28, mat_c)
-        # 2) Internal perpendicular cross card (blocks see-through, still organic alpha-MASK)
-        px = wx + nx * rng.uniform(-0.02, 0.02)
-        pz = wz + nz * rng.uniform(-0.02, 0.02)
-        add_card(px, gy + height * 0.50, pz, base_yaw + math.pi * 0.5 + rng.uniform(-0.2, 0.2),
-                 rng.uniform(-0.10, 0.10), width * 0.40, height * 0.48,
-                 "BotanicalLeafDarkDE" if idx % 2 else "BotanicalLeafMaskDE")
-        # 3) Crown cards (2 tilted horizontal-ish cards)
-        for cu_shift, cr_yaw in ((rng.uniform(-0.16, -0.04), rng.uniform(0.0, math.tau)),
-                                 (rng.uniform(0.04, 0.16), rng.uniform(0.0, math.tau))):
-            px = wx + ux * cu_shift + nx * rng.uniform(-0.05, 0.05)
-            pz = wz + uz * cu_shift + nz * rng.uniform(-0.05, 0.05)
-            py = yt - 0.02 + rng.uniform(-0.025, 0.02)
-            cy_l, sy_l = math.cos(cr_yaw), math.sin(cr_yaw)
-            scene.add_foliage_card(
-                scene.to_local(px, py, pz),
-                (cy_l, sy_l, 0.10), (-sy_l * 0.88, cy_l * 0.88, 0.08), 0.35, 0.27,
-                mat_name="BotanicalLeafMaskDE" if (idx + int(cr_yaw * 10)) % 2 == 0 else "BotanicalLeafDarkDE",
-            )
-    # 4) End caps: 3 overlapping vertical cards at each end of the run
+            lat = side * (width * 0.43 + rng.uniform(-0.015, 0.025))
+            px = wx + nx * lat + ux * rng.uniform(-0.04, 0.04)
+            pz = wz + nz * lat + uz * rng.uniform(-0.04, 0.04)
+            yaw_c = base_yaw + rng.uniform(-0.22, 0.22)
+            tilt = rng.uniform(-0.10, 0.10)
+            cy_l, sy_l = math.cos(yaw_c), math.sin(yaw_c)
+            ct_l, st_l = math.cos(tilt), math.sin(tilt)
+            # card center anchored at ground so lower half is buried below FSB
+            base_y = gy - 0.50
+            top_y = gy + height * rng.uniform(0.93, 1.0)
+            half_v = 0.5 * (top_y - base_y)
+            center_y = 0.5 * (top_y + base_y)
+            add_card(px, center_y, pz, yaw_c, tilt, 0.36, half_v,
+                     "BotanicalLeafMaskDE" if (idx + (0 if side < 0 else 1)) % 2 == 0 else "BotanicalLeafDarkDE")
+        # Single tilted crown card per station
+        px = wx + ux * rng.uniform(-0.06, 0.06) + nx * rng.uniform(-0.03, 0.03)
+        pz = wz + uz * rng.uniform(-0.06, 0.06) + nz * rng.uniform(-0.03, 0.03)
+        py = gy + height - 0.04 + rng.uniform(-0.02, 0.02)
+        cr_yaw = rng.uniform(0.0, math.tau)
+        cy_l, sy_l = math.cos(cr_yaw), math.sin(cr_yaw)
+        scene.add_foliage_card(
+            scene.to_local(px, py, pz),
+            (cy_l, sy_l, 0.08), (-sy_l * 0.88, cy_l * 0.88, 0.08), 0.34, 0.24,
+            mat_name="BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE",
+        )
+    # End caps: single grounded vertical card at each end of the run
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
         wx, wz, gy = samples[idx]
         ux, uz, nx, nz = frames[idx]
         end_yaw = math.atan2(-uz, ux) + math.pi * 0.5
-        for frac in (0.24, 0.52, 0.80):
-            for latf in (-0.14, 0.14):
-                ex = wx + ux * sgn * 0.05 + nx * latf
-                ez = wz + uz * sgn * 0.05 + nz * latf
-                ey = gy + height * frac + rng.uniform(-0.02, 0.02)
-                add_card(ex, ey, ez, end_yaw + rng.uniform(-0.22, 0.22),
-                         rng.uniform(-0.14, 0.14), 0.31, 0.29,
-                         "BotanicalLeafMaskDE" if frac < 0.6 else "BotanicalLeafDarkDE")
+        ex = wx + ux * sgn * 0.05
+        ez = wz + uz * sgn * 0.05
+        base_y = gy - 0.50
+        top_y = gy + height * 0.97
+        half_v = 0.5 * (top_y - base_y)
+        center_y = 0.5 * (top_y + base_y)
+        add_card(ex, center_y, ez, end_yaw + rng.uniform(-0.15, 0.15),
+                 rng.uniform(-0.10, 0.10), 0.33, half_v, "BotanicalLeafMaskDE")
+
+
+def add_stvo_sign_local(scene, pos_xz, yaw, code="Z205", height=2.2):
+    """Grounded German StVO sign (local wrapper fixing mapkit.props clamp offset).
+
+    mapkit.props.add_stvo_sign placed mounting clamps relative to anchor_y while
+    passing a plate_cz relative to scene.anchor_y, leaving two small GalvSteelDE
+    clamp boxes floating ~3 m above the pole. This local implementation emits
+    the exact same grounded pole + atlas plate + back plate + rim, with clamps
+    at the true plate heights (scene-anchor coordinates).
+    """
+    from mapkit.props import _nudge_off_asphalt_xy, _add_oriented_box_world, STVO_ATLAS_UV
+    from mapkit.terrain_math import ground_prop_safely
+    wx, wz = _nudge_off_asphalt_xy(scene, float(pos_xz[0]), float(pos_xz[1]))
+    height = float(height)
+    gmin = footprint_min_ground_y(scene.fsb, wx, wz, footprint_r=0.45)
+    anchor_y = ground_prop_safely(scene.fsb, wx, wz, footprint_r=0.45, embed_m=0.24)
+    z_bot = anchor_y - scene.anchor_y
+    z_g = gmin - scene.anchor_y
+    c_loc = scene.to_local(wx, anchor_y, wz)
+    lx, ly = c_loc[0], c_loc[1]
+    pole_top = height + 0.08
+    scene.mesh.add_cylinder_world(lx, ly, z_bot, z_g + pole_top, 0.032, "GalvSteelDE", segs=10, cap_top=True)
+    if code in ("Z205", "Z101"):
+        pw, ph = 0.76, 0.68
+    elif code in ("Z350",):
+        pw, ph = 0.62, 0.62
+    else:
+        pw, ph = 0.66, 0.66
+    uv_rect = STVO_ATLAS_UV.get(code)
+    if uv_rect is None:
+        raise ValueError(f"Unknown StVO sign code: {code}")
+    plate_cy = height - 0.40
+    plate_cz = z_g + plate_cy
+    rad = math.radians(float(yaw))
+    fx, fy = math.cos(rad), math.sin(rad)
+    rx, ry = fy, -fx
+    front_d = 0.025
+    back_d = 0.008
+    hw_f, hh_f = pw * 0.5, ph * 0.5
+    u0, v0, u1, v1 = uv_rect
+    p_f = [
+        (lx + fx * front_d - rx * hw_f, ly + fy * front_d - ry * hw_f, plate_cz - hh_f),
+        (lx + fx * front_d + rx * hw_f, ly + fy * front_d + ry * hw_f, plate_cz - hh_f),
+        (lx + fx * front_d + rx * hw_f, ly + fy * front_d + ry * hw_f, plate_cz + hh_f),
+        (lx + fx * front_d - rx * hw_f, ly + fy * front_d - ry * hw_f, plate_cz + hh_f),
+    ]
+    f_idxs = [scene.mesh.add_vert(*p) for p in (p_f[0], p_f[3], p_f[2], p_f[1])]
+    scene.mesh.add_face(f_idxs, "StvoSignsAtlasDE", uvs=[(u0, v0), (u0, v1), (u1, v1), (u1, v0)], smooth=False)
+    p_b = [
+        (lx + fx * back_d - rx * hw_f, ly + fy * back_d - ry * hw_f, plate_cz - hh_f),
+        (lx + fx * back_d + rx * hw_f, ly + fy * back_d + ry * hw_f, plate_cz - hh_f),
+        (lx + fx * back_d + rx * hw_f, ly + fy * back_d + ry * hw_f, plate_cz + hh_f),
+        (lx + fx * back_d - rx * hw_f, ly + fy * back_d - ry * hw_f, plate_cz + hh_f),
+    ]
+    b_idxs = [scene.mesh.add_vert(*p) for p in p_b]
+    scene.mesh.add_face(b_idxs, "SignBackDE", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
+    for a_f, b_f, a_b, b_b in (
+        (p_f[0], p_f[1], p_b[0], p_b[1]),
+        (p_f[1], p_f[2], p_b[1], p_b[2]),
+        (p_f[2], p_f[3], p_b[2], p_b[3]),
+        (p_f[3], p_f[0], p_b[3], p_b[0]),
+    ):
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a_b, b_b, b_f, a_f)], "SignBackDE", smooth=False)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a_f, b_f, b_b, a_b)], "SignBackDE", smooth=False)
+    # Two stainless mounting clamps at true plate heights (scene-anchor coords)
+    for dz in (-0.16, 0.16):
+        _add_oriented_box_world(
+            scene, wx, wz, scene.anchor_y, 0.0, 0.0, 0.0,
+            plate_cz + dz - 0.02, plate_cz + dz + 0.02, 0.07, 0.07, "GalvSteelDE",
+        )
+    scene.prop_anchors.append({
+        "kind": f"stvo_{code}",
+        "pos_xz": (round(wx, 2), round(wz, 2)),
+        "min_ground_y": round(gmin, 3),
+        "anchor_y": round(anchor_y, 3),
+        "bottom_y": round(anchor_y, 3),
+        "embed_m": 0.24,
+    })
+    return {"anchor_y": anchor_y, "min_ground_y": gmin}
 
 
 # ==============================================================================
@@ -1469,6 +1557,13 @@ def build_scene():
     scene.mat_bank.register_solid_mat("BrushedSteelDE", (0.62, 0.64, 0.68), 0.28, 0.82, 0.52)
     scene.mat_bank.register_solid_mat("ShutterGreenDE", (0.042, 0.098, 0.055), 0.62, 0.0, 0.24)
     # NOTE: no HedgeCoreDE solid core material -- hedges are pure alphaMode=MASK leaf cards.
+    # Bright sunlit privet leaf mask texture so hedges read as crisp green foliage
+    # under EGL daylight rather than dark blobs (baseline RGBA PNG, zero SOF2).
+    _bright_leaf = os.path.join(BASE_DIR, "mz2730_leaf_mask_bright.png")
+    if os.path.exists(_bright_leaf):
+        scene.mat_bank._proc_files["BotanicalLeafMaskDE"] = _bright_leaf
+        scene.mat_bank._ensure_leaf_mask_tex = lambda _p=_bright_leaf: (
+            scene.mat_bank._proc_files.__setitem__("BotanicalLeafMaskDE", _p) or _p)
 
     # ------------------------------------------------------------------
     # A) Crisp SINGLE Light-Grey Granite Kerbs (BordsteinGranitDE)
@@ -1499,7 +1594,7 @@ def build_scene():
     HOUSES = {
         "m27_s1_ost":     (1119.5, -350.5, 13.5, 8.2),
         "m27_s2_mitte":   (1100.0, -362.5, 11.0, 8.0),
-        "m27_w0_round":   (1067.5, -408.0, 12.5, 8.0),
+        "m27_w0_round":   (1066.2, -406.5, 10.0, 7.0),
         "m27_w1_garten":  (1081.5, -454.0,  8.5, 8.0),
         "m27_w2_remise":  (1088.0, -470.0,  6.0, 8.0),
         "m27_c1_insel_n": (1114.0, -448.0,  9.5, 6.5),
@@ -1918,7 +2013,7 @@ def build_scene():
         add_retaining_wall(scene, wpts, thickness=0.34, top_offset=0.22, min_height=0.70, name=wname)
 
     # ------------------------------------------------------------------
-    # E) Dense Organic Alpha-MASK Botanical Hedges (0 solid cores)
+    # E) Dense Organic Alpha-MASK Botanical Hedges (0 solid cores, <=3-4 leaf layers)
     #    Trimmed/relocated so NO garage driveway passes through a hedge.
     # ------------------------------------------------------------------
     hedge_runs = [
@@ -1939,16 +2034,24 @@ def build_scene():
         MZ27_30_TELEMETRY["hedges"].append({"name": hname, "len": round(math.hypot(hpts[-1][0] - hpts[0][0], hpts[-1][1] - hpts[0][1]), 1)})
 
     # ------------------------------------------------------------------
-    # F) Grounded German Streetlamps (deduped >= 10.0 m)
+    # F) Grounded German Streetlamps (deduped >= 10.0 m, buried deep on slopes)
     # ------------------------------------------------------------------
     lamp_pts = [
-        (1087.5, -494.5), (1096.5, -489.5), (1136.0, -477.0), (1115.5, -471.5),
+        (1087.5, -494.5), (1096.5, -489.5), (1115.5, -471.5),
         (1086.5, -459.5), (1107.5, -454.5), (1162.5, -492.5), (1205.5, -465.5),
         (1221.0, -469.5), (1198.5, -481.5), (1144.5, -494.5),
     ]
-    for lp in lamp_pts:
-        scene.add_lamp_row([lp], spacing=100.0, style="de_galv_led", min_dedup_m=10.0, height=8.2)
-        MZ27_30_TELEMETRY["lamps"].append([lp[0], lp[1]])
+    import mapkit.props as _mprops
+    _orig_gp = _mprops.ground_prop_safely
+    def _gp_deep(ts, wx, wz, footprint_r=0.55, embed_m=0.28):
+        return float(_orig_gp(ts, wx, wz, footprint_r=footprint_r, embed_m=embed_m)) - 0.25
+    _mprops.ground_prop_safely = _gp_deep
+    try:
+        for lp in lamp_pts:
+            scene.add_lamp_row([lp], spacing=100.0, style="de_galv_led", min_dedup_m=10.0, height=8.2)
+            MZ27_30_TELEMETRY["lamps"].append([lp[0], lp[1]])
+    finally:
+        _mprops.ground_prop_safely = _orig_gp
 
     # ------------------------------------------------------------------
     # G) StVO Signs on Free Sidewalk / Verge
@@ -1962,7 +2065,7 @@ def build_scene():
         ((1179.5, -392.0), 180.0, "Z283"),
     ]
     for spos, syaw, scode in sign_specs:
-        scene.add_stvo_sign(spos, syaw, code=scode, height=2.25)
+        add_stvo_sign_local(scene, spos, syaw, code=scode, height=2.25)
         MZ27_30_TELEMETRY["signs"].append({"pos": [spos[0], spos[1]], "yaw": syaw, "code": scode})
 
     # ------------------------------------------------------------------

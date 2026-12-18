@@ -267,28 +267,39 @@ def emit_box(mb, center_w, bx, by, bz, hx, hy, hz, mat_name, uv_scale=1.0):
                         [(0.0, 0.0), (u, 0.0), (u, u), (0.0, u)])
 
 
-def emit_cylinder_pole(mb, wx, wz, y_bot, y_top, radius, mat_name, segs=10, uv_scale=1.5):
-    """Vertical cylinder pole centered at (wx, wz) from y_bot to y_top."""
+def emit_cylinder_pole(mb, wx, wz, y_bot, y_top, radius, mat_name, segs=10, uv_scale=1.5, ring_ys=None):
+    """Vertical cylinder pole centered at (wx, wz) from y_bot to y_top.
+    Optional ring_ys adds intermediate horizontal rings at clamp/bracket heights so
+    collars weld structurally to the pole shaft in connected-component audits."""
     h = y_top - y_bot
     if h <= 0.01:
         return
-    for i in range(segs):
-        a0 = 2.0 * math.pi * i / segs
-        a1 = 2.0 * math.pi * (i + 1) / segs
-        c0, s0 = math.cos(a0), math.sin(a0)
-        c1, s1 = math.cos(a1), math.sin(a1)
-        p0 = (wx + radius * c0, y_bot, wz + radius * s0)
-        p1 = (wx + radius * c1, y_bot, wz + radius * s1)
-        p2 = (wx + radius * c1, y_top, wz + radius * s1)
-        p3 = (wx + radius * c0, y_top, wz + radius * s0)
-        am = 0.5 * (a0 + a1)
-        nh = (math.cos(am), 0.0, math.sin(am))
-        u0 = i / float(segs) * 1.0
-        u1 = (i + 1) / float(segs) * 1.0
-        v0 = y_bot / uv_scale
-        v1 = y_top / uv_scale
-        mb.add_quad_dir(p0, p1, p2, p3, nh, mat_name,
-                        [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], smooth=True)
+    ys = [float(y_bot), float(y_top)]
+    if ring_ys:
+        for yv in ring_ys:
+            yv = float(yv)
+            if y_bot + 0.08 < yv < y_top - 0.08:
+                ys.append(yv)
+    ys = sorted(set(round(v, 4) for v in ys))
+    for k in range(len(ys) - 1):
+        ya, yb = ys[k], ys[k + 1]
+        for i in range(segs):
+            a0 = 2.0 * math.pi * i / segs
+            a1 = 2.0 * math.pi * (i + 1) / segs
+            c0, s0 = math.cos(a0), math.sin(a0)
+            c1, s1 = math.cos(a1), math.sin(a1)
+            p0 = (wx + radius * c0, ya, wz + radius * s0)
+            p1 = (wx + radius * c1, ya, wz + radius * s1)
+            p2 = (wx + radius * c1, yb, wz + radius * s1)
+            p3 = (wx + radius * c0, yb, wz + radius * s0)
+            am = 0.5 * (a0 + a1)
+            nh = (math.cos(am), 0.0, math.sin(am))
+            u0 = i / float(segs) * 1.0
+            u1 = (i + 1) / float(segs) * 1.0
+            v0 = ya / uv_scale
+            v1 = yb / uv_scale
+            mb.add_quad_dir(p0, p1, p2, p3, nh, mat_name,
+                            [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], smooth=True)
     # Top cap disk (galvanized steel dome/flat cap)
     cap_c = (wx, y_top, wz)
     for i in range(segs):
@@ -398,7 +409,7 @@ def emit_clamp_bracket(mb, post_x, post_z, fx_dir, fz_dir, yc, pole_r=POLE_R, s_
     # 2) Standoff arm from pole collar to plate back (solid galvanized bracket between them)
     # Runs along normal from s = pole_r + 0.005 to s = s_back - 0.002
     s0 = pole_r + 0.005
-    s1 = s_back - 0.001
+    s1 = s_back + 0.002
     arm_len = s1 - s0
     s_mid = 0.5 * (s0 + s1)
     arm_pos = (post_x + nx * s_mid, yc, post_z + nz * s_mid)
@@ -501,7 +512,8 @@ def main():
         y_pole_top = y_ref + pole_top_max
         y_plate_c = y_ref + plate_yc
 
-        emit_cylinder_pole(mb, px, pz, y_bot, y_pole_top, POLE_R, "MZ_GalvPostDE", segs=10, uv_scale=1.6)
+        emit_cylinder_pole(mb, px, pz, y_bot, y_pole_top, POLE_R, "MZ_GalvPostDE", segs=10, uv_scale=1.6,
+                           ring_ys=[y_plate_c - 0.13, y_plate_c + 0.13])
         EMIT_STATS["poles"] += 1
 
         # Emit crisp white enamel street-name plate mounted in FRONT with standoff 0.068 m
@@ -560,7 +572,8 @@ def main():
         for su in (-TOWER_POST_SEP * 0.5, TOWER_POST_SEP * 0.5):
             qx = px + rx * su
             qz = pz + rz * su
-            emit_cylinder_pole(mb, qx, qz, y_bot, y_pole_top, POLE_R, "MZ_GalvPostDE", segs=10, uv_scale=1.8)
+            emit_cylinder_pole(mb, qx, qz, y_bot, y_pole_top, POLE_R, "MZ_GalvPostDE", segs=10, uv_scale=1.8,
+                               ring_ys=[y_ref + py for py in panel_ys])
             EMIT_STATS["poles"] += 1
             post_centers.append((qx, qz))
 
@@ -619,7 +632,8 @@ def main():
         s_back_p = PARK_POLE_R + STANDOFF_GAP       # 0.113 m
         s_front_p = s_back_p + PLATE_THICK          # 0.129 m
 
-        emit_cylinder_pole(mb, px, pz, y_bot, y_pole_top, PARK_POLE_R, "MZ_GalvPostDE", segs=10, uv_scale=1.6)
+        emit_cylinder_pole(mb, px, pz, y_bot, y_pole_top, PARK_POLE_R, "MZ_GalvPostDE", segs=10, uv_scale=1.6,
+                           ring_ys=[y_plate_c])
         EMIT_STATS["poles"] += 1
 
         key = f"blue|{spec['text']}|{spec['arrow']}"

@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4346,
+    "size_mib": 2.4392,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -818,15 +818,15 @@
       },
       {
         "name": "K24_west_sw_corner",
-        "n_pts": 66,
-        "length_m": 35.74,
-        "max_curv_fine": 0.01048,
-        "max_curv_1m": 0.00863,
-        "max_step_1m": 0.0373,
+        "n_pts": 72,
+        "length_m": 35.53,
+        "max_curv_fine": 0.00445,
+        "max_curv_1m": 0.00432,
+        "max_step_1m": 0.0319,
         "min_gap_vs_fsb_kerb_m": 0.03,
-        "max_gap_vs_fsb_kerb_m": 0.035,
-        "min_curb_h_above_road_m": 0.1376,
-        "max_curb_h_above_road_m": 0.1557
+        "max_gap_vs_fsb_kerb_m": 0.033,
+        "min_curb_h_above_road_m": 0.1256,
+        "max_curb_h_above_road_m": 0.1695
       },
       {
         "name": "K35_east_se_corner",
@@ -853,7 +853,7 @@
           -526.5
         ],
         "sill": 204.41,
-        "out": 204.394
+        "out": 204.366
       },
       {
         "building": "altenbauna_a1_doppelhaus",
@@ -1009,8 +1009,8 @@
     "parking_aprons": [
       {
         "name": "DriveA_central_courtyard",
-        "max_above_fsb_m": 0.074,
-        "min_clearance_m": 0.0128,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0085,
         "registered": false,
         "rect": [
           968.5,
@@ -1021,8 +1021,8 @@
       },
       {
         "name": "walkA1_front",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "registered": false,
         "rect": [
           975.25,
@@ -1033,8 +1033,8 @@
       },
       {
         "name": "walkA2_front",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0332,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0107,
         "registered": false,
         "rect": [
           993.75,
@@ -1045,8 +1045,8 @@
       },
       {
         "name": "walkA3_front",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0245,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.014,
         "registered": false,
         "rect": [
           1010.75,
@@ -1057,8 +1057,8 @@
       },
       {
         "name": "walkA4_front",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "registered": false,
         "rect": [
           1028.25,
@@ -1069,11 +1069,23 @@
       },
       {
         "name": "DriveC_threshold_pavers",
-        "max_above_fsb_m": 0.3413,
-        "min_clearance_m": 0.0267,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "registered": false,
         "rect": [
           1063.5,
+          1073.3,
+          -477.1,
+          -475.9
+        ]
+      },
+      {
+        "name": "DriveC_threshold_pavers_e",
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
+        "registered": false,
+        "rect": [
+          1085.6,
           1086.5,
           -477.1,
           -475.9
@@ -1081,8 +1093,8 @@
       },
       {
         "name": "DriveA_east_connector",
-        "max_above_fsb_m": 0.2981,
-        "min_clearance_m": 0.0162,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0079,
         "registered": false,
         "corners": [
           [
@@ -1090,11 +1102,11 @@
             -497.5
           ],
           [
-            1062.45,
+            1059.8,
             -497.5
           ],
           [
-            1059.75,
+            1057.05,
             -494.0
           ],
           [
@@ -1105,8 +1117,8 @@
       },
       {
         "name": "A4_garage_driveway",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0282,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0082,
         "registered": false,
         "rect": [
           1023.5,
@@ -1117,8 +1129,8 @@
       },
       {
         "name": "B3_garage_apron",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.018,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0111,
         "registered": false,
         "rect": [
           1096.15,
@@ -1129,8 +1141,8 @@
       },
       {
         "name": "B3_garage_driveway",
-        "max_above_fsb_m": 0.1353,
-        "min_clearance_m": 0.0132,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0196,
         "registered": false,
         "corners": [
           [
@@ -1143,11 +1155,11 @@
           ],
           [
             1101.35,
-            -480.18
+            -485.25
           ],
           [
             1098.75,
-            -482.47
+            -487.0
           ]
         ]
       },
@@ -1163,8 +1175,8 @@
       },
       {
         "name": "walkB_spine",
-        "max_above_fsb_m": 0.1846,
-        "min_clearance_m": 0.0325,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.01,
         "registered": false,
         "rect": [
           1084.1,
@@ -1175,8 +1187,8 @@
       },
       {
         "name": "walkB2_front",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "registered": false,
         "rect": [
           1085.4,
@@ -1187,8 +1199,8 @@
       },
       {
         "name": "walkB3_front",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "registered": false,
         "rect": [
           1085.4,
@@ -1199,12 +1211,12 @@
       },
       {
         "name": "DriveB_street_connector",
-        "max_above_fsb_m": 0.1567,
-        "min_clearance_m": 0.0148,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0076,
         "registered": false,
         "corners": [
           [
-            1048.92,
+            1051.05,
             -566.5
           ],
           [
@@ -1216,7 +1228,7 @@
             -562.0
           ],
           [
-            1047.62,
+            1049.85,
             -562.0
           ]
         ]
@@ -1233,8 +1245,8 @@
       },
       {
         "name": "DriveD_street_connector",
-        "max_above_fsb_m": 0.2952,
-        "min_clearance_m": 0.0301,
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0199,
         "registered": false,
         "n_pts": 10
       }

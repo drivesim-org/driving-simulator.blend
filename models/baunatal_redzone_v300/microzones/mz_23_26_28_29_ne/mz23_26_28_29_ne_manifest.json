@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4441,
+    "size_mib": 2.451,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -80,14 +80,14 @@
       "baseY": 204.789,
       "height": 13.75,
       "aabb": [
-        1174.61,
+        1174.62,
         1175.4,
         -463.85,
         -459.15
       ],
       "footprint_xz": [
         [
-          1174.61,
+          1174.62,
           -459.15
         ],
         [
@@ -99,7 +99,7 @@
           -463.85
         ],
         [
-          1174.61,
+          1174.62,
           -463.85
         ]
       ]
@@ -190,25 +190,25 @@
       "aabb": [
         1179.21,
         1184.0,
-        -456.88,
-        -455.05
+        -456.89,
+        -455.06
       ],
       "footprint_xz": [
         [
           1179.21,
-          -455.05
+          -455.06
         ],
         [
           1184.0,
-          -455.05
+          -455.06
         ],
         [
           1184.0,
-          -456.88
+          -456.89
         ],
         [
           1179.21,
-          -456.88
+          -456.89
         ]
       ]
     },
@@ -227,16 +227,16 @@
         1189.05,
         1194.55,
         -469.5,
-        -466.95
+        -466.96
       ],
       "footprint_xz": [
         [
           1189.05,
-          -466.95
+          -466.96
         ],
         [
           1194.55,
-          -466.95
+          -466.96
         ],
         [
           1194.55,
@@ -260,26 +260,26 @@
       "baseY": 203.381,
       "height": 14.5,
       "aabb": [
-        1194.3,
-        1195.45,
+        1194.31,
+        1195.46,
         -460.0,
-        -453.55
+        -453.54
       ],
       "footprint_xz": [
         [
-          1194.3,
-          -453.55
+          1194.31,
+          -453.54
         ],
         [
-          1195.45,
-          -453.55
+          1195.46,
+          -453.54
         ],
         [
-          1195.45,
+          1195.46,
           -460.0
         ],
         [
-          1194.3,
+          1194.31,
           -460.0
         ]
       ]
@@ -765,7 +765,7 @@
       "height": 9.05,
       "aabb": [
         1235.0,
-        1244.55,
+        1244.56,
         -515.0,
         -507.0
       ],
@@ -775,11 +775,11 @@
           -507.0
         ],
         [
-          1244.55,
+          1244.56,
           -507.0
         ],
         [
-          1244.55,
+          1244.56,
           -515.0
         ],
         [
@@ -802,7 +802,7 @@
       "aabb": [
         979.0,
         983.3,
-        -620.55,
+        -620.54,
         -618.0
       ],
       "footprint_xz": [
@@ -816,11 +816,11 @@
         ],
         [
           983.3,
-          -620.55
+          -620.54
         ],
         [
           979.0,
-          -620.55
+          -620.54
         ]
       ]
     },
@@ -836,26 +836,26 @@
       "baseY": 206.722,
       "height": 5.05,
       "aabb": [
-        1013.45,
+        1013.44,
         1015.34,
         -619.25,
-        -612.02
+        -612.01
       ],
       "footprint_xz": [
         [
-          1013.45,
-          -612.02
+          1013.44,
+          -612.01
         ],
         [
           1015.34,
-          -612.02
+          -612.01
         ],
         [
           1015.34,
           -619.25
         ],
         [
-          1013.45,
+          1013.44,
           -619.25
         ]
       ]
@@ -948,6 +948,24 @@
         1146.41,
         -718.95,
         -711.25
+      ],
+      "footprint_xz": [
+        [
+          1146.09,
+          -711.25
+        ],
+        [
+          1146.41,
+          -711.25
+        ],
+        [
+          1146.41,
+          -718.95
+        ],
+        [
+          1146.09,
+          -718.95
+        ]
       ]
     },
     {
@@ -966,6 +984,24 @@
         1122.36,
         -654.35,
         -647.15
+      ],
+      "footprint_xz": [
+        [
+          1122.04,
+          -647.15
+        ],
+        [
+          1122.36,
+          -647.15
+        ],
+        [
+          1122.36,
+          -654.35
+        ],
+        [
+          1122.04,
+          -654.35
+        ]
       ]
     }
   ],
@@ -2313,8 +2349,8 @@
     "parking_aprons": [
       {
         "name": "Drive23_mitte_garage",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0434,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0209,
         "rect": [
           1044.75,
           1047.25,
@@ -2326,8 +2362,8 @@
       },
       {
         "name": "Walk23_mitte_door",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           1050.1,
           1051.5,
@@ -2339,8 +2375,8 @@
       },
       {
         "name": "Drive23_garage_garten",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0439,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0214,
         "rect": [
           1058.9,
           1066.4,
@@ -2352,8 +2388,8 @@
       },
       {
         "name": "Stoop23_row_door",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           992.6,
           994.0,
@@ -2365,8 +2401,8 @@
       },
       {
         "name": "Drive23_row_garage",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           998.7,
           1001.45,
@@ -2378,8 +2414,8 @@
       },
       {
         "name": "Drive26_center_garage",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0431,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0206,
         "rect": [
           1086.55,
           1089.05,
@@ -2391,8 +2427,8 @@
       },
       {
         "name": "Walk26_center_door",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0438,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0213,
         "rect": [
           1092.55,
           1093.85,
@@ -2404,7 +2440,7 @@
       },
       {
         "name": "Drive26_border_garage",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1114.15,
@@ -2417,7 +2453,7 @@
       },
       {
         "name": "Walk26_border_door",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1111.95,
@@ -2430,8 +2466,8 @@
       },
       {
         "name": "Drive26_south_garage",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0366,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0141,
         "rect": [
           1123.35,
           1125.85,
@@ -2443,8 +2479,8 @@
       },
       {
         "name": "Walk26_south_door",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0436,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.0211,
         "rect": [
           1119.05,
           1120.35,
@@ -2456,7 +2492,7 @@
       },
       {
         "name": "Drive26_garage_south",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1049.3,
@@ -2469,7 +2505,7 @@
       },
       {
         "name": "Drive28_west_garage",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1138.5,
@@ -2482,8 +2518,8 @@
       },
       {
         "name": "Walk28_west_door",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           1139.2,
           1141.0,
@@ -2495,7 +2531,7 @@
       },
       {
         "name": "Walk28_east_door",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1216.95,
@@ -2508,7 +2544,7 @@
       },
       {
         "name": "Drive28_garage_street",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1101.75,
@@ -2521,8 +2557,8 @@
       },
       {
         "name": "Drive29_nh_garage_W",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           1146.4,
           1148.5,
@@ -2534,8 +2570,8 @@
       },
       {
         "name": "Walk29_nh_door_S",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0395,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.017,
         "rect": [
           1149.5,
           1150.9,
@@ -2547,8 +2583,8 @@
       },
       {
         "name": "Walk29_bing_door_E",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           1167.8,
           1170.4,
@@ -2560,8 +2596,8 @@
       },
       {
         "name": "Drive29_bing_garage_S",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0445,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.022,
         "rect": [
           1163.2,
           1166.4,
@@ -2573,7 +2609,7 @@
       },
       {
         "name": "Walk29_north_door_W",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1233.2,
@@ -2586,7 +2622,7 @@
       },
       {
         "name": "Drive29_north_garage_W",
-        "max_above_fsb_m": 0.04,
+        "max_above_fsb_m": 0.022,
         "min_clearance_m": 0.012,
         "rect": [
           1233.2,
@@ -2599,8 +2635,8 @@
       },
       {
         "name": "Plaza29_tower_west_fore",
-        "max_above_fsb_m": 0.0445,
-        "min_clearance_m": 0.0203,
+        "max_above_fsb_m": 0.022,
+        "min_clearance_m": 0.012,
         "rect": [
           1164.0,
           1174.0,
@@ -2608,7 +2644,7 @@
           -461.8
         ],
         "mat": "cobble_cool_de",
-        "draped_lanes": false
+        "draped_lanes": true
       },
       {
         "name": "Drive23_south_garage_ramp",
@@ -2632,7 +2668,7 @@
           1012.95
         ],
         "y_range": [
-          208.205,
+          208.197,
           208.345
         ]
       },
@@ -2645,7 +2681,7 @@
           1213.98
         ],
         "y_range": [
-          207.385,
+          207.363,
           208.012
         ]
       },
@@ -2658,7 +2694,7 @@
           1189.5
         ],
         "y_range": [
-          204.001,
+          203.985,
           205.222
         ]
       }

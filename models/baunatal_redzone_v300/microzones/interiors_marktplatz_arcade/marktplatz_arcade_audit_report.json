@@ -3,7 +3,7 @@
   "id": "bz_marktplatz_arcade_interior",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/exports/bz_marktplatz_arcade_interior.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_marktplatz_arcade_interior.glb",
-  "size_mib": 1.7964,
+  "size_mib": 1.7538,
   "within_3_45_mib": true,
   "actual_bbox": [
     858.2,
@@ -32,7 +32,7 @@
     "normal_mats": [
       "MZ_Concrete",
       "MZ_Galv",
-      "FS_DRIVABLE_WalkPaving",
+      "FS_DRIVABLE_PlazaPaving",
       "FS_DRIVABLE_PavePaving"
     ],
     "blend_mats": [
@@ -49,7 +49,7 @@
   "hard_gates_rc": {
     "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_marktplatz_arcade/exports/bz_marktplatz_arcade_interior.glb",
     "errors": [],
-    "size_mib": 1.796,
+    "size_mib": 1.754,
     "image_count": 27,
     "mesh_count": 5,
     "material_count": 49

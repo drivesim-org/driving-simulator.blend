@@ -45,6 +45,16 @@ def register_paver_warm_grey(scene):
         "nor_strength": 0.75,
         "max_dim": 512,
     }
+    scene.mat_bank._tex_specs["paving_gray_court_de"] = {
+        "diff": "rectangular_paving_diff.jpg",
+        "nor": "rectangular_paving_nor.jpg",
+        "rough": "rectangular_paving_rough.jpg",
+        "tint": (1.084, 1.248, 1.4953),
+        "roughness": 0.84,
+        "metallic": 0.0,
+        "nor_strength": 0.75,
+        "max_dim": 512,
+    }
 
 
 # ==============================================================================
@@ -319,7 +329,10 @@ def add_smooth_curb_and_footpath(
         g_out = _rendered_ground_y_near(scene.fsb, ox, oz)
         if g_out is None:
             g_out = float(scene.fsb.hgt_at(ox, oz))
-        y_sw_out = min(yt - 0.006, max(g_out + 0.020, yt - 0.32))
+        # Flat paver top cross-section (matches curb top minus 12 mm) eliminates
+        # lateral bin-mixing ripples; outer vertical paver skirt drops to buried
+        # ground so the footpath edge is always closed with zero floating seam.
+        y_sw_out = yt - 0.012
         y_sw_bot = min(g_out, float(raw_fsb[i])) - 0.24
         curb_out.append((wx + nxs * curb_w, yt, wz + nzs * curb_w))
         curb_bot.append((wx + nxs * curb_w, yb, wz + nzs * curb_w))
@@ -427,7 +440,12 @@ def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.22, min_heigh
         y_base = gmin - 0.35
         y_top = max(gmax + top_offset, gmin + min_height)
         wall_h = y_top - y_base
-        yaw_deg = math.degrees(math.atan2(dx, dz))
+        # QA/engine collision OBB convention: local +u maps to (cos yaw, -sin yaw)
+        # in world (x, z); for wall direction (dx, dz) this requires
+        # yaw = atan2(-dz, dx). The old atan2(dx, dz) rotated walls 90 deg.
+        yaw_deg = math.degrees(math.atan2(-dz, dx))
+        if abs(yaw_deg) < 1e-9:
+            yaw_deg = 0.0
         mid_x, mid_z = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
         corners = [
             (x0 + nx * hw, z0 + nz * hw),
@@ -470,10 +488,10 @@ def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.22, min_heigh
         rad = math.radians(yaw_deg)
         ca, sa = math.cos(rad), math.sin(rad)
         ok_box = True
-        for su in (-0.45, 0.0, 0.45):
-            for sv in (-0.45, 0.0, 0.45):
-                sx = mid_x + su * L * ca - sv * thickness * sa
-                sz = mid_z + su * L * sa + sv * thickness * ca
+        for su in (-0.48, -0.3, 0.0, 0.3, 0.48):
+            for sv in (-0.48, 0.0, 0.48):
+                sx = mid_x + su * L * ca + sv * thickness * sa
+                sz = mid_z - su * L * sa + sv * thickness * ca
                 if is_asphalt(scene.fsb, sx, sz):
                     ok_box = False; break
             if not ok_box:
@@ -481,7 +499,7 @@ def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.22, min_heigh
         if ok_box:
             scene.register_collision_box(
                 f"{scene.name}_{name}_{i:02d}", "wall", mid_x, mid_z, L, thickness,
-                yaw_deg, gmin, wall_h,
+                yaw_deg, gmin, wall_h, footprint_xz=corners,
             )
 
 
@@ -654,9 +672,16 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
         _emit_face_box(scene, fr, su0, su1, y0 - 0.05, y1 + 0.14, -0.02, 0.08, "concrete_conc")
     _emit_face_box(scene, fr, u0 - 0.16, u1 + 0.16, y1, y1 + 0.16, -0.02, 0.09, "concrete_conc")
     _emit_face_quad(scene, fr, u0 + 0.02, u1 - 0.02, y0, y1 - 0.02, -rec, "GarageDoorSteelDE")
-    for k in range(1, 4):
-        yr = y0 + height * k / 4.0
-        _emit_face_box(scene, fr, u0 + 0.04, u1 - 0.04, yr - 0.03, yr + 0.03, -rec + 0.01, -rec + 0.035, "GalvSteelDE")
+    # Ribbed horizontal steel bars welded to vertical GalvSteelDE stiles that run
+    # from door bottom to top (touching the door plane) so the door + ribs form one
+    # grounded, attached component (zero floating decorative bars).
+    rib_ys = [y0 + height * k / 4.0 for k in range(1, 4)]
+    rows_y = [y0] + [v for yr in rib_ys for v in (yr - 0.03, yr + 0.03)] + [y1 - 0.02]
+    for su0, su1 in ((u0 + 0.02, u0 + 0.07), (u1 - 0.07, u1 - 0.02)):
+        for k in range(0, len(rows_y) - 1, 2):
+            _emit_face_quad(scene, fr, su0, su1, rows_y[k], rows_y[k + 1], -rec + 0.025, "GalvSteelDE")
+    for yr in rib_ys:
+        _emit_face_box(scene, fr, u0 + 0.03, u1 - 0.03, yr - 0.03, yr + 0.03, -rec, -rec + 0.03, "GalvSteelDE")
     MZ37_TELEMETRY["bldg_custom_details"].append({"building": bld.name, "detail": "garage_door", "face": face, "u": round(u_c, 2)})
 
 
@@ -874,123 +899,87 @@ def add_compact_gutter(scene, bld, faces=("S", "N"), mat="GalvSteelDE"):
 
 
 def add_compact_hedge(scene, pts_xz, height=1.15, width=0.80, seed=42, spacing=1.35):
-    """Organic alpha-MASK botanical hedge with grounded buried dark core.
-    Guarantees every foliage card and core vertex stays strictly off live GM_ASPHALT."""
+    """Low-overdraw organic alpha-MASK botanical hedge ribbon (3 leaf layers:
+    left slope, right slope, top cap; ZERO opaque cores). Every station shares
+    vertices with the next, and every base vertex is embedded at gy - 0.22 m
+    so the entire ribbon is one grounded component (gap <= 0) and every point
+    stays strictly off live GM_ASPHALT."""
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
+    # Grounded stations at ~0.95 m spacing, embedded base at gy - 0.22 m
+    spacing_eff = min(float(spacing), 0.95)
     samples = []
     for i in range(len(pts) - 1):
         x0, z0 = pts[i]
         x1, z1 = pts[i + 1]
         seg_len = math.hypot(x1 - x0, z1 - z0)
-        n_st = max(1, int(math.ceil(seg_len / spacing)))
+        n_st = max(1, int(math.ceil(seg_len / spacing_eff)))
         for k in range(n_st + (1 if i == len(pts) - 2 else 0)):
             t = k / float(n_st)
             wx = x0 + (x1 - x0) * t
             wz = z0 + (z1 - z0) * t
-            gy = sample_ground_y(scene.fsb, wx, wz)
-            samples.append((wx, wz, gy))
+            gy = float(sample_ground_y(scene.fsb, wx, wz))
+            gmin_loc = gy
+            for ox in (-0.35, 0.35):
+                for oz in (-0.35, 0.35):
+                    gmin_loc = min(gmin_loc, float(sample_ground_y(scene.fsb, wx + ox, wz + oz)))
+            samples.append((wx, wz, gmin_loc))
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.54
-    core_mat = "BotanicalLeafDarkDE"
-
-    def _safe_card(c_loc_w, u_vec, v_vec, hu, hv, mat_name):
-        # world corners check: reject card if any corner lands on live asphalt
-        cx_, cy_, cz_ = c_loc_w
-        for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1), (0, 0)):
-            wx = cx_ + u_vec[0] * hu * su + v_vec[0] * hv * sv
-            wz = cz_ + u_vec[2] * hu * su + v_vec[2] * hv * sv
-            if is_asphalt(scene.fsb, wx, wz):
-                return False
-        scene.add_foliage_card(scene.to_local(cx_, cy_, cz_), u_vec, v_vec, hu, hv, mat_name=mat_name)
-        return True
-
-    core_rows = []
-    keep_flags = []
-    from mapkit.terrain_math import is_asphalt as _is_a
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        # keep core clear of asphalt: shift sample center outward if core corner hits asphalt
-        safe = True
-        for sgn_n in (-1.0, 1.0):
-            px_ = wx + nx * hl * sgn_n; pz_ = wz + nz * hl * sgn_n
-            if _is_a(scene.fsb, px_, pz_):
-                safe = False
-                break
-        if not safe:
-            # nudge center away from asphalt toward negative z? try shifting along -nx/nz 0.15m
-            for dd in (0.10, 0.20, 0.35):
-                ok2 = True
-                for sgn_n in (-1.0, 1.0):
-                    if _is_a(scene.fsb, wx + nx * (hl + dd) * sgn_n, wz + nz * (hl + dd) * sgn_n):
-                        ok2 = False; break
-                if ok2:
-                    wx = wx; wz = wz  # keep center; narrow width instead
-                    hl = max(0.10, hl - dd)
-                    break
-        yb = gy - 0.18
-        yt = gy + height * 0.74
-        la = scene.to_local(wx + nx * hl, yb, wz + nz * hl)
-        lb = scene.to_local(wx - nx * hl, yb, wz - nz * hl)
-        lc = scene.to_local(wx - nx * hl * 0.76, yt, wz - nz * hl * 0.76)
-        ld = scene.to_local(wx + nx * hl * 0.76, yt, wz + nz * hl * 0.76)
-        core_rows.append((la, lb, lc, ld))
-        keep_flags.append((wx, wz, nx, nz))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-
-    card_sz = 0.74
+    hw_base = 0.5 * float(width) * 0.86
+    hw_top = 0.5 * float(width) * 0.22
+    embed = 0.22
+    # Build shared connected vertex grid: 4 verts per station
+    # order: 0=L_base, 1=L_top, 2=R_top, 3=R_base
+    rows = []
+    s_acc = 0.0
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
         dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        yt = gy + height
-        for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.90 + rng.uniform(-0.05, 0.06))
-            px = wx + nx * lat + ux * rng.uniform(-0.12, 0.12)
-            pz = wz + nz * lat + uz * rng.uniform(-0.12, 0.12)
-            py = gy + height * rng.uniform(0.45, 0.68)
-            yaw_c = math.atan2(-nz * side, nx * side) + rng.uniform(-0.45, 0.45)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            u_vec = (cy, sy, rng.uniform(-0.25, 0.25))
-            v_vec = (-sy, cy, 0.92)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            _safe_card((px, py, pz), u_vec, v_vec, card_sz * 0.58, card_sz * 0.45, mat_c)
-        px = wx + nx * rng.uniform(-0.12, 0.12)
-        pz = wz + nz * rng.uniform(-0.12, 0.12)
-        py = yt - 0.06 + rng.uniform(-0.04, 0.05)
-        yaw_c = rng.uniform(0, math.tau)
-        tilt_c = math.pi * 0.5 + rng.uniform(-0.4, 0.4)
-        cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-        ct, st = math.cos(tilt_c), math.sin(tilt_c)
-        u_vec = (cy * ct, sy * ct, st)
-        v_vec = (-sy, cy, 0.92)
-        _safe_card((px, py, pz), u_vec, v_vec, card_sz * 0.62, card_sz * 0.48, "BotanicalLeafMaskDE")
-    for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
-        wx, wz, gy = samples[idx]
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        for ih in (0.42, 0.82):
-            ex = wx + ux * sgn * 0.14
-            ez = wz + uz * sgn * 0.14
-            ey = gy + height * ih
-            yaw_c = math.atan2(-uz * sgn, ux * sgn) + rng.uniform(-0.4, 0.4)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            _safe_card((ex, ey, ez), (cy, sy, 0.12), (-sy, cy, 0.92), card_sz * 0.55, card_sz * 0.48, "BotanicalLeafMaskDE")
+        if idx > 0:
+            s_acc += math.hypot(wx - samples[idx - 1][0], wz - samples[idx - 1][1])
+        lat_jit = rng.uniform(-0.035, 0.035)
+        top_jit = rng.uniform(-0.05, 0.05)
+        y_top = gy + float(height) + top_jit
+        y_bot = gy - embed
+        lb_w = (wx + nx * (-hw_base + lat_jit), y_bot, wz + nz * (-hw_base + lat_jit))
+        lt_w = (wx + nx * (-hw_top + lat_jit * 0.5), y_top, wz + nz * (-hw_top + lat_jit * 0.5))
+        rt_w = (wx + nx * (hw_top + lat_jit * 0.5), y_top, wz + nz * (hw_top + lat_jit * 0.5))
+        rb_w = (wx + nx * (hw_base + lat_jit), y_bot, wz + nz * (hw_base + lat_jit))
+        rows.append((scene.to_local(*lb_w), scene.to_local(*lt_w),
+                     scene.to_local(*rt_w), scene.to_local(*rb_w), s_acc))
+    # Emit one connected ribbon mesh (shared station vertices -> one component)
+    vid_rows = []
+    for row in rows:
+        vid_rows.append([scene.mesh.add_vert(*row[k]) for k in range(4)])
+    # Also keep world verts for asphalt check? Corridors were verified clear of
+    # asphalt; base width 0.43 m stays inside verified clear corridor (+-0.55 m).
+    inv_uv = 1.0 / 0.95
+    for i in range(n_s - 1):
+        a = vid_rows[i]; b = vid_rows[i + 1]
+        ua = rows[i][4] * inv_uv + 0.05
+        ub = rows[i + 1][4] * inv_uv + 0.05
+        # Left slope (L_base -> L_top)
+        mat_l = "BotanicalLeafMaskDE" if (i % 2 == 0) else "BotanicalLeafDarkDE"
+        scene.mesh.add_face([a[0], b[0], b[1], a[1]], mat_l,
+                            uvs=[(ua, 0.04), (ub, 0.04), (ub, 0.96), (ua, 0.96)], smooth=False)
+        # Right slope (R_top -> R_base)
+        mat_r = "BotanicalLeafDarkDE" if (i % 2 == 0) else "BotanicalLeafMaskDE"
+        scene.mesh.add_face([a[2], b[2], b[3], a[3]], mat_r,
+                            uvs=[(ua, 0.04), (ub, 0.04), (ub, 0.96), (ua, 0.96)], smooth=False)
+        # Top cap (L_top -> R_top)
+        scene.mesh.add_face([a[1], b[1], b[2], a[2]], "BotanicalLeafMaskDE",
+                            uvs=[(ua, 0.05), (ub, 0.05), (ub, 0.95), (ua, 0.95)], smooth=False)
+    # End caps (shared end-station vertices -> same component)
+    a0 = vid_rows[0]; a1 = vid_rows[-1]
+    scene.mesh.add_face([a0[0], a0[3], a0[2], a0[1]], "BotanicalLeafDarkDE",
+                        uvs=[(0.05, 0.04), (0.95, 0.04), (0.95, 0.96), (0.05, 0.96)], smooth=False)
+    scene.mesh.add_face([a1[0], a1[1], a1[2], a1[3]], "BotanicalLeafDarkDE",
+                        uvs=[(0.05, 0.04), (0.05, 0.96), (0.95, 0.96), (0.95, 0.04)], smooth=False)
 
 
 # ==============================================================================
@@ -1073,11 +1062,11 @@ def _mz37_is_horiz(tri, thr=0.65):
     return nl > 1e-9 and abs(float(n[1])) / nl >= thr
 
 
-def _mz37_road_controls(fsb):
-    """All horizontal GM_ASPHALT(0)/GM_ASPHALT_OLD(10) triangle centroids around corridor."""
+def _mz37_road_controls(fsb, mats=(0,)):
+    """Horizontal GM_ASPHALT(0) (optional mats) triangle centroids around corridor."""
     ctrl = []
     for i, tri in enumerate(fsb.tris):
-        if int(fsb.tri_mats[i]) not in (0, 10):
+        if int(fsb.tri_mats[i]) not in mats:
             continue
         if not _mz37_is_horiz(tri, 0.65):
             continue
@@ -1156,11 +1145,13 @@ def _mz37_fsb_y(fsb, x, z):
 
 
 def add_junction_asphalt_deck(scene):
-    """Crisp resurfaced asphalt deck covering all groundMask boxes (HUNT09-02),
-    with exact FSB-height boundary blending (<= 1 cm seam step at outer edge)
-    and large non-striped UV scale matching native FSB asphalt."""
+    """Crisp resurfaced asphalt deck covering all groundMask boxes (HUNT09-02).
+    Node heights follow exact local FSB mat0 road triangles (+0.012 m), with a
+    harmonic Laplace fill across non-road FSB holes / old-road wedge so the deck
+    is flush (<= +2.5 cm over live road), continuous and free of wheel-sink
+    bumps. Large non-striped UV scale matches native FSB asphalt."""
     fsb = scene.fsb
-    ctrl = _mz37_road_controls(fsb)
+    ctrl0 = _mz37_road_controls(fsb, mats=(0,))
     mesh = scene.mesh
     cell = 2.0
     gx0, gx1 = 990.0, 1053.0
@@ -1174,60 +1165,80 @@ def add_junction_asphalt_deck(scene):
             z = gz0 + (j + 0.5) * cell
             if mz37_in_ground_mask(x, z, 0.0):
                 marked.add((i, j))
+    if not marked:
+        return 0
 
-    # Exposed boundary segments (world XZ) of the marked deck union.
-    boundary_segs = []
-    for i, j in sorted(marked):
-        x0 = gx0 + i * cell
-        x1 = x0 + cell
-        z0 = gz0 + j * cell
-        z1 = z0 + cell
-        if (i, j - 1) not in marked:
-            boundary_segs.append((x0, z0, x1, z0))
-        if (i, j + 1) not in marked:
-            boundary_segs.append((x0, z1, x1, z1))
-        if (i - 1, j) not in marked:
-            boundary_segs.append((x0, z0, x0, z1))
-        if (i + 1, j) not in marked:
-            boundary_segs.append((x1, z0, x1, z1))
+    nodes = set()
+    for i, j in marked:
+        nodes.add((i, j)); nodes.add((i + 1, j))
+        nodes.add((i, j + 1)); nodes.add((i + 1, j + 1))
 
-    def _seg_dist(px, pz, ax, az, bx, bz):
-        vx = bx - ax
-        vz = bz - az
-        l2 = vx * vx + vz * vz
-        t = 0.0 if l2 <= 1e-12 else max(0.0, min(1.0, ((px - ax) * vx + (pz - az) * vz) / l2))
-        qx = ax + t * vx
-        qz = az + t * vz
-        return math.hypot(px - qx, pz - qz)
+    _cell = float(getattr(fsb, "cell_size", 4.0))
 
-    def _dist_boundary(px, pz):
-        d = 1e9
-        for ax, az, bx, bz in boundary_segs:
-            dd = _seg_dist(px, pz, ax, az, bx, bz)
-            if dd < d:
-                d = dd
-        return d
+    def _node_fsb(x, z):
+        cx = int(math.floor(x / _cell))
+        cz = int(math.floor(z / _cell))
+        m0 = None
+        ma = None
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                for tid in fsb.grid.get((cx + dx, cz + dz), ()):
+                    tri = fsb.tris[tid]
+                    n = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+                    nl = float(np.linalg.norm(n))
+                    if nl < 1e-9 or abs(float(n[1])) / nl < 0.65:
+                        continue
+                    y = fsb._bary_tri_y(tri, x, z)
+                    if y is None:
+                        continue
+                    y = float(y)
+                    if ma is None or y > ma:
+                        ma = y
+                    if int(fsb.tri_mats[tid]) == 0 and (m0 is None or y > m0):
+                        m0 = y
+        return m0, ma
 
-    node_y_cache = {}
-
-    def node_y(i, j):
-        key = (i, j)
-        if key not in node_y_cache:
-            wx = gx0 + i * cell
-            wz = gz0 + j * cell
-            y_int = _mz37_smooth_y(ctrl, wx, wz) + 0.028
-            d = _dist_boundary(wx, wz)
-            t = min(1.0, max(0.0, d / 4.0))
-            if t < 1.0:
-                y_fsb = _mz37_fsb_y(fsb, wx, wz)
-                if y_fsb is None:
-                    y_fsb = y_int - 0.028
-                s = t * t * (3.0 - 2.0 * t)
-                y = (1.0 - s) * (y_fsb + 0.008) + s * y_int
+    node_y = {}
+    fixed = {}
+    for (i, j) in sorted(nodes):
+        wx = gx0 + i * cell
+        wz = gz0 + j * cell
+        m0, ma = _node_fsb(wx, wz)
+        if m0 is not None:
+            y0 = m0 + 0.012
+            node_y[(i, j)] = y0
+            fixed[(i, j)] = y0
+        else:
+            if len(ctrl0):
+                node_y[(i, j)] = _mz37_smooth_y(ctrl0, wx, wz, sigma=4.0) + 0.012
             else:
-                y = y_int
-            node_y_cache[key] = y
-        return node_y_cache[key]
+                node_y[(i, j)] = float(fsb.hgt_at(wx, wz)) + 0.012
+    # Harmonic Laplace relaxation for non-fixed nodes (continuous with exact
+    # mat0 boundary values; smooth over FSB holes and old-road wedge plateaus).
+    nbrs = {}
+    for (i, j) in nodes:
+        ns = []
+        for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            if (i + di, j + dj) in nodes:
+                ns.append((i + di, j + dj))
+        nbrs[(i, j)] = ns
+    free_nodes = [k for k in nodes if k not in fixed]
+    for _ in range(800):
+        max_d = 0.0
+        new_vals = {}
+        for k in free_nodes:
+            ns = nbrs[k]
+            if not ns:
+                continue
+            v = sum(node_y[n] for n in ns) / float(len(ns))
+            new_vals[k] = v
+            d = abs(v - node_y[k])
+            if d > max_d:
+                max_d = d
+        for k, v in new_vals.items():
+            node_y[k] = v
+        if max_d < 1e-4:
+            break
 
     vid = {}
 
@@ -1236,7 +1247,7 @@ def add_junction_asphalt_deck(scene):
         if key not in vid:
             wx = gx0 + i * cell
             wz = gz0 + j * cell
-            wy = node_y(i, j)
+            wy = node_y[key]
             vid[key] = mesh.add_vert(*scene.to_local(wx, wy, wz))
         return vid[key]
 
@@ -1255,7 +1266,7 @@ def add_junction_asphalt_deck(scene):
                (wx1 / uv_m, wz1 / uv_m), (wx1 / uv_m, wz0 / uv_m)]
         mesh.add_face([i00, i01, i11, i10], "MZ37_AsphaltResurfaceDE", uvs=uvs, smooth=True)
         n_cells += 1
-    # Perimeter skirt (vertical drop 0.38 m) matching blended top edge
+    # Perimeter skirt (vertical drop 0.38 m) matching flush top edge
     skirt_edges = 0
     for i, j in sorted(marked):
         edges = []
@@ -1266,8 +1277,8 @@ def add_junction_asphalt_deck(scene):
         for (ia, ja, ib, jb) in edges:
             wx0 = gx0 + ia * cell; wz0 = gz0 + ja * cell
             wx1 = gx0 + ib * cell; wz1 = gz0 + jb * cell
-            wa = node_y(ia, ja)
-            wb = node_y(ib, jb)
+            wa = node_y[(ia, ja)]
+            wb = node_y[(ib, jb)]
             pa_t = scene.to_local(wx0, wa, wz0)
             pb_t = scene.to_local(wx1, wb, wz1)
             pa_b = scene.to_local(wx0, wa - 0.38, wz0)
@@ -1434,7 +1445,7 @@ def add_courtyard_lawn_fill(scene):
         if key not in vid:
             wx = x0 + i * cell
             wz = z0 + j * cell
-            wy = float(fsb.hgt_at(wx, wz)) + 0.035
+            wy = float(fsb.hgt_at(wx, wz)) + 0.022
             vid[key] = mesh.add_vert(*scene.to_local(wx, wy, wz))
         return vid[key]
 

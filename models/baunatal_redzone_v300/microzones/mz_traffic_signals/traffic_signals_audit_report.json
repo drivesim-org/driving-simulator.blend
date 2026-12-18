@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_traffic_signals_de",
  "errors": [],
- "size_mib": 1.677,
+ "size_mib": 1.6605,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_traffic_signals/exports/bz_redzone_traffic_signals_de.glb",
   "errors": [],
-  "size_mib": 1.677,
+  "size_mib": 1.661,
   "image_count": 11,
   "mesh_count": 1,
   "material_count": 12
@@ -13,21 +13,21 @@
  "material_count": 12,
  "image_count": 11,
  "normal_materials": 3,
- "vertices": 46907,
+ "vertices": 46415,
  "primitives": 12,
  "tha57_vertex_hits": 0,
  "zob_inner_vertex_hits": 0,
  "mask_outside_vertices": 0,
  "road_hits": 0,
  "road_hits_low_lt_5_20m": 0,
- "road_hits_all_heights_overhead": 12837,
+ "road_hits_all_heights_overhead": 12574,
  "road_clearance_pad50_hits_low": 0,
- "min_overhead_clearance_m": 5.7924,
+ "min_overhead_clearance_m": 5.5325,
  "min_overhead_clearance_sample": [
-  1043.95,
-  209.64,
-  -255.15,
-  203.85,
+  658.36,
+  218.33,
+  199.59,
+  212.8,
   "TS_SignWhiteDE"
  ],
  "max_levitation_gap_m": -1.05,
@@ -37,15 +37,15 @@
  "overhead_clearance_violations": 0,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
- "registered_entries": 2446,
+ "registered_entries": 2530,
  "counts": {
   "junctions": 19,
   "cantilever_masts": 19,
-  "pedestrian_poles": 43,
+  "pedestrian_poles": 42,
   "signal_heads": 57,
-  "ped_signal_heads": 43,
-  "anforderungstaster": 62,
-  "stvo_signs": 43
+  "ped_signal_heads": 42,
+  "anforderungstaster": 61,
+  "stvo_signs": 42
  },
  "total_junctions": 19,
  "anchor_xz": [
@@ -108,35 +108,35 @@
   },
   {
    "id": "fea_central_5arm",
-   "x": 531.65,
-   "z": -303.3,
+   "x": 533.5,
+   "z": -302.54,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 213.467,
-   "glb_shaft_top_y": 217.042,
-   "overhead_min_clearance_m": 6.014,
+   "glb_bottom_y": 211.981,
+   "glb_shaft_top_y": 216.754,
+   "overhead_min_clearance_m": 5.634,
    "overhead_sample": [
-    527.52,
-    219.34,
-    -303.47,
-    213.33
+    531.17,
+    219.05,
+    -302.7,
+    213.42
    ],
    "n_peds": 2
   },
   {
    "id": "fea_kirch_arc",
-   "x": 386.5,
-   "z": -308.5,
+   "x": 385.35,
+   "z": -311.27,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 214.407,
-   "glb_shaft_top_y": 217.982,
-   "overhead_min_clearance_m": 6.006,
+   "glb_bottom_y": 214.189,
+   "glb_shaft_top_y": 217.764,
+   "overhead_min_clearance_m": 5.69,
    "overhead_sample": [
-    387.41,
-    220.28,
-    -304.47,
-    214.28
+    386.12,
+    220.06,
+    -307.78,
+    214.37
    ],
    "n_peds": 1
   },
@@ -210,18 +210,18 @@
   },
   {
    "id": "kirchbaunaer_mozart",
-   "x": 1082.49,
-   "z": 208.36,
+   "x": 1084.31,
+   "z": 212.75,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 201.2,
-   "glb_shaft_top_y": 204.775,
-   "overhead_min_clearance_m": 6.023,
+   "glb_bottom_y": 201.145,
+   "glb_shaft_top_y": 204.72,
+   "overhead_min_clearance_m": 5.911,
    "overhead_sample": [
-    1078.46,
-    207.07,
-    209.27,
-    201.05
+    1082.56,
+    207.02,
+    213.05,
+    201.11
    ],
    "n_peds": 2
   },
@@ -267,48 +267,48 @@
    "bury_m": 1.05,
    "glb_bottom_y": 214.377,
    "glb_shaft_top_y": 217.952,
-   "overhead_min_clearance_m": 6.069,
+   "overhead_min_clearance_m": 5.95,
    "overhead_sample": [
-    564.37,
+    563.19,
     220.25,
-    137.65,
-    214.18
+    135.61,
+    214.3
    ],
    "n_peds": 2
   },
   {
    "id": "tha_beethoven_w",
    "x": 703.12,
-   "z": 183.88,
+   "z": 187.12,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 211.81,
-   "glb_shaft_top_y": 215.385,
-   "overhead_min_clearance_m": 6.059,
+   "glb_bottom_y": 211.549,
+   "glb_shaft_top_y": 215.124,
+   "overhead_min_clearance_m": 5.821,
    "overhead_sample": [
-    704.25,
-    217.69,
-    185.24,
-    211.63
+    704.84,
+    217.42,
+    188.66,
+    211.6
    ],
    "n_peds": 2
   },
   {
    "id": "tha_kkw",
-   "x": 659.05,
-   "z": 199.25,
+   "x": 659.91,
+   "z": 201.33,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 212.833,
-   "glb_shaft_top_y": 216.408,
-   "overhead_min_clearance_m": 6.01,
+   "glb_bottom_y": 211.359,
+   "glb_shaft_top_y": 216.033,
+   "overhead_min_clearance_m": 5.533,
    "overhead_sample": [
-    656.01,
-    218.71,
-    196.45,
-    212.7
+    658.36,
+    218.33,
+    199.59,
+    212.8
    ],
-   "n_peds": 2
+   "n_peds": 1
   },
   {
    "id": "tha_rd_curve",
@@ -380,5 +380,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 27.0
+ "elapsed_s": 24.3
 }

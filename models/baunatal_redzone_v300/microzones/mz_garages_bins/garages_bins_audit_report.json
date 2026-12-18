@@ -56,7 +56,7 @@
  "pairwise_close_pairs": 0,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
- "registered_entries": 2529,
+ "registered_entries": 2530,
  "counts": {
   "total_items": 20,
   "by_kind": {
@@ -505,5 +505,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 10.1
+ "elapsed_s": 18.7
 }

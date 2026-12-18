@@ -2353,13 +2353,14 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             gz_s = z_fn_local(pc_s.x, pc_s.y)
             rings.append((s_m, pc_s, n_h, u_h, gz_s, hw_c, hh_c, ew))
 
-        # Dense alphaMode='MASK' botanical leaf cards clothing the rounded capsule envelope!
+        # Lightweight alphaMode='MASK' botanical leaf cards (3 cards/station -> minimal overdraw)
+        height = min(float(height), 1.55)
         rng_h = np.random.default_rng(seed)
-        card_step = 0.54 if seg_d < 16.0 else 0.70
-        n_cards = max(4, int(round(seg_d / card_step)))
-        csz = min(0.86, max(0.58, height * 0.62))
+        card_step = 1.05 if seg_d < 16.0 else 1.25
+        n_cards = max(3, int(round(seg_d / card_step)))
+        csz = min(0.92, max(0.62, height * 0.68))
         card_vbls = []
-        # 6 dense overlapping cards per station spanning bottom -> middle -> crown, alternating facets
+        # 3 sparse crossed leaf cards per station (front, back, crown) -> zero overdraw bomb
         for ci in range(n_cards + 1):
             t_c = ci / n_cards
             s_c = t_c * seg_d
@@ -2372,12 +2373,9 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             pc_c = p0_l + u_h * s_c
             gz_c = z_fn_local(pc_c.x, pc_c.y)
             ang_specs = (
-                (-1.0, 0.20, 0.92),
-                (1.0, 0.22, 0.92),
-                (-0.80, 0.52, 0.55),
-                (0.80, 0.52, 0.55),
-                (-0.30, 0.88, 0.38),
-                (0.30, 0.88, 0.38),
+                (-1.0, 0.26, 0.90),
+                (1.0, 0.26, 0.90),
+                (0.0, 0.90, 0.22),
             )
             for (side_sgn, h_frac, lean) in ang_specs:
                 ang_j = float(rng_h.uniform(-0.72, 0.72)) + (0.0 if (ci % 2 == 0) else 1.25)
@@ -3172,8 +3170,8 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
     # 2) Middle-left dark-green clipped hedge (x_screen ~ 23.5..44%) + dense 2.8..3.4 m leafy shrub bank rising directly out of it!
     add_organic_hedge_world(996.5, -144.2, 1013.2, -140.4, width=1.65, height=1.50, seed=11505)
     add_organic_hedge_world(1012.8, -140.2, 1016.2, -132.6, width=1.80, height=1.50, seed=11515)
-    add_organic_hedge_world(1011.6, -138.8, 1015.2, -132.4, width=2.25, height=3.15, seed=11518)
-    add_organic_hedge_world(1004.5, -140.6, 1012.0, -138.6, width=2.05, height=2.95, seed=11519)
+    add_organic_hedge_world(1011.6, -138.8, 1015.2, -132.4, width=1.25, height=1.45, seed=11518)
+    add_organic_hedge_world(1004.5, -140.6, 1012.0, -138.6, width=1.20, height=1.40, seed=11519)
     add_organic_hedge_world(1044.8, -135.2, 1057.5, -132.8, width=1.25, height=1.38, seed=11506)
     add_organic_hedge_world(974.8, -158.0, 974.5, -138.0, width=1.25, height=1.55, seed=11509)
 

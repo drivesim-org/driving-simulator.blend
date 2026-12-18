@@ -62,6 +62,7 @@ def add_organic_trimmed_hedge_z6(
     ab, p0_wz, p1_wz, ts, anc_x, anc_z, anc_y,
     leaf_mat_idx, asph=None,
     width=0.82, height=1.18, seed=1, leaf_card_size=0.54,
+    cap_start=True, cap_end=True,
 ):
     """
     Build a realistic trimmed German Formhecke along world (wx, wz) segment p0_wz -> p1_wz
@@ -117,10 +118,11 @@ def add_organic_trimmed_hedge_z6(
             leaf_mat_idx,
         )
 
-    # 1. Dense exterior angled botanical leaf cards on both sides, grounded -0.20 m into terrain
-    step_s = max(0.30, leaf_card_size * 0.56)
+    # 1. Exterior angled botanical leaf cards on both sides, grounded -0.20 m into terrain
+    # (WebGL2 overdraw optimized: wider spacing + larger cards keep a dense silhouette with ~55% fewer quads)
+    step_s = max(0.42, leaf_card_size * 0.86)
     n_along = max(2, int(math.ceil(L / step_s)))
-    n_vert = max(3, int(math.ceil((height + 0.20) / (leaf_card_size * 0.56))))
+    n_vert = max(2, int(math.ceil((height + 0.20) / (leaf_card_size * 0.84))))
     for i in range(n_along):
         s = (i + rng.uniform(0.15, 0.85)) * (L / n_along)
         cx = p0_xy[0] + ux * s
@@ -130,16 +132,16 @@ def add_organic_trimmed_hedge_z6(
         for side in (-1.0, 1.0):
             for iv in range(n_vert):
                 zh = (iv + rng.uniform(0.18, 0.86)) * ((height + 0.20) / n_vert)
-                pos = Vector((cx, cy, z_base + zh)) + N * (side * width * rng.uniform(0.42, 0.57))
+                pos = Vector((cx, cy, z_base + zh)) + N * (side * width * rng.uniform(0.40, 0.56))
                 yaw = rng.uniform(-0.55, 0.55)
                 tilt = rng.uniform(-0.45, 0.45)
                 cu = (U * math.cos(yaw) + N * math.sin(yaw)).normalized()
                 cv = (Z * math.cos(tilt) + N * (side * math.sin(tilt)) + U * rng.uniform(-0.14, 0.14)).normalized()
-                hs = leaf_card_size * rng.uniform(0.46, 0.66)
+                hs = leaf_card_size * rng.uniform(0.60, 0.84)
                 add_leaf_card(pos, cu, cv, hs, hu_scale=1.08)
 
     # 2. Internal overlapping cross-planes for full opacity (pure alphaMode='MASK' leaf cards, NO solid box!)
-    n_int = max(2, int(math.ceil(L / max(0.32, leaf_card_size * 0.62))))
+    n_int = max(2, int(math.ceil(L / max(0.52, leaf_card_size * 0.95))))
     for i in range(n_int):
         s = (i + rng.uniform(0.25, 0.75)) * (L / n_int)
         cx = p0_xy[0] + ux * s
@@ -148,39 +150,40 @@ def add_organic_trimmed_hedge_z6(
         z_bot = z_g - 0.20
         z_top = z_g + height * rng.uniform(0.90, 1.02)
         zc = 0.5 * (z_bot + z_top)
-        hz = 0.5 * (z_top - z_bot) + leaf_card_size * 0.18
+        hz = 0.5 * (z_top - z_bot) + leaf_card_size * 0.22
         # Transverse internal plane spanning width (N) & height (Z)
         yaw_t = rng.uniform(-0.28, 0.28)
         cu_t = (N * math.cos(yaw_t) + U * math.sin(yaw_t)).normalized()
         cv_t = (Z + U * rng.uniform(-0.10, 0.10) + N * rng.uniform(-0.08, 0.08)).normalized()
-        add_leaf_card(Vector((cx, cy, zc)), cu_t, cv_t, hz, hu_scale=(width * 0.46) / hz)
-        # Longitudinal/diagonal internal plane spanning along U/Z
-        yaw_l = rng.choice((-1.0, 1.0)) * rng.uniform(0.45, 0.95)
-        cu_l = (U * math.cos(yaw_l) + N * math.sin(yaw_l)).normalized()
-        cv_l = (Z * math.cos(rng.uniform(-0.25, 0.25)) + N * math.sin(rng.uniform(-0.35, 0.35))).normalized()
-        add_leaf_card(Vector((cx, cy, z_g + height * 0.48)), cu_l, cv_l, leaf_card_size * 0.72, hu_scale=1.0)
+        add_leaf_card(Vector((cx, cy, zc)), cu_t, cv_t, hz, hu_scale=(width * 0.48) / hz)
+        # Longitudinal/diagonal internal plane on alternating stations (opacity from oblique angles)
+        if i % 2 == 0:
+            yaw_l = rng.choice((-1.0, 1.0)) * rng.uniform(0.45, 0.95)
+            cu_l = (U * math.cos(yaw_l) + N * math.sin(yaw_l)).normalized()
+            cv_l = (Z * math.cos(rng.uniform(-0.25, 0.25)) + N * math.sin(rng.uniform(-0.35, 0.35))).normalized()
+            add_leaf_card(Vector((cx, cy, z_g + height * 0.48)), cu_l, cv_l, leaf_card_size * 0.86, hu_scale=1.0)
 
-    # 3. Organic bumpy crown cards along top (2 per station)
+    # 3. Organic bumpy crown cards along top (1 larger crown card per station)
     for i in range(n_along):
         s = (i + rng.uniform(0.10, 0.90)) * (L / n_along)
         cx = p0_xy[0] + ux * s
         cy = p0_xy[1] + uy * s
         z_g = z_fn(cx, cy)
-        pos_top = Vector((cx, cy, z_g + height * rng.uniform(0.84, 1.02))) + N * rng.uniform(-width * 0.26, width * 0.26)
+        pos_top = Vector((cx, cy, z_g + height * rng.uniform(0.88, 1.04))) + N * rng.uniform(-width * 0.22, width * 0.22)
         ang = rng.uniform(0.0, math.pi)
         cu = (U * math.cos(ang) + N * math.sin(ang) + Z * rng.uniform(-0.30, 0.30)).normalized()
         cv = (-U * math.sin(ang) + N * math.cos(ang) + Z * rng.uniform(-0.28, 0.28)).normalized()
-        add_leaf_card(pos_top, cu, cv, leaf_card_size * rng.uniform(0.48, 0.66), hu_scale=1.05)
-        pos_top2 = Vector((cx, cy, z_g + height * rng.uniform(0.88, 1.05))) + N * rng.uniform(-width * 0.18, width * 0.18)
-        ang2 = ang + rng.uniform(0.9, 1.5)
-        cu2 = (U * math.cos(ang2) + N * math.sin(ang2)).normalized()
-        cv2 = (Z * 0.68 + (-U * math.sin(ang2) + N * math.cos(ang2)) * 0.65).normalized()
-        add_leaf_card(pos_top2, cu2, cv2, leaf_card_size * rng.uniform(0.46, 0.64), hu_scale=1.0)
+        add_leaf_card(pos_top, cu, cv, leaf_card_size * rng.uniform(0.64, 0.86), hu_scale=1.12)
 
-    # 4. Dense end caps clothing BOTH ends completely, grounded -0.20 m into terrain!
-    n_w = max(2, int(math.ceil(width / (leaf_card_size * 0.50))))
-    n_h = max(2, int(math.ceil((height + 0.20) / (leaf_card_size * 0.52))))
-    for end_pt, sgn in ((p0_xy, -1.0), (p1_xy, +1.0)):
+    # 4. End caps clothing requested ends, grounded -0.20 m into terrain!
+    n_w = max(1, int(math.ceil(width / (leaf_card_size * 0.74))))
+    n_h = max(2, int(math.ceil((height + 0.20) / (leaf_card_size * 0.78))))
+    ends = []
+    if cap_start:
+        ends.append((p0_xy, -1.0))
+    if cap_end:
+        ends.append((p1_xy, +1.0))
+    for end_pt, sgn in ends:
         ex, ey = end_pt[0], end_pt[1]
         z0 = z_fn(ex, ey) - 0.20
         for iw in range(n_w):
@@ -192,7 +195,7 @@ def add_organic_trimmed_hedge_z6(
                 tilt = rng.uniform(-0.35, 0.35)
                 cu = (N * math.cos(yaw) + U * math.sin(yaw)).normalized()
                 cv = (Z * math.cos(tilt) + U * (sgn * math.sin(tilt))).normalized()
-                hs = leaf_card_size * rng.uniform(0.46, 0.62)
+                hs = leaf_card_size * rng.uniform(0.62, 0.84)
                 add_leaf_card(pos, cu, cv, hs, hu_scale=1.0)
 
 
@@ -201,11 +204,13 @@ def add_organic_hedge_polyline_z6(
     leaf_mat_idx, asph=None,
     width=0.82, height=1.18, seed=100, leaf_card_size=0.54,
 ):
-    for i in range(len(pts_wz) - 1):
+    n_seg = len(pts_wz) - 1
+    for i in range(n_seg):
         add_organic_trimmed_hedge_z6(
             ab, pts_wz[i], pts_wz[i + 1], ts, anc_x, anc_z, anc_y,
             leaf_mat_idx=leaf_mat_idx, asph=asph,
             width=width, height=height, seed=seed + i * 17, leaf_card_size=leaf_card_size,
+            cap_start=(i == 0), cap_end=(i == n_seg - 1),
         )
 
 
@@ -229,12 +234,12 @@ def add_organic_shrub_dome_z6(
     rng = random.Random(seed * 73 + 19)
 
     # 1. Internal overlapping alpha-MASK cross-planes for dense volume & opacity (zero opaque core!)
-    for c_i in range(3):
-        ang_c = (c_i * math.pi / 3.0) + rng.uniform(-0.25, 0.25)
+    for c_i in range(2):
+        ang_c = (c_i * math.pi * 0.5) + rng.uniform(-0.25, 0.25)
         pos_c = center + Vector((rng.uniform(-0.14, 0.14) * rx, rng.uniform(-0.14, 0.14) * ry, rz * rng.uniform(0.28, 0.52)))
         cu_c = Vector((math.cos(ang_c), math.sin(ang_c), rng.uniform(-0.25, 0.25))).normalized()
         cv_c = Vector((-math.sin(ang_c), math.cos(ang_c), rng.uniform(-0.25, 0.25))).normalized()
-        hs_c = card_size * rng.uniform(0.66, 0.84)
+        hs_c = card_size * rng.uniform(0.82, 1.02)
         ab.add_quad(
             pos_c - cu_c * hs_c - cv_c * hs_c,
             pos_c + cu_c * hs_c - cv_c * hs_c,
@@ -244,17 +249,17 @@ def add_organic_shrub_dome_z6(
             leaf_mat_idx,
         )
 
-    # 2. Multi-layered dense overlapping outer botanical alpha-MASK leaf cards
+    # 2. Multi-layered overlapping outer botanical alpha-MASK leaf cards (WebGL2 overdraw optimized)
     Z = Vector((0.0, 0.0, 1.0))
     rings = [
-        (0.22, 0.96, max(7, int(round(1.9 * math.pi * 0.5 * (rx + ry) / (card_size * 1.02))))),
-        (0.62, 0.80, max(6, int(round(1.6 * math.pi * 0.5 * (rx + ry) / (card_size * 1.08))))),
+        (0.22, 0.96, max(5, int(round(1.35 * math.pi * 0.5 * (rx + ry) / (card_size * 1.25))))),
+        (0.62, 0.80, max(4, int(round(1.05 * math.pi * 0.5 * (rx + ry) / (card_size * 1.32))))),
     ]
     for z_fac, r_fac, n_cards in rings:
         a0 = rng.uniform(0.0, math.tau)
         for k in range(n_cards):
             ang = a0 + math.tau * k / n_cards + rng.uniform(-0.22, 0.22)
-            jr = rng.uniform(0.76, 1.04)
+            jr = rng.uniform(0.74, 1.04)
             dx = rx * r_fac * jr * math.cos(ang)
             dy = ry * r_fac * jr * math.sin(ang)
             dz = rz * (z_fac + rng.uniform(-0.08, 0.09))
@@ -269,7 +274,7 @@ def add_organic_shrub_dome_z6(
             roll = rng.uniform(-0.55, 0.55)
             cu = (tan_u * math.cos(roll) + tan_v * math.sin(roll)).normalized()
             cv = (-tan_u * math.sin(roll) + tan_v * math.cos(roll)).normalized()
-            hs = card_size * rng.uniform(0.62, 0.80)
+            hs = card_size * rng.uniform(0.80, 1.02)
             ab.add_quad(
                 pos - cu * hs - cv * hs,
                 pos + cu * hs - cv * hs,
@@ -279,8 +284,8 @@ def add_organic_shrub_dome_z6(
                 leaf_mat_idx,
             )
 
-    # Top & interior volume crown cluster cards (seals top view & oblique embankment angles completely!)
-    for c_i in range(2):
+    # Top & interior volume crown card (seals top view & oblique embankment angles)
+    for c_i in range(1):
         ang = rng.uniform(0.0, math.tau)
         r_cr = 0.16 + 0.20 * (c_i % 2)
         pos = center + Vector((rng.uniform(-r_cr, r_cr) * rx, rng.uniform(-r_cr, r_cr) * ry, rz * rng.uniform(0.72, 1.00)))
@@ -330,21 +335,21 @@ def add_organic_multilobe_shrub_z6(
     for li, (ox_f, oy_f, sxy, sz, z_fac) in enumerate(lobe_specs):
         lc = base_center + Vector((rx * ox_f, ry * oy_f, rz * 0.10 * (1.0 if li == 0 else 0.75)))
         lrx, lry, lrz = rx * sxy, ry * sxy, rz * sz * z_fac
-        # Internal overlapping cross-plane leaf cards for opacity (zero opaque boulder!)
-        for c_i in range(2):
-            ang_c = (c_i * math.pi * 0.5) + rng.uniform(-0.3, 0.3)
+        # Internal overlapping cross-plane leaf card for opacity (zero opaque boulder!)
+        for c_i in range(1):
+            ang_c = rng.uniform(0.0, math.pi)
             cu_c = Vector((math.cos(ang_c), math.sin(ang_c), rng.uniform(-0.25, 0.25))).normalized()
             cv_c = Vector((-math.sin(ang_c), math.cos(ang_c), rng.uniform(-0.25, 0.25))).normalized()
-            hs_c = card_size * rng.uniform(0.66, 0.84)
+            hs_c = card_size * rng.uniform(0.84, 1.04)
             ab.add_quad(
                 lc - cu_c * hs_c - cv_c * hs_c, lc + cu_c * hs_c - cv_c * hs_c,
                 lc + cu_c * hs_c + cv_c * hs_c, lc - cu_c * hs_c + cv_c * hs_c,
                 [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
             )
-        # 2 rings of overlapping alpha-MASK leaf cards with irregular coverage
+        # 2 rings of overlapping alpha-MASK leaf cards with irregular coverage (overdraw optimized)
         rings = [
-            (0.20, 0.96, max(6, int(round(1.8 * math.pi * 0.5 * (lrx + lry) / (card_size * 1.04))))),
-            (0.62, 0.78, max(5, int(round(1.5 * math.pi * 0.5 * (lrx + lry) / (card_size * 1.10))))),
+            (0.20, 0.96, max(4, int(round(1.3 * math.pi * 0.5 * (lrx + lry) / (card_size * 1.28))))),
+            (0.62, 0.78, max(3, int(round(1.0 * math.pi * 0.5 * (lrx + lry) / (card_size * 1.36))))),
         ]
         for zf, rf, n_cards in rings:
             a0 = rng.uniform(0.0, math.tau)
@@ -365,7 +370,7 @@ def add_organic_multilobe_shrub_z6(
                 roll = rng.uniform(-0.58, 0.58)
                 cu = (tan_u * math.cos(roll) + tan_v * math.sin(roll)).normalized()
                 cv = (-tan_u * math.sin(roll) + tan_v * math.cos(roll)).normalized()
-                hs = card_size * rng.uniform(0.64, 0.84)
+                hs = card_size * rng.uniform(0.82, 1.04)
                 ab.add_quad(
                     pos - cu * hs - cv * hs, pos + cu * hs - cv * hs,
                     pos + cu * hs + cv * hs, pos - cu * hs + cv * hs,
@@ -377,7 +382,7 @@ def add_organic_multilobe_shrub_z6(
             pos = lc + Vector((rng.uniform(-0.24, 0.24) * lrx, rng.uniform(-0.24, 0.24) * lry, lrz * rng.uniform(0.74, 1.02)))
             cu = Vector((math.cos(ang), math.sin(ang), rng.uniform(-0.32, 0.32))).normalized()
             cv = Vector((-math.sin(ang), math.cos(ang), rng.uniform(-0.32, 0.32))).normalized()
-            hs = card_size * rng.uniform(0.66, 0.82)
+            hs = card_size * rng.uniform(0.84, 1.02)
             ab.add_quad(
                 pos - cu * hs - cv * hs, pos + cu * hs - cv * hs,
                 pos + cu * hs + cv * hs, pos - cu * hs + cv * hs,
@@ -399,7 +404,7 @@ def add_trailing_balcony_foliage_z6(
     Z = Vector((0.0, 0.0, 1.0))
     span = max(0.5, bx1 - bx0)
     # Internal overlapping alpha-MASK leaf cards along top planter strip (zero opaque box!)
-    n_int_top = max(3, int(math.ceil(span / max(0.26, card_size * 0.72))))
+    n_int_top = max(2, int(math.ceil(span / max(0.38, card_size * 1.05))))
     for k in range(n_int_top):
         xs = (bx0 + 0.08) + (span - 0.16) * ((k + 0.5) / float(n_int_top))
         pos_i = orig + u * xs + n * (depth + rng.uniform(-0.06, 0.04)) + Z * (z_top + rng.uniform(0.00, 0.18))
@@ -411,8 +416,8 @@ def add_trailing_balcony_foliage_z6(
             pos_i + cu_i * hs_i + cv_i * hs_i, pos_i - cu_i * hs_i + cv_i * hs_i,
             [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
         )
-    # Overlapping dark foliage cards along top + cascading down front & ends
-    n_top = max(4, int(round(span / (card_size * 0.66))))
+    # Overlapping dark foliage cards along top + cascading down front & ends (overdraw optimized)
+    n_top = max(3, int(round(span / (card_size * 0.96))))
     for k in range(n_top * 2):
         xs = (bx0 + 0.08) + (span - 0.16) * ((k + rng.uniform(0.0, 0.9)) / (n_top * 2.0))
         xs = max(bx0 + 0.04, min(bx1 - 0.04, xs))
@@ -420,7 +425,7 @@ def add_trailing_balcony_foliage_z6(
         pos_t = orig + u * xs + n * (depth - 0.02 + rng.uniform(-0.10, 0.06)) + Z * (z_top + rng.uniform(0.08, 0.26))
         cu = (u * math.cos(rng.uniform(-0.7, 0.7)) + n * math.sin(rng.uniform(-0.7, 0.7))).normalized()
         cv = Z.cross(cu).normalized()
-        hs = card_size * rng.uniform(0.66, 0.92)
+        hs = card_size * rng.uniform(0.84, 1.12)
         ab.add_quad(
             pos_t - cu * hs - cv * hs, pos_t + cu * hs - cv * hs,
             pos_t + cu * hs + cv * hs, pos_t - cu * hs + cv * hs,
@@ -434,7 +439,7 @@ def add_trailing_balcony_foliage_z6(
             yaw = rng.uniform(-0.55, 0.55)
             cu_f = (u * math.cos(yaw) + n * math.sin(yaw)).normalized()
             cv_f = (Z * math.cos(rng.uniform(-0.3, 0.3)) + n * rng.uniform(-0.25, 0.25)).normalized()
-            hs_f = card_size * rng.uniform(0.72, 1.05)
+            hs_f = card_size * rng.uniform(0.92, 1.28)
             ab.add_quad(
                 pos_f - cu_f * hs_f - cv_f * hs_f, pos_f + cu_f * hs_f - cv_f * hs_f,
                 pos_f + cu_f * hs_f + cv_f * hs_f, pos_f - cu_f * hs_f + cv_f * hs_f,
@@ -442,7 +447,7 @@ def add_trailing_balcony_foliage_z6(
             )
     # End-cap cascades on left & right sides of parapet
     for s_end, xs_e in ((-1.0, bx0 + 0.06), (1.0, bx1 - 0.06)):
-        for k in range(3):
+        for k in range(2):
             pos_e = orig + u * (xs_e + s_end * rng.uniform(-0.02, 0.12)) + n * (depth - 0.12 + 0.22 * k) + Z * (z_top - rng.uniform(0.10, drop * 0.85))
             cu_e = (n * math.cos(rng.uniform(-0.5, 0.5)) + u * rng.uniform(-0.45, 0.45)).normalized()
             cv_e = Z

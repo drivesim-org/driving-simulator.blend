@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3866,
+    "size_mib": 2.3634,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,8 +20,8 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00422,
-    "max_parking_above_fsb_m": 0.036,
+    "wavy_curb_max_curv": 0.00412,
+    "max_parking_above_fsb_m": 0.022,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 32.26,
     "mask_overlaps": 0,
@@ -180,16 +180,16 @@
       "id": "mz08_alt_str_39a_garage",
       "kind": "building",
       "landmark_id": "bz_mz08_altenritter_nw",
-      "cx": 173.45,
+      "cx": 173.18,
       "cz": -806.65,
-      "length": 4.9,
-      "width": 4.4,
-      "yawDeg": 0.0,
-      "baseY": 218.502,
+      "length": 4.4,
+      "width": 4.35,
+      "yawDeg": 90.0,
+      "baseY": 218.481,
       "height": 2.95,
       "aabb": [
         171.0,
-        175.9,
+        175.35,
         -808.85,
         -804.45
       ],
@@ -199,11 +199,11 @@
           -804.45
         ],
         [
-          175.9,
+          175.35,
           -804.45
         ],
         [
-          175.9,
+          175.35,
           -808.85
         ],
         [
@@ -216,34 +216,34 @@
       "id": "mz08_alt_str_41_garage",
       "kind": "building",
       "landmark_id": "bz_mz08_altenritter_nw",
-      "cx": 194.23,
+      "cx": 193.68,
       "cz": -804.0,
       "length": 8.5,
       "width": 3.85,
       "yawDeg": 90.0,
-      "baseY": 217.651,
+      "baseY": 217.704,
       "height": 4.0,
       "aabb": [
-        192.3,
-        196.15,
+        191.75,
+        195.6,
         -808.25,
         -799.75
       ],
       "footprint_xz": [
         [
-          192.3,
+          191.75,
           -799.75
         ],
         [
-          196.15,
+          195.6,
           -799.75
         ],
         [
-          196.15,
+          195.6,
           -808.25
         ],
         [
-          192.3,
+          191.75,
           -808.25
         ]
       ]
@@ -540,14 +540,14 @@
     },
     {
       "minX": 170.85,
-      "maxX": 176.05,
+      "maxX": 175.5,
       "minZ": -809.0,
       "maxZ": -804.3,
       "label": "mz08_alt_str_39a_garage"
     },
     {
-      "minX": 192.15,
-      "maxX": 196.3,
+      "minX": 191.6,
+      "maxX": 195.75,
       "minZ": -808.4,
       "maxZ": -799.6,
       "label": "mz08_alt_str_41_garage"
@@ -749,11 +749,11 @@
         "name": "K3_altenbauner_north_footpath",
         "n_pts": 178,
         "length_m": 118.98,
-        "max_curv_fine": 0.00422,
-        "max_curv_1m": 0.00422,
-        "max_step_1m": 0.0375,
-        "min_gap_vs_fsb_kerb_m": 0.036,
-        "max_gap_vs_fsb_kerb_m": 0.0539
+        "max_curv_fine": 0.00412,
+        "max_curv_1m": 0.00412,
+        "max_step_1m": 0.038,
+        "min_gap_vs_fsb_kerb_m": 0.0915,
+        "max_gap_vs_fsb_kerb_m": 0.1219
       }
     ],
     "bldg_custom_details": [
@@ -809,7 +809,7 @@
         "building": "mz08_alt_str_39a_garage",
         "detail": "garage_door",
         "face": "S",
-        "u": 2.45
+        "u": 2.17
       },
       {
         "building": "mz08_alt_str_41_garage",
@@ -864,77 +864,77 @@
         "rect": [
           109.05,
           111.35,
-          -801.53,
-          -795.96
+          -801.0,
+          -796.31
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_b37",
         "rect": [
           143.97,
           146.28,
-          -795.78,
-          -791.29
+          -795.25,
+          -791.64
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_b39",
         "rect": [
           156.73,
           159.03,
-          -794.13,
-          -789.9
+          -793.6,
+          -790.25
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_b39a",
         "rect": [
           181.95,
           184.25,
-          -795.43,
-          -787.16
+          -794.9,
+          -787.51
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_b41a",
         "rect": [
           197.75,
           199.55,
-          -798.98,
-          -785.47
+          -798.45,
+          -785.82
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "drive_b39a_garage",
         "rect": [
-          171.9,
-          175.0,
-          -804.42,
-          -788.21
+          171.62,
+          174.73,
+          -803.4,
+          -788.59
         ],
         "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.036
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "drive_b41_garage",
         "rect": [
-          192.78,
-          195.67,
-          -799.72,
-          -785.96
+          192.23,
+          195.12,
+          -798.7,
+          -786.37
         ],
         "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.036
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "pad_s2",
@@ -944,8 +944,8 @@
           -692.6,
           -690.63
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_s2",
@@ -955,8 +955,8 @@
           -692.97,
           -692.6
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "pad_s3",
@@ -966,8 +966,8 @@
           -695.03,
           -692.83
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_s3",
@@ -977,8 +977,8 @@
           -697.17,
           -695.03
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "pad_s4",
@@ -988,8 +988,8 @@
           -694.83,
           -692.63
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "walk_s4",
@@ -999,8 +999,8 @@
           -701.11,
           -694.83
         ],
-        "mat": "paver_warm_de",
-        "max_above_fsb_m": 0.036
+        "mat": "cobble_cool_de",
+        "max_above_fsb_m": 0.022
       }
     ],
     "gullies": [],
@@ -1014,63 +1014,63 @@
     "hedges": [
       {
         "name": "hedge_strip_rear",
-        "n_stations": 127,
-        "n_cards": 320,
-        "length_m": 52.9
+        "n_stations": 59,
+        "n_cards": 140,
+        "length_m": 53.4
       },
       {
         "name": "hedge_div_s2_s3",
-        "n_stations": 27,
-        "n_cards": 70,
-        "length_m": 10.9
+        "n_stations": 13,
+        "n_cards": 33,
+        "length_m": 11.0
       },
       {
         "name": "hedge_div_s3_s4",
-        "n_stations": 27,
-        "n_cards": 70,
-        "length_m": 10.9
+        "n_stations": 13,
+        "n_cards": 33,
+        "length_m": 11.0
       },
       {
         "name": "hedge_strip_west",
-        "n_stations": 30,
-        "n_cards": 77,
-        "length_m": 12.2
+        "n_stations": 14,
+        "n_cards": 35,
+        "length_m": 12.0
       },
       {
         "name": "hedge_b37_w",
-        "n_stations": 19,
-        "n_cards": 49,
-        "length_m": 7.6
+        "n_stations": 9,
+        "n_cards": 22,
+        "length_m": 7.4
       },
       {
         "name": "hedge_b37_e",
-        "n_stations": 6,
-        "n_cards": 16,
-        "length_m": 2.1
+        "n_stations": 3,
+        "n_cards": 8,
+        "length_m": 1.8
       },
       {
         "name": "hedge_b39_w",
-        "n_stations": 15,
-        "n_cards": 39,
-        "length_m": 5.9
+        "n_stations": 8,
+        "n_cards": 20,
+        "length_m": 6.4
       },
       {
         "name": "hedge_b39_e",
-        "n_stations": 15,
-        "n_cards": 39,
-        "length_m": 5.9
+        "n_stations": 8,
+        "n_cards": 20,
+        "length_m": 6.4
       },
       {
         "name": "hedge_b33_w",
-        "n_stations": 8,
-        "n_cards": 21,
-        "length_m": 2.9
+        "n_stations": 5,
+        "n_cards": 13,
+        "length_m": 3.7
       },
       {
         "name": "hedge_b33_e",
-        "n_stations": 6,
-        "n_cards": 16,
-        "length_m": 2.1
+        "n_stations": 4,
+        "n_cards": 11,
+        "length_m": 2.8
       }
     ],
     "lamps": [

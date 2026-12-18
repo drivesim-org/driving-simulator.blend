@@ -1,0 +1,3706 @@
+{
+ "all": [
+  {
+   "glb": "baunatal_heinrich_nordhoff_corridor",
+   "x": 1265.0,
+   "z": -575.0,
+   "h": 8.73,
+   "bw": 0.19,
+   "mats": [
+    "BN_Steel_Galv"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1075.93,
+   "z": -151.24,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1080.04,
+   "z": -159.65,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1082.0,
+   "z": 128.0,
+   "h": 6.83,
+   "bw": 0.17,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1085.96,
+   "z": -146.35,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1090.07,
+   "z": -154.76,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1102.61,
+   "z": -153.03,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1107.95,
+   "z": -163.06,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1114.05,
+   "z": -146.94,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1117.49,
+   "z": -170.72,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "baunatal_maximilian_kolbe_south",
+   "x": 1119.39,
+   "z": -156.97,
+   "h": 6.52,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "bz_aral_forecourt_interior",
+   "x": 851.38,
+   "z": -391.3,
+   "h": 2.95,
+   "bw": 0.15,
+   "mats": [
+    "AralSteelBright",
+    "AralTealPaint"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 884.76,
+   "z": -48.25,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 884.8,
+   "z": -43.97,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 889.48,
+   "z": -48.25,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 889.6,
+   "z": -43.97,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 894.2,
+   "z": -48.25,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 894.4,
+   "z": -43.97,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 898.92,
+   "z": -48.25,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_marktplatz_arcade_interior",
+   "x": 899.2,
+   "z": -43.97,
+   "h": 2.86,
+   "bw": 0.38,
+   "mats": [
+    "MZ_DarkMetal",
+    "MZ_Hazard",
+    "MZ_PillarWhite"
+   ]
+  },
+  {
+   "glb": "bz_mz09_altenritter_nmid",
+   "x": 523.7,
+   "z": -738.75,
+   "h": 2.67,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz13_14_rd_fea_detail",
+   "x": 529.0,
+   "z": -174.3,
+   "h": 2.76,
+   "bw": 0.07,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 657.82,
+   "z": -714.37,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 658.08,
+   "z": -722.14,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 666.92,
+   "z": -714.37,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 667.18,
+   "z": -722.14,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 692.92,
+   "z": -709.86,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 698.08,
+   "z": -677.63,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 706.92,
+   "z": -668.36,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 707.18,
+   "z": -677.63,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 726.86,
+   "z": -705.24,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 726.86,
+   "z": -698.94,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 741.14,
+   "z": -705.06,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 741.14,
+   "z": -698.76,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 758.68,
+   "z": -654.37,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 758.82,
+   "z": -682.86,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 758.82,
+   "z": -643.37,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 758.92,
+   "z": -663.63,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 759.08,
+   "z": -693.13,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 759.08,
+   "z": -651.64,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 765.1,
+   "z": -693.86,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 765.4,
+   "z": -704.13,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 767.08,
+   "z": -654.37,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 767.32,
+   "z": -663.63,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 767.92,
+   "z": -682.86,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 767.92,
+   "z": -643.37,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 768.18,
+   "z": -693.13,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 768.18,
+   "z": -651.64,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 775.6,
+   "z": -693.86,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 775.9,
+   "z": -704.13,
+   "h": 5.97,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 868.87,
+   "z": -667.24,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 868.87,
+   "z": -660.94,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 882.13,
+   "z": -667.06,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 882.13,
+   "z": -660.76,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 884.37,
+   "z": -666.81,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 884.37,
+   "z": -660.86,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 896.63,
+   "z": -666.64,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz16_altenritter_north_detail",
+   "x": 896.63,
+   "z": -660.69,
+   "h": 5.87,
+   "bw": 0.27,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz22_birkenallee_west",
+   "x": 996.7,
+   "z": -268.3,
+   "h": 2.67,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz22_birkenallee_west",
+   "x": 1016.5,
+   "z": -260.05,
+   "h": 2.67,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz27_30_east_gateway",
+   "x": 1104.5,
+   "z": -436.0,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz27_30_east_gateway",
+   "x": 1128.5,
+   "z": -441.5,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz27_30_east_gateway",
+   "x": 1175.28,
+   "z": -435.32,
+   "h": 9.34,
+   "bw": 0.1,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz28_altenbauna_fnorth",
+   "x": 1114.2,
+   "z": -692.1,
+   "h": 2.6,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz28_altenbauna_fnorth",
+   "x": 1182.2,
+   "z": -683.2,
+   "h": 2.62,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz31_altenbauna_fne",
+   "x": 1165.4,
+   "z": -612.5,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE",
+    "SignBackDE",
+    "StvoSignsAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_mz31_altenbauna_fne",
+   "x": 1169.5,
+   "z": -588.4,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE",
+    "SignBackDE",
+    "StvoSignsAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_mz31_altenbauna_fne",
+   "x": 1180.3,
+   "z": -643.4,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz31_altenbauna_fne",
+   "x": 1182.1,
+   "z": -585.0,
+   "h": 2.67,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz31_altenbauna_fne",
+   "x": 1183.9,
+   "z": -664.8,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz33_36_city_corridor",
+   "x": 1028.0,
+   "z": -157.2,
+   "h": 2.84,
+   "bw": 0.07,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz36_birkenallee_se",
+   "x": 938.0,
+   "z": -158.5,
+   "h": 2.52,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz36_birkenallee_se",
+   "x": 1040.8,
+   "z": -127.5,
+   "h": 2.57,
+   "bw": 0.07,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz37_max_kolbe_detail",
+   "x": 983.2,
+   "z": 30.5,
+   "h": 2.74,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz37_max_kolbe_detail",
+   "x": 1025.2,
+   "z": 67.0,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE",
+    "SignBackDE",
+    "StvoSignsAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_mz37_max_kolbe_detail",
+   "x": 1036.2,
+   "z": 96.2,
+   "h": 7.83,
+   "bw": 0.14,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz37_max_kolbe_detail",
+   "x": 1051.2,
+   "z": 134.5,
+   "h": 2.62,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz39_40_south_tram",
+   "x": 579.4,
+   "z": 9.5,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz42_48_south_ring",
+   "x": 625.2,
+   "z": 183.6,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_mz42_48_south_ring",
+   "x": 657.8,
+   "z": 232.6,
+   "h": 2.57,
+   "bw": 0.06,
+   "mats": [
+    "GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_nvv_bus_stops",
+   "x": -421.98,
+   "z": -345.74,
+   "h": 4.44,
+   "bw": 0.4,
+   "mats": [
+    "FurnDE_AnthraciteSteel",
+    "GalvSteelDE",
+    "NVV_SubSign_schulungszentrum"
+   ]
+  },
+  {
+   "glb": "bz_redzone_nvv_bus_stops",
+   "x": -408.91,
+   "z": -334.16,
+   "h": 4.44,
+   "bw": 0.4,
+   "mats": [
+    "FurnDE_AnthraciteSteel",
+    "GalvSteelDE",
+    "NVV_SubSign_schulungszentrum"
+   ]
+  },
+  {
+   "glb": "bz_redzone_nvv_bus_stops",
+   "x": 513.28,
+   "z": -742.24,
+   "h": 4.44,
+   "bw": 0.39,
+   "mats": [
+    "FurnDE_AnthraciteSteel",
+    "GalvSteelDE",
+    "NVV_Timetable_aqua_park"
+   ]
+  },
+  {
+   "glb": "bz_redzone_nvv_bus_stops",
+   "x": 586.74,
+   "z": -707.34,
+   "h": 4.44,
+   "bw": 0.38,
+   "mats": [
+    "FurnDE_AnthraciteSteel",
+    "GalvSteelDE",
+    "NVV_SubSign_aqua_park"
+   ]
+  },
+  {
+   "glb": "bz_redzone_nvv_bus_stops",
+   "x": 999.46,
+   "z": -184.69,
+   "h": 4.44,
+   "bw": 0.4,
+   "mats": [
+    "FurnDE_AnthraciteSteel",
+    "GalvSteelDE",
+    "NVV_Timetable_friedhof"
+   ]
+  },
+  {
+   "glb": "bz_redzone_shopfronts_plazas",
+   "x": 612.0,
+   "z": -691.0,
+   "h": 5.61,
+   "bw": 0.34,
+   "mats": [
+    "SF_AluBrushedDE",
+    "SF_AnthraciteDE",
+    "SF_ConcreteDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_shopfronts_plazas",
+   "x": 614.0,
+   "z": -685.0,
+   "h": 5.61,
+   "bw": 0.34,
+   "mats": [
+    "SF_AluBrushedDE",
+    "SF_AnthraciteDE",
+    "SF_ConcreteDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 379.85,
+   "z": -310.6,
+   "h": 4.97,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 386.5,
+   "z": -308.5,
+   "h": 8.33,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_SignWhiteDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 522.75,
+   "z": -298.4,
+   "h": 5.21,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 531.65,
+   "z": -303.3,
+   "h": 8.34,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenLitDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 538.85,
+   "z": -306.8,
+   "h": 4.98,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 554.5,
+   "z": 131.65,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 559.25,
+   "z": -315.1,
+   "h": 8.58,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenOffDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 560.65,
+   "z": -323.5,
+   "h": 4.97,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_SignWhiteDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 562.44,
+   "z": 133.99,
+   "h": 8.56,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenOffDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 567.1,
+   "z": 143.9,
+   "h": 4.92,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 591.35,
+   "z": 211.1,
+   "h": 5.15,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 596.8,
+   "z": 217.4,
+   "h": 8.75,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenLitDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 602.55,
+   "z": 224.75,
+   "h": 4.99,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 602.55,
+   "z": 229.3,
+   "h": 4.81,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 604.1,
+   "z": -718.5,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 609.0,
+   "z": -707.65,
+   "h": 5.19,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 612.15,
+   "z": -716.2,
+   "h": 8.21,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenOffDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 620.9,
+   "z": -715.7,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 652.05,
+   "z": 204.15,
+   "h": 5.03,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 659.05,
+   "z": 199.25,
+   "h": 8.57,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenOffDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 667.45,
+   "z": 197.85,
+   "h": 5.12,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 817.75,
+   "z": -363.85,
+   "h": 4.96,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 826.11,
+   "z": -362.59,
+   "h": 8.35,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenLitDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 832.45,
+   "z": -372.6,
+   "h": 4.98,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 832.8,
+   "z": -367.7,
+   "h": 4.99,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 873.25,
+   "z": -642.9,
+   "h": 4.81,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 881.3,
+   "z": -655.15,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 881.65,
+   "z": -642.75,
+   "h": 8.43,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenLitDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 891.8,
+   "z": -640.8,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 981.65,
+   "z": -157.85,
+   "h": 5.03,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 982.0,
+   "z": -149.3,
+   "h": 8.56,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenLitDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 986.2,
+   "z": -142.8,
+   "h": 4.66,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 986.55,
+   "z": -156.8,
+   "h": 5.21,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 987.05,
+   "z": -29.7,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 989.5,
+   "z": -21.3,
+   "h": 8.43,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenOffDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 999.65,
+   "z": -21.3,
+   "h": 4.99,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1072.55,
+   "z": 213.65,
+   "h": 4.65,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1184.8,
+   "z": -595.1,
+   "h": 4.84,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1191.06,
+   "z": -589.3,
+   "h": 8.44,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_LensGreenOffDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1195.3,
+   "z": -580.75,
+   "h": 4.79,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1198.8,
+   "z": -590.9,
+   "h": 4.85,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1240.3,
+   "z": -597.9,
+   "h": 4.78,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_PedAtlasDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1246.25,
+   "z": -591.6,
+   "h": 8.44,
+   "bw": 0.42,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE",
+    "TS_SignWhiteDE"
+   ]
+  },
+  {
+   "glb": "bz_redzone_traffic_signals_de",
+   "x": 1253.7,
+   "z": -591.95,
+   "h": 4.79,
+   "bw": 0.29,
+   "mats": [
+    "TS_ConcreteFootingDE",
+    "TS_GalvSteelDE"
+   ]
+  },
+  {
+   "glb": "bz_z1_fea_west_houses",
+   "x": 84.02,
+   "z": -250.93,
+   "h": 8.65,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_fea_west_houses",
+   "x": 87.89,
+   "z": -322.06,
+   "h": 7.02,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_fea_west_houses",
+   "x": 90.15,
+   "z": -266.09,
+   "h": 4.68,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_fea_west_houses",
+   "x": 91.94,
+   "z": -238.39,
+   "h": 7.43,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_fea_west_houses",
+   "x": 94.18,
+   "z": -286.07,
+   "h": 4.97,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -427.37,
+   "z": -356.93,
+   "h": 4.7,
+   "bw": 0.09,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -421.82,
+   "z": -434.39,
+   "h": 8.93,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -420.12,
+   "z": -467.0,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -419.95,
+   "z": -477.2,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -419.95,
+   "z": -470.8,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -418.71,
+   "z": -480.18,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -418.71,
+   "z": -467.82,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -418.18,
+   "z": -449.73,
+   "h": 4.6,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -417.34,
+   "z": -443.39,
+   "h": 4.6,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -416.51,
+   "z": -437.04,
+   "h": 4.6,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -415.0,
+   "z": -461.88,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -414.19,
+   "z": -484.71,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -414.19,
+   "z": -463.29,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -414.0,
+   "z": -442.45,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -413.51,
+   "z": -438.71,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -412.53,
+   "z": -431.24,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -412.04,
+   "z": -427.51,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -411.2,
+   "z": -485.95,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -411.2,
+   "z": -462.05,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -411.05,
+   "z": -420.04,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -410.56,
+   "z": -416.31,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -408.0,
+   "z": -460.0,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -404.8,
+   "z": -485.95,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -404.8,
+   "z": -462.05,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -402.44,
+   "z": -446.69,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -401.95,
+   "z": -442.96,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -401.81,
+   "z": -484.71,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -401.81,
+   "z": -463.29,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -401.0,
+   "z": -486.12,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -401.0,
+   "z": -461.88,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -400.96,
+   "z": -435.49,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -400.47,
+   "z": -431.76,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -399.49,
+   "z": -424.29,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -399.0,
+   "z": -420.55,
+   "h": 8.35,
+   "bw": 0.29,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -397.29,
+   "z": -480.18,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -397.29,
+   "z": -467.82,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -396.05,
+   "z": -477.2,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -396.05,
+   "z": -470.8,
+   "h": 4.05,
+   "bw": 0.2,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -395.88,
+   "z": -481.0,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -395.88,
+   "z": -467.0,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_genohotel_hero",
+   "x": -394.0,
+   "z": -474.0,
+   "h": 3.92,
+   "bw": 0.18,
+   "mats": [
+    "UF_DarkArchitecturalSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_glatzer_west_houses",
+   "x": -446.96,
+   "z": -298.45,
+   "h": 6.18,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_glatzer_west_houses",
+   "x": -423.62,
+   "z": -313.39,
+   "h": 7.15,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_glatzer_west_houses",
+   "x": -386.25,
+   "z": -317.16,
+   "h": 9.42,
+   "bw": 0.11,
+   "mats": [
+    "UF_DarkArchitecturalSteel",
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_glatzer_west_houses",
+   "x": -385.85,
+   "z": -305.99,
+   "h": 5.58,
+   "bw": 0.11,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_streetscape_sds_fea",
+   "x": -366.35,
+   "z": -474.31,
+   "h": 4.95,
+   "bw": 0.37,
+   "mats": [
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z1_streetscape_sds_fea",
+   "x": -364.53,
+   "z": -473.58,
+   "h": 4.95,
+   "bw": 0.37,
+   "mats": [
+    "UF_BrushedSilverMetal",
+    "UF_GalvanizedSteel"
+   ]
+  },
+  {
+   "glb": "bz_z2_streetscape_overpass",
+   "x": 504.0,
+   "z": -743.85,
+   "h": 8.39,
+   "bw": 0.17,
+   "mats": [
+    "Z2_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z2_streetscape_overpass",
+   "x": 564.73,
+   "z": -714.1,
+   "h": 3.55,
+   "bw": 0.09,
+   "mats": [
+    "Z2_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z2_streetscape_overpass",
+   "x": 728.0,
+   "z": -690.85,
+   "h": 8.39,
+   "bw": 0.17,
+   "mats": [
+    "Z2_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z2_streetscape_overpass",
+   "x": 756.0,
+   "z": -672.65,
+   "h": 8.39,
+   "bw": 0.17,
+   "mats": [
+    "Z2_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 975.8,
+   "z": -68.0,
+   "h": 8.23,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 994.75,
+   "z": -53.5,
+   "h": 8.43,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1139.2,
+   "z": -486.5,
+   "h": 8.43,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1158.6,
+   "z": -469.5,
+   "h": 8.63,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1169.5,
+   "z": -578.5,
+   "h": 2.8,
+   "bw": 0.08,
+   "mats": [
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1176.2,
+   "z": -552.0,
+   "h": 8.43,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1188.5,
+   "z": -596.5,
+   "h": 3.45,
+   "bw": 0.16,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel",
+    "W6S_TrafficAmber"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1194.5,
+   "z": -601.5,
+   "h": 8.43,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1203.5,
+   "z": -568.5,
+   "h": 3.45,
+   "bw": 0.19,
+   "mats": [
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenbauna_streetscape",
+   "x": 1216.5,
+   "z": -566.5,
+   "h": 8.43,
+   "bw": 0.18,
+   "mats": [
+    "W6S_Anthracite",
+    "W6S_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenritter_altenbauna",
+   "x": 1172.82,
+   "z": -461.72,
+   "h": 21.41,
+   "bw": 0.09,
+   "mats": [
+    "W6A_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_altenritter_altenbauna",
+   "x": 1175.38,
+   "z": -464.1,
+   "h": 22.01,
+   "bw": 0.09,
+   "mats": [
+    "W6A_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 820.0,
+   "z": -363.2,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 832.5,
+   "z": -363.95,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 834.0,
+   "z": -346.43,
+   "h": 9.8,
+   "bw": 0.19,
+   "mats": [
+    "Z4_LampAnthraciteModern"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 845.0,
+   "z": -364.7,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 862.5,
+   "z": -657.21,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 866.0,
+   "z": -348.22,
+   "h": 9.8,
+   "bw": 0.19,
+   "mats": [
+    "Z4_LampAnthraciteModern"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 892.5,
+   "z": -654.35,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 930.0,
+   "z": -654.03,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 1018.5,
+   "z": -226.5,
+   "h": 9.95,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 1117.45,
+   "z": -432.5,
+   "h": 8.16,
+   "bw": 0.17,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z4_streetscape_roundabouts",
+   "x": 1126.0,
+   "z": -408.0,
+   "h": 3.1,
+   "bw": 0.11,
+   "mats": [
+    "Z4_GalvSteel"
+   ]
+  },
+  {
+   "glb": "bz_z6_gethsemane_south_blocks",
+   "x": 553.89,
+   "z": 229.05,
+   "h": 2.63,
+   "bw": 0.06,
+   "mats": [
+    "Z6AnthraciteSteel",
+    "Z6SignsChurch"
+   ]
+  },
+  {
+   "glb": "bz_z6_south_plaza_streetscape",
+   "x": 556.5,
+   "z": 121.8,
+   "h": 3.53,
+   "bw": 0.06,
+   "mats": [
+    "Z6GalvSteelPole",
+    "Z6StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z6_south_plaza_streetscape",
+   "x": 583.8,
+   "z": 143.8,
+   "h": 3.03,
+   "bw": 0.06,
+   "mats": [
+    "Z6BollardDarkGrey",
+    "Z6StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 546.2,
+   "z": 65.8,
+   "h": 3.03,
+   "bw": 0.06,
+   "mats": [
+    "Z6GalvSteelPole",
+    "Z6StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 546.4,
+   "z": 51.8,
+   "h": 3.63,
+   "bw": 0.06,
+   "mats": [
+    "Z6GalvSteelPole",
+    "Z6StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 554.43,
+   "z": -11.96,
+   "h": 3.85,
+   "bw": 0.06,
+   "mats": [
+    "Z6BollardWhiteRing",
+    "Z6GalvSteelPole",
+    "Z6SignalLensAmber"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 554.43,
+   "z": -1.96,
+   "h": 3.85,
+   "bw": 0.06,
+   "mats": [
+    "Z6BollardWhiteRing",
+    "Z6GalvSteelPole",
+    "Z6SignalLensAmber"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 557.34,
+   "z": -24.65,
+   "h": 2.93,
+   "bw": 0.06,
+   "mats": [
+    "Z6GalvSteelPole",
+    "Z6SignBackCharcoal",
+    "Z6StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 564.37,
+   "z": -12.25,
+   "h": 3.85,
+   "bw": 0.06,
+   "mats": [
+    "Z6BollardWhiteRing",
+    "Z6GalvSteelPole",
+    "Z6SignalLensAmber"
+   ]
+  },
+  {
+   "glb": "bz_z6_tram_north_streetscape",
+   "x": 564.37,
+   "z": -2.25,
+   "h": 3.85,
+   "bw": 0.06,
+   "mats": [
+    "Z6BollardWhiteRing",
+    "Z6GalvSteelPole",
+    "Z6SignalLensAmber"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 630.28,
+   "z": 192.29,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite",
+    "Z7PBR_GalvSteelPost"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 673.03,
+   "z": 178.87,
+   "h": 3.45,
+   "bw": 0.06,
+   "mats": [
+    "Z7PBR_GalvSteelPost",
+    "Z7SignBackingAlu",
+    "Z7StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 676.41,
+   "z": 194.16,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite",
+    "Z7PBR_GalvSteelPost"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 890.41,
+   "z": 179.45,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite",
+    "Z7PBR_GalvSteelPost"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 942.6,
+   "z": 158.97,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite",
+    "Z7PBR_GalvSteelPost"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 944.52,
+   "z": 178.12,
+   "h": 3.27,
+   "bw": 0.06,
+   "mats": [
+    "Z7PBR_GalvSteelPost",
+    "Z7StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 946.05,
+   "z": 178.53,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 948.8,
+   "z": 182.0,
+   "h": 3.47,
+   "bw": 0.06,
+   "mats": [
+    "Z7PBR_GalvSteelPost",
+    "Z7SignBackingAlu",
+    "Z7StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 960.2,
+   "z": 183.6,
+   "h": 3.25,
+   "bw": 0.06,
+   "mats": [
+    "Z7PBR_GalvSteelPost",
+    "Z7StVOSignsAtlas"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 965.0,
+   "z": 176.96,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite"
+   ]
+  },
+  {
+   "glb": "bz_z7_tha_streetscape",
+   "x": 994.56,
+   "z": 171.97,
+   "h": 7.6,
+   "bw": 0.14,
+   "mats": [
+    "Z7LampHeadDarkGrey",
+    "Z7LampLensOffWhite",
+    "Z7PBR_GalvSteelPost"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1051.64,
+   "z": -356.16,
+   "h": 3.5,
+   "bw": 0.26,
+   "mats": [
+    "UF1_SignBackGrey",
+    "UF1_StVOAtlas"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1067.5,
+   "z": -322.0,
+   "h": 3.54,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1075.5,
+   "z": -315.0,
+   "h": 3.72,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1076.2,
+   "z": -365.0,
+   "h": 3.16,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1076.8,
+   "z": -319.5,
+   "h": 3.57,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1083.5,
+   "z": -359.5,
+   "h": 3.11,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey",
+    "UF1_StVOAtlas"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1091.8,
+   "z": -353.5,
+   "h": 3.06,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey",
+    "UF1_StVOAtlas"
+   ]
+  },
+  {
+   "glb": "uf1_east_roundabout_streetscape",
+   "x": 1100.3,
+   "z": -409.6,
+   "h": 3.71,
+   "bw": 0.19,
+   "mats": [
+    "UF1_GalvSteel",
+    "UF1_SignBackGrey"
+   ]
+  },
+  {
+   "glb": "uf1_hotel_scirocco_corners",
+   "x": 1080.39,
+   "z": -388.11,
+   "h": 7.94,
+   "bw": 0.46,
+   "mats": [
+    "UF1_ZincMetal"
+   ]
+  },
+  {
+   "glb": "uf1_hotel_scirocco_corners",
+   "x": 1104.92,
+   "z": -308.65,
+   "h": 10.68,
+   "bw": 0.11,
+   "mats": [
+    "UF1_ZincMetal"
+   ]
+  },
+  {
+   "glb": "uf1_hotel_scirocco_corners",
+   "x": 1119.69,
+   "z": -334.36,
+   "h": 10.36,
+   "bw": 0.11,
+   "mats": [
+    "UF1_ZincMetal"
+   ]
+  },
+  {
+   "glb": "uf1_hotel_scirocco_corners",
+   "x": 1120.64,
+   "z": -368.24,
+   "h": 9.84,
+   "bw": 0.11,
+   "mats": [
+    "UF1_ZincMetal"
+   ]
+  },
+  {
+   "glb": "uf1_hotel_scirocco_corners",
+   "x": 1160.55,
+   "z": -408.64,
+   "h": 9.81,
+   "bw": 0.11,
+   "mats": [
+    "UF1_ZincMetal"
+   ]
+  },
+  {
+   "glb": "uf1_hotel_scirocco_corners",
+   "x": 1172.28,
+   "z": -428.04,
+   "h": 9.8,
+   "bw": 0.11,
+   "mats": [
+    "UF1_ZincMetal"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 520.5,
+   "z": -316.1,
+   "h": 3.45,
+   "bw": 0.14,
+   "mats": [
+    "UF2_AnthraciteEast",
+    "UF2_GalvSteelEast",
+    "UF2_TrafficLensAmber"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 520.5,
+   "z": -303.6,
+   "h": 5.9,
+   "bw": 0.14,
+   "mats": [
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 541.5,
+   "z": -322.7,
+   "h": 2.69,
+   "bw": 0.07,
+   "mats": [
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 547.0,
+   "z": -323.8,
+   "h": 3.1,
+   "bw": 0.07,
+   "mats": [
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 550.5,
+   "z": -320.6,
+   "h": 3.45,
+   "bw": 0.14,
+   "mats": [
+    "UF2_AnthraciteEast",
+    "UF2_GalvSteelEast",
+    "UF2_TrafficLensAmber"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 550.5,
+   "z": -307.9,
+   "h": 3.45,
+   "bw": 0.14,
+   "mats": [
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 553.0,
+   "z": -314.75,
+   "h": 3.45,
+   "bw": 0.14,
+   "mats": [
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 554.5,
+   "z": -314.75,
+   "h": 3.45,
+   "bw": 0.14,
+   "mats": [
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 556.0,
+   "z": -315.25,
+   "h": 2.77,
+   "bw": 0.07,
+   "mats": [
+    "UF2_GalvSteelEast",
+    "UF2_SignBackGreyE"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_east",
+   "x": 556.0,
+   "z": -306.25,
+   "h": 8.02,
+   "bw": 0.24,
+   "mats": [
+    "UF2_AnthraciteEast",
+    "UF2_GalvSteelEast"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_west",
+   "x": 413.0,
+   "z": -310.85,
+   "h": 8.03,
+   "bw": 0.24,
+   "mats": [
+    "UF2_AnthraciteWest",
+    "UF2_GalvSteelWest"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_west",
+   "x": 478.0,
+   "z": -299.85,
+   "h": 2.87,
+   "bw": 0.07,
+   "mats": [
+    "UF2_GalvSteelWest"
+   ]
+  },
+  {
+   "glb": "uf2_fea_streetscape_west",
+   "x": 481.0,
+   "z": -313.85,
+   "h": 8.02,
+   "bw": 0.24,
+   "mats": [
+    "UF2_AnthraciteWest",
+    "UF2_GalvSteelWest"
+   ]
+  },
+  {
+   "glb": "uf2_fea_west_heroes",
+   "x": 371.1,
+   "z": -264.77,
+   "h": 5.44,
+   "bw": 0.11,
+   "mats": [
+    "UF2_AlumZincMetal"
+   ]
+  },
+  {
+   "glb": "uf2_fea_west_heroes",
+   "x": 377.83,
+   "z": -280.34,
+   "h": 5.99,
+   "bw": 0.11,
+   "mats": [
+    "UF2_AlumZincMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 611.32,
+   "z": 36.93,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 611.32,
+   "z": 49.99,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 624.24,
+   "z": 23.86,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 624.24,
+   "z": 36.93,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 624.24,
+   "z": 49.99,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 626.36,
+   "z": 28.96,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 626.36,
+   "z": 42.02,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 626.36,
+   "z": 55.09,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 627.0,
+   "z": 22.42,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 627.0,
+   "z": 35.49,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 627.0,
+   "z": 48.56,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 640.36,
+   "z": 66.88,
+   "h": 6.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 642.56,
+   "z": 49.01,
+   "h": 6.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 650.43,
+   "z": 57.15,
+   "h": 6.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 708.6,
+   "z": 7.35,
+   "h": 6.44,
+   "bw": 0.1,
+   "mats": [
+    "AnthraciteTrim",
+    "CB11_LampLED",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 733.52,
+   "z": 40.67,
+   "h": 17.63,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_carl_bantzer_south",
+   "x": 733.52,
+   "z": 58.33,
+   "h": 17.63,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_east_bus_pavilion",
+   "x": 692.42,
+   "z": -38.22,
+   "h": 3.75,
+   "bw": 0.09,
+   "mats": [
+    "EPav11_InteriorBulbLED",
+    "EPav11_SteelAnthRAL7016"
+   ]
+  },
+  {
+   "glb": "zob_east_bus_pavilion",
+   "x": 706.8,
+   "z": -33.06,
+   "h": 3.33,
+   "bw": 0.1,
+   "mats": [
+    "EPav11_ConeLampCavity",
+    "EPav11_ConeLampShade",
+    "EPav11_InteriorBulbLED"
+   ]
+  },
+  {
+   "glb": "zob_east_bus_pavilion",
+   "x": 722.5,
+   "z": -33.32,
+   "h": 3.33,
+   "bw": 0.1,
+   "mats": [
+    "EPav11_ConeLampCavity",
+    "EPav11_ConeLampShade",
+    "EPav11_InteriorBulbLED"
+   ]
+  },
+  {
+   "glb": "zob_north_platform_canopy",
+   "x": 694.59,
+   "z": -19.67,
+   "h": 5.0,
+   "bw": 0.11,
+   "mats": [
+    "ZobNorthPlatV12_AnthraciteSteel",
+    "ZobNorthPlatV12_ArchGalvTube",
+    "ZobNorthPlatV12_GreenSignal"
+   ]
+  },
+  {
+   "glb": "zob_north_platform_canopy",
+   "x": 699.51,
+   "z": -20.98,
+   "h": 2.75,
+   "bw": 0.04,
+   "mats": [
+    "ZobNorthPlatV12_BaseCollarBlack",
+    "ZobNorthPlatV12_SteelDB703Anthracite",
+    "ZobNorthPlatV12_TasterYellow"
+   ]
+  },
+  {
+   "glb": "zob_north_platform_canopy",
+   "x": 712.39,
+   "z": -16.58,
+   "h": 5.5,
+   "bw": 0.08,
+   "mats": [
+    "ZobNorthPlatV12_ArchGalvTube",
+    "ZobNorthPlatV12_BaseCollarBlack",
+    "ZobNorthPlatV12_BueSignalAtlas"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 834.0,
+   "z": -45.0,
+   "h": 11.48,
+   "bw": 0.17,
+   "mats": [
+    "AnthraciteTrim",
+    "ET11_LampLED",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 848.0,
+   "z": -52.0,
+   "h": 11.48,
+   "bw": 0.17,
+   "mats": [
+    "AnthraciteTrim",
+    "ET11_LampLED",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 884.0,
+   "z": -68.0,
+   "h": 11.48,
+   "bw": 0.17,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 901.68,
+   "z": 126.55,
+   "h": 17.88,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 902.19,
+   "z": 141.2,
+   "h": 17.88,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 951.81,
+   "z": 124.8,
+   "h": 17.88,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 952.32,
+   "z": 139.45,
+   "h": 17.88,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 974.0,
+   "z": -179.0,
+   "h": 5.05,
+   "bw": 0.48,
+   "mats": [
+    "WhitePaintMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 974.0,
+   "z": -174.0,
+   "h": 5.05,
+   "bw": 0.48,
+   "mats": [
+    "WhitePaintMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 986.0,
+   "z": -179.0,
+   "h": 5.05,
+   "bw": 0.48,
+   "mats": [
+    "WhitePaintMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 986.0,
+   "z": -174.0,
+   "h": 5.05,
+   "bw": 0.48,
+   "mats": [
+    "WhitePaintMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 1004.38,
+   "z": -118.29,
+   "h": 16.28,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 1026.49,
+   "z": -119.83,
+   "h": 16.28,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_east_towers",
+   "x": 1027.62,
+   "z": -103.71,
+   "h": 16.28,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_marktplatz_civic",
+   "x": 924.0,
+   "z": -166.0,
+   "h": 8.0,
+   "bw": 0.17,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 578.02,
+   "z": 23.88,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 578.02,
+   "z": 38.88,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 578.02,
+   "z": 53.88,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 579.62,
+   "z": 72.12,
+   "h": 8.72,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 579.62,
+   "z": 86.71,
+   "h": 8.72,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 579.62,
+   "z": 101.31,
+   "h": 8.72,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 591.14,
+   "z": 23.88,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 591.14,
+   "z": 38.88,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 591.14,
+   "z": 53.88,
+   "h": 8.52,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 592.54,
+   "z": 72.12,
+   "h": 8.72,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 592.54,
+   "z": 86.71,
+   "h": 8.72,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 592.54,
+   "z": 101.31,
+   "h": 8.72,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 594.66,
+   "z": 77.81,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 594.66,
+   "z": 107.01,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 595.3,
+   "z": 85.11,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 595.3,
+   "z": 99.71,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 600.0,
+   "z": 24.0,
+   "h": 10.88,
+   "bw": 0.17,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal",
+    "NC11_LampLED"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 600.0,
+   "z": 52.0,
+   "h": 10.88,
+   "bw": 0.17,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal",
+    "NC11_LampLED"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 600.0,
+   "z": 82.0,
+   "h": 10.88,
+   "bw": 0.17,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal",
+    "NC11_LampLED"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 607.56,
+   "z": 69.22,
+   "h": 8.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 610.42,
+   "z": 82.7,
+   "h": 9.73,
+   "bw": 0.09,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 610.76,
+   "z": 80.39,
+   "h": 8.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 622.94,
+   "z": 64.81,
+   "h": 8.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 626.14,
+   "z": 75.98,
+   "h": 8.92,
+   "bw": 0.09,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 648.6,
+   "z": 77.31,
+   "h": 18.63,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 657.6,
+   "z": 86.63,
+   "h": 18.63,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 668.28,
+   "z": 82.93,
+   "h": 18.03,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 678.86,
+   "z": 90.07,
+   "h": 18.03,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 685.14,
+   "z": 57.93,
+   "h": 18.03,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 695.72,
+   "z": 65.07,
+   "h": 18.03,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 723.14,
+   "z": 78.45,
+   "h": 11.23,
+   "bw": 0.1,
+   "mats": [
+    "GalvanizedMetal"
+   ]
+  },
+  {
+   "glb": "zob_sector_north_carl_bantzer",
+   "x": 740.0,
+   "z": 74.0,
+   "h": 10.88,
+   "bw": 0.17,
+   "mats": [
+    "AnthraciteTrim",
+    "GalvanizedMetal",
+    "NC11_LampLED"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 630.05,
+   "z": -52.09,
+   "h": 8.14,
+   "bw": 0.52,
+   "mats": [
+    "PH11_ConcreteDark",
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 634.05,
+   "z": -52.08,
+   "h": 8.45,
+   "bw": 0.53,
+   "mats": [
+    "PH11_ConcreteDark",
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 638.05,
+   "z": -52.09,
+   "h": 8.14,
+   "bw": 0.52,
+   "mats": [
+    "PH11_ConcreteDark",
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 642.05,
+   "z": -52.08,
+   "h": 8.45,
+   "bw": 0.53,
+   "mats": [
+    "PH11_ConcreteDark",
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 646.55,
+   "z": -48.5,
+   "h": 3.86,
+   "bw": 0.07,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 653.9,
+   "z": -51.87,
+   "h": 3.05,
+   "bw": 0.06,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 654.95,
+   "z": -48.5,
+   "h": 4.47,
+   "bw": 0.07,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 658.5,
+   "z": -52.09,
+   "h": 6.96,
+   "bw": 0.52,
+   "mats": [
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 659.2,
+   "z": -51.85,
+   "h": 7.28,
+   "bw": 0.08,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 662.9,
+   "z": -52.09,
+   "h": 6.96,
+   "bw": 0.52,
+   "mats": [
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 667.3,
+   "z": -52.09,
+   "h": 6.96,
+   "bw": 0.52,
+   "mats": [
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 667.9,
+   "z": -51.85,
+   "h": 7.28,
+   "bw": 0.08,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 671.7,
+   "z": -52.09,
+   "h": 6.96,
+   "bw": 0.52,
+   "mats": [
+    "PH11_GalvSteel",
+    "PH11_WhiteConcrete"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 676.1,
+   "z": -51.85,
+   "h": 7.28,
+   "bw": 0.08,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_visviva_sports",
+   "x": 677.1,
+   "z": -51.87,
+   "h": 3.05,
+   "bw": 0.06,
+   "mats": [
+    "PH11_GalvSteel"
+   ]
+  },
+  {
+   "glb": "zob_west_bus_shelter",
+   "x": 625.6,
+   "z": -30.68,
+   "h": 7.43,
+   "bw": 0.25,
+   "mats": [
+    "WDiv15_Anthracite",
+    "WDiv15_LampGlow"
+   ]
+  },
+  {
+   "glb": "zob_west_bus_shelter",
+   "x": 644.6,
+   "z": -30.68,
+   "h": 7.43,
+   "bw": 0.25,
+   "mats": [
+    "WDiv15_Anthracite",
+    "WDiv15_LampGlow"
+   ]
+  },
+  {
+   "glb": "zob_west_bus_shelter",
+   "x": 647.1,
+   "z": -30.68,
+   "h": 3.27,
+   "bw": 0.09,
+   "mats": [
+    "WDiv15_Anthracite",
+    "WDiv15_Galv"
+   ]
+  }
+ ]
+}

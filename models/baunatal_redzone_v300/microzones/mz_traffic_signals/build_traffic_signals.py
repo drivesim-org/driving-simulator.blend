@@ -42,12 +42,13 @@ MICROZONES_DIR = os.path.dirname(BASE_DIR)
 REDZONE_DIR = os.path.dirname(MICROZONES_DIR)
 V300_DIR = "/home/user/Documents/driving-simulator.blend/models/baunatal_v300"
 CROSSWALK_DIR = os.path.join(MICROZONES_DIR, "mz_crosswalks")
-for _p in (CROSSWALK_DIR, REDZONE_DIR, V300_DIR):
+for _p in (BASE_DIR, CROSSWALK_DIR, REDZONE_DIR, V300_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
 import redzone_common as rc
 import fsb_exact as fx
+import plan_traffic_signals as pts_mod
 
 LID = "bz_redzone_traffic_signals_de"
 ANCHOR_X, ANCHOR_Z = 389.25, -222.55
@@ -735,6 +736,19 @@ def emit_taster_box(mb, wx, wz, y_ref, face_dir, pole_radius=0.052, mat_atlas="T
     EMIT_STATS["tasters"] += 1
 
 
+def _road_pad_hit(idx, qx, qz, pad=0.50):
+    d = pad * 0.70710678
+    ROAD = (0, 1, 10, 13)
+    for ox, oz in ((0.0, 0.0), (pad, 0.0), (-pad, 0.0), (0.0, pad), (0.0, -pad), (d, d), (-d, d), (d, -d), (-d, -d)):
+        if any(m in ROAD for m, _y, _ in idx.hits_at(qx + ox, qz + oz)):
+            return True
+    return False
+
+
+def _road_hit_any(idx, qx, qz):
+    return any(m in (0, 1, 10, 13) for m, _y, _ in idx.hits_at(qx, qz))
+
+
 def choose_face_dir(idx, mx, mz, boom_yaw_deg, boom_len=4.65, head_offsets=(2.05, 3.85)):
     """Pick face direction (+90 or -90 from boom axis) where approaching road has asphalt ahead of the overhead heads."""
     brad = math.radians(boom_yaw_deg)
@@ -748,7 +762,7 @@ def choose_face_dir(idx, mx, mz, boom_yaw_deg, boom_len=4.65, head_offsets=(2.05
             hx = mx + ux * ho
             hz = mz + uz * ho
             for dist in (2.0, 4.0, 7.0, 10.0, 14.0):
-                if idx.has_asphalt(hx + fx_d * dist, hz + fz_d * dist):
+                if _road_hit_any(idx, hx + fx_d * dist, hz + fz_d * dist):
                     score += 1
         cands.append((score, fx_d, fz_d))
     cands.sort(key=lambda t: -t[0])
@@ -780,14 +794,14 @@ def run_pre_audit(mb, idx, mask):
         hits = idx.hits_at(qx, qz)
         if hits:
             u_gmax[i] = max(hy for _, hy, _ in hits)
-            rys = [hy for m, hy, _ in hits if m == 0]
+            rys = [hy for m, hy, _ in hits if m in (0, 1, 10, 13)]
             if rys:
                 u_asph[i] = True
                 u_has_road[i] = True
                 u_road_y[i] = max(rys)
         else:
             u_gmax[i] = idx.hgt_at(qx, qz)
-        if idx.has_asphalt_pad(qx, qz, pad=0.50):
+        if _road_pad_hit(idx, qx, qz, pad=0.50):
             u_pad50[i] = True
     v_gmax = u_gmax[inv]
     v_asph = u_asph[inv]
@@ -813,6 +827,10 @@ def run_pre_audit(mb, idx, mask):
     if out_mask or in_tha57 or in_zob or road_hits_low or pad50_hits_low:
         bad = [k for k in range(n) if low_mask[k] and not mask.contains(wx[k], wz[k])]
         print("  out_mask samples:", [(round(wx[k], 2), round(wz[k], 2)) for k in bad[:8]], flush=True)
+        pbad = [k for k in range(n) if low_mask[k] and v_pad50[k]]
+        print("  pad50_low samples:", [(round(float(wx[k]), 2), round(float(wy[k]), 2), round(float(wz[k]), 2), vert_mats[k] if 'vert_mats' in dir() else '') for k in pbad[:30]], flush=True)
+        from collections import Counter
+        print("  pad50_low grouped:", Counter((round(float(wx[k])), round(float(wz[k]))) for k in pbad).most_common(12), flush=True)
         return False
     if min_clear < 5.35:
         print(f"  OVERHEAD CLEARANCE VIOLATION: {min_clear:.3f} < 5.35 at {worst_pt}", flush=True)
@@ -1113,7 +1131,7 @@ def main():
         for tx, tz in ((fz_d, -fx_d), (-fz_d, fx_d)):
             n_asph = 0
             for dd in (1.0, 2.0, 3.5, 5.0):
-                if idx.has_asphalt(mx + tx * dd, mz + tz * dd):
+                if _road_hit_any(idx, mx + tx * dd, mz + tz * dd):
                     n_asph += 1
             if best_t is None or n_asph < best_t[0]:
                 best_t = (n_asph, tx, tz)
@@ -1167,7 +1185,7 @@ def main():
             for tx, tz in ((pfz, -pfx), (-pfz, pfx)):
                 n_asph = 0
                 for dd in (1.0, 2.2, 4.0):
-                    if idx.has_asphalt(px + tx * dd, pz + tz * dd):
+                    if _road_hit_any(idx, px + tx * dd, pz + tz * dd):
                         n_asph += 1
                 if best_td is None or n_asph < best_td[0]:
                     best_td = (n_asph, tx, tz)

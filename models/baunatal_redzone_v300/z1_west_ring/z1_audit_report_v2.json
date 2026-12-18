@@ -1,0 +1,184 @@
+{
+  "zone": "Z1",
+  "all_ok": true,
+  "sectors": [
+    {
+      "id": "bz_z1_parkstadion_tennis",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_parkstadion_tennis.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 3.189,
+      "tris": 16559,
+      "foliage_tris": 1124,
+      "core_tris": 0,
+      "images": 42,
+      "materials": 40,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": 0.018,
+      "overpass_min_clearance_m": null
+    },
+    {
+      "id": "bz_z1_eks_sporthalle_hero",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_eks_sporthalle_hero.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 2.902,
+      "tris": 32236,
+      "foliage_tris": 964,
+      "core_tris": 0,
+      "images": 34,
+      "materials": 34,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask",
+        "UF_AutumnShrubMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": 0.018,
+      "overpass_min_clearance_m": null
+    },
+    {
+      "id": "bz_z1_fea_west_houses",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_fea_west_houses.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 3.397,
+      "tris": 34006,
+      "foliage_tris": 1004,
+      "core_tris": 0,
+      "images": 27,
+      "materials": 25,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": null,
+      "overpass_min_clearance_m": null
+    },
+    {
+      "id": "bz_z1_genohotel_hero",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_genohotel_hero.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 2.485,
+      "tris": 19922,
+      "foliage_tris": 3070,
+      "core_tris": 0,
+      "images": 33,
+      "materials": 35,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": null,
+      "overpass_min_clearance_m": null
+    },
+    {
+      "id": "bz_z1_glatzer_west_houses",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_glatzer_west_houses.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 2.182,
+      "tris": 16780,
+      "foliage_tris": 792,
+      "core_tris": 0,
+      "images": 24,
+      "materials": 16,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": null,
+      "overpass_min_clearance_m": null
+    },
+    {
+      "id": "bz_z1_north_altenritter_houses",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_north_altenritter_houses.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 3.414,
+      "tris": 32846,
+      "foliage_tris": 0,
+      "core_tris": 0,
+      "images": 27,
+      "materials": 18,
+      "alpha_mask_mats": [],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": null,
+      "overpass_min_clearance_m": null
+    },
+    {
+      "id": "bz_z1_roundabouts_altenritter",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_roundabouts_altenritter.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 3.099,
+      "tris": 33532,
+      "foliage_tris": 1226,
+      "core_tris": 0,
+      "images": 28,
+      "materials": 36,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask",
+        "UF_MugoShrubMask",
+        "UF_AutumnShrubMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": -0.024,
+      "overpass_min_clearance_m": 5.75
+    },
+    {
+      "id": "bz_z1_streetscape_sds_fea",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_streetscape_sds_fea.glb",
+      "ok": true,
+      "errors": [],
+      "size_mib": 2.323,
+      "tris": 17806,
+      "foliage_tris": 1200,
+      "core_tris": 0,
+      "images": 24,
+      "materials": 24,
+      "alpha_mask_mats": [
+        "UF_HedgeFoliageMask",
+        "UF_IvyCurtainMask"
+      ],
+      "road_hits": 0,
+      "raised_island_tris": 0,
+      "overlay_gt_2.5cm_tris": 0,
+      "overlay_samples": [],
+      "max_overlay_clear_below_5.2m": null,
+      "overpass_min_clearance_m": 7.89
+    }
+  ],
+  "collisions": {
+    "count": 333,
+    "schema_bad": [],
+    "roadblocks": [],
+    "ok": true
+  },
+  "mask_overlaps": 0,
+  "cyrillic_files": []
+}

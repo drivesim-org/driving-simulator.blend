@@ -216,7 +216,7 @@ def main():
             {"minX": 370.5, "maxX": 387.5, "minZ": -476.5, "maxZ": -458.0},  # Anlage Virer Platz park pavilion
         ],
         "bz_z2_altenritter_stadtpark_res": [
-            {"minX": 589.0, "maxX": 611.8, "minZ": -695.5, "maxZ": -659.0},  # Altenritter Str. #31-#35 houses
+            {"minX": 589.0, "maxX": 611.75, "minZ": -695.5, "maxZ": -659.0},  # Altenritter Str. #31-#35 houses
             {"minX": 611.9, "maxX": 615.5, "minZ": -681.5, "maxZ": -659.0},  # Altenritter Str. #33 east garage
             {"minX": 632.0, "maxX": 662.0, "minZ": -694.0, "maxZ": -670.0},  # Altenritter Str. #29b west half
             {"minX": 662.2, "maxX": 692.5, "minZ": -687.5, "maxZ": -663.5},  # Altenritter Str. #29b east half

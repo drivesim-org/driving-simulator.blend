@@ -2,12 +2,12 @@
   "zone": "Z1",
   "zone_id": "bz_west_ring_parkstadion",
   "replaced_ids": [
-    "bz_z1_west_north_houses",
     "baunatal_parkstadion",
+    "bz_z1_west_north_houses",
+    "bz_z1_eks_schools_south",
     "bz_z1_streetscape_roundabouts",
     "bz_z1_genohotel_west_houses",
-    "baunatal_fea_west_courtyards",
-    "bz_z1_eks_schools_south"
+    "baunatal_fea_west_courtyards"
   ],
   "sectors": {
     "bz_z1_parkstadion_tennis": {

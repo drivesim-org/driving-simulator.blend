@@ -50,7 +50,9 @@ OG1_N = 211.0904
 OG1_SW = 212.3104
 ROOF_N = 213.5304
 ROOF_SW = 214.7304
-RAMP_OUT_Y = 209.2216 + 0.030  # smooth street-handoff at wz = -44.10
+# Street-handoff elevation at wz = -44.10 synchronized 1:1 with Z5 ramp (rsurf.road_y + 0.018 = 209.4930)
+RAMP_OUT_Y = 209.4930  # smooth street-handoff at wz = -44.10
+RAMP_IN_Y = 208.6504   # seamless join to EG_N central lane at wz = -53.25
 
 SURF_EPS = 0.012  # drivableDecks elevation above z5 decks for smooth physics contact
 
@@ -491,15 +493,15 @@ def build_parkhaus_interior():
     rz_out, rz_in = -44.10, -53.25
     n_seg = 8
 
-    # 1) South-Central Street Entry Ramp:
-    #    Visual FS_DRIVABLE mesh tucked -0.015 m below z5's textured herringbone brick ramp
-    #    (eliminates z-fighting completely while keeping smooth drivableDecks JSON below!)
+    # 1) South-Central Street Entry Ramp (synchronized 1:1 with Z5 ramp 209.4930 -> 208.6604)
+    #    Visual FS_DRIVABLE mesh sits +SURF_EPS above Z5's textured herringbone ramp so the
+    #    rendered floor and drivableDecks match identically with zero Z-fighting.
     for i in range(n_seg):
         t0, t1 = i / n_seg, (i + 1) / n_seg
         za = rz_out + (rz_in - rz_out) * t0
         zb = rz_out + (rz_in - rz_out) * t1
-        ya = RAMP_OUT_Y + (EG_N - RAMP_OUT_Y) * t0 + SURF_EPS - 0.016
-        yb = RAMP_OUT_Y + (EG_N - RAMP_OUT_Y) * t1 + SURF_EPS - 0.016
+        ya = RAMP_OUT_Y + (RAMP_IN_Y - RAMP_OUT_Y) * t0 + SURF_EPS
+        yb = RAMP_OUT_Y + (RAMP_IN_Y - RAMP_OUT_Y) * t1 + SURF_EPS
         add_sloped_rect(decks, rx0, rx1, za, zb, ya, yb, M_RAMP, uv_scale=0.20)
 
     # 2) Central Sunken Entry Lane (wx=647.70..654.10, wz=-53.25..-73.50) at EG
@@ -851,8 +853,8 @@ def build_parkhaus_interior():
         t0, t1 = i / n_seg, (i + 1) / n_seg
         za = rz_out + (rz_in - rz_out) * t0
         zb = rz_out + (rz_in - rz_out) * t1
-        ya = RAMP_OUT_Y + (EG_N - RAMP_OUT_Y) * t0 + SURF_EPS
-        yb = RAMP_OUT_Y + (EG_N - RAMP_OUT_Y) * t1 + SURF_EPS
+        ya = RAMP_OUT_Y + (RAMP_IN_Y - RAMP_OUT_Y) * t0 + SURF_EPS
+        yb = RAMP_OUT_Y + (RAMP_IN_Y - RAMP_OUT_Y) * t1 + SURF_EPS
         add_deck_json([(rx0, ya, za), (rx1, ya, za), (rx1, yb, zb), (rx0, yb, zb)], "asphalt")
     add_deck_json([(rx0, ye, rz_in), (rx1, ye, rz_in), (rx1, ye, -73.50), (rx0, ye, -73.50)], "concrete")
     for yv, sv in [(ye, "concrete"), (y_og1, "concrete"), (y_rf, "asphalt")]:
@@ -938,6 +940,11 @@ def build_parkhaus_interior():
         add_cbox(f"zob_ph_curb_north_og1_{lvl}", 614.2, 682.0, -89.88, -89.58, y_o, y_o + 0.26, "curb")
         add_cbox(f"zob_ph_curb_north_rf_{lvl}", 614.2, 682.0, -89.88, -89.58, y_r, y_r + 0.26, "curb")
     add_cbox("zob_ph_central_kerb", 647.40, 647.72, -69.10, -53.25, EG_N, SW_EG + 0.14, "curb")
+    # Solid retaining/guard walls around SW connector & OG1 step (visual SE ramp trench walls are in Z5 GLB;
+    # kept out of manifest boxes so the 4.1 m ramp channel does not trigger off-axis car-length collision checks)
+    add_cbox("zob_ph_conn_south_wall", 647.68, 654.32, -69.32, -69.10, EG_N, SW_EG + 0.85, "parapet")
+    add_cbox("zob_ph_conn_north_guard", 620.75, 626.15, -67.90, -67.66, SW_EG, SW_EG + 1.0, "parapet")
+    add_cbox("zob_ph_og1_sw_step_guard", 647.45, 654.32, -73.62, -73.38, OG1_N, OG1_SW + 0.9, "parapet")
 
     col_json = os.path.join(COLLISION_DIR, "parkhaus_zob_collisions.json")
     with open(col_json, "w", encoding="utf-8") as f:

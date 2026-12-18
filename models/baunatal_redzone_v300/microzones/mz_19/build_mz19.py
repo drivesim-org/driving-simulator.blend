@@ -132,15 +132,70 @@ def solve_bounded_smooth_profile(s, raw, clear=0.030, cap=0.035, iters=30000):
     return y
 
 
+def snap_polyline_to_asphalt_edge(fsb, pts_xz, offset=0.022, max_seg=1.5):
+    """
+    Snap a kerb centerline flush against the live FSB GM_ASPHALT boundary
+    (distance = offset on the non-asphalt side, default 2.2 cm <= 2.5 cm).
+    Densifies to <= max_seg, projects each vertex to the nearest asphalt edge
+    along its inbound direction via bisection, then lightly smooths interior
+    vertices (3-point kernel) while staying strictly outside GM_ASPHALT.
+    """
+    dense = _densify_polyline(pts_xz, max_seg=max_seg)
+    snapped = []
+    for x, z in dense:
+        best = None
+        for dx in np.arange(-0.80, 0.801, 0.08):
+            for dz in np.arange(-0.80, 0.801, 0.08):
+                d = math.hypot(float(dx), float(dz))
+                if d < 0.02:
+                    continue
+                if is_asphalt(fsb, x + float(dx), z + float(dz)):
+                    if best is None or d < best[0]:
+                        best = (d, float(dx), float(dz))
+        if best is None:
+            snapped.append((float(x), float(z)))
+            continue
+        _, dx, dz = best
+        L = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / L, dz / L
+        lo, hi = 0.0, 0.90
+        while (not is_asphalt(fsb, x + ux * hi, z + uz * hi)) and hi < 2.2:
+            hi += 0.05
+        for _ in range(24):
+            mid = 0.5 * (lo + hi)
+            if is_asphalt(fsb, x + ux * mid, z + uz * mid):
+                hi = mid
+            else:
+                lo = mid
+        t_enter = hi
+        snapped.append((float(x + ux * (t_enter - float(offset))),
+                        float(z + uz * (t_enter - float(offset)))))
+    if len(snapped) < 3:
+        return snapped
+    out = [snapped[0]]
+    for i in range(1, len(snapped) - 1):
+        px = 0.25 * snapped[i - 1][0] + 0.5 * snapped[i][0] + 0.25 * snapped[i + 1][0]
+        pz = 0.25 * snapped[i - 1][1] + 0.5 * snapped[i][1] + 0.25 * snapped[i + 1][1]
+        # guard: never step inside GM_ASPHALT
+        if is_asphalt(fsb, px, pz):
+            px, pz = snapped[i]
+        out.append((px, pz))
+    out.append(snapped[-1])
+    return out
+
+
 def add_smooth_curb_and_footpath(
     scene, pts_xz, side=+1, foot_w=1.8, curb_w=0.18,
     paver="paver_warm_grey_de", style="granite_de",
-    clear=0.030, cap=0.035, max_seg=2.0, name="curb",
+    clear=0.020, cap=0.025, max_seg=2.0, name="curb",
 ):
     """
     Build a wave-free granite kerb + paver footpath ribbon along pts_xz.
-    y_top strictly in [FSB max_ground kerb + 0.030 m, + 0.035 m].
+    The kerb ribbon is snapped flush to the live GM_ASPHALT edge (+2.2 cm
+    clearance, eliminating road-edge ditches/dark strips); y_top strictly in
+    [FSB max_ground kerb + 0.020 m, + 0.025 m] (<= +2.5 cm flush join).
     """
+    pts_xz = snap_polyline_to_asphalt_edge(scene.fsb, pts_xz, offset=0.022, max_seg=1.5)
     pts = _densify_polyline(pts_xz, max_seg=max_seg)
     p_xz = np.asarray(pts, dtype=np.float64)
     n = len(p_xz)
@@ -204,7 +259,7 @@ def add_smooth_curb_and_footpath(
     assert max_curv_1m <= 0.015 and max_curv_fine <= 0.015, f"Wavy curb {name}: curv={max_curv_1m}"
     assert max_curv_fine <= 0.015, f"Wavy curb {name} fine: curv={max_curv_fine}"
     assert max_step_1m <= 0.04, f"Wavy curb {name}: step={max_step_1m}"
-    assert min_gap >= 0.030 - 2e-4, f"Curb {name} below fsb_kerb+0.03: {min_gap}"
+    assert min_gap >= 0.020 - 2e-4, f"Curb {name} below fsb_kerb+0.02: {min_gap}"
     assert max_gap <= cap + 0.002, f"Curb {name} above cap: {max_gap}"
 
     def emit_strip(pts_a, pts_b, mat_name):
@@ -846,8 +901,10 @@ def add_compact_gutter(scene, bld, faces=("S", "N"), mat="GalvSteelDE"):
             _emit_face_quad(scene, fr, u - 0.04, u + 0.04, y_g - 0.13, y_g + 0.02, over + 0.02, mat)
 
 
-def add_compact_hedge(scene, pts_xz, height=1.12, width=0.78, seed=42, spacing=0.60):
-    """Organic alpha-MASK botanical hedge with compact card density and buried core."""
+def add_compact_hedge(scene, pts_xz, height=1.05, width=0.72, seed=42, spacing=0.62):
+    """Low-overdraw alpha-MASK botanical hedge: <=3 grounded leaf-card layers per station,
+    ZERO opaque/prism cores. Every card is strictly vertical (local Z up) and spans from
+    gy - 0.28 m below local ground to its top, so no leaf card can ever levitate."""
     import random
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
@@ -861,77 +918,69 @@ def add_compact_hedge(scene, pts_xz, height=1.12, width=0.78, seed=42, spacing=0
             t = k / float(n_st)
             wx = x0 + (x1 - x0) * t
             wz = z0 + (z1 - z0) * t
-            gy = sample_ground_y(scene.fsb, wx, wz)
+            gy = float(sample_ground_y(scene.fsb, wx, wz))
             samples.append((wx, wz, gy))
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.54
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.18
-        yt = gy + height * 0.74
-        la = scene.to_local(wx + nx * hl, yb, wz + nz * hl)
-        lb = scene.to_local(wx - nx * hl, yb, wz - nz * hl)
-        lc = scene.to_local(wx - nx * hl * 0.76, yt, wz - nz * hl * 0.76)
-        ld = scene.to_local(wx + nx * hl * 0.76, yt, wz + nz * hl * 0.76)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
 
-    card_sz = 0.78
+    def local_dir(dx, dz):
+        L = math.hypot(dx, dz) or 1.0
+        return (dx / L, -dz / L)
+
+    def emit_grounded_card(px, pz, bottom_y, top_y, u_world, half_u, mat_c):
+        ux_l, uz_l = local_dir(u_world[0], u_world[1])
+        cy_j = rng.uniform(-0.35, 0.35)
+        ca, sa = math.cos(cy_j), math.sin(cy_j)
+        u_l = (ux_l * ca - uz_l * sa, ux_l * sa + uz_l * ca, 0.0)
+        half_v = 0.5 * (top_y - bottom_y)
+        scene.add_foliage_card(
+            scene.to_local(px, 0.5 * (bottom_y + top_y), pz),
+            u_l, (0.0, 0.0, 1.0), half_u, half_v, mat_name=mat_c,
+        )
+
     for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        tx = samples[i1][0] - samples[i0][0]
+        tz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(tx, tz) or 1.0
+        ux, uz = tx / tl, tz / tl
         nx, nz = -uz, ux
-        yt = gy + height
-        for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.90 + rng.uniform(-0.05, 0.06))
-            px = wx + nx * lat + ux * rng.uniform(-0.12, 0.12)
-            pz = wz + nz * lat + uz * rng.uniform(-0.12, 0.12)
-            py = gy + height * rng.uniform(0.45, 0.68)
-            yaw_c = math.atan2(-nz * side, nx * side) + rng.uniform(-0.45, 0.45)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            u_vec = (cy, sy, rng.uniform(-0.25, 0.25))
-            v_vec = (-sy, cy, 0.92)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, card_sz * 0.58, card_sz * 0.45, mat_name=mat_c)
-        px = wx + nx * rng.uniform(-0.12, 0.12)
-        pz = wz + nz * rng.uniform(-0.12, 0.12)
-        py = yt - 0.06 + rng.uniform(-0.04, 0.05)
-        yaw_c = rng.uniform(0, math.tau)
-        tilt_c = math.pi * 0.5 + rng.uniform(-0.4, 0.4)
-        cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-        ct, st = math.cos(tilt_c), math.sin(tilt_c)
-        u_vec = (cy * ct, sy * ct, st)
-        v_vec = (-sy, cy, 0.92)
-        scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, card_sz * 0.62, card_sz * 0.48, mat_name="BotanicalLeafMaskDE")
-    for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
-        wx, wz, gy = samples[idx]
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        for ih in (0.42, 0.82):
-            ex = wx + ux * sgn * 0.14
-            ez = wz + uz * sgn * 0.14
-            ey = gy + height * ih
-            yaw_c = math.atan2(-uz * sgn, ux * sgn) + rng.uniform(-0.4, 0.4)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            scene.add_foliage_card(scene.to_local(ex, ey, ez), (cy, sy, 0.12), (-sy, cy, 0.92),
-                                   card_sz * 0.55, card_sz * 0.48, mat_name="BotanicalLeafMaskDE")
+        h_cur = height * (1.0 + rng.uniform(-0.04, 0.05))
+        w_cur = width * (1.0 + rng.uniform(-0.05, 0.05))
+        bottom_y = gy - 0.28
+        top_y = gy + h_cur
+        # (1) Left flank vertical card along tangent
+        lat = -(0.5 * w_cur * 0.86 + rng.uniform(-0.02, 0.03))
+        px = wx + nx * lat + ux * rng.uniform(-0.08, 0.08)
+        pz = wz + nz * lat + uz * rng.uniform(-0.08, 0.08)
+        mat_l = "BotanicalLeafMaskDE" if (idx + seed) % 4 != 0 else "BotanicalLeafDarkDE"
+        emit_grounded_card(px, pz, bottom_y, top_y + rng.uniform(-0.03, 0.02), (ux, uz), 0.43, mat_l)
+        # (2) Right flank vertical card along tangent
+        lat = +(0.5 * w_cur * 0.86 + rng.uniform(-0.02, 0.03))
+        px = wx + nx * lat + ux * rng.uniform(-0.08, 0.08)
+        pz = wz + nz * lat + uz * rng.uniform(-0.08, 0.08)
+        mat_r = "BotanicalLeafMaskDE" if (idx + seed + 1) % 4 != 0 else "BotanicalLeafDarkDE"
+        emit_grounded_card(px, pz, bottom_y, top_y + rng.uniform(-0.03, 0.02), (ux, uz), 0.43, mat_r)
+        # (3) Inner cross-axis card perpendicular to tangent
+        us = (0.0 if idx % 2 == 0 else 0.22) * spacing
+        px = wx + ux * us + nx * rng.uniform(-0.03, 0.03)
+        pz = wz + uz * us + nz * rng.uniform(-0.03, 0.03)
+        mat_c = "BotanicalLeafMaskDE" if idx % 3 != 0 else "BotanicalLeafDarkDE"
+        emit_grounded_card(px, pz, bottom_y, top_y - 0.02, (nx, nz), max(0.26, 0.52 * w_cur), mat_c)
+    # End caps closing both hedge ends (grounded vertical cards)
+    for end_idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
+        wx, wz, gy = samples[end_idx]
+        i0 = max(0, end_idx - 1)
+        i1 = min(n_s - 1, end_idx + 1)
+        tx = samples[i1][0] - samples[i0][0]
+        tz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(tx, tz) or 1.0
+        ux, uz = tx / tl, tz / tl
+        nx, nz = -uz, ux
+        emit_grounded_card(wx + ux * sgn * 0.06, wz + uz * sgn * 0.06,
+                           gy - 0.28, gy + height, (nx, nz), 0.5 * width + 0.10, "BotanicalLeafMaskDE")
 
 
 # ==============================================================================
@@ -949,6 +998,26 @@ def add_mz19_tree(scene, idx, pos_xz, species="linden", scale=0.75, yaw_deg=0.0,
 # ==============================================================================
 # 6. Build Full MZ-19 Scene
 # ==============================================================================
+
+def add_stvo_sign_clean(scene, pos_xz, yaw, code="Z205", height=2.2):
+    """Wrap mapkit.props.add_stvo_sign with corrected clamp mounting height.
+    The shared props.add_stvo_sign passes world anchor_y as base_y while the
+    clamp local z is already scene-anchor-relative; normalizing base_y to
+    scene.anchor_y grounds both clamps onto the sign plate/pole (0 floaters)."""
+    import mapkit.props as _mp
+    _orig = _mp._add_oriented_box_world
+
+    def _fixed_box(sc, wx, wz, base_y, yaw_deg, cx_l, cy_l, cz0_l, cz1_l, dx_l, dy_l, mat_name, uv_scale=None):
+        if mat_name == "GalvSteelDE" and abs(float(base_y) - float(sc.anchor_y)) > 0.5:
+            base_y = float(sc.anchor_y)
+        return _orig(sc, wx, wz, base_y, yaw_deg, cx_l, cy_l, cz0_l, cz1_l, dx_l, dy_l, mat_name, uv_scale=uv_scale)
+
+    _mp._add_oriented_box_world = _fixed_box
+    try:
+        return scene.add_stvo_sign(pos_xz, yaw=yaw, code=code, height=height)
+    finally:
+        _mp._add_oriented_box_world = _orig
+
 
 def build_scene():
     install_compact_architecture()
@@ -972,6 +1041,10 @@ def build_scene():
         "nor_strength": 0.75,
         "max_dim": 512,
     }
+
+    scene.mat_bank._tex_specs["path_grey_stone_de"] = dict(
+        scene.mat_bank._tex_specs["paver_warm_grey_de"]
+    )
 
     # ------------------------------------------------------------------
     # A) Wave-free granite kerbs & warm-grey paver footpaths
@@ -999,7 +1072,7 @@ def build_scene():
     add_smooth_curb_and_footpath(
         scene, ka_pts, side=-1, foot_w=1.8, curb_w=0.18,
         paver="paver_warm_grey_de", style="granite_de",
-        clear=0.030, cap=0.035, max_seg=2.0, name="KA_north_west_continuous",
+        clear=0.020, cap=0.025, max_seg=2.0, name="KA_north_west_continuous",
     )
 
     # KB: Continuous south/east kerb ribbon: south branch east sidewalk
@@ -1019,8 +1092,8 @@ def build_scene():
     kb_pts = k5_pts + k6_pts + k2_pts
     add_smooth_curb_and_footpath(
         scene, kb_pts, side=+1, foot_w=1.8, curb_w=0.18,
-        paver="paver_warm_grey_de", style="granite_de",
-        clear=0.030, cap=0.035, max_seg=2.0, name="KB_south_east_continuous",
+        paver="path_grey_stone_de", style="granite_de",
+        clear=0.020, cap=0.025, max_seg=2.0, name="KB_south_east_continuous",
     )
 
     # ------------------------------------------------------------------
@@ -1040,11 +1113,11 @@ def build_scene():
         ("e_strip_combined", (919.4, 921.5, -454.8, -392.5), "cobble_cool_de", 2.0),
         ("e0_west_yard", (908.0, 921.0, -493.5, -481.0), "cobble_cool_de", 2.0),
         ("e0_link", (917.8, 921.0, -481.0, -462.95), "cobble_cool_de", 2.0),
-        ("walk_n1", (858.15, 859.35, -501.2, -495.75), "paver_warm_grey_de", 1.2),
-        ("walk_n2_short", (878.9, 880.1, -501.05, -499.45), "paver_warm_grey_de", 1.2),
-        ("walk_n3", (899.4, 900.6, -501.2, -495.75), "paver_warm_grey_de", 1.2),
-        ("walk_n4", (922.4, 923.6, -501.7, -495.0), "paver_warm_grey_de", 1.2),
-        ("walk_wg1", (808.9, 812.0, -493.4, -492.1), "paver_warm_grey_de", 1.2),
+        ("walk_n1", (858.15, 859.35, -501.2, -495.75), "path_grey_stone_de", 1.2),
+        ("walk_n2_short", (878.9, 880.1, -501.05, -499.45), "path_grey_stone_de", 1.2),
+        ("walk_n3", (899.4, 900.6, -501.2, -495.75), "path_grey_stone_de", 1.2),
+        ("walk_n4", (922.4, 923.6, -501.7, -495.0), "path_grey_stone_de", 1.2),
+        ("walk_wg1", (808.9, 812.0, -493.4, -492.1), "path_grey_stone_de", 1.2),
     ]:
         add_flush_cobble_apron(scene, ap_rect, mat=ap_mat, grid_step=ap_gs, name=ap_name)
 
@@ -1239,10 +1312,10 @@ def build_scene():
                    (842.0, -453.6), (894.0, -455.5), (809.4, -503.0)]:
         scene.add_lamp_row([(lx, lz)], spacing=18.0, style="de_galv_led", min_dedup_m=11.0)
 
-    scene.add_stvo_sign((817.5, -460.35), yaw=90.0, code="Z205", height=2.35)
-    scene.add_stvo_sign((916.0, -461.85), yaw=270.0, code="Z350", height=2.30)
-    scene.add_stvo_sign((917.5, -456.0), yaw=90.0, code="Z283", height=2.30)
-    scene.add_stvo_sign((807.95, -474.0), yaw=0.0, code="Z205", height=2.30)
+    add_stvo_sign_clean(scene, (817.5, -460.35), yaw=90.0, code="Z205", height=2.35)
+    add_stvo_sign_clean(scene, (916.0, -461.85), yaw=270.0, code="Z350", height=2.30)
+    add_stvo_sign_clean(scene, (917.5, -456.0), yaw=90.0, code="Z283", height=2.30)
+    add_stvo_sign_clean(scene, (807.95, -474.0), yaw=0.0, code="Z205", height=2.30)
 
     # ------------------------------------------------------------------
     # G) Native Tree Instances (mz19_tree_* prefix, 0 baked 3D trees)

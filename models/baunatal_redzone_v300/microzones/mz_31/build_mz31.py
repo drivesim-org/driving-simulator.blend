@@ -63,6 +63,8 @@ MZ31_TELEMETRY = {
     "fences": [],
     "signs": [],
     "lamps": [],
+    "parking_aprons": [],
+    "corner_trim": [],
 }
 
 def _smooth_majorized_envelope(s, raw, sigma_m, clearance_floor=0.032):
@@ -870,10 +872,13 @@ def add_compact_gutter(scene, bld, faces=("S", "N"), mat="GalvSteelDE"):
             _emit_face_quad(scene, fr, u - 0.04, u + 0.04, y_g - 0.13, y_g + 0.02, over + 0.02, mat)
 
 
-def add_compact_hedge(scene, pts_xz, height=1.15, width=0.80, seed=42, spacing=0.95):
+def add_compact_hedge(scene, pts_xz, height=1.15, width=0.80, seed=42, spacing=0.62):
     """
-    Organic alpha-MASK botanical hedge using compact card density (~4 cards/station vs 10).
-    Grounded buried dark core guarantees zero levitation.
+    Dense trimmed German corner garden hedge built STRICTLY from grounded
+    vertical alpha-MASK cross-blades (BotanicalLeafMaskDE / BotanicalLeafDarkDE).
+    Zero opaque cores, zero horizontal/floating crown discs; <= 4 grounded
+    vertical cross-blade layers per station (2 sides + 1 perpendicular cross +
+    1 diagonal cross), every blade buried below the lowest local FSB ground.
     """
     import random
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
@@ -889,87 +894,273 @@ def add_compact_hedge(scene, pts_xz, height=1.15, width=0.80, seed=42, spacing=0
             wx = x0 + (x1 - x0) * t
             wz = z0 + (z1 - z0) * t
             gy = sample_ground_y(scene.fsb, wx, wz)
-            samples.append((wx, wz, gy))
+            gfloor = float(scene.fsb.surface_y(wx, wz, mode="max_ground"))
+            for ox, oz in ((0.45, 0.0), (-0.45, 0.0), (0.0, 0.45), (0.0, -0.45),
+                           (0.32, 0.32), (-0.32, 0.32), (0.32, -0.32), (-0.32, -0.32)):
+                gfloor = min(gfloor, float(scene.fsb.surface_y(wx + ox, wz + oz, mode="max_ground")))
+            samples.append((wx, wz, gy, gfloor))
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.54
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.18
-        yt = gy + height * 0.74
-        la = scene.to_local(wx + nx * hl, yb, wz + nz * hl)
-        lb = scene.to_local(wx - nx * hl, yb, wz - nz * hl)
-        lc = scene.to_local(wx - nx * hl * 0.76, yt, wz - nz * hl * 0.76)
-        ld = scene.to_local(wx + nx * hl * 0.76, yt, wz + nz * hl * 0.76)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-
-    card_sz = 0.64
-    # Grounded vertical foliage cards: every leaf card spans from its crown height
-    # down to gy - 0.55 m (strictly below FSB max_ground over its footprint), so
-    # all card components are anchored and form a dense continuous hedge.
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
+    frames = []
+    for idx, (wx, wz, gy, gfloor) in enumerate(samples):
+        i0 = max(0, idx - 1)
+        i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        gfloor = max(float(scene.fsb.surface_y(wx, wz, mode="max_ground")),
-                     max(float(scene.fsb.surface_y(wx + ox, wz + oz, mode="max_ground"))
-                         for ox, oz in ((0.35, 0.35), (-0.35, 0.35), (0.35, -0.35), (-0.35, -0.35))))
-        base_y = min(gy, gfloor) - 0.55
+        frames.append((ux, uz, nx, nz))
+
+    def add_vertical_card(px, y_bot, y_top, pz, yaw_local, half_u, mat_c):
+        cy_l, sy_l = math.cos(yaw_local), math.sin(yaw_local)
+        py_c = 0.5 * (y_bot + y_top)
+        half_v = 0.5 * (y_top - y_bot)
+        # Strictly vertical blade: u horizontal along yaw_local, v world-up
+        scene.add_foliage_card(scene.to_local(px, py_c, pz),
+                               (cy_l, sy_l, 0.0), (0.0, 0.0, 1.0),
+                               half_u, half_v, mat_name=mat_c)
+
+    choose_mats = ("BotanicalLeafMaskDE", "BotanicalLeafMaskDE", "BotanicalLeafDarkDE")
+    half_u_side = max(0.36, 0.58 * spacing)
+    for idx, (wx, wz, gy, gfloor) in enumerate(samples):
+        ux, uz, nx, nz = frames[idx]
+        # Local tangent yaw in Blender XY plane (local X east, local Y north = -world Z)
+        base_yaw = math.atan2(-uz, ux)
+        y_bot = min(gy, gfloor) - 0.42
+        y_top = gy + height + 0.02
+        # 1) Two full-height side blades (overlapping along tangent)
         for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.88 + rng.uniform(-0.04, 0.05))
-            px = wx + nx * lat + ux * rng.uniform(-0.10, 0.10)
-            pz = wz + nz * lat + uz * rng.uniform(-0.10, 0.10)
-            yaw_c = math.atan2(uz, ux) + side * 0.35 + rng.uniform(-0.35, 0.35)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            top_y = gy + height * rng.uniform(0.80, 0.98)
-            center_y = 0.5 * (top_y + base_y)
-            half_v = 0.5 * (top_y - base_y)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            scene.add_foliage_card(scene.to_local(px, center_y, pz), (cy, sy, 0.0), (0.0, 0.0, 1.0),
-                                   card_sz * 0.62, half_v, mat_name=mat_c)
-        # Diagonal crown card (vertical) for dense natural hedge top
-        px = wx + nx * rng.uniform(-0.10, 0.10)
-        pz = wz + nz * rng.uniform(-0.10, 0.10)
-        yaw_c = rng.uniform(0.0, math.tau)
-        cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-        top_y2 = gy + height * rng.uniform(0.90, 1.04)
-        center_y2 = 0.5 * (top_y2 + base_y)
-        half_v2 = 0.5 * (top_y2 - base_y)
-        scene.add_foliage_card(scene.to_local(px, center_y2, pz), (cy, sy, 0.0), (0.0, 0.0, 1.0),
-                               card_sz * 0.56, half_v2, mat_name="BotanicalLeafMaskDE")
+            lat = side * (width * 0.42 + rng.uniform(-0.015, 0.015))
+            px = wx + nx * lat + ux * rng.uniform(-0.04, 0.04)
+            pz = wz + nz * lat + uz * rng.uniform(-0.04, 0.04)
+            yaw_c = base_yaw + rng.uniform(-0.14, 0.14)
+            mat_c = choose_mats[(idx + (0 if side < 0 else 1)) % 3]
+            add_vertical_card(px, y_bot, y_top, pz, yaw_c, half_u_side, mat_c)
+        # 2) Full-height perpendicular cross-blade (blocks see-through, zero core)
+        px = wx + nx * rng.uniform(-0.02, 0.02)
+        pz = wz + nz * rng.uniform(-0.02, 0.02)
+        add_vertical_card(px, y_bot, y_top, pz,
+                          base_yaw + math.pi * 0.5 + rng.uniform(-0.10, 0.10),
+                          max(0.30, width * 0.38),
+                          "BotanicalLeafDarkDE" if idx % 2 else "BotanicalLeafMaskDE")
+        # 3) Grounded diagonal cross-blade (crown volume without horizontal discs)
+        px = wx + nx * rng.uniform(-0.03, 0.03)
+        pz = wz + nz * rng.uniform(-0.03, 0.03)
+        add_vertical_card(px, y_bot, y_top - 0.02, pz,
+                          base_yaw + math.pi * 0.25 + rng.uniform(-0.14, 0.14),
+                          max(0.28, width * 0.34),
+                          "BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE")
+    # End caps: single full-height upright grounded blade per end
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
-        wx, wz, gy = samples[idx]
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        ux, uz = dx / tl, dz / tl
-        gfloor = float(scene.fsb.surface_y(wx, wz, mode="max_ground"))
-        base_y = min(gy, gfloor) - 0.55
-        for ih in (0.45, 0.85):
-            ex = wx + ux * sgn * 0.12
-            ez = wz + uz * sgn * 0.12
-            top_y = gy + height * ih + 0.12
-            yaw_c = math.atan2(-uz * sgn, ux * sgn) + rng.uniform(-0.4, 0.4)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            center_y = 0.5 * (top_y + base_y)
-            half_v = 0.5 * (top_y - base_y)
-            scene.add_foliage_card(scene.to_local(ex, center_y, ez), (cy, sy, 0.0), (0.0, 0.0, 1.0),
-                                   card_sz * 0.55, half_v, mat_name="BotanicalLeafMaskDE")
+        wx, wz, gy, gfloor = samples[idx]
+        ux, uz, nx, nz = frames[idx]
+        end_yaw = math.atan2(-uz, ux) + math.pi * 0.5
+        ex = wx + ux * sgn * 0.05
+        ez = wz + uz * sgn * 0.05
+        add_vertical_card(ex, min(gy, gfloor) - 0.42, gy + height + 0.02, ez, end_yaw,
+                          max(0.30, width * 0.38),
+                          "BotanicalLeafMaskDE" if idx == 0 else "BotanicalLeafDarkDE")
+
+
+# ==============================================================================
+# 4b. Flush Corner Walkways, Stoops & Garden Paths (<= +2.2 cm, 0 road hits)
+# ==============================================================================
+
+def _exact_ground_max(fsb, wx, wz):
+    base = float(fsb.hgt_at(wx, wz))
+    best = base
+    cell = float(fsb.cell_size)
+    cx = int(math.floor(wx / cell))
+    cz = int(math.floor(wz / cell))
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            for tid in fsb.grid.get((cx + dx, cz + dz), ()):
+                if fsb.tri_mats[tid] == 0:
+                    continue
+                y = fsb._bary_tri_y(fsb.tris[tid], wx, wz)
+                if y is not None:
+                    yf = float(y)
+                    if base - 2.0 <= yf <= base + 1.2 and yf > best:
+                        best = yf
+    return best
+
+
+def _dual_tri_min(ys, i, j, u, v):
+    y00 = ys[i][j]
+    y10 = ys[i + 1][j]
+    y11 = ys[i + 1][j + 1]
+    y01 = ys[i][j + 1]
+    if u >= v:
+        h0 = y00 * (1.0 - u) + y10 * (u - v) + y11 * v
+    else:
+        h0 = y00 * (1.0 - v) + y11 * u + y01 * (v - u)
+    if u + v <= 1.0:
+        h1 = y00 * (1.0 - u - v) + y10 * u + y01 * v
+    else:
+        h1 = y11 * (u + v - 1.0) + y10 * (1.0 - v) + y01 * (1.0 - u)
+    return h0 if h0 < h1 else h1
+
+
+def add_flush_corner_apron(scene, name, rect_xz, mat="block_warm_de", grid_step=0.45,
+                           lift=0.019, clear_min=0.008, max_allowed=0.022):
+    """Emit a terrain-hugging flush paver walkway/stoop <= +2.2 cm above FSB.
+
+    Strictly guarded against live road/cycle materials {0, 10, 1, 13} and
+    RedZoneMask; adds buried outer skirts so no floating corners exist.
+    """
+    x0, x1, z0, z1 = [float(v) for v in rect_xz]
+    if x0 > x1:
+        x0, x1 = x1, x0
+    if z0 > z1:
+        z0, z1 = z1, z0
+    if x0 < BBOX[0] + 0.1 or x1 > BBOX[1] - 0.1 or z0 < BBOX[2] + 0.1 or z1 > BBOX[3] - 0.1:
+        raise RuntimeError(f"Apron {name} outside MZ-31 bbox: {rect_xz}")
+    rz_mask = rc.RedZoneMask()
+    nx = max(2, int(math.ceil((x1 - x0) / grid_step)))
+    nz = max(2, int(math.ceil((z1 - z0) / grid_step)))
+    xs = np.linspace(x0, x1, nx + 1)
+    zs = np.linspace(z0, z1, nz + 1)
+    for xq in np.linspace(x0, x1, max(6, nx * 2 + 1)):
+        for zq in np.linspace(z0, z1, max(6, nz * 2 + 1)):
+            if not rz_mask.contains(float(xq), float(zq)):
+                raise RuntimeError(f"Apron {name} outside RedZoneMask at ({xq:.2f},{zq:.2f})")
+            mq = _mat_at_pt(scene.fsb, float(xq), float(zq))
+            if mq in (0, 1, 10, 13):
+                raise RuntimeError(f"Apron {name} on road/cycle mat={mq} at ({xq:.2f},{zq:.2f})")
+    gv = np.zeros((nx + 1, nz + 1), dtype=np.float64)
+    for i in range(nx + 1):
+        for j in range(nz + 1):
+            gv[i, j] = _exact_ground_max(scene.fsb, float(xs[i]), float(zs[j]))
+    ys = gv + lift
+    us = (0.0, 0.25, 0.5, 0.75, 1.0)
+    for _it in range(30):
+        req = {}
+        for i in range(nx):
+            for j in range(nz):
+                for u in us:
+                    for v in us:
+                        x = xs[i] * (1.0 - u) * (1.0 - v) + xs[i + 1] * u * (1.0 - v) + xs[i + 1] * u * v + xs[i] * (1.0 - u) * v
+                        z = zs[j] * (1.0 - u) * (1.0 - v) + zs[j] * u * (1.0 - v) + zs[j + 1] * u * v + zs[j + 1] * (1.0 - u) * v
+                        need = _exact_ground_max(scene.fsb, float(x), float(z)) + clear_min
+                        h = _dual_tri_min(ys, i, j, u, v)
+                        d = need - h
+                        if d > 0.0002:
+                            w00 = (1.0 - u) * (1.0 - v)
+                            w10 = u * (1.0 - v)
+                            w11 = u * v
+                            w01 = (1.0 - u) * v
+                            for (a, b), w in (((i, j), w00), ((i + 1, j), w10), ((i + 1, j + 1), w11), ((i, j + 1), w01)):
+                                if w > 0.05:
+                                    need_dy = d * 0.85 / max(0.25, w)
+                                    if need_dy > req.get((a, b), 0.0):
+                                        req[(a, b)] = need_dy
+        if not req:
+            break
+        for (a, b), dy in req.items():
+            ys[a, b] += dy
+    min_clear = 1e9
+    max_above = -1e9
+    for i in range(nx):
+        for j in range(nz):
+            for u in us:
+                for v in us:
+                    x = xs[i] * (1.0 - u) * (1.0 - v) + xs[i + 1] * u * (1.0 - v) + xs[i + 1] * u * v + xs[i] * (1.0 - u) * v
+                    z = zs[j] * (1.0 - u) * (1.0 - v) + zs[j] * u * (1.0 - v) + zs[j + 1] * u * v + zs[j + 1] * (1.0 - u) * v
+                    h = _dual_tri_min(ys, i, j, u, v)
+                    g = _exact_ground_max(scene.fsb, float(x), float(z))
+                    if h - g < min_clear:
+                        min_clear = h - g
+                    if h - g > max_above:
+                        max_above = h - g
+    if max_above > max_allowed + 1e-4:
+        raise RuntimeError(f"Apron {name} max_above_fsb={max_above:.4f} > {max_allowed:.4f}")
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    for i in range(nx):
+        for j in range(nz):
+            p00 = (float(xs[i]), float(ys[i, j]), float(zs[j]))
+            p10 = (float(xs[i + 1]), float(ys[i + 1, j]), float(zs[j]))
+            p11 = (float(xs[i + 1]), float(ys[i + 1, j + 1]), float(zs[j + 1]))
+            p01 = (float(xs[i]), float(ys[i, j + 1]), float(zs[j + 1]))
+            l00 = scene.to_local(*p00)
+            l10 = scene.to_local(*p10)
+            l11 = scene.to_local(*p11)
+            l01 = scene.to_local(*p01)
+            uvs = [(p[0] * inv_uv, p[2] * inv_uv) for p in (p00, p10, p11, p01)]
+            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
+            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], mat, uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], mat,
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+
+    # Buried outer edge skirts (ground the apron edges cleanly into FSB)
+    def emit_edge_skirt(xz0, yt0, xz1, yt1, s_acc):
+        ex0, ez0 = xz0
+        ex1, ez1 = xz1
+        yb0 = min(yt0 - 0.08, _exact_ground_max(scene.fsb, ex0, ez0) - 0.20)
+        yb1 = min(yt1 - 0.08, _exact_ground_max(scene.fsb, ex1, ez1) - 0.20)
+        elen = math.hypot(ex1 - ex0, ez1 - ez0)
+        q = [
+            scene.to_local(ex0, yt0, ez0), scene.to_local(ex1, yt1, ez1),
+            scene.to_local(ex1, yb1, ez1), scene.to_local(ex0, yb0, ez0),
+        ]
+        u0 = s_acc * inv_uv
+        u1 = (s_acc + elen) * inv_uv
+        v1 = max(0.08, (max(yt0, yt1) - min(yb0, yb1)) * inv_uv)
+        uvs = [(u0, 0.0), (u1, 0.0), (u1, v1), (u0, v1)]
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in q], mat, uvs=uvs, smooth=False)
+        return s_acc + elen
+
+    for edge_mode in ("j0", "jN", "i0", "iN"):
+        s_acc = 0.0
+        if edge_mode in ("j0", "jN"):
+            j = 0 if edge_mode == "j0" else nz
+            for i in range(nx):
+                s_acc = emit_edge_skirt((float(xs[i]), float(zs[j])), float(ys[i, j]),
+                                        (float(xs[i + 1]), float(zs[j])), float(ys[i + 1, j]), s_acc)
+        else:
+            i = 0 if edge_mode == "i0" else nx
+            for j in range(nz):
+                s_acc = emit_edge_skirt((float(xs[i]), float(zs[j])), float(ys[i, j]),
+                                        (float(xs[i]), float(zs[j + 1])), float(ys[i, j + 1]), s_acc)
+
+    scene.parking_surfaces.append({
+        "uaabb": [round(x0, 2), round(x1, 2), round(z0, 2), round(z1, 2)],
+        "max_above_fsb_m": round(float(max_above), 4),
+        "bays": 0,
+        "samples": [],
+    })
+    MZ31_TELEMETRY["parking_aprons"].append({
+        "name": name,
+        "rect": [round(x0, 2), round(x1, 2), round(z0, 2), round(z1, 2)],
+        "mat": mat,
+        "grid": [nx + 1, nz + 1],
+        "min_clearance_m": round(float(min_clear), 4),
+        "max_above_fsb_m": round(float(max_above), 4),
+    })
+
+
+def add_house_corner_trim(scene, bld, trim_mat="granite_de"):
+    """Add compact Hessian corner pilasters & eave cornice band to a house."""
+    n_corners = 0
+    for fn in ("S", "N", "E", "W"):
+        fr = bld.faces.get(fn)
+        if fr is None:
+            continue
+        L = float(fr["L"])
+        y_pl = float(bld.plinth_top_y)
+        y_eave = float(bld.eave_y)
+        pw = min(0.24, L * 0.08)
+        # Left & right corner pilasters (protruding 5.5 cm)
+        _emit_face_box(scene, fr, 0.0, pw, y_pl, y_eave - 0.16, 0.0, 0.055, trim_mat)
+        _emit_face_box(scene, fr, L - pw, L, y_pl, y_eave - 0.16, 0.0, 0.055, trim_mat)
+        # Continuous eave cornice band (protruding 7.5 cm)
+        _emit_face_box(scene, fr, 0.0, L, y_eave - 0.18, y_eave, 0.0, 0.075, trim_mat)
+        n_corners += 2
+    MZ31_TELEMETRY["corner_trim"].append({"building": bld.name, "pilasters": n_corners, "cornice": True})
 
 
 # ==============================================================================
@@ -1182,6 +1373,86 @@ def add_mz31_curb(scene, name, raw_pts, side, foot_w=1.45, curb_w=0.18, curb_h=0
     return clean
 
 
+def add_stvo_sign_local(scene, pos_xz, yaw, code="Z205", height=2.2):
+    """Grounded German StVO sign (local wrapper fixing mapkit.props clamp offset).
+
+    mapkit.props.add_stvo_sign placed mounting clamps relative to anchor_y while
+    passing a plate_cz relative to scene.anchor_y, leaving two small GalvSteelDE
+    clamp boxes floating ~3 m above the pole. This local implementation emits
+    the exact same grounded pole + atlas plate + back plate + rim, with clamps
+    at the true plate heights (scene-anchor coordinates).
+    """
+    from mapkit.props import _nudge_off_asphalt_xy, _add_oriented_box_world, STVO_ATLAS_UV
+    from mapkit.terrain_math import ground_prop_safely
+    wx, wz = _nudge_off_asphalt_xy(scene, float(pos_xz[0]), float(pos_xz[1]))
+    height = float(height)
+    gmin = footprint_min_ground_y(scene.fsb, wx, wz, footprint_r=0.45)
+    anchor_y = ground_prop_safely(scene.fsb, wx, wz, footprint_r=0.45, embed_m=0.24)
+    z_bot = anchor_y - scene.anchor_y
+    z_g = gmin - scene.anchor_y
+    c_loc = scene.to_local(wx, anchor_y, wz)
+    lx, ly = c_loc[0], c_loc[1]
+    pole_top = height + 0.08
+    scene.mesh.add_cylinder_world(lx, ly, z_bot, z_g + pole_top, 0.032, "GalvSteelDE", segs=10, cap_top=True)
+    if code in ("Z205", "Z101"):
+        pw, ph = 0.76, 0.68
+    elif code in ("Z350",):
+        pw, ph = 0.62, 0.62
+    else:
+        pw, ph = 0.66, 0.66
+    uv_rect = STVO_ATLAS_UV.get(code)
+    if uv_rect is None:
+        raise ValueError(f"Unknown StVO sign code: {code}")
+    plate_cy = height - 0.40
+    plate_cz = z_g + plate_cy
+    rad = math.radians(float(yaw))
+    fx, fy = math.cos(rad), math.sin(rad)
+    rx, ry = fy, -fx
+    front_d = 0.025
+    back_d = 0.008
+    hw_f, hh_f = pw * 0.5, ph * 0.5
+    u0, v0, u1, v1 = uv_rect
+    p_f = [
+        (lx + fx * front_d - rx * hw_f, ly + fy * front_d - ry * hw_f, plate_cz - hh_f),
+        (lx + fx * front_d + rx * hw_f, ly + fy * front_d + ry * hw_f, plate_cz - hh_f),
+        (lx + fx * front_d + rx * hw_f, ly + fy * front_d + ry * hw_f, plate_cz + hh_f),
+        (lx + fx * front_d - rx * hw_f, ly + fy * front_d - ry * hw_f, plate_cz + hh_f),
+    ]
+    f_idxs = [scene.mesh.add_vert(*p) for p in (p_f[0], p_f[3], p_f[2], p_f[1])]
+    scene.mesh.add_face(f_idxs, "StvoSignsAtlasDE", uvs=[(u0, v0), (u0, v1), (u1, v1), (u1, v0)], smooth=False)
+    p_b = [
+        (lx + fx * back_d - rx * hw_f, ly + fy * back_d - ry * hw_f, plate_cz - hh_f),
+        (lx + fx * back_d + rx * hw_f, ly + fy * back_d + ry * hw_f, plate_cz - hh_f),
+        (lx + fx * back_d + rx * hw_f, ly + fy * back_d + ry * hw_f, plate_cz + hh_f),
+        (lx + fx * back_d - rx * hw_f, ly + fy * back_d - ry * hw_f, plate_cz + hh_f),
+    ]
+    b_idxs = [scene.mesh.add_vert(*p) for p in p_b]
+    scene.mesh.add_face(b_idxs, "SignBackDE", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
+    for a_f, b_f, a_b, b_b in (
+        (p_f[0], p_f[1], p_b[0], p_b[1]),
+        (p_f[1], p_f[2], p_b[1], p_b[2]),
+        (p_f[2], p_f[3], p_b[2], p_b[3]),
+        (p_f[3], p_f[0], p_b[3], p_b[0]),
+    ):
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a_b, b_b, b_f, a_f)], "SignBackDE", smooth=False)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (a_f, b_f, b_b, a_b)], "SignBackDE", smooth=False)
+    # Two stainless mounting clamps at true plate heights (scene-anchor coords)
+    for dz in (-0.16, 0.16):
+        _add_oriented_box_world(
+            scene, wx, wz, scene.anchor_y, 0.0, 0.0, 0.0,
+            plate_cz + dz - 0.02, plate_cz + dz + 0.02, 0.07, 0.07, "GalvSteelDE",
+        )
+    scene.prop_anchors.append({
+        "kind": f"stvo_{code}",
+        "pos_xz": (round(wx, 2), round(wz, 2)),
+        "min_ground_y": round(gmin, 3),
+        "anchor_y": round(anchor_y, 3),
+        "bottom_y": round(anchor_y, 3),
+        "embed_m": 0.24,
+    })
+    return {"anchor_y": anchor_y, "min_ground_y": gmin}
+
+
 def build_scene():
     install_compact_architecture()
     scene = MapScene(
@@ -1191,17 +1462,13 @@ def build_scene():
         radius=RADIUS,
     )
     scene.mat_bank.register_solid_mat("TimberFenceDE", (0.23, 0.14, 0.08), roughness=0.86, metallic=0.0, spec=0.15)
-    # Muted warm-grey German paver (#8A8780) matching native FSB sidewalk tone so no brown slab band remains
-    scene.mat_bank._tex_specs["paver_warm_grey_de"] = {
-        "diff": "rectangular_paving_diff.jpg",
-        "nor": "rectangular_paving_nor.jpg",
-        "rough": "rectangular_paving_rough.jpg",
-        "tint": (1.084, 1.248, 1.4953),
-        "roughness": 0.84,
-        "metallic": 0.0,
-        "nor_strength": 0.75,
-        "max_dim": 512,
-    }
+    # Bright sunlit privet leaf mask texture so hedges read as crisp green foliage
+    # under EGL daylight rather than dark blobs (baseline RGBA PNG, zero SOF2).
+    _bright_leaf = os.path.join(BASE_DIR, "mz31_leaf_mask_bright.png")
+    if os.path.exists(_bright_leaf):
+        scene.mat_bank._proc_files["BotanicalLeafMaskDE"] = _bright_leaf
+        scene.mat_bank._ensure_leaf_mask_tex = lambda _p=_bright_leaf: (
+            scene.mat_bank._proc_files.__setitem__("BotanicalLeafMaskDE", _p) or _p)
     rz_mask = rc.RedZoneMask()
     print(f"  [mz31] anchor_y={scene.anchor_y:.3f}  tiles={TILES}")
 
@@ -1209,14 +1476,13 @@ def build_scene():
 
 
     # ------------------------------------------------------------------
-    # A) Wave-free FSB kerbs & footpaths (strictly fsb_kerb + 0.03 m)
+    # A) Native FSB kerbs & sidewalks remain untouched (the FSB tile already
+    #    carries GM_SIDEWALK (mat 7) + GM_KERB (mat 8) with a rendered 14 cm
+    #    granite kerb cap). Building duplicate BordsteinGranitDE ribbons here
+    #    caused double curbs and wavy/raised paver shelves, so MZ-31 emits no
+    #    custom curb ribbons (native FSB sidewalk + renderer kerb cap only).
     # ------------------------------------------------------------------
-    add_mz31_curb(scene, "K1_ulmen_west_inner_loop", RAW_KERB_CHAINS["inner_loop"], side=-1, foot_w=1.45, curb_h=0.13, rz_mask=rz_mask)
-    add_mz31_curb(scene, "K2_ulmen_east_loop", RAW_KERB_CHAINS["east_ulmen"], side=-1, foot_w=1.45, curb_h=0.13, rz_mask=rz_mask)
-    add_mz31_curb(scene, "K3_north_loop_outer", RAW_KERB_CHAINS["north_outer"], side=+1, foot_w=1.45, curb_h=0.13, rz_mask=rz_mask)
-    add_mz31_curb(scene, "K4_south_connector", RAW_KERB_CHAINS["comp3_south"], side=+1, foot_w=1.45, curb_h=0.13, rz_mask=rz_mask)
-    add_mz31_curb(scene, "K5_diag_outer", RAW_KERB_CHAINS["comp7_diag_outer"], side=+1, foot_w=1.45, curb_h=0.13, rz_mask=rz_mask)
-    add_mz31_curb(scene, "K6_diag_inner", RAW_KERB_CHAINS["comp9_diag_inner"], side=-1, foot_w=1.45, curb_h=0.13, rz_mask=rz_mask)
+    # (No add_mz31_curb calls: native FSB GM_SIDEWALK/GM_KERB in tile 402_398.)
 
     # ------------------------------------------------------------------
     # B) Hessian Homes & Garages (validated 0 overlaps, 0 road hits)
@@ -1264,48 +1530,55 @@ def build_scene():
         add_recessed_garage_door(scene, bld, door_face, center_u=door_u if door_u is not None else bld.faces[door_face]["L"] * 0.5, width=2.35, height=2.05)
         return bld
 
-    # 1) NW Hessian long house fronting Ulmenstrasse east side
-    make_windowed_house(
-        "mz31_ulmen_langhaus", 1165.2, 1172.0, -659.0, -646.2,
+    # 1) NW Hessian long house fronting Ulmenstrasse east side.
+    #    Moved onto the flat ULmenstrasse kerb-level terrace (x 1168.8..1174.0,
+    #    z -654.0..-645.4): terrain under the old footprint at x 1165.2 rose
+    #    1.76 m (buried up to 1.0 m); the settled footprint has only 0.29 m span.
+    h_langhaus = make_windowed_house(
+        "mz31_ulmen_langhaus", 1168.8, 1174.0, -654.0, -645.4,
         floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.75, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=3,
-        door_u=6.4, chim_xy=(1167.8, -652.2), gutter_faces=("N", "S"),
+        plinth_h=0.70, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=3,
+        door_u=4.6, chim_xy=(1171.2, -650.2), gutter_faces=("N", "S"),
     )
     # 2) Central-west Hessian row house on east side of Ulmenstrasse north segment
-    make_windowed_house(
+    h_zeile = make_windowed_house(
         "mz31_ulmen_zeile", 1184.3, 1189.0, -646.6, -634.4,
         floors=2, floor_h=2.90, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
         plinth_h=0.65, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
         door_u=5.8, chim_xy=(1186.4, -640.2), gutter_faces=("N", "S"),
     )
     # 3) North loop long residential house
-    make_windowed_house(
+    h_nord = make_windowed_house(
         "mz31_nord_wohnhaus", 1209.8, 1223.8, -672.6, -667.2,
         floors=2, floor_h=2.85, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
         plinth_h=0.70, front_face="S", front_bays_upper=4, front_bays_ground=3, side_bays=2,
         door_u=10.5, chim_xy=(1216.8, -670.1), gutter_faces=("W", "E"),
     )
     # 4) NE corner house (hip roof, brick/cream plaster)
-    make_windowed_house(
+    h_ne_eck = make_windowed_house(
         "mz31_ne_eckhaus", 1222.4, 1229.6, -655.0, -648.0,
         floors=2, floor_h=2.90, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
         plinth_h=0.70, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
         door_u=3.1, chim_xy=(1225.8, -651.4), gutter_faces=("S", "N"),
     )
     # 5) NE row house
-    make_windowed_house(
+    h_ne_reih = make_windowed_house(
         "mz31_ne_reihenhaus", 1223.2, 1231.4, -645.8, -639.2,
         floors=2, floor_h=2.90, roof="gable", roof_mat="roof_slate_de", wall_mat="brick_red_de",
         plinth_h=0.65, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
         door_u=3.2, chim_xy=(1227.2, -642.6), gutter_faces=("S", "N"),
     )
     # 6) SE corner villa near Ulmenstrasse/L3219 junction
-    make_windowed_house(
+    h_se_villa = make_windowed_house(
         "mz31_se_villa", 1236.0, 1243.5, -575.6, -571.2,
         floors=2, floor_h=2.85, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
         plinth_h=0.65, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
         door_u=2.25, chim_xy=(1239.6, -573.4), gutter_faces=("S", "N"),
     )
+
+    # Corner house trim: granite corner pilasters + eave cornice bands
+    for hb in (h_langhaus, h_zeile, h_nord, h_ne_eck, h_ne_reih, h_se_villa):
+        add_house_corner_trim(scene, hb, trim_mat="granite_de")
 
     # Private garages with ribbed GarageDoorSteelDE sectional doors
     make_simple_garage("mz31_garage_nw", 1152.8, 1157.6, -658.8, -656.2, "plaster_grey_de", door_face="S", door_u=2.4)
@@ -1313,15 +1586,43 @@ def build_scene():
     make_simple_garage("mz31_garage_ne", 1223.0, 1227.0, -638.0, -635.0, "brick_sand_de", door_face="E", door_u=1.5)
 
     # ------------------------------------------------------------------
-    # C) Organic alpha-MASK Hedges (buried cores, 0 levitation)
+    # B2) Flush Corner Walkways, Stoops & Front-Yard Garden Paths
+    #     Strictly <= +2.2 cm over FSB, 0 road/cycle hits {0,10,1,13},
+    #     no double curbs, terrain-hugging dual-tri mesh + buried skirts.
     # ------------------------------------------------------------------
-    def add_hedge_checked(name, pts_xz, height=1.15, width=0.80, seed=42, spacing=0.95):
-        # Validate every sample point off asphalt/curb mats and inside bbox/mask
+    corner_aprons = [
+        ("walk_langhaus_E",  (1174.66, 1174.88, -650.65, -649.35), "block_warm_de", 0.28),
+        ("walk_langhaus_SE", (1174.40, 1175.15, -646.05, -644.95), "block_warm_de", 0.45),
+        ("walk_zeile_W",     (1181.58, 1183.62, -641.45, -640.15), "block_warm_de", 0.40),
+        ("walk_zeile_S",     (1181.80, 1184.05, -635.20, -633.75), "block_warm_de", 0.45),
+        ("walk_ne_eck_SW",   (1218.90, 1221.90, -655.15, -653.60), "block_warm_de", 0.45),
+        ("walk_ne_spine_a",  (1218.90, 1219.85, -653.75, -652.60), "block_warm_de", 0.45),
+        ("walk_ne_eck_W",    (1219.85, 1221.72, -652.60, -651.20), "block_warm_de", 0.45),
+        ("walk_ne_spine_b",  (1218.90, 1219.85, -651.20, -647.80), "block_warm_de", 0.45),
+        ("walk_ne_between",  (1219.85, 1222.40, -647.80, -645.90), "block_warm_de", 0.45),
+        ("walk_ne_spine_c",  (1218.90, 1219.85, -645.90, -643.30), "block_warm_de", 0.45),
+        ("walk_ne_reih_W",   (1219.85, 1222.52, -643.30, -641.90), "block_warm_de", 0.40),
+        ("walk_nord_door",   (1219.55, 1221.05, -666.52, -665.10), "block_warm_de", 0.45),
+        ("walk_garage_ne_E", (1227.26, 1229.20, -637.70, -635.30), "block_warm_de", 0.45),
+        ("walk_se_villa_W",  (1230.80, 1235.32, -574.05, -572.65), "block_warm_de", 0.45),
+        ("walk_se_villa_SW", (1234.20, 1235.32, -575.55, -574.05), "block_warm_de", 0.45),
+        ("walk_garage_sw_N", (1151.50, 1153.90, -570.52, -570.12), "block_warm_de", 0.45),
+    ]
+    for ap_name, ap_rect, ap_mat, ap_step in corner_aprons:
+        add_flush_corner_apron(scene, ap_name, ap_rect, mat=ap_mat, grid_step=ap_step,
+                               lift=0.019, clear_min=0.008, max_allowed=0.022)
+
+    # ------------------------------------------------------------------
+    # C) Organic alpha-MASK Hedges: grounded vertical cross-blades only
+    #    (<= 4 layers/station, 0 opaque cores, 0 horizontal/floating discs)
+    # ------------------------------------------------------------------
+    def add_hedge_checked(name, pts_xz, height=1.15, width=0.80, seed=42, spacing=0.62):
+        # Validate every sample point off road/asphalt/cycle/curb mats and inside bbox/mask
         pts = [tuple(map(float, p[:2])) for p in pts_xz]
         for i in range(len(pts) - 1):
             x0, z0 = pts[i]
             x1, z1 = pts[i + 1]
-            n_st = max(1, int(math.ceil(math.hypot(x1 - x0, z1 - z0) / 0.8)))
+            n_st = max(1, int(math.ceil(math.hypot(x1 - x0, z1 - z0) / 0.45)))
             for k in range(n_st + 1):
                 t = k / float(n_st)
                 wx = x0 + (x1 - x0) * t
@@ -1331,46 +1632,66 @@ def build_scene():
                 if not rz_mask.contains(wx, wz):
                     raise RuntimeError(f"Hedge {name} outside RedZoneMask at ({wx:.2f},{wz:.2f})")
                 m = _mat_at_pt(scene.fsb, wx, wz)
-                if m in (0, 2, 7, 8):
+                if m in (0, 1, 7, 8, 10, 13):
                     raise RuntimeError(f"Hedge {name} on road/pavement mat={m} at ({wx:.2f},{wz:.2f})")
         add_compact_hedge(scene, pts, height=height, width=width, seed=seed, spacing=spacing)
-        MZ31_TELEMETRY["hedges"].append({"name": name, "pts": pts, "height": height, "width": width})
+        MZ31_TELEMETRY["hedges"].append({
+            "name": name, "pts": pts, "height": height, "width": width,
+            "card_only": True, "cross_blades": True, "layers_per_station": 4,
+        })
 
-    add_hedge_checked("hedge_ulmen_south", [(1165.0, -645.2), (1172.2, -645.2)], height=1.12, width=0.78, seed=311, spacing=1.0)
-    add_hedge_checked("hedge_ulmen_west", [(1164.1, -658.9), (1164.1, -646.2)], height=1.18, width=0.80, seed=312, spacing=1.0)
-    add_hedge_checked("hedge_ne_west", [(1221.4, -654.6), (1221.4, -648.4)], height=1.10, width=0.76, seed=313, spacing=0.95)
-    add_hedge_checked("hedge_ne_south", [(1223.2, -638.4), (1231.2, -638.4)], height=1.06, width=0.74, seed=314, spacing=0.95)
-    add_hedge_checked("hedge_se_east", [(1244.9, -575.2), (1244.9, -571.8)], height=1.05, width=0.74, seed=315, spacing=0.95)
-    add_hedge_checked("hedge_sw_east", [(1156.4, -576.2), (1156.4, -571.4)], height=1.08, width=0.76, seed=316, spacing=0.95)
-    add_hedge_checked("hedge_nord_west", [(1209.4, -672.4), (1209.4, -667.6)], height=1.10, width=0.76, seed=317, spacing=0.95)
+    add_hedge_checked("hedge_ulmen_south", [(1164.4, -644.4), (1173.2, -644.4)], height=1.12, width=0.78, seed=311, spacing=0.72)
+    add_hedge_checked("hedge_ulmen_west",  [(1164.1, -658.9), (1164.1, -644.4)], height=1.18, width=0.80, seed=312, spacing=0.72)
+    add_hedge_checked("hedge_ne_west_n",   [(1221.4, -654.6), (1221.4, -653.1)], height=1.10, width=0.76, seed=313, spacing=0.62)
+    add_hedge_checked("hedge_ne_west_s",   [(1221.4, -651.0), (1221.4, -648.4)], height=1.10, width=0.76, seed=318, spacing=0.62)
+    add_hedge_checked("hedge_ne_south",    [(1223.2, -638.4), (1231.2, -638.4)], height=1.06, width=0.74, seed=314, spacing=0.65)
+    add_hedge_checked("hedge_se_east",     [(1244.9, -576.3), (1244.9, -571.8)], height=1.05, width=0.74, seed=315, spacing=0.65)
+    add_hedge_checked("hedge_sw_east",     [(1156.4, -576.2), (1156.4, -571.4)], height=1.08, width=0.76, seed=316, spacing=0.65)
+    add_hedge_checked("hedge_nord_west",   [(1209.4, -672.4), (1209.4, -667.6)], height=1.10, width=0.76, seed=317, spacing=0.65)
+    add_hedge_checked("hedge_nord_east",   [(1224.6, -671.8), (1224.6, -667.8)], height=1.06, width=0.74, seed=319, spacing=0.65)
+    add_hedge_checked("hedge_zeile_s_corner", [(1181.45, -639.0), (1181.45, -636.2)], height=1.08, width=0.76, seed=320, spacing=0.65)
 
     # ------------------------------------------------------------------
-    # D) Grounded Timber Garden Fences (posts buried 0.55 m)
+    # D) Grounded Timber Garden Fences (corner returns & walkway gates)
     # ------------------------------------------------------------------
-    add_wooden_fence(scene, [(1172.5, -658.8), (1172.5, -646.0)], height=1.22, mat="TimberFenceDE", name="fence_ulmen_east")
-    add_wooden_fence(scene, [(1157.9, -658.6), (1157.9, -656.4)], height=1.15, mat="TimberFenceDE", name="fence_nw_gate")
+    add_wooden_fence(scene, [(1164.4, -654.6), (1168.4, -654.6), (1174.0, -654.6)], height=1.22, mat="TimberFenceDE", name="fence_ulmen_east")
+    add_wooden_fence(scene, [(1174.0, -654.6), (1174.0, -654.06)], height=1.22, mat="TimberFenceDE", name="fence_ulmen_east_ret")
+    add_wooden_fence(scene, [(1159.2, -658.6), (1157.9, -658.6), (1157.9, -656.4), (1159.2, -656.4)], height=1.15, mat="TimberFenceDE", name="fence_nw_gate")
     add_wooden_fence(scene, [(1231.7, -645.6), (1231.7, -639.4)], height=1.15, mat="TimberFenceDE", name="fence_ne_east")
-    add_wooden_fence(scene, [(1155.0, -576.2), (1155.0, -571.0)], height=1.12, mat="TimberFenceDE", name="fence_sw_gate")
-    add_wooden_fence(scene, [(1236.3, -576.3), (1243.2, -576.3)], height=1.02, mat="TimberFenceDE", name="fence_se_south")
-    add_wooden_fence(scene, [(1209.6, -666.5), (1223.6, -666.5)], height=1.12, mat="TimberFenceDE", name="fence_nord_south")
+    add_wooden_fence(scene, [(1231.7, -645.6), (1231.4, -645.8)], height=1.15, mat="TimberFenceDE", name="fence_ne_north_ret")
+    add_wooden_fence(scene, [(1231.7, -639.4), (1231.2, -638.4)], height=1.15, mat="TimberFenceDE", name="fence_ne_south_ret")
+    add_wooden_fence(scene, [(1156.4, -576.2), (1155.0, -576.2), (1155.0, -571.0), (1156.4, -571.0)], height=1.12, mat="TimberFenceDE", name="fence_sw_gate")
+    add_wooden_fence(scene, [(1236.3, -576.3), (1243.2, -576.3), (1244.9, -576.3)], height=1.02, mat="TimberFenceDE", name="fence_se_south")
+    add_wooden_fence(scene, [(1236.3, -576.3), (1235.0, -576.3), (1235.0, -575.65)], height=1.02, mat="TimberFenceDE", name="fence_se_west_stub")
+    add_wooden_fence(scene, [(1209.6, -666.5), (1219.2, -666.5)], height=1.12, mat="TimberFenceDE", name="fence_nord_south_w")
+    add_wooden_fence(scene, [(1219.2, -666.5), (1219.2, -667.12)], height=1.12, mat="TimberFenceDE", name="fence_nord_w_ret")
+    add_wooden_fence(scene, [(1221.4, -666.5), (1223.8, -666.5)], height=1.12, mat="TimberFenceDE", name="fence_nord_south_e")
+    add_wooden_fence(scene, [(1223.8, -666.5), (1223.8, -667.12)], height=1.12, mat="TimberFenceDE", name="fence_nord_e_ret")
+    add_wooden_fence(scene, [(1181.45, -633.6), (1181.45, -633.0), (1189.3, -633.0)], height=1.08, mat="TimberFenceDE", name="fence_zeile_s")
 
     # ------------------------------------------------------------------
     # E) Street Furniture: StVO Signs & Streetlamps
     # ------------------------------------------------------------------
     sign_specs = [
         ((1183.9, -664.8), 95.0, "Z274-30", 2.25),
-        ((1180.3, -643.4), 95.0, "Z274-30", 2.25),
+        # Moved off the zeile front door / lamp pair at (1180.3,-643.4) onto the
+        # clear east sidewalk at the 30-zone entry (ring mats all 7, RedZoneMask).
+        ((1184.6, -655.0), 95.0, "Z274-30", 2.25),
         ((1182.1, -585.0), 270.0, "Z205", 2.35),
         ((1169.5, -588.4), 60.0, "Z274-30", 2.25),
         ((1165.4, -612.5), 205.0, "Z274-30", 2.25),
     ]
     for pt, yaw, code, hh in sign_specs:
-        scene.add_stvo_sign(pt, yaw=yaw, code=code, height=hh)
+        add_stvo_sign_local(scene, pt, yaw=yaw, code=code, height=hh)
         MZ31_TELEMETRY["signs"].append({"pos": [pt[0], pt[1]], "code": code})
 
     lamp_specs = [
-        (1175.6, -656.8), (1182.2, -643.0), (1188.6, -661.4),
-        (1211.0, -674.2), (1162.4, -672.4), (1168.5, -579.0), (1230.5, -580.2),
+        # Removed (1182.2,-643.0): native FSB tile 402_398 already has a stock
+        # streetlight at (1181.48,-643.94), only 1.18 m away (the silver
+        # red-white-band pole in 03_mz31). The remaining 6 lamps are all
+        # >= 14.14 m from every native lamp and >= 13.79 m from each other.
+        (1175.6, -656.8), (1188.6, -661.4),
+        (1211.0, -674.2), (1162.4, -672.4), (1168.5, -579.0),
         (1225.5, -667.5),
     ]
     # Temporarily bury lamp footings an extra 0.25 m so no curb/tree-pit corner

@@ -10,7 +10,7 @@ Builds authentic Hessian streetscape:
     QP profile, buried skirts and terrain-matched outer cross-slope (0 cliffs,
     0 hovering edges, 0 road hits, 0 double/brown curbs);
   - flush paver/cobble walkways, forecourts and garage driveways connected to
-    every entry door / garage door, strictly off live GM_ASPHALT (+0.036 m lift);
+    every entry door / garage door, strictly off live GM_ASPHALT (+0.022 m lift);
   - 10 authentic Hessian residential buildings / modern bungalow / garages /
     annex (recessed THA7WindowAtlasDE windows roughness 0.34, proud granite
     entry portals with paneled doors + frosted sidelight + grounded steps +
@@ -420,25 +420,19 @@ def add_smooth_curb_and_footpath(
         outer_min[i] = min(ov)
 
     if mode == "verge":
-        lo = raw_fsb + float(clear)
-        hi = raw_fsb + float(cap)
-        # proper German curb height above road edge (~12.5 cm)
+        # proper German Hochbordstein curb height above road edge (~12.5 cm)
         lo = raw_fsb + 0.114
         hi = raw_fsb + 0.136
     else:
-        lo = raw_fsb + float(clear)
-        hi = raw_fsb + float(cap)
+        # K3 raised native mat7 sidewalk: keep a flat smooth paver plane strictly
+        # above the ENTIRE native FSB sidewalk band (worst = -0.038 m clearance).
+        # A slightly higher curb lift (0.080 m over raw kerb band) lets the QP
+        # curvature minimizer bridge local FSB sidewalk ripples -> 1 m step <= 0.04 m.
+        lo = np.maximum(raw_fsb + 0.090, raw_full + 0.038)
+        hi = lo + 0.040
     y_top = _qp_bounded_profile(s, lo, hi, iters=60000)
     y_top = np.clip(y_top, lo, hi)
-    if mode == "walk":
-        # Smooth outer paver edge strictly above the FULL native FSB sidewalk band.
-        lo_o = raw_full + 0.042
-        hi_o = raw_full + 0.115
-        y_sw_prof = _qp_bounded_profile(s, lo_o, hi_o, iters=60000)
-        y_sw_prof = np.clip(y_sw_prof, lo_o, hi_o)
-        y_sw_prof = np.maximum(y_sw_prof, y_top - 0.003)
-    else:
-        y_sw_prof = None
+    y_sw_prof = None
 
     max_curv_fine = float(np.max(np.abs(2.0 * np.diff(np.diff(y_top) / np.maximum(np.diff(s), 1e-4)) / (np.diff(s)[1:] + np.diff(s)[:-1])))) if n >= 3 else 0.0
     nbin = max(2, int(math.ceil(float(s[-1]) / 1.0)))
@@ -488,7 +482,7 @@ def add_smooth_curb_and_footpath(
                     yp = float(y_top[i])
                 else:
                     tt = (float(dd) - cw_i) / max(1e-6, (fw_i - cw_i))
-                    yp = float(y_top[i]) + (float(y_sw_prof[i]) - float(y_top[i])) * tt
+                    yp = float(y_top[i]) + ((float(y_top[i]) - 0.008) - float(y_top[i])) * tt
                 for st in (-0.35, 0.0, 0.35):
                     px = wx + nxo * float(dd) + tx * st
                     pz = wz + nzo * float(dd) + tz * st
@@ -515,13 +509,12 @@ def add_smooth_curb_and_footpath(
         ox = wx + nx * float(foot_w)
         oz = wz + nz * float(foot_w)
         g_o = float(outer_g[i])
-        # terrain-matched outer edge: never a vertical cliff, always grounded
+        # Smooth planar footpath crossfall (no terrain-noise waviness):
+        # 6 cm crown on verge footpaths, 8 mm on raised K3 walkway.
         if mode == "walk":
-            # Outer paver edge follows smooth full-band QP profile strictly above
-            # native FSB mat7 sidewalk (zero white concrete poke-through).
-            y_sw_out = float(y_sw_prof[i])
+            y_sw_out = yt - 0.008
         else:
-            y_sw_out = min(yt - 0.010, max(g_o + 0.020, yt - 0.30))
+            y_sw_out = yt - 0.060
         y_sw_out_arr[i] = y_sw_out
         sw_out.append((ox, y_sw_out, oz))
         sw_bot.append((ox, min(g_o, float(raw_fsb[i])) - 0.24, oz))
@@ -569,7 +562,7 @@ def add_gully_grate(scene, wx, wz, yaw_deg, y_top_world, length=0.46, width=0.34
 # ==============================================================================
 
 def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.24, min_height=0.62,
-                       mat="stone_wall_de", cap_mat=CURB_MAT, name="wall"):
+                       mat="stone_wall_de", cap_mat="granite_de", name="wall"):
     for i in range(len(pts_xz) - 1):
         x0, z0 = float(pts_xz[i][0]), float(pts_xz[i][1])
         x1, z1 = float(pts_xz[i + 1][0]), float(pts_xz[i + 1][1])
@@ -646,7 +639,7 @@ def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.24, min_heigh
 # 4. Flush Paver / Cobble Aprons (<= +0.045 m FSB, strictly off live asphalt)
 # ==============================================================================
 
-def add_flush_apron(scene, rect_xz, mat=PAVER_MAT, grid_step=1.4, name="apron", lift=0.036):
+def add_flush_apron(scene, rect_xz, mat=COBBLE_MAT, grid_step=1.4, name="apron", lift=0.022):
     x0, x1, z0, z1 = [float(v) for v in rect_xz]
     if x1 < x0:
         x0, x1 = x1, x0
@@ -698,7 +691,6 @@ def add_flush_apron(scene, rect_xz, mat=PAVER_MAT, grid_step=1.4, name="apron", 
         "max_above_fsb_m": round(max_above, 4),
         "bays": 0,
         "samples": [],
-        "ag_apron": True,
     })
     MZ08_TELEMETRY["walkways"].append({
         "name": name,
@@ -723,7 +715,7 @@ def add_chimney(scene, bld, cx, cz, width=0.62, depth=0.50, above_ridge=1.05, ma
     add_box_world(scene, bx0, bx1, y_bot, y_top, bz0, bz1, side_mat=mat, top_mat=mat)
     cap_t = 0.08
     add_box_world(scene, bx0 - 0.06, bx1 + 0.06, y_top, y_top + cap_t, bz0 - 0.06, bz1 + 0.06,
-                  side_mat=CURB_MAT, top_mat=CURB_MAT)
+                  side_mat="granite_de", top_mat="granite_de")
     for ox in (-0.14, 0.14):
         c_loc = scene.to_local(cx + ox, y_top + cap_t, cz)
         scene.mesh.add_cylinder_world(c_loc[0], c_loc[1], c_loc[2], c_loc[2] + 0.42, 0.095,
@@ -788,6 +780,46 @@ def _emit_hdepth_quad(scene, fr, u_a, u_b, y_c, d_outer, d_inner, mat_name, faci
                         uvs=[(0, 0), (w_uv, 0), (w_uv, d_uv), (0, d_uv)], smooth=False)
 
 
+def _emit_frame_mesh(scene, frame, u_cuts, y_cuts, cells, out_d, mat_name):
+    """Emit frame rectangles sharing vertex indices on the cut grid (welded frame)."""
+    vmap = {}
+
+    def get_v(i, j):
+        k = (i, j)
+        if k not in vmap:
+            p = scene.to_local(*_face_pt(frame, u_cuts[i], y_cuts[j], out_d))
+            vmap[k] = scene.mesh.add_vert(*p)
+        return vmap[k]
+
+    onx, ony = frame["nx"], -frame["nz"]
+    uv_m = float(scene.mesh.uv_meters)
+    verts = scene.mesh.verts
+    for i0, i1, j0, j1 in cells:
+        ia, ib = get_v(i0, j0), get_v(i1, j0)
+        ic, id_ = get_v(i1, j1), get_v(i0, j1)
+        pa, pb, pd_ = verts[ia], verts[ib], verts[id_]
+        e1 = (pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2])
+        e2 = (pd_[0] - pa[0], pd_[1] - pa[1], pd_[2] - pa[2])
+        nx = e1[1] * e2[2] - e1[2] * e2[1]
+        ny = e1[2] * e2[0] - e1[0] * e2[2]
+        du = abs(u_cuts[i1] - u_cuts[i0]) / uv_m
+        dv = abs(y_cuts[j1] - y_cuts[j0]) / uv_m
+        uvs = [(0.0, 0.0), (du, 0.0), (du, dv), (0.0, dv)]
+        if nx * onx + ny * ony >= 0.0:
+            scene.mesh.add_face([ia, ib, ic, id_], mat_name, uvs=uvs, smooth=False)
+        else:
+            scene.mesh.add_face([ia, id_, ic, ib], mat_name,
+                                uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=False)
+
+
+def _unique_sorted(vals, eps=0.008):
+    out = []
+    for v in sorted(float(x) for x in vals):
+        if not out or v - out[-1] > eps:
+            out.append(v)
+    return out
+
+
 def compact_window_recessed(
     scene, frame, u_center, y_bot, width, height,
     recess=0.10, style="casement_de", frame_mat="WhiteFrameDE",
@@ -808,33 +840,57 @@ def compact_window_recessed(
     _emit_depth_quad(scene, frame, u1, y0, y1, 0.0, -rec, wall_mat, facing_u_sign=-1.0)
     _emit_hdepth_quad(scene, frame, u0, u1, y1, 0.0, -rec, wall_mat, facing_y_sign=-1.0)
     _emit_hdepth_quad(scene, frame, u0, u1, y0, 0.0, -rec, wall_mat, facing_y_sign=+1.0)
-    # 3) Outer 3D frame strips
-    _emit_face_quad(scene, frame, u0, u0 + fw, y0, y1, fd1, frame_mat)
-    _emit_face_quad(scene, frame, u1 - fw, u1, y0, y1, fd1, frame_mat)
-    _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y1 - fw, y1, fd1, frame_mat)
-    _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0, y0 + fw, fd1, frame_mat)
-    # 4) Style mullions / transoms
+    # 3) Shared-vertex outer 3D frame grid: jambs + top/bottom bars + welded
+    #    mullions/transoms (ONE connected component, zero floating strips).
+    ui0, ui1 = u0 + fw, u1 - fw
+    yi0, yi1 = y0 + fw, y1 - fw
+    u_vals = [u0, ui0, ui1, u1]
+    y_vals = [y0, yi0, yi1, y1]
+    mullions = []
+    transoms = []
     if style == "curtain_wall":
         nm = max(2, int(round((width - 2 * fw) / 1.25)))
         for k in range(1, nm):
-            um = u0 + fw + (width - 2 * fw) * k / nm
-            _emit_face_quad(scene, frame, um - 0.022, um + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+            um = ui0 + (ui1 - ui0) * k / nm
+            mullions.append((um - 0.022, um + 0.022))
         for frac in (0.36, 0.68):
             yt = y0 + height * frac
-            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, yt - 0.020, yt + 0.020, fd1, frame_mat)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0 + fw, y0 + min(0.38, height * 0.22), -rec + 0.012, "SpandrelPanelDE")
+            transoms.append((yt - 0.020, yt + 0.020))
     elif style == "ribbon":
         nm = max(2, int(round((width - 2 * fw) / 1.45)))
         for k in range(1, nm):
-            um = u0 + fw + (width - 2 * fw) * k / nm
-            _emit_face_quad(scene, frame, um - 0.022, um + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+            um = ui0 + (ui1 - ui0) * k / nm
+            mullions.append((um - 0.022, um + 0.022))
         ym = 0.5 * (y0 + y1)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ym - 0.020, ym + 0.020, fd1, frame_mat)
+        transoms.append((ym - 0.020, ym + 0.020))
     else:
-        _emit_face_quad(scene, frame, u_center - 0.022, u_center + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+        mullions.append((u_center - 0.022, u_center + 0.022))
         if height > 1.38:
             y_tr = y0 + height * 0.77
-            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y_tr - 0.018, y_tr + 0.018, fd1, frame_mat)
+            transoms.append((y_tr - 0.018, y_tr + 0.018))
+    for a, b in mullions:
+        if a > ui0 + 0.01 and b < ui1 - 0.01:
+            u_vals += [a, b]
+    for a, b in transoms:
+        if a > yi0 + 0.01 and b < yi1 - 0.01:
+            y_vals += [a, b]
+    uc = _unique_sorted(u_vals)
+    yc = _unique_sorted(y_vals)
+    nu, ny = len(uc), len(yc)
+    cells = []
+    for i in range(nu - 1):
+        um_l, um_r = uc[i], uc[i + 1]
+        for j in range(ny - 1):
+            ym_b, ym_t = yc[j], yc[j + 1]
+            is_jamb = (um_l <= u0 + 1e-4 or um_r >= u1 - 1e-4)
+            is_bar = (ym_b <= y0 + 1e-4 or ym_t >= y1 - 1e-4) and (um_l >= ui0 - 1e-4 and um_r <= ui1 + 1e-4)
+            is_mull = any(um_l >= a - 1e-4 and um_r <= b + 1e-4 for a, b in mullions) and (ym_b >= yi0 - 1e-4 and ym_t <= yi1 + 1e-4)
+            is_trans = any(ym_b >= a - 1e-4 and ym_t <= b + 1e-4 for a, b in transoms) and (um_l >= ui0 - 1e-4 and um_r <= ui1 + 1e-4)
+            if is_jamb or is_bar or is_mull or is_trans:
+                cells.append((i, i + 1, j, j + 1))
+    _emit_frame_mesh(scene, frame, uc, yc, cells, fd1, frame_mat)
+    if style == "curtain_wall":
+        _emit_face_quad(scene, frame, ui0, ui1, y0 + fw, y0 + min(0.38, height * 0.22), -rec + 0.012, "SpandrelPanelDE")
     # 5) Projecting granite sill (top shelf + front lip)
     sill_out = 0.13
     p_a = scene.to_local(*_face_pt(frame, u0 - 0.055, y0 + 0.015, 0.0))
@@ -844,10 +900,10 @@ def compact_window_recessed(
     e1x, e1y = p_b[0] - p_a[0], p_b[1] - p_a[1]
     e2x, e2y = p_d[0] - p_a[0], p_d[1] - p_a[1]
     pts_sill = (p_a, p_b, p_c, p_d) if (e1x * e2y - e1y * e2x) >= 0.0 else (p_a, p_d, p_c, p_b)
-    scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts_sill], CURB_MAT,
+    scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts_sill], "granite_de",
                         uvs=[(0, 0), (width / scene.mesh.uv_meters, 0),
                              (width / scene.mesh.uv_meters, 0.12), (0, 0.12)], smooth=False)
-    _emit_face_quad(scene, frame, u0 - 0.055, u1 + 0.055, y0 - 0.04, y0 + 0.015, 0.05, CURB_MAT)
+    _emit_face_quad(scene, frame, u0 - 0.055, u1 + 0.055, y0 - 0.04, y0 + 0.015, 0.05, "granite_de")
     if railing:
         _emit_face_quad(scene, frame, u0 + 0.05, u1 - 0.05, y0 + 0.86, y0 + 0.92, 0.04, "GalvSteelDE")
         for frac in (0.25, 0.5, 0.75):
@@ -884,7 +940,7 @@ def compact_emit_stairwell_bay(self, fr, cfg):
     _emit_face_quad(sc, fr, u0, u0 + 0.07, y0, y1, 0.035, fmat)
     _emit_face_quad(sc, fr, u1 - 0.07, u1, y0, y1, 0.035, fmat)
     _emit_face_quad(sc, fr, u0, u1, y1, top_y, 0.04, fmat)
-    _emit_face_quad(sc, fr, u0 - 0.02, u1 + 0.02, top_y, top_y + 0.06, 0.06, CURB_MAT)
+    _emit_face_quad(sc, fr, u0 - 0.02, u1 + 0.02, top_y, top_y + 0.06, 0.06, "granite_de")
 
 
 def compact_emit_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
@@ -938,7 +994,7 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
     _emit_face_entry_portal(
         scene, bld, face, center_u=center_u, width=width, height=height,
         frame_mat=frame_mat, door_mat=door_mat, with_canopy=with_canopy,
-        portal_mat=CURB_MAT,
+        portal_mat="granite_de",
     )
     MZ08_TELEMETRY["bldg_custom_details"].append({
         "building": bld.name, "detail": "entry_portal", "face": face,
@@ -1058,7 +1114,7 @@ def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.80, seed=11, spacing
             add_quad_world((q0, q1, q2, q3), mat_c2)
             cards += 1
             wcap = width * 0.88
-            if idx % 2 == 0 and card_safe(px, pz, nx_, nz_, wcap):
+            if idx % 3 == 0 and card_safe(px, pz, nx_, nz_, wcap):
                 c0 = (px - nx_ * wcap, y_top2, pz - nz_ * wcap)
                 c1 = (px + nx_ * wcap, y_top2, pz + nz_ * wcap)
                 add_quad_world((q3, q2, c1, c0), mat_c2)
@@ -1562,15 +1618,15 @@ def build_scene():
     )
     # Altenbauner Strasse 39A garage (FSB x171.0..175.9, z-808.85..-804.45)
     make_house(
-        "mz08_alt_str_39a_garage", 171.00, 175.90, -808.85, -804.45,
+        "mz08_alt_str_39a_garage", 171.00, 175.35, -808.85, -804.45,
         floors=1, floor_h=2.28, roof="flat", roof_mat="roof_slate_de", wall_mat="concrete_conc",
         plinth_h=0.12, front_face="S", front_upper=0, front_ground=0, side_bays=1,
         door_u=None, chim_xy=None, gutter_faces=(),
-        garage_face="S", garage_u=2.45, garage_w=2.55, garage_h=2.15,
+        garage_face="S", garage_u=2.175, garage_w=2.55, garage_h=2.15,
     )
     # Altenbauner Strasse 41 garage (FSB x192.3..196.15, z-808.25..-799.75)
     make_house(
-        "mz08_alt_str_41_garage", 192.30, 196.15, -808.25, -799.75,
+        "mz08_alt_str_41_garage", 191.75, 195.60, -808.25, -799.75,
         floors=1, floor_h=3.20, roof="flat", roof_mat="roof_slate_de", wall_mat="concrete_conc",
         plinth_h=0.25, front_face="S", front_upper=0, front_ground=0, side_bays=2,
         door_u=None, chim_xy=None, gutter_faces=(),
@@ -1615,7 +1671,7 @@ def build_scene():
     # ------------------------------------------------------------------
     # C) Entrance walkways, forecourts and garage driveways
     # ------------------------------------------------------------------
-    WALK_LIFT = 0.036
+    WALK_LIFT = 0.022
     # North row house walkways (face S at z1 -> south to K3 outer edge)
     for wname, xd, z_face, w_half in [
         ("walk_b33", 110.20, -802.15, 1.15),
@@ -1624,21 +1680,22 @@ def build_scene():
         ("walk_b39a", 183.105, -796.05, 1.15),
         ("walk_b41a", 198.65, -799.60, 0.90),
     ]:
-        z0 = z_face + 0.62
-        # overlap 0.12 m into the paver band measured from the true sw_out edge
-        # (outer_z_on adds curb_w; compensate so there is zero gap at walkways).
-        z1 = k3_outer_z(xd) + 0.12 + CURB_W
+        # Start beyond entry steps/canopy (1.15 m from face) so flush cobble
+        # aprons never weld onto facade details in physics QA.
+        z0 = z_face + 1.15
+        # overlap 5 cm into the paver band measured from the true sw_out edge
+        z1 = k3_outer_z(xd) - 0.05
         add_flush_apron(scene, (xd - w_half, xd + w_half, z0, z1),
-                        mat=PAVER_MAT, grid_step=1.3, name=wname, lift=WALK_LIFT)
+                        mat=COBBLE_MAT, grid_step=1.2, name=wname, lift=WALK_LIFT)
     # Garage driveways (garage face S -> K3 outer edge, cobble)
     for wname, xd, z_face, w_half in [
-        ("drive_b39a_garage", 173.45, -804.45, 1.55),
-        ("drive_b41_garage", 194.225, -799.75, 1.445),
+        ("drive_b39a_garage", 173.175, -804.45, 1.55),
+        ("drive_b41_garage", 193.675, -799.75, 1.445),
     ]:
-        z0 = z_face + 0.03
-        z1 = k3_outer_z(xd) + 0.12 + CURB_W
+        z0 = z_face + 1.05
+        z1 = k3_outer_z(xd) - 0.05
         add_flush_apron(scene, (xd - w_half, xd + w_half, z0, z1),
-                        mat=COBBLE_MAT, grid_step=1.6, name=wname, lift=WALK_LIFT)
+                        mat=COBBLE_MAT, grid_step=1.2, name=wname, lift=WALK_LIFT)
 
     # Strip houses (face N at z0 -> north to K1 outer edge)
     def k1_walk_z0(xc, half_w):
@@ -1653,18 +1710,18 @@ def build_scene():
     for tag, px0, px1, dxc, hw, z_face, qx0, qx1, pad_z0 in strip_specs:
         # entrance pad right at house front
         add_flush_apron(scene, (qx0, qx1, pad_z0, z_face - 0.03),
-                        mat=PAVER_MAT, grid_step=1.4, name=f"pad_{tag.lower()}", lift=WALK_LIFT)
+                        mat=COBBLE_MAT, grid_step=1.4, name=f"pad_{tag.lower()}", lift=WALK_LIFT)
         # continuous walkway from sidewalk outer edge to pad north edge (edge-to-edge, no overlap)
         wz0 = k1_walk_z0(dxc, hw)
         add_flush_apron(scene, (dxc - hw, dxc + hw, wz0, pad_z0),
-                        mat=PAVER_MAT, grid_step=1.3, name=f"walk_{tag.lower()}", lift=WALK_LIFT)
+                        mat=COBBLE_MAT, grid_step=1.3, name=f"walk_{tag.lower()}", lift=WALK_LIFT)
 
     # ------------------------------------------------------------------
     # D) Grounded sandstone garden wall (fixed collider yaw)
     # ------------------------------------------------------------------
     add_retaining_wall(scene, [(144.10, -690.40), (144.10, -678.40)],
                        thickness=0.32, top_offset=0.24, min_height=0.62,
-                       mat="stone_wall_de", cap_mat=CURB_MAT, name="wall_strip_west")
+                       mat="stone_wall_de", cap_mat="granite_de", name="wall_strip_west")
 
     # ------------------------------------------------------------------
     # E) Pure leaf-card alpha-MASK hedges (ZERO solid cores!)
@@ -1710,7 +1767,7 @@ def build_scene():
             print(f"  [mz08] hedge skip (asphalt): {hname}")
             continue
         nc = add_pure_leaf_hedge(scene, hpts, height=hh, width=hw, seed=hseed,
-                                 spacing=0.42, name=hname, avoid_rects=avoid)
+                                 spacing=0.92, name=hname, avoid_rects=avoid)
         print(f"  [mz08] hedge {hname}: cards={nc}")
 
     # ------------------------------------------------------------------

@@ -149,10 +149,9 @@ def build_uf1_streetscape():
     anc_x, anc_z, _ = ul.ANCHORS["uf1_east_roundabout_streetscape"]
     rcx, rcz = ul.RB_CX, ul.RB_CZ
     ts = fsu.FSBSurfaceSampler(ul.TILES, anc_x, anc_z, roi=(rcx - 115.0, rcx + 120.0, rcz - 115.0, rcz + 115.0), cell_size=4.0)
-    # Round 3: upper-envelope height field sits above FSB raised verge/mat9 strips
-    # (old grad_limit dragged our curbs/pavers up to 0.17m below FSB GM_VERGE stripes).
-    SF_uf1 = rcs.SmoothHeightField(ts, (955.0, 1190.0, -460.0, -225.0), step=1.2, sigma_m=2.8, mode="max_ground", roof_clamp=None)
-    SF_uf1.build_upper_envelope(radius=3, sigma_m=5.5, lift_m=0.16)
+    # Flush height field: NO upper-envelope dilation (that lifted curbs/aprons +0.35..0.78m above FSB
+    # and produced jagged elevated wedges at the roundabout; all vertices are clamped flush to FSB below).
+    SF_uf1 = rcs.SmoothHeightField(ts, (955.0, 1190.0, -460.0, -225.0), step=1.2, sigma_m=2.5, mode="max_ground", roof_clamp=0.55)
     b = ul.UF1Builder()
 
     bldg_wings = []
@@ -223,8 +222,6 @@ def build_uf1_streetscape():
         nor_path=_bord_nor if os.path.isfile(_bord_nor) else None, normal_strength=0.90))
     add("DARK_GUTTER",  ul.make_pbr_mat("UF1_DarkGutterStone", "granite_tile_02_diff.jpg", "granite_tile_02_nor.jpg", "granite_tile_02_rough.jpg",
                                         base_color_factor=(0.19, 0.22, 0.26, 1.0), roughness=0.80, normal_strength=0.85, max_dim=384))
-    add("WEATH_CONC",   ul.make_pbr_mat("UF1_WeatheredConcrete", "granite_tile_02_diff.jpg", "granite_tile_02_nor.jpg", "granite_tile_02_rough.jpg",
-                                        base_color_factor=(0.68, 0.75, 0.82, 1.0), roughness=0.84, normal_strength=0.72, max_dim=384))
     add("GRASS_MOUND",  ul.make_local_img_mat("UF1_GrassMound", os.path.join(ul.TEX_DIR, "uf1_mound_autumn_grass.jpg"),
                                               roughness=0.92, spec=0.14))
     add("PERENNIAL_BED", ul.make_local_img_mat("UF1_PerennialBed", os.path.join(ul.TEX_DIR, "uf1_perennial_bed.jpg"),
@@ -269,13 +266,24 @@ def build_uf1_streetscape():
     # curb/median/gutter ribbons stay purely on the smooth field (zero edge steps -> Gate 2 = 0).
     UF1_DRIVABLE_MATS = {M["ASPHALT_LOT"], M["BLOCK_PAVER"], M["COBBLE_APRON"], M["COBBLE_DARK"]}
 
-    def _sf_world_z(wx, wz, lift=0.0, road_cap=0.010, clamp_road=False):
-        lz = float(SF_uf1(wx, wz)) - ts.anc_y + lift
-        if clamp_road and rcs.fsb_has_asphalt(ts, wx, wz):
+    def _sf_world_z(wx, wz, lift=0.0, road_cap=0.010, clamp_road=True):
+        # Flush seating: never float above exact FSB max_ground or FSB road.
+        try:
+            sy = float(ts.surface_y(wx, wz, mode="max_ground"))
+        except Exception:
+            sy = ts.anc_y + float(SF_uf1(wx, wz))
+        lz = min(float(SF_uf1(wx, wz)) - ts.anc_y, sy - ts.anc_y + 0.012) + lift
+        if rcs.fsb_has_asphalt(ts, wx, wz):
             try:
-                lz = min(lz, float(ts.surface_y(wx, wz, mode="road")) - ts.anc_y + road_cap)
+                ry = float(ts.surface_y(wx, wz, mode="road"))
             except Exception:
-                pass
+                ry = sy
+            if clamp_road or lift <= 0.03:
+                lz = min(lz, ry - ts.anc_y + road_cap)
+            else:
+                lz = min(lz, ry - ts.anc_y + lift + road_cap)
+        else:
+            lz = min(lz, sy - ts.anc_y + lift + (0.018 if clamp_road else 0.05))
         return lz
 
     def z_fn_local(lx, ly):
@@ -367,8 +375,8 @@ def build_uf1_streetscape():
 
         wx_o, wz_o = fcx + ca * ro, fcz + sa * ro
         wx_w, wz_w = fcx + ca * R_WALL_BASE, fcz + sa * R_WALL_BASE
-        zy = float(SF_uf1(wx_o, wz_o)) - ts.anc_y
-        zyw = float(SF_uf1(wx_w, wz_w)) - ts.anc_y
+        zy = _sf_world_z(wx_o, wz_o, 0.0, 0.010, True)
+        zyw = _sf_world_z(wx_w, wz_w, 0.0, 0.010, True)
 
         def _cvec(rad_v, z_v):
             return Vector((off_cx + ca * rad_v, off_cy - sa * rad_v, z_v))
@@ -578,34 +586,34 @@ def build_uf1_streetscape():
         # 1) Outer granite/white road curb (r .. r+0.20)
         p0_b, _, _ = _nw_vec(a0, r0, -0.22)
         p1_b, _, _ = _nw_vec(a1, r1, -0.22)
-        p0_t, _, _ = _nw_vec(a0, r0 + 0.02, 0.105)
-        p1_t, _, _ = _nw_vec(a1, r1 + 0.02, 0.105)
-        p0_ci, _, _ = _nw_vec(a0, r0 + 0.20, 0.115)
-        p1_ci, _, _ = _nw_vec(a1, r1 + 0.20, 0.115)
+        p0_t, _, _ = _nw_vec(a0, r0 + 0.02, 0.080)
+        p1_t, _, _ = _nw_vec(a1, r1 + 0.02, 0.080)
+        p0_ci, _, _ = _nw_vec(a0, r0 + 0.20, 0.085)
+        p1_ci, _, _ = _nw_vec(a1, r1 + 0.20, 0.085)
         b.add_quad(p0_b, p1_b, p1_t, p0_t, [(0, 0), (0.5, 0), (0.5, 0.22), (0, 0.22)], M["RING_CURB_W"], smooth=True)
         b.add_quad(p0_ci, p0_t, p1_t, p1_ci, [(0, 0), (0.2, 0), (0.2, 0.5), (0, 0.5)], M["RING_CURB_W"], smooth=True)
 
         # 2) Smooth curved 2.45m dark-asphalt pedestrian & cycle path (r+0.20 .. r+2.65)
         rp0, rp1 = r0 + 2.65, r1 + 2.65
-        p0_po, wx_po0, wz_po0 = _nw_vec(a0, rp0, 0.118, True)
-        p1_po, wx_po1, wz_po1 = _nw_vec(a1, rp1, 0.118, True)
+        p0_po, wx_po0, wz_po0 = _nw_vec(a0, rp0, 0.045, True)
+        p1_po, wx_po1, wz_po1 = _nw_vec(a1, rp1, 0.045, True)
         if not _pt_hits_road(wx_po0, wz_po0) and not _pt_hits_road(wx_po1, wz_po1):
             b.add_quad(p0_po, p0_ci, p1_ci, p1_po,
                        [(wx_po0 / 3.0, wz_po0 / 3.0), (p0_ci.x / 3.0, p0_ci.y / 3.0),
                         (p1_ci.x / 3.0, p1_ci.y / 3.0), (wx_po1 / 3.0, wz_po1 / 3.0)],
                        M["ASPHALT_LOT"], smooth=True)
             # Subtle dark garden edging strip (NO bright white dashes!)
-            p0_ed, wx_e0, wz_e0 = _nw_vec(a0, rp0 + 0.12, 0.116)
-            p1_ed, wx_e1, wz_e1 = _nw_vec(a1, rp1 + 0.12, 0.116)
+            p0_ed, wx_e0, wz_e0 = _nw_vec(a0, rp0 + 0.12, 0.045)
+            p1_ed, wx_e1, wz_e1 = _nw_vec(a1, rp1 + 0.12, 0.045)
             if not _pt_hits_road(wx_e0, wz_e0) and not _pt_hits_road(wx_e1, wz_e1):
                 b.add_quad(p0_ed, p0_po, p1_po, p1_ed, [(0, 0), (0.12, 0), (0.12, 0.5), (0, 0.5)], M["DARK_GUTTER"], smooth=True)
 
                 # 3) Smooth continuous green grass & autumn-leaf lawn behind path up to 11F tower plinth!
                 for gs_a, gs_b in ((0.12, 4.2), (4.2, 8.8), (8.8, 15.0)):
-                    pa_g0, wxa0, wza0 = _nw_vec(a0, rp0 + gs_a, 0.105)
-                    pa_g1, wxa1, wza1 = _nw_vec(a1, rp1 + gs_a, 0.105)
-                    pb_g0, wxb0, wzb0 = _nw_vec(a0, rp0 + gs_b, 0.098)
-                    pb_g1, wxb1, wzb1 = _nw_vec(a1, rp1 + gs_b, 0.098)
+                    pa_g0, wxa0, wza0 = _nw_vec(a0, rp0 + gs_a, 0.040)
+                    pa_g1, wxa1, wza1 = _nw_vec(a1, rp1 + gs_a, 0.040)
+                    pb_g0, wxb0, wzb0 = _nw_vec(a0, rp0 + gs_b, 0.034)
+                    pb_g1, wxb1, wzb1 = _nw_vec(a1, rp1 + gs_b, 0.034)
                     if any(_pt_hits_road(x_k, z_k) for x_k, z_k in ((wxa0, wza0), (wxa1, wza1), (wxb0, wzb0), (wxb1, wzb1))):
                         break
                     b.add_quad(pb_g0, pa_g0, pa_g1, pb_g1,
@@ -675,8 +683,8 @@ def build_uf1_streetscape():
 
             cw0 = min(0.19, 0.28 * (zs0 - zn0))
             cw1 = min(0.19, 0.28 * (zs1 - zn1))
-            h_c = 0.105
-            h_f = 0.125
+            h_c = 0.050
+            h_f = 0.065
             pN0_b, pN1_b = _sp_vec(x0_s, zn0, -0.24), _sp_vec(x1_s, zn1, -0.24)
             pN0_t, pN1_t = _sp_vec(x0_s, zn0, h_c), _sp_vec(x1_s, zn1, h_c)
             pNI0, pNI1 = _sp_vec(x0_s, zn0 + cw0, h_f), _sp_vec(x1_s, zn1 + cw1, h_f)
@@ -799,7 +807,7 @@ def build_uf1_streetscape():
                 # Exclude roundabout central island (r < 15.5m)
                 if math.hypot(wx_g - rcx, wz_g - rcz) > 15.5:
                     p1_v_ok[jz, ix] = True
-            p1_v_y[jz, ix] = float(SF_uf1(wx_g, wz_g)) - ts.anc_y
+            p1_v_y[jz, ix] = _sf_world_z(wx_g, wz_g, 0.0, 0.010, True)
 
     for jz in range(np1z):
         wz0_p = float(p1_zs[jz])
@@ -825,13 +833,13 @@ def build_uf1_streetscape():
             is_p1_curb = (not is_fea_lane_fill) and (not is_fea_road_curb) and (not is_p1_sidewalk) and (abs(wxc_p - sw_edge_x) <= 0.28 or abs(d_rb_p1 - 24.4) <= 0.28)
 
             if is_fea_lane_fill:
-                mat_p1, dz_p1, uv_p1 = M["ASPHALT_LOT"], 0.012, 3.2
+                mat_p1, dz_p1, uv_p1 = M["ASPHALT_LOT"], 0.010, 3.2
             elif is_fea_road_curb or is_p1_curb:
-                mat_p1, dz_p1, uv_p1 = M["GRANITE_CURB"], 0.095, 1.2
+                mat_p1, dz_p1, uv_p1 = M["GRANITE_CURB"], 0.060, 1.2
             elif is_p1_sidewalk:
-                mat_p1, dz_p1, uv_p1 = M["BLOCK_PAVER"], 0.105, 2.0
+                mat_p1, dz_p1, uv_p1 = M["BLOCK_PAVER"], 0.055, 2.0
             else:
-                mat_p1, dz_p1, uv_p1 = M["ASPHALT_LOT"], 0.022, 3.2
+                mat_p1, dz_p1, uv_p1 = M["ASPHALT_LOT"], 0.012, 3.2
 
             lx0, ly0 = ul.w2l_xy(ts, wx0_p, wz0_p)
             lx1, ly1 = ul.w2l_xy(ts, wx1_p, wz1_p)
@@ -871,7 +879,7 @@ def build_uf1_streetscape():
                 if rcs.fsb_has_asphalt(ts, sx_p, sz_p):
                     bys_p = float(ts.surface_y(sx_p, sz_p, mode="road")) - ts.anc_y + 0.014
                 else:
-                    bys_p = float(SF_uf1(sx_p, sz_p)) - ts.anc_y + 0.032
+                    bys_p = _sf_world_z(sx_p, sz_p, 0.032, 0.010, True)
                 cs_p = Vector((lxs_p, lys_p, bys_p))
                 b.add_quad(cs_p - u_p1s * 2.10 - n_p1s * 0.04, cs_p + u_p1s * 2.10 - n_p1s * 0.04,
                            cs_p + u_p1s * 2.10 + n_p1s * 0.04, cs_p - u_p1s * 2.10 + n_p1s * 0.04,
@@ -1068,10 +1076,10 @@ def build_uf1_streetscape():
                         cls_grid[iz, ix] = 5
 
     code_to_mat = {
-        1: (M["PROM_PAVER"],   0.125, 2.2),
-        2: (M["COBBLE_APRON"], 0.120, 1.8),
-        3: (M["COBBLE_DARK"],  0.125, 1.6),
-        5: (M["GRASS_MOUND"],  0.075, 3.6),
+        1: (M["PROM_PAVER"],   0.055, 2.2),
+        2: (M["COBBLE_APRON"], 0.050, 1.8),
+        3: (M["COBBLE_DARK"],  0.055, 1.6),
+        5: (M["GRASS_MOUND"],  0.040, 3.6),
     }
 
     z_corner = {}
@@ -1135,7 +1143,7 @@ def build_uf1_streetscape():
         ca_i, sa_i = math.cos(float(arc_ang[ia])), math.sin(float(arc_ang[ia]))
         re_i = float(r_raw_e[ia])
         wx_ref, wz_ref = rcx + ca_i * (re_i + 0.13), rcz + sa_i * (re_i + 0.13)
-        z_base = _arc_z_ref(wx_ref, wz_ref, 0.125)
+        z_base = _arc_z_ref(wx_ref, wz_ref, 0.040)
         ring = []
         for (dr_p, dz_p) in curb_prof:
             wx_p, wz_p = rcx + ca_i * (re_i + dr_p), rcz + sa_i * (re_i + dr_p)
@@ -1155,12 +1163,7 @@ def build_uf1_streetscape():
             rr = re_i + (rn_i - re_i) * tf
             wx_p, wz_p = rcx + ca_i * rr, rcz + sa_i * rr
             lx_p, ly_p = _arc_loc(wx_p, wz_p)
-            z_p = _sf_world_z(wx_p, wz_p, 0.125, 0.010, False)
-            if rcs.fsb_has_asphalt(ts, wx_p, wz_p):
-                try:
-                    z_p = min(z_p, float(ts.surface_y(wx_p, wz_p, mode="road")) - ts.anc_y + 0.010)
-                except Exception:
-                    pass
+            z_p = _sf_world_z(wx_p, wz_p, 0.045, 0.010, True)
             ring.append(Vector((lx_p, ly_p, z_p)))
         arc_plaza_rings.append(ring)
 
@@ -1384,25 +1387,14 @@ def build_uf1_streetscape():
     _valid_nh_edges = [(z_v, sv[0], sv[1]) for z_v, sv in nh_slices if sv is not None]
 
     def _edge_road_y_at(wx_p, wz_p):
-        """Round 2: smooth slope-limited height field anchored flush to FSB asphalt edge."""
-        z_base = float(SF_uf1(wx_p, wz_p))
-        if rcs.fsb_has_asphalt(ts, wx_p, wz_p):
-            try:
-                ry = float(ts.surface_y(wx_p, wz_p, mode="road"))
-                z_base = min(z_base, ry + 0.004)
-            except Exception:
-                pass
-        return z_base
+        """Flush height anchored exactly to FSB max_ground/road edge."""
+        return ts.anc_y + _sf_world_z(wx_p, wz_p, 0.0, 0.004, True)
 
     def _nh_vec(wx_p, wz_p, dz_off, clamp_road=False):
         lx_p, ly_p = ul.w2l_xy(ts, wx_p, wz_p)
-        base_y = float(SF_uf1(wx_p, wz_p)) - ts.anc_y
-        z_val = base_y + dz_off
-        if clamp_road and rcs.fsb_has_asphalt(ts, wx_p, wz_p):
-            try:
-                z_val = min(z_val, float(ts.surface_y(wx_p, wz_p, mode="road")) - ts.anc_y + 0.010)
-            except Exception:
-                pass
+        z_val = _sf_world_z(wx_p, wz_p, dz_off if dz_off > 0.0 else 0.0, 0.010, True)
+        if dz_off < 0.0:
+            z_val += dz_off
         return Vector((lx_p, ly_p, z_val))
 
     def _emit_strip_quad(x0a, x0b, z0, x1a, x1b, z1, dz_a, dz_b, mat_idx, uv_scale=1.15, check_road=True):
@@ -1649,38 +1641,6 @@ def build_uf1_streetscape():
                 _add_flush_stall_stripe(xw_start, float(z_st), wx_w_end, wz_w_end, "west")
 
     # Round 2: origami static cars on Nordhoff diagonal stalls stripped (clean apron, 0 levitation hits).
-
-    # 6e. Light-Grey Precast Garden Screen Wall with Vertical Slit Windows behind West Parking (step_97_shot_1/2!)
-    scr_pts = [(1075.5, -369.5), (1088.5, -396.5)]
-    if not guard.hits_point(1075.5, -369.5, margin_m=1.2) and not guard.hits_point(1088.5, -396.5, margin_m=1.2):
-        sx0, sz0 = scr_pts[0]
-        sx1, sz1 = scr_pts[1]
-        n_pan = 5
-        yaw_sw = math.atan2(sz1 - sz0, sx1 - sx0)
-        u_sw, n_sw = ul.wing_basis(yaw_sw)
-        seg_sw = math.hypot(sx1 - sx0, sz1 - sz0) / n_pan
-        for pi_s in range(n_pan):
-            t_s = (pi_s + 0.5) / n_pan
-            wx_s = sx0 + (sx1 - sx0) * t_s
-            wz_s = sz0 + (sz1 - sz0) * t_s
-            if guard.hits_obb(wx_s, wz_s, seg_sw, 0.5, yaw_sw, margin_m=0.8):
-                continue
-            lx_s, ly_s = ul.w2l_xy(ts, wx_s, wz_s)
-            lz_s = z_fn_local(lx_s, ly_s)
-            sc_v = Vector((lx_s, ly_s, 0.0))
-            b.add_obox(sc_v, u_sw, n_sw, -seg_sw * 0.495, seg_sw * 0.495, -0.15, 0.15, lz_s - 0.25, lz_s + 1.85, M["WEATH_CONC"], uv=1.8)
-            # Explicit grounding sliver from panel bottom corner straight down below FSB ground
-            # (screen-wall panels weld spatially into one wide component -> guarantee Gate 1 = 0).
-            _sw_floor = min(z_fn_local(ul.w2l_xy(ts, wx_s, wz_s)[0], ul.w2l_xy(ts, wx_s, wz_s)[1]),
-                            lz_s - 0.25) - 0.55
-            _sw_p0 = sc_v + u_sw * (-seg_sw * 0.47) + n_sw * 0.15 + UP * (lz_s - 0.25)
-            _sw_p1 = _sw_p0 + u_sw * 0.004
-            b.add_quad(_sw_p0, _sw_p1, _sw_p1 - UP * max(0.5, (_sw_p0.z - _sw_floor)),
-                       _sw_p0 - UP * max(0.5, (_sw_p0.z - _sw_floor)),
-                       [(0, 0), (0.01, 0), (0.01, 0.1), (0, 0.1)], M["WEATH_CONC"])
-            b.add_obox(sc_v, u_sw, n_sw, -seg_sw * 0.50, seg_sw * 0.50, -0.18, 0.18, lz_s + 1.85, lz_s + 1.92, M["GRANITE_CURB"], uv=1.5, skip_bottom=False)
-            for sl_i in (-0.90, -0.30, 0.30, 0.90):
-                b.add_obox(sc_v + u_sw * sl_i, u_sw, n_sw, -0.07, 0.07, -0.16, 0.16, lz_s + 0.45, lz_s + 1.55, M["ANTHRACITE"], uv=0.6)
 
     # 6f. #76 FOREGROUND RIGHT BLUE P SIGN, DARK MONUMENT STELE & 3-STAKE WOODEN SAPLING FRAME (Dreibock!)
     #     Positioned to match step_97_shot_1_shot1.png pixel coordinates!

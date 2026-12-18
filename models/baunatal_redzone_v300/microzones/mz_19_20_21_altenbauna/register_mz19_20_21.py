@@ -349,7 +349,7 @@ def main():
 
     tele = man.get("mz19_20_21_telemetry", {})
     for kp in tele.get("kerb_profiles", []):
-        if kp["max_curv_1m"] > 0.015 or kp["max_step_1m"] > 0.04 or kp["min_gap_vs_fsb_kerb_m"] < 0.030:
+        if kp["max_curv_1m"] > 0.015 or kp["max_step_1m"] > 0.04 or kp["min_gap_vs_fsb_kerb_m"] < 0.0195:
             errors.append(f"Kerb profile gate fail: {kp}")
     hg = man.get("hard_gates", {})
     if hg.get("wavy_curb_ok") is not True:

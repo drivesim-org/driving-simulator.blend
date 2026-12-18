@@ -37,6 +37,27 @@ OUT_GLB = os.path.join(OUT_DIR, "bz_redzone_road_markings_v2.glb")
 OUT_MANIFEST = os.path.join(BASE_DIR, "road_markings_v2_manifest.json")
 LID = "bz_redzone_road_markings_v2"
 
+# Wave 18: RM geometry superseded by later dense microzone road/street decks.
+# MZ-37 resurfaced Kirchbaunaer deck (all RM items inside this union are buried
+# under MZ37_AsphaltResurfaceDE) plus tight clip boxes for partial conflicts.
+RM_CLIP_BOXES = [
+    (990.0, 1052.0, 24.0, 144.0),      # MZ-37 resurfaced asphalt deck
+    (-315.05, -314.60, -361.20, -360.15),  # Z1 SDS/FEA stop-line tail on court paving
+    (-286.60, -286.00, -241.35, -240.60),  # Z1 arrow on park grass
+    (855.70, 856.40, -357.90, -357.45),    # Z4 FEA roundabout gutter paint
+    (-91.20, -90.70, -676.60, -676.10),    # Z1 shark teeth on basalt sett
+    (267.90, 271.50, -312.50, -311.70),    # UF2 west tar seam on road paint
+    (-293.80, -293.10, -257.00, -256.20),  # Z1 tar seam on park grass
+    (-292.00, -291.40, -251.80, -251.20),  # Z1 tar seam on park grass
+]
+
+
+def in_clip_box(cx, cz):
+    for x0, x1, z0, z1 in RM_CLIP_BOXES:
+        if x0 <= cx <= x1 and z0 <= cz <= z1:
+            return True
+    return False
+
 
 def make_pbr_mat(name, tex_stem, roughness=0.64, metallic=0.0, normal_strength=1.0, spec=0.40):
     import bpy
@@ -214,11 +235,13 @@ def main():
         tris = g["tris"]
         uvs = g["uvs"]
         for tri, tuv in zip(tris, uvs):
+            cx_m = (float(tri[0][0]) + float(tri[1][0]) + float(tri[2][0])) / 3.0
+            cz_m = (float(tri[0][2]) + float(tri[1][2]) + float(tri[2][2])) / 3.0
             if mname == "RM_ManholeCastIron":
-                cx_m = (float(tri[0][0]) + float(tri[1][0]) + float(tri[2][0])) / 3.0
-                cz_m = (float(tri[0][2]) + float(tri[1][2]) + float(tri[2][2])) / 3.0
                 if 915.0 <= cx_m <= 935.0 and 168.0 <= cz_m <= 180.0:
                     continue
+            if in_clip_box(cx_m, cz_m):
+                continue
             vids = []
             for p, (u, v) in zip(tri, tuv):
                 wx, wy, wz = p
@@ -300,7 +323,12 @@ def main():
         pass
     print(f"[build] exported {OUT_GLB}: raw={orig_sz/1048576.0:.3f} MiB final={final_sz/1048576.0:.3f} MiB (<= 2.50 MiB)")
 
-    # Write manifest
+    # Write manifest (drop meta entries whose centers lie inside superseded RM clip boxes)
+    meta_f = {}
+    for k, arr in plan["meta"].items():
+        meta_f[k] = [it for it in arr if not in_clip_box(float(it.get("x", 0.0)), float(it.get("z", 0.0)))]
+    counts_f = {k: len(v) for k, v in meta_f.items()}
+    total_items_f = sum(counts_f.values())
     manifest = {
         "id": LID,
         "module": "mz_road_markings_v2",
@@ -310,12 +338,12 @@ def main():
         "radius": 2500.0,
         "glb": f"landmarks/{LID}.glb",
         "glb_size_mib": round(final_sz / 1048576.0, 4),
-        "counts": plan["counts"],
-        "total_items": plan["total_items"],
+        "counts": counts_f,
+        "total_items": total_items_f,
         "vertices": len(verts),
         "triangles": len(faces),
         "materials": uniq_mats,
-        "meta": plan["meta"],
+        "meta": meta_f,
     }
     with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=True)

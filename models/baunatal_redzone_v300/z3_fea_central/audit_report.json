@@ -3,68 +3,55 @@
   "all_glbs_ok": true,
   "coll_road_hits": 0,
   "mask_overlaps": 0,
-  "replaced_ids": [
-    "baunatal_altenritter_west_connector",
-    "baunatal_stadthalle_eam_boulevard",
-    "friedrich_ebert_allee_10",
-    "friedrich_ebert_allee_12",
-    "friedrich_ebert_allee_streetscape"
+  "registered_ids": [],
+  "deployed_ids": [
+    "uf2_fea_west_heroes",
+    "uf2_fea_west_residential",
+    "uf2_fea_east_civic",
+    "uf2_fea_streetscape_west",
+    "uf2_fea_streetscape_east"
   ],
-  "registered_ids": [
-    "bz_z3_fea_west_buildings",
-    "bz_z3_fea_east_civic",
-    "bz_z3_fea_streetscape"
-  ],
-  "west_masks": 41,
-  "east_masks": 8,
+  "note": "bz_z3_fea_* kept offline (not registered); uf2_fea_* deployment preserved by coordinator decision.",
+  "collision_boxes_count": 121,
   "glbs": {
     "bz_z3_fea_west_buildings": {
-      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z3_fea_west_buildings.glb",
-      "errors": [],
-      "size_mib": 3.086,
-      "image_count": 10,
-      "mesh_count": 1,
-      "material_count": 23,
-      "tree_hits": [],
-      "emissive_mats": [],
       "solid_road_hits": 0,
-      "road_hit_mats": {},
-      "flush_decal_hits": 0,
-      "has_tha7": true,
-      "has_spandrel": false,
-      "has_garage": true
+      "decal_hits": 0,
+      "hit_mats": {},
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z3_fea_west_buildings.glb",
+        "errors": [],
+        "size_mib": 3.087,
+        "image_count": 10,
+        "mesh_count": 1,
+        "material_count": 23
+      }
     },
     "bz_z3_fea_east_civic": {
-      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z3_fea_east_civic.glb",
-      "errors": [],
-      "size_mib": 2.266,
-      "image_count": 12,
-      "mesh_count": 1,
-      "material_count": 24,
-      "tree_hits": [],
-      "emissive_mats": [],
       "solid_road_hits": 0,
-      "road_hit_mats": {},
-      "flush_decal_hits": 0,
-      "has_tha7": true,
-      "has_spandrel": true,
-      "has_garage": true
+      "decal_hits": 0,
+      "hit_mats": {},
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z3_fea_east_civic.glb",
+        "errors": [],
+        "size_mib": 2.267,
+        "image_count": 12,
+        "mesh_count": 1,
+        "material_count": 24
+      }
     },
     "bz_z3_fea_streetscape": {
-      "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z3_fea_streetscape.glb",
-      "errors": [],
-      "size_mib": 1.202,
-      "image_count": 8,
-      "mesh_count": 1,
-      "material_count": 20,
-      "tree_hits": [],
-      "emissive_mats": [],
       "solid_road_hits": 0,
-      "road_hit_mats": {},
-      "flush_decal_hits": 79,
-      "has_tha7": false,
-      "has_spandrel": false,
-      "has_garage": false
+      "decal_hits": 1911,
+      "hit_mats": {},
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z3_fea_streetscape.glb",
+        "errors": [],
+        "size_mib": 1.536,
+        "image_count": 8,
+        "mesh_count": 1,
+        "material_count": 21
+      }
     }
   }
 }

@@ -537,7 +537,7 @@ def build_gravel_paths(mb, idx, plan):
 
         gw = 0.16  # flush granite Tiefbord width 16 cm
         offs = [-(hw + gw), -hw, 0.0, hw, (hw + gw)]
-        dz_crown = [0.014, 0.024, 0.038, 0.024, 0.014]
+        dz_crown = [0.010, 0.016, 0.024, 0.016, 0.010]
 
         grid = []
         for i in range(n_pts):
@@ -1113,8 +1113,10 @@ def build_bin(mb, idx, wx, wz, y_surf, y_min, yaw_d):
     EMIT_STATS["bins"] += 1
 
 
-def build_meta_card(mb, cx, cy, cz, yaw, tilt_x, half_w, half_h, mat_name, extra_lean_z=0.0, stem_bot_y=None):
-    """Emit a doubleSided alpha-MASK plant card + optional buried soil stem down to stem_bot_y."""
+def build_meta_card(mb, cx, cy, cz, yaw, tilt_x, half_w, half_h, mat_name, extra_lean_z=0.0, stem_bot_y=None, edge_ground_fn=None):
+    """Emit a doubleSided alpha-MASK plant card + optional buried soil stem down to stem_bot_y.
+    If edge_ground_fn is given, each bottom corner is clamped down to local ground +2.2 cm
+    so the card base and soil stem stay flush on sloped creek/lawn banks (no protruding stem walls)."""
     cy_, sy_ = math.cos(yaw), math.sin(yaw)
     u = np.array([cy_, 0.0, sy_], dtype=np.float64)
     v0 = np.array([-sy_ * math.sin(tilt_x), math.cos(tilt_x), cy_ * math.sin(tilt_x)], dtype=np.float64)
@@ -1125,6 +1127,9 @@ def build_meta_card(mb, cx, cy, cz, yaw, tilt_x, half_w, half_h, mat_name, extra
     c = np.array([cx, cy, cz], dtype=np.float64)
     p0 = c - u * half_w
     p1 = c + u * half_w
+    if edge_ground_fn is not None:
+        p0[1] = min(p0[1], edge_ground_fn(float(p0[0]), float(p0[2])) + 0.022)
+        p1[1] = min(p1[1], edge_ground_fn(float(p1[0]), float(p1[2])) + 0.022)
     p2 = p1 + v * (2.0 * half_h)
     p3 = p0 + v * (2.0 * half_h)
     nh = tuple(float(x) for x in np.cross(u, v))
@@ -1138,41 +1143,58 @@ def build_meta_card(mb, cx, cy, cz, yaw, tilt_x, half_w, half_h, mat_name, extra
 
 
 def build_perennial_beds(mb, idx, plan):
-    """Build low ornamental perennial beds (alpha-MASK foliage cards over mulched bed + buried core)."""
+    """Build low ornamental perennial beds (alpha-MASK foliage cards over conformed mulched bed)."""
     for i, bed in enumerate(plan["perennial_beds"]):
         wx, wz = float(bed["x"]), float(bed["z"])
-        y_min, y_max = float(bed["y_min"]), float(bed["y_max"])
+        y_min = float(bed["y_min"])
         bw, bd = float(bed["width_m"]), float(bed["depth_m"])
         yaw = math.radians(float(bed["yaw_deg"]))
-        y_bot = min(y_min, eval_ground(idx, wx, wz)) - BURY_DEPTH
-        # Mulch soil pad slightly domed
+        # Local frame: (ux, uz) along bed width, (-vx, -vz) across bed depth
         ux, uz = math.cos(yaw), -math.sin(yaw)
-        # Note: world direction for local +X under _ItemMesh yaw: (cos(yaw), 0, -sin(yaw))
-        # Wait: local_to_world_pt(xl, 0, 0) = (wx + xl*c, ..., wz - xl*s) -> (c, -s). Correct.
         vx, vz = math.sin(yaw), math.cos(yaw)
-        # local +Y maps to (-sin(yaw), -cos(yaw)) -> (-vx, -vz)
-        # Build 2x2 quads top pad at y_max+0.03 + vertical skirt down to y_min-0.15
         hx, hy = bw * 0.5, bd * 0.5
-        corners = []
-        for sx, sy_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            qx = wx + ux * sx * hx + (-vx) * sy_ * hy
-            qz = wz + uz * sx * hx + (-vz) * sy_ * hy
-            corners.append((qx, y_max + 0.035, qz))
-        mb.add_quad_dir(corners[0], corners[1], corners[2], corners[3], (0.0, 1.0, 0.0), MAT_MULCH,
-                        [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
-        # Side skirt rim down to y_min - 0.15
+
+        def bed_pt(sx, sy_):
+            return (wx + ux * sx * hx + (-vx) * sy_ * hy,
+                    wz + uz * sx * hx + (-vz) * sy_ * hy)
+
+        # 3x3 conformal grid pad flush +0.022 m above exact local FSB ground
+        pad = {}
+        g_corners = []
+        for sx in (-1.0, 0.0, 1.0):
+            for sy_ in (-1.0, 0.0, 1.0):
+                qx, qz = bed_pt(sx, sy_)
+                gy = eval_ground(idx, qx, qz)
+                pad[(sx, sy_)] = (qx, gy + 0.022, qz)
+                if sx != 0.0 and sy_ != 0.0:
+                    g_corners.append(gy)
+        y_bot = min(min(g_corners), eval_ground(idx, wx, wz), y_min) - BURY_DEPTH
+
+        # Top grid quads (4 cells -> 8 tris, low draw cost)
+        for sx0, sx1 in ((-1.0, 0.0), (0.0, 1.0)):
+            for sy0, sy1 in ((-1.0, 0.0), (0.0, 1.0)):
+                p00 = pad[(sx0, sy0)]
+                p10 = pad[(sx1, sy0)]
+                p11 = pad[(sx1, sy1)]
+                p01 = pad[(sx0, sy1)]
+                mb.add_quad_dir(p00, p10, p11, p01, (0.0, 1.0, 0.0), MAT_MULCH,
+                                [(0.5 * (sx0 + 1.0), 0.5 * (sy0 + 1.0)),
+                                 (0.5 * (sx1 + 1.0), 0.5 * (sy0 + 1.0)),
+                                 (0.5 * (sx1 + 1.0), 0.5 * (sy1 + 1.0)),
+                                 (0.5 * (sx0 + 1.0), 0.5 * (sy1 + 1.0))], smooth=False)
+
+        # Perimeter vertical skirt down to y_bot
+        border = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
         for ci in range(4):
-            a = corners[ci]
-            b = corners[(ci + 1) % 4]
+            a = pad[border[ci]]
+            b = pad[border[(ci + 1) % 4]]
             a_b = (a[0], y_bot, a[2])
             b_b = (b[0], y_bot, b[2])
             mx_, mz_ = 0.5 * (a[0] + b[0]) - wx, 0.5 * (a[2] + b[2]) - wz
             mb.add_quad_dir(a, b, b_b, a_b, (mx_, 0.0, mz_), MAT_MULCH, smooth=True)
 
         # Perennial alpha-MASK foliage cards arranged organically across bed
-        y_card_top = y_max + 0.03
         card_h = 0.78 + 0.06 * ((i * 3) % 4)
-        # 7 cards along bed length with alternating yaw & gentle lean
         n_cards = max(5, int(round(bw / 0.48)))
         for k in range(n_cards):
             frac = (k + 0.5) / n_cards
@@ -1181,38 +1203,60 @@ def build_perennial_beds(mb, idx, plan):
             cx_ = wx + ux * off_u + (-vx) * off_v
             cz_ = wz + uz * off_u + (-vz) * off_v
             cy_ = eval_ground(idx, cx_, cz_)
-            base_y = max(y_card_top - 0.04, cy_ + 0.01)
+            base_y = cy_ + 0.020
             c_yaw = yaw + (k * 1.13) + 0.25 * math.sin(i + k)
             tilt = 0.14 * math.sin(k * 1.7 + i * 0.9)
             lean_z = 0.08 * math.cos(k * 1.3)
-            build_meta_card(mb, cx_, base_y, cz_, c_yaw, tilt, 0.56, card_h * 0.5, MAT_PERENNIAL, extra_lean_z=lean_z, stem_bot_y=y_bot)
+            build_meta_card(mb, cx_, base_y, cz_, c_yaw, tilt, 0.56, card_h * 0.5, MAT_PERENNIAL, extra_lean_z=lean_z, stem_bot_y=y_bot, edge_ground_fn=lambda qx, qz: eval_ground(idx, qx, qz))
         EMIT_STATS["perennial_beds"] += 1
 
 
 def build_reed_strips(mb, idx, plan):
-    """Build Bauna creek reed & sedge strips (tall alpha-MASK reed cards over buried root core)."""
+    """Build Bauna creek reed & sedge strips (tall alpha-MASK reed cards over conformed root bed)."""
     for i, rd in enumerate(plan["reed_strips"]):
         wx, wz = float(rd["x"]), float(rd["z"])
-        y_min, y_max = float(rd["y_min"]), float(rd["y_max"])
+        y_min = float(rd["y_min"])
         rw, rdp = float(rd["width_m"]), float(rd["depth_m"])
         yaw = math.radians(float(rd["yaw_deg"]))
-        y_bot = min(y_min, eval_ground(idx, wx, wz)) - BURY_DEPTH
         ux, uz = math.cos(yaw), -math.sin(yaw)
         vx, vz = math.sin(yaw), math.cos(yaw)
         hx, hy = rw * 0.5, rdp * 0.5
-        corners = []
-        for sx, sy_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            qx = wx + ux * sx * hx + (-vx) * sy_ * hy
-            qz = wz + uz * sx * hx + (-vz) * sy_ * hy
-            corners.append((qx, y_max + 0.025, qz))
-        mb.add_quad_dir(corners[0], corners[1], corners[2], corners[3], (0.0, 1.0, 0.0), MAT_MULCH,
-                        [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)])
+
+        def reed_pt(sx, sy_):
+            return (wx + ux * sx * hx + (-vx) * sy_ * hy,
+                    wz + uz * sx * hx + (-vz) * sy_ * hy)
+
+        pad = {}
+        g_corners = []
+        for sx in (-1.0, 0.0, 1.0):
+            for sy_ in (-1.0, 0.0, 1.0):
+                qx, qz = reed_pt(sx, sy_)
+                gy = eval_ground(idx, qx, qz)
+                pad[(sx, sy_)] = (qx, gy + 0.022, qz)
+                if sx != 0.0 and sy_ != 0.0:
+                    g_corners.append(gy)
+        y_bot = min(min(g_corners), eval_ground(idx, wx, wz), y_min) - BURY_DEPTH
+
+        for sx0, sx1 in ((-1.0, 0.0), (0.0, 1.0)):
+            for sy0, sy1 in ((-1.0, 0.0), (0.0, 1.0)):
+                p00 = pad[(sx0, sy0)]
+                p10 = pad[(sx1, sy0)]
+                p11 = pad[(sx1, sy1)]
+                p01 = pad[(sx0, sy1)]
+                mb.add_quad_dir(p00, p10, p11, p01, (0.0, 1.0, 0.0), MAT_MULCH,
+                                [(0.5 * (sx0 + 1.0), 0.5 * (sy0 + 1.0)),
+                                 (0.5 * (sx1 + 1.0), 0.5 * (sy0 + 1.0)),
+                                 (0.5 * (sx1 + 1.0), 0.5 * (sy1 + 1.0)),
+                                 (0.5 * (sx0 + 1.0), 0.5 * (sy1 + 1.0))], smooth=False)
+        border = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
         for ci in range(4):
-            a, b = corners[ci], corners[(ci + 1) % 4]
+            a = pad[border[ci]]
+            b = pad[border[(ci + 1) % 4]]
             a_b = (a[0], y_bot, a[2])
             b_b = (b[0], y_bot, b[2])
             mx_, mz_ = 0.5 * (a[0] + b[0]) - wx, 0.5 * (a[2] + b[2]) - wz
             mb.add_quad_dir(a, b, b_b, a_b, (mx_, 0.0, mz_), MAT_MULCH, smooth=True)
+
         # Tall reed alpha-MASK cards
         n_cards = max(5, int(round(rw / 0.42)))
         for k in range(n_cards):
@@ -1222,11 +1266,11 @@ def build_reed_strips(mb, idx, plan):
             cx_ = wx + ux * off_u + (-vx) * off_v
             cz_ = wz + uz * off_u + (-vz) * off_v
             cy_ = eval_ground(idx, cx_, cz_)
-            base_y = min(y_max + 0.02, max(cy_ + 0.01, y_min + 0.01))
+            base_y = cy_ + 0.020
             card_h = 1.42 + 0.14 * ((k + i) % 3)
             c_yaw = yaw + k * 0.95 + 0.15 * math.sin(i)
             tilt = 0.09 * math.sin(k * 1.4 + i)
-            build_meta_card(mb, cx_, base_y, cz_, c_yaw, tilt, 0.62, card_h * 0.55, MAT_REED, stem_bot_y=y_bot)
+            build_meta_card(mb, cx_, base_y, cz_, c_yaw, tilt, 0.62, card_h * 0.55, MAT_REED, stem_bot_y=y_bot, edge_ground_fn=lambda qx, qz: eval_ground(idx, qx, qz))
         EMIT_STATS["reed_strips"] += 1
 
 
@@ -1239,12 +1283,12 @@ def build_shrubs(mb, idx, plan):
         h_m = float(sh["height_m"])
         yaw = math.radians(float(sh["yaw_deg"]))
         y_bot = min(y_min, eval_ground(idx, wx, wz)) - BURY_DEPTH
-        # 4 intersecting angular alpha-MASK shrub cards
+        # 4 intersecting angular alpha-MASK shrub cards (<= 4 leaf layers, 0 opaque box cores)
         for k in range(4):
             c_yaw = yaw + k * (math.pi / 4.0)
             cy_ = eval_ground(idx, wx, wz) + 0.01
             tilt = 0.11 * math.sin(k * 1.9 + i)
-            build_meta_card(mb, wx, cy_, wz, c_yaw, tilt, r_m, h_m * 0.54, MAT_SHRUB, stem_bot_y=y_bot)
+            build_meta_card(mb, wx, cy_, wz, c_yaw, tilt, r_m, h_m * 0.54, MAT_SHRUB, stem_bot_y=y_bot, edge_ground_fn=lambda qx, qz: eval_ground(idx, qx, qz))
         EMIT_STATS["shrubs"] += 1
 
 
@@ -1252,18 +1296,28 @@ def build_benches_and_bins(mb, scene, idx, plan):
     """Emit park benches via mapkit/furniture_de.py + buried footing skirts, and park waste bins."""
     for b in plan["benches"]:
         wx, wz = float(b["x"]), float(b["z"])
-        y_surf = float(b["y_surface"])
         y_min = float(b["y_min"])
         yaw_d = float(b["yaw_deg"])
         yaw = math.radians(yaw_d)
-        y_bot = min(y_surf, y_min) - BURY_DEPTH
-        base_y = y_surf
-        # Three transverse buried precast footing slabs under all 3 bench frame legs (-0.70, 0.0, +0.70)
+        # Local ground samples under the full bench footprint, including the 4 bolted concrete foot
+        # block corners (frame_xs +/-0.105, fy +/-0.095) and 3 leg rows
+        g_samples = []
+        for fx_l in (-0.805, -0.595, 0.0, 0.595, 0.805):
+            for fy_l in (-0.37, -0.20, 0.0, 0.22, 0.39):
+                fw = local_to_world_pt(fx_l, fy_l, 0.0, wx, 0.0, wz, yaw)
+                g_samples.append(eval_ground(idx, float(fw[0]), float(fw[2])))
+        g_min_bench = min(g_samples)
+        y_bot = min(y_min, g_min_bench) - BURY_DEPTH
+        # Seat base sits on the lowest footprint grade + 2.0 cm so no concrete foot floats on slopes
+        base_y = g_min_bench + 0.020
+        # Three transverse buried precast footing slabs under all 3 bench frame legs; each top conforms to local ground + 2.2 cm
         for fx_l in (-0.70, 0.0, 0.70):
             fw = local_to_world_pt(fx_l, 0.0, 0.0, wx, 0.0, wz, yaw)
             mx_w, mz_w = fw[0], fw[2]
-            mb.emit_box_axes(mx_w, 0.5 * (y_bot + base_y + 0.030), mz_w, yaw,
-                             -0.11, 0.11, -0.24, 0.25, y_bot, base_y + 0.030, MAT_GALV, uv_scale=1.2, skip_bottom=True)
+            gy_leg = eval_ground(idx, mx_w, mz_w) + 0.022
+            top_y = max(gy_leg, base_y + 0.005)
+            mb.emit_box_axes(mx_w, 0.5 * (y_bot + top_y), mz_w, yaw,
+                             -0.118, 0.118, -0.315, 0.335, y_bot, top_y, MAT_GALV, uv_scale=1.2, skip_bottom=True)
         res = fde.add_german_park_bench(scene, (wx, wz), yaw_d, base_y=base_y, length=1.80, add_collider=False)
         EMIT_STATS["benches"] += 1
         print(f"  [bench] {b['id']} @ ({wx:.1f},{wz:.1f}) yaw={yaw_d:.1f} base_y={base_y:.2f} tris={res.get('tris')}")

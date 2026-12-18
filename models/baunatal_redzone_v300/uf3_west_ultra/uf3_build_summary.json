@@ -5,47 +5,47 @@
     "bz_z1_parkstadion_tennis": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_parkstadion_tennis.glb",
       "errors": [],
-      "size_mib": 3.384,
+      "size_mib": 3.213,
       "image_count": 41,
       "mesh_count": 1,
-      "material_count": 40
+      "material_count": 39
     },
     "bz_z1_eks_sporthalle_hero": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_eks_sporthalle_hero.glb",
       "errors": [],
-      "size_mib": 3.045,
+      "size_mib": 3.009,
       "image_count": 33,
       "mesh_count": 1,
-      "material_count": 35
+      "material_count": 33
     },
     "bz_z1_fea_west_houses": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_fea_west_houses.glb",
       "errors": [],
-      "size_mib": 3.159,
+      "size_mib": 3.448,
       "image_count": 27,
       "mesh_count": 1,
-      "material_count": 26
+      "material_count": 25
     },
     "bz_z1_genohotel_hero": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_genohotel_hero.glb",
       "errors": [],
-      "size_mib": 3.226,
+      "size_mib": 2.555,
       "image_count": 32,
       "mesh_count": 1,
-      "material_count": 35
+      "material_count": 34
     },
     "bz_z1_glatzer_west_houses": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_glatzer_west_houses.glb",
       "errors": [],
-      "size_mib": 2.457,
+      "size_mib": 2.201,
       "image_count": 24,
       "mesh_count": 1,
-      "material_count": 17
+      "material_count": 16
     },
     "bz_z1_north_altenritter_houses": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_north_altenritter_houses.glb",
       "errors": [],
-      "size_mib": 3.414,
+      "size_mib": 3.317,
       "image_count": 27,
       "mesh_count": 1,
       "material_count": 18
@@ -53,18 +53,18 @@
     "bz_z1_roundabouts_altenritter": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_roundabouts_altenritter.glb",
       "errors": [],
-      "size_mib": 3.429,
+      "size_mib": 3.351,
       "image_count": 28,
       "mesh_count": 1,
-      "material_count": 39
+      "material_count": 36
     },
     "bz_z1_streetscape_sds_fea": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_streetscape_sds_fea.glb",
       "errors": [],
-      "size_mib": 3.4,
+      "size_mib": 2.497,
       "image_count": 24,
       "mesh_count": 1,
-      "material_count": 25
+      "material_count": 24
     }
   }
 }

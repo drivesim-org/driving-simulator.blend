@@ -195,9 +195,7 @@ def build_uf1_buildings():
     add("SHOP_BLUE",     ul.make_solid_mat("UF1_ShopBlue", (0.12, 0.30, 0.62), roughness=0.42, spec=0.40))
     add("SHOP_YELLOW",   ul.make_solid_mat("UF1_ShopYellow", (0.88, 0.72, 0.14), roughness=0.46, spec=0.34))
 
-    # Multi-layer organic foliage hedge materials (dark woody core reusing concrete_wall_008 + alphaMode='MASK' leaf cards!)
-    add("HEDGE_CORE", ul.make_pbr_mat("UF1_HedgeCore", "concrete_wall_008_diff.jpg", "concrete_wall_008_nor.jpg", None,
-                                      base_color_factor=(0.14, 0.19, 0.10, 1.0), roughness=0.94, normal_strength=0.80))
+    # Lightweight leaf-card-only hedge materials (alphaMode='MASK', ZERO opaque core boxes!)
     add("HEDGE_LEAF", upk.make_organic_hedge_foliage_mat("UF1_HedgeLeafAutumn", tint=(0.86, 0.78, 0.56)))
     add("HEDGE_LEAF_G", upk.make_organic_hedge_foliage_mat("UF1_HedgeLeafGreen", tint=(0.82, 0.90, 0.74)))
 
@@ -469,10 +467,14 @@ def build_uf1_buildings():
                         wa_x, wa_z = ul.l2w_xy(ts, qa.x, qa.y)
                         wb_x, wb_z = ul.l2w_xy(ts, qb.x, qb.y)
                         if not guard.hits_point(wa_x, wa_z, margin_m=0.8) and not guard.hits_point(wb_x, wb_z, margin_m=0.8):
-                            upk.add_organic_trimmed_hedge(
+                            # Low leaf-card-only clipped hedgerow (<=3 layers, zero opaque box core, minimal overdraw)
+                            def _terr_road(lx_q, ly_q):
+                                qxw, qzw = ul.l2w_xy(ts, lx_q, ly_q)
+                                return guard.hits_point(qxw, qzw, margin_m=0.35)
+                            ul.add_low_leaf_hedge(
                                 b.bm, b.uv, (qa.x, qa.y), (qb.x, qb.y), z_fn_local,
-                                width=0.88, height=1.12, core_mat_idx=M["HEDGE_CORE"], leaf_mat_idx=M["HEDGE_LEAF"],
-                                seed=1030 + seg_i, leaf_card_size=0.56,
+                                width=0.84, height=1.10, leaf_mat_idx=M["HEDGE_LEAF"],
+                                seed=1030 + seg_i, layers=3, card_size=0.88, is_road_fn=_terr_road,
                             )
                     # 3 tiny garden lantern bollards along the left terrace hedge (step_103.png!)
                     for ti in (0.18, 0.52, 0.85):
@@ -1014,10 +1016,13 @@ def build_uf1_buildings():
                     w0x, w0z = ul.l2w_xy(ts, hp0.x, hp0.y)
                     w1x, w1z = ul.l2w_xy(ts, hp1.x, hp1.y)
                     if not guard.hits_point(w0x, w0z, margin_m=0.6) and not guard.hits_point(w1x, w1z, margin_m=0.6):
-                        upk.add_organic_trimmed_hedge(
+                        def _doener_road(lx_q, ly_q):
+                            qxw, qzw = ul.l2w_xy(ts, lx_q, ly_q)
+                            return guard.hits_point(qxw, qzw, margin_m=0.35)
+                        ul.add_low_leaf_hedge(
                             b.bm, b.uv, (hp0.x, hp0.y), (hp1.x, hp1.y), z_fn_local,
-                            width=0.82, height=1.06, core_mat_idx=M["HEDGE_CORE"], leaf_mat_idx=M["HEDGE_LEAF_G"],
-                            seed=9701, leaf_card_size=0.52,
+                            width=0.80, height=1.04, leaf_mat_idx=M["HEDGE_LEAF_G"],
+                            seed=9701, layers=3, card_size=0.86, is_road_fn=_doener_road,
                         )
 
                 # Exact 2F & 3F window rhythm from step_97.png & step_97_shot_1:
@@ -1103,16 +1108,14 @@ def build_uf1_buildings():
     #       in Shot 0 #75 ("unseenable in far front")!
     # ==========================================================================
     shrub_runs_81_75 = [
-        # Direct #81 sightline (px=565..675 in Shot 1, strictly inside 9m-wide non-asphalt FEA median!):
-        ((1034.0, -346.2), (1016.0, -347.2), 2.35, 5.25, M["HEDGE_LEAF_G"], 8111),
-        ((1017.0, -347.2), ( 998.5, -348.2), 2.45, 5.65, M["HEDGE_LEAF"],   8112),
-        # North FEA verge (px=670..785 in Shot 1, west of 11F tower!):
-        ((1038.5, -360.8), (1018.0, -358.8), 2.20, 4.85, M["HEDGE_LEAF_G"], 8101),
-        ((1019.0, -359.0), (1001.0, -357.8), 2.30, 5.20, M["HEDGE_LEAF"],   8102),
-        # Shot 0 #75 far-front horizon framing behind roundabout & P1 south border (wz <= -304 -> 60m behind View 3!):
-        ((1052.0, -311.5), (1036.0, -305.5), 2.40, 4.95, M["HEDGE_LEAF_G"], 7501),
-        ((1037.0, -306.0), (1020.0, -302.5), 2.45, 5.35, M["HEDGE_LEAF"],   7502),
-        ((1081.5, -296.0), (1071.5, -264.0), 1.65, 3.85, M["HEDGE_LEAF"],   7503),
+        # Low clipped leaf-only hedgerow south of FEA south edge approaching Scirocco (>=2.6m off asphalt)
+        ((1034.0, -346.2), (1016.0, -347.2), 0.86, 1.22, M["HEDGE_LEAF_G"], 8111),
+        ((1034.0, -346.2), (1062.0, -339.5), 0.86, 1.20, M["HEDGE_LEAF"],   8112),
+        # North garden verge set back cleanly NORTH of the FEA mat0 carriageway
+        ((1038.5, -357.0), (1018.0, -361.8), 0.86, 1.15, M["HEDGE_LEAF_G"], 8101),
+        ((1018.0, -362.8), (1001.0, -366.4), 0.86, 1.18, M["HEDGE_LEAF"],   8102),
+        # East Kirchbaunaer garden border
+        ((1081.5, -296.0), (1071.5, -264.0), 0.84, 1.15, M["HEDGE_LEAF"],   7503),
     ]
     for (wx_a, wz_a), (wx_b, wz_b), sh_w, sh_h, leaf_m, sh_seed in shrub_runs_81_75:
         yaw_sh = math.atan2(wz_b - wz_a, wx_b - wx_a)
@@ -1121,11 +1124,16 @@ def build_uf1_buildings():
         if not guard.hits_obb(mx_sh, mz_sh, seg_sh + 0.8, sh_w + 0.8, yaw_sh, margin_m=0.65):
             la_x, la_y = ul.w2l_xy(ts, wx_a, wz_a)
             lb_x, lb_y = ul.w2l_xy(ts, wx_b, wz_b)
-            upk.add_organic_trimmed_hedge(
+            def _shrub_road(lx_q, ly_q):
+                qxw, qzw = ul.l2w_xy(ts, lx_q, ly_q)
+                return guard.hits_point(qxw, qzw, margin_m=0.40)
+            ul.add_low_leaf_hedge(
                 b.bm, b.uv, (la_x, la_y), (lb_x, lb_y), z_fn_local,
-                width=sh_w, height=sh_h, core_mat_idx=M["HEDGE_CORE"], leaf_mat_idx=leaf_m,
-                seed=sh_seed, leaf_card_size=0.98,
+                width=sh_w, height=sh_h, leaf_mat_idx=leaf_m,
+                seed=sh_seed, layers=3, card_size=0.92, is_road_fn=_shrub_road,
             )
+        else:
+            print(f"  [UF1 shrub] skipped run ({wx_a},{wz_a})->({wx_b},{wz_b}) near road")
 
     rcs.auto_ground_bmesh(b, ts, floor_margin=0.45, gap_thresh=0.015)
     export_dir = os.path.join(UF1_DIR, "exports")

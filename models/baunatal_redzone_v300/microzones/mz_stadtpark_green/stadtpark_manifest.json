@@ -9,7 +9,7 @@
   "anchor_y": 208.95999,
   "radius": 2500.0,
   "glb": "landmarks/bz_redzone_stadtpark_paths.glb",
-  "glb_size_mib": 1.9222,
+  "glb_size_mib": 1.9303,
   "counts": {
     "paths": 17,
     "footbridges": 5,
@@ -24,8 +24,8 @@
     "park_trees": 44
   },
   "emit_stats": {
-    "verts": 38600,
-    "faces": 10041,
+    "verts": 38888,
+    "faces": 10113,
     "bridges": 5,
     "benches": 9,
     "bins": 9,
@@ -58,7 +58,7 @@
   "glb_report": {
     "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_stadtpark_green/exports/bz_redzone_stadtpark_paths.glb",
     "errors": [],
-    "size_mib": 1.922,
+    "size_mib": 1.93,
     "image_count": 21,
     "mesh_count": 1,
     "material_count": 17
@@ -278,8 +278,8 @@
       "id": "park_tree_15_bauna",
       "glb": "tree_broadleaf_lod1.glb",
       "zone": "Bauna Valley & Parkstadion",
-      "x": 85.8,
-      "z": -679.45,
+      "x": 80.0,
+      "z": -681.0,
       "yOffset": -0.06,
       "groundAnchor": [
         80.0,

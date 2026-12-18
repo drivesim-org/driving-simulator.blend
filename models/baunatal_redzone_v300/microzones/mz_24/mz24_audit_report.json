@@ -4,7 +4,7 @@
   "id": "bz_mz24_altenbauna_mid",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_24/exports/bz_mz24_altenbauna_mid.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz24_altenbauna_mid.glb",
-  "size_mib": 2.4346,
+  "size_mib": 2.4392,
   "within_2_50_mib": true,
   "actual_bbox": [
     965.0,
@@ -44,15 +44,15 @@
     },
     {
       "name": "K24_west_sw_corner",
-      "n_pts": 66,
-      "length_m": 35.74,
-      "max_curv_fine": 0.01048,
-      "max_curv_1m": 0.00863,
-      "max_step_1m": 0.0373,
+      "n_pts": 72,
+      "length_m": 35.53,
+      "max_curv_fine": 0.00445,
+      "max_curv_1m": 0.00432,
+      "max_step_1m": 0.0319,
       "min_gap_vs_fsb_kerb_m": 0.03,
-      "max_gap_vs_fsb_kerb_m": 0.035,
-      "min_curb_h_above_road_m": 0.1376,
-      "max_curb_h_above_road_m": 0.1557
+      "max_gap_vs_fsb_kerb_m": 0.033,
+      "min_curb_h_above_road_m": 0.1256,
+      "max_curb_h_above_road_m": 0.1695
     },
     {
       "name": "K35_east_se_corner",
@@ -70,7 +70,7 @@
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4346,
+    "size_mib": 2.4392,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,

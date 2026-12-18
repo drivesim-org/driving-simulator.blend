@@ -421,20 +421,10 @@ def build_strip(mb, name, stations, idx, red_w=1.30, div_w=0.16, n_div=1,
             wx = r["x"] + r["nx"] * (r["a"] + lat)
             wz = r["z"] + r["nz"] * (r["a"] + lat)
             gy_mat[k][j] = ground_at(idx, wx, wz)
-    # Longitudinally smooth quadratic profile (guaranteed curvature << 0.015)
-    # plus a single global vertical lift so EVERY grid vertex is >= 2.2 cm above
-    # its exact local FSB ground (zero Z-fighting, zero poke-through).
-    gy_row_mean = [float(np.mean(gy_mat[k])) for k in range(nrows)]
-    t_arc = np.array(arc) / max(arc[-1], 1e-6)
-    if nrows >= 5:
-        coef = np.polyfit(t_arc, np.array(gy_row_mean), 2)
-        yc_fit = list(np.polyval(coef, t_arc))
-    else:
-        yc_fit = smooth_profile(gy_row_mean, passes=3)
-    y_smooth = [float(yc_fit[k]) + 0.036 for k in range(nrows)]
-    need_lift = max(gy_mat[k][j] + 0.022 - y_smooth[k] for k in range(nrows) for j in range(nlat))
-    lift = max(0.0, float(need_lift))
-    ymat = [[y_smooth[k] + lift for j in range(nlat)] for k in range(nrows)]
+    # Conform EVERY grid vertex to its exact local FSB ground + 0.022 m.
+    # This guarantees flush elevation <= +2.5 cm everywhere and prevents
+    # floating raised slabs where a strip straddles a sidewalk/verge step.
+    ymat = [[float(gy_mat[k][j]) + 0.022 for j in range(nlat)] for k in range(nrows)]
     for k, r in enumerate(rows):
         r["y_top"] = float(np.mean(ymat[k]))
 
@@ -720,11 +710,13 @@ def add_leaf_card(mb, mat, cx, cy, cz, yaw_rad, tilt_rad, half_u, half_v, roll_r
     border breaks up organically instead of reading as a hard rectangle."""
     cyaw, syaw = math.cos(yaw_rad), math.sin(yaw_rad)
     ct, st = math.cos(tilt_rad), math.sin(tilt_rad)
-    # upright frame: u = horizontal along yaw; v = up tilted toward horizontal normal
-    ux, uy, uz = cyaw, syaw, 0.0
+    # World axes are (wx, wy_up, wz). Horizontal tangent along yaw = (cos yaw, 0, sin yaw);
+    # card vertical axis v tilts toward horizontal normal (-sin yaw, 0, cos yaw) by tilt_rad.
+    # tilt_rad=0 -> upright vertical card; tilt_rad=pi/2 -> flat horizontal card.
+    ux, uy, uz = cyaw, 0.0, syaw
     vx = -syaw * st
-    vy = cyaw * st
-    vz = ct
+    vy = ct
+    vz = cyaw * st
     cr, sr = math.cos(roll_rad), math.sin(roll_rad)
     # rotate (u, v) in-plane by roll about plane normal
     urx = ux * cr + vx * sr; ury = uy * cr + vy * sr; urz = uz * cr + vz * sr
@@ -958,40 +950,18 @@ def build_island(mb, name, rows_spec, idx, rng, shrub_spacing=1.55, manhole_stat
         y_root = y_bed - 0.42   # card bottom rooted safely below mulch/bed surface
         y_crown = y_bed + core_h
         tang_yaw = math.atan2(tz, tx)      # card plane runs along corridor
-        cross_yaw = tang_yaw + math.pi * 0.5  # card plane across bed
-        # 1) two staggered tiers on each lateral side (4 cards)
-        for side in (-1.0, 1.0):
-            for tier, frac in enumerate((0.30, 0.86)):
-                u_shift = (-0.08 if tier == 0 else 0.08) * rng.uniform(0.7, 1.2)
-                lat = side * (core_hw * 0.78 + 0.04 + rng.uniform(0.0, 0.025))
-                px = cx + nx * lat + tx * u_shift
-                pz = cz + nz * lat + tz * u_shift
-                py = y_root + (y_crown - y_root) * frac + rng.uniform(-0.02, 0.02)
-                yaw_c = tang_yaw + rng.uniform(-0.28, 0.28)
-                tilt = rng.uniform(-0.18, 0.18)
-                roll = rng.uniform(-0.20, 0.20)
-                add_leaf_card(mb, mat_mask, px, py, pz, yaw_c, tilt,
-                              rng.uniform(0.22, 0.27), rng.uniform(0.20, 0.25), roll_rad=roll)
-        # 2) two upright crown cards straddling top along corridor
-        for cu_shift, tilt_s in ((-0.08, -1.0), (0.09, 1.0)):
-            px = cx + tx * cu_shift + nx * rng.uniform(-0.035, 0.035)
-            pz = cz + tz * cu_shift + nz * rng.uniform(-0.035, 0.035)
-            py = y_crown - 0.03 + rng.uniform(-0.015, 0.02)
-            yaw_c = tang_yaw + rng.uniform(-0.30, 0.30)
-            add_leaf_card(mb, mat_mask, px, py, pz, yaw_c, tilt_s * rng.uniform(0.12, 0.24),
-                          rng.uniform(0.21, 0.26), rng.uniform(0.20, 0.25), roll_rad=rng.uniform(-0.25, 0.25))
-        # 3) two cross-diagonal intersected cards (rotate ~65-75 deg from corridor)
-        for cd_sign in (-1.0, 1.0):
-            yaw_d = tang_yaw + cd_sign * rng.uniform(1.05, 1.30)
-            tilt_d = cd_sign * rng.uniform(-0.12, 0.10)
-            add_leaf_card(mb, mat_mask, cx + nx * rng.uniform(-0.03, 0.03),
-                          y_root + (y_crown - y_root) * 0.62 + rng.uniform(-0.02, 0.02),
-                          cz + nz * rng.uniform(-0.03, 0.03), yaw_d, tilt_d,
-                          rng.uniform(0.21, 0.26), rng.uniform(0.20, 0.24), roll_rad=rng.uniform(-0.30, 0.30))
-        # 4) one gently-domed horizontal leaf card over the top filling crown from above
-        yaw_t = rng.uniform(0.0, math.pi)
-        add_leaf_card(mb, mat_mask, cx, y_crown + 0.015, cz, yaw_t, 1.42,
-                      core_hu + 0.05, core_hw + 0.06, roll_rad=rng.uniform(-0.25, 0.25))
+        # 3 intersecting upright alpha-MASK leaf-cluster cards per cluster
+        # (<= 3 leaf layers in WebGL2 alpha-test, ZERO opaque box cores).
+        # All 3 cards share the same buried root band (bottom at y_root,
+        # ~0.33 m below local ground) so every card is grounded (gap << 0).
+        card_cy = 0.5 * (y_root + y_crown)
+        card_hv = 0.5 * (y_crown - y_root) + 0.04
+        card_hu = max(core_hu, core_hw) + 0.04
+        for yaw_off in (0.0, math.pi / 3.0, 2.0 * math.pi / 3.0):
+            yaw_c = tang_yaw + yaw_off + rng.uniform(-0.10, 0.10)
+            tilt = rng.uniform(-0.08, 0.08)
+            add_leaf_card(mb, mat_mask, cx, card_cy, cz, yaw_c, tilt,
+                          card_hu, card_hv, roll_rad=rng.uniform(-0.10, 0.10))
         STATS["shrub_clusters"] += 1
 
     # --- optional cast-iron utility manhole inside bed ---
@@ -1358,24 +1328,24 @@ def main():
     st = plan["NH_C0"]["stations"][13]
     s_off = st["run"]["s0"] + 2.25
     wx = st["x"] + st["nx"] * s_off; wz = st["z"] + st["nz"] * s_off
-    add_manhole(mb, wx, wz, ground_at(idx, wx, wz) + 0.025, idx, angle=math.atan2(st["nx"], st["nz"]))
+    add_manhole(mb, wx, wz, idx.max_ground_y(wx, wz) + 0.020, idx, angle=math.atan2(st["nx"], st["nz"]))
     # AR_C1 pad manholes at stations 0 and 12 lateral s = run.s0 + 0.7 / run.s1 - 0.7
     for i_st, frac in ((0, 0.22), (12, 0.78)):
         st = plan["AR_C1"]["stations"][i_st]
         s_off = st["run"]["s0"] + frac * (st["run"]["s1"] - st["run"]["s0"])
         wx = st["x"] + st["nx"] * s_off; wz = st["z"] + st["nz"] * s_off
-        add_manhole(mb, wx, wz, ground_at(idx, wx, wz) + 0.025, idx, angle=math.atan2(st["nx"], st["nz"]))
+        add_manhole(mb, wx, wz, idx.max_ground_y(wx, wz) + 0.020, idx, angle=math.atan2(st["nx"], st["nz"]))
     # FEA_C3_platform pad manholes at stations 0 and 15 lateral edges inside run
     for i_st, frac in ((0, 0.25), (15, 0.75)):
         st = plan["FEA_C3_platform"]["stations"][i_st]
         s_off = st["run"]["s0"] + frac * (st["run"]["s1"] - st["run"]["s0"])
         wx = st["x"] + st["nx"] * s_off; wz = st["z"] + st["nz"] * s_off
-        add_manhole(mb, wx, wz, ground_at(idx, wx, wz) + 0.025, idx, angle=math.atan2(st["nx"], st["nz"]))
+        add_manhole(mb, wx, wz, idx.max_ground_y(wx, wz) + 0.020, idx, angle=math.atan2(st["nx"], st["nz"]))
     # FEA_Center pad manhole at station 11 lateral s = run.s1 - 0.8
     st = plan["FEA_Center"]["stations"][11]
     s_off = st["run"]["s1"] - 0.75
     wx = st["x"] + st["nx"] * s_off; wz = st["z"] + st["nz"] * s_off
-    add_manhole(mb, wx, wz, ground_at(idx, wx, wz) + 0.025, idx, angle=math.atan2(st["nx"], st["nz"]))
+    add_manhole(mb, wx, wz, idx.max_ground_y(wx, wz) + 0.020, idx, angle=math.atan2(st["nx"], st["nz"]))
 
     # ------------------------------------------------------------------
     # Internal exact vertex audit before exporting

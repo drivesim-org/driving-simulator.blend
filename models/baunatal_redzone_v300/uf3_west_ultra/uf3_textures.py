@@ -346,32 +346,36 @@ def generate_uf3_textures():
     paths["red_wood_nor"] = p_rwn
 
     # 5. Cascading Botanical Ivy Curtain Alpha-MASK Card (512x512 RGBA PNG)
+    # Balanced ~48% coverage spread over the full 512px card with tapered top runner stems and
+    # hanging bottom strands (no thick border cut-off, lower alpha-test overdraw on the noise wall).
     ivy_im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     idraw = ImageDraw.Draw(ivy_im)
-    for s_idx in range(28):
-        vx = rng.uniform(24, 488)
-        y_end = rng.uniform(350, 502)
+    for s_idx in range(18):
+        vx = 34.0 + (512.0 - 68.0) * (s_idx + rng.uniform(0.15, 0.85)) / 18.0
+        y_top = rng.uniform(14, 100)
+        y_end = rng.uniform(390, 492)
         pts_v = []
-        y_cur = 10.0
+        y_cur = y_top
         while y_cur < y_end:
-            vx_j = vx + 16.0 * math.sin(y_cur * 0.032 + s_idx) + rng.uniform(-5, 5)
-            pts_v.append((vx_j, y_cur))
-            y_cur += 18.0
+            vx_j = vx + 12.0 * math.sin(y_cur * 0.028 + s_idx) + rng.uniform(-4, 4)
+            pts_v.append((min(486.0, max(26.0, vx_j)), y_cur))
+            y_cur += 26.0
         if len(pts_v) >= 2:
-            idraw.line(pts_v, fill=(38, 48, 22, 255), width=rng.randint(2, 4))
-        for px, py in pts_v:
-            for _ in range(rng.randint(3, 6)):
-                ox = px + rng.uniform(-22, 22)
-                oy = py + rng.uniform(-16, 18)
+            idraw.line(pts_v, fill=(38, 48, 22, 255), width=rng.randint(2, 3))
+        for k_p, (px, py) in enumerate(pts_v):
+            n_lf = rng.randint(2, 4)
+            for _ in range(n_lf):
+                ox = min(486.0, max(26.0, px + rng.uniform(-20, 20)))
+                oy = min(496.0, max(16.0, py + rng.uniform(-18, 18)))
                 ang = rng.uniform(-1.2, 1.2) + math.pi * 0.5
-                sz = rng.uniform(13, 27)
+                sz = rng.uniform(12, 24)
                 ca, sa = math.cos(ang), math.sin(ang)
                 nx, ny = -sa, ca
                 poly = [
-                    (ox - ca * sz * 0.3, oy - sa * sz * 0.3),
-                    (ox + nx * sz * 0.55, oy + ny * sz * 0.55),
-                    (ox + ca * sz * 0.85, oy + sa * sz * 0.85),
-                    (ox - nx * sz * 0.55, oy - ny * sz * 0.55),
+                    (min(506.0, max(6.0, ox - ca * sz * 0.3)), min(506.0, max(6.0, oy - sa * sz * 0.3))),
+                    (min(506.0, max(6.0, ox + nx * sz * 0.55)), min(506.0, max(6.0, oy + ny * sz * 0.55))),
+                    (min(506.0, max(6.0, ox + ca * sz * 0.85)), min(506.0, max(6.0, oy + sa * sz * 0.85))),
+                    (min(506.0, max(6.0, ox - nx * sz * 0.55)), min(506.0, max(6.0, oy - ny * sz * 0.55))),
                 ]
                 sun = 1.0 - (py / 512.0) * 0.35 + rng.uniform(-0.18, 0.22)
                 gv = int(max(36, min(148, 52 + sun * 64)))

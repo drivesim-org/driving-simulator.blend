@@ -183,25 +183,25 @@ def audit_glb(meta, asph, gx0, gz0, res, ts_road):
                         if clr < min_overpass_clearance:
                             min_overpass_clearance = clr
                         continue
-                # Authorized explicit road-marking overlay raised 1-12 cm above live FSB surface
-                if is_authorized_marking_mat(mn):
-                    surf_y = ts_road.surface_y(vx, vz, mode="max_ground")
-                    clr = vy - surf_y
-                    if -0.02 <= clr <= 0.12:
+                on_exact_mat0 = point_on_fsb_mat0(ts_road, vx, vz)
+                road_y = ts_road.surface_y(vx, vz, mode="road") if on_exact_mat0 else None
+                # Authorized explicit paint/marking overlay: strictly <= +2.5 cm above live FSB GM_ASPHALT
+                if on_exact_mat0 and is_authorized_marking_mat(mn):
+                    clr = vy - road_y
+                    if -0.02 <= clr <= 0.025:
                         authorized_marking_verts += 1
                         continue
-                # Authorized conforming junction resurface overlay (Z2_JunctionResurfaceAsphalt) sitting
-                # above the rendered FSB ground triangle (never burying/clipping the road; seam-seal
-                # vertices beside steep legacy slab steps read up to ~0.19 m over the exact local sample)
-                if "resurfaceasphalt" in mn.lower():
-                    surf_y = ts_road.surface_y(vx, vz, mode="max_ground")
-                    clr = vy - surf_y
-                    if -0.005 <= clr <= 0.20:
+                # Authorized flush junction resurface / road-flare overlay:
+                #   - never hovers > +2.5 cm above live FSB GM_ASPHALT (was +6..+22 cm raised lip)
+                #   - seam/edge vertices may sit slightly below road_y where legacy FSB old-asphalt
+                #     steps sit above the carriageway triangle (embedded, never floating)
+                if on_exact_mat0 and ("resurfaceasphalt" in mn.lower() or "roadflareasphalt" in mn.lower()):
+                    clr = vy - road_y
+                    if -0.15 <= clr <= 0.025:
                         authorized_marking_verts += 1
                         continue
-                # Curb/sidewalk apron boundary seal up to ~2.5 cm outside the exact FSB GM_ASPHALT edge
-                # (coarse 0.25 m asph grid rounding flags adjacent outside-edge vertices; exact mat0 test clears them)
-                if not point_on_fsb_mat0(ts_road, vx, vz):
+                # Outside exact FSB GM_ASPHALT (coarse 0.25 m grid rounding flags adjacent edge vertices)
+                if not on_exact_mat0:
                     boundary_seal_verts += 1
                     continue
                 ground_road_hits += 1

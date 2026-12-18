@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.9152,
+    "size_mib": 2.0702,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -21,7 +21,7 @@
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
     "wavy_curb_max_curv": 0.00216,
-    "max_parking_above_fsb_m": 0.022,
+    "max_parking_above_fsb_m": 0.02,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 15.7,
     "mask_overlaps": 0,
@@ -946,7 +946,7 @@
           -513.48,
           -504.19
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "COURT_W23",
@@ -956,7 +956,7 @@
           -526.1,
           -517.86
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "COURT_W56",
@@ -966,7 +966,7 @@
           -540.5,
           -531.92
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "LANE_W_core",
@@ -976,7 +976,7 @@
           -535.42,
           -514.78
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_W1",
@@ -986,7 +986,7 @@
           -510.61,
           -507.16
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_W2",
@@ -996,7 +996,7 @@
           -523.41,
           -520.64
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_W3",
@@ -1006,7 +1006,7 @@
           -523.41,
           -519.84
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_W4",
@@ -1016,7 +1016,7 @@
           -511.64,
           -508.19
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_W5",
@@ -1026,7 +1026,7 @@
           -536.29,
           -533.86
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_W6",
@@ -1036,7 +1036,7 @@
           -537.81,
           -534.71
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_E1",
@@ -1046,7 +1046,7 @@
           -489.51,
           -487.46
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_E7",
@@ -1056,7 +1056,7 @@
           -476.56,
           -474.67
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_E2",
@@ -1066,7 +1066,7 @@
           -533.51,
           -526.62
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_E4",
@@ -1076,7 +1076,7 @@
           -514.07,
           -512.0
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "WK_E8",
@@ -1086,7 +1086,7 @@
           -505.1,
           -495.12
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_W1_N",
@@ -1096,7 +1096,7 @@
           -519.47,
           -515.3
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_W2_S",
@@ -1106,7 +1106,7 @@
           -520.3,
           -516.13
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_W3_N",
@@ -1116,7 +1116,7 @@
           -532.27,
           -528.1
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_W4_S",
@@ -1126,7 +1126,7 @@
           -503.5,
           -499.88
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_W5_S",
@@ -1136,7 +1136,7 @@
           -533.5,
           -529.35
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_W6_N",
@@ -1146,7 +1146,7 @@
           -546.67,
           -542.5
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_E1_N",
@@ -1156,7 +1156,7 @@
           -498.29,
           -494.46
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_E7_S",
@@ -1166,7 +1166,7 @@
           -472.78,
           -468.76
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_E2_S",
@@ -1176,7 +1176,7 @@
           -529.54,
           -525.81
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_E4_S",
@@ -1186,7 +1186,7 @@
           -510.37,
           -506.46
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
       },
       {
         "name": "DRV_E8_N",
@@ -1196,7 +1196,58 @@
           -513.78,
           -509.49
         ],
-        "max_above_fsb_m": 0.022
+        "max_above_fsb_m": 0.02
+      }
+    ],
+    "hedges": [
+      {
+        "name": "hedge",
+        "height": 1.05,
+        "width": 0.62,
+        "stations": 32,
+        "card_only": true
+      },
+      {
+        "name": "hedge",
+        "height": 1.0,
+        "width": 0.6,
+        "stations": 35,
+        "card_only": true
+      },
+      {
+        "name": "hedge",
+        "height": 0.98,
+        "width": 0.58,
+        "stations": 25,
+        "card_only": true
+      },
+      {
+        "name": "hedge",
+        "height": 1.02,
+        "width": 0.6,
+        "stations": 21,
+        "card_only": true
+      },
+      {
+        "name": "hedge",
+        "height": 0.95,
+        "width": 0.58,
+        "stations": 16,
+        "card_only": true
+      },
+      {
+        "name": "hedge",
+        "height": 0.94,
+        "width": 0.56,
+        "stations": 7,
+        "card_only": true
+      },
+      {
+        "name": "hedge",
+        "height": 0.92,
+        "width": 0.56,
+        "stations": 10,
+        "card_only": true
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "zone": "ZOB",
   "zone_id": "bz_zob_parkhaus_interior",
-  "count": 44,
+  "count": 47,
   "boxes": [
     {
       "id": "zob_ph_col_eg_0",
@@ -1102,6 +1102,81 @@
         -53.25
       ],
       "tag": "curb"
+    },
+    {
+      "id": "zob_ph_conn_south_wall",
+      "kind": "parapet",
+      "landmark_id": "bz_zob_parkhaus_interior",
+      "cx": 651.0,
+      "cz": -69.21,
+      "length": 6.64,
+      "width": 0.22,
+      "yawDeg": 0.0,
+      "baseY": 208.65,
+      "height": 2.05,
+      "minX": 647.68,
+      "maxX": 654.32,
+      "minZ": -69.32,
+      "maxZ": -69.1,
+      "minY": 208.65,
+      "maxY": 210.7,
+      "aabb": [
+        647.68,
+        654.32,
+        -69.32,
+        -69.1
+      ],
+      "tag": "parapet"
+    },
+    {
+      "id": "zob_ph_conn_north_guard",
+      "kind": "parapet",
+      "landmark_id": "bz_zob_parkhaus_interior",
+      "cx": 623.45,
+      "cz": -67.78,
+      "length": 5.4,
+      "width": 0.24,
+      "yawDeg": 0.0,
+      "baseY": 209.85,
+      "height": 1.0,
+      "minX": 620.75,
+      "maxX": 626.15,
+      "minZ": -67.9,
+      "maxZ": -67.66,
+      "minY": 209.85,
+      "maxY": 210.85,
+      "aabb": [
+        620.75,
+        626.15,
+        -67.9,
+        -67.66
+      ],
+      "tag": "parapet"
+    },
+    {
+      "id": "zob_ph_og1_sw_step_guard",
+      "kind": "parapet",
+      "landmark_id": "bz_zob_parkhaus_interior",
+      "cx": 650.885,
+      "cz": -73.5,
+      "length": 6.87,
+      "width": 0.24,
+      "yawDeg": 0.0,
+      "baseY": 211.09,
+      "height": 2.12,
+      "minX": 647.45,
+      "maxX": 654.32,
+      "minZ": -73.62,
+      "maxZ": -73.38,
+      "minY": 211.09,
+      "maxY": 213.21,
+      "aabb": [
+        647.45,
+        654.32,
+        -73.62,
+        -73.38
+      ],
+      "tag": "parapet"
     }
   ]
 }

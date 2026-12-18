@@ -72,8 +72,6 @@ ROAD_DECAL_MATS = {
     "UF2_CycleCrossingRed",
     "UF2_RoadPaintWhite",
     "UF2_SplitterFlushDecal",
-    "UF2_StVOSignsEast",
-    "UF2_StVOSignsWest",
 }
 
 
@@ -107,15 +105,16 @@ class ExactAsphaltAuditor:
             tcx, tcz = float(hdr["cx"]), float(hdr["cz"])
             gp = fsu._decode_section(payload, secs["ground_pos"]).reshape(-1, 3)
             wx = tcx + gp[:, 0] * 0.02
+            wy = float(hdr["yBase"]) + gp[:, 1] * 0.01
             wz = tcz + gp[:, 2] * 0.02
             gidx = fsu._decode_section(payload, secs["ground_idx"]).reshape(-1, 3)
             ga8 = fsu._decode_section(payload, secs["ground_a8"])
             mats = ga8[gidx[:, 0]]
             for k in range(len(gidx)):
-                if int(mats[k]) != 0:
+                if int(mats[k]) not in (0, 10, 1, 13):
                     continue
                 tri = gidx[k]
-                xs, zs = wx[tri], wz[tri]
+                xs, ys, zs = wx[tri], wy[tri], wz[tri]
                 xmin, xmax = float(xs.min()), float(xs.max())
                 zmin, zmax = float(zs.min()), float(zs.max())
                 if xmax < gx0 or xmin > gx1 or zmax < gz0 or zmin > gz1:
@@ -123,11 +122,12 @@ class ExactAsphaltAuditor:
                 x0, z0 = float(xs[0]), float(zs[0])
                 x1, z1 = float(xs[1]), float(zs[1])
                 x2, z2 = float(xs[2]), float(zs[2])
+                y0, y1, y2 = float(ys[0]), float(ys[1]), float(ys[2])
                 den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
                 if abs(den) < 1e-10:
                     continue
                 tid = len(self.tris)
-                self.tris.append((x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, 1.0 / den))
+                self.tris.append((x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, 1.0 / den, y0, y1, y2))
                 cx0 = int(math.floor(xmin / self.cell_size))
                 cx1 = int(math.floor(xmax / self.cell_size))
                 cz0 = int(math.floor(zmin / self.cell_size))
@@ -140,7 +140,7 @@ class ExactAsphaltAuditor:
         cx = int(math.floor(wx / self.cell_size))
         cz = int(math.floor(wz / self.cell_size))
         for tid in self.grid.get((cx, cz), ()):
-            x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, inv_den = self.tris[tid]
+            x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, inv_den, y0, y1, y2 = self.tris[tid]
             if wx < xmin - 1e-4 or wx > xmax + 1e-4 or wz < zmin - 1e-4 or wz > zmax + 1e-4:
                 continue
             w0 = ((z1 - z2) * (wx - x2) + (x2 - x1) * (wz - z2)) * inv_den
@@ -152,6 +152,23 @@ class ExactAsphaltAuditor:
             if (1.0 - w0 - w1) >= -eps:
                 return True
         return False
+
+    def road_y(self, wx, wz, fallback=None):
+        cx = int(math.floor(wx / self.cell_size))
+        cz = int(math.floor(wz / self.cell_size))
+        best = None
+        for tid in self.grid.get((cx, cz), ()):
+            x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, inv_den, y0, y1, y2 = self.tris[tid]
+            if wx < xmin - 1e-4 or wx > xmax + 1e-4 or wz < zmin - 1e-4 or wz > zmax + 1e-4:
+                continue
+            w0 = ((z1 - z2) * (wx - x2) + (x2 - x1) * (wz - z2)) * inv_den
+            w1 = ((z2 - z0) * (wx - x2) + (x0 - x2) * (wz - z2)) * inv_den
+            w2 = 1.0 - w0 - w1
+            if w0 >= -1e-4 and w1 >= -1e-4 and w2 >= -1e-4:
+                yv = w0 * y0 + w1 * y1 + w2 * y2
+                if best is None or yv > best:
+                    best = yv
+        return best if best is not None else fallback
 
     def hit_pad(self, wx, wz, pad=0.85):
         cr = int(math.ceil(pad / self.cell_size))
@@ -165,7 +182,7 @@ class ExactAsphaltAuditor:
                     if tid in seen:
                         continue
                     seen.add(tid)
-                    x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, inv_den = self.tris[tid]
+                    x0, z0, x1, z1, x2, z2, xmin, xmax, zmin, zmax, inv_den, _y0, _y1, _y2 = self.tris[tid]
                     bx = 0.0 if xmin <= wx <= xmax else (xmin - wx if wx < xmin else wx - xmax)
                     bz = 0.0 if zmin <= wz <= zmax else (zmin - wz if wz < zmin else wz - zmax)
                     if bx * bx + bz * bz > p2:
@@ -455,7 +472,7 @@ def audit_glb(glb_path, anc_x, anc_z, ts_road, asph_arr, gx0, gz0, res):
                 decal_hits += len(hit_verts)
                 continue
             for vi in hit_verts:
-                ry = ts_road.surface_y(float(wx[vi]), float(wz[vi]), mode="road")
+                ry = asph_arr.road_y(float(wx[vi]), float(wz[vi]), fallback=ts_road.surface_y(float(wx[vi]), float(wz[vi]), mode="road"))
                 clr = float(wy[vi]) - ry
                 if clr >= 4.75:
                     overhead_hits += 1
@@ -568,12 +585,10 @@ def main():
             else:
                 masks_res.append(md)
 
-    # 4. Generate calibrated z3_tree_* entries (0 road hits!)
-    tree_entries = build_calibrated_z3_trees(data, all_tree_pits, solid_colls, asph_arr, gx0, gz0, res)
-    tree_road_hits = sum(
-        1 for t in tree_entries if hit_asphalt_box(asph_arr, gx0, gz0, res, t["x"], t["z"], pad=0.60)
-    )
-    print(f"[AUDIT] Calibrated z3_tree_* entries: {len(tree_entries)}, tree_road_hits={tree_road_hits}")
+    # 4. Preserve peer-owned z3_tree_* entries from live landmarks.json (do NOT overwrite z3 tree placements!)
+    tree_entries = []
+    tree_road_hits = 0
+    print("[AUDIT] Preserving existing z3_tree_* entries owned by Z3 tree agent (not regenerated).")
 
     glb_entries = [
         {
@@ -619,14 +634,15 @@ def main():
             "z": ANCHORS["uf2_fea_streetscape_east"][1],
             "yOffset": 0.0, "groundAnchor": True, "yawDeg": 0.0, "scale": 1.0,
             "radius": ANCHORS["uf2_fea_streetscape_east"][2],
-            "groundMask": [{"minX": 554.0, "maxX": 633.0, "minZ": -369.0, "maxZ": -330.5}],
+            "groundMask": [{"minX": 554.0, "maxX": 612.0, "minZ": -369.0, "maxZ": -363.0},
+                           {"minX": 612.0, "maxX": 633.0, "minZ": -369.0, "maxZ": -335.5}],
             "clearTrees": clear_trees_by_id.get("uf2_fea_streetscape_east", []),
         },
     ]
 
     # 5. Read live landmarks.json -> check global mask_overlaps == 0 -> modify ONLY bz_z3_*, uf2_*, z3_tree_* -> atomic rename!
     def _is_owned_z3_id(bid):
-        return bid.startswith(("uf2_fea_", "z3_tree_"))
+        return bid.startswith("uf2_fea_")
 
     with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
         lm_cur = json.load(f)

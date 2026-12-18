@@ -4,16 +4,16 @@
   "id": "bz_mz27_30_east_gateway",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_27_30_east_gateway/exports/bz_mz27_30_east_gateway.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz27_30_east_gateway.glb",
-  "size_mib": 2.4782,
+  "size_mib": 2.4576,
   "within_2_50_mib": true,
   "actual_bbox": [
-    1060.18,
+    1060.13,
     1223.02,
     -500.49,
     -344.03
   ],
   "strict_bbox_clip_ok": true,
-  "vertices_checked": 50522,
+  "vertices_checked": 49823,
   "redzone_mask_outside_vertices": 0,
   "redzone_mask_outside_samples": [],
   "road_hits": 0,
@@ -57,7 +57,7 @@
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4782,
+    "size_mib": 2.4576,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,

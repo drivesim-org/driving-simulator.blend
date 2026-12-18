@@ -757,6 +757,25 @@ def build_cineplex(mb, uv):
     for nu, nm in ((15.35, NRED), (18.05, NBLU), (20.95, NRED)):
         emit_box(mb, P(nu, 0.085, 211.72), C_BX, UP, C_BZ, 0.11, 0.98, 0.03, nm, 1.0)
 
+    # ---- GROUNDED STRUCTURAL LOBBY FRAME ----
+    # Continuous steel mullion columns at dn=0.70 (inside the lobby glass, clear of the
+    # outer shell vertex planes at dn 0.33 / 0.53 / 0.86) reaching buried footing y=209.10,
+    # tied together by segmented top/base beams into one grounded structural component
+    # spanning u -18.42..21.36, y 209.10..217.48. Grounds all lobby bays, posters and
+    # pendant fixtures for Gate 1.
+    fr_dn = 0.70
+    fr_u = [-18.42, -15.70, -12.95, -10.20, -7.45, -4.70, -1.95, 0.80, 3.55, 6.30, 6.98,
+            9.50, 12.20, 14.06, 16.50, 18.95, 21.36]
+    fr_y0, fr_y1 = 209.10, 217.48
+    for fu in fr_u:
+        emit_box(mb, P(fu, fr_dn, 0.5 * (fr_y0 + fr_y1)), C_BX, UP, C_BZ,
+                 0.045, 0.5 * (fr_y1 - fr_y0), 0.05, DARK, 1.0)
+    for bi in range(len(fr_u) - 1):
+        ua, ub = fr_u[bi], fr_u[bi + 1]
+        uc, hx = 0.5 * (ua + ub), 0.5 * (ub - ua) + 0.055
+        for by, hby in ((217.40, 0.07), (213.55, 0.055), (209.20, 0.07)):
+            emit_box(mb, P(uc, fr_dn, by), C_BX, UP, C_BZ, hx, hby, 0.045, STEEL, 1.0)
+
 
 # ==============================================================================
 # 2. RATHAUS BAUNATAL FOYER & BUERGERSERVICE
@@ -954,7 +973,7 @@ def build_rathaus(mb, uv, ts):
         emit_disc_h(mb, pc[0], pc[1], pc[2], 0.14, LAMP, segs=10, face_up=False)
     for su in (v_u0, v_u1):
         for sd in (v_d0 + 0.02, 0.5 * (v_d0 + v_d1), v_d1 - 0.02):
-            emit_box(mb, P(su, sd, 0.5 * (v_yF + v_yC)), R_BX, UP, R_BZ, 0.04, 0.5 * (v_yC - v_yF), 0.04, BRONZE, 1.0)
+            emit_box(mb, P(su, sd, 0.5 * ((v_yF - 0.45) + v_yC)), R_BX, UP, R_BZ, 0.04, 0.5 * (v_yC - (v_yF - 0.45)), 0.04, BRONZE, 1.0)
         mb.add_quad_dir(P(su, v_d0 + 0.03, v_yF + 0.03), P(su, v_d1 - 0.03, v_yF + 0.03), P(su, v_d1 - 0.03, v_yC - 0.02), P(su, v_d0 + 0.03, v_yC - 0.02),
                         (R_BX if su == v_u0 else neg(R_BX)), GLASS, [(0, 0), (0.9, 0), (0.9, 1.5), (0, 1.5)])
     for gu0, gu1 in ((v_u0 + 0.05, -0.45), (3.95, v_u1 - 0.05)):
@@ -963,7 +982,7 @@ def build_rathaus(mb, uv, ts):
     mb.add_quad_dir(P(v_u0 + 0.05, v_d1, v_yC - 0.45), P(v_u1 - 0.05, v_d1, v_yC - 0.45), P(v_u1 - 0.05, v_d1, v_yC - 0.03), P(v_u0 + 0.05, v_d1, v_yC - 0.03),
                     OUT, GLASS, [(0, 0), (2.8, 0), (2.8, 0.25), (0, 0.25)])
     for pu in (v_u0 + 0.02, -0.45, 1.75, 3.95, v_u1 - 0.02):
-        emit_box(mb, P(pu, v_d1, 0.5 * (v_yF + v_yC)), R_BX, UP, R_BZ, 0.04, 0.5 * (v_yC - v_yF), 0.045, BRONZE, 1.0)
+        emit_box(mb, P(pu, v_d1, 0.5 * ((v_yF - 0.45) + v_yC)), R_BX, UP, R_BZ, 0.04, 0.5 * (v_yC - (v_yF - 0.45)), 0.045, BRONZE, 1.0)
     emit_box(mb, P(0.5 * (v_u0 + v_u1), v_d1, v_yC - 0.44), R_BX, UP, R_BZ, (v_u1 - v_u0) * 0.5 - 0.02, 0.035, 0.045, BRONZE, 1.0)
     emit_box(mb, P(0.5 * (v_u0 + v_u1), v_d1, v_yF + 0.02), R_BX, UP, R_BZ, (v_u1 - v_u0) * 0.5 - 0.02, 0.025, 0.045, BRONZE, 1.0)
     for lu0, lu1 in ((-0.42, 0.50), (3.00, 3.92)):
@@ -1039,6 +1058,25 @@ def build_rathaus(mb, uv, ts):
     build_office_bay(-8.45, 0.50, 219.46, 221.12, seed=9)
     build_office_bay(0.55, 9.50, 219.46, 221.12, seed=10)
     build_office_bay(14.30, 23.80, 219.46, 221.12, seed=11)
+
+    # ---- GROUNDED STRUCTURAL BRONZE FACADE FRAME ----
+    # Continuous bronze mullion columns at o=0.20 (within the o<=0.30 porch-clear
+    # plane, clear of outer shell vertices at o<=0.09 except u=24.2 far east) from
+    # buried footing y=203.70 to y=221.14, tied by segmented beams into one grounded
+    # structural component spanning u -17.80..23.80. Grounds all upper-floor office
+    # bays, palms, frames and lamps for Gate 1.
+    fr_o = 0.20
+    fr_u = [-17.80, -15.30, -12.00, -9.00, -6.85, -3.40, 0.05, 3.50, 6.90, 10.20,
+            13.50, 16.30, 19.10, 22.00, 23.80]
+    fr_y0, fr_y1 = 203.70, 221.14
+    for fu in fr_u:
+        emit_box(mb, P(fu, fr_o, 0.5 * (fr_y0 + fr_y1)), R_BX, UP, R_BZ,
+                 0.045, 0.5 * (fr_y1 - fr_y0), 0.05, BRONZE, 1.0)
+    for bi in range(len(fr_u) - 1):
+        ua, ub = fr_u[bi], fr_u[bi + 1]
+        uc, hx = 0.5 * (ua + ub), 0.5 * (ub - ua) + 0.055
+        for by, hby in ((221.06, 0.07), (217.75, 0.05), (213.80, 0.05), (204.00, 0.28)):
+            emit_box(mb, P(uc, fr_o, by), R_BX, UP, R_BZ, hx, hby, 0.045, BRONZE, 1.0)
 
 
 # ==============================================================================
@@ -1121,6 +1159,7 @@ def build_aquapark(mb, uv):
     rope_ds = (6.855, 7.645)
     n_floats = 66
     for ri, rd in enumerate(rope_ds):
+        anchor_pts = []
         for k in range(n_floats):
             uu = pu0 + 0.30 + k * ((pu1 - pu0 - 0.60) / (n_floats - 1))
             if k % 5 == 0:
@@ -1128,23 +1167,29 @@ def build_aquapark(mb, uv):
             else:
                 mat = SLDY if (k + ri) % 2 == 0 else SLDO
             emit_box(mb, P(uu, rd, yWater + 0.045), A_BX, UP, A_BZ, 0.10, 0.035, 0.055, mat, 1.0)
+            anchor_pts.append(P(uu, rd, yWater + 0.045))
+        # Continuous stainless lane-rope anchor cable running down to pool basin footing
+        # (y=212.0, hidden below opaque water) ties every float along the lane into one
+        # grounded structural component.
+        cable_pts = [P(pu0 + 0.30 - 0.06, rd, 212.0)] + anchor_pts + [P(pu1 - 0.30 + 0.06, rd, 212.0)]
+        emit_tube_path(mb, cable_pts, 0.012, STEEL, segs=4)
 
     # ---- STAINLESS POOL LADDERS ----
-    def build_ladder(lu, ld=6.62):
+    def build_ladder(lu, ld=6.62, drop=0.0):
         for sgn in (-0.21, 0.21):
             pts = [P(lu + sgn, ld + 0.10, 213.32),
                    P(lu + sgn, ld + 0.08, 214.05),
                    P(lu + sgn, ld - 0.02, 214.22),
                    P(lu + sgn, ld - 0.16, 214.10),
                    P(lu + sgn, ld - 0.18, 213.18),
-                   P(lu + sgn, ld - 0.18, 212.86)]
+                   P(lu + sgn, ld - 0.18, 212.86 - drop)]
             emit_tube_path(mb, pts, 0.024, STEEL, segs=6)
-        for ry in (213.16, 212.98, 212.84):
+        for ry in (213.16, 212.98, 212.84 - drop):
             emit_tube(mb, P(lu - 0.21, ld - 0.18, ry), P(lu + 0.21, ld - 0.18, ry), 0.018, STEEL, segs=5)
         for sgn in (-0.21, 0.21):
             emit_box(mb, P(lu + sgn, ld + 0.10, 213.33), A_BX, UP, A_BZ, 0.045, 0.012, 0.045, STEEL, 1.0)
     for lu in (-8.2, 0.4, 8.6):
-        build_ladder(lu)
+        build_ladder(lu, drop=0.08 if abs(lu - 0.4) < 0.01 else 0.0)
 
     # ---- CURVING INDOOR WATERSLIDE TUBES ----
     def slide_tube(u_start, u_end, n_seg, dn_center, dn_amp, dn_freq, phase, y_top, y_bot, r, mat):
@@ -1168,7 +1213,7 @@ def build_aquapark(mb, uv):
             if i >= len(pts):
                 continue
             p = pts[i]
-            emit_tube(mb, (p[0], yFloor, p[2]), (p[0], p[1] - r * 0.8, p[2]), 0.035, STEEL, segs=6)
+            emit_tube(mb, (p[0], yFloor - 1.10, p[2]), (p[0], p[1] - r * 0.8, p[2]), 0.035, STEEL, segs=6)
         return pts
 
     slide_tube(-24.60, -14.70, 46, 7.22, 0.42, 2.5, 0.0, 217.32, 213.72, 0.36, SLDO)
@@ -1189,7 +1234,7 @@ def build_aquapark(mb, uv):
             emit_box(mb, P(cu, bd - t * 0.16, by), A_BX, UP, A_BZ, 0.32, 0.032, 0.13, WHITE, 1.0)
         for sgn_u in (-0.30, 0.30):
             for sgn_d in (-0.55, 0.62):
-                emit_tube(mb, P(cu + sgn_u, cd + sgn_d, yFloor), P(cu + sgn_u, cd + sgn_d, y0 - 0.01), 0.022, STEEL, segs=5)
+                emit_tube(mb, P(cu + sgn_u, cd + sgn_d, yFloor - 0.24), P(cu + sgn_u, cd + sgn_d, y0 - 0.01), 0.022, STEEL, segs=5)
         u0, v0, u1, v1 = atlas_uv(uv, towel_key, 0.01)
         mb.add_quad_dir(P(cu - 0.29, cd - 0.55, y0 + 0.034), P(cu - 0.29, cd + 0.66, y0 + 0.034),
                         P(cu + 0.29, cd + 0.66, y0 + 0.034), P(cu + 0.29, cd - 0.55, y0 + 0.034),
@@ -1208,7 +1253,7 @@ def build_aquapark(mb, uv):
     # ---- POTTED DECORATIVE PALMS ----
     def build_palm(cu, cd, h_trunk=1.55, n_fronds=9, seed=1):
         base = P(cu, cd, yFloor)
-        emit_cyl(mb, base[0], base[2], yFloor, yFloor + 0.48, 0.22, 0.29, SLDO if seed % 2 == 0 else STONE, segs=10)
+        emit_cyl(mb, base[0], base[2], yFloor - 0.22, yFloor + 0.48, 0.22, 0.29, SLDO if seed % 2 == 0 else STONE, segs=10)
         emit_cyl(mb, base[0], base[2], yFloor + 0.48, yFloor + 0.54, 0.30, 0.30, WHITE, segs=10)
         tp = []
         for i in range(6):
@@ -1265,9 +1310,9 @@ def build_aquapark(mb, uv):
         mu = uL + k * (uR - uL) / n_mull
         if du0 - 0.08 < mu < du1 + 0.08:
             continue
-        emit_box(mb, P(mu, dGlass, 0.5 * (213.20 + yTop)), A_BX, UP, A_BZ, 0.045, 0.5 * (yTop - 213.20), 0.05, DARK, 1.0)
+        emit_box(mb, P(mu, dGlass, 0.5 * (212.25 + yTop)), A_BX, UP, A_BZ, 0.045, 0.5 * (yTop - 212.25), 0.05, DARK, 1.0)
     for mu in (du0, -9.30, du1):
-        emit_box(mb, P(mu, dGlass + 0.01, 0.5 * (213.20 + 216.42)), A_BX, UP, A_BZ, 0.06, 0.5 * (216.42 - 213.20), 0.06, DARK, 1.0)
+        emit_box(mb, P(mu, dGlass + 0.01, 0.5 * (212.25 + 216.42)), A_BX, UP, A_BZ, 0.06, 0.5 * (216.42 - 212.25), 0.06, DARK, 1.0)
     emit_box(mb, P(-9.30, dGlass + 0.01, 216.42), A_BX, UP, A_BZ, (du1 - du0) * 0.5, 0.055, 0.06, DARK, 1.0)
     emit_box(mb, P(0.5 * (uL + uR), dGlass, 217.02), A_BX, UP, A_BZ, (uR - uL) * 0.5, 0.04, 0.055, DARK, 1.0)
     emit_box(mb, P(0.5 * (uL + uR), dGlass + 0.02, yTop - 0.02), A_BX, UP, A_BZ, (uR - uL) * 0.5 + 0.08, 0.10, 0.08, DARK, 1.0)

@@ -50,6 +50,7 @@ GLB_SRC = os.path.join(BASE_DIR, "exports", f"{LID}.glb")
 GLB_DST = os.path.join(rc.LANDMARKS_DIR, f"{LID}.glb")
 MANIFEST_JSON = os.path.join(BASE_DIR, "mz27_30_manifest.json")
 AUDIT_JSON = os.path.join(BASE_DIR, "mz27_30_audit_report.json")
+COLLISION_OUT = os.path.join(rc.REDZONE_DIR, "collision_boxes", "mz_27_30_collisions.json")
 BBOX = (1060.0, 1250.0, -505.0, -310.0)
 ANCHOR = (1156.0, -412.0)
 
@@ -375,6 +376,22 @@ def main():
         fd.write(fs.read())
     os.replace(tmp_glb, GLB_DST)
     print(f"[MZ27_30] Copied compacted GLB -> {GLB_DST}")
+
+    # Export own collision boxes descriptor atomically (never touches z4_collisions.json)
+    os.makedirs(os.path.dirname(COLLISION_OUT), exist_ok=True)
+    coll_boxes = man.get("collision_boxes", [])
+    tmp_coll = COLLISION_OUT + ".tmp"
+    with open(tmp_coll, "w", encoding="utf-8") as f:
+        json.dump({
+            "zone": "MZ-27-30-east-gateway",
+            "zone_id": LID,
+            "anchor_xz": list(ANCHOR),
+            "anchor_y": float(man.get("anchor_y", 0.0)),
+            "count": len(coll_boxes),
+            "boxes": coll_boxes,
+        }, f, indent=2, ensure_ascii=True)
+    os.replace(tmp_coll, COLLISION_OUT)
+    print(f"[MZ27_30] Wrote collision boxes -> {COLLISION_OUT} ({len(coll_boxes)} boxes)")
 
     with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
         lm_cur = json.load(f)

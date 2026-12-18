@@ -288,6 +288,78 @@ def make_pbr_mat(name, diff_file, nor_file=None, rough_file=None,
     return mat
 
 
+def add_low_leaf_hedge(bm, uv_layer, p0_xy, p1_xy, z_fn, width=0.85, height=1.25,
+                       leaf_mat_idx=0, seed=1, layers=3, card_size=0.95, is_road_fn=None):
+    """
+    Lightweight clipped German low hedge built ONLY from sparse alpha-MASK leaf cards
+    (NO opaque core box, <= 3 crossed card layers per station -> minimal overdraw).
+    p0_xy, p1_xy are Blender local XY coords (already transformed via w2l_xy).
+    """
+    rng = random.Random(seed)
+    dx = p1_xy[0] - p0_xy[0]
+    dy = p1_xy[1] - p0_xy[1]
+    L = math.hypot(dx, dy)
+    if L < 0.25:
+        return 0
+    ux, uy = dx / L, dy / L
+    nx, ny = -uy, ux
+    step_s = max(0.95, card_size * 1.25)
+    n_st = max(2, int(round(L / step_s)))
+    U = Vector((ux, uy, 0.0))
+    N = Vector((nx, ny, 0.0))
+    Z = Vector((0.0, 0.0, 1.0))
+    emitted = 0
+    # 3 card orientations (front, back, transverse/crown) = exactly 3 quads per station.
+    ang_specs = (
+        (-1.0, 0.24, 0.86),
+        (1.0, 0.24, 0.86),
+        (0.0, 0.88, 0.30),
+    ) if layers >= 3 else (
+        (-0.5, 0.40, 0.85),
+        (0.5, 0.40, 0.85),
+    )
+    for i in range(n_st):
+        t = (i + 0.5) / n_st
+        cx = p0_xy[0] + dx * t
+        cy = p0_xy[1] + dy * t
+        if is_road_fn is not None and is_road_fn(cx, cy):
+            continue
+        # gentle organic height variation (+-6cm), clamped to [1.0 .. height]
+        zh = max(0.95, min(height, height + rng.uniform(-0.06, 0.06)))
+        z0 = float(z_fn(cx, cy))
+        for (side_k, z_frac, w_scale) in ang_specs:
+            yaw_j = rng.uniform(-0.28, 0.28)
+            tilt_j = rng.uniform(-0.16, 0.16)
+            horiz = (U * math.cos(yaw_j) + N * math.sin(yaw_j)).normalized()
+            if abs(side_k) > 0.5:
+                # vertical side-facing leaf card slightly staggered front/back
+                cu = horiz
+                cv = (Z + N * (side_k * abs(tilt_j) * 0.5)).normalized()
+                pos = Vector((cx, cy, z0 + zh * 0.52)) + N * (side_k * width * 0.28)
+                hu = card_size * 0.56
+                hv = zh * 0.62
+            else:
+                # near-horizontal top crown card bridging the clipped hedge top
+                cu = (U * 0.92 + N * math.sin(yaw_j) * 0.55).normalized()
+                cv = (N * 0.95 - U * math.sin(yaw_j) * 0.35).normalized()
+                pos = Vector((cx, cy, z0 + zh * 0.97)) + N * rng.uniform(-width * 0.12, width * 0.12)
+                hu = card_size * 0.62
+                hv = width * 0.55 * w_scale
+            v0 = bm.verts.new(pos - cu * hu - cv * hv)
+            v1 = bm.verts.new(pos + cu * hu - cv * hv)
+            v2 = bm.verts.new(pos + cu * hu + cv * hv)
+            v3 = bm.verts.new(pos - cu * hu + cv * hv)
+            try:
+                f = bm.faces.new((v0, v1, v2, v3))
+                f.material_index = int(leaf_mat_idx)
+                for lp, uvv in zip(f.loops, ((0.02, 0.02), (0.98, 0.02), (0.98, 0.98), (0.02, 0.98))):
+                    lp[uv_layer].uv = uvv
+                emitted += 1
+            except ValueError:
+                pass
+    return emitted
+
+
 class UF1Builder:
     """High-precision BMesh geometry builder with outward normals, UVs, and architectural micro-assets."""
 

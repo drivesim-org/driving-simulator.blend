@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.826,
+    "size_mib": 1.7928,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,7 +20,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.01039,
+    "wavy_curb_max_curv": 0.01208,
     "max_parking_above_fsb_m": 0.022,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 15.74,
@@ -964,23 +964,23 @@
     "kerb_profiles": [
       {
         "name": "KA_north_west_continuous",
-        "n_pts": 121,
-        "length_m": 162.2,
-        "max_curv_fine": 0.01039,
-        "max_curv_1m": 0.01453,
-        "max_step_1m": 0.0175,
-        "min_gap_vs_fsb_kerb_m": 0.03,
-        "max_gap_vs_fsb_kerb_m": 0.035
+        "n_pts": 129,
+        "length_m": 162.94,
+        "max_curv_fine": 0.01208,
+        "max_curv_1m": 0.01181,
+        "max_step_1m": 0.0212,
+        "min_gap_vs_fsb_kerb_m": 0.02,
+        "max_gap_vs_fsb_kerb_m": 0.025
       },
       {
         "name": "KB_south_east_continuous",
-        "n_pts": 86,
-        "length_m": 111.74,
-        "max_curv_fine": 0.00491,
-        "max_curv_1m": 0.00584,
-        "max_step_1m": 0.0331,
-        "min_gap_vs_fsb_kerb_m": 0.03,
-        "max_gap_vs_fsb_kerb_m": 0.035
+        "n_pts": 89,
+        "length_m": 112.34,
+        "max_curv_fine": 0.00659,
+        "max_curv_1m": 0.00644,
+        "max_step_1m": 0.0354,
+        "min_gap_vs_fsb_kerb_m": 0.02,
+        "max_gap_vs_fsb_kerb_m": 0.025
       }
     ],
     "bldg_custom_details": [

@@ -71,7 +71,7 @@ ITEMS = [
     # --- Herkules E-Center / Marktplatz Civic ---
     {"id": "sw_ecenter_lane_1",  "kind": "cart_shelter", "x": 876.0,  "z": -207.0,  "yaw": 90, "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/Marktplatz"},
     {"id": "sw_ecenter_lane_2",  "kind": "cart_shelter", "x": 876.0,  "z": -190.0,  "yaw": 90, "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/Marktplatz"},
-    {"id": "sw_ecenter_south_1", "kind": "cart_shelter", "x": 945.0,  "z": -47.0,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "red",       "zone": "ECenter/South"},
+    {"id": "sw_ecenter_south_1", "kind": "cart_shelter", "x": 950.0,  "z": -47.0,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "red",       "zone": "ECenter/South"},
     {"id": "sw_ecenter_south_2", "kind": "cart_shelter", "x": 953.0,  "z": -47.3,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/South"},
     {"id": "py_ecenter_lane",    "kind": "pylon",        "x": 875.5,  "z": -220.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "ECENTER",    "H": 4.15, "zone": "ECenter/Marktplatz"},
     {"id": "py_ecenter_south",   "kind": "pylon",        "x": 961.0,  "z": -48.8,   "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "PARKEN",     "H": 3.85, "zone": "ECenter/South"},
@@ -116,9 +116,9 @@ ITEMS = [
     # --- Kirchbaunaer Str Commercial Strip ---
     {"id": "sw_kirch_1",         "kind": "cart_shelter", "x": 972.0,  "z": -276.0,  "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",       "zone": "Kirchbaunaer"},
     {"id": "sw_kirch_2",         "kind": "cart_shelter", "x": 981.0,  "z": -276.0,  "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",       "zone": "Kirchbaunaer"},
-    {"id": "py_kirch_1",         "kind": "pylon",        "x": 992.5,  "z": -285.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "KIRCHBAUNAER","H": 3.95, "zone": "Kirchbaunaer"},
+    {"id": "py_kirch_1",         "kind": "pylon",        "x": 992.5,  "z": -286.25, "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "KIRCHBAUNAER","H": 3.95, "zone": "Kirchbaunaer"},
     {"id": "py_kirch_2",         "kind": "pylon",        "x": 1002.5, "z": -274.0,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 3.95, "zone": "Kirchbaunaer"},
-    {"id": "ev_kirch",           "kind": "ev_station",   "x": 1004.0, "z": -275.5,  "yaw": 0,  "L": 1.2,  "W": 1.3,  "zone": "Kirchbaunaer"},
+    {"id": "ev_kirch",           "kind": "ev_station",   "x": 1004.0, "z": -274.75, "yaw": 0,  "L": 1.2,  "W": 1.3,  "zone": "Kirchbaunaer"},
     {"id": "lc_kirch_1",         "kind": "light_column", "x": 966.0,  "z": -276.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.6,  "zone": "Kirchbaunaer"},
 ]
 
@@ -156,6 +156,45 @@ def make_atlas_mat(name, png_filename, roughness=0.30, metallic=0.06, double_sid
     tex.image = img
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     mat.use_backface_culling = not bool(double_sided)
+    return mat
+
+
+def make_planter_mask_mat(name="SF_PlanterGreensMaskDE"):
+    """Alpha-MASK clipped boxwood foliage card material (0 opaque box cores)."""
+    import bpy
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    mat.use_backface_culling = False
+    if hasattr(mat, "blend_method"):
+        mat.blend_method = "CLIP"
+    if hasattr(mat, "alpha_threshold"):
+        mat.alpha_threshold = 0.42
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Metallic"].default_value = 0.0
+    bsdf.inputs["Roughness"].default_value = 0.86
+    if "Emission Strength" in bsdf.inputs:
+        bsdf.inputs["Emission Strength"].default_value = 0.0
+    if "Emission Color" in bsdf.inputs:
+        bsdf.inputs["Emission Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    p = os.path.join(TEX_DIR, "sf_planter_greens_mask.png")
+    img = bpy.data.images.load(p, check_existing=True)
+    img.name = "sf_planter_greens_mask.png"
+    img.colorspace_settings.name = "sRGB"
+    img.pack()
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    gt = nt.nodes.new("ShaderNodeMath")
+    gt.operation = "GREATER_THAN"
+    gt.inputs[1].default_value = 0.42
+    nt.links.new(tex.outputs["Alpha"], gt.inputs[0])
+    nt.links.new(gt.outputs["Value"], bsdf.inputs["Alpha"])
     return mat
 
 
@@ -455,7 +494,7 @@ def emit_sign_quad(mb, cx, cz, normal_w, yc, w_plate, h_plate, uv_rect, mat_name
 # 1. German Supermarket Shopping Cart Shelter (Einkaufswagenbox)
 # ==============================================================================
 
-def build_cart_shelter(mb, it, uv_data, y_ref, y_bot):
+def build_cart_shelter(mb, it, uv_data, y_ref, y_bot, idx=None):
     cx, cz, u_w, v_w, up = item_basis(it)
     L = float(it["L"])      # 2.5 m along u
     W = float(it["W"])      # 1.35 m along v
@@ -470,8 +509,29 @@ def build_cart_shelter(mb, it, uv_data, y_ref, y_bot):
             wx = cx + u_w[0] * pu + v_w[0] * pv
             wz = cz + u_w[2] * pu + v_w[2] * pv
             emit_cylinder(mb, wx, wz, y_bot, y_ref + 2.02, 0.030, 0.030, steel, segs=8)
-            # concrete footing collar at surface
-            emit_box(mb, (wx, y_ref + 0.03, wz), u_w, v_w, up, 0.075, 0.075, 0.055, "SF_ConcreteDE")
+            # Local-ground conformal concrete footing collar (4 top corners each at local ground +2.2 cm, buried below)
+            hc = 0.075
+            c_pts = []
+            for su_ in (-1.0, 1.0):
+                for sv_ in (-1.0, 1.0):
+                    qx_ = wx + u_w[0] * su_ * hc + v_w[0] * sv_ * hc
+                    qz_ = wz + u_w[2] * su_ * hc + v_w[2] * sv_ * hc
+                    gy_ = (idx.max_ground_y(qx_, qz_) if idx is not None else y_ref)
+                    c_pts.append((qx_, gy_ + 0.022, qz_, gy_))
+            yb_c = min(y_bot, min(p[3] for p in c_pts) - 0.25)
+            # top quad (flush conformal) + 4 side quads down to yb_c
+            t0, t1, t2, t3 = c_pts[0], c_pts[2], c_pts[3], c_pts[1]
+            mb.add_quad_dir((t0[0], t0[1], t0[2]), (t1[0], t1[1], t1[2]),
+                            (t2[0], t2[1], t2[2]), (t3[0], t3[1], t3[2]),
+                            (0.0, 1.0, 0.0), "SF_ConcreteDE",
+                            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+            for ci_ in range(4):
+                a_ = c_pts[ci_]; b_ = c_pts[(ci_ + 1) % 4]
+                ab = (a_[0], yb_c, a_[2]); bb = (b_[0], yb_c, b_[2])
+                mx_ = 0.5 * (a_[0] + b_[0]) - wx; mz_ = 0.5 * (a_[2] + b_[2]) - wz
+                mb.add_quad_dir((a_[0], a_[1], a_[2]), (b_[0], b_[1], b_[2]), bb, ab,
+                                (mx_, 0.0, mz_), "SF_ConcreteDE",
+                                [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
 
     # Side bumper rails (both long sides, 2 heights) + back rail + front lower bumper
     rail_ys = [0.52, 1.06]
@@ -612,7 +672,7 @@ def build_pylon(mb, it, uv_data, y_ref, y_bot):
 # 3. Civic Flagpoles (Fahnenmasten) with draped vertical cloth banners
 # ==============================================================================
 
-def build_flagpole(mb, it, uv_data, y_ref, y_bot):
+def build_flagpole(mb, it, uv_data, y_ref, y_bot, idx=None):
     cx, cz, u_w, v_w, up = item_basis(it)
     H = float(it.get("H", 7.6))
     banner_key = it.get("banner", "BAUNATAL")
@@ -622,24 +682,44 @@ def build_flagpole(mb, it, uv_data, y_ref, y_bot):
     dx, dz = bd[0] / bl, bd[1] / bl          # banner projection direction
     tx, tz = -dz, dx                         # banner width direction (perpendicular)
 
-    # Grounded concrete plinth base (0.42x0.42) + buried concrete footing down to y_bot
-    emit_box(mb, (cx, y_ref + 0.07, cz), u_w, v_w, up, 0.20, 0.20, 0.09, "SF_ConcreteDE", uv_scale=0.7)
-    fh = max(0.15, (y_ref - y_bot) * 0.5 + 0.05)
-    emit_box(mb, (cx, y_bot + fh, cz), u_w, v_w, up, 0.23, 0.23, fh, "SF_ConcreteDE", uv_scale=0.7)
-
+    # Grounded concrete plinth base (0.40x0.40) conformal 3x3 to local ground + buried footing
+    g_c = (idx.max_ground_y(cx, cz) if idx is not None else y_ref)
+    if idx is not None:
+        ppad = {}
+        for su in (-1.0, 0.0, 1.0):
+            for sv in (-1.0, 0.0, 1.0):
+                qx = cx + u_w[0] * su * 0.20 + v_w[0] * sv * 0.20
+                qz = cz + u_w[2] * su * 0.20 + v_w[2] * sv * 0.20
+                ppad[(su, sv)] = (qx, idx.max_ground_y(qx, qz) + 0.022, qz)
+        yc_bot = min(y_bot, min(p[1] for p in ppad.values()) - 0.95)
+        for su0, su1 in ((-1.0, 0.0), (0.0, 1.0)):
+            for sv0, sv1 in ((-1.0, 0.0), (0.0, 1.0)):
+                mb.add_quad_dir(ppad[(su0, sv0)], ppad[(su1, sv0)], ppad[(su1, sv1)], ppad[(su0, sv1)],
+                                (0.0, 1.0, 0.0), "SF_ConcreteDE",
+                                [(0.0, 0.0), (0.5, 0.0), (0.5, 0.5), (0.0, 0.5)], smooth=False)
+        ring = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
+        for ci in range(4):
+            a_ = ppad[ring[ci]]; b_ = ppad[ring[(ci + 1) % 4]]
+            ab = (a_[0], yc_bot, a_[2]); bb = (b_[0], yc_bot, b_[2])
+            mx_ = 0.5 * (a_[0] + b_[0]) - cx; mz_ = 0.5 * (a_[2] + b_[2]) - cz
+            mb.add_quad_dir(a_, b_, bb, ab, (mx_, 0.0, mz_), "SF_ConcreteDE",
+                            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+    else:
+        yc_top = g_c + 0.022
+        yc_bot = min(y_bot, g_c - 0.95)
+        emit_box(mb, (cx, 0.5 * (yc_top + yc_bot), cz), u_w, v_w, up, 0.20, 0.20, 0.5 * (yc_top - yc_bot), "SF_ConcreteDE", uv_scale=0.7)
+    yp_ref = y_ref
     # Brushed aluminum collar + tapered flagpole mast up to H
-    emit_cylinder(mb, cx, cz, y_ref + 0.15, y_ref + 0.30, 0.095, 0.072, "SF_AluBrushedDE", segs=12)
-    emit_cylinder(mb, cx, cz, y_ref + 0.28, y_ref + H, 0.056, 0.036, "SF_AluBrushedDE", segs=10, uv_scale=2.0)
-
+    emit_cylinder(mb, cx, cz, yp_ref + 0.15, yp_ref + 0.30, 0.095, 0.072, "SF_AluBrushedDE", segs=12)
+    emit_cylinder(mb, cx, cz, yp_ref + 0.28, yp_ref + H, 0.056, 0.036, "SF_AluBrushedDE", segs=10, uv_scale=2.0)
     # Gold/brass finial ball on top (use SF_BrassDE)
-    emit_cylinder(mb, cx, cz, y_ref + H - 0.01, y_ref + H + 0.10, 0.068, 0.055, "SF_BrassDE", segs=10)
-    emit_cylinder(mb, cx, cz, y_ref + H + 0.09, y_ref + H + 0.16, 0.052, 0.012, "SF_BrassDE", segs=8)
-
+    emit_cylinder(mb, cx, cz, yp_ref + H - 0.01, yp_ref + H + 0.10, 0.068, 0.055, "SF_BrassDE", segs=10)
+    emit_cylinder(mb, cx, cz, yp_ref + H + 0.09, yp_ref + H + 0.16, 0.052, 0.012, "SF_BrassDE", segs=8)
     # Two outrigger arms holding the upper edge of the vertical banner (proj 1.06m, width 1.25m)
     proj = 1.06
     ban_w = 1.24
-    y_top_arm = y_ref + H - 0.36
-    y_bot_arm = y_ref + H - 1.92
+    y_top_arm = yp_ref + H - 0.36
+    y_bot_arm = yp_ref + H - 1.92
     for ay in (y_top_arm, y_bot_arm):
         # horizontal arm along (dx, dz)
         p0 = (cx + dx * 0.04, ay, cz + dz * 0.04)
@@ -819,15 +899,44 @@ def build_parasol(mb, it, uv_data, y_ref, y_bot):
 # 6. Low Timber Planter (oiled larch slats + clipped greenery bed)
 # ==============================================================================
 
-def build_planter(mb, it, uv_data, y_ref, y_bot):
+def build_planter(mb, it, uv_data, y_ref, y_bot, idx=None):
     cx, cz, u_w, v_w, up = item_basis(it)
     L = float(it["L"])   # 1.4 m
     W = float(it["W"])   # 0.6 m
     hL, hW = 0.5 * L, 0.5 * W
 
-    # Deep buried concrete footing block + base plinth
-    fh = max(0.15, (y_ref - y_bot) * 0.5 + 0.05)
-    emit_box(mb, (cx, y_bot + fh, cz), u_w, v_w, up, hL - 0.08, hW - 0.08, fh, "SF_ConcreteDE", uv_scale=0.8)
+    # Conformal buried concrete base pad (flush +2.2 cm to local ground, skirt to y_bot)
+    def planter_pt(su, sv):
+        return cx + u_w[0] * su * (hL - 0.06) + v_w[0] * sv * (hW - 0.06), \
+               cz + u_w[2] * su * (hL - 0.06) + v_w[2] * sv * (hW - 0.06)
+
+    if idx is not None:
+        pad = {}
+        for su in (-1.0, 0.0, 1.0):
+            for sv in (-1.0, 0.0, 1.0):
+                qx, qz = planter_pt(su, sv)
+                pad[(su, sv)] = (qx, idx.max_ground_y(qx, qz) + 0.022, qz)
+        pb = min(y_bot, min(p[1] for p in pad.values()) - 0.60)
+        for su0, su1 in ((-1.0, 0.0), (0.0, 1.0)):
+            for sv0, sv1 in ((-1.0, 0.0), (0.0, 1.0)):
+                ua, ub = 0.5 * (su0 + 1.0) * (hL - 0.06), 0.5 * (su1 + 1.0) * (hL - 0.06)
+                va, vb = 0.5 * (sv0 + 1.0) * (hW - 0.06), 0.5 * (sv1 + 1.0) * (hW - 0.06)
+                mb.add_quad_dir(pad[(su0, sv0)], pad[(su1, sv0)], pad[(su1, sv1)], pad[(su0, sv1)],
+                                (0.0, 1.0, 0.0), "SF_ConcreteDE",
+                                [(ua, va), (ub, va), (ub, vb), (ua, vb)], smooth=False)
+        ring = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
+        for ci in range(4):
+            a = pad[ring[ci]]; b = pad[ring[(ci + 1) % 4]]
+            a_b = (a[0], pb, a[2]); b_b = (b[0], pb, b[2])
+            mx_, mz_ = 0.5 * (a[0] + b[0]) - cx, 0.5 * (a[2] + b[2]) - cz
+            mb.add_quad_dir(a, b, b_b, a_b, (mx_, 0.0, mz_), "SF_ConcreteDE",
+                            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+        y_base = max(p[1] for p in pad.values())
+    else:
+        fh = max(0.15, (y_ref - y_bot) * 0.5 + 0.05)
+        emit_box(mb, (cx, y_bot + fh, cz), u_w, v_w, up, hL - 0.08, hW - 0.08, fh, "SF_ConcreteDE", uv_scale=0.8)
+        y_base = y_ref + 0.022
+    y_ref = y_base
 
     # 3 horizontal oiled larch timber planter courses (strictly inside L x W)
     slat_h = 0.155
@@ -857,43 +966,87 @@ def build_planter(mb, it, uv_data, y_ref, y_bot):
     # Dark soil/lava substrate bed at y_ref + 0.47
     emit_box(mb, (cx, y_ref + 0.47, cz), u_w, v_w, up, hL - 0.04, hW - 0.04, 0.025, "SF_SoilDE", uv_scale=1.0)
 
-    # Low clipped evergreen boxwood cushions (3 sculpted low rounded blocks, 0 baked 3D trees!)
+    # Clipped evergreen boxwood cushions as alpha-MASK foliage cards (# <= 3 layers, 0 opaque box cores!)
+    # Crossed upright + one tilted cap card per cushion; rooted down to soil/buried base.
+    soil_y = y_ref + 0.495
     for su in (-0.38, 0.0, 0.38):
         bx = cx + u_w[0] * su
         bz = cz + u_w[2] * su
-        # low clipped boxwood cube/bevel mound (H ~ 0.20 m above soil)
-        emit_box(mb, (bx, y_ref + 0.55, bz), u_w, v_w, up, 0.155, 0.195, 0.075, "SF_PlanterGreensDE", uv_scale=1.4)
-        emit_box(mb, (bx, y_ref + 0.63, bz), u_w, v_w, up, 0.115, 0.155, 0.045, "SF_PlanterGreensDE", uv_scale=1.4)
-        emit_box(mb, (bx, y_ref + 0.675, bz), u_w, v_w, up, 0.075, 0.105, 0.022, "SF_PlanterGreensDE", uv_scale=1.4)
+        cush_h = 0.20
+        cw_half = 0.185
+        # upright card along L
+        mb.add_quad_dir(
+            (bx - u_w[0] * cw_half, soil_y - 0.04, bz - u_w[2] * cw_half),
+            (bx + u_w[0] * cw_half, soil_y - 0.04, bz + u_w[2] * cw_half),
+            (bx + u_w[0] * cw_half, soil_y + cush_h, bz + u_w[2] * cw_half),
+            (bx - u_w[0] * cw_half, soil_y + cush_h, bz - u_w[2] * cw_half),
+            (v_w[0], 0.0, v_w[2]), "SF_PlanterGreensMaskDE",
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+        # upright card along W
+        mb.add_quad_dir(
+            (bx - v_w[0] * cw_half, soil_y - 0.04, bz - v_w[2] * cw_half),
+            (bx + v_w[0] * cw_half, soil_y - 0.04, bz + v_w[2] * cw_half),
+            (bx + v_w[0] * cw_half, soil_y + cush_h, bz + v_w[2] * cw_half),
+            (bx - v_w[0] * cw_half, soil_y + cush_h, bz - v_w[2] * cw_half),
+            (u_w[0], 0.0, u_w[2]), "SF_PlanterGreensMaskDE",
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+        # tilted cap card
+        mb.add_quad_dir(
+            (bx - cw_half, soil_y + cush_h - 0.05, bz - cw_half),
+            (bx + cw_half, soil_y + cush_h - 0.05, bz - cw_half),
+            (bx + cw_half, soil_y + cush_h + 0.03, bz + cw_half),
+            (bx - cw_half, soil_y + cush_h + 0.03, bz + cw_half),
+            (0.0, 1.0, 0.0), "SF_PlanterGreensMaskDE",
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
 
 
 # ==============================================================================
 # 7. EV Charging Station (Ladesaeule) + green EV bay + steel hoop bollards
 # ==============================================================================
 
-def build_ev_station(mb, it, uv_data, y_ref, y_bot):
+def build_ev_station(mb, it, uv_data, y_ref, y_bot, idx=None):
     cx, cz, u_w, v_w, up = item_basis(it)
     L = float(it["L"])
     W = float(it["W"])
 
-    # 1. Green-marked EV parking bay ground decal (flush pad ~1.12 x 1.12 m inside item bbox)
+    # 1. Green-marked EV parking bay ground decal conformal to local ground (+2.2 cm, 3x3 grid)
     bay_w = min(L, W) - 0.08
     bay_d = min(L, W) - 0.08
-    # Use subdiv 2x2 so it sits flat at y_ref+0.018 with buried perimeter skirt down to y_bot
-    y_top = y_ref + 0.018
-    x0 = cx - u_w[0] * (0.5 * bay_w) - v_w[0] * (0.5 * bay_d)
-    z0 = cz - u_w[2] * (0.5 * bay_w) - v_w[2] * (0.5 * bay_d)
-    ex_u = (u_w[0] * bay_w, 0.0, u_w[2] * bay_w)
-    ex_v = (v_w[0] * bay_d, 0.0, v_w[2] * bay_d)
-    c00 = (x0, y_top, z0)
-    c10 = (x0 + ex_u[0], y_top, z0 + ex_u[2])
-    c11 = (x0 + ex_u[0] + ex_v[0], y_top, z0 + ex_u[2] + ex_v[2])
-    c01 = (x0 + ex_v[0], y_top, z0 + ex_v[2])
-    uv_bay = uv_data["misc_uv"]["ev_bay"]
-    mb.add_quad_dir(c00, c10, c11, c01, (0.0, 1.0, 0.0), "SF_EvBayDE",
-                    [(uv_bay[0], uv_bay[1]), (uv_bay[2], uv_bay[1]),
-                     (uv_bay[2], uv_bay[3]), (uv_bay[0], uv_bay[3])])
-    # thin dark concrete curb edge/skirt buried down for grounding robustness
+    def bay_pt(su, sv):
+        return (cx + u_w[0] * su * 0.5 * bay_w + v_w[0] * sv * 0.5 * bay_d,
+                cz + u_w[2] * su * 0.5 * bay_w + v_w[2] * sv * 0.5 * bay_d)
+
+    if idx is not None:
+        bpad = {}
+        for su in (-1.0, 0.0, 1.0):
+            for sv in (-1.0, 0.0, 1.0):
+                qx, qz = bay_pt(su, sv)
+                bpad[(su, sv)] = (qx, idx.max_ground_y(qx, qz) + 0.022, qz)
+        uv_bay = uv_data["misc_uv"]["ev_bay"]
+        u0, v0, u1, v1 = uv_bay
+        for su0, su1 in ((-1.0, 0.0), (0.0, 1.0)):
+            for sv0, sv1 in ((-1.0, 0.0), (0.0, 1.0)):
+                uua = u0 + (u1 - u0) * 0.5 * (su0 + 1.0); uub = u0 + (u1 - u0) * 0.5 * (su1 + 1.0)
+                vva = v0 + (v1 - v0) * 0.5 * (sv0 + 1.0); vvb = v0 + (v1 - v0) * 0.5 * (sv1 + 1.0)
+                mb.add_quad_dir(bpad[(su0, sv0)], bpad[(su1, sv0)], bpad[(su1, sv1)], bpad[(su0, sv1)],
+                                (0.0, 1.0, 0.0), "SF_EvBayDE",
+                                [(uua, vva), (uub, vva), (uub, vvb), (uua, vvb)])
+        y_top = min(p[1] for p in bpad.values())
+    else:
+        y_top = y_ref + 0.022
+        x0 = cx - u_w[0] * (0.5 * bay_w) - v_w[0] * (0.5 * bay_d)
+        z0 = cz - u_w[2] * (0.5 * bay_w) - v_w[2] * (0.5 * bay_d)
+        ex_u = (u_w[0] * bay_w, 0.0, u_w[2] * bay_w)
+        ex_v = (v_w[0] * bay_d, 0.0, v_w[2] * bay_d)
+        c00 = (x0, y_top, z0)
+        c10 = (x0 + ex_u[0], y_top, z0 + ex_u[2])
+        c11 = (x0 + ex_u[0] + ex_v[0], y_top, z0 + ex_u[2] + ex_v[2])
+        c01 = (x0 + ex_v[0], y_top, z0 + ex_v[2])
+        uv_bay = uv_data["misc_uv"]["ev_bay"]
+        mb.add_quad_dir(c00, c10, c11, c01, (0.0, 1.0, 0.0), "SF_EvBayDE",
+                        [(uv_bay[0], uv_bay[1]), (uv_bay[2], uv_bay[1]),
+                         (uv_bay[2], uv_bay[3]), (uv_bay[0], uv_bay[3])])
+    # Thin dark concrete curb edge/skirt buried down for grounding robustness
     emit_box(mb, (cx, 0.5 * (y_bot + y_top - 0.01), cz), u_w, v_w, up,
              0.5 * bay_w - 0.03, 0.5 * bay_d - 0.03, 0.5 * (y_top - 0.01 - y_bot), "SF_ConcreteDE", uv_scale=1.0)
 
@@ -901,12 +1054,45 @@ def build_ev_station(mb, it, uv_data, y_ref, y_bot):
     # Stele footprint inside bay: width 0.42 along u_w, depth 0.24 along v_w, shifted back slightly (-0.18 v)
     st_cx = cx - v_w[0] * 0.12
     st_cz = cz - v_w[2] * 0.12
+    ys = (idx.max_ground_y(st_cx, st_cz) if idx is not None else y_ref)
     stele_h = 1.72
-    # buried foundation pedestal
-    emit_box(mb, (st_cx, y_ref + 0.04, st_cz), u_w, v_w, up, 0.20, 0.14, 0.065, "SF_ConcreteDE", uv_scale=0.8)
+    if idx is not None:
+        # conformal 3x3 concrete pedestal pad (top at local ground +2.2 cm) with buried skirt
+        epad = {}
+        for su in (-1.0, 0.0, 1.0):
+            for sv in (-1.0, 0.0, 1.0):
+                qx = st_cx + u_w[0] * su * 0.20 + v_w[0] * sv * 0.14
+                qz = st_cz + u_w[2] * su * 0.20 + v_w[2] * sv * 0.14
+                epad[(su, sv)] = (qx, idx.max_ground_y(qx, qz) + 0.022, qz)
+        eb = min(y_bot, min(p[1] for p in epad.values()) - 0.30)
+        for su0, su1 in ((-1.0, 0.0), (0.0, 1.0)):
+            for sv0, sv1 in ((-1.0, 0.0), (0.0, 1.0)):
+                mb.add_quad_dir(epad[(su0, sv0)], epad[(su1, sv0)], epad[(su1, sv1)], epad[(su0, sv1)],
+                                (0.0, 1.0, 0.0), "SF_ConcreteDE",
+                                [(0.0, 0.0), (0.5, 0.0), (0.5, 0.5), (0.0, 0.5)], smooth=False)
+        ring = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
+        for ci in range(4):
+            a_ = epad[ring[ci]]; b_ = epad[ring[(ci + 1) % 4]]
+            ab = (a_[0], eb, a_[2]); bb = (b_[0], eb, b_[2])
+            mx_ = 0.5 * (a_[0] + b_[0]) - st_cx; mz_ = 0.5 * (a_[2] + b_[2]) - st_cz
+            mb.add_quad_dir(a_, b_, bb, ab, (mx_, 0.0, mz_), "SF_ConcreteDE",
+                            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+        ys_ped = max(p[1] for p in epad.values())
+    else:
+        ys_ped = ys + 0.04
+        emit_box(mb, (st_cx, 0.5 * (y_bot + ys_ped), st_cz), u_w, v_w, up, 0.20, 0.14, 0.5 * (ys_ped - y_bot), "SF_ConcreteDE", uv_scale=0.8)
     # main dark anthracite cabinet
-    y_b0 = y_ref + 0.10
-    y_b1 = y_ref + stele_h
+    y_b0 = max(ys + 0.10, ys_ped + 0.005) if idx is not None else ys + 0.10
+    y_b1 = ys + stele_h
+    if idx is not None:
+        # dark anthracite recessed plinth filler closing any slope gap between conformal pad and flat cabinet base
+        ring = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
+        for ci in range(4):
+            a_ = epad[ring[ci]]; b_ = epad[ring[(ci + 1) % 4]]
+            at = (a_[0], y_b0, a_[2]); bt = (b_[0], y_b0, b_[2])
+            mx_ = 0.5 * (a_[0] + b_[0]) - st_cx; mz_ = 0.5 * (a_[2] + b_[2]) - st_cz
+            mb.add_quad_dir(a_, b_, bt, at, (mx_, 0.0, mz_), "SF_AnthraciteDE",
+                            [(0.0, 0.0), (1.0, 0.0), (1.0, 0.25), (0.0, 0.25)], smooth=False)
     emit_box(mb, (st_cx, 0.5 * (y_b0 + y_b1), st_cz), u_w, v_w, up, 0.20, 0.115, 0.5 * (y_b1 - y_b0), "SF_AnthraciteDE", uv_scale=1.2)
     # green top weather hood + brushed alu cap
     emit_box(mb, (st_cx, y_b1 + 0.03, st_cz), u_w, v_w, up, 0.215, 0.13, 0.032, "SF_EVGreenPaintDE", uv_scale=1.0)
@@ -920,22 +1106,22 @@ def build_ev_station(mb, it, uv_data, y_ref, y_bot):
     # Crisp EV panel faces on both front (+v_w) and back (-v_w)
     # sf_ev_panel.png is 256x512 = 1:2 aspect -> w=0.34, h=0.68
     pw, ph = 0.34, 0.68
-    py_c = y_ref + 0.94
+    py_c = ys + 0.94
     uv_p = uv_data["misc_uv"]["ev_panel"]
     emit_sign_quad(mb, st_cx + v_w[0] * 0.118, st_cz + v_w[2] * 0.118, (v_w[0], 0.0, v_w[2]), py_c, pw, ph, uv_p, "SF_EvPanelDE")
     emit_sign_quad(mb, st_cx - v_w[0] * 0.118, st_cz - v_w[2] * 0.118, (-v_w[0], 0.0, -v_w[2]), py_c, pw, ph, uv_p, "SF_EvPanelDE")
 
     # Charging cable holster arm + coiled hose loop on right side (+u_w)
-    emit_box(mb, (st_cx + u_w[0] * 0.24, y_ref + 1.02, st_cz + u_w[2] * 0.24), u_w, v_w, up, 0.045, 0.032, 0.045, "SF_AnthraciteDE", uv_scale=1.0)
+    emit_box(mb, (st_cx + u_w[0] * 0.24, ys + 1.02, st_cz + u_w[2] * 0.24), u_w, v_w, up, 0.045, 0.032, 0.045, "SF_AnthraciteDE", uv_scale=1.0)
     hx = st_cx + u_w[0] * 0.24
     hz = st_cz + u_w[2] * 0.24
-    # 4-point cable loop drooping down to y_ref+0.56
+    # 4-point cable loop drooping down to ys+0.56
     cpts = [
-        (hx, y_ref + 1.00, hz),
-        (hx + u_w[0] * 0.07, y_ref + 0.72, hz + u_w[2] * 0.07),
-        (hx + u_w[0] * 0.02, y_ref + 0.46, hz + u_w[2] * 0.02),
-        (hx - u_w[0] * 0.04, y_ref + 0.74, hz - u_w[2] * 0.04),
-        (hx - u_w[0] * 0.02, y_ref + 1.00, hz - u_w[2] * 0.02),
+        (hx, ys + 1.00, hz),
+        (hx + u_w[0] * 0.07, ys + 0.72, hz + u_w[2] * 0.07),
+        (hx + u_w[0] * 0.02, ys + 0.46, hz + u_w[2] * 0.02),
+        (hx - u_w[0] * 0.04, ys + 0.74, hz - u_w[2] * 0.04),
+        (hx - u_w[0] * 0.02, ys + 1.00, hz - u_w[2] * 0.02),
     ]
     for k in range(len(cpts) - 1):
         emit_tube(mb, cpts[k], cpts[k + 1], 0.016, "SF_AnthraciteDE", segs=6)
@@ -949,9 +1135,10 @@ def build_ev_station(mb, it, uv_data, y_ref, y_bot):
         slab_v = sv * (min(L, W) - 0.2)
         hcx = cx + v_w[0] * slab_v
         hcz = cz + v_w[2] * slab_v
+        yh = (idx.max_ground_y(hcx, hcz) if idx is not None else y_ref)
         p_l_bot = (hcx - u_w[0] * (0.5 * hoop_w - hoop_r), y_bot, hcz - u_w[2] * (0.5 * hoop_w - hoop_r))
-        p_l_top = (hcx - u_w[0] * (0.5 * hoop_w - hoop_r), y_ref + hoop_h, hcz - u_w[2] * (0.5 * hoop_w - hoop_r))
-        p_r_top = (hcx + u_w[0] * (0.5 * hoop_w - hoop_r), y_ref + hoop_h, hcz + u_w[2] * (0.5 * hoop_w - hoop_r))
+        p_l_top = (hcx - u_w[0] * (0.5 * hoop_w - hoop_r), yh + hoop_h, hcz - u_w[2] * (0.5 * hoop_w - hoop_r))
+        p_r_top = (hcx + u_w[0] * (0.5 * hoop_w - hoop_r), yh + hoop_h, hcz + u_w[2] * (0.5 * hoop_w - hoop_r))
         p_r_bot = (hcx + u_w[0] * (0.5 * hoop_w - hoop_r), y_bot, hcz + u_w[2] * (0.5 * hoop_w - hoop_r))
         # left leg, top bar, right leg (buried -0.95m)
         emit_tube(mb, p_l_bot, p_l_top, hoop_r, "SF_GalvSteelDE", segs=6)
@@ -961,7 +1148,7 @@ def build_ev_station(mb, it, uv_data, y_ref, y_bot):
         for su in (-1.0, 1.0):
             bx = hcx + u_w[0] * (su * (0.5 * hoop_w - hoop_r))
             bz = hcz + u_w[2] * (su * (0.5 * hoop_w - hoop_r))
-            emit_cylinder(mb, bx, bz, y_ref + 0.84, y_ref + 0.93, 0.039, 0.039, "SF_EVGreenPaintDE", segs=8)
+            emit_cylinder(mb, bx, bz, yh + 0.84, yh + 0.93, 0.039, 0.039, "SF_EVGreenPaintDE", segs=8)
 
 
 # ==============================================================================
@@ -1032,6 +1219,9 @@ def finalize_and_pack_glb(src_path, dst_path, max_mib=2.20):
         if nm == "SF_PolycarbDE":
             mat["alphaMode"] = "BLEND"
             mat["doubleSided"] = True
+        elif nm == "SF_PlanterGreensMaskDE":
+            mat["alphaMode"] = "MASK"
+            mat["doubleSided"] = True
         elif nm in ("SF_FlagAtlasDE", "SF_ParasolFabricDE"):
             mat["doubleSided"] = True
         # Guarantee zero emissive on ALL materials
@@ -1050,6 +1240,7 @@ def finalize_and_pack_glb(src_path, dst_path, max_mib=2.20):
         "sf_light_lens": ("sf_light_lens.png", "image/png"),
         "sf_polycarb": ("sf_polycarb.png", "image/png"),
         "sf_parasol_fabric": ("sf_parasol_fabric.png", "image/png"),
+        "sf_planter_greens_mask": ("sf_planter_greens_mask.png", "image/png"),
         "sf_anthracite_diff": ("sf_anthracite_diff.jpg", "image/jpeg"),
         "sf_anthracite_nor": ("sf_anthracite_nor.jpg", "image/jpeg"),
         "sf_anthracite_rough": ("sf_anthracite_rough.jpg", "image/jpeg"),
@@ -1148,6 +1339,7 @@ def main():
         "SF_BrassDE":        make_solid_mat("SF_BrassDE", (0.78, 0.62, 0.18), roughness=0.30, metallic=0.88),
         "SF_SoilDE":         make_solid_mat("SF_SoilDE", (0.14, 0.10, 0.07), roughness=0.95, metallic=0.0),
         "SF_PlanterGreensDE":make_solid_mat("SF_PlanterGreensDE", (0.10, 0.28, 0.09), roughness=0.88, metallic=0.0),
+        "SF_PlanterGreensMaskDE": make_planter_mask_mat("SF_PlanterGreensMaskDE"),
     }
 
     mb = MeshAcc(ANCHOR_X, ay, ANCHOR_Z)
@@ -1165,19 +1357,19 @@ def main():
 
         kind = it["kind"]
         if kind == "cart_shelter":
-            build_cart_shelter(mb, it, uv_data, y_ref, y_bot)
+            build_cart_shelter(mb, it, uv_data, y_ref, y_bot, idx=idx)
         elif kind == "pylon":
             build_pylon(mb, it, uv_data, y_ref, y_bot)
         elif kind == "flagpole":
-            build_flagpole(mb, it, uv_data, y_ref, y_bot)
+            build_flagpole(mb, it, uv_data, y_ref, y_bot, idx=idx)
         elif kind == "light_column":
             build_light_column(mb, it, uv_data, y_ref, y_bot)
         elif kind == "parasol":
             build_parasol(mb, it, uv_data, y_ref, y_bot)
         elif kind == "planter":
-            build_planter(mb, it, uv_data, y_ref, y_bot)
+            build_planter(mb, it, uv_data, y_ref, y_bot, idx=idx)
         elif kind == "ev_station":
-            build_ev_station(mb, it, uv_data, y_ref, y_bot)
+            build_ev_station(mb, it, uv_data, y_ref, y_bot, idx=idx)
         else:
             raise ValueError(f"Unknown kind: {kind}")
 

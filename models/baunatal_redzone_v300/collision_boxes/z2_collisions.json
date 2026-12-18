@@ -1,7 +1,7 @@
 {
   "zone": "Z2",
   "zone_id": "bz_central_aquapark_schools",
-  "count": 58,
+  "count": 66,
   "boxes": [
     {
       "id": "z2_aquapark_west_kiosk",
@@ -72,6 +72,40 @@
       ]
     },
     {
+      "id": "z2_aquapark_nw_red_tower",
+      "kind": "building",
+      "cx": 342.2,
+      "cz": -714.8,
+      "length": 8.3,
+      "width": 8.3,
+      "yawDeg": -1.4,
+      "baseY": 214.25,
+      "height": 11.98,
+      "aabb": [
+        337.95,
+        346.45,
+        -719.05,
+        -710.55
+      ]
+    },
+    {
+      "id": "z2_aquapark_entrance_stair_canopy",
+      "kind": "structure",
+      "cx": 346.5,
+      "cz": -718.0,
+      "length": 18.0,
+      "width": 7.4,
+      "yawDeg": -1.4,
+      "baseY": 213.37,
+      "height": 4.2,
+      "aabb": [
+        337.41,
+        355.59,
+        -721.92,
+        -714.08
+      ]
+    },
+    {
       "id": "z2_aquapark_red_tower",
       "kind": "building",
       "cx": 342.2,
@@ -137,6 +171,23 @@
         413.89,
         -689.07,
         -655.93
+      ]
+    },
+    {
+      "id": "z2_aquapark_cafeteria_annex",
+      "kind": "building",
+      "cx": 355.0,
+      "cz": -686.0,
+      "length": 13.8,
+      "width": 22.4,
+      "yawDeg": -1.4,
+      "baseY": 214.73,
+      "height": 5.8,
+      "aabb": [
+        347.83,
+        362.17,
+        -697.37,
+        -674.63
       ]
     },
     {
@@ -242,20 +293,88 @@
       ]
     },
     {
+      "id": "z2_max_riegel_entrance_arcade",
+      "kind": "structure",
+      "cx": 507.0,
+      "cz": -684.8,
+      "length": 44.0,
+      "width": 10.0,
+      "yawDeg": -1.5,
+      "baseY": 211.29,
+      "height": 4.35,
+      "aabb": [
+        484.88,
+        529.12,
+        -690.37,
+        -679.23
+      ]
+    },
+    {
       "id": "z2_ksv_sportwelt",
       "kind": "building",
-      "cx": 553.0,
-      "cz": -662.0,
-      "length": 21.0,
-      "width": 60.0,
+      "cx": 552.5,
+      "cz": -666.0,
+      "length": 19.0,
+      "width": 42.0,
       "yawDeg": -1.5,
       "baseY": 211.31,
-      "height": 9.35,
+      "height": 9.15,
       "aabb": [
-        541.72,
-        564.28,
-        -692.26,
-        -631.74
+        542.45,
+        562.55,
+        -687.24,
+        -644.76
+      ]
+    },
+    {
+      "id": "z2_ksv_south_gym_extension",
+      "kind": "building",
+      "cx": 554.5,
+      "cz": -638.8,
+      "length": 18.4,
+      "width": 13.0,
+      "yawDeg": -1.5,
+      "baseY": 211.1,
+      "height": 9.85,
+      "aabb": [
+        545.13,
+        563.87,
+        -645.54,
+        -632.06
+      ]
+    },
+    {
+      "id": "z2_ksv_link_wing",
+      "kind": "building",
+      "cx": 538.5,
+      "cz": -668.0,
+      "length": 11.6,
+      "width": 34.0,
+      "yawDeg": -1.5,
+      "baseY": 211.37,
+      "height": 4.4,
+      "aabb": [
+        532.26,
+        544.74,
+        -685.15,
+        -650.85
+      ]
+    },
+    {
+      "id": "z2_ksv_entrance_vestibule",
+      "kind": "structure",
+      "cx": 554.5,
+      "cz": -689.5,
+      "length": 21.4,
+      "width": 5.8,
+      "yawDeg": -1.5,
+      "baseY": 211.31,
+      "height": 4.4,
+      "aabb": [
+        543.73,
+        565.27,
+        -692.68,
+        -686.32
       ]
     },
     {
@@ -312,18 +431,35 @@
     {
       "id": "z2_ths_central_courtyard_wings",
       "kind": "building",
-      "cx": 664.0,
+      "cx": 668.0,
       "cz": -514.0,
-      "length": 48.0,
+      "length": 40.0,
       "width": 18.2,
       "yawDeg": -1.5,
       "baseY": 209.75,
       "height": 6.75,
       "aabb": [
-        639.77,
+        647.77,
         688.23,
-        -523.73,
-        -504.27
+        -523.62,
+        -504.38
+      ]
+    },
+    {
+      "id": "z2_ths_glazed_connector_foyer",
+      "kind": "structure",
+      "cx": 634.72,
+      "cz": -518.38,
+      "length": 9.66,
+      "width": 1.0,
+      "yawDeg": 88.5,
+      "baseY": 209.75,
+      "height": 3.22,
+      "aabb": [
+        634.09,
+        635.35,
+        -523.22,
+        -513.54
       ]
     },
     {

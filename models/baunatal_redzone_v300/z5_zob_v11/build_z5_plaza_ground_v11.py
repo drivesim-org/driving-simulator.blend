@@ -2322,13 +2322,25 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
             return (758.8 - wx) / 2.6
         return 0.0
 
+    def _terr_safe_h(wx, wz):
+        """Upper bound of FSB terrain mesh across the 5 m grid facets (beats bilinear underestimation)."""
+        best = terr.height_at(wx, wz)
+        for dx_r, dz_r in ((1.1, 0.0), (-1.1, 0.0), (0.0, 1.1), (0.0, -1.1), (0.8, 0.8), (-0.8, -0.8)):
+            hv = terr.height_at(wx + dx_r, wz + dz_r)
+            if hv > best:
+                best = hv
+        return best
+
     def _ballast_crown_y(wx, wz, wy, dip=0.0):
         f_open = _open_schotter_blend(wx)
         target_depth = 0.154 * (1.0 - f_open) + 0.183 * f_open
         y_want = wy - target_depth - dip
+        ht = _terr_safe_h(wx, wz)
         if 585.0 <= wx <= 758.4:
-            return y_want
-        ht = terr.height_at(wx, wz)
+            # Keep ballast/concrete trackbed strictly ABOVE the FSB terrain mesh (5 m grid,
+            # rendered inside groundMask ZOB) so bright-green FSB grass slivers cannot poke
+            # through between tracks or on the trackbed slab (wave03 QA fix).
+            return max(y_want, ht + 0.082)
         return min(wy - 0.042, max(y_want, ht + 0.024))
 
     # A. Crushed Grey-Brown Granite Ballast Corridor (Schotteroberbau)
@@ -2390,10 +2402,12 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         s_r = 0.0
         for i_r, (wx_r, wy_r, wz_r, nx_r, nz_r) in enumerate(pts_world):
             yb = cross_boost(wx_r)
-            yt = wy_r + yb
+            # Lift rail head/web/foot so they stay visible above the terrain-safe raised ballast crown
+            y_cr_r = _ballast_crown_y(wx_r, wz_r, wy_r, 0.0)
+            yt = max(wy_r + yb, y_cr_r + 0.095)
             ym = yt - 0.013
-            yw = wy_r - 0.104
-            yf = wy_r - 0.118
+            yw = y_cr_r + 0.050
+            yf = y_cr_r + 0.036
             cur = (
                 v7.w2b(wx_r - nx_r * hh_w, yt, wz_r - nz_r * hh_w, anc_x, anc_y, anc_z),
                 v7.w2b(wx_r + nx_r * hh_w, yt, wz_r + nz_r * hh_w, anc_x, anc_y, anc_z),
@@ -2558,11 +2572,11 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
             else:
                 protrusion = 0.065 if is_east_open else 0.036
                 dz_sl = 0.95 if is_east_open else 0.095
-                y_sl1 = min(wy - 0.118, _ballast_crown_y(wx, wz, wy) + protrusion)
+                y_sl1 = _ballast_crown_y(wx, wz, wy) + protrusion
                 p1 = v7.w2b(wx, y_sl1, wz, anc_x, anc_y, anc_z)
                 _add_sleeper_5face(p1, b_u, b_v, 0.110, 1.14, dz_sl, M["SLEEPER"], end_caps=is_hero_zone)
                 if abs(n2) >= 2.65:
-                    y_sl2 = min(wy - 0.118, _ballast_crown_y(wx + nx * n2, wz + nz * n2, wy) + protrusion)
+                    y_sl2 = _ballast_crown_y(wx + nx * n2, wz + nz * n2, wy) + protrusion
                     p2 = v7.w2b(wx + nx * n2, y_sl2, wz + nz * n2, anc_x, anc_y, anc_z)
                     _add_sleeper_5face(p2, b_u, b_v, 0.110, 1.14, dz_sl, M["SLEEPER"], end_caps=is_hero_zone)
         xs_sl += (0.62 if is_east_open else (0.68 if is_hero_zone else 0.85))
@@ -2977,11 +2991,23 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         anc_x=anc_x, anc_y=anc_y, anc_z=anc_z, mat_idx=M["H_PAVER"], uv_scale=0.52, nz_sub=3,
     )
     # Smooth flared herringbone throat at central Parkhaus ramp (#19)
+    # Central lane strip (x 647.5..654.2) slopes gently down at the Z5 ramp slope so the
+    # street-to-ramp handoff at z=-46.4..-53.25 has ZERO lip and matches Z5 ramp +0.012.
+    _z5_rout_019 = rsurf.road_y(650.9, -42.8) + 0.018
+
+    def _throat_y_019(x, z, t):
+        yr = _clamp_fsb_road(fsb, x, z, rsurf.road_y(x, z) + 0.012, 0.018)
+        if 647.5 <= x <= 654.2 and z <= -44.1:
+            tz = max(0.0, min(1.0, (-44.1 - z) / (-53.25 - (-44.1))))
+            y_z5 = _z5_rout_019 + (208.6504 - _z5_rout_019) * tz + 0.012
+            return min(yr, y_z5)
+        return yr
+
     tg9.add_z_strip(
         ab, [642.6, 644.3, 646.0, 647.5, 650.8, 654.2, 655.8, 657.5, 659.2],
         z_north_fn=lambda x: _z_layby_or_throat_curb(x) - 0.16 if (x < 647.5 or x > 654.2) else -46.4,
         z_south_fn=lambda x: lay.z_north_plaza_curb(x) + 0.16,
-        y_fn=lambda x, z, t: _clamp_fsb_road(fsb, x, z, rsurf.road_y(x, z) + 0.012, 0.018),
+        y_fn=_throat_y_019,
         anc_x=anc_x, anc_y=anc_y, anc_z=anc_z, mat_idx=M["H_PAVER"], uv_scale=0.52, nz_sub=2,
     )
     # Subtle dark cast-iron ACO transverse drainage grate + center lane divider line at central ramp mouth (#19)

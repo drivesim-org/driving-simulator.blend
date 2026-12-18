@@ -291,7 +291,7 @@ def build_northern_corridor_glb(data):
     M_GULLY = mb.get("GULLY")
     M_GRASS = mb.get("GRASS")
     M_FOREST = mb.get("FOREST_FLOOR")
-    M_HCORE = mb.get("HEDGE_CORE")
+    M_HCORE = None  # pure alpha-MASK leaf cards only (zero opaque core geometry)
     M_HLEAF = mb.get("HEDGE_LEAF")
     M_SLEAF = mb.get("SHRUB_LEAF")
     M_PAVE = mb.get("PAVERS_GREY")
@@ -331,6 +331,15 @@ def build_northern_corridor_glb(data):
             zn_a, zs_a = main_by_x[608]
             zn_b, zs_b = main_by_x[620]
             main_by_x[_x_out] = (zn_a * 0.333 + zn_b * 0.667, zs_a * 0.333 + zs_b * 0.667)
+    # Sanitize deep T-junction mouth spikes in the extracted road profile so south/north curbs
+    # sweep smoothly around the AquaPark T-junction (x~396), KSV/P2 mouth (x~496) and east
+    # driveways (x~720/724) with professional rounded curb returns instead of sawtooth teeth.
+    for _xs_l, _xs_m, _xs_r in ((392, 396, 400), (492, 496, 500), (716, 720, 724), (720, 724, 728)):
+        if _xs_m in main_by_x and _xs_l in main_by_x and _xs_r in main_by_x:
+            zn_a, zs_a = main_by_x[_xs_l]
+            zn_b, zs_b = main_by_x[_xs_r]
+            tf = 0.5 if _xs_m - _xs_l == _xs_r - _xs_m else (_xs_m - _xs_l) / float(_xs_r - _xs_l)
+            main_by_x[_xs_m] = (zn_a * (1.0 - tf) + zn_b * tf, zs_a * (1.0 - tf) + zs_b * tf)
     serv_by_x = {int(round(p["x"])): (p["z_north"], p["z_south"]) for p in data["altenritter_service"] if 196 <= p["x"] <= 496}
     xs_sorted = sorted(main_by_x.keys())
 
@@ -400,7 +409,7 @@ def build_northern_corridor_glb(data):
             pm1 = Vector((*lib.w2l_xy(ts, x1_c - sh_dx + nx_out * 0.50, ze1 - sh_dz + nz_out * 0.50), 0.0))
             pb0 = Vector((*lib.w2l_xy(ts, x0_c + sh_dx + nx_out * 0.64, ze0 + sh_dz + nz_out * 0.64), 0.0))
             pb1 = Vector((*lib.w2l_xy(ts, x1_c - sh_dx + nx_out * 0.64, ze1 - sh_dz + nz_out * 0.64), 0.0))
-            ab.add_quad(pf1 + UP * (y_road_e - 0.10), pf0 + UP * (y_road_e - 0.10), pf0 + UP * z_cb_mid, pf1 + UP * z_cb_mid, [(0, 0), (1, 0), (1, 0.15), (0, 0.15)], M_CURB)
+            ab.add_quad(pf1 + UP * (y_road_e - 0.14), pf0 + UP * (y_road_e - 0.14), pf0 + UP * z_cb_mid, pf1 + UP * z_cb_mid, [(0, 0), (1, 0), (1, 0.18), (0, 0.18)], M_CURB)
             ab.add_quad(pf1 + UP * z_cb_mid, pf0 + UP * z_cb_mid, pm0 + UP * z_cb_top, pm1 + UP * z_cb_top, [(0, 0), (1, 0), (1, 0.2), (0, 0.2)], M_CURB)
             ab.add_quad(pm1 + UP * z_cb_top, pm0 + UP * z_cb_top, pb0 + UP * z_cb_top, pb1 + UP * z_cb_top, [(0, 0), (1, 0), (1, 0.25), (0, 0.25)], M_CURB)
             cc_j = Vector((*lib.w2l_xy(ts, x1_c + nx_out * 0.55, ze1 + nz_out * 0.55), 0.0))
@@ -568,10 +577,10 @@ def build_northern_corridor_glb(data):
 
     def _snap_p1_clear(xb, zb, xg, zg, margin=0.042):
         lo, hi = 0.0, 1.0
-        for _ in range(8):
+        for _ in range(9):
             mid = 0.5 * (lo + hi)
             xm, zm = xb + (xg - xb) * mid, zb + (zg - zb) * mid
-            if guard.clear_pt_margin(xm, zm, margin):
+            if _clear_p1_exact(xm, zm, margin):
                 hi = mid
             else:
                 lo = mid
@@ -635,13 +644,61 @@ def build_northern_corridor_glb(data):
             return ("AISLE", 0.018)
         return ("GRASS", 0.055)
 
+    # Exact FSB GM_ASPHALT (mat==0) triangle grid covering P1/P2 (0.25m coarse grid has local false negatives)
+    _np_mat0_tris = []
+    for _k, _tr in enumerate(ts.tris):
+        if ts.tri_mats[_k] != 0:
+            continue
+        if _tr[:, 0].max() >= 260.0 and _tr[:, 0].min() <= 500.0 and _tr[:, 2].max() >= -760.0 and _tr[:, 2].min() <= -705.0:
+            _np_mat0_tris.append(_tr)
+    _np_mat0_grid = {}
+    for _tr in _np_mat0_tris:
+        _cx0 = int(math.floor(float(_tr[:, 0].min()) / 4.0))
+        _cx1 = int(math.floor(float(_tr[:, 0].max()) / 4.0))
+        _cz0 = int(math.floor(float(_tr[:, 2].min()) / 4.0))
+        _cz1 = int(math.floor(float(_tr[:, 2].max()) / 4.0))
+        for _cx in range(_cx0, _cx1 + 1):
+            for _cz in range(_cz0, _cz1 + 1):
+                _np_mat0_grid.setdefault((_cx, _cz), []).append(_tr)
+
+    def _np_in_tri(x, z, tri, eps=1e-5):
+        x0, z0 = float(tri[0, 0]), float(tri[0, 2])
+        x1, z1 = float(tri[1, 0]), float(tri[1, 2])
+        x2, z2 = float(tri[2, 0]), float(tri[2, 2])
+        den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+        if abs(den) < 1e-10:
+            return False
+        w0 = ((z1 - z2) * (x - x2) + (x2 - x1) * (z - z2)) / den
+        w1 = ((z2 - z0) * (x - x2) + (x0 - x2) * (z - z2)) / den
+        w2 = 1.0 - w0 - w1
+        return (w0 > eps) and (w1 > eps) and (w2 > eps)
+
+    def _np_in_mat0(x, z):
+        for _tr in _np_mat0_grid.get((int(math.floor(x / 4.0)), int(math.floor(z / 4.0))), ()):
+            if (x < float(_tr[:, 0].min()) - 1e-4 or x > float(_tr[:, 0].max()) + 1e-4
+                    or z < float(_tr[:, 2].min()) - 1e-4 or z > float(_tr[:, 2].max()) + 1e-4):
+                continue
+            if _np_in_tri(x, z, _tr):
+                return True
+        return False
+
+    def _np_mat0_box(x, z, margin):
+        for dx in (-margin, 0.0, margin):
+            for dz in (-margin, 0.0, margin):
+                if _np_in_mat0(x + dx, z + dz):
+                    return True
+        return False
+
+    def _clear_p1_exact(x, z, margin):
+        return guard.clear_pt_margin(x, z, margin) and not _np_mat0_box(x, z, margin)
+
     p_x0, p_x1, p_z0, p_z1 = 271.5, 486.5, -750.0, -711.5
     st_x, st_z = 1.05, 0.78
     nx_p = int(round((p_x1 - p_x0) / st_x)) + 1
     nz_p = int(round((p_z1 - p_z0) / st_z)) + 1
     xs_p = [p_x0 + i * (p_x1 - p_x0) / (nx_p - 1) for i in range(nx_p)]
     zs_p = [p_z0 + j * (p_z1 - p_z0) / (nz_p - 1) for j in range(nz_p)]
-    ok_p = [[guard.clear_pt_margin(xs_p[i], zs_p[j], 0.036) for i in range(nx_p)] for j in range(nz_p)]
+    ok_p = [[_clear_p1_exact(xs_p[i], zs_p[j], 0.040) for i in range(nx_p)] for j in range(nz_p)]
 
     mat_map_p = {
         "AISLE": (M_ROAD_FLARE, 3.6, True),
@@ -661,11 +718,15 @@ def build_northern_corridor_glb(data):
             return shared_p_verts[key]
         cls_v = _classify_p1p2(wx_v, wz_v)
         hoff_v = cls_v[1] if cls_v is not None else h_off_fallback
-        base_y = max(
-            ts.surface_y(wx_v, wz_v, mode="max_ground"),
-            ts.surface_y(wx_v, wz_v, mode="road"),
-            ts.surface_y(wx_v, wz_v, mode="hgt"),
-        )
+        if _np_in_mat0(wx_v, wz_v):
+            base_y = ts.surface_y(wx_v, wz_v, mode="road")
+            hoff_v = min(hoff_v, 0.016)
+        else:
+            base_y = max(
+                ts.surface_y(wx_v, wz_v, mode="max_ground"),
+                ts.surface_y(wx_v, wz_v, mode="road"),
+                ts.surface_y(wx_v, wz_v, mode="hgt"),
+            )
         lx, ly = lib.w2l_xy(ts, wx_v, wz_v)
         bv = ab.bm.verts.new((lx, ly, (base_y - ts.anc_y) + hoff_v))
         if is_exact_grid:
@@ -680,7 +741,7 @@ def build_northern_corridor_glb(data):
                 continue
             gx_a = sum(p[0] for p in good) / len(good)
             gz_a = sum(p[1] for p in good) / len(good)
-            if not guard.clear_pt_margin(gx_a, gz_a, 0.036):
+            if not _clear_p1_exact(gx_a, gz_a, 0.040):
                 gx_a, gz_a = good[0]
             snapped = []
             exact_flags = []
@@ -690,8 +751,8 @@ def build_northern_corridor_glb(data):
                     snapped.append((xs_p[ii], zs_p[jj]))
                     exact_flags.append(True)
                 else:
-                    sp = _snap_p1_clear(xs_p[ii], zs_p[jj], gx_a, gz_a, 0.036)
-                    if not guard.clear_pt_margin(sp[0], sp[1], 0.032):
+                    sp = _snap_p1_clear(xs_p[ii], zs_p[jj], gx_a, gz_a, 0.038)
+                    if not _clear_p1_exact(sp[0], sp[1], 0.034):
                         valid_q = False
                         break
                     snapped.append(sp)
@@ -709,6 +770,17 @@ def build_northern_corridor_glb(data):
                 continue
             xm_q = 0.25 * sum(p[0] for p in snapped)
             zm_q = 0.25 * sum(p[1] for p in snapped)
+            if _np_mat0_box(xm_q, zm_q, 0.015):
+                continue
+            _mid_hit = False
+            for _qk in range(4):
+                _pa = snapped[_qk]
+                _pb = snapped[(_qk + 1) % 4]
+                if _np_in_mat0(0.5 * (_pa[0] + _pb[0]), 0.5 * (_pa[1] + _pb[1])):
+                    _mid_hit = True
+                    break
+            if _mid_hit:
+                continue
             cls = _classify_p1p2(xm_q, zm_q)
             if cls is None:
                 continue
@@ -882,7 +954,8 @@ def build_northern_corridor_glb(data):
         ab.add_quad(pt_kb(-hw_b + 0.05, 0.018, z_b0 + 0.04), pt_kb(hw_b - 0.05, 0.018, z_b0 + 0.04), pt_kb(hw_b - 0.05, 0.018, z_b1 - 0.04), pt_kb(-hw_b + 0.05, 0.018, z_b1 - 0.04), uv_b, M_KSV_BANNER)
 
     # StVO Zeichen 101 (!) danger signs along Altenritter Strasse (west/step_18.png & step_41_shot_1!)
-    ab.add_stvo_sign_pole(ts, guard, 548.2, -718.5, math.radians(-168.0), "z101_danger", M_GALV, M_WHITE, M_SIGNS, w=0.68, h=0.78, z_bot=2.05)
+    # Relocated +8.6m east of Partnerstadt sign (542.5,-721.95) to eliminate <10m sign cluster at KSV corner
+    ab.add_stvo_sign_pole(ts, guard, 556.8, -714.2, math.radians(-168.0), "z101_danger", M_GALV, M_WHITE, M_SIGNS, w=0.68, h=0.78, z_bot=2.05)
     ab.add_stvo_sign_pole(ts, guard, 312.0, -743.0, math.radians(-172.0), "z101_danger", M_GALV, M_WHITE, M_SIGNS, w=0.68, h=0.78, z_bot=2.05)
 
     # Opposing Glass Pitched-Roof Bus Shelters
@@ -944,6 +1017,80 @@ def build_northern_corridor_glb(data):
             ab.add_cyl(cl + UP * (zg + 7.75), cl + arm * 1.45 + UP * (zg + 7.95), 0.042, 0.036, 6, M_GALV)
             ab.add_obox(cl + arm * 1.55 + UP * (zg + 7.92), u0, arm, -0.18, 0.18, -0.34, 0.34, -0.06, 0.06, M_DARK, uv=1.0, skip_bottom=False)
 
+    # ==========================================================================
+    # 7b. CORNER POLISH — Rounded Curb Returns (-0.14 m skirts), Overpass Ramp
+    #     Touchdown Balustrade, AquaPark T-Junction Pedestrian Railings & Corner Greenery
+    # ==========================================================================
+    def _add_corner_curb_arc(pts_w, mat_i, height=0.12, width=0.18, skirt=-0.14, pad=0.22):
+        """Smooth rounded corner curb return segments with deep buried front skirt (-0.14 m)."""
+        for _ia in range(len(pts_w) - 1):
+            x0a, z0a = pts_w[_ia]
+            x1a, z1a = pts_w[_ia + 1]
+            dxa, dza = x1a - x0a, z1a - z0a
+            lena = math.hypot(dxa, dza)
+            if lena < 0.25:
+                continue
+            anga = math.atan2(dza, dxa)
+            cxa, cza = 0.5 * (x0a + x1a), 0.5 * (z0a + z1a)
+            if not guard.clear_obox(cxa, cza, lena + 0.04, width, anga, pad=pad, steps=4):
+                continue
+            ua, na = lib.yaw_world_to_frame(anga)
+            zg_a = max(ts.surface_y(cxa, cza, mode="road"), ts.surface_y(cxa, cza, mode="hgt")) - ts.anc_y
+            ca_loc = Vector((*lib.w2l_xy(ts, cxa, cza), 0.0))
+            ab.add_obox(ca_loc, ua, na, -lena * 0.52, lena * 0.52, -width * 0.5, width * 0.5, zg_a + skirt, zg_a + height, mat_i, uv=1.2)
+
+    # AquaPark T-junction south mouth rounded corner returns (balanced around spike-free road edges x=390..404)
+    _add_corner_curb_arc([(384.0, -745.2), (387.2, -745.4), (389.6, -746.8), (391.0, -748.8)], M_CURB, height=0.13)
+    _add_corner_curb_arc([(405.2, -743.6), (402.8, -744.2), (400.4, -745.6), (399.2, -747.4)], M_CURB, height=0.13)
+    # KSV / P2 mouth rounded corner returns (balanced around x=492..500)
+    _add_corner_curb_arc([(486.2, -733.2), (489.0, -733.8), (491.0, -735.2), (492.2, -737.2)], M_CURB, height=0.13)
+    _add_corner_curb_arc([(504.8, -731.2), (502.4, -731.8), (500.4, -733.2), (499.2, -735.0)], M_CURB, height=0.13)
+
+    # Spiral Overpass touchdown corner (522.6, -706.5): clean flush concrete ramp apron + twin galvanized handrails
+    _td_x, _td_z = 524.2, -706.2
+    if guard.clear_obox(_td_x, _td_z, 3.0, 2.2, math.radians(-24.0), pad=0.24, steps=4):
+        u_td, n_td = lib.yaw_world_to_frame(math.radians(-24.0))
+        z_mtd, _, z_atd = lib.min_ground_z_rect(ts, _td_x, _td_z, 3.0, 2.2, math.radians(-24.0))
+        c_td = Vector((*lib.w2l_xy(ts, _td_x, _td_z), 0.0))
+        ab.add_obox(c_td, u_td, n_td, -1.5, 1.5, -1.1, 1.1, z_mtd - 0.24, z_atd + 0.05, M_CONC, uv=2.2, face_mats={"+z": M_PAVE})
+        for _sy_td in (-1.02, 1.02):
+            for _sx_td in (-1.35, 0.0, 1.35):
+                p_p = c_td + u_td * _sx_td + n_td * _sy_td + UP * z_atd
+                ab.add_cyl(p_p - UP * 0.18, p_p + UP * 1.02, 0.024, 0.024, 6, M_GALV)
+            ab.add_cyl(c_td + u_td * (-1.35) + n_td * _sy_td + UP * (z_atd + 1.00),
+                       c_td + u_td * (1.35) + n_td * _sy_td + UP * (z_atd + 1.00), 0.028, 0.028, 6, M_GALV)
+            ab.add_cyl(c_td + u_td * (-1.35) + n_td * _sy_td + UP * (z_atd + 0.54),
+                       c_td + u_td * (1.35) + n_td * _sy_td + UP * (z_atd + 0.54), 0.018, 0.018, 6, M_GALV)
+
+    # AquaPark T-junction pedestrian guardrails flanking the south sidewalk curb corners
+    for _gp0, _gp1 in (
+        ((391.6, -743.6), (397.2, -743.0)),
+        ((401.2, -743.2), (406.4, -743.8)),
+    ):
+        _gmx, _gmz = 0.5 * (_gp0[0] + _gp1[0]), 0.5 * (_gp0[1] + _gp1[1])
+        if guard.clear_obox(_gmx, _gmz, 5.6, 0.18, 0.0, pad=0.22, steps=4):
+            _p0g = Vector((*lib.w2l_xy(ts, _gp0[0], _gp0[1]), 0.0))
+            _p1g = Vector((*lib.w2l_xy(ts, _gp1[0], _gp1[1]), 0.0))
+            _z0g = ts.surface_y(_gp0[0], _gp0[1], mode="hgt") - ts.anc_y
+            _z1g = ts.surface_y(_gp1[0], _gp1[1], mode="hgt") - ts.anc_y
+            for _kk in range(4):
+                _tt = _kk / 3.0
+                _pg = _p0g.lerp(_p1g, _tt)
+                _zg = _z0g * (1.0 - _tt) + _z1g * _tt
+                ab.add_cyl(Vector((_pg.x, _pg.y, _zg - 0.22)), Vector((_pg.x, _pg.y, _zg + 0.92)), 0.022, 0.022, 6, M_GALV)
+            for _zr_h in (0.90, 0.48):
+                ab.add_cyl(Vector((_p0g.x, _p0g.y, _z0g + _zr_h)), Vector((_p1g.x, _p1g.y, _z1g + _zr_h)), 0.022, 0.022, 6, M_GALV)
+
+    # Organic corner shrubs (MASK leaf cards only, zero opaque cores, zero floating crown discs)
+    north_corner_shrubs = [
+        (417.5, -729.5, 1.15, 1.05, 761),
+        (520.5, -705.5, 1.05, 1.00, 762),
+        (560.5, -699.5, 1.05, 0.98, 763),
+        (555.0, -715.6, 0.90, 0.85, 764),
+    ]
+    for _scx, _scz, _scr, _sch, _scsd in north_corner_shrubs:
+        ab.add_organic_shrub_world(ts, guard, _scx, _scz, M_HCORE, M_SLEAF, radius=_scr, height=_sch, seed=_scsd, pad=0.28)
+
     meta = lib.export_z2_glb("bz_z2_streetscape_overpass", ab, mb.mats, ANC_NORTH_X, ANC_NORTH_Z, RAD_NORTH, collisions=coll)
     print(f"GLB 4 (north streetscape) complete: {meta['size_mib']} MiB, {len(coll)} collision boxes")
 
@@ -962,7 +1109,7 @@ def build_southern_schools_streetscape_glb(data):
     M_RESURF = mb.get("ROAD_RESURFACE_ASPH")
     M_GULLY = mb.get("GULLY")
     M_GRASS = mb.get("GRASS")
-    M_HCORE = mb.get("HEDGE_CORE")
+    M_HCORE = None  # pure alpha-MASK leaf cards only (zero opaque core geometry)
     M_HLEAF = mb.get("HEDGE_LEAF")
     M_SLEAF = mb.get("SHRUB_LEAF")
     M_PAVE = mb.get("PAVERS_GREY")
@@ -1051,7 +1198,6 @@ def build_southern_schools_streetscape_glb(data):
                 _mat0_grid.setdefault((_cx, _cz), []).append(_tr)
 
     def _pt_in_tri_mat0(x, z, tri, eps=1e-5):
-        x0, y0, z0 = float(tri[0, 0]), float(tri[0, 2]), float(tri[0, 2])
         x0, z0 = float(tri[0, 0]), float(tri[0, 2])
         x1, z1 = float(tri[1, 0]), float(tri[1, 2])
         x2, z2 = float(tri[2, 0]), float(tri[2, 2])
@@ -1064,13 +1210,21 @@ def build_southern_schools_streetscape_glb(data):
         return (w0 > eps) and (w1 > eps) and (w2 > eps)
 
     def _pt_in_mat0(x, z):
-        cx = int(math.floor(x / 3.0))
-        cz = int(math.floor(z / 3.0))
-        for tri in _mat0_grid.get((cx, cz), ()):
-            if (x < float(tri[:, 0].min()) - 1e-4 or x > float(tri[:, 0].max()) + 1e-4
-                    or z < float(tri[:, 2].min()) - 1e-4 or z > float(tri[:, 2].max()) + 1e-4):
+        for _tr in _mat0_grid.get((int(math.floor(x / 3.0)), int(math.floor(z / 3.0))), ()):
+            if (x < float(_tr[:, 0].min()) - 1e-4 or x > float(_tr[:, 0].max()) + 1e-4
+                    or z < float(_tr[:, 2].min()) - 1e-4 or z > float(_tr[:, 2].max()) + 1e-4):
                 continue
-            if _pt_in_tri_mat0(x, z, tri):
+            if _pt_in_tri_mat0(x, z, _tr):
+                return True
+        return False
+
+    def _pt_in_mat0_incl(x, z):
+        """Inclusive exact mat0 edge test matching engine/QA barycentric tolerance (-1e-4)."""
+        for _tr in _mat0_grid.get((int(math.floor(x / 3.0)), int(math.floor(z / 3.0))), ()):
+            if (x < float(_tr[:, 0].min()) - 1e-4 or x > float(_tr[:, 0].max()) + 1e-4
+                    or z < float(_tr[:, 2].min()) - 1e-4 or z > float(_tr[:, 2].max()) + 1e-4):
+                continue
+            if ts._bary_tri_y(_tr, x, z) is not None:
                 return True
         return False
 
@@ -1133,8 +1287,6 @@ def build_southern_schools_streetscape_glb(data):
         sel = min(runs, key=_score)
         lo, hi = sel
         if hi - lo > 4.65:
-            # FSB cross-strip asphalt merges with P4 asphalt at z ~ -358..-362 / -402..-408:
-            # recover the 3.98 m-wide P4 carriageway sub-interval nearest the corridor centerline guess.
             half_w = 1.99
             c = min(max(guess, lo + half_w), hi - half_w)
             return (c - half_w, c + half_w)
@@ -1146,6 +1298,37 @@ def build_southern_schools_streetscape_glb(data):
     def _mg_world(wx, wz):
         return ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y
 
+    def _tri_top_at(wx, wz):
+        cx = int(math.floor(wx / ts.cell_size))
+        cz = int(math.floor(wz / ts.cell_size))
+        best = None
+        for tid in ts.grid.get((cx, cz), ()):
+            y = ts._bary_tri_y(ts.tris[tid], wx, wz)
+            if y is not None and (best is None or y > best):
+                best = float(y)
+        return best
+
+    _DENV_OFFS = [
+        (0.0, 0.0),
+        (0.50, 0.0), (-0.50, 0.0), (0.0, 0.50), (0.0, -0.50),
+        (0.85, 0.0), (-0.85, 0.0), (0.0, 0.85), (0.0, -0.85),
+        (0.60, 0.60), (0.60, -0.60), (-0.60, 0.60), (-0.60, -0.60),
+    ]
+
+    def _drape_env(wx, wz):
+        """Local rendered FSB top envelope across tiny legacy holes/steps so overlays never dip into holes."""
+        best = None
+        for dx, dz in _DENV_OFFS:
+            y = _tri_top_at(wx + dx, wz + dz)
+            if y is not None and (best is None or y > best):
+                best = y
+        if best is None:
+            best = ts.hgt_at(wx, wz)
+        h = ts.hgt_at(wx, wz)
+        if h > best:
+            best = h
+        return best
+
     def _col_sample_max(x_keys, z_keys):
         mx = -999.0
         for xx, zz in zip(x_keys, z_keys):
@@ -1154,10 +1337,49 @@ def build_southern_schools_streetscape_glb(data):
                 mx = v
         return mx
 
+    def _smooth_profile(arr_y, sv, max_curv=0.006, sigma_m=2.2):
+        n_p = len(arr_y)
+        if n_p < 5:
+            return arr_y.copy()
+        ym = arr_y.copy()
+        for kk in range(1, n_p - 1):
+            ym[kk] = float(np.median(arr_y[kk - 1:kk + 2]))
+        inv = 0.5 / (sigma_m * sigma_m)
+        ys_s = ym.copy()
+        for kk in range(n_p):
+            dd = sv - sv[kk]
+            kp = np.abs(dd) <= 4.0 * sigma_m
+            w = np.exp(-(dd[kp] * dd[kp]) * inv)
+            ys_s[kk] = float(np.dot(w, ym[kp]) / max(float(w.sum()), 1e-12))
+        dsv = np.maximum(np.diff(sv), 1e-3)
+        for _ in range(260):
+            d1 = np.diff(ys_s) / dsv
+            if len(d1) < 2:
+                break
+            d2 = 2.0 * (d1[1:] - d1[:-1]) / (dsv[1:] + dsv[:-1])
+            excess = d2 - np.clip(d2, -max_curv, max_curv)
+            if float(np.max(np.abs(excess))) <= 1e-6:
+                break
+            a_s = dsv[1:]
+            b_s = dsv[:-1]
+            resp = -2.0 / (dsv[1:] + dsv[:-1]) * (1.0 / a_s + 1.0 / b_s)
+            ys_s[1:-1] += np.clip(-excess / resp * 0.55, -0.03, 0.03)
+        # Bounded symmetric slope limiter: enforces |dy/ds| <= 0.036 m/m with zero cumulative
+        # drift (preserves local FSB elevation, unlike envelope-average Lipschitz projection).
+        lim_s = 0.036 * dsv
+        for _ in range(300):
+            dy = np.diff(ys_s)
+            bad = np.where(np.abs(dy) > lim_s + 1e-7)[0]
+            if len(bad) == 0:
+                break
+            for kk in bad:
+                ex = abs(float(dy[kk])) - float(lim_s[kk])
+                sg = 1.0 if dy[kk] > 0.0 else -1.0
+                ys_s[kk] += sg * ex * 0.5
+                ys_s[kk + 1] -= sg * ex * 0.5
+        return ys_s
+
     # Build smooth longitudinal corridor from the Radwegfurt north edge into P4 (z = -417.5) on BOTH West & East sides!
-    # - Seals junction wedge up to crossing north edge via diagonal edge cross-section
-    # - Uses EXACT FSB mat0 asphalt edges (x_in = road edge +/- 0.022 m) with flush p_in + 1m mid key,
-    #   so the asphalt flare ramps smoothly up to cover any old raised FSB kerb/verge with ZERO green slivers.
     for is_east in (False, True):
         sgn = 1.0 if is_east else -1.0
         row_specs = []
@@ -1168,43 +1390,15 @@ def build_southern_schools_streetscape_glb(data):
             x_cb = x_cf + sgn * 0.18
             sw_w = 1.95 if is_east else 1.80
             x_sw = x_cb + sgn * sw_w
-            x_lw = 548.4 if is_east else (x_sw - 6.5)
+            # Narrow draped grass edge strip (1.4 m) instead of wide 6.5 m slab crossing the junction mound
+            x_lw = x_sw + sgn * 1.4
             return {"p_seal": x_in - sgn * 0.035, "p_in": x_in, "p_mid": x_mid, "p_go": x_go, "p_cf_b": x_cf,
                     "p_cf_t": x_cf + sgn * 0.03, "p_cb": x_cb, "p_sw": x_sw, "p_lw": x_lw}
 
-        # --- Diagonal first row hugging the crossing north edge ---
-        z_ref_e = -317.0 if is_east else -316.2
-        ed = _exact_asph_edges(z_ref_e)
-        if ed is None:
-            xc_g = 523.15 + (z_ref_e + 320.0) * 0.085
-            ed = (xc_g - 2.0, xc_g + 2.0)
-        xw_e, xe_e = ed
-        xc_e = 523.15 + (z_ref_e + 320.0) * 0.085
-        flare_e = 3.5 * (min(1.0, max(0.0, (z_ref_e - (-324.5)) / 6.9)) ** 2)
-        x_in_e = (xe_e + 0.002) if is_east else (xw_e - 0.002)
-        wz_start = -317.60 if is_east else -316.65
-        # Iterate so the diagonal edge-row p_in lies exactly 2 mm outside the live mat0 edge at its ACTUAL z
-        for _it in range(3):
-            ed_at = _exact_asph_edges(round(_z_rad(x_in_e) - 1.255, 4))
-            if ed_at is not None:
-                x_in_e = (ed_at[1] + 0.002) if is_east else (ed_at[0] - 0.002)
-        cf_e = (xc_e + (3.25 + flare_e)) if is_east else (xc_e - (3.25 + flare_e))
-        cf_e = max(cf_e, x_in_e + 0.48) if is_east else min(cf_e, x_in_e - 0.48)
-        keys_e = _mk_keys(x_in_e, cf_e, z_ref_e)
-        zk_edge = {}
-        for kn, xk in keys_e.items():
-            if kn == "p_lw":
-                zk_edge[kn] = wz_start + 0.08
-            else:
-                ze = _z_rad(xk) - 1.255
-                if ze < wz_start + 0.05:
-                    ze = wz_start + 0.05
-                zk_edge[kn] = round(ze, 4)
-        row_specs.append({
-            "is_edge": True, "wz": round(0.5 * (min(zk_edge.values()) + max(zk_edge.values())), 4),
-            "zk": zk_edge, "x_keys": keys_e, "xc": xc_e,
-        })
+        # East corridor starts south of the red Radwegfurt band (band south edge reaches z=-318.8 at x=548.4)
+        wz_start = -319.05 if is_east else -319.75
         wz_cur = wz_start
+        last_x_in = None
         while wz_cur >= -417.5:
             xc_a = 523.15 + (wz_cur + 320.0) * 0.085
             flare = 3.5 * (min(1.0, max(0.0, (wz_cur - (-324.5)) / 6.9)) ** 2)
@@ -1213,15 +1407,26 @@ def build_southern_schools_streetscape_glb(data):
                 ed = (xc_a - 2.0, xc_a + 2.0)
             xw_a, xe_a = ed
             x_in_raw = (xe_a + 0.002) if is_east else (xw_a - 0.002)
+            # Nudge p_in strictly outside exact mat0 (handles 1 mm boundary-rounding slivers)
+            for _nudge in range(14):
+                if not _pt_in_mat0_box(x_in_raw, wz_cur, 0.002):
+                    break
+                x_in_raw += sgn * 0.004
+            if last_x_in is None:
+                last_x_in = x_in_raw
+            else:
+                x_in_raw = max(last_x_in - 0.10, min(last_x_in + 0.10, x_in_raw))
+                last_x_in = x_in_raw
             x_cf = (xc_a + (3.25 + flare)) if is_east else (xc_a - (3.25 + flare))
             if is_east:
                 x_cf = max(x_cf, x_in_raw + 0.48)
             else:
                 x_cf = min(x_cf, x_in_raw - 0.48)
-            row_specs.append({
-                "is_edge": False, "wz": round(wz_cur, 4), "zk": None,
-                "x_keys": _mk_keys(x_in_raw, x_cf, wz_cur), "xc": xc_a,
-            })
+            xk = _mk_keys(x_in_raw, x_cf, wz_cur)
+            # Reject only when interior corridor keys sit on exact live mat0 (real cross-strip rows)
+            _chk_pts = [(xk[k], wz_cur) for k in ("p_mid", "p_go", "p_cf_b", "p_cb", "p_sw")]
+            row_specs.append({"wz": round(wz_cur, 4), "xc": xc_a, "xk": xk,
+                              "edge_hit": any(_pt_in_mat0_box(xq, zq, 0.002) for xq, zq in _chk_pts)})
             step_z = 0.15 if (-323.0 < wz_cur < -316.0) else (0.30 if wz_cur > -327.0 else 0.55)
             wz_cur = round(wz_cur - step_z, 4)
 
@@ -1237,123 +1442,187 @@ def build_southern_schools_streetscape_glb(data):
                         mx = v
             return mx
 
+        # Every corridor key is draped directly to the local rendered FSB surface + small offset
+        # (sidewalks/curbs within +2..+4.5 cm of FSB, road edge flush <= +2.2 cm over GM_ASPHALT).
+        key_offsets = {
+            "p_seal": 0.010, "p_in": 0.013, "p_mid": 0.020, "p_go": 0.024,
+            "p_cf_b": 0.028, "p_cf_t": 0.041, "p_cb": 0.041, "p_sw": 0.034, "p_lw": 0.028,
+        }
+
+        def _key_base(kn, xval, zval):
+            # Rendered ground elevation (highest FSB triangle and terrain heightfield) so
+            # sidewalk/curb keys hug the actual visible ground without dipping into mat9 troughs.
+            if _pt_in_mat0_incl(xval, zval):
+                return ts.surface_y(xval, zval, mode="road") - ts.anc_y
+            t_loc = _tri_top_at(xval, zval)
+            h_loc = ts.hgt_at(xval, zval)
+            b_loc = h_loc if t_loc is None else max(t_loc, h_loc)
+            return b_loc - ts.anc_y
+
         raw_profs = []
         for spec in row_specs:
             wz = spec["wz"]
-            zk = spec["zk"]
-            xk = spec["x_keys"]
-
-            def _kz(kn):
-                return zk[kn] if zk is not None else wz
-
-            # Skip any row whose corridor vertices would overlap exact live GM_ASPHALT
-            _chk_pts = [(xk[k], _kz(k)) for k in ("p_in", "p_mid", "p_go", "p_cf_b", "p_cb", "p_sw")]
-            if any(_pt_in_mat0_box(xq, zq, 0.0) for xq, zq in _chk_pts):
+            xk = spec["xk"]
+            if spec["edge_hit"]:
                 continue
-
-            y_rd = ts.surface_y(spec["xc"], wz, mode="road") - ts.anc_y
-            z_in = _kz("p_in"); z_mid = _kz("p_mid"); z_go = _kz("p_go"); z_cf = _kz("p_cf_b")
-            z_cb = _kz("p_cb"); z_sw = _kz("p_sw"); z_lw = _kz("p_lw")
-
-            # Flush p_in at GM_ASPHALT edge (just above local FSB surface); ramp up smoothly across p_mid/p_go/curb
-            y_pin_raw = max(
-                y_rd + 0.006,
-                ts.surface_y(xk["p_in"], z_in, mode="road") - ts.anc_y + 0.010,
-                _local_mg_max(xk["p_in"], z_in, rx=0.10, rz=0.18) + 0.014,
-            )
-            y_mid_raw = max(y_pin_raw + 0.008, _local_mg_max(xk["p_mid"], z_mid, rx=0.25, rz=0.24) + 0.022)
-            y_pgo_raw = max(y_mid_raw + 0.006, _local_mg_max(xk["p_go"], z_go, rx=0.25, rz=0.24) + 0.030)
-            y_pcf_raw = max(y_pgo_raw, _local_mg_max(xk["p_cf_b"], z_cf, rx=0.20, rz=0.20) + 0.030)
-
-            kb_pts = []
-            for f_t in (0.0, 0.33, 0.66, 1.0):
-                kb_pts.append((xk["p_cf_b"] + (xk["p_cb"] - xk["p_cf_b"]) * f_t,
-                               z_cf + (z_cb - z_cf) * f_t))
-                kb_pts.append((xk["p_cb"] + (xk["p_sw"] - xk["p_cb"]) * f_t,
-                               z_cb + (z_sw - z_cb) * f_t))
-            mg_kb = max(_mg_world(xx, zz) for xx, zz in kb_pts)
-            y_kb = max(y_pcf_raw + 0.08, y_rd + 0.115, mg_kb + 0.032)
-            y_sw = max(y_kb + 0.008, _mg_world(xk["p_sw"], z_sw) + 0.030)
-            y_lwn = ts.surface_y(xk["p_lw"], z_lw, mode="hgt") - ts.anc_y + 0.028
+            base_m = {}
+            raw_m = {}
+            for kn, off in key_offsets.items():
+                xx = xk[kn]
+                b = _key_base(kn, xx, wz)
+                base_m[kn] = b
+                raw_m[kn] = b + off
+            # Natural curb reveal over the adjacent gutter even where local FSB steps slightly
+            if raw_m["p_cf_t"] < raw_m["p_go"] + 0.014:
+                raw_m["p_cf_t"] = raw_m["p_go"] + 0.014
+                raw_m["p_cb"] = raw_m["p_cf_t"]
+            if raw_m["p_cf_t"] - base_m["p_cf_t"] > 0.045:
+                raw_m["p_cf_t"] = base_m["p_cf_t"] + 0.045
+                raw_m["p_cb"] = raw_m["p_cf_t"]
+            if raw_m["p_sw"] > raw_m["p_cb"]:
+                raw_m["p_sw"] = raw_m["p_cb"] - 0.002
             ok_lw = True
             for f_t in (0.25, 0.5, 0.75, 1.0):
                 xq = xk["p_sw"] + (xk["p_lw"] - xk["p_sw"]) * f_t
-                zq = z_sw + (z_lw - z_sw) * f_t
-                if _pt_in_mat0_box(xq, zq, 0.03):
+                if _pt_in_mat0_box(xq, wz, 0.03):
                     ok_lw = False
                     break
             raw_profs.append({
-                "wz": wz, "wz_ref": wz, "zk": zk, "xk": xk, "y_rd": y_rd,
-                "y_pin_raw": y_pin_raw, "y_mid_raw": y_mid_raw, "y_pgo_raw": y_pgo_raw, "y_pcf_raw": y_pcf_raw,
-                "y_kb": y_kb, "y_sw": y_sw, "y_lwn": y_lwn, "ok_lw": ok_lw,
+                "wz": wz, "xk": xk, "base": base_m, "raw": raw_m,
+                "ok_lw": ok_lw,
             })
         if not raw_profs:
             continue
-        n_p = len(raw_profs)
-        sv = np.array([-rp["wz_ref"] for rp in raw_profs], dtype=np.float64)
-        # Light longitudinal smoothing for visual smoothness, then clamp every vertex >= raw local FSB surface
-        for ykey in ("y_rd", "y_lwn"):
-            arr_y = np.array([rp[ykey] for rp in raw_profs], dtype=np.float64)
-            if n_p >= 5:
-                ym = arr_y.copy()
-                for kk in range(1, n_p - 1):
-                    ym[kk] = float(np.median(arr_y[kk - 1:kk + 2]))
-                inv = 0.5 / (1.8 * 1.8)
-                ys_s = ym.copy()
-                for kk in range(n_p):
-                    dd = sv - sv[kk]
-                    kp = np.abs(dd) <= 7.2
-                    w = np.exp(-(dd[kp] * dd[kp]) * inv)
-                    ys_s[kk] = float(np.dot(w, ym[kp]) / max(float(w.sum()), 1e-12))
-                dsv = np.maximum(np.diff(sv), 1e-3)
-                for _ in range(140):
-                    d1 = np.diff(ys_s) / dsv
-                    if len(d1) < 2:
-                        break
-                    d2 = 2.0 * (d1[1:] - d1[:-1]) / (dsv[1:] + dsv[:-1])
-                    excess = d2 - np.clip(d2, -0.012, 0.012)
-                    if float(np.max(np.abs(excess))) <= 1e-5:
-                        break
-                    a_s = dsv[1:]; b_s = dsv[:-1]
-                    resp = -2.0 / (dsv[1:] + dsv[:-1]) * (1.0 / a_s + 1.0 / b_s)
-                    ys_s[1:-1] += np.clip(-excess / resp * 0.55, -0.04, 0.04)
-                for kk, rp in enumerate(raw_profs):
-                    rp[ykey] = float(ys_s[kk])
+
+        # Split rows into contiguous ribbons (gaps > 1.3 m are real cross strips) and trim
+        # isolated endpoint spikes caused by single legacy FSB triangles.
+        comp_lists = []
+        cur_c = [raw_profs[0]]
+        for rp_c in raw_profs[1:]:
+            if abs(rp_c["wz"] - cur_c[-1]["wz"]) > 1.3:
+                comp_lists.append(cur_c)
+                cur_c = [rp_c]
             else:
-                for kk, rp in enumerate(raw_profs):
-                    rp[ykey] = float(arr_y[kk])
-        # Derivations with per-vertex raw surface floor and monotonic road-to-curb ramp
-        for rp in raw_profs:
-            rp["y_pin"] = rp["y_pin_raw"]
-            rp["y_mid"] = max(rp["y_mid_raw"], rp["y_pin"] + 0.006)
-            rp["y_pgo"] = max(rp["y_pgo_raw"], rp["y_mid"] + 0.004)
-            rp["y_pcf"] = max(rp["y_pcf_raw"], rp["y_pgo"])
-            rp["y_kb"] = max(rp["y_kb"], rp["y_pcf"] + 0.075, rp["y_rd"] + 0.115)
-            rp["y_sw"] = max(rp["y_sw"], rp["y_kb"] + 0.008)
+                cur_c.append(rp_c)
+        comp_lists.append(cur_c)
+        clean_comps = []
+        for cl in comp_lists:
+            changed_t = True
+            while changed_t and len(cl) >= 3:
+                changed_t = False
+                if abs(cl[-1]["raw"]["p_cf_t"] - cl[-2]["raw"]["p_cf_t"]) > 0.055:
+                    cl = cl[:-1]
+                    changed_t = True
+                elif abs(cl[0]["raw"]["p_cf_t"] - cl[1]["raw"]["p_cf_t"]) > 0.055:
+                    cl = cl[1:]
+                    changed_t = True
+            if len(cl) >= 3:
+                clean_comps.append(cl)
+        if not clean_comps:
+            continue
+        raw_profs = [rp for cl in clean_comps for rp in cl]
+        n_p = len(raw_profs)
+        key_names = ("p_seal", "p_in", "p_mid", "p_go", "p_cf_b", "p_cf_t", "p_cb", "p_sw", "p_lw")
 
-        def _mkprof(rp):
-            zk = rp["zk"]; xk = rp["xk"]; wz = rp["wz"]
+        def _lipschitz_proj(a_arr, sv_c, slope_cap=0.0335):
+            """Exact bounded-slope (McShane-Whitney average) projection per contiguous ribbon:
+            enforces |dy/ds| <= slope_cap everywhere so 1 m QA bins stay below the 4 cm Gate-2
+            step while tracking the local FSB profile with zero cumulative drift."""
+            n_c = len(a_arr)
+            if n_c < 2:
+                return a_arr.copy()
+            lim_c = slope_cap * np.diff(sv_c)
+            lo_c = a_arr.copy()
+            hi_c = a_arr.copy()
+            for i_c in range(1, n_c):
+                lo_c[i_c] = min(lo_c[i_c], lo_c[i_c - 1] + lim_c[i_c - 1])
+            for i_c in range(n_c - 2, -1, -1):
+                lo_c[i_c] = min(lo_c[i_c], lo_c[i_c + 1] + lim_c[i_c])
+            for i_c in range(1, n_c):
+                hi_c[i_c] = max(hi_c[i_c], hi_c[i_c - 1] - lim_c[i_c - 1])
+            for i_c in range(n_c - 2, -1, -1):
+                hi_c[i_c] = max(hi_c[i_c], hi_c[i_c + 1] - lim_c[i_c])
+            return lo_c + 0.15 * (hi_c - lo_c)
 
+        proj_raw = {kn: np.zeros(n_p, dtype=np.float64) for kn in key_names}
+        idx_cur = 0
+        for cl in clean_comps:
+            n_c = len(cl)
+            sv_c = np.array([-rp["wz"] for rp in cl], dtype=np.float64)
+            cur_k = {}
+            for kn in key_names:
+                a_arr = np.array([rp["raw"][kn] for rp in cl], dtype=np.float64)
+                am = a_arr.copy()
+                for kk_m in range(1, n_c - 1):
+                    am[kk_m] = float(np.median(a_arr[kk_m - 1:kk_m + 2]))
+                dd = sv_c[:, None] - sv_c[None, :]
+                ww = np.exp(-(dd * dd) / (2.0 * 1.5 * 1.5))
+                ww[np.abs(dd) > 6.0] = 0.0
+                ag = (ww @ am) / np.maximum(ww.sum(axis=1), 1e-12)
+                cur_k[kn] = _lipschitz_proj(ag, sv_c, 0.0335)
+            # Lateral paver cross-fall (smoothed raw cb-sw offset) keeps the sidewalk strip
+            # edge parallel to the curb so both Ribbon strips share the same longitudinal grade.
+            dsw_arr = np.array([rp["raw"]["p_cb"] - rp["raw"]["p_sw"] for rp in cl], dtype=np.float64)
+            dd_r = sv_c[:, None] - sv_c[None, :]
+            ww_r = np.exp(-(dd_r * dd_r) / (2.0 * 4.0 * 4.0))
+            ww_r[np.abs(dd_r) > 16.0] = 0.0
+            dsw_sw = (ww_r @ dsw_arr) / np.maximum(ww_r.sum(axis=1), 1e-12)
+            dsw_sw = np.maximum(dsw_sw, 0.005)
+            # Alternate minimal cross-section relations + lateral paver tie with the Lipschitz
+            # projection (0.032 m/m) so curb and paver ribbons are both strictly <= 4 cm/1 m.
+            for _it_rel in range(10):
+                cur_k["p_cf_t"] = np.maximum(cur_k["p_cf_t"], cur_k["p_go"] + 0.012)
+                cur_k["p_cb"] = np.maximum(cur_k["p_cb"], cur_k["p_cf_t"])
+                cur_k["p_cf_b"] = np.minimum(cur_k["p_cf_b"], cur_k["p_cf_t"] - 0.012)
+                cur_k["p_sw"] = cur_k["p_cb"] - dsw_sw
+                cur_k["p_lw"] = np.minimum(cur_k["p_lw"], cur_k["p_sw"] - 0.002)
+                for kn in key_names:
+                    cur_k[kn] = _lipschitz_proj(cur_k[kn], sv_c, 0.032)
+                cur_k["p_sw"] = cur_k["p_cb"] - dsw_sw
+            for kn in key_names:
+                proj_raw[kn][idx_cur:idx_cur + n_c] = cur_k[kn]
+            idx_cur += n_c
+
+        profs = []
+        for rp, kk in zip(raw_profs, range(len(raw_profs))):
+            xk = rp["xk"]; wz = rp["wz"]
+            vals = {kn: float(proj_raw[kn][kk]) for kn in key_names}
             def _pt(kn, y_val):
-                zkn = zk[kn] if zk is not None else wz
-                return Vector((*lib.w2l_xy(ts, xk[kn], zkn), y_val))
-            return {
+                xx, zz = xk[kn], wz
+                # Never let any road-edge key sink far below live GM_ASPHALT or exceed +2.2 cm
+                if _pt_in_mat0_incl(xx, zz):
+                    ry = ts.surface_y(xx, zz, mode="road") - ts.anc_y
+                    y_val = min(max(y_val, ry - 0.004), ry + 0.022)
+                return Vector((*lib.w2l_xy(ts, xx, zz), y_val))
+            profs.append({
                 "wz": wz,
-                "p_seal": _pt("p_seal", rp["y_pin"] + 0.004),
-                "p_in": _pt("p_in", rp["y_pin"]),
-                "p_mid": _pt("p_mid", rp["y_mid"]),
-                "p_go": _pt("p_go", rp["y_pgo"]),
-                "p_cf_b": _pt("p_cf_b", rp["y_pcf"]),
-                "p_cf_t": _pt("p_cf_t", rp["y_kb"]),
-                "p_cb": _pt("p_cb", rp["y_kb"]),
-                "p_sw": _pt("p_sw", rp["y_sw"]),
-                "p_lw": _pt("p_lw", rp["y_lwn"]),
+                "p_seal": _pt("p_seal", vals["p_seal"]),
+                "p_in": _pt("p_in", vals["p_in"]),
+                "p_mid": _pt("p_mid", vals["p_mid"]),
+                "p_go": _pt("p_go", vals["p_go"]),
+                "p_cf_b": _pt("p_cf_b", vals["p_cf_b"]),
+                "p_cf_t": _pt("p_cf_t", vals["p_cf_t"]),
+                "p_cb": _pt("p_cb", vals["p_cb"]),
+                "p_sw": _pt("p_sw", vals["p_sw"]),
+                "p_lw": _pt("p_lw", vals["p_lw"]),
                 "ok_lw": rp["ok_lw"],
-            }
+            })
 
         prev_prof = None
-        for idx_r, rp in enumerate(raw_profs):
-            cur_prof = _mkprof(rp)
+        for idx_r, cur_prof in enumerate(profs):
+            if prev_prof is None:
+                # Close the north end of the curb start with a vertical granite end cap (-0.14 m).
+                cb_a, cb_b = cur_prof["p_cf_b"], cur_prof["p_cf_t"]
+                cb_ad, cb_bd = cb_a - UP * 0.14, cb_b - UP * 0.14
+                if is_east:
+                    cq = (cb_b, cb_a, cb_ad, cb_bd)
+                else:
+                    cq = (cb_a, cb_b, cb_bd, cb_ad)
+                ab.add_quad(
+                    cq[0], cq[1], cq[2], cq[3],
+                    [(0.0, 0.0), (0.12, 0.0), (0.12, 0.12), (0.0, 0.12)],
+                    M_BORD,
+                )
             if prev_prof is not None and abs(prev_prof["wz"] - cur_prof["wz"]) < 1.3:
                 def _strip(k_in, k_out, mat_s, uvs_s, sm_s=False):
                     a0, b0 = prev_prof[k_in], prev_prof[k_out]
@@ -1369,13 +1638,26 @@ def build_southern_schools_streetscape_glb(data):
                         mat_s, smooth=sm_s,
                     )
 
-                _strip("p_seal", "p_in", M_RESURF, 3.4, True)       # 3.5 cm authorized asphalt seam seal over FSB edge
-                _strip("p_in", "p_mid", M_ROAD_FLARE, 3.4, True)    # Flush asphalt edge ramp
-                _strip("p_mid", "p_go", M_ROAD_FLARE, 3.4, True)    # Asphalt widening apron up to gutter
-                _strip("p_go", "p_cf_b", M_COBBLE, 0.9, False)      # Sealed 2-row granite sett gutter
-                _strip("p_cf_b", "p_cf_t", M_BORD, 1.0, False)      # Clean BordsteinGranitDE curb face
-                _strip("p_cf_t", "p_cb", M_BORD, 1.0, False)        # Clean BordsteinGranitDE curb top shelf
-                _strip("p_cb", "p_sw", M_PAVE, 2.0, False)          # Continuous grey concrete-paver sidewalk
+                _strip("p_seal", "p_in", M_RESURF, 3.4, True)
+                _strip("p_in", "p_mid", M_ROAD_FLARE, 3.4, True)
+                _strip("p_mid", "p_go", M_ROAD_FLARE, 3.4, True)
+                _strip("p_go", "p_cf_b", M_COBBLE, 0.9, False)
+                _strip("p_cf_b", "p_cf_t", M_BORD, 1.0, False)
+                _strip("p_cf_t", "p_cb", M_BORD, 1.0, False)
+                # Vertical granite curb front skirt (-0.14 m into asphalt/cobble) so the curve
+                # meets the junction asphalt with a razor-straight edge (zero sawtooth teeth).
+                fb0, fb1 = prev_prof["p_cf_b"], cur_prof["p_cf_b"]
+                fd0, fd1 = fb0 - UP * 0.14, fb1 - UP * 0.14
+                if is_east:
+                    sq = (fb0, fb1, fd1, fd0)
+                else:
+                    sq = (fb1, fb0, fd0, fd1)
+                ab.add_quad(
+                    sq[0], sq[1], sq[2], sq[3],
+                    [(0.0, 0.0), (0.0, 0.5), (0.12, 0.5), (0.12, 0.0)],
+                    M_BORD,
+                )
+                _strip("p_cb", "p_sw", M_PAVE, 2.0, False)
                 if idx_r % 2 == 0:
                     cj = 0.5 * (cur_prof["p_cf_t"] + cur_prof["p_cb"])
                     ab.add_obox(Vector((cj.x, cj.y, 0.0)), u0, n0, -0.09, 0.09, -0.012, 0.012, cur_prof["p_go"].z, cur_prof["p_cf_t"].z + 0.002, M_COBBLE, uv=0.5)
@@ -1383,24 +1665,118 @@ def build_southern_schools_streetscape_glb(data):
                     _strip("p_sw", "p_lw", M_GRASS, 4.8, True)
             prev_prof = cur_prof
 
+    # Grounding apron on the small FSB terrain hole just west of P4 (covers floating curb-strip gap at z=-409..-410)
+    _apron_z0, _apron_z1 = -413.5, -408.0
+    _apron_x0, _apron_x1 = 505.0, 511.5
+    for _iz in range(12):
+        za_a = _apron_z0 + (_apron_z1 - _apron_z0) * _iz / 12.0
+        zb_a = _apron_z0 + (_apron_z1 - _apron_z0) * (_iz + 1) / 12.0
+        for _ix in range(5):
+            xa_a = _apron_x0 + (_apron_x1 - _apron_x0) * _ix / 5.0
+            xb_a = _apron_x0 + (_apron_x1 - _apron_x0) * (_ix + 1) / 5.0
+            _pts_a = []
+            for xx_a, zz_a in ((xa_a, za_a), (xb_a, za_a), (xb_a, zb_a), (xa_a, zb_a)):
+                if _pt_in_mat0_box(xx_a, zz_a, 0.02):
+                    _pts_a = None
+                    break
+                yy_a = ts.surface_y(xx_a, zz_a, mode="hgt") - ts.anc_y - 0.015
+                _pts_a.append(Vector((*lib.w2l_xy(ts, xx_a, zz_a), yy_a)))
+            if _pts_a is None:
+                continue
+            ab.add_quad(_pts_a[0], _pts_a[1], _pts_a[2], _pts_a[3],
+                        [(0, 0), (1.5, 0), (1.5, 1.5), (0, 1.5)], M_GRASS, smooth=True)
+
     # ==========================================================================
     # 1c. Explicit Authorized Radwegfurt Cycle Crossing + White Breitstrich Dashes
     #     + Bicycle Pictograms + Conforming Junction Throat Asphalt Resurfacing
     # ==========================================================================
-    def _plane_y(wx, wz):
-        return -0.00426423533 * wx - 0.00517819181 * wz + 214.082513
+    def _ov_base_y(wx, wz):
+        """Rendered top at (wx, wz): exact highest FSB ground triangle or terrain heightfield
+        (never the raw mat9 embankment troughs that sit below hgt_at; overlays must lie at the
+        real rendered surface / terrain so no FSB mat9/terrain can poke through)."""
+        if _pt_in_mat0_incl(wx, wz):
+            return ts.surface_y(wx, wz, mode="road")
+        best = ts.hgt_at(wx, wz)
+        y_loc = _tri_top_at(wx, wz)
+        if y_loc is not None and y_loc > best:
+            best = y_loc
+        return best
+
+    # Smooth corner height field for overlay sheets across the legacy raised mat2 plateau edge
+    # (eliminates vertical sawtooth red/green cliffs along the Radwegfurt at x~527..534).
+    _cl_x0, _cl_x1, _cl_dx = 524.5, 536.5, 0.05
+    _cl_xs = np.arange(_cl_x0, _cl_x1 + 1e-9, _cl_dx)
+    _cl_raw = np.array([
+        max(_ov_base_y(float(xx), _z_rad(float(xx)) + float(ss)) for ss in np.linspace(-1.0, 1.85, 48))
+        for xx in _cl_xs
+    ], dtype=np.float64)
+    _cl_k = int(round(1.0 / _cl_dx))
+    _cl_dil = np.array([
+        float(np.max(_cl_raw[max(0, ii - _cl_k):min(len(_cl_xs), ii + _cl_k + 1)]))
+        for ii in range(len(_cl_xs))
+    ], dtype=np.float64)
+    _cl_sig = 0.8 / _cl_dx
+    _cl_half = int(3.0 * _cl_sig) + 1
+    _cl_ker = np.exp(-(np.arange(-_cl_half, _cl_half + 1) ** 2) / (2.0 * _cl_sig * _cl_sig))
+    _cl_ker /= _cl_ker.sum()
+    _cl_prof = np.convolve(_cl_dil, _cl_ker, mode="same")
+    _cl_prof = np.maximum(_cl_prof, _cl_raw)
+
+    def _corner_lift_at(wx):
+        if wx <= _cl_x0 or wx >= _cl_x1:
+            return None
+        return float(np.interp(wx, _cl_xs, _cl_prof))
+
+    def _ov_y(wx, wz, mat0_off, off):
+        env = _ov_base_y(wx, wz)
+        if _pt_in_mat0_incl(wx, wz):
+            ry = ts.surface_y(wx, wz, mode="road")
+            return min(env + off, ry + mat0_off)
+        cl = _corner_lift_at(wx)
+        if cl is not None and cl > env:
+            return cl + off
+        return env + off
 
     def _patch_base_y(wx, wz):
-        mg = ts.surface_y(wx, wz, mode="max_ground")
-        return max(_plane_y(wx, wz) + 0.045, mg + 0.062)
+        return _ov_y(wx, wz, 0.013, 0.013)
 
     def _red_band_y(wx, wz):
-        mg = ts.surface_y(wx, wz, mode="max_ground")
-        return max(_plane_y(wx, wz) + 0.055, mg + 0.072)
+        return _ov_y(wx, wz, 0.018, 0.018)
 
     def _white_mark_y(wx, wz):
-        mg = ts.surface_y(wx, wz, mode="max_ground")
-        return max(_plane_y(wx, wz) + 0.065, mg + 0.082)
+        return _ov_y(wx, wz, 0.021, 0.021)
+
+    def _add_wgrid(xa0, xa1, s0, s1, nx, nz, yfunc, mat_i, uv_s=2.5, smooth=False):
+        """Shared-vertex draped grid for junction overlays (fine z rows prevent any FSB poke-through)."""
+        cols = []
+        for ix in range(nx + 1):
+            wx = xa0 + (xa1 - xa0) * ix / float(nx)
+            za = _z_rad(wx)
+            col = []
+            for iz in range(nz + 1):
+                s = s0 + (s1 - s0) * iz / float(nz)
+                wz = za + s
+                wy = yfunc(wx, wz)
+                lx, ly = lib.w2l_xy(ts, wx, wz)
+                col.append(ab.bm.verts.new(Vector((lx, ly, wy - ts.anc_y))))
+            cols.append(col)
+        for ix in range(nx):
+            for iz in range(nz):
+                v00, v10 = cols[ix][iz], cols[ix + 1][iz]
+                v11, v01 = cols[ix + 1][iz + 1], cols[ix][iz + 1]
+                for vs_tri in ((v00, v10, v11), (v00, v11, v01)):
+                    try:
+                        f = ab.bm.faces.new(vs_tri)
+                        f.material_index = int(mat_i)
+                        f.smooth = bool(smooth)
+                        for lp in f.loops:
+                            co = lp.vert.co
+                            lp[ab.uv].uv = (co.x / uv_s, co.y / uv_s)
+                        f.normal_update()
+                        if f.normal.z < 0.0:
+                            f.normal_flip()
+                    except ValueError:
+                        pass
 
     def _pt_w(wx, wz, wy):
         return Vector((*lib.w2l_xy(ts, wx, wz), wy - ts.anc_y))
@@ -1456,74 +1832,114 @@ def build_southern_schools_streetscape_glb(data):
             _add_wseg(cx_r, cz_r, xa * scale_r, za * scale_r, xb * scale_r, zb * scale_r, th_f, ang_r, _white_mark_y, mat_i)
 
     ang_rad = math.atan2(-0.092, 1.0)
-    xr0, xr1 = 504.2, 549.2
-    # Conforming junction throat asphalt base (covers FSB broken pre-2023 kerb/pavement/grass patch)
-    n_bx = 80
-    n_bz = 12
-    for ix_b in range(n_bx):
-        xa = xr0 + (xr1 - xr0) * ix_b / n_bx
-        xb = xr0 + (xr1 - xr0) * (ix_b + 1) / n_bx
-        za, zb = _z_rad(xa), _z_rad(xb)
-        for iz_b in range(n_bz):
-            d0 = 4.4 + (-1.26 - 4.4) * (iz_b / n_bz)
-            d1 = 4.4 + (-1.26 - 4.4) * ((iz_b + 1) / n_bz)
-            _add_wquad((xa, za + d0), (xb, zb + d0), (xb, zb + d1), (xa, za + d1), _patch_base_y, M_RESURF, uv_s=3.2, smooth=True)
+    # Trim overlays to live junction carriageway east of the legacy raised GM_ASPHALT_OLD hump
+    # (x <= 522.84), eliminating the impossible mat0-vs-mat10 height conflict and duplicate of
+    # the removed UF2_CycleCrossingRed overlap.
+    xr0, xr1 = 523.0, 549.2
+    # Conforming junction throat asphalt base north & south of the red crossing (never overlaps
+    # red band, so zero patch-vs-red depth fighting; fine z rows prevent FSB poke-through).
+    _add_wgrid(xr0, xr1, 1.00, 4.40, 100, 68, _patch_base_y, M_RESURF, uv_s=3.2, smooth=True)
+    _add_wgrid(xr0, xr1, -1.26, -1.00, 100, 7, _patch_base_y, M_RESURF, uv_s=3.2, smooth=True)
     # Laser-straight, unbroken 2.00 m red-asphalt Radwegfurt (deep brick-red marking material)
-    n_rx = 90
-    n_rz = 4
-    for ix_r in range(n_rx):
-        xa = xr0 + (xr1 - xr0) * ix_r / n_rx
-        xb = xr0 + (xr1 - xr0) * (ix_r + 1) / n_rx
-        za, zb = _z_rad(xa), _z_rad(xb)
-        for iz_r in range(n_rz):
-            o0 = 1.00 - 2.00 * (iz_r / n_rz)
-            o1 = 1.00 - 2.00 * ((iz_r + 1) / n_rz)
-            _add_wquad((xa, za + o0), (xb, zb + o0), (xb, zb + o1), (xa, za + o1), _red_band_y, M_CYC_RED, uv_s=2.5)
+    # 0.02 m z-rows resolve the FSB mat2/mat0 cliff cleanly without any poke-through.
+    _add_wgrid(xr0, xr1, -1.00, 1.00, 100, 100, _red_band_y, M_CYC_RED, uv_s=2.5, smooth=False)
+
+    def _add_wrect_grid(cx_r, cz_r, hl, hw, ang_r, yfunc, mat_i, nx=4, nz=2):
+        ca, sa = math.cos(ang_r), math.sin(ang_r)
+        cols = []
+        for ix in range(nx + 1):
+            su = -hl + 2.0 * hl * ix / float(nx)
+            col = []
+            for iz in range(nz + 1):
+                sv = hw - 2.0 * hw * iz / float(nz)
+                wx = cx_r + su * ca - sv * sa
+                wz = cz_r + su * sa + sv * ca
+                wy = yfunc(wx, wz)
+                lx, ly = lib.w2l_xy(ts, wx, wz)
+                col.append(ab.bm.verts.new(Vector((lx, ly, wy - ts.anc_y))))
+            cols.append(col)
+        for ix in range(nx):
+            for iz in range(nz):
+                v00, v10 = cols[ix][iz], cols[ix + 1][iz]
+                v11, v01 = cols[ix + 1][iz + 1], cols[ix][iz + 1]
+                for vs_tri in ((v00, v10, v11), (v00, v11, v01)):
+                    try:
+                        f = ab.bm.faces.new(vs_tri)
+                        f.material_index = int(mat_i)
+                        f.smooth = False
+                        for lp in f.loops:
+                            co = lp.vert.co
+                            lp[ab.uv].uv = (co.x / 2.0, co.y / 2.0)
+                        f.normal_update()
+                        if f.normal.z < 0.0:
+                            f.normal_flip()
+                    except ValueError:
+                        pass
+
     # Thick white Breitstrich dashed border lines (0.52 x 0.24 m, pitch 1.04 m) on BOTH edges
-    cur_x = 505.5
+    cur_x = 524.70
     while cur_x <= 548.8:
         zc_cur = _z_rad(cur_x)
         for sgn_b in (-1.0, 1.0):
-            _add_wrect(
+            _add_wrect_grid(
                 cur_x - math.sin(ang_rad) * (sgn_b * 1.12),
                 zc_cur + math.cos(ang_rad) * (sgn_b * 1.12),
-                0.27, 0.12, ang_rad, _white_mark_y, M_MARK,
+                0.27, 0.12, ang_rad, _white_mark_y, M_MARK, nx=3, nz=2,
             )
         cur_x += 1.04
     # Foreground FEA carriageway white lane divider dashes south of Radwegfurt
-    for lx_d in (510.2, 515.4, 520.6, 525.8, 531.0, 536.2, 541.4):
-        _add_wrect(lx_d, _z_rad(lx_d) + 2.15, 0.92, 0.085, ang_rad, _white_mark_y, M_MARK)
-    # Crisp white bicycle pictograms on the red cycle crossing
-    for bx_i in (520.6, 528.2):
+    for lx_d in (525.8, 531.0, 536.2, 541.4):
+        _add_wrect_grid(lx_d, _z_rad(lx_d) + 2.15, 0.92, 0.085, ang_rad, _white_mark_y, M_MARK, nx=4, nz=2)
+    # Crisp white bicycle pictograms on the red cycle crossing (both fully on flat mat2 asphalt)
+    for bx_i in (528.2, 535.0):
         _add_bike_pictogram(bx_i, _z_rad(bx_i), ang_rad, M_MARK, scale_r=1.08)
 
-    # Continuous grey concrete-paver corner sidewalk apron along north edge of Radwegfurt on right foreground (step_50_shot_3.png bottom-right!)
-    # Uses one smooth longitudinal height profile (Gaussian smoothed) so step <= 0.04 m, zero vertical jumps!
-    apron_ys = []
-    apron_xs = []
-    for ix_sw in range(22):
-        xm_s = 528.8 + (ix_sw + 0.5) * 0.88
-        zn_s = _z_radweg_north_edge(xm_s) - 0.12
-        if guard.clear_obox(xm_s, zn_s - 1.05, 0.92, 2.05, math.atan2(-0.092, 1.0), pad=0.16, steps=5):
-            apron_xs.append(xm_s)
-            apron_ys.append(max(ts.surface_y(xm_s, zn_s - 1.0, mode="max_ground"), ts.surface_y(xm_s, zn_s, mode="road")) - ts.anc_y)
-    if len(apron_xs) >= 3:
-        ay = np.array(apron_ys, dtype=np.float64)
-        ax = np.array(apron_xs, dtype=np.float64)
-        # Fit smooth quadratic to apron top elevation (monotonic gentle slope) -> tiny step/curvature
-        coef_a = np.polyfit(ax - ax.mean(), ay, 1)
-        ay_sm = np.polyval(coef_a, ax - ax.mean())
-        for ix_sw in range(22):
-            xa_s = 528.8 + ix_sw * 0.88
-            xb_s = xa_s + 0.88
-            xm_s = 0.5 * (xa_s + xb_s)
-            zn_s = _z_radweg_north_edge(xm_s) - 0.12
-            ang_s = math.atan2(-0.092, 1.0)
-            if guard.clear_obox(xm_s, zn_s - 1.05, 0.92, 2.05, ang_s, pad=0.16, steps=5):
-                us, ns = lib.yaw_world_to_frame(ang_s)
-                ys_c = float(np.polyval(coef_a, xm_s - ax.mean()))
-                cs_c = Vector((*lib.w2l_xy(ts, xm_s, zn_s - 1.05), 0.0))
-                ab.add_obox(cs_c, us, ns, -0.47, 0.47, -1.02, 1.02, ys_c - 0.35, ys_c + 0.048, M_BORD, uv=1.8, face_mats={"+z": M_CORNER_PAVE})
+    # Continuous grey concrete-paver corner sidewalk apron along the north edge of the Radwegfurt
+    # on the right foreground (step_50_shot_3.png bottom-right!), now built as a finely subdivided
+    # FSB-draped surface at rendered ground +2.8 cm (zero rigid floating slabs or vertical steps).
+    # Clean corner border strip parallel to the red cycle lane / white dashed line (constant s 1.26..1.50,
+    # x 528.8..531.2), lying flush on the smooth corner base with zero ragged stair-step cells.
+    _ap_s0, _ap_s1 = 1.26, 1.50
+    _ap_x0, _ap_x1 = 528.8, 531.2
+    _ap_nx, _ap_nz = 12, 4
+    _ap_cols = []
+    for _ix_a in range(_ap_nx + 1):
+        xa_s = _ap_x0 + (_ap_x1 - _ap_x0) * _ix_a / float(_ap_nx)
+        z_in_a = _z_rad(xa_s) + _ap_s0
+        col_a = []
+        for _iz_a in range(_ap_nz + 1):
+            px_a = xa_s
+            pz_a = z_in_a + (_ap_s1 - _ap_s0) * _iz_a / float(_ap_nz)
+            if _pt_in_mat0_box(px_a, pz_a, 0.008):
+                col_a.append(None)
+                continue
+            best_a = _ov_base_y(px_a, pz_a)
+            cl_a = _corner_lift_at(px_a)
+            if cl_a is not None and cl_a > best_a:
+                best_a = cl_a
+            ys_a = best_a - ts.anc_y + 0.032
+            lx_a, ly_a = lib.w2l_xy(ts, px_a, pz_a)
+            col_a.append(ab.bm.verts.new(Vector((lx_a, ly_a, ys_a))))
+        _ap_cols.append(col_a)
+    for _ix_a in range(_ap_nx):
+        for _iz_a in range(_ap_nz):
+            vs = [_ap_cols[_ix_a][_iz_a], _ap_cols[_ix_a + 1][_iz_a],
+                  _ap_cols[_ix_a + 1][_iz_a + 1], _ap_cols[_ix_a][_iz_a + 1]]
+            if any(v is None for v in vs):
+                continue
+            try:
+                f_a = ab.bm.faces.new(vs)
+                f_a.material_index = int(M_CORNER_PAVE)
+                f_a.smooth = True
+                for lp in f_a.loops:
+                    co = lp.vert.co
+                    lp[ab.uv].uv = (co.x / 1.8, co.y / 1.8)
+                f_a.normal_update()
+                if f_a.normal.z < 0.0:
+                    f_a.normal_flip()
+            except ValueError:
+                pass
+
 
     # Tall Slim Galvanized Tapered Streetlamp Pole + Angled LED Luminaire Arm on Right Grass Corner (x_screen ~ 86% in step_50_shot_3!)
     lamp_rx, lamp_rz = 535.0, -321.0
@@ -1539,8 +1955,9 @@ def build_southern_schools_streetscape_glb(data):
         n_led = Vector((-arm_dir.y, arm_dir.x, 0.0)).normalized()
         ab.add_obox(p_tip + arm_dir * 0.18 + UP * 0.06, u_led, n_led, -0.36, 0.36, -0.14, 0.14, -0.045, 0.045, M_DARK, uv=1.0, skip_bottom=False, face_mats={"+z": M_ALUM})
 
-    # Royal-Blue 'P4 Rundsporthalle' Parking Sign on Twin Silver Posts on Right Grass Corner (x_screen ~ 96% in step_50_shot_3!)
-    p4_rx, p4_rz = 541.3, -325.8
+    # Royal-Blue 'P4 Rundsporthalle' Parking Sign on Twin Silver Posts relocated to (544.5, -331.5)
+    # -> >=12.3 m from native StVO 205 sign and >=14.5 m from corner streetlamp (eliminates <10 m cluster)
+    p4_rx, p4_rz = 544.5, -331.5
     if _clear_asph_exact(p4_rx, p4_rz, 0.80):
         zg_p4 = max(213.62, ts.surface_y(p4_rx, p4_rz, mode="hgt")) - ts.anc_y
         cp4 = Vector((*lib.w2l_xy(ts, p4_rx, p4_rz), 0.0))
@@ -1619,7 +2036,8 @@ def build_southern_schools_streetscape_glb(data):
             ab.add_obox(ca, up_a, np_a, -4.3, 4.3, -2.6, 2.6, z_ma - 0.35, z_aa + 0.055, M_CURB, uv=2.4, face_mats={"+z": M_PAVE})
 
     # Streetlights along Rundsporthalle / P4 access road & forecourt (step_50_shot_3.png right!)
-    for lx, lz, side_x in [(521.6, -396.0, -1.0), (520.8, -422.0, -1.0), (611.5, -396.0, 1.0), (611.5, -424.0, 1.0)]:
+    # Relocated north-west lamp from (521.6,-396.0) -> (519.8,-404.0) to clear native FSB lamp (528.6,-393.8, 7.3m)
+    for lx, lz, side_x in [(519.8, -404.0, -1.0), (520.8, -422.0, -1.0), (611.5, -396.0, 1.0), (611.5, -424.0, 1.0)]:
         if not guard.hit_pt(lx, lz, pad=0.75) and not guard.hit_pt(lx + side_x * 1.75, lz, pad=0.55):
             zg = ts.surface_y(lx, lz) - ts.anc_y
             cl = Vector((*lib.w2l_xy(ts, lx, lz), 0.0))
@@ -1854,6 +2272,104 @@ def build_southern_schools_streetscape_glb(data):
             sgn = -1.0 if sy > 0 else 1.0
             ab.add_cyl(pt_t(0.0, sy + sgn * 0.4, z_fb), pt_t(0.0, sy + sgn * 0.4, z_at + 3.4), 0.075, 0.075, 8, M_GALV)
             ab.add_obox(ct + n0 * (sy + sgn * 0.9), u0, n0, -0.90, 0.90, -0.05, 0.05, z_at + 2.85, z_at + 3.90, M_WHITE, uv=1.0, skip_bottom=False)
+
+    # ==========================================================================
+    # 7b. CORNER POLISH — Rounded P4/FEA Curb Returns (-0.14 m skirt), Pedestrian
+    #     Corner Ramps & Guardrails, School Plaza Boundaries & Corner Greenery
+    # ==========================================================================
+    def _add_south_curb_arc(pts_w, mat_i=M_BORD, height=0.11, width=0.18, skirt=-0.14, pad=0.18):
+        for _ia in range(len(pts_w) - 1):
+            x0a, z0a = pts_w[_ia]
+            x1a, z1a = pts_w[_ia + 1]
+            dxa, dza = x1a - x0a, z1a - z0a
+            lena = math.hypot(dxa, dza)
+            if lena < 0.25:
+                continue
+            anga = math.atan2(dza, dxa)
+            cxa, cza = 0.5 * (x0a + x1a), 0.5 * (z0a + z1a)
+            if not guard.clear_obox(cxa, cza, lena + 0.04, width, anga, pad=pad, steps=4):
+                continue
+            if _pt_in_mat0_box(cxa, cza, 0.03):
+                continue
+            ua, na = lib.yaw_world_to_frame(anga)
+            zg_a = max(ts.surface_y(cxa, cza, mode="road"), ts.surface_y(cxa, cza, mode="hgt")) - ts.anc_y
+            ca_loc = Vector((*lib.w2l_xy(ts, cxa, cza), 0.0))
+            ab.add_obox(ca_loc, ua, na, -lena * 0.52, lena * 0.52, -width * 0.5, width * 0.5, zg_a + skirt, zg_a + height, mat_i, uv=1.2)
+
+    # 1) Rounded curb returns hugging the P4 / FEA junction corners (west & east flank)
+    _add_south_curb_arc([(519.2, -323.8), (518.8, -322.0), (517.6, -320.6), (515.8, -319.6), (513.6, -319.2)])
+    _add_south_curb_arc([(532.4, -321.6), (535.8, -321.2), (539.0, -321.9), (541.8, -323.9), (543.6, -326.6), (544.4, -329.2)])
+
+    # Flush pedestrian corner ramp stones + slim galvanized corner guardrails at P4/FEA corner
+    for _rx_p, _rz_p, _ryaw_p, _mat_top_p in (
+        (517.6, -322.2, math.radians(-16.0), M_BEIGE),
+        (540.2, -324.6, math.radians(-38.0), M_BEIGE),
+    ):
+        if guard.clear_obox(_rx_p, _rz_p, 1.8, 1.5, _ryaw_p, pad=0.25, steps=4) and not _pt_in_mat0_box(_rx_p, _rz_p, 0.25):
+            _up_r, _np_r = lib.yaw_world_to_frame(_ryaw_p)
+            _zm_r, _, _za_r = lib.min_ground_z_rect(ts, _rx_p, _rz_p, 1.8, 1.5, _ryaw_p)
+            _cr_p = Vector((*lib.w2l_xy(ts, _rx_p, _rz_p), 0.0))
+            ab.add_obox(_cr_p, _up_r, _np_r, -0.90, 0.90, -0.75, 0.75, _zm_r - 0.14, _za_r + 0.085, M_CURB, uv=1.2, face_mats={"+z": _mat_top_p})
+
+    # Galvanized corner guardrail along east P4 corner grass verge
+    for _gp0, _gp1 in (
+        ((540.8, -326.8), (541.8, -333.2)),
+    ):
+        _gmx, _gmz = 0.5 * (_gp0[0] + _gp1[0]), 0.5 * (_gp0[1] + _gp1[1])
+        if guard.clear_obox(_gmx, _gmz, 6.4, 0.18, math.radians(80.7), pad=0.18, steps=4):
+            _p0g = Vector((*lib.w2l_xy(ts, _gp0[0], _gp0[1]), 0.0))
+            _p1g = Vector((*lib.w2l_xy(ts, _gp1[0], _gp1[1]), 0.0))
+            _z0g = ts.surface_y(_gp0[0], _gp0[1], mode="hgt") - ts.anc_y
+            _z1g = ts.surface_y(_gp1[0], _gp1[1], mode="hgt") - ts.anc_y
+            for _kk in range(4):
+                _tt = _kk / 3.0
+                _pg = _p0g.lerp(_p1g, _tt)
+                _zg = _z0g * (1.0 - _tt) + _z1g * _tt
+                ab.add_cyl(Vector((_pg.x, _pg.y, _zg - 0.24)), Vector((_pg.x, _pg.y, _zg + 0.92)), 0.022, 0.022, 6, M_GALV)
+            for _zr_h in (0.90, 0.48):
+                ab.add_cyl(Vector((_p0g.x, _p0g.y, _z0g + _zr_h)), Vector((_p1g.x, _p1g.y, _z1g + _zr_h)), 0.022, 0.022, 6, M_GALV)
+
+    # 2) School plaza corner boundaries (Grundschule 4 corners) + THS courtyard corner handrails
+    gs_corners = [
+        (582.0, -444.2, 1.0, 1.0),
+        (647.2, -445.4, -1.0, 1.0),
+        (581.4, -470.2, 1.0, -1.0),
+        (646.6, -471.6, -1.0, -1.0),
+    ]
+    for _cgx, _cgz, _sgx, _sgz in gs_corners:
+        if guard.clear_obox(_cgx, _cgz, 3.6, 0.20, 0.0, pad=0.22, steps=4) and not _pt_in_mat0_box(_cgx, _cgz, 0.30):
+            _zg_c = max(ts.surface_y(_cgx, _cgz, mode="hgt"), ts.surface_y(_cgx, _cgz, mode="road")) - ts.anc_y
+            _cc_c = Vector((*lib.w2l_xy(ts, _cgx, _cgz), 0.0))
+            # Flush L-shaped Rasenkantenstein corner border (0.18 m wide, -0.14 m buried skirt)
+            ab.add_obox(_cc_c, u0, n0, -1.8, 1.8, -0.09, 0.09, _zg_c - 0.14, _zg_c + 0.09, M_CURB, uv=1.4)
+            ab.add_obox(_cc_c, u0, n0, _sgx * 1.71 - 0.09, _sgx * 1.71 + 0.09, -1.8, 1.8, _zg_c - 0.14, _zg_c + 0.09, M_CURB, uv=1.4)
+
+    # THS courtyard SW/SE corner ramp steps + galvanized handrails linking buff promenade to lawn
+    for _tx_h, _tz_h, _syaw_h in ((596.5, -524.6, math.radians(20.0)), (636.4, -524.8, math.radians(-25.0))):
+        if guard.clear_obox(_tx_h, _tz_h, 1.6, 1.2, _syaw_h, pad=0.20, steps=4) and not _pt_in_mat0_box(_tx_h, _tz_h, 0.25):
+            _uh_t, _nh_t = lib.yaw_world_to_frame(_syaw_h)
+            _zm_t, _, _za_t = lib.min_ground_z_rect(ts, _tx_h, _tz_h, 1.6, 1.2, _syaw_h)
+            _ct_h = Vector((*lib.w2l_xy(ts, _tx_h, _tz_h), 0.0))
+            ab.add_obox(_ct_h, _uh_t, _nh_t, -0.80, 0.80, -0.60, 0.60, _zm_t - 0.15, _za_t + 0.065, M_CURB, uv=1.2, face_mats={"+z": M_PROM_BUFF})
+            for _hr_s in (-0.74, 0.74):
+                ab.add_cyl(_ct_h + _uh_t * _hr_s + _nh_t * 0.52 + UP * (_zm_t - 0.20), _ct_h + _uh_t * _hr_s + _nh_t * 0.52 + UP * (_za_t + 0.94), 0.022, 0.022, 6, M_GALV)
+            ab.add_cyl(_ct_h - _uh_t * 0.74 + _nh_t * 0.52 + UP * (_za_t + 0.92), _ct_h + _uh_t * 0.74 + _nh_t * 0.52 + UP * (_za_t + 0.92), 0.026, 0.026, 6, M_GALV)
+
+    # 3) Organic corner greenery (MASK leaf cards only, zero opaque cores, zero floating crowns)
+    south_corner_shrubs = [
+        (538.2, -331.5, 1.12, 1.02, 770),
+        (534.8, -337.5, 1.08, 0.98, 771),
+        (542.5, -368.5, 1.12, 1.05, 772),
+        (538.2, -372.0, 1.05, 0.98, 773),
+        (598.2, -526.5, 1.05, 0.98, 774),
+        (635.0, -525.8, 1.02, 0.95, 775),
+        (580.5, -445.0, 1.05, 0.95, 776),
+        (648.5, -446.0, 1.05, 0.98, 777),
+        (579.5, -471.0, 1.05, 0.96, 778),
+        (648.5, -472.5, 1.05, 0.98, 779),
+    ]
+    for _scx, _scz, _scr, _sch, _scsd in south_corner_shrubs:
+        ab.add_organic_shrub_world(ts, guard, _scx, _scz, M_HCORE, M_SLEAF, radius=_scr, height=_sch, seed=_scsd, pad=0.26)
 
     meta = lib.export_z2_glb("bz_z2_streetscape_schools", ab, mb.mats, ANC_SOUTH_X, ANC_SOUTH_Z, RAD_SOUTH, collisions=coll)
     print(f"GLB 5 (south schools streetscape) complete: {meta['size_mib']} MiB, {len(coll)} collision boxes")

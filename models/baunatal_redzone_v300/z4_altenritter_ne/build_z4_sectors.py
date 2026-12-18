@@ -58,6 +58,7 @@ import z4_builder_lib as zb
 import uf1_arch_lib as ul
 import z4_hero_upgrades as zhu
 import redzone_curb_smooth as rcs
+import ultra_pbr_kit as upk
 
 UP = zb.UP
 SKIRT_DEPTH = zb.SKIRT_DEPTH
@@ -1064,7 +1065,7 @@ def build_streetscape_roundabouts(data, collisions, guard):
     add("BLOCK_PAVE",   zb.make_img_mat("Z4_BlockPaver", "z4_block_paver.jpg", roughness=0.84))
     add("BASALT_GRAV",  zb.make_img_mat("Z4_BasaltGravel", "z4_basalt_gravel.jpg", roughness=0.92))
     add("GRASS",        zb.make_img_mat("Z4_GrassIsland", "z4_grass_verge.jpg", roughness=0.92, spec=0.12))
-    add("HEDGE",        zb.make_img_mat("Z4_PrivetHedge", "z4_hedge_privet.jpg", roughness=0.90, spec=0.12))
+    add("HEDGE",        upk.make_organic_hedge_foliage_mat("Z4_PrivetHedgeMask", tint=(0.46, 0.58, 0.38)))
     add("PVC_FENCE",    zb.make_img_mat("Z4_PVCFence", "z4_pvc_fence.jpg", roughness=0.68, double_sided=True))
     add("SLATE_WALL",   zb.make_img_mat("Z4_FriedhofSlate", "z4_slate_wall.jpg", roughness=0.88))
     add("RED_BRICK",    zb.make_img_mat("Z4_StreetRedBrick", "z4_red_brick.jpg", roughness=0.86))
@@ -1490,7 +1491,16 @@ def build_streetscape_roundabouts(data, collisions, guard):
                 hlz = ts.surface_y(hx, hz, mode="max_ground") - ts.anc_y
                 u_h, n_h = Vector((1.0, 0.0, 0.0)), Vector((0.0, -1.0, 0.0))
                 if idx % 4 == 0:
-                    ab.add_obox(Vector((hlx, hly, hlz)), u_h, n_h, -1.8, 1.8, -0.38, 0.38, -0.55, 1.05, M["HEDGE"], uv=1.6)
+                    lxa_v, lya_v = zb.w2l_xy(ts, hx - 1.7, hz)
+                    lxb_v, lyb_v = zb.w2l_xy(ts, hx + 1.7, hz)
+                    def _alt_road(lx_q, ly_q):
+                        qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                        return guard.hits_point(qxw, qzw, margin_m=0.35)
+                    zb.add_low_leaf_hedge(
+                        ab, (lxa_v, lya_v), (lxb_v, lyb_v), lambda lx_q, ly_q: ts.surface_y(ts.anc_wx + lx_q, ts.anc_wz - ly_q, mode="max_ground") - ts.anc_y,
+                        width=0.80, height=1.05, leaf_mat_idx=M["HEDGE"],
+                        seed=7300 + idx, layers=3, card_size=0.88, is_road_fn=_alt_road,
+                    )
                 else:
                     ab.add_obox(Vector((hlx, hly, hlz)), u_h, n_h, -1.8, 1.8, -0.06, 0.06, -0.55, 1.55, M["PVC_FENCE"], uv=1.8)
 

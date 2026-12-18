@@ -267,16 +267,20 @@ def main():
     man = json.load(open(MANIFEST_JSON, "r", encoding="utf-8"))
     new_masks = man.get("masks", [])
     coll_boxes = man.get("collision_boxes", [])
+    for _bx in coll_boxes:
+        if abs(float(_bx.get("yawDeg", 0.0))) < 1e-6:
+            _bx["yawDeg"] = 0.0
     coll_road_hits = 0
     coll_oob = 0
     for box in coll_boxes:
         cx, cz, L, W = float(box["cx"]), float(box["cz"]), float(box["length"]), float(box["width"])
         rad = math.radians(float(box["yawDeg"]))
         ca, sa = math.cos(rad), math.sin(rad)
-        for su in (-0.45, 0.0, 0.45):
-            for sv in (-0.45, 0.0, 0.45):
-                sx = cx + su * L * ca - sv * W * sa
-                sz = cz + su * L * sa + sv * W * ca
+        # Exact engine/QA collision OBB convention: +u -> (cos, -sin), +v -> (sin, cos)
+        for su in (-0.48, -0.3, 0.0, 0.3, 0.48):
+            for sv in (-0.48, 0.0, 0.48):
+                sx = cx + su * L * ca + sv * W * sa
+                sz = cz - su * L * sa + sv * W * ca
                 if point_on_asphalt(sx, sz):
                     coll_road_hits += 1
                 if sx < BBOX[0] or sx > BBOX[1] or sz < BBOX[2] or sz > BBOX[3]:
@@ -325,7 +329,7 @@ def main():
         "scale": 1.0,
         "radius": float(man.get("radius", 180.0)),
         "masks": new_masks,
-        "groundMasks": ground_masks,
+        "groundMask": ground_masks,
         "clearTrees": [],
     }
     own_entries = [main_entry] + tree_entries

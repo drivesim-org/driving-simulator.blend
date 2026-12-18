@@ -3,7 +3,7 @@
   "id": "bz_aral_forecourt_interior",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_aral_tankstelle/exports/bz_aral_forecourt_interior.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_aral_forecourt_interior.glb",
-  "size_mib": 2.0425,
+  "size_mib": 2.1557,
   "within_2_50_mib": true,
   "actual_bbox": [
     818.39,
@@ -22,7 +22,7 @@
     "FS_DRIVABLE_WashPad"
   ],
   "fs_collider_nodes": [],
-  "fs_drivable_tris": 7876,
+  "fs_drivable_tris": 9572,
   "declarative_collision_boxes": 95,
   "materials": {
     "normal_mats": [
@@ -42,7 +42,7 @@
   "hard_gates_rc": {
     "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/interiors_aral_tankstelle/exports/bz_aral_forecourt_interior.glb",
     "errors": [],
-    "size_mib": 2.043,
+    "size_mib": 2.156,
     "image_count": 28,
     "mesh_count": 3,
     "material_count": 59
@@ -280,296 +280,296 @@
         "maxX": 832.081,
         "minZ": -435.373,
         "maxZ": -434.112,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 831.891,
         "maxX": 832.476,
         "minZ": -434.175,
         "maxZ": -432.914,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 832.286,
         "maxX": 832.871,
         "minZ": -432.977,
         "maxZ": -431.716,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 832.682,
         "maxX": 833.267,
         "minZ": -431.779,
         "maxZ": -430.518,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 833.077,
         "maxX": 833.662,
         "minZ": -430.581,
         "maxZ": -429.32,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 833.472,
         "maxX": 834.057,
         "minZ": -429.383,
         "maxZ": -428.122,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 833.867,
         "maxX": 834.453,
         "minZ": -428.185,
         "maxZ": -426.924,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 834.263,
         "maxX": 834.848,
         "minZ": -426.987,
         "maxZ": -425.726,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 834.658,
         "maxX": 835.243,
         "minZ": -425.789,
         "maxZ": -424.528,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 835.053,
         "maxX": 835.639,
         "minZ": -424.591,
         "maxZ": -423.33,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 835.449,
         "maxX": 836.034,
         "minZ": -423.393,
         "maxZ": -422.132,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 835.844,
         "maxX": 836.429,
         "minZ": -422.195,
         "maxZ": -420.934,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 836.239,
         "maxX": 836.825,
         "minZ": -420.997,
         "maxZ": -419.736,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 838.339,
         "maxX": 838.875,
         "minZ": -414.633,
         "maxZ": -413.522,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 838.685,
         "maxX": 839.221,
         "minZ": -413.584,
         "maxZ": -412.473,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 839.031,
         "maxX": 839.567,
         "minZ": -412.536,
         "maxZ": -411.425,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 839.377,
         "maxX": 839.913,
         "minZ": -411.488,
         "maxZ": -410.377,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 839.723,
         "maxX": 840.259,
         "minZ": -410.439,
         "maxZ": -409.328,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 833.224,
         "maxX": 834.151,
         "minZ": -436.204,
         "maxZ": -435.695,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 832.373,
         "maxX": 833.299,
         "minZ": -435.923,
         "maxZ": -435.414,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 831.521,
         "maxX": 832.448,
         "minZ": -435.642,
         "maxZ": -435.133,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 841.747,
         "maxX": 842.674,
         "minZ": -410.374,
         "maxZ": -409.865,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 840.896,
         "maxX": 841.823,
         "minZ": -410.093,
         "maxZ": -409.584,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 840.044,
         "maxX": 840.971,
         "minZ": -409.812,
         "maxZ": -409.303,
-        "minY": 208.135,
-        "maxY": 212.919
+        "minY": 208.115,
+        "maxY": 212.899
       },
       {
         "minX": 837.52,
         "maxX": 838.627,
         "minZ": -421.028,
         "maxZ": -419.647,
-        "minY": 208.135,
-        "maxY": 210.021
+        "minY": 208.115,
+        "maxY": 210.001
       },
       {
         "minX": 837.896,
         "maxX": 839.003,
         "minZ": -419.888,
         "maxZ": -418.507,
-        "minY": 208.135,
-        "maxY": 210.021
+        "minY": 208.115,
+        "maxY": 210.001
       },
       {
         "minX": 838.272,
         "maxX": 839.379,
         "minZ": -418.749,
         "maxZ": -417.368,
-        "minY": 208.135,
-        "maxY": 210.021
+        "minY": 208.115,
+        "maxY": 210.001
       },
       {
         "minX": 838.648,
         "maxX": 839.755,
         "minZ": -417.609,
         "maxZ": -416.228,
-        "minY": 208.135,
-        "maxY": 210.021
+        "minY": 208.115,
+        "maxY": 210.001
       },
       {
         "minX": 833.416,
         "maxX": 834.21,
         "minZ": -433.681,
         "maxZ": -432.403,
-        "minY": 208.135,
-        "maxY": 210.611
+        "minY": 208.115,
+        "maxY": 210.591
       },
       {
         "minX": 833.792,
         "maxX": 834.586,
         "minZ": -432.541,
         "maxZ": -431.264,
-        "minY": 208.135,
-        "maxY": 210.611
+        "minY": 208.115,
+        "maxY": 210.591
       },
       {
         "minX": 834.168,
         "maxX": 834.962,
         "minZ": -431.402,
         "maxZ": -430.124,
-        "minY": 208.135,
-        "maxY": 210.611
+        "minY": 208.115,
+        "maxY": 210.591
       },
       {
         "minX": 835.077,
         "maxX": 835.871,
         "minZ": -428.648,
         "maxZ": -427.37,
-        "minY": 208.135,
-        "maxY": 210.665
+        "minY": 208.115,
+        "maxY": 210.645
       },
       {
         "minX": 835.453,
         "maxX": 836.247,
         "minZ": -427.508,
         "maxZ": -426.231,
-        "minY": 208.135,
-        "maxY": 210.665
+        "minY": 208.115,
+        "maxY": 210.645
       },
       {
         "minX": 835.829,
         "maxX": 836.623,
         "minZ": -426.369,
         "maxZ": -425.091,
-        "minY": 208.135,
-        "maxY": 210.665
+        "minY": 208.115,
+        "maxY": 210.645
       },
       {
         "minX": 839.533,
         "maxX": 840.268,
         "minZ": -415.258,
         "maxZ": -414.056,
-        "minY": 208.135,
-        "maxY": 210.808
+        "minY": 208.115,
+        "maxY": 210.788
       },
       {
         "minX": 839.888,
         "maxX": 840.623,
         "minZ": -414.182,
         "maxZ": -412.98,
-        "minY": 208.135,
-        "maxY": 210.808
+        "minY": 208.115,
+        "maxY": 210.788
       },
       {
         "minX": 840.243,
         "maxX": 840.978,
         "minZ": -413.105,
         "maxZ": -411.904,
-        "minY": 208.135,
-        "maxY": 210.808
+        "minY": 208.115,
+        "maxY": 210.788
       },
       {
         "minX": 844.448,

@@ -805,7 +805,6 @@ def main():
         sid = card["stop"]
         wx, wz, yaw = float(card["wx"]), float(card["wz"]), float(card["yaw"])
         ky = float(idx.kerb_verge_y(wx, wz)[0])
-        base_y = ky + 0.025
         x0, x1, y0, y1 = item_local_bounds(kind, card)
         c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         gvals = []
@@ -815,6 +814,9 @@ def main():
             qz = wz - lx * s - ly * c
             gvals.append(float(idx.max_ground_y(qx, qz)))
         gmin = min(gvals)
+        gmax = max(gvals)
+        # Seat every item flush on the highest local rendered FSB pavement/slab (no sinking!)
+        base_y = max(ky, gmax) + 0.025
         foot_bot = min(gmin, ky) - 0.85
 
         n_faces0 = len(scene.mesh.faces)
@@ -878,7 +880,7 @@ def main():
             "wx": round(wx, 2), "wz": round(wz, 2), "yaw": round(yaw, 2),
             "bays": bays, "pole_idx": card.get("pole_idx"),
             "pole_wx": card.get("pole_wx"), "pole_wz": card.get("pole_wz"),
-            "ky": round(ky, 3), "base_y": round(base_y, 3),
+            "ky": round(max(ky, gmax), 3), "base_y": round(base_y, 3),
             "gmin": round(gmin, 3), "foot_bot": round(foot_bot, 3),
             "face_start": n_faces0, "face_end": n_faces1,
             "vert_start": n_verts0, "vert_end": n_verts1,

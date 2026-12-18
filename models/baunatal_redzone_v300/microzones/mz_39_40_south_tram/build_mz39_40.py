@@ -77,6 +77,7 @@ from mapkit.terrain_math import (
     sample_ground_y, sample_road_or_ground_y_safe, is_asphalt,
     footprint_min_ground_y, ground_prop_safely,
 )
+H_sample_road_ground = sample_road_or_ground_y_safe
 import build_mz39_40_helpers as H
 
 LID = "bz_mz39_40_south_tram"
@@ -292,7 +293,7 @@ def build_scene():
         scene, K2_TRAM_B, side=+1, foot_w=1.45, curb_w=0.18, curb_h=0.13,
         paver="paver_warm_grey_de", style="BordsteinGranitDE", kerb_clear=0.030, name="K2_TramEast_B",
     )
-    H.add_smooth_curb_and_footpath(
+    k3a_res = H.add_smooth_curb_and_footpath(
         scene, K3A_THA_NORTH, side=-1, foot_w=1.45, curb_w=0.18, curb_h=0.13,
         paver="paver_warm_grey_de", style="BordsteinGranitDE", kerb_clear=0.030, name="K3a_THA_North",
     )
@@ -305,35 +306,99 @@ def build_scene():
     # B) Flush warm-grey paver gateways, walkways, driveways, courtyards
     #    (strictly <= +0.022 m above live FSB; zero asphalt/GLB/mask)
     # ------------------------------------------------------------------
+    PAVER_PAD = "paving_gray_court_de"
     aprons = [
-        ("gate_tram1", (584.20, 585.60, 9.50, 13.20)),
-        ("gate_tram2", (613.60, 615.00, 8.50, 13.20)),
-        ("gate_south", (574.80, 578.20, 301.90, 303.70)),
+        ("gate_tram1", (584.20, 585.60, 10.45, 13.20)),
+        ("gate_tram2", (613.60, 615.00, 9.90, 13.20)),
+        ("gate_south", (576.30, 578.20, 301.90, 303.70)),
         ("apron_tha_north", (577.90, 584.85, 295.95, 297.20)),
         ("tha_south_terrace", (578.20, 583.42, 303.75, 305.05)),
-        ("tha_garage_npad", (575.00, 583.42, 305.05, 305.40)),
+        ("tha_garage_npad", (577.60, 583.42, 305.05, 305.40)),
         ("apron_rd_entry", (456.62, 458.80, 114.30, 116.15)),
     ]
     for aname, arect in aprons:
-        H.add_flush_paver_apron(scene, arect, mat="paver_warm_grey_de", grid_step=1.2, name=aname)
+        H.add_flush_paver_apron(scene, arect, mat=PAVER_PAD, grid_step=1.2, name=aname)
 
-    # THA front door walkway: straight flush trap from K3 sidewalk (x_left) to front door (580.62)
+    # THA front door walkway: built across the FSB mat7 crest (z=299.35..301.65).
+    # Upper cap continues the K3 footpath level over the old raised slab crest,
+    # a granite step riser drops 0.6 m to the lower terrain, and the flush lower
+    # walkway runs straight to the THA front door (x=580.62).
+    w_z0, w_z1 = 299.35, 301.65
+
+    def _k3_footpath_y(z):
+        pts = k3a_res["pts_xz"]
+        yt = k3a_res["y_top"]
+        order = np.argsort(pts[:, 1])
+        return float(np.interp(z, pts[order, 1], yt[order])) - 0.012
+
+    # Upper cap grid (flush with footpath outer edge; same paver look)
+    cap_nx, cap_nz = 4, 12
+    cap_zs = np.linspace(w_z0, w_z1, cap_nz + 1)
+    cap_grid = []
+    for z in cap_zs:
+        xl = k3_x(float(z), 1.48)
+        xr = k3_x(float(z), 2.22)
+        xs = np.linspace(xl, xr, cap_nx + 1)
+        y_top = _k3_footpath_y(float(z)) - 0.004
+        cap_grid.append([(float(x), float(y_top), float(z)) for x in xs])
+    inv_uv = 1.0 / scene.mesh.uv_meters
+    for j in range(cap_nz):
+        for i in range(cap_nx):
+            p00, p10 = cap_grid[j][i], cap_grid[j][i + 1]
+            p01, p11 = cap_grid[j + 1][i], cap_grid[j + 1][i + 1]
+            l00 = scene.to_local(*p00); l10 = scene.to_local(*p10)
+            l11 = scene.to_local(*p11); l01 = scene.to_local(*p01)
+            uvs = [(p00[0] * inv_uv, p00[2] * inv_uv), (p10[0] * inv_uv, p10[2] * inv_uv),
+                   (p11[0] * inv_uv, p11[2] * inv_uv), (p01[0] * inv_uv, p01[2] * inv_uv)]
+            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
+            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], PAVER_PAD, uvs=uvs, smooth=True)
+            else:
+                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], PAVER_PAD,
+                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
+    # Granite step riser at cliff face x = k3_x(z, 2.20), from lower walkway top to cap top
+    rzs = np.linspace(w_z0, w_z1, 13)
+    for k in range(len(rzs) - 1):
+        za, zb = float(rzs[k]), float(rzs[k + 1])
+        xa, xb = k3_x(za, 2.22), k3_x(zb, 2.22)
+        ya_hi = _k3_footpath_y(za) - 0.004
+        yb_hi = _k3_footpath_y(zb) - 0.004
+        ya_lo = H_sample_road_ground(scene.fsb, xa, za) + 0.022
+        yb_lo = H_sample_road_ground(scene.fsb, xb, zb) + 0.022
+        pa_t = scene.to_local(xa, ya_hi, za)
+        pb_t = scene.to_local(xb, yb_hi, zb)
+        pb_b = scene.to_local(xb, yb_lo, zb)
+        pa_b = scene.to_local(xa, ya_lo, za)
+        # Face east (+X): order so cross((pb-pa),(pa_b-pa)) gives +X outward
+        e1 = tuple(pb_t[i] - pa_t[i] for i in range(3))
+        e2 = tuple(pa_b[i] - pa_t[i] for i in range(3))
+        nx = e1[1] * e2[2] - e1[2] * e2[1]
+        if nx >= 0.0:
+            pts_f = (pa_t, pb_t, pb_b, pa_b)
+            uvt = [(0, 1), (1, 1), (1, 0), (0, 0)]
+        else:
+            pts_f = (pa_t, pa_b, pb_b, pb_t)
+            uvt = [(0, 1), (0, 0), (1, 0), (1, 1)]
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts_f], "granite_de",
+                            uvs=[(u * 1.6, v * 0.6) for u, v in uvt], smooth=False)
+    # Lower flush walkway from cliff base to THA front door
     H.add_flush_paver_walkway_strip(
-        scene, 299.55, 301.45, lambda z: k3_x(z, 1.50), 580.62,
-        mat="paver_warm_grey_de", nx=6, nz=10, name="walkway_tha_door",
+        scene, w_z0, w_z1, lambda z: k3_x(z, 2.22), 580.62,
+        mat=PAVER_PAD, nx=10, nz=12, name="walkway_tha_door",
     )
     # THA south garage driveway: flush strip from slanted K3 curb cut (z 305.40..308.55) to garage N door
     H.add_flush_paver_walkway_strip(
         scene, 305.40, 308.55, lambda z: k3_x(z, 0.06), 581.02,
-        mat="paver_warm_grey_de", nx=8, nz=14, name="driveway_tha_garage",
+        mat=PAVER_PAD, nx=14, nz=18, name="driveway_tha_garage",
     )
     # RD annex front courtyard + garage entry court: flush warm-grey pad x 452.0..458.8, z 116.15..120.6
     H.add_flush_paver_apron(scene, (452.00, 458.80, 116.15, 120.60),
-                            mat="paver_warm_grey_de", grid_step=1.4, name="apron_rd_courtyard")
+                            mat=PAVER_PAD, grid_step=1.4, name="apron_rd_courtyard")
     # RD garage driveway: 2.7 m wide flush trap from garage S door (458.8..461.5, z=120.15) to RD road edge
     H.add_flush_paver_driveway_trap(
         scene, 458.80, 461.50, 120.15, 135.05, 134.00,
-        mat="paver_warm_grey_de", nx=6, nz=36, name="driveway_rd_garage",
+        mat=PAVER_PAD, nx=8, nz=40, name="driveway_rd_garage",
     )
 
     # ------------------------------------------------------------------

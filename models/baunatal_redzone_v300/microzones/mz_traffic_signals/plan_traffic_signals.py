@@ -70,7 +70,7 @@ class FastAsphQuery:
     def __init__(self, idx, cell_size=4.0):
         self.idx = idx
         self.cell = float(cell_size)
-        self.tris = idx.tris[idx.mats == 0]
+        self.tris = idx.tris[np.isin(idx.mats, (0, 10, 1, 13))]
         self.grid = {}
         if len(self.tris):
             xmin = self.tris[:, :, 0].min(axis=1)

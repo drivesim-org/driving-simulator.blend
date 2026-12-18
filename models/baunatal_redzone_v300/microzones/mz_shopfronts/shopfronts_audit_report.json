@@ -1,20 +1,20 @@
 {
  "id": "bz_redzone_shopfronts_plazas",
  "errors": [],
- "size_mib": 1.1158,
+ "size_mib": 1.159,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_shopfronts/exports/bz_redzone_shopfronts_plazas.glb",
   "errors": [],
-  "size_mib": 1.116,
-  "image_count": 17,
+  "size_mib": 1.159,
+  "image_count": 18,
   "mesh_count": 1,
   "material_count": 17
  },
  "material_count": 17,
- "image_count": 17,
+ "image_count": 18,
  "normal_materials": 4,
  "polycarb_blend_doublesided": true,
- "vertices": 26616,
+ "vertices": 26020,
  "primitives": 17,
  "tha57_vertex_hits": 0,
  "zob_inner_vertex_hits": 0,
@@ -25,10 +25,10 @@
  "max_levitation_gap_raw_m": -0.7505,
  "max_levitation_m": 0.0,
  "levitation_issues": 0,
- "min_context_glb_clearance_m": 0.889,
+ "min_context_glb_clearance_m": 0.71,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
- "registered_entries": 2379,
+ "registered_entries": 2530,
  "counts": {
   "total_items": 45,
   "cart_shelters": 6,
@@ -70,12 +70,12 @@
   {
    "id": "sw_ecenter_south_1",
    "kind": "cart_shelter",
-   "x": 945.0,
+   "x": 950.0,
    "z": -47.0,
-   "bottom_y": 202.4,
-   "fsb_min": 203.41,
-   "levitation_gap_m": -1.0104,
-   "d_ctx_glb_m": 4.9
+   "bottom_y": 202.552,
+   "fsb_min": 203.316,
+   "levitation_gap_m": -0.7648,
+   "d_ctx_glb_m": 0.75
   },
   {
    "id": "sw_ecenter_south_2",
@@ -85,7 +85,7 @@
    "bottom_y": 202.552,
    "fsb_min": 203.384,
    "levitation_gap_m": -0.832,
-   "d_ctx_glb_m": 4.55
+   "d_ctx_glb_m": 0.86
   },
   {
    "id": "py_ecenter_lane",
@@ -105,7 +105,7 @@
    "bottom_y": 202.482,
    "fsb_min": 203.379,
    "levitation_gap_m": -0.8965,
-   "d_ctx_glb_m": 3.35
+   "d_ctx_glb_m": 2.01
   },
   {
    "id": "py_marktplatz_west",
@@ -155,7 +155,7 @@
    "bottom_y": 202.454,
    "fsb_min": 203.205,
    "levitation_gap_m": -0.7505,
-   "d_ctx_glb_m": 2.29
+   "d_ctx_glb_m": 0.87
   },
   {
    "id": "lc_ecenter_lane_1",
@@ -415,7 +415,7 @@
    "bottom_y": 209.008,
    "fsb_min": 209.776,
    "levitation_gap_m": -0.7675,
-   "d_ctx_glb_m": 10.0
+   "d_ctx_glb_m": 11.12
   },
   {
    "id": "lc_aquapark_1",
@@ -461,31 +461,31 @@
    "id": "py_kirch_1",
    "kind": "pylon",
    "x": 992.5,
-   "z": -285.0,
-   "bottom_y": 203.93,
-   "fsb_min": 204.856,
-   "levitation_gap_m": -0.9264,
-   "d_ctx_glb_m": 2.02
+   "z": -286.25,
+   "bottom_y": 203.95,
+   "fsb_min": 204.888,
+   "levitation_gap_m": -0.9384,
+   "d_ctx_glb_m": 0.84
   },
   {
    "id": "py_kirch_2",
    "kind": "pylon",
    "x": 1002.5,
    "z": -274.0,
-   "bottom_y": 203.462,
+   "bottom_y": 203.432,
    "fsb_min": 204.473,
-   "levitation_gap_m": -1.0114,
-   "d_ctx_glb_m": 7.38
+   "levitation_gap_m": -1.0414,
+   "d_ctx_glb_m": 1.89
   },
   {
    "id": "ev_kirch",
    "kind": "ev_station",
    "x": 1004.0,
-   "z": -275.5,
-   "bottom_y": 203.462,
-   "fsb_min": 204.454,
-   "levitation_gap_m": -0.9916,
-   "d_ctx_glb_m": 7.24
+   "z": -274.75,
+   "bottom_y": 203.432,
+   "fsb_min": 204.435,
+   "levitation_gap_m": -1.0031,
+   "d_ctx_glb_m": 0.71
   },
   {
    "id": "lc_kirch_1",
@@ -499,5 +499,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 34.6
+ "elapsed_s": 26.5
 }

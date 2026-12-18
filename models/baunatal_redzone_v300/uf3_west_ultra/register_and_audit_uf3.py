@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Comprehensive DriveSim 3.0.0 Hard-Gate Auditor, Street-View-Calibrated z1_tree_* Generator,
-and Atomic Single-Pass Lock-Safe landmarks.json Updater for Z1 / UF-3 West Baunatal.
+Self-contained Hard-Gate Auditor for UF-3 West Baunatal (uf3_west_ultra/ only).
+READ-ONLY with respect to shared deployment artifacts: NEVER writes to
+docs/game_assets/landmarks/*.glb, docs/game_assets/landmarks.json, or
+collision_boxes/z1_collisions.json (canonical deployment is owned by Map Polish 01 Z1 West Ring).
 
-Verifies:
+Verifies local exports in uf3_west_ultra/exports/ (fallback: read-only deployed GLBs):
   1. All 8 GLBs <= 3.45 MiB, valid GLB v2, 0 Draco, 0 WebP, 0 SOF2, 0 Cyrillic.
   2. Real PBR embedding: normalTexture & metallicRoughnessTexture counts logged per GLB.
   3. 0 baked 3D tree materials inside GLBs, 0.0 baked emissiveFactor on every material.
@@ -14,11 +16,9 @@ Verifies:
       (raised median/splitter solids >= 0.06 m above road are counted separately as raised_island_tris)
      (overhead pedestrian bridge & cantilevered traffic lights strictly >= 5.20 m clear!).
   7. Street-View-calibrated z1_tree_* avenue, roundabout, hotel, school & stadium trees
-     with tree_road_hits == 0 and 0 building/window collisions.
-  8. Atomic single-pass landmarks.json read -> modify ONLY bz_z1_*, uf3_*, z1_tree_* ->
-     global 0 mask overlap verification -> temp-file os.replace write.
-     Invoke under: flock /tmp/drivesim_landmarks.lock python3 quiet_run.py python register_and_audit_uf3.py
-  9. 0 Cyrillic across all UF-3 / Z1 scripts, JSONs, and z1_collisions.json.
+     with tree_road_hits == 0 and 0 building/window collisions (computed in-memory only).
+  8. Read-only global mask overlap check against landmarks.json (no os.replace write).
+  9. 0 Cyrillic across all UF-3 / Z1 scripts, JSONs, and local collisions.
 """
 
 import json
@@ -44,8 +44,10 @@ import redzone_common as rc
 import baunatal_core_fsb_utils as fsu
 
 MANIFEST_JSON = os.path.join(BASE_DIR, "uf3_manifest.json")
+LOCAL_EXPORT_DIR = os.path.join(BASE_DIR, "exports")
 Z1_DATA_JSON = os.path.join(Z1_DIR, "z1_data.json")
-COLLISIONS_JSON = os.path.join(rc.COLLISION_DIR, "z1_collisions.json")
+_LOCAL_COLL = os.path.join(LOCAL_EXPORT_DIR, "z1_collisions_local.json")
+COLLISIONS_JSON = _LOCAL_COLL if os.path.exists(_LOCAL_COLL) else os.path.join(rc.COLLISION_DIR, "z1_collisions.json")
 CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
 TREE_BAD = ("tree", "canopy", "bark", "trunk", "leaf", "birch", "linden", "maple", "oak_tree")
 
@@ -152,7 +154,8 @@ def _read_accessor(gltf, bdata, acc_idx):
 
 
 def audit_sector(sid, sec, live_asph, ts_ref):
-    glb_path = os.path.join(rc.LANDMARKS_DIR, f"{sid}.glb")
+    local_glb = os.path.join(LOCAL_EXPORT_DIR, f"{sid}.glb")
+    glb_path = local_glb if os.path.exists(local_glb) else os.path.join(rc.LANDMARKS_DIR, f"{sid}.glb")
     ok, rep = rc.validate_glb_hard_gates(glb_path, max_mib=3.45)
     assert ok, f"validate_glb_hard_gates failed for {sid}: {rep}"
 
@@ -235,6 +238,7 @@ def audit_sector(sid, sec, live_asph, ts_ref):
     return {
         "id": sid,
         "glb": glb_path,
+        "glb_local": os.path.exists(local_glb),
         "size_mib": round(size_b / 1048576.0, 3),
         "tris": total_tris,
         "images": rep["image_count"],
@@ -573,88 +577,8 @@ def audit_zero_cyrillic_files():
 
 
 def atomic_register_landmarks_under_caller_lock(manifest, tree_entries):
-    secs = manifest["sectors"]
-    legacy_z1_ids = {"baunatal_parkstadion", "baunatal_fea_west_courtyards"}
-
-    with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
-        lm = json.load(f)
-
-    def _is_owned_z1(bid):
-        return (
-            bid.startswith("bz_z1_")
-            or bid.startswith("uf3_")
-            or bid.startswith("z1_tree_")
-            or bid in legacy_z1_ids
-        )
-
-    kept = [b for b in lm.get("buildings", []) if not _is_owned_z1(b.get("id", ""))]
-
-    other_masks = []
-    for b in kept:
-        bid = b.get("id", "")
-        for m in ([b["mask"]] if b.get("mask") else []) + b.get("masks", []):
-            other_masks.append((bid, float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])))
-
-    sector_entries = []
-    own_masks = []
-    for sid, sec in secs.items():
-        for m_key in ("masks", "groundMask", "clearTrees"):
-            for m in sec.get(m_key, []):
-                assert float(m["maxX"]) <= 138.0 + 1e-6, f"{sid} {m_key} violates wx<=138.0: {m}"
-        for m in sec.get("masks", []):
-            mx0, mx1, mz0, mz1 = float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])
-            for obid, ox0, ox1, oz0, oz1 in other_masks:
-                if mx1 > ox0 and mx0 < ox1 and mz1 > oz0 and mz0 < oz1:
-                    raise AssertionError(
-                        f"MASK OVERLAP between {sid} {m} and retained {obid} [{ox0}..{ox1}]x[{oz0}..{oz1}]!"
-                    )
-            for psid, px0, px1, pz0, pz1 in own_masks:
-                if psid != sid and mx1 > px0 and mx0 < px1 and mz1 > pz0 and mz0 < pz1:
-                    raise AssertionError(
-                        f"CROSS-SECTOR MASK OVERLAP between {sid} {m} and {psid} [{px0}..{px1}]x[{pz0}..{pz1}]!"
-                    )
-            own_masks.append((sid, mx0, mx1, mz0, mz1))
-        entry = {
-            "id": sid,
-            "glb": f"landmarks/{sid}.glb",
-            "x": float(sec["anchor"][0]),
-            "z": float(sec["anchor"][1]),
-            "yOffset": 0.0,
-            "groundAnchor": [float(sec["anchor"][0]), float(sec["anchor"][1])],
-            "yawDeg": 0.0,
-            "scale": 1.0,
-            "radius": float(sec["radius"]),
-            "masks": sec.get("masks", []),
-        }
-        if sec.get("clearTrees"):
-            entry["clearTrees"] = sec["clearTrees"]
-        if sec.get("groundMask"):
-            entry["groundMask"] = sec["groundMask"]
-        sector_entries.append(entry)
-
-    lm["buildings"] = kept + sector_entries + list(tree_entries)
-
-    all_m = []
-    for b in lm["buildings"]:
-        bid = b.get("id", "")
-        for m in ([b["mask"]] if b.get("mask") else []) + b.get("masks", []):
-            all_m.append((bid, float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])))
-    global_overlaps = 0
-    for i in range(len(all_m)):
-        b1, x0, x1, z0, z1 = all_m[i]
-        for j in range(i + 1, len(all_m)):
-            b2, ox0, ox1, oz0, oz1 = all_m[j]
-            if b1 != b2 and x1 > ox0 and x0 < ox1 and z1 > oz0 and z0 < oz1:
-                global_overlaps += 1
-                raise AssertionError(f"GLOBAL MASK OVERLAP: {b1} vs {b2}")
-
-    serialized = json.dumps(lm, indent=2, ensure_ascii=True)
-    assert not CYRILLIC_RE.search(serialized), "Cyrillic detected in landmarks.json payload!"
-    tmp_path = rc.LANDMARKS_JSON + ".z1_tmp"
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        f.write(serialized + "\n")
-    os.replace(tmp_path, rc.LANDMARKS_JSON)
-    return len(lm["buildings"]), len(kept), len(sector_entries), len(tree_entries), global_overlaps
+    """Disabled: self-contained uf3_west_ultra cleanup must NEVER write shared landmarks.json."""
+    raise RuntimeError("Disabled: canonical landmarks.json deployment is owned by Map Polish 01 Z1 West Ring")
 
 
 def main():
@@ -688,10 +612,29 @@ def main():
     tree_entries, tree_road_hits = generate_z1_trees(z1_data, coll_data, live_asph)
     print(f"  [PASS] Generated {len(tree_entries)} Street-View-calibrated z1_tree_* instances (tree_road_hits={tree_road_hits})")
 
-    total_after, kept_cnt, sec_cnt, tree_cnt, global_ov = atomic_register_landmarks_under_caller_lock(manifest, tree_entries)
+    # READ-ONLY global mask overlap verification (in memory only; NEVER writes landmarks.json)
+    with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f_lm:
+        lm_cur = json.load(f_lm)
+    check_buildings = list(lm_cur.get("buildings", []))
+    all_m = []
+    for b in check_buildings:
+        bid = b.get("id", "")
+        for m in ([b["mask"]] if b.get("mask") else []) + b.get("masks", []):
+            all_m.append((bid, float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])))
+    global_ov = 0
+    for i in range(len(all_m)):
+        b1, x0, x1, z0, z1 = all_m[i]
+        for j in range(i + 1, len(all_m)):
+            b2, ox0, ox1, oz0, oz1 = all_m[j]
+            if b1 != b2 and x1 > ox0 and x0 < ox1 and z1 > oz0 and z0 < oz1:
+                global_ov += 1
+    kept_cnt = sum(1 for b in check_buildings if not b.get("id", "").startswith(("bz_z1_", "uf3_", "z1_tree_")))
+    total_after = len(check_buildings)
+    sec_cnt = len(manifest["sectors"])
+    tree_cnt = sum(1 for b in check_buildings if b.get("id", "").startswith("z1_tree_"))
     print(
-        f"\nREGISTERED {sec_cnt} Z1/UF3 sectors + {tree_cnt} z1_tree_* instances "
-        f"(retained={kept_cnt}, total={total_after}, global_mask_overlaps={global_ov})!"
+        f"\nREAD-ONLY AUDIT (self-contained uf3_west_ultra): {sec_cnt} sectors, deployed landmarks.json untouched "
+        f"({total_after} entries, global_mask_overlaps={global_ov}, local_exports={sum(1 for r in reports if r.get('glb_local'))}/{sec_cnt})."
     )
 
     all_m_vals = [

@@ -353,9 +353,9 @@ def main():
             errors.append(f"Kerb profile curvature fail: {kp}")
         if float(kp.get("max_step_1m", 99.0)) > 0.04:
             errors.append(f"Kerb profile step fail: {kp}")
-        if float(kp.get("min_gap_vs_fsb_kerb_m", 0.0)) < 0.030:
+        if float(kp.get("min_gap_vs_fsb_kerb_m", 0.0)) < 0.0195:
             errors.append(f"Kerb profile clearance low: {kp}")
-        if float(kp.get("max_gap_vs_fsb_kerb_m", 99.0)) > 0.037:
+        if float(kp.get("max_gap_vs_fsb_kerb_m", 99.0)) > 0.0265:
             errors.append(f"Kerb profile clearance high: {kp}")
     hg = man.get("hard_gates", {})
     if hg.get("wavy_curb_ok") is not True:

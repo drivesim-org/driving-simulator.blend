@@ -1084,8 +1084,8 @@ def _add_organic_hedge_cards(
         N = Vector((nx, ny, 0.0))
         C = Vector((cx, cy, z0))
 
-        n_v = max(2, int(math.ceil(h_s / max(0.26, card_size * 0.68))))
-        # 1) Outer skin: both sides across full height
+        n_v = 1 if h_s <= 1.35 else 2
+        # 1) Outer skin: both sides across full height (<= 1-2 cards per side, <= 4 alpha-MASK layers/station)
         for side in (-1.0, 1.0):
             for iv in range(n_v):
                 fra = (iv + 0.5) / n_v + rng.uniform(-0.08, 0.08)
@@ -1109,7 +1109,7 @@ def _add_organic_hedge_cards(
         cv_raw = Vector((-math.sin(ang), math.cos(ang), rng.uniform(-0.26, 0.26)))
         cv = (cv_raw - cu * cv_raw.dot(cu)).normalized()
         _add_card(pos_top, cu, cv, card_size * rng.uniform(0.46, 0.62), card_size * rng.uniform(0.44, 0.58), leaf_mat_idx)
-        if natural or (k % 2 == 0):
+        if k % 2 == 0:
             side_sh = -1.0 if (k % 4 < 2) else 1.0
             pos_sh = C + N * (side_sh * w_s * 0.34 + rng.uniform(-0.05, 0.05)) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * (h_s * 0.92 + rng.uniform(-0.03, 0.04))
             yaw_sh = rng.uniform(-0.75, 0.75)
@@ -1119,7 +1119,7 @@ def _add_organic_hedge_cards(
             _add_card(pos_sh, cu_sh, cv_sh, card_size * rng.uniform(0.42, 0.56), card_size * rng.uniform(0.40, 0.54), leaf_mat_idx)
 
         # 3) Inner darkened alpha-MASK leaf cards (longitudinal side backing + cross + diagonal)
-        if inner_mat_idx is not None:
+        if inner_mat_idx is not None and k % 2 == 0:
             # 3a) Cross-plane card perpendicular to hedge axis (blocks sightline through hedge)
             pos_cr = C + N * rng.uniform(-0.06, 0.06) + U * rng.uniform(-0.08, 0.08) + UPV * (h_s * 0.46)
             yaw_cr = rng.uniform(-0.28, 0.28)
@@ -1128,7 +1128,7 @@ def _add_organic_hedge_cards(
             cv_cr = (cv_cr_raw - cu_cr * cv_cr_raw.dot(cu_cr)).normalized()
             _add_card(pos_cr, cu_cr, cv_cr, w_s * 0.42, h_s * 0.46, inner_mat_idx)
             # 3b) Longitudinal darkened side backing every 2nd station on both sides
-            if k % 2 == 0:
+            if k % 4 == 0:
                 for side_in in (-1.0, 1.0):
                     pos_in = C + N * (side_in * w_s * 0.27 + rng.uniform(-0.04, 0.04)) + U * rng.uniform(-0.10, 0.10) * card_size + UPV * (h_s * rng.uniform(0.36, 0.64))
                     cu_in = (U * math.cos(rng.uniform(-0.22, 0.22)) + N * math.sin(rng.uniform(-0.22, 0.22))).normalized()
@@ -1136,7 +1136,7 @@ def _add_organic_hedge_cards(
                     cv_in = (cv_in_raw - cu_in * cv_in_raw.dot(cu_in)).normalized()
                     _add_card(pos_in, cu_in, cv_in, card_size * rng.uniform(0.54, 0.68), card_size * rng.uniform(0.48, 0.62), inner_mat_idx)
             # 3c) Angled diagonal interior card every 3rd station
-            if k % 3 == 0:
+            if k % 4 == 2:
                 pos_dg = C + N * rng.uniform(-w_s * 0.16, w_s * 0.16) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * (h_s * rng.uniform(0.28, 0.68))
                 ang_dg = rng.uniform(0.0, math.pi)
                 cu_dg = (U * math.cos(ang_dg) + N * math.sin(ang_dg)).normalized()
@@ -1144,16 +1144,17 @@ def _add_organic_hedge_cards(
                 cv_dg = (cv_dg_raw - cu_dg * cv_dg_raw.dot(cu_dg)).normalized()
                 _add_card(pos_dg, cu_dg, cv_dg, card_size * rng.uniform(0.42, 0.56), card_size * rng.uniform(0.42, 0.56), inner_mat_idx)
 
-        # 4) Ground-hugging base skirt leaf card
-        pos_sk = C + N * rng.uniform(-w_s * 0.44, w_s * 0.44) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * max(0.10, h_s * rng.uniform(0.16, 0.30))
-        side_sk = -1.0 if (k % 2 == 0) else 1.0
-        cu_sk = (U * math.cos(rng.uniform(-0.4, 0.4)) + N * math.sin(rng.uniform(-0.4, 0.4))).normalized()
-        cv_sk_raw = UPV * rng.uniform(0.55, 0.85) + N * (side_sk * rng.uniform(0.35, 0.75))
-        cv_sk = (cv_sk_raw - cu_sk * cv_sk_raw.dot(cu_sk)).normalized()
-        _add_card(pos_sk, cu_sk, cv_sk, card_size * rng.uniform(0.40, 0.52), card_size * rng.uniform(0.34, 0.46), leaf_mat_idx)
+        # 4) Ground-hugging base skirt leaf card (every 2nd station)
+        if k % 2 == 0:
+            pos_sk = C + N * rng.uniform(-w_s * 0.44, w_s * 0.44) + U * rng.uniform(-0.12, 0.12) * card_size + UPV * max(0.10, h_s * rng.uniform(0.16, 0.30))
+            side_sk = -1.0 if (k % 4 == 0) else 1.0
+            cu_sk = (U * math.cos(rng.uniform(-0.4, 0.4)) + N * math.sin(rng.uniform(-0.4, 0.4))).normalized()
+            cv_sk_raw = UPV * rng.uniform(0.55, 0.85) + N * (side_sk * rng.uniform(0.35, 0.75))
+            cv_sk = (cv_sk_raw - cu_sk * cv_sk_raw.dot(cu_sk)).normalized()
+            _add_card(pos_sk, cu_sk, cv_sk, card_size * rng.uniform(0.40, 0.52), card_size * rng.uniform(0.34, 0.46), leaf_mat_idx)
 
     # 5) Organic sprigs breaking top/side outline at random positions along length
-    n_sprigs = int(round(n_st * (0.55 if wild_variation >= 0.15 else (0.32 if wild_variation >= 0.06 else 0.12))))
+    n_sprigs = int(round(n_st * (0.20 if wild_variation >= 0.15 else (0.12 if wild_variation >= 0.06 else 0.05))))
     for _ in range(n_sprigs):
         s = rng.uniform(0.0, L_tot)
         cx, cy, ux, uy = _pt_at(s)
@@ -1199,12 +1200,7 @@ def _add_organic_hedge_cards(
                 cv_raw = UPV + Ue * (sgn * rng.uniform(-0.35, 0.35))
                 cv = (cv_raw - cu * cv_raw.dot(cu)).normalized()
                 _add_card(pos, cu, cv, card_size * rng.uniform(0.44, 0.60), card_size * rng.uniform(0.44, 0.60), leaf_mat_idx)
-                # Inner darkened end card slightly inset
-                if inner_mat_idx is not None:
-                    pos_i = Ce - Ue * (sgn * rng.uniform(0.04, 0.10)) + Ne * (tw * 0.82 + rng.uniform(-0.04, 0.04)) + UPV * (zh + rng.uniform(-0.04, 0.04))
-                    cu_i = (Ne * math.cos(yaw + 0.3) + Ue * math.sin(yaw + 0.3)).normalized()
-                    cv_i = (UPV - cu_i * UPV.dot(cu_i)).normalized()
-                    _add_card(pos_i, cu_i, cv_i, card_size * rng.uniform(0.46, 0.62), card_size * rng.uniform(0.46, 0.62), inner_mat_idx)
+                # Single end-cap layer only (keeps alpha-MASK overdraw <= 3 layers/station)
 
     # 7) Thin dark soil/bark mulch ribbon at ground contact (+0.024 m) when requested
     if mulch_mat_idx is not None and mulch_mat_idx >= 0:
@@ -1272,12 +1268,12 @@ def add_organic_shrub_mound(
 
     k_sc = ((radius_x + radius_y) / 3.4) * (0.58 / max(0.32, float(card_size)))
     k_sc = max(0.55, min(2.2, k_sc))
-    n_skirt = max(8, int(round(9.0 * k_sc)))
-    n_mid = max(10, int(round(14.0 * k_sc)))
-    n_upper = max(9, int(round(12.0 * k_sc)))
-    n_crown = 5
-    n_sprig = max(3, int(round(4.0 * k_sc)))
-    n_inner = max(8, int(round(12.0 * k_sc)))
+    n_skirt = max(5, int(round(5.0 * k_sc)))
+    n_mid = max(6, int(round(7.0 * k_sc)))
+    n_upper = max(5, int(round(5.0 * k_sc)))
+    n_crown = 3
+    n_sprig = max(2, int(round(2.0 * k_sc)))
+    n_inner = max(3, int(round(4.0 * k_sc)))
 
     # 1. Ground-hugging lower foliage skirt (cards right down to ground z0)
     for i in range(n_skirt):

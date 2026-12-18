@@ -1481,90 +1481,90 @@ def build_scene():
             add_chimney(scene, bld, chim_xy[0], chim_xy[1])
         return bld
 
-    # P1: Friedhof Nord multi-family house (12.2 x 7.4 m)
+    # P1: Friedhof Nord house (east of Kirchbaunaer Str, faces W toward road; 2F + attic)
     make_windowed_house(
         "mz22_p1_friedhof_nord", 1051.2, 1063.4, -232.6, -225.2,
-        floors=3, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.85, front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=6.1, chim_xy=(1057.6, -228.6), gutter_faces=("N", "S"),
-        balcony_face="N", balcony_bays=(1,), balcony_floors=(1, 2),
-        garage_face="W", curtain_face="S",
-    )
-    # P2: Markt West apartment house (13.0 x 6.4 m)
-    make_windowed_house(
-        "mz22_p2_markt_west", 976.2, 989.2, -271.0, -264.6,
-        floors=3, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="brick_red_de",
-        plinth_h=0.80, front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=6.5, chim_xy=(982.8, -268.0), gutter_faces=("S", "N"),
-        balcony_face="S", balcony_bays=(1,), balcony_floors=(1, 2),
-        stair_face="W", stair_u=3.9, stair_top="semicircular_arch",
-    )
-    # P3: Friedhof Ost city villa (11.8 x 7.0 m)
-    make_windowed_house(
-        "mz22_p3_friedhof_ost", 1060.8, 1072.6, -254.2, -247.2,
-        floors=3, floor_h=2.95, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.85, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=3.5, chim_xy=(1066.6, -250.8), gutter_faces=("E", "W"),
-        balcony_face="E", balcony_bays=(1,), balcony_floors=(1, 2),
+        floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
+        plinth_h=0.85, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
+        door_u=3.6, chim_xy=(1057.6, -228.6), gutter_faces=("W", "E"),
+        balcony_face="W", balcony_bays=(1,), balcony_floors=(1,),
         garage_face="S",
     )
-    # P4: Sued Mitte long residential house (12.2 x 6.4 m)
+    # P2: Markt West house (west of Kirchbaunaer Str, faces E toward road; light cream stucco, 2F)
     make_windowed_house(
-        "mz22_p4_sued_mitte", 1017.4, 1029.6, -273.3, -279.7,
-        floors=3, floor_h=2.95, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_grey_de",
-        plinth_h=0.85, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
-        door_u=3.2, chim_xy=(1023.6, -276.4), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(1,), balcony_floors=(1, 2),
-        stair_face="E", stair_u=4.4, stair_top="semicircular_arch",
+        "mz22_p2_markt_west", 976.2, 989.2, -271.0, -264.6,
+        floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
+        plinth_h=0.80, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=2,
+        door_u=6.5, chim_xy=(982.8, -268.0), gutter_faces=("E", "W"),
+        balcony_face="E", balcony_bays=(1,), balcony_floors=(1,),
+        stair_face="W", stair_u=3.9, stair_top="semicircular_arch",
     )
-    # P5: Park Mitte apartment house (11.7 x 5.9 m)
+    # P3: Friedhof Ost house (east of Kirchbaunaer Str, faces W/SW toward road; 2F warm stucco hip)
     make_windowed_house(
-        "mz22_p5_park_mitte", 995.9, 1007.6, -229.3, -235.2,
+        "mz22_p3_friedhof_ost", 1060.8, 1072.6, -254.2, -247.2,
+        floors=2, floor_h=2.95, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
+        plinth_h=0.85, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
+        door_u=3.5, chim_xy=(1066.6, -250.8), gutter_faces=("W", "E"),
+        balcony_face="W", balcony_bays=(1,), balcony_floors=(1,),
+        garage_face="S",
+    )
+    # P4: Sued Mitte house (west of Kirchbaunaer Str, faces E toward road; 2F cream stucco gable)
+    make_windowed_house(
+        "mz22_p4_sued_mitte", 1017.4, 1029.6, -279.7, -273.3,
+        floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
+        plinth_h=0.85, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        door_u=3.2, chim_xy=(1023.6, -276.4), gutter_faces=("E", "W"),
+        balcony_face="E", balcony_bays=(1,), balcony_floors=(1,),
+        stair_face="W", stair_u=4.4, stair_top="semicircular_arch",
+    )
+    # P5: Park Mitte house (west of Kirchbaunaer Str, faces E; 2F cream gable)
+    make_windowed_house(
+        "mz22_p5_park_mitte", 995.9, 1007.6, -235.2, -229.3,
         floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.85, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=2.95, chim_xy=(1001.8, -232.2), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
+        plinth_h=0.85, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
+        door_u=2.95, chim_xy=(1001.8, -232.2), gutter_faces=("E", "W"),
+        balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
     )
-    # P6: West residential corner house (6.5 x 6.3 m)
+    # P6: West residential corner house (faces E/NE; 2F warm hip)
     make_windowed_house(
         "mz22_p6_west_wohn", 971.4, 977.9, -259.2, -252.9,
         floors=2, floor_h=3.00, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
-        plinth_h=0.85, front_face="S", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=3.25, chim_xy=(974.7, -256.0), gutter_faces=("S", "N"),
-        balcony_face="S", balcony_bays=(0,), balcony_floors=(1,),
-        garage_face="N",
+        plinth_h=0.85, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
+        door_u=3.25, chim_xy=(974.7, -256.0), gutter_faces=("E", "W"),
+        balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
+        garage_face="W",
     )
-    # P7: Nord Eck town house (6.5 x 5.8 m)
+    # P7: Nord Eck town house (east of Kirchbaunaer Str, faces W; 2F warm gable)
     make_windowed_house(
-        "mz22_p7_nord_eck", 1046.4, 1052.9, -209.4, -215.2,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_grey_de",
+        "mz22_p7_nord_eck", 1046.4, 1052.9, -215.2, -209.4,
+        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
         plinth_h=0.70, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
         door_u=2.9, chim_xy=(1049.6, -212.3), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(0,), balcony_floors=(1, 2),
+        balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
     )
-    # P8: East residential house (7.1 x 5.6 m)
+    # P8: East residential house (faces W toward road; 2F cream gable)
     make_windowed_house(
         "mz22_p8_east_wohn", 1066.7, 1073.8, -242.3, -236.7,
         floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.80, front_face="N", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=3.55, chim_xy=(1070.3, -239.5), gutter_faces=("N", "S"),
-        balcony_face="N", balcony_bays=(0,), balcony_floors=(1, 2),
+        plinth_h=0.80, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
+        door_u=3.55, chim_xy=(1070.3, -239.5), gutter_faces=("W", "E"),
+        balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
         garage_face="S",
     )
-    # P9: Mid residential house (6.1 x 6.4 m)
+    # P9: Mid residential house (faces E/S; 2F warm hip)
     make_windowed_house(
         "mz22_p9_mid_wohn", 1017.7, 1023.8, -264.8, -258.4,
         floors=2, floor_h=3.00, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.80, front_face="S", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=3.05, chim_xy=(1020.8, -261.6), gutter_faces=("S", "N"),
-        balcony_face="S", balcony_bays=(0,), balcony_floors=(1,),
+        plinth_h=0.80, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
+        door_u=3.05, chim_xy=(1020.8, -261.6), gutter_faces=("E", "W"),
+        balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
     )
-    # P10: SW residential house (5.7 x 5.5 m)
+    # P10: SW residential house (faces E; 2F cream gable)
     make_windowed_house(
-        "mz22_p10_sw_wohn", 983.4, 989.1, -278.0, -283.5,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="brick_sand_de",
-        plinth_h=0.80, front_face="N", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=2.85, chim_xy=(986.2, -280.8), gutter_faces=("N", "S"),
+        "mz22_p10_sw_wohn", 983.4, 989.1, -283.5, -278.0,
+        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
+        plinth_h=0.80, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
+        door_u=2.85, chim_xy=(986.2, -280.8), gutter_faces=("E", "W"),
         door_canopy=True,
     )
 

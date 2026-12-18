@@ -10,22 +10,22 @@
    "points": [
     [
      647.7,
-     209.2636,
+     209.505,
      -44.1
     ],
     [
      654.1,
-     209.2636,
+     209.505,
      -44.1
     ],
     [
      654.1,
-     209.1884,
+     209.4009,
      -45.2437
     ],
     [
      647.7,
-     209.1884,
+     209.4009,
      -45.2437
     ]
    ]
@@ -35,22 +35,22 @@
    "points": [
     [
      647.7,
-     209.1884,
+     209.4009,
      -45.2437
     ],
     [
      654.1,
-     209.1884,
+     209.4009,
      -45.2437
     ],
     [
      654.1,
-     209.1133,
+     209.2969,
      -46.3875
     ],
     [
      647.7,
-     209.1133,
+     209.2969,
      -46.3875
     ]
    ]
@@ -60,22 +60,22 @@
    "points": [
     [
      647.7,
-     209.1133,
+     209.2969,
      -46.3875
     ],
     [
      654.1,
-     209.1133,
+     209.2969,
      -46.3875
     ],
     [
      654.1,
-     209.0382,
+     209.1928,
      -47.5312
     ],
     [
      647.7,
-     209.0382,
+     209.1928,
      -47.5312
     ]
    ]
@@ -85,22 +85,22 @@
    "points": [
     [
      647.7,
-     209.0382,
+     209.1928,
      -47.5312
     ],
     [
      654.1,
-     209.0382,
+     209.1928,
      -47.5312
     ],
     [
      654.1,
-     208.963,
+     209.0887,
      -48.675
     ],
     [
      647.7,
-     208.963,
+     209.0887,
      -48.675
     ]
    ]
@@ -110,22 +110,22 @@
    "points": [
     [
      647.7,
-     208.963,
+     209.0887,
      -48.675
     ],
     [
      654.1,
-     208.963,
+     209.0887,
      -48.675
     ],
     [
      654.1,
-     208.8878,
+     208.9846,
      -49.8188
     ],
     [
      647.7,
-     208.8878,
+     208.9846,
      -49.8188
     ]
    ]
@@ -135,22 +135,22 @@
    "points": [
     [
      647.7,
-     208.8878,
+     208.9846,
      -49.8188
     ],
     [
      654.1,
-     208.8878,
+     208.9846,
      -49.8188
     ],
     [
      654.1,
-     208.8127,
+     208.8805,
      -50.9625
     ],
     [
      647.7,
-     208.8127,
+     208.8805,
      -50.9625
     ]
    ]
@@ -160,22 +160,22 @@
    "points": [
     [
      647.7,
-     208.8127,
+     208.8805,
      -50.9625
     ],
     [
      654.1,
-     208.8127,
+     208.8805,
      -50.9625
     ],
     [
      654.1,
-     208.7375,
+     208.7765,
      -52.1063
     ],
     [
      647.7,
-     208.7375,
+     208.7765,
      -52.1063
     ]
    ]
@@ -185,22 +185,22 @@
    "points": [
     [
      647.7,
-     208.7375,
+     208.7765,
      -52.1063
     ],
     [
      654.1,
-     208.7375,
+     208.7765,
      -52.1063
     ],
     [
      654.1,
-     208.6624,
+     208.6724,
      -53.25
     ],
     [
      647.7,
-     208.6624,
+     208.6724,
      -53.25
     ]
    ]
@@ -1359,443 +1359,1178 @@
  "collisionBoxes": [
   {
    "id": "zob_ph_col_eg_0",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 631.3,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 2.26,
    "minX": 631.07,
    "maxX": 631.53,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 209.85,
    "maxY": 212.11,
+   "aabb": [
+    631.07,
+    631.53,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_0",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 631.3,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 212.31,
+   "height": 2.22,
    "minX": 631.07,
    "maxX": 631.53,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 212.31,
    "maxY": 214.53,
+   "aabb": [
+    631.07,
+    631.53,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_1",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 631.3,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 631.07,
    "maxX": 631.53,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    631.07,
+    631.53,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_1",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 631.3,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 631.07,
    "maxX": 631.53,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    631.07,
+    631.53,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_2",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 636.7,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 2.26,
    "minX": 636.47,
    "maxX": 636.93,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 209.85,
    "maxY": 212.11,
+   "aabb": [
+    636.47,
+    636.93,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_2",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 636.7,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 212.31,
+   "height": 2.22,
    "minX": 636.47,
    "maxX": 636.93,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 212.31,
    "maxY": 214.53,
+   "aabb": [
+    636.47,
+    636.93,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_3",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 636.7,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 636.47,
    "maxX": 636.93,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    636.47,
+    636.93,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_3",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 636.7,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 636.47,
    "maxX": 636.93,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    636.47,
+    636.93,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_4",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 641.9,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 2.26,
    "minX": 641.67,
    "maxX": 642.13,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 209.85,
    "maxY": 212.11,
+   "aabb": [
+    641.67,
+    642.13,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_4",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 641.9,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 212.31,
+   "height": 2.22,
    "minX": 641.67,
    "maxX": 642.13,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 212.31,
    "maxY": 214.53,
+   "aabb": [
+    641.67,
+    642.13,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_5",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 641.9,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 641.67,
    "maxX": 642.13,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    641.67,
+    642.13,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_5",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 641.9,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 641.67,
    "maxX": 642.13,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    641.67,
+    642.13,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_6",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 647.1,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 2.26,
    "minX": 646.87,
    "maxX": 647.33,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 209.85,
    "maxY": 212.11,
+   "aabb": [
+    646.87,
+    647.33,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_6",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 647.1,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 212.31,
+   "height": 2.22,
    "minX": 646.87,
    "maxX": 647.33,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 212.31,
    "maxY": 214.53,
+   "aabb": [
+    646.87,
+    647.33,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_7",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 647.1,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 646.87,
    "maxX": 647.33,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    646.87,
+    647.33,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_7",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 647.1,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 646.87,
    "maxX": 647.33,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    646.87,
+    647.33,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_8",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 654.7,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 654.47,
    "maxX": 654.93,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    654.47,
+    654.93,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_8",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 654.7,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 654.47,
    "maxX": 654.93,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    654.47,
+    654.93,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_9",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 654.7,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 654.47,
    "maxX": 654.93,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    654.47,
+    654.93,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_9",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 654.7,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 654.47,
    "maxX": 654.93,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    654.47,
+    654.93,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_10",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 662.9,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 662.67,
    "maxX": 663.13,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    662.67,
+    663.13,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_10",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 662.9,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 662.67,
    "maxX": 663.13,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    662.67,
+    663.13,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_11",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 662.9,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 662.67,
    "maxX": 663.13,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    662.67,
+    663.13,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_11",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 662.9,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 662.67,
    "maxX": 663.13,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    662.67,
+    663.13,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_12",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 670.9,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 670.67,
    "maxX": 671.13,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    670.67,
+    671.13,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_12",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 670.9,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 670.67,
    "maxX": 671.13,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    670.67,
+    671.13,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_13",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 670.9,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 670.67,
    "maxX": 671.13,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    670.67,
+    671.13,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_13",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 670.9,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 670.67,
    "maxX": 671.13,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    670.67,
+    671.13,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_14",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 679.5,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 679.27,
    "maxX": 679.73,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    679.27,
+    679.73,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_14",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 679.5,
+   "cz": -62.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 679.27,
    "maxX": 679.73,
    "minZ": -63.13,
    "maxZ": -62.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    679.27,
+    679.73,
+    -63.13,
+    -62.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_eg_15",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 679.5,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.24,
    "minX": 679.27,
    "maxX": 679.73,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 208.65,
    "maxY": 210.89,
+   "aabb": [
+    679.27,
+    679.73,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_col_og1_15",
+   "kind": "interior_column",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 679.5,
+   "cz": -81.9,
+   "length": 0.46,
+   "width": 0.46,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.24,
    "minX": 679.27,
    "maxX": 679.73,
    "minZ": -82.13,
    "maxZ": -81.67,
    "minY": 211.09,
    "maxY": 213.33,
+   "aabb": [
+    679.27,
+    679.73,
+    -82.13,
+    -81.67
+   ],
    "tag": "interior_column"
   },
   {
    "id": "zob_ph_barrier_base",
+   "kind": "barrier_base",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 653.675,
+   "cz": -52.85,
+   "length": 0.65,
+   "width": 0.7,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.4,
    "minX": 653.35,
    "maxX": 654.0,
    "minZ": -53.2,
    "maxZ": -52.5,
    "minY": 208.65,
    "maxY": 211.05,
+   "aabb": [
+    653.35,
+    654.0,
+    -53.2,
+    -52.5
+   ],
    "tag": "barrier_base"
   },
   {
    "id": "zob_ph_dispenser",
+   "kind": "ticket_dispenser",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 647.95,
+   "cz": -53.915,
+   "length": 0.54,
+   "width": 0.53,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 1.35,
    "minX": 647.68,
    "maxX": 648.22,
    "minZ": -54.18,
    "maxZ": -53.65,
    "minY": 208.65,
    "maxY": 210.0,
+   "aabb": [
+    647.68,
+    648.22,
+    -54.18,
+    -53.65
+   ],
    "tag": "ticket_dispenser"
   },
   {
    "id": "zob_ph_kassen_eg",
+   "kind": "kassenautomat",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 646.0,
+   "cz": -54.8,
+   "length": 1.3,
+   "width": 1.0,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 1.98,
    "minX": 645.35,
    "maxX": 646.65,
    "minZ": -55.3,
    "maxZ": -54.3,
    "minY": 209.85,
    "maxY": 211.83,
+   "aabb": [
+    645.35,
+    646.65,
+    -55.3,
+    -54.3
+   ],
    "tag": "kassenautomat"
   },
   {
    "id": "zob_ph_kassen_rf",
+   "kind": "kassenautomat",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 646.0,
+   "cz": -54.8,
+   "length": 1.3,
+   "width": 1.0,
+   "yawDeg": 0.0,
+   "baseY": 214.73,
+   "height": 1.98,
    "minX": 645.35,
    "maxX": 646.65,
    "minZ": -55.3,
    "maxZ": -54.3,
    "minY": 214.73,
    "maxY": 216.71,
+   "aabb": [
+    645.35,
+    646.65,
+    -55.3,
+    -54.3
+   ],
    "tag": "kassenautomat"
   },
   {
    "id": "zob_ph_staircore_se",
+   "kind": "staircore",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 675.75,
+   "cz": -54.3,
+   "length": 2.5,
+   "width": 3.8,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 6.88,
    "minX": 674.5,
    "maxX": 677.0,
    "minZ": -56.2,
    "maxZ": -52.4,
    "minY": 208.65,
    "maxY": 215.53,
+   "aabb": [
+    674.5,
+    677.0,
+    -56.2,
+    -52.4
+   ],
    "tag": "staircore"
   },
   {
    "id": "zob_ph_curb_north_0",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 648.1,
+   "cz": -89.73,
+   "length": 67.8,
+   "width": 0.3,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 0.26,
    "minX": 614.2,
    "maxX": 682.0,
    "minZ": -89.88,
    "maxZ": -89.58,
    "minY": 208.65,
    "maxY": 208.91,
+   "aabb": [
+    614.2,
+    682.0,
+    -89.88,
+    -89.58
+   ],
    "tag": "curb"
   },
   {
    "id": "zob_ph_curb_north_og1_0",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 648.1,
+   "cz": -89.73,
+   "length": 67.8,
+   "width": 0.3,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 0.26,
    "minX": 614.2,
    "maxX": 682.0,
    "minZ": -89.88,
    "maxZ": -89.58,
    "minY": 211.09,
    "maxY": 211.35,
+   "aabb": [
+    614.2,
+    682.0,
+    -89.88,
+    -89.58
+   ],
    "tag": "curb"
   },
   {
    "id": "zob_ph_curb_north_rf_0",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 648.1,
+   "cz": -89.73,
+   "length": 67.8,
+   "width": 0.3,
+   "yawDeg": 0.0,
+   "baseY": 213.53,
+   "height": 0.26,
    "minX": 614.2,
    "maxX": 682.0,
    "minZ": -89.88,
    "maxZ": -89.58,
    "minY": 213.53,
    "maxY": 213.79,
+   "aabb": [
+    614.2,
+    682.0,
+    -89.88,
+    -89.58
+   ],
    "tag": "curb"
   },
   {
    "id": "zob_ph_curb_north_1",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 648.1,
+   "cz": -89.73,
+   "length": 67.8,
+   "width": 0.3,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 0.26,
    "minX": 614.2,
    "maxX": 682.0,
    "minZ": -89.88,
    "maxZ": -89.58,
    "minY": 209.85,
    "maxY": 210.11,
+   "aabb": [
+    614.2,
+    682.0,
+    -89.88,
+    -89.58
+   ],
    "tag": "curb"
   },
   {
    "id": "zob_ph_curb_north_og1_1",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 648.1,
+   "cz": -89.73,
+   "length": 67.8,
+   "width": 0.3,
+   "yawDeg": 0.0,
+   "baseY": 212.31,
+   "height": 0.26,
    "minX": 614.2,
    "maxX": 682.0,
    "minZ": -89.88,
    "maxZ": -89.58,
    "minY": 212.31,
    "maxY": 212.57,
+   "aabb": [
+    614.2,
+    682.0,
+    -89.88,
+    -89.58
+   ],
    "tag": "curb"
   },
   {
    "id": "zob_ph_curb_north_rf_1",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 648.1,
+   "cz": -89.73,
+   "length": 67.8,
+   "width": 0.3,
+   "yawDeg": 0.0,
+   "baseY": 214.73,
+   "height": 0.26,
    "minX": 614.2,
    "maxX": 682.0,
    "minZ": -89.88,
    "maxZ": -89.58,
    "minY": 214.73,
    "maxY": 214.99,
+   "aabb": [
+    614.2,
+    682.0,
+    -89.88,
+    -89.58
+   ],
    "tag": "curb"
   },
   {
    "id": "zob_ph_central_kerb",
+   "kind": "curb",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 647.56,
+   "cz": -61.175,
+   "length": 0.32,
+   "width": 15.85,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 1.34,
    "minX": 647.4,
    "maxX": 647.72,
    "minZ": -69.1,
    "maxZ": -53.25,
    "minY": 208.65,
    "maxY": 209.99,
+   "aabb": [
+    647.4,
+    647.72,
+    -69.1,
+    -53.25
+   ],
    "tag": "curb"
+  },
+  {
+   "id": "zob_ph_conn_south_wall",
+   "kind": "parapet",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 651.0,
+   "cz": -69.21,
+   "length": 6.64,
+   "width": 0.22,
+   "yawDeg": 0.0,
+   "baseY": 208.65,
+   "height": 2.05,
+   "minX": 647.68,
+   "maxX": 654.32,
+   "minZ": -69.32,
+   "maxZ": -69.1,
+   "minY": 208.65,
+   "maxY": 210.7,
+   "aabb": [
+    647.68,
+    654.32,
+    -69.32,
+    -69.1
+   ],
+   "tag": "parapet"
+  },
+  {
+   "id": "zob_ph_conn_north_guard",
+   "kind": "parapet",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 623.45,
+   "cz": -67.78,
+   "length": 5.4,
+   "width": 0.24,
+   "yawDeg": 0.0,
+   "baseY": 209.85,
+   "height": 1.0,
+   "minX": 620.75,
+   "maxX": 626.15,
+   "minZ": -67.9,
+   "maxZ": -67.66,
+   "minY": 209.85,
+   "maxY": 210.85,
+   "aabb": [
+    620.75,
+    626.15,
+    -67.9,
+    -67.66
+   ],
+   "tag": "parapet"
+  },
+  {
+   "id": "zob_ph_og1_sw_step_guard",
+   "kind": "parapet",
+   "landmark_id": "bz_zob_parkhaus_interior",
+   "cx": 650.885,
+   "cz": -73.5,
+   "length": 6.87,
+   "width": 0.24,
+   "yawDeg": 0.0,
+   "baseY": 211.09,
+   "height": 2.12,
+   "minX": 647.45,
+   "maxX": 654.32,
+   "minZ": -73.62,
+   "maxZ": -73.38,
+   "minY": 211.09,
+   "maxY": 213.21,
+   "aabb": [
+    647.45,
+    654.32,
+    -73.62,
+    -73.38
+   ],
+   "tag": "parapet"
   }
  ]
 }

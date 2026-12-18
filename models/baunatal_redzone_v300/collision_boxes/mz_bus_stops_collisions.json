@@ -12,7 +12,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 225.0,
-      "baseY": 216.952,
+      "baseY": 217.458,
       "height": 2.8,
       "aabb": [
         726.21,
@@ -35,7 +35,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 119.98,
-      "baseY": 214.482,
+      "baseY": 214.498,
       "height": 3.56,
       "aabb": [
         736.1,
@@ -58,7 +58,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 225.0,
-      "baseY": 217.187,
+      "baseY": 217.194,
       "height": 3.56,
       "aabb": [
         726.47,
@@ -81,7 +81,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 112.38,
-      "baseY": 214.703,
+      "baseY": 214.802,
       "height": 0.94,
       "aabb": [
         734.77,
@@ -100,7 +100,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 163.36,
-      "baseY": 209.025,
+      "baseY": 209.042,
       "height": 2.8,
       "aabb": [
         801.28,
@@ -126,7 +126,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 339.54,
-      "baseY": 209.041,
+      "baseY": 209.043,
       "height": 3.56,
       "aabb": [
         792.67,
@@ -152,7 +152,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 162.21,
-      "baseY": 208.809,
+      "baseY": 209.025,
       "height": 3.56,
       "aabb": [
         802.88,
@@ -178,7 +178,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 342.21,
-      "baseY": 208.863,
+      "baseY": 209.06,
       "height": 0.94,
       "aabb": [
         793.05,
@@ -197,7 +197,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 152.99,
-      "baseY": 211.288,
+      "baseY": 211.52,
       "height": 3.56,
       "aabb": [
         512.96,
@@ -222,7 +222,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 318.66,
-      "baseY": 210.451,
+      "baseY": 210.453,
       "height": 3.56,
       "aabb": [
         586.36,
@@ -247,7 +247,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 348.74,
-      "baseY": 210.459,
+      "baseY": 210.471,
       "height": 0.94,
       "aabb": [
         584.76,
@@ -261,18 +261,18 @@
       "id": "bz_redzone_nvv_bus_stops_bus_shelter_12",
       "kind": "bus_shelter",
       "landmark_id": "bz_redzone_nvv_bus_stops",
-      "cx": 1088.8,
-      "cz": 210.4,
-      "length": 4.85,
+      "cx": 1086.75,
+      "cz": 217.25,
+      "length": 2.6,
       "width": 2.05,
-      "yawDeg": 297.82,
-      "baseY": 201.059,
+      "yawDeg": 294.0,
+      "baseY": 201.083,
       "height": 2.8,
       "aabb": [
-        1086.76,
-        1090.84,
-        207.78,
-        213.02
+        1085.28,
+        1088.22,
+        215.65,
+        218.85
       ],
       "stop": "baunataler_werkstaetten",
       "lines": [
@@ -287,18 +287,18 @@
       "id": "bz_redzone_nvv_bus_stops_nvv_stop_pylon_13",
       "kind": "nvv_stop_pylon",
       "landmark_id": "bz_redzone_nvv_bus_stops",
-      "cx": 1086.1,
-      "cz": 212.3,
+      "cx": 1085.6,
+      "cz": 212.55,
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 123.59,
-      "baseY": 201.124,
+      "baseY": 201.126,
       "height": 3.56,
       "aabb": [
-        1085.79,
-        1086.41,
-        211.96,
-        212.64
+        1085.29,
+        1085.91,
+        212.21,
+        212.89
       ],
       "stop": "baunataler_werkstaetten",
       "lines": [
@@ -318,7 +318,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 270.0,
-      "baseY": 223.403,
+      "baseY": 223.518,
       "height": 2.8,
       "aabb": [
         -235.83,
@@ -341,7 +341,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 342.83,
-      "baseY": 223.506,
+      "baseY": 223.569,
       "height": 3.56,
       "aabb": [
         -233.92,
@@ -364,7 +364,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 64.12,
-      "baseY": 203.22,
+      "baseY": 203.315,
       "height": 2.8,
       "aabb": [
         1034.92,
@@ -385,17 +385,17 @@
       "kind": "nvv_stop_pylon",
       "landmark_id": "bz_redzone_nvv_bus_stops",
       "cx": 999.4,
-      "cz": -184.7,
+      "cz": -189.7,
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 251.4,
-      "baseY": 202.691,
+      "baseY": 202.818,
       "height": 3.56,
       "aabb": [
         999.13,
         999.67,
-        -185.03,
-        -184.37
+        -190.03,
+        -189.37
       ],
       "stop": "friedhof",
       "lines": [
@@ -414,7 +414,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 62.69,
-      "baseY": 203.287,
+      "baseY": 203.29,
       "height": 3.56,
       "aabb": [
         1038.1,
@@ -434,18 +434,18 @@
       "id": "bz_redzone_nvv_bus_stops_german_park_bench_19",
       "kind": "german_park_bench",
       "landmark_id": "bz_redzone_nvv_bus_stops",
-      "cx": 1000.9,
-      "cz": -184.2,
+      "cx": 1002.6,
+      "cz": -196.8,
       "length": 1.8,
       "width": 0.62,
-      "yawDeg": 251.1,
-      "baseY": 202.687,
+      "yawDeg": 250.0,
+      "baseY": 202.974,
       "height": 0.94,
       "aabb": [
-        1000.32,
-        1001.48,
-        -185.15,
-        -183.25
+        1002.0,
+        1003.2,
+        -197.75,
+        -195.85
       ],
       "stop": "friedhof"
     },
@@ -458,7 +458,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 342.21,
-      "baseY": 215.819,
+      "baseY": 215.872,
       "height": 3.56,
       "aabb": [
         217.08,
@@ -484,7 +484,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 180.0,
-      "baseY": 216.038,
+      "baseY": 216.094,
       "height": 3.56,
       "aabb": [
         205.72,
@@ -510,7 +510,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 103.7,
-      "baseY": 208.386,
+      "baseY": 208.999,
       "height": 2.8,
       "aabb": [
         821.08,
@@ -532,7 +532,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 85.1,
-      "baseY": 208.74,
+      "baseY": 208.863,
       "height": 3.56,
       "aabb": [
         820.69,
@@ -554,7 +554,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 180.0,
-      "baseY": 207.446,
+      "baseY": 207.51,
       "height": 2.8,
       "aabb": [
         1043.78,
@@ -578,7 +578,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 0.0,
-      "baseY": 208.063,
+      "baseY": 208.119,
       "height": 3.56,
       "aabb": [
         996.62,
@@ -602,7 +602,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 162.21,
-      "baseY": 207.356,
+      "baseY": 207.404,
       "height": 3.56,
       "aabb": [
         1042.18,
@@ -626,7 +626,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 350.52,
-      "baseY": 207.938,
+      "baseY": 208.117,
       "height": 0.94,
       "aabb": [
         998.46,
@@ -645,7 +645,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 180.0,
-      "baseY": 222.27,
+      "baseY": 222.327,
       "height": 2.8,
       "aabb": [
         -82.62,
@@ -671,7 +671,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 0.0,
-      "baseY": 222.124,
+      "baseY": 222.128,
       "height": 3.56,
       "aabb": [
         -76.08,
@@ -697,7 +697,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 180.0,
-      "baseY": 222.102,
+      "baseY": 222.154,
       "height": 3.56,
       "aabb": [
         -80.68,
@@ -723,7 +723,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 0.0,
-      "baseY": 222.017,
+      "baseY": 222.125,
       "height": 0.94,
       "aabb": [
         -76.7,
@@ -742,7 +742,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 0.0,
-      "baseY": 207.246,
+      "baseY": 207.271,
       "height": 2.8,
       "aabb": [
         946.73,
@@ -766,7 +766,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 180.0,
-      "baseY": 206.629,
+      "baseY": 206.847,
       "height": 3.56,
       "aabb": [
         962.12,
@@ -786,17 +786,17 @@
       "kind": "nvv_stop_pylon",
       "landmark_id": "bz_redzone_nvv_bus_stops",
       "cx": 949.5,
-      "cz": -352.4,
+      "cz": -353.1,
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 0.0,
-      "baseY": 207.243,
+      "baseY": 207.244,
       "height": 3.56,
       "aabb": [
         949.22,
         949.78,
-        -352.59,
-        -352.21
+        -353.29,
+        -352.91
       ],
       "stop": "rathaus",
       "lines": [
@@ -814,7 +814,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 168.84,
-      "baseY": 206.56,
+      "baseY": 206.825,
       "height": 0.94,
       "aabb": [
         963.96,
@@ -833,7 +833,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 135.0,
-      "baseY": 212.682,
+      "baseY": 212.723,
       "height": 2.8,
       "aabb": [
         540.16,
@@ -860,7 +860,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 94.9,
-      "baseY": 212.62,
+      "baseY": 212.624,
       "height": 3.56,
       "aabb": [
         542.19,
@@ -887,7 +887,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 256.3,
-      "baseY": 212.545,
+      "baseY": 212.685,
       "height": 3.56,
       "aabb": [
         527.65,
@@ -914,7 +914,7 @@
       "length": 1.8,
       "width": 0.62,
       "yawDeg": 306.72,
-      "baseY": 212.517,
+      "baseY": 212.637,
       "height": 0.94,
       "aabb": [
         527.11,
@@ -933,7 +933,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 193.7,
-      "baseY": 212.625,
+      "baseY": 212.649,
       "height": 2.8,
       "aabb": [
         639.3,
@@ -955,7 +955,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 25.45,
-      "baseY": 212.189,
+      "baseY": 212.618,
       "height": 3.56,
       "aabb": [
         641.87,
@@ -977,7 +977,7 @@
       "length": 4.85,
       "width": 2.05,
       "yawDeg": 187.31,
-      "baseY": 225.607,
+      "baseY": 225.651,
       "height": 2.8,
       "aabb": [
         -424.84,
@@ -1023,7 +1023,7 @@
       "length": 0.56,
       "width": 0.38,
       "yawDeg": 200.71,
-      "baseY": 225.601,
+      "baseY": 225.603,
       "height": 3.56,
       "aabb": [
         -422.33,

@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3643,
+    "size_mib": 2.412,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -2253,26 +2253,6 @@
         "max_above_fsb_m": 0.022
       },
       {
-        "name": "WK_21ea_S",
-        "rect": [
-          1027.15,
-          1028.35,
-          -324.42,
-          -323.6
-        ],
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "WK_21eb_S",
-        "rect": [
-          1019.65,
-          1020.85,
-          -309.42,
-          -308.6
-        ],
-        "max_above_fsb_m": 0.022
-      },
-      {
         "name": "WK_21sa_S",
         "rect": [
           993.65,
@@ -2461,6 +2441,30 @@
           -283.58
         ],
         "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "SW_21ea_diag_ribbon",
+        "rect": [
+          1023.8,
+          1038.7,
+          -324.46,
+          -319.01
+        ],
+        "max_above_fsb_m": 0.02,
+        "skipped_quads": 0,
+        "ribbon_width_m": 1.7
+      },
+      {
+        "name": "SW_21eb_diag_ribbon",
+        "rect": [
+          1015.8,
+          1031.2,
+          -309.46,
+          -304.18
+        ],
+        "max_above_fsb_m": 0.02,
+        "skipped_quads": 0,
+        "ribbon_width_m": 1.7
       }
     ],
     "curbs": [],

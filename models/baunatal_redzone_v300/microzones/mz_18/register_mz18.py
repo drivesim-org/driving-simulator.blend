@@ -84,6 +84,83 @@ def boxes_overlap(a, b):
     return a[0] < b[1] and a[1] > b[0] and a[2] < b[3] and a[3] > b[2]
 
 
+def normalize_collision_boxes(boxes, ts, wpts=None):
+    """Canonicalize collision descriptors: exact AABB from rounded pose, full
+    footprint_xz for building boxes, canonical yaw range, and live-ground
+    baseY + actual mesh-top height for buildings. Wall descriptors keep their
+    exact built ground/clamped top height so adjacent walls never contaminate
+    one another. Returns (normalized_list, warnings)."""
+    out = []
+    warnings = []
+    for bx in boxes:
+        b = dict(bx)
+        cx = round(float(b["cx"]), 2)
+        cz = round(float(b["cz"]), 2)
+        L = round(float(b["length"]), 2)
+        W = round(float(b["width"]), 2)
+        yaw = round(float(b.get("yawDeg", 0.0)), 2)
+        while yaw <= -180.0:
+            yaw += 360.0
+        while yaw > 180.0:
+            yaw -= 360.0
+        rad = math.radians(yaw)
+        ca, sa = math.cos(rad), math.sin(rad)
+        aca, asa = abs(ca), abs(sa)
+        rx = 0.5 * L * aca + 0.5 * W * asa
+        rz = 0.5 * L * asa + 0.5 * W * aca
+        aabb = [round(cx - rx, 2), round(cx + rx, 2), round(cz - rz, 2), round(cz + rz, 2)]
+        kind = str(b.get("kind", ""))
+        old_base = float(b.get("baseY", 0.0))
+        old_top = old_base + float(b.get("height", 0.0))
+        base_y = round(old_base, 3)
+        height = round(float(b.get("height", 0.0)), 3)
+        if kind != "wall":
+            # Live ground minimum across the OBB footprint (5 x 3 samples)
+            gmin = 1e9
+            for fu in (-0.5, -0.25, 0.0, 0.25, 0.5):
+                for fv in (-0.5, 0.0, 0.5):
+                    u = fu * L
+                    v = fv * W
+                    wx = cx + u * ca - v * sa
+                    wz = cz + u * sa + v * ca
+                    g = max(float(ts.surface_y(wx, wz, mode="max_ground")),
+                            float(ts.hgt_at(wx, wz)))
+                    if g < gmin:
+                        gmin = g
+            # Actual mesh top inside the OBB footprint (0.06 m facade tolerance;
+            # reject neighbouring taller eaves/roofs above old_top + 0.9 m).
+            top_y = old_top
+            if wpts is not None and len(wpts):
+                tol = 0.06
+                dx = wpts[:, 0] - cx
+                dz = wpts[:, 2] - cz
+                lu = dx * ca + dz * sa
+                lv = -dx * sa + dz * ca
+                inside = ((np.abs(lu) <= 0.5 * L + tol) & (np.abs(lv) <= 0.5 * W + tol)
+                          & (wpts[:, 1] >= old_base - 0.1) & (wpts[:, 1] <= old_top + 0.9))
+                if np.any(inside):
+                    top_y = float(wpts[inside, 1].max())
+            base_y = round(float(gmin), 3)
+            height = round(max(float(top_y) - base_y, 0.35), 3)
+            if abs(old_base - base_y) > 0.12 or abs(old_top - (base_y + height)) > 0.35:
+                warnings.append(f"{b.get('id')} adjusted baseY {old_base:.3f}->{base_y:.3f}, top {old_top:.3f}->{base_y + height:.3f}")
+        b["cx"] = cx
+        b["cz"] = cz
+        b["length"] = L
+        b["width"] = W
+        b["yawDeg"] = yaw
+        b["baseY"] = base_y
+        b["height"] = height
+        b["aabb"] = aabb
+        if kind != "wall" and "footprint_xz" not in b:
+            b["footprint_xz"] = [
+                [aabb[0], aabb[3]], [aabb[1], aabb[3]],
+                [aabb[1], aabb[2]], [aabb[0], aabb[2]],
+            ]
+        out.append(b)
+    return out, warnings
+
+
 def main():
     dry_run = "--dry-run" in sys.argv
     errors = []
@@ -195,6 +272,7 @@ def main():
     ax, az = ANCHOR
     ay = ts.hgt_at(ax, az)
     all_wx, all_wz, all_wy = [], [], []
+    all_wpts = []
     road_hit_verts_by_mat = {}
     road_hit_samples = []
     out_of_bbox = []
@@ -206,6 +284,7 @@ def main():
             wy = ay + pos[:, 1].astype(np.float64)
             wz = az + pos[:, 2].astype(np.float64)
             all_wx.append(wx); all_wy.append(wy); all_wz.append(wz)
+            all_wpts.append(np.column_stack([wx, wy, wz]))
             oob = (wx < BBOX[0] - 0.01) | (wx > BBOX[1] + 0.01) | (wz < BBOX[2] - 0.01) | (wz > BBOX[3] + 0.01)
             if np.any(oob):
                 idxs = np.where(oob)[0][:4]
@@ -239,6 +318,12 @@ def main():
 
     # 3. Load manifest and verify intra-GLB + mask_box + global masks
     man = json.load(open(MANIFEST_JSON, "r", encoding="utf-8"))
+    coll_boxes_raw = man.get("collision_boxes", [])
+    all_wpts_np = np.vstack(all_wpts) if all_wpts else None
+    coll_boxes, coll_norm_warnings = normalize_collision_boxes(coll_boxes_raw, ts, all_wpts_np)
+    if coll_norm_warnings:
+        print(f"[MZ18] Collision normalization warnings: {coll_norm_warnings}")
+    man["collision_boxes"] = coll_boxes
     new_masks = man.get("masks", [])
     for m in new_masks:
         x0, x1, z0, z1 = float(m["minX"]), float(m["maxX"]), float(m["minZ"]), float(m["maxZ"])
@@ -257,22 +342,32 @@ def main():
                 errors.append(f"Intra-GLB mask overlap {i} vs {j}: {a} vs {b}")
     print(f"[MZ18] Intra-GLB masks: {len(new_masks)}, overlaps={intra_ov}")
 
-    # Collision boxes check
-    coll_boxes = man.get("collision_boxes", [])
+    # Collision boxes check (normalized positions, exact aabb in bbox)
     coll_road_hits = 0
     coll_oob = 0
     for box in coll_boxes:
         cx, cz, L, W = float(box["cx"]), float(box["cz"]), float(box["length"]), float(box["width"])
         rad = math.radians(float(box["yawDeg"]))
         ca, sa = math.cos(rad), math.sin(rad)
-        for su in (-0.45, 0.0, 0.45):
-            for sv in (-0.45, 0.0, 0.45):
-                sx = cx + su * L * ca - sv * W * sa
-                sz = cz + su * L * sa + sv * W * ca
-                if point_on_asphalt(sx, sz):
+        for _fresh in range(1):
+            for su in (-0.45, 0.0, 0.45):
+                for sv in (-0.45, 0.0, 0.45):
+                    sx = cx + su * L * ca - sv * W * sa
+                    sz = cz + su * L * sa + sv * W * ca
+                    if point_on_asphalt(sx, sz):
+                        coll_road_hits += 1
+                    if sx < BBOX[0] or sx > BBOX[1] or sz < BBOX[2] or sz > BBOX[3]:
+                        coll_oob += 1
+        # Gate-4 style 3x3 sample grid (u,v in +-0.3 L/W, rotated CCW)
+        for su in (-0.3, 0.0, 0.3):
+            for sv in (-0.3, 0.0, 0.3):
+                gx = cx + su * L * ca + sv * W * sa
+                gz = cz - su * L * sa + sv * W * ca
+                if point_on_asphalt(gx, gz):
                     coll_road_hits += 1
-                if sx < BBOX[0] or sx > BBOX[1] or sz < BBOX[2] or sz > BBOX[3]:
-                    coll_oob += 1
+        aabb = box.get("aabb", [cx - 1, cx + 1, cz - 1, cz + 1])
+        if aabb[0] < BBOX[0] - 0.01 or aabb[1] > BBOX[1] + 0.01 or aabb[2] < BBOX[2] - 0.01 or aabb[3] > BBOX[3] + 0.01:
+            coll_oob += 1
     if coll_road_hits:
         errors.append(f"Collision box road hits: {coll_road_hits}")
     if coll_oob:
@@ -345,8 +440,8 @@ def main():
     for kp in tele.get("kerb_profiles", []):
         if kp["max_curv_1m"] > 0.015 or kp["max_step_1m"] > 0.04 or kp["min_gap_vs_fsb_kerb_m"] < 0.0295:
             errors.append(f"Kerb profile gate fail: {kp}")
-        if kp.get("max_gap_vs_fsb_kerb_m", 9.0) > 0.0455:
-            errors.append(f"Kerb top exceeds fsb_kerb + 0.045 m: {kp}")
+        if kp.get("max_gap_vs_fsb_kerb_m", 9.0) > 0.0355:
+            errors.append(f"Kerb top exceeds fsb_kerb + 0.0355 m: {kp}")
     hg = man.get("hard_gates", {})
     if hg.get("wavy_curb_ok") is not True:
         errors.append("wavy_curb_ok False in manifest")
@@ -373,6 +468,7 @@ def main():
         "road_hits": sum(road_hit_verts_by_mat.values()),
         "road_hit_samples": road_hit_samples,
         "collision_boxes": len(coll_boxes),
+        "collision_norm_warnings": coll_norm_warnings,
         "collision_road_hits": coll_road_hits,
         "collision_oob": coll_oob,
         "mask_count": len(new_masks),
@@ -392,6 +488,9 @@ def main():
         "anchor_xz": list(ANCHOR),
         "anchor_y": round(float(ay), 3),
     }
+    # Persist normalized collision boxes back into manifest before writing audit/landmarks
+    with open(MANIFEST_JSON, "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=2, ensure_ascii=True)
     with open(AUDIT_JSON, "w", encoding="utf-8") as f:
         json.dump(audit_rep, f, indent=2, ensure_ascii=True)
 

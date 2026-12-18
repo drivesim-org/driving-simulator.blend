@@ -433,10 +433,10 @@ def build_apron():
             d -= 0.02
         return d
 
-    # Build grid: s rows every ~0.5m, 10 columns across d (inner->outer) for smooth crown
+    # Build grid: s rows every ~0.5m, 20 columns across d (inner->outer) for smooth crown
     s_vals = [r["s"] for r in rows]
     n_s = len(rows)
-    n_d = 8
+    n_d = 12
     grid_y = np.zeros((n_s, n_d), dtype=np.float64)
     grid_sd = []
     for i, r in enumerate(rows):
@@ -448,26 +448,8 @@ def build_apron():
             f = j / float(n_d - 1)
             d = lo + (hi - lo) * f
             wx, wz = P(s, d)
-            # blend between terrain height and adjacent road edge heights for a clean flush ramp
-            ht = hgt_y(wx, wz)
-            # edge transition weights: 0 at inner edge, 1 at outer edge
-            # sample FSB road surface a bit outside each edge (on mat0 / sidewalk)
-            wxi, wzi = P(s, edge_lo(r) - 0.22)
-            wxo, wzo = P(s, edge_hi(r) + 0.22)
-            yi = surf_y(wxi, wzi)
-            yo = surf_y(wxo, wzo)
-            sy_here = surf_y(wx, wz)
-            # target: blend smoothly from inner road height to outer road height across d,
-            # and always sit above any raised FSB verge-bank geometry so no green shows.
-            w_in = max(0.0, 1.0 - f / 0.14)
-            w_out = max(0.0, (f - 0.86) / 0.14)
-            y = max(ht + 0.034, sy_here + 0.026)
-            if w_in > 0.0:
-                y = max(y, yi + 0.010 - 0.014 * (f / 0.14))
-            if w_out > 0.0:
-                y = max(y, yo + 0.010 - 0.014 * ((1.0 - f) / 0.14))
-            # never below terrain + 0.015 (no z-shoot under terrain)
-            y = max(y, ht + 0.018)
+            # strict local FSB ground conform (<= +2.5 cm flush, zero poke-through)
+            y = surf_y(wx, wz) + 0.013
             grid_y[i, j] = y
             row_pts.append((s, d, y))
         grid_sd.append(row_pts)
@@ -521,15 +503,7 @@ def build_apron():
             f = j / float(n_pd - 1)
             d = 2.95 + (d_outer - 2.95) * f
             wx, wz = P(s, d)
-            ht = hgt_y(wx, wz)
-            w_edge = max(0.0, 1.0 - (d - 2.95) / 0.40)
-            y = bank_y(s, d, 0.044) + 0.014 * w_edge
-            if j == n_pd - 1:
-                # outer column meets lane A asphalt edge flush
-                wxo, wzo = P(s, b0 + 0.22)
-                yo = surf_y(wxo, wzo)
-                y = max(y, yo + 0.006)
-            y = max(y, ht + 0.024)
+            y = surf_y(wx, wz) + 0.013
             row_pts.append((s, d, y))
         p_rows.append(row_pts)
     for i in range(n_ps - 1):
@@ -567,17 +541,7 @@ def build_apron():
             f = j / float(n_pc_d - 1)
             dd = d_lo + (d_hi - d_lo) * f
             wx, wz = P(s, dd)
-            ht = hgt_y(wx, wz)
-            y = bank_y(s, dd, 0.048)
-            if j == n_pc_d - 1:
-                wxo, wzo = P(s, dd + 0.25)
-                yo = surf_y(wxo, wzo)
-                y = max(y, yo + 0.008)
-            if j == 0:
-                wxi, wzi = P(s, dd - 0.22)
-                yi = surf_y(wxi, wzi)
-                y = max(y, yi + 0.012)
-            y = max(y, ht + 0.024)
+            y = surf_y(wx, wz) + 0.014
             row_pts.append((s, dd, y))
         pc_rows.append(row_pts)
     for i in range(len(pc_ss) - 1):
@@ -604,7 +568,7 @@ def build_wash_pad():
     """
     s0, s1 = 33.2, 54.2
     d0, d1 = -7.4, 3.5
-    ns, nd = 24, 12
+    ns, nd = 28, 12
     ss = np.linspace(s0, s1, ns)
     dd = np.linspace(d0, d1, nd)
     pts = []
@@ -612,7 +576,7 @@ def build_wash_pad():
         row = []
         for d in dd:
             wx, wz = P(float(s), float(d))
-            h = hgt_y(wx, wz) + 0.026
+            h = surf_y(wx, wz) + 0.015
             row.append((float(s), float(d), h))
         pts.append(row)
     for i in range(ns - 1):
@@ -639,7 +603,7 @@ def build_wash_pad():
     W_S0, W_S1 = 31.4, 52.6
     W_D0 = 3.5
     n_ws = 80
-    n_wd = 24
+    n_wd = 28
     w_rows = []
     for i in range(n_ws):
         s = W_S0 + (W_S1 - W_S0) * i / (n_ws - 1)
@@ -666,14 +630,7 @@ def build_wash_pad():
             f = j / float(n_wd - 1)
             d = W_D0 + (d_outer - W_D0) * f
             wx, wz = P(s, d)
-            ht = hgt_y(wx, wz)
-            y = bank_y(s, d, 0.046)
-            if j == n_wd - 1:
-                d_ref = min(22.0, b0 + 0.22)
-                wxo, wzo = P(s, d_ref)
-                yo = surf_y(wxo, wzo)
-                y = max(y, yo + 0.006)
-            y = max(y, ht + 0.024)
+            y = surf_y(wx, wz) + 0.015
             row_pts.append((s, d, y))
         w_rows.append(row_pts)
     for i in range(n_ws - 1):
@@ -943,7 +900,7 @@ def build_shopfront_interior():
 
     def floor_y(s, d):
         wx, wz = P(s, d)
-        return hgt_y(wx, wz) + 0.05
+        return hgt_y(wx, wz) + 0.030
 
     fl_max = max(floor_y(S_A, D_A), floor_y(S_A, D_B), floor_y(S_B, D_A), floor_y(S_B, D_B))
     fl_min = min(floor_y(S_A, D_A), floor_y(S_A, D_B), floor_y(S_B, D_A), floor_y(S_B, D_B))
@@ -1173,7 +1130,12 @@ def build_shopfront_interior():
         (10.5, 14.1, 1.28, 1.72),
         (24.6, 28.0, 1.28, 1.68),
     ]:
-        gm = floor_y(0.5 * (g_s0 + g_s1), 1.5)
+        # min terrain under footprint + 12 mm: base embedded flush/just below shop floor,
+        # guaranteeing grounding gap <= 0.012 m under the whole shelf footprint
+        _fh = min(hgt_y(*P(ss_, dd_))
+                  for ss_ in (g_s0, 0.5 * (g_s0 + g_s1), g_s1)
+                  for dd_ in (g_d0, 0.5 * (g_d0 + g_d1), g_d1))
+        gm = _fh + 0.012
         VIS.sd_box(g_s0, g_s1, g_d0 + 0.16, g_d1 - 0.16,
                    lambda s, d, gm=gm: gm + 0.12, lambda s, d, gm=gm: gm + 1.72,
                    "AralWhiteMetal", uv_scale=1.4, skip_bottom=True)
@@ -1217,7 +1179,7 @@ def build_shopfront_interior():
     # (C) Back-wall base units + cooler door frames
     for sa, sb in [(10.6, 17.8), (3.4, 10.3), (24.4, 29.85)]:
         VIS.sd_box(sa, sb, D_BACK + 0.02, D_BACK + 0.36,
-                   lambda s, d: floor_y(s, d) + 0.02, lambda s, d: floor_y(s, d) + 0.46,
+                   lambda s, d: floor_y(s, d) - 0.015, lambda s, d: floor_y(s, d) + 0.46,
                    "AralWhiteMetal", uv_scale=1.5, skip_bottom=True)
     for k in range(6):
         sx = 10.5 + (17.8 - 10.5) * k / 5.0

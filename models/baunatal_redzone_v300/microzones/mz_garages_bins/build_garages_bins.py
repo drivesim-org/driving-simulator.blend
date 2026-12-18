@@ -752,32 +752,36 @@ def emit_muelltonnenbox(mb, item, idx):
         ( 1.08, "GB_BinLidDarkGrey"),
     ]
     for bu, lid_mat in bin_specs:
-        bcx = cx + rtx * bu - fnx * 0.02
-        bcz = cz + rtz * bu - fnz * 0.02
-        by0 = y_pad + 0.02
-        # Bin body (0.52 wide along u, 0.62 deep along fn, height 0.90)
+        # Place bins flush against rear posts (v_center=-0.185 -> rear face -0.475)
+        # with 0.58 m body width (authentic 240L bin); adjacent bins (0.72 m pitch)
+        # and outer bins-to-corner-posts stay within the 0.15 m weld cell so the
+        # full waste box remains a single grounded connected component.
+        bcx = cx + rtx * bu - fnx * 0.185
+        bcz = cz + rtz * bu - fnz * 0.185
+        body_bot = y_pad + 0.015
+        # Bin body (0.58 wide along u, 0.58 deep along fn, height 0.90)
         body_h = 0.90
-        emit_box(mb, (bcx, by0 + body_h * 0.5 + 0.06, bcz), bx_v, by_n, bz_u,
-                 0.25, 0.29, body_h * 0.5, "GB_BinAnthracite", uv_scale=0.9)
+        emit_box(mb, (bcx, body_bot + body_h * 0.5, bcz), bx_v, by_n, bz_u,
+                 0.29, 0.29, body_h * 0.5, "GB_BinAnthracite", uv_scale=0.9)
         # Reinforcing top rim collar
-        emit_box(mb, (bcx, by0 + body_h + 0.04, bcz), bx_v, by_n, bz_u,
-                 0.275, 0.315, 0.035, "GB_BinAnthracite", uv_scale=0.9)
-        # Hinged domed lid (colored: blue / yellow / brown / dark grey) at z ~ 0.96..1.06
-        lid_y = by0 + body_h + 0.095
+        emit_box(mb, (bcx, body_bot + body_h + 0.02, bcz), bx_v, by_n, bz_u,
+                 0.30, 0.315, 0.035, "GB_BinAnthracite", uv_scale=0.9)
+        # Hinged domed lid (colored: blue / yellow / brown / dark grey)
+        lid_y = body_bot + body_h + 0.075
         emit_box(mb, (bcx, lid_y, bcz), bx_v, by_n, bz_u,
-                 0.28, 0.32, 0.028, lid_mat, uv_scale=0.9)
+                 0.305, 0.32, 0.028, lid_mat, uv_scale=0.9)
         emit_box(mb, (bcx, lid_y + 0.038, bcz), bx_v, by_n, bz_u,
-                 0.24, 0.27, 0.022, lid_mat, uv_scale=0.9)
+                 0.265, 0.27, 0.022, lid_mat, uv_scale=0.9)
         # Rear hinge bar / handle
         h_bx = bcx - fnx * 0.335
         h_bz = bcz - fnz * 0.335
         emit_tube(mb, (h_bx - rtx * 0.22, lid_y + 0.01, h_bz - rtz * 0.22),
                   (h_bx + rtx * 0.22, lid_y + 0.01, h_bz + rtz * 0.22), 0.018, lid_mat, segs=4, uv_scale=1.0)
-        # 2 rear rubber wheels
+        # 2 rear rubber wheels resting exactly on pad_top (bottom y == y_pad)
         for ws in (-1.0, 1.0):
-            wx_p = bcx - fnx * 0.26 + rtx * ws * 0.22
-            wz_p = bcz - fnz * 0.26 + rtz * ws * 0.22
-            emit_box(mb, (wx_p, by0 + 0.085, wz_p), bx_v, by_n, bz_u, 0.028, 0.075, 0.075, "GB_RubberWheel", uv_scale=0.5)
+            wx_p = bcx - fnx * 0.24 + rtx * ws * 0.22
+            wz_p = bcz - fnz * 0.24 + rtz * ws * 0.22
+            emit_box(mb, (wx_p, y_pad + 0.075, wz_p), bx_v, by_n, bz_u, 0.028, 0.075, 0.075, "GB_RubberWheel", uv_scale=0.5)
 
 
 def emit_bike_hoops(mb, item, idx):

@@ -222,23 +222,15 @@ def terrain_max(x0, x1, z0, z1, step=0.5):
     return mx, mp
 
 
-def conformed_y(wx, wz, rad=0.85):
-    """Terrain-conformed paving height: max local terrain + 22 mm, also clearing
-    existing AsphaltPH/HPavePH patches + 28 mm (no poke-through, no Z-fighting)."""
-    m = -1e9
-    for dx in (-rad, 0.0, rad):
-        for dz in (-rad, 0.0, rad):
-            h = hgt_y(wx + dx, wz + dz)
-            if h > m:
-                m = h
-    m = max(m, hgt_y(wx, wz))
-    y = m + 0.022
-    for dx, dz in ((-rad, 0.0), (rad, 0.0), (0.0, -rad), (0.0, rad), (0.0, 0.0),
-                   (-rad, -rad), (rad, -rad), (rad, rad), (-rad, rad)):
-        py = existing_patch_y(wx + dx, wz + dz)
-        if py is not None and py + 0.028 > y:
-            y = py + 0.028
-    return y
+def conformed_y(wx, wz, rad=0.0, lift=0.015):
+    """Terrain-conformed paving height: strict local FSB ground + 15 mm
+    (flush <= +2.5 cm above live FSB ground, zero Z-fighting, zero hover).
+    rad is accepted for call compatibility; neighborhood max is disabled so
+    elevated paving never hovers above the live ground at the vertex itself."""
+    h = hgt_y(wx, wz)
+    sy = fsb_surf_y(wx, wz)
+    g = max(h, sy)
+    return g + float(lift)
 
 
 # ------------------------------------------------------------------------------
@@ -555,55 +547,20 @@ def cell_excluded_apron(cx, cz):
 
 
 def mouth_patch_y(wx, wz):
-    """High-clearance paving height across the ramp mouth grass bank / sidewalk seam.
-    Stays strictly above live FSB GM_VERGE (mat 9) grass + 3D blades, flush with
-    the ramp mouth plane (Y_MOUTH) in the driving lane, and step-free on mat 7."""
-    m = -1e9
-    for dx in (-0.35, 0.0, 0.35):
-        for dz in (-0.35, 0.0, 0.35):
-            h = hgt_y(wx + dx, wz + dz)
-            if h > m:
-                m = h
-    y = max(m, hgt_y(wx, wz), fsb_surf_y(wx, wz)) + 0.022
-    smax = -1e9
-    near9 = False
-    for dx in (-0.35, 0.0, 0.35):
-        for dz in (-0.35, 0.0, 0.35):
-            sx, sz = wx + dx, wz + dz
-            sy = fsb_surf_y(sx, sz)
-            if sy > smax:
-                smax = sy
-            if 9 in fsb_mats_at(sx, sz):
-                near9 = True
-    mc = fsb_mats_at(wx, wz)
-    if near9:
-        y = max(y, smax + 0.042)
-    elif 7 in mc:
-        y = max(y, fsb_surf_y(wx, wz) + 0.015, smax + 0.010)
+    """Flush paving height across the ramp mouth grass bank / sidewalk seam.
+    Strictly local FSB ground (road if asphalt, else max_ground/terrain) + 15 mm:
+    never hovers above the live surface at any vertex (<= +2.5 cm flush)."""
+    if is_mat0(wx, wz):
+        g = fsb_surf_y(wx, wz)
     else:
-        y = max(y, smax + 0.012)
-    # Driving lane across the mouth threshold: hold flush / +4 mm over ramp mouth
-    # (never below it) so there is zero hairline crack showing terrain at x=RMP_X1.
-    if RMP_Z0 - 0.05 <= wz <= RMP_Z1 and RMP_X0 <= wx <= RMP_X1 + 0.6:
-        y = max(y, Y_MOUTH + 0.004)
-    return y
+        g = max(hgt_y(wx, wz), fsb_surf_y(wx, wz))
+    return g + 0.015
 
 
 def apron_y(wx, wz):
     if (MOUTH_X0 - 1.0) <= wx <= (MOUTH_X1 + 1.0) and (MOUTH_Z0 - 1.0) <= wz <= (MOUTH_Z1 + 1.0):
         return mouth_patch_y(wx, wz)
-    y = conformed_y(wx, wz, rad=0.85)
-    # Flush blend with existing HPavePH south edge at z=-50 for x in [896..948]
-    if 896.0 <= wx <= 948.0 and -50.6 <= wz <= -50.0:
-        yp = interp_table(HPAVE_EDGE, wx) - 0.004
-        t = (-50.0 - wz) / 0.6  # 0 at z=-50 -> 1 at z=-50.6
-        y = yp * (1.0 - t) + y * t
-    # Flush blend with existing AsphaltPH south edge at z=-56 for x in [876..896]
-    if 876.0 <= wx <= 896.0 and -56.0 <= wz <= -54.6:
-        ya = interp_table(ASPH_EDGE, wx) - 0.005
-        t = (wz + 56.0) / 1.4  # 0 at z=-56 -> 1 at z=-54.6
-        y = ya * (1.0 - t) + y * t
-    return y
+    return conformed_y(wx, wz)
 
 
 def build_mouth_patch():
@@ -713,7 +670,7 @@ def build_arcade_walkway():
     def uv_fn(wx, wz):
         return (wx / 2.6, wz / 2.6)
 
-    WALK_ACC.grid_surface(xs_w, zs_w, include_w, conformed_y, "FS_DRIVABLE_WalkPaving", uv_fn)
+    WALK_ACC.grid_surface(xs_w, zs_w, include_w, conformed_y, "FS_DRIVABLE_PlazaPaving", uv_fn)
     print(f"[mz-arcade] ArcadeWalkway+Courtyard verts={len(WALK_ACC.verts)} faces={len(WALK_ACC.faces)}", flush=True)
 
 
@@ -863,7 +820,7 @@ def build_tiefgarage_visual():
               mat="MZ_GlassClear", uv_rect=(0.0, 0.0, 2.2, 1.6))
     # door aluminium frame: jambs + header + center mullion + push bars
     for zc in (DOOR_Z0, 0.5 * (DOOR_Z0 + DOOR_Z1), DOOR_Z1):
-        VIS.box(TG_X0 - 0.015, TG_X0 + 0.085, Y_DECK, DOOR_TOP, zc - 0.055, zc + 0.055,
+        VIS.box(TG_X0 - 0.015, TG_X0 + 0.085, Y_DECK - 0.35, DOOR_TOP, zc - 0.055, zc + 0.055,
                 "MZ_Galv", uv_meters=1.0)
     VIS.box(TG_X0 - 0.015, TG_X0 + 0.085, DOOR_TOP - 0.08, DOOR_TOP, DOOR_Z0 - 0.06, DOOR_Z1 + 0.06,
             "MZ_Galv", uv_meters=1.0)
@@ -906,8 +863,8 @@ def build_tiefgarage_visual():
         # hazard stripe wrap lower 1.12 m (slightly proud 1.5 cm)
         e = 0.015
         VIS.box(x0 - e, x1 + e, Y_DECK, Y_DECK + 1.12, z0 - e, z1 + e, "MZ_Hazard", uv_meters=0.62)
-        # base collar
-        VIS.box(x0 - 0.03, x1 + 0.03, Y_DECK, Y_DECK + 0.10, z0 - 0.03, z1 + 0.03, "MZ_DarkMetal", uv_meters=1.0)
+        # base collar (extended to buried foundation so pillar is grounded)
+        VIS.box(x0 - 0.03, x1 + 0.03, Y_BASE, Y_DECK + 0.10, z0 - 0.03, z1 + 0.03, "MZ_DarkMetal", uv_meters=1.0)
         # number plaque (from 4x2 atlas) on aisle-facing side
         col = (num - 1) % 4
         row = (num - 1) // 4
@@ -1369,7 +1326,7 @@ def build_arcade_and_shops():
     for (tx, tz) in ((866.55, -101.85), (866.55, -99.35)):
         ty = conformed_y(tx, tz)
         VIS.cyl_y(tx, tz, 0.32, ty + 0.70, ty + 0.75, 12, "MZ_CreamCounter", smooth=True)
-        VIS.cyl_y(tx, tz, 0.04, ty, ty + 0.70, 8, "MZ_DarkMetal", smooth=True)
+        VIS.cyl_y(tx, tz, 0.04, ty - 0.12, ty + 0.70, 8, "MZ_DarkMetal", smooth=True)
         # two chairs
         for dzc in (-0.50, 0.50):
             cx_ = tx - 0.10
@@ -1400,7 +1357,7 @@ def build_plaza_props():
     ky = conformed_y(KX, KZ)
     # two dark steel posts
     for dz in (-0.55, 0.55):
-        VIS.box(KX - 0.05, KX + 0.05, ky - 0.10, ky + 2.25, KZ + dz - 0.05, KZ + dz + 0.05,
+        VIS.box(KX - 0.05, KX + 0.05, ky - 0.20, ky + 2.25, KZ + dz - 0.05, KZ + dz + 0.05,
                 "MZ_DarkMetal", uv_meters=1.0)
     # board 1.45 x 1.45, 0.12 thick, bottom at ky+0.75
     by0, by1 = ky + 0.72, ky + 2.17
@@ -1722,7 +1679,7 @@ def build_materials():
     # (NO _lit.jpg here: _lit stays reserved for shaded interior/deck/soffit materials)
     make_tex_mat("FS_DRIVABLE_PavePaving", "mz_paver_plaza.jpg", roughness=0.84, double_sided=False,
                  normal_jpg="mz_paver_plaza_nor.jpg", normal_strength=0.75)
-    make_tex_mat("FS_DRIVABLE_WalkPaving", "mz_paver_plaza.jpg", roughness=0.84, double_sided=False,
+    make_tex_mat("FS_DRIVABLE_PlazaPaving", "mz_paver_plaza.jpg", roughness=0.84, double_sided=False,
                  normal_jpg="mz_paver_plaza_nor.jpg", normal_strength=0.75)
 
     # Bright interior / concrete / roof paints

@@ -47,7 +47,7 @@ ANCHOR_X, ANCHOR_Z = 962.96, -651.03
 
 PAINT_OFFSET = 0.028   # crisp white thermoplastic markings (+28 mm above asphalt)
 TAR_OFFSET   = 0.022   # subtle tar seam repair strip (+22 mm)
-CAST_OFFSET  = 0.020   # flush cast-iron manhole / gully top surface (+20 mm)
+CAST_OFFSET  = 0.012   # flush cast-iron manhole / gully top surface (+12 mm <= +15 mm)
 
 
 def in_tha57(wx, wz, pad=0.15):
@@ -1086,20 +1086,32 @@ def main():
             continue
         W = float(red.get("w", 6.5)); lw = float(red.get("lw", 3.25))
         lf, lb = int(red.get("lf", 0)), int(red.get("lb", 0))
-        # Choose lane center offset
-        if lf > 0 and lb > 0:
-            lane_off_c = -W * 0.5 + 0.5 * lw
-        elif lf > 0:
-            lane_off_c = -W * 0.5 + 0.5 * lw
-        elif lb > 0:
-            lane_off_c = W * 0.5 - 0.5 * lw
+        # Wave 18: place Kanaldeckel flush in the outer curb gutter (not lane center).
+        if lf > 0 and lb == 0:
+            mh_side = -1.0
+        elif lb > 0 and lf == 0:
+            mh_side = +1.0
         else:
-            continue
+            mh_side = -1.0
         # Deterministic spacing 38-44 m, start offset staggered by edge id
         spacing = 39.0 + (eid % 7)
         s_cur = s0 + 9.0 + (eid % 11)
         while s_cur <= s1:
-            wx, wz, tx, tz = pl.offset_pt(s_cur, lane_off_c)
+            # Find exact outer GM_ASPHALT boundary on chosen side, then sit 0.42 m inside gutter
+            max_search = W * 0.5 + 2.5
+            boundary_off = W * 0.5
+            d = max_search
+            while d >= 0.0:
+                qx, qz, _, _ = pl.offset_pt(s_cur, mh_side * d)
+                if surf.is_asphalt(qx, qz):
+                    boundary_off = d
+                    break
+                d -= 0.15
+            if boundary_off < 2.2:
+                s_cur += spacing
+                continue
+            gutter_off = mh_side * (boundary_off - 0.42)
+            wx, wz, tx, tz = pl.offset_pt(s_cur, gutter_off)
             yaw = math.atan2(tz, tx)
             ok = True
             if in_tha57(wx, wz, pad=0.6):

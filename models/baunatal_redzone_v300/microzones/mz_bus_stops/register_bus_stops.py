@@ -316,6 +316,37 @@ def main():
     print(f"[BS] grounding check: items={len(item_checks)} max_gap={lev_max:.4f} m (<=0 expected)")
 
     # 8. Register into landmarks.json atomically (external flock held by caller)
+    with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
+        lm = json.load(f)
+    prev_entry = next((b for b in lm.get("buildings", []) if b.get("id") == LID), {})
+    if isinstance(prev_entry.get("stopMasks"), list) and len(prev_entry["stopMasks"]) >= 14:
+        stop_masks = json.loads(json.dumps(prev_entry["stopMasks"]))
+    else:
+        stop_masks = [
+            {"minX": 720.8, "maxX": 742.4, "minZ": -782.4, "maxZ": -741.9},
+            {"minX": 787.0, "maxX": 809.9, "minZ": -679.85, "maxZ": -653.9},
+            {"minX": 507.3, "maxX": 592.7, "minZ": -750.8, "maxZ": -699.8},
+            {"minX": 1080.1, "maxX": 1094.8, "minZ": 204.4, "maxZ": 218.3},
+            {"minX": -240.8, "maxX": -224.6, "minZ": -331.2, "maxZ": -315.25},
+            {"minX": 990.4, "maxX": 1044.9, "minZ": -238.2, "maxZ": -178.2},
+            {"minX": 200.0, "maxX": 223.4, "minZ": -331.9, "maxZ": -309.0},
+            {"minX": 814.9, "maxX": 828.65, "minZ": -430.0, "maxZ": -414.3},
+            {"minX": 990.9, "maxX": 1052.2, "minZ": -658.6, "maxZ": -633.0},
+            {"minX": -86.4, "maxX": -69.8, "minZ": -368.6, "maxZ": -341.6},
+            {"minX": 943.15, "maxX": 970.9, "minZ": -376.1, "maxZ": -346.4},
+            {"minX": 521.4, "maxX": 548.6, "minZ": -278.0, "maxZ": -259.8},
+            {"minX": 635.7, "maxX": 648.2, "minZ": -344.9, "maxZ": -325.7},
+            {"minX": -428.5, "maxX": -402.9, "minZ": -354.3, "maxZ": -328.1},
+        ]
+    # Extend Baunataler Werkstaetten stopMask[3] to cover both native poles incl. (1075.6,226.8) and moved shelter/pylon
+    stop_masks[3] = {"minX": 1068.0, "maxX": 1096.0, "minZ": 202.0, "maxZ": 231.0}
+    # Verify stopMasks are pairwise disjoint
+    for i in range(len(stop_masks)):
+        a = stop_masks[i]
+        for j in range(i + 1, len(stop_masks)):
+            b = stop_masks[j]
+            if a["minX"] < b["maxX"] and a["maxX"] > b["minX"] and a["minZ"] < b["maxZ"] and a["maxZ"] > b["minZ"]:
+                errors.append(f"stopMasks overlap: {i} vs {j}")
     entry = {
         "id": LID,
         "glb": f"landmarks/{LID}.glb",
@@ -328,11 +359,10 @@ def main():
         "radius": radius,
         "mask": [],
         "masks": [],
+        "stopMasks": stop_masks,
         "clearTrees": [],
     }
 
-    with open(rc.LANDMARKS_JSON, "r", encoding="utf-8") as f:
-        lm = json.load(f)
     builders = lm.get("buildings", [])
     kept = [b for b in builders if b.get("id") != LID]
     lm["buildings"] = kept + [entry]

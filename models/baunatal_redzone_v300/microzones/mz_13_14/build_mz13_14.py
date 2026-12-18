@@ -161,16 +161,17 @@ def add_smooth_curb_and_footpath(
     s = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(p_xz[:, 0]), np.diff(p_xz[:, 1])))])
     raw_fsb = np.zeros(n)
     outer_min = np.zeros(n)
+    g_outer = np.zeros(n)
     for i in range(n):
         wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
         nx, nz, tx, tz = normals[i]
         nxs, nzs = nx * sgn, nz * sgn
         vals = []
-        for d in (-0.02, 0.0, 0.05, 0.10, 0.16):
-            for st in (-0.15, 0.0, 0.15):
+        for d in (-0.02, 0.0, 0.05):
+            for st in (-0.10, 0.0, 0.10):
                 px = wx + nxs * d + tx * st
                 pz = wz + nzs * d + tz * st
-                vals.append(float(scene.fsb.surface_y(px, pz, mode="max_ground")))
+                vals.append(float(sample_ground_y(scene.fsb, px, pz)))
         raw_fsb[i] = max(vals)
         ov = []
         for st in (-0.30, 0.0, 0.30):
@@ -178,6 +179,7 @@ def add_smooth_curb_and_footpath(
             pz = wz + nzs * foot_w + tz * st
             ov.append(float(sample_ground_y(scene.fsb, px, pz)))
         outer_min[i] = min(ov)
+        g_outer[i] = float(sample_ground_y(scene.fsb, wx + nxs * foot_w, wz + nzs * foot_w))
 
     lo = raw_fsb + float(clear)
     hi = raw_fsb + float(cap)
@@ -232,7 +234,8 @@ def add_smooth_curb_and_footpath(
                 float(p_xz[i, 1]) + n_side[i][1] * bev) for i in range(n)]
     top_out = [(float(p_xz[i, 0]) + n_side[i][0] * curb_w, float(y_top[i]),
                 float(p_xz[i, 1]) + n_side[i][1] * curb_w) for i in range(n)]
-    sw_out = [(float(p_xz[i, 0]) + n_side[i][0] * foot_w, float(y_top[i]) + 0.008,
+    sw_out = [(float(p_xz[i, 0]) + n_side[i][0] * foot_w,
+               float(min(y_top[i] + 0.008, max(g_outer[i] + 0.036, y_top[i] - 0.32))),
                float(p_xz[i, 1]) + n_side[i][1] * foot_w) for i in range(n)]
     sw_bot = []
     for i in range(n):
@@ -986,12 +989,12 @@ def add_muelltonnenbox(scene, name, cx, cz, yaw_deg=0.0, L=3.6, W=1.45):
 # 6. Grounded Botanical Hedge (dark core + anchored alphaMode="MASK" leaf cards)
 # ==============================================================================
 
-def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=0.52):
+def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=0.78):
     """Dense continuous trimmed Hessian privet hedge built EXCLUSIVELY from
     overlapping alphaMode="MASK" botanical leaf cards (zero solid opaque box
-    core). Vertical double-sided card layers on both sides + perpendicular
-    cross-blades + organic tilted crown cards, every card bottom extending
-    down to buried ground level (-0.20 m) so no component ever floats.
+    core, <= 4 leaf layers per station): 1 side card per side (2) +
+    1 perpendicular cross-blade (1) + 1 tilted crown card (1), every card
+    bottom extending down to buried ground level (-0.18 m) so nothing floats.
     """
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
@@ -1010,7 +1013,6 @@ def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=
     if len(samples) < 2:
         return
     n_s = len(samples)
-    leaf_mats = ("BotanicalLeafMaskDE", "BotanicalLeafDarkDE")
 
     def local_min_ground(px, pz, half_extent):
         vals = [sample_ground_y(scene.fsb, px, pz)]
@@ -1018,12 +1020,7 @@ def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=
             vals.append(sample_ground_y(scene.fsb, px + ox, pz + oz))
         return min(vals)
 
-    def card(u_vec, v_vec, half_u, half_v, mat_c, top_w, bot_w):
-        scene.add_foliage_card(scene.to_local(top_w[0], top_w[1], top_w[2]),
-                               u_vec, v_vec, half_u, half_v, mat_name=mat_c)
-        bot_w = bot_w if bot_w is not None else top_w
-
-    # 1) Vertical double-sided side layers along both faces of the hedge
+    # 1-2) One vertical side card per side (2 layers total), generous overlap
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1)
         i1 = min(n_s - 1, idx + 1)
@@ -1034,24 +1031,21 @@ def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=
         nx, nz = -uz, ux
         tang_yaw = math.atan2(uz, ux)
         for side in (-1.0, 1.0):
-            for layer in (0.0, 1.0):
-                lat = side * (0.5 * width * (0.82 + 0.16 * layer) + rng.uniform(-0.04, 0.04))
-                px = wx + nx * lat + ux * rng.uniform(-0.18, 0.18)
-                pz = wz + nz * lat + uz * rng.uniform(-0.18, 0.18)
-                mg = local_min_ground(px, pz, 0.22)
-                y_bot = mg - 0.20
-                top_y = gy + height * rng.uniform(0.84, 1.04 if layer == 0.0 else 1.10)
-                hh = max(0.45, top_y - y_bot)
-                cy = y_bot + 0.5 * hh
-                yaw_c = tang_yaw + rng.uniform(-0.20, 0.20)
-                u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
-                v_vec = (0.0, 0.0, 1.0)
-                half_u = rng.uniform(0.42, 0.62)
-                mat_c = leaf_mats[(idx + (0 if side < 0 else 1) + int(layer)) % 2]
-                scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                       half_u, 0.5 * hh, mat_name=mat_c)
+            lat = side * (0.5 * width * 0.64 + rng.uniform(-0.04, 0.04))
+            px = wx + nx * lat + ux * rng.uniform(-0.12, 0.12)
+            pz = wz + nz * lat + uz * rng.uniform(-0.12, 0.12)
+            mg = local_min_ground(px, pz, 0.22)
+            y_bot = mg - 0.18
+            top_y = gy + height * rng.uniform(0.90, 1.04)
+            hh = max(0.45, top_y - y_bot)
+            cy = y_bot + 0.5 * hh
+            yaw_c = tang_yaw + side * 0.22 + rng.uniform(-0.18, 0.18)
+            scene.add_foliage_card(scene.to_local(px, cy, pz),
+                                   (math.cos(yaw_c), math.sin(yaw_c), 0.0), (0.0, 0.0, 1.0),
+                                   max(0.50, spacing * 0.68), 0.5 * hh,
+                                   mat_name="BotanicalLeafMaskDE" if side < 0 else "BotanicalLeafDarkDE")
 
-    # 2) Perpendicular cross-blades at every station for solid organic depth
+    # 3) One perpendicular cross-blade at every station for solid organic depth
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1)
         i1 = min(n_s - 1, idx + 1)
@@ -1061,23 +1055,18 @@ def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
         perp_yaw = math.atan2(nz, nx)
-        for kx, kt in ((0.0, 1.05), (-0.15, 0.94), (0.15, 0.94)):
-            px = wx + ux * kx
-            pz = wz + uz * kx
-            mg = local_min_ground(px, pz, 0.28)
-            y_bot = mg - 0.20
-            top_y = gy + height * kt * rng.uniform(0.92, 1.05)
-            hh = max(0.45, top_y - y_bot)
-            cy = y_bot + 0.5 * hh
-            yaw_c = perp_yaw + rng.uniform(-0.16, 0.16)
-            u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
-            v_vec = (0.0, 0.0, 1.0)
-            half_u = width * rng.uniform(0.46, 0.56)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(round(abs(kx) * 100))) % 2 == 0) else "BotanicalLeafDarkDE"
-            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                   half_u, 0.5 * hh, mat_name=mat_c)
+        mg = local_min_ground(wx, wz, 0.26)
+        y_bot = mg - 0.18
+        top_y = gy + height * rng.uniform(0.92, 1.05)
+        hh = max(0.48, top_y - y_bot)
+        cy = y_bot + 0.5 * hh
+        yaw_c = perp_yaw + rng.uniform(-0.16, 0.16)
+        scene.add_foliage_card(scene.to_local(wx, cy, wz),
+                               (math.cos(yaw_c), math.sin(yaw_c), 0.0), (0.0, 0.0, 1.0),
+                               max(0.32, width * 0.54), 0.5 * hh,
+                               mat_name="BotanicalLeafMaskDE")
 
-    # 3) Organic tilted crown cards along the full top ridge
+    # 4) One tilted crown card closing the top ridge
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1)
         i1 = min(n_s - 1, idx + 1)
@@ -1086,26 +1075,18 @@ def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        for j in range(2):
-            px = wx + nx * rng.uniform(-0.16, 0.16) + ux * rng.uniform(-0.12, 0.12)
-            pz = wz + nz * rng.uniform(-0.16, 0.16) + uz * rng.uniform(-0.12, 0.12)
-            mg = local_min_ground(px, pz, 0.30)
-            y_bot = mg - 0.20
-            top_y = gy + height * rng.uniform(0.96, 1.08)
-            hh = max(0.50, top_y - y_bot)
-            cy = y_bot + 0.5 * hh
-            yaw_c = rng.uniform(0.0, math.tau)
-            tilt_c = rng.uniform(-0.20, 0.20)
-            cyw, syw = math.cos(yaw_c), math.sin(yaw_c)
-            ct, st_ = math.cos(tilt_c), math.sin(tilt_c)
-            u_vec = (cyw * ct, syw * ct, st_)
-            v_vec = (-syw * 0.25, cyw * 0.25, 0.96)
-            half_u = width * rng.uniform(0.52, 0.68)
-            mat_c = leaf_mats[(idx + j) % 2]
-            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                   half_u, 0.5 * hh, mat_name=mat_c)
+        px = wx + nx * rng.uniform(-0.10, 0.10) + ux * rng.uniform(-0.12, 0.12)
+        pz = wz + nz * rng.uniform(-0.10, 0.10) + uz * rng.uniform(-0.12, 0.12)
+        yaw_c = rng.uniform(0.0, math.tau)
+        tilt_c = rng.uniform(-0.18, 0.18)
+        cyw, syw = math.cos(yaw_c), math.sin(yaw_c)
+        ct, st_ = math.cos(tilt_c), math.sin(tilt_c)
+        scene.add_foliage_card(scene.to_local(px, gy + height * 0.94, pz),
+                               (cyw * ct, syw * ct, st_), (-syw * 0.24, cyw * 0.24, 0.97),
+                               max(0.50, spacing * 0.68), max(0.34, width * 0.54),
+                               mat_name="BotanicalLeafDarkDE" if idx % 2 else "BotanicalLeafMaskDE")
 
-    # 4) End caps at both hedge ends
+    # 5) End caps at both hedge ends (2 cards total per hedge)
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
         wx, wz, gy = samples[idx]
         i0 = max(0, idx - 1)
@@ -1116,24 +1097,22 @@ def add_grounded_hedge(scene, pts_xz, height=1.02, width=0.68, seed=42, spacing=
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
         end_yaw = math.atan2(nz, nx)
-        for ox in (-0.10, 0.10):
-            px = wx + ux * sgn * 0.05 + nx * ox
-            pz = wz + uz * sgn * 0.05 + nz * ox
-            mg = local_min_ground(px, pz, 0.28)
-            y_bot = mg - 0.20
-            top_y = gy + height * rng.uniform(0.92, 1.04)
-            hh = max(0.45, top_y - y_bot)
-            cy = y_bot + 0.5 * hh
-            yaw_c = end_yaw + rng.uniform(-0.22, 0.22)
-            u_vec = (math.cos(yaw_c), math.sin(yaw_c), 0.0)
-            v_vec = (0.0, 0.0, 1.0)
-            scene.add_foliage_card(scene.to_local(px, cy, pz), u_vec, v_vec,
-                                   width * 0.56, 0.5 * hh, mat_name="BotanicalLeafMaskDE")
+        px = wx + ux * sgn * 0.04
+        pz = wz + uz * sgn * 0.04
+        mg = local_min_ground(px, pz, 0.26)
+        y_bot = mg - 0.18
+        top_y = gy + height * rng.uniform(0.92, 1.04)
+        hh = max(0.45, top_y - y_bot)
+        cy = y_bot + 0.5 * hh
+        scene.add_foliage_card(scene.to_local(px, cy, pz),
+                               (math.cos(end_yaw), math.sin(end_yaw), 0.0), (0.0, 0.0, 1.0),
+                               width * 0.56, 0.5 * hh, mat_name="BotanicalLeafMaskDE")
 
     MZ13_14_TELEMETRY["hedges"].append({"p0": [round(pts[0][0], 1), round(pts[0][1], 1)],
                                         "p1": [round(pts[-1][0], 1), round(pts[-1][1], 1)],
                                         "stations": int(n_s),
                                         "len_m": round(sum(math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]) for i in range(len(pts)-1)), 1),
+                                        "leaf_layers": 4,
                                         "solid_core": False})
 
 

@@ -720,11 +720,11 @@ def build_zob_visviva_parkhaus_v11():
 
     # 1A. Foundation plinths + rear separation wall + West/SW concrete wing walls
     #     (leave orthogonal 90-deg SW entrance portal P_SW_L..P_SW_M & West-facing bollard bay P_SW_M..P_SW_R open!)
-    ab.add_box((px0, py_sw_cut, Z_SK), (px1, py1, z_n_decks[0]), M_CDRK, skip_faces=("bottom",))
-    ab.add_box((px_step, py0, Z_SK), (px_se_cut, py_mid, z_n_decks[0]), M_CDRK, skip_faces=("bottom",))
-    ab.add_box((px_se_cut, py_se_cut, Z_SK), (px1, py_mid, z_n_decks[0]), M_CDRK, skip_faces=("bottom",))
+    ab.add_box((px0, py_sw_cut, Z_SK), (px1, py1, z_n_decks[0] - 0.04), M_CDRK, skip_faces=("bottom",))
+    ab.add_box((px_step, py0, Z_SK), (px_se_cut, py_mid, z_n_decks[0] - 0.04), M_CDRK, skip_faces=("bottom",))
+    ab.add_box((px_se_cut, py_se_cut, Z_SK), (px1, py_mid, z_n_decks[0] - 0.04), M_CDRK, skip_faces=("bottom",))
     # Recessed dark concrete plinth under SW Band 1 (bx = -15.65 .. +5.95) where grass slopes toward central ramp
-    ab.add_box((px_sw_corner + 0.16, py0 + 0.04, Z_SK), (5.95, py_mid, z_sw_decks[0]), M_CDRK, skip_faces=("bottom",))
+    ab.add_box((px_sw_corner + 0.16, py0 + 0.04, Z_SK), (5.95, py_mid, z_sw_decks[0] - 0.015), M_CDRK, skip_faces=("bottom",))
     # North separation wall: dark AO interior face below rooftop, bright precast concrete parapet above rooftop!
     ab.add_box((px0, py1 - 0.32, Z_SK), (px1, py1 + 0.04, z_n_decks[ROOF_IDX]), M_ANTH)
     ab.add_box((px0, py1 - 0.32, z_n_decks[ROOF_IDX]), (px1, py1 + 0.04, z_n_decks[ROOF_IDX] + 0.96), M_CONC, uv_scale=3.0)
@@ -826,7 +826,7 @@ def build_zob_visviva_parkhaus_v11():
                         r01 - Vector((0, 0, 0.24)), r11 - Vector((0, 0, 0.24)), [(0, 0), (1, 0), (1, 1), (0, 1)], M_CONC)
 
     # South-East Half-Decks (sunken lower tier -0.98, 1.OG +1.46, open rooftop +3.90)
-    _se_ramp_by_n = -17.5   # wz = -69.4 (south edge of SE internal ramp)
+    _se_ramp_by_n = -17.7   # wz = -69.2 (south edge of SE internal ramp; matches INT deck cutout)
     _se_ramp_bx_e = 24.6    # wx = 666.3 (top of SE internal ramp)
     for li, dz in enumerate(z_n_decks):
         is_roof = (li == ROOF_IDX)
@@ -861,7 +861,7 @@ def build_zob_visviva_parkhaus_v11():
             add_parking_stall_row_ultra(ab, 24.8, px1 - 1.2, py_mid - 0.45, py_mid - 5.25, dz, M_ROOF_LINE, M_ROOF_WS, pitch=2.55)
 
     # 1C. Central E-W Split-Level Dividing Wall (bright precast concrete panels matching West ramp bay!)
-    ab.add_box((px_sw_cut - 0.10, py_mid - 0.24, z_n_decks[0]), (5.95, py_mid + 0.24, z_n_decks[ROOF_IDX]), M_CONC, uv_scale=2.8)
+    ab.add_box((px_sw_cut - 0.10, py_mid - 0.24, z_n_decks[0]), (px_step + 0.22, py_mid + 0.24, z_n_decks[ROOF_IDX]), M_CONC, uv_scale=2.8)
     ab.add_box((px_sw_cut - 0.10, py_mid - 0.26, z_n_decks[ROOF_IDX]), (px_step + 0.22, py_mid + 0.26, z_sw_decks[ROOF_IDX] + 0.94), M_CONC, uv_scale=2.8)
     ab.add_box((px_sw_cut - 0.14, py_mid - 0.30, z_sw_decks[ROOF_IDX] + 0.94), (px_step + 0.26, py_mid + 0.30, z_sw_decks[ROOF_IDX] + 1.01), M_GALV)
     ab.add_box((px_step + 0.22, py_mid - 0.20, z_n_decks[ROOF_IDX]), (px1 - 11.5, py_mid + 0.20, z_n_decks[ROOF_IDX] + 0.82), M_CONC, uv_scale=2.8)
@@ -889,11 +889,23 @@ def build_zob_visviva_parkhaus_v11():
     # Sloped internal connecting ramps between split levels (2 half-story climbs: SW[0]->N[1], SW[1]->N[2])
     for li in range(N_LV - 1):
         za, zb = z_sw_decks[li], z_n_decks[li + 1]
-        p0, p1 = Vector((12.6, -17.5, za)), Vector((24.6, -17.5, zb))
-        p2, p3 = Vector((24.6, -13.8, zb)), Vector((12.6, -13.8, za))
+        p0, p1 = Vector((12.6, _se_ramp_by_n, za)), Vector((24.6, _se_ramp_by_n, zb))
+        p2, p3 = Vector((24.6, py_mid, zb)), Vector((12.6, py_mid, za))
         m_rmp = M_ASPH if (li == N_LV - 2) else M_RD_ASPH
         ab.add_quad(p0, p1, p2, p3, [(0, 0), (2.4, 0), (2.4, 0.8), (0, 0.8)], m_rmp)
-        ab.add_quad(p0, p1, p1 + Vector((0, 0, 0.68)), p0 + Vector((0, 0, 0.68)), [(0, 0), (2, 0), (2, 0.4), (0, 0.4)], M_CONC)
+    # Clean solid edge walls / guards around the SE internal ramp trench + connector slab
+    # (closes under-ramp gaps and eliminates the 0.2m open slot between ramp channel and North/SE decks)
+    ab.add_box((5.95, _se_ramp_by_n - 0.24, z_n_decks[0]), (12.62, _se_ramp_by_n, z_sw_decks[0]), M_CONC, uv_scale=2.4, skip_faces=("bottom",))
+    ab.add_box((5.95, _se_ramp_by_n - 0.24, z_sw_decks[0]), (12.62, _se_ramp_by_n, z_sw_decks[0] + 0.74), M_CONC, uv_scale=2.4, skip_faces=("bottom",))
+    # South & north trench walls x=654.3..666.3 (EG floor -> Roof level) + Roof guards
+    ab.add_box((12.60, _se_ramp_by_n - 0.24, z_n_decks[0]), (24.60, _se_ramp_by_n, z_n_decks[ROOF_IDX]),
+               M_CONC, uv_scale=2.4, skip_faces=("bottom", "top"))
+    ab.add_box((12.60, _se_ramp_by_n - 0.24, z_n_decks[ROOF_IDX]), (24.60, _se_ramp_by_n, z_n_decks[ROOF_IDX] + 0.90),
+               M_CONC, uv_scale=2.4)
+    ab.add_box((12.60, py_mid, z_n_decks[0]), (24.60, py_mid + 0.24, z_n_decks[ROOF_IDX]),
+               M_CONC, uv_scale=2.4, skip_faces=("bottom", "top"))
+    ab.add_box((12.60, py_mid, z_n_decks[ROOF_IDX]), (24.60, py_mid + 0.24, z_n_decks[ROOF_IDX] + 0.90),
+               M_CONC, uv_scale=2.4)
 
     # 1D. Clean Precast Concrete Columns (interior structural grid) + SLIM UNIFORM VERTICAL SOUTH-FACADE PIERS (#2 1:1!)
     # Interior structural columns (discrete grid strictly inside the building, NOT the exterior facade)
@@ -1063,7 +1075,7 @@ def build_zob_visviva_parkhaus_v11():
     # 1F. SOUTH-CENTRAL SLOPED ACCESS RAMP (bx = 6.0 .. 12.4) INTO SUNKEN LOWER DECK (-0.98 m, TRUE 1.8m CLEARANCE!)
     rx0, rx1 = 6.0, 12.4
     ry_in, ry_out = py0 + 1.2, -42.8
-    z_rin = z_n_decks[0] + 0.01
+    z_rin = z_n_decks[0]
     z_rout = rel_rd(0.5 * (rx0 + rx1), ry_out) + 0.018
     n_rseg = 6
     for si in range(n_rseg):
@@ -1075,8 +1087,8 @@ def build_zob_visviva_parkhaus_v11():
         ab.add_quad(Vector((rx0, ya, za)), Vector((rx1, ya, za)), Vector((rx1, yb, zb)), Vector((rx0, yb, zb)),
                     [(0, t0 * 2.6), (1.8, t0 * 2.6), (1.8, t1 * 2.6), (0, t1 * 2.6)], M_HPAV)
         xm_r = 0.5 * (rx0 + rx1)
-        ab.add_quad(Vector((xm_r - 0.05, ya, za + 0.012)), Vector((xm_r + 0.05, ya, za + 0.012)),
-                    Vector((xm_r + 0.05, yb, zb + 0.012)), Vector((xm_r - 0.05, yb, zb + 0.012)),
+        ab.add_quad(Vector((xm_r - 0.05, ya, za + 0.024)), Vector((xm_r + 0.05, ya, za + 0.024)),
+                    Vector((xm_r + 0.05, yb, zb + 0.024)), Vector((xm_r - 0.05, yb, zb + 0.024)),
                     [(0, 0), (1, 0), (1, 1), (0, 1)], M_WHT)
         for wx_w in (rx0 - 0.22, rx1 + 0.22):
             ha, hb = 0.14 + t0 * 1.05, 0.14 + t1 * 1.05
@@ -1088,8 +1100,8 @@ def build_zob_visviva_parkhaus_v11():
             ab.add_quad(Vector((w_l, yb, Z_SK)), Vector((w_l, ya, Z_SK)),
                         Vector((w_l, ya, za + ha)), Vector((w_l, yb, zb + hb)), [(0, 0), (1, 0), (1, 1), (0, 1)], M_CONC)
     # Cast-iron drainage channel grate across ramp portal entrance
-    ab.add_quad(Vector((rx0 + 0.1, py0 - 0.45, z_rin + 0.014)), Vector((rx1 - 0.1, py0 - 0.45, z_rin + 0.014)),
-                Vector((rx1 - 0.1, py0 - 0.05, z_rin + 0.014)), Vector((rx0 + 0.1, py0 - 0.05, z_rin + 0.014)),
+    ab.add_quad(Vector((rx0 + 0.1, py0 - 0.45, z_rin + 0.024)), Vector((rx1 - 0.1, py0 - 0.45, z_rin + 0.024)),
+                Vector((rx1 - 0.1, py0 - 0.05, z_rin + 0.024)), Vector((rx0 + 0.1, py0 - 0.05, z_rin + 0.024)),
                 [(0, 0), (10, 0), (10, 1), (0, 1)], M_GULLY)
 
     # Ramp portal jambs + TRUE 1.8m clearance white concrete lintel (+0.96..+1.70 m above -0.98 m floor!) + guardrail
@@ -1335,10 +1347,12 @@ def build_zob_visviva_parkhaus_v11():
         l01 = p_hc - t_dir * (hw_p * 0.82) + v_len * (hl_p * 0.82) + u_aim * (hd_p + 0.006)
         ab.add_quad(l00, l10, l11, l01, uv1, M_PROJ_LENS)
 
-    # Deep shadowed interior back & side walls for the orthogonal 90-degree SW entrance ramp & bollard bay!
-    ab.add_box((-21.35, py_sw_notch - 0.15, Z_SK), (-20.85, -20.5, z_sw_decks[1] - 0.22), M_CDRK)
-    ab.add_box((-21.35, -20.6, Z_SK), (-8.5, -19.2, z_sw_decks[1] - 0.22), M_ANTH)
-    ab.add_box((px_sw_corner - 0.18, -28.9, Z_SK), (px_sw_corner + 0.22, -20.5, z_sw_decks[0] + 0.05), M_CDRK)
+    # Deep shadowed interior back & side walls for the SW entrance ramp channel
+    # (only along the exterior approach z=-57.5..-61.1; interior connector x=620.85..626.05 is 100% open)
+    ab.add_box((-21.35, py_sw_notch - 0.15, Z_SK), (-20.85, py_sw_cut + 0.05, z_sw_decks[1] - 0.22), M_CDRK)
+    # West exterior facade wall of SW bay / ramp canyon along x=626.05 for z=-52.05..-61.1
+    # (stops cleanly at the SW ramp portal z=-61.1 so connector <-> SW-EG stays open!)
+    ab.add_box((px_sw_corner - 0.23, py0 + 0.02, Z_SK), (px_sw_corner + 0.08, py_sw_cut + 0.05, z_sw_decks[1] - 0.24), M_CONC, uv_scale=2.8)
 
     # ==========================================================================
     # TRUE 90-DEGREE ORTHOGONAL SW ENTRANCE RAMP, HERRINGBONE DRIVEWAY, ACO KASTENRINNE,
@@ -1469,29 +1483,23 @@ def build_zob_visviva_parkhaus_v11():
         Vector((P_SW_M.x - 0.15, py_sw_notch - 0.30, z_apron_in + 0.012)),
         [(0, 0), (1, 0), (1, 1), (0, 1)], M_WHT,
     )
-    # Straight North interior smooth concrete entrance ramp descending under East-West Wing A into lower deck!
-    ab.add_quad(
-        Vector((P_SW_L.x + 0.12, py_sw_notch + 0.12, z_apron_in)),
-        Vector((P_SW_M.x - 0.18, py_sw_notch + 0.12, z_apron_in)),
-        Vector((P_SW_M.x - 0.18, -24.60, z_apron_in - 0.42)),
-        Vector((P_SW_L.x + 0.12, -24.60, z_apron_in - 0.42)),
-        [(0, 0), (1.8, 0), (1.8, 1.8), (0, 1.8)], M_RAMP_SLAB,
-    )
-    ab.add_quad(
-        Vector((P_SW_L.x + 0.12, -24.60, z_apron_in - 0.42)),
-        Vector((P_SW_M.x - 0.18, -24.60, z_apron_in - 0.42)),
-        Vector((P_SW_M.x - 0.18, -19.60, z_n_decks[0] + 0.04)),
-        Vector((P_SW_L.x + 0.12, -19.60, z_n_decks[0] + 0.04)),
-        [(0, 0), (1.8, 0), (1.8, 2.0), (0, 2.0)], M_RD_ASPH,
-    )
-    # Interior floor east of the West-facing bollard bay (bx = px_sw_corner .. -9.5, by = py0 + 0.18 .. py_sw_notch)
-    ab.add_quad(
-        Vector((px_sw_corner, py0 + 0.18, z_apron_in - 0.02)),
-        Vector((px_sw_corner + 1.80, py0 + 0.18, z_sw_decks[0])),
-        Vector((px_sw_corner + 1.80, py_sw_notch, z_sw_decks[0])),
-        Vector((px_sw_corner, py_sw_notch, z_apron_in - 0.02)),
-        [(0, 0), (0.8, 0), (0.8, 2.2), (0, 2.2)], M_RAMP_SLAB,
-    )
+    # Smooth concrete SW entrance ramp descending from the forecourt (z=-57.77, 210.055)
+    # to SW-EG level (z=-61.1, 209.850) and continuing flat into INT connector deck!
+    for si_r in range(3):
+        t0, t1 = si_r / 3.0, (si_r + 1) / 3.0
+        by_a = (py_sw_notch + 0.12) + (py_sw_cut - (py_sw_notch + 0.12)) * t0
+        by_b = (py_sw_notch + 0.12) + (py_sw_cut - (py_sw_notch + 0.12)) * t1
+        z_a = z_apron_in + (z_sw_decks[0] + 0.002 - z_apron_in) * t0
+        z_b = z_apron_in + (z_sw_decks[0] + 0.002 - z_apron_in) * t1
+        ab.add_quad(
+            Vector((px_sw_cut + 0.10, by_a, z_a)),
+            Vector((px_sw_corner - 0.20, by_a, z_a)),
+            Vector((px_sw_corner - 0.20, by_b, z_b)),
+            Vector((px_sw_cut + 0.10, by_b, z_b)),
+            [(0, t0 * 2.0), (1.8, t0 * 2.0), (1.8, t1 * 2.0), (0, t1 * 2.0)], M_RAMP_SLAB,
+        )
+    # Retaining guard wall along north edge of connector facing the low utility notch (z=-67.7)
+    ab.add_box((px_sw_cut + 0.10, -19.20, z_n_decks[0]), (px_sw_corner - 0.20, -18.96, z_sw_decks[0] + 0.95), M_CONC, uv_scale=2.4)
     # Low orthogonal E-W white concrete cheek kerb inside outer SW corner column P_SW_R
     ab.add_box((px_sw_corner - 0.10, py0 + 0.04, Z_SK), (px_sw_corner + 2.80, py0 + 0.28, z_apron_in + 0.26), M_CONC)
 

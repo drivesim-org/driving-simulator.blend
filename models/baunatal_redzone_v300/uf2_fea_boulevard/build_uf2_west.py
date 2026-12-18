@@ -768,7 +768,7 @@ def build_west_heroes(data, collisions):
                                               M["DARK_WIN_GLASS"], M["ANTHRACITE"], M["ALUM_SILL"], M["STUCCO_CREAM"], depth=0.14)
 
             # Long dark-tiled ground-floor veranda / porch canopy spanning ENTIRE North facade (step_30.png!)
-            por_x0, por_x1, por_d = -mhl - 0.25, mhl - 0.25, 1.90
+            por_x0, por_x1, por_d = -mhl - 0.25, mhl - 0.25, 1.08
             ab.add_obox(cm, u, n, por_x0, por_x1, -mhw - por_d, -mhw, z_base + 2.50, z_base + 2.66, M["ANTHRACITE"], uv=2.0, skip_bottom=False)
             vp_fl = cm + u * por_x1 + n * (-mhw - por_d - 0.18) + UP * (z_base + 2.68)
             vp_fr = cm + u * por_x0 + n * (-mhw - por_d - 0.18) + UP * (z_base + 2.68)

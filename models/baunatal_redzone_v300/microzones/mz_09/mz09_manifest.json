@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3928,
+    "size_mib": 1.8431,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -66,6 +66,258 @@
         526.61,
         -747.37,
         -746.73
+      ]
+    },
+    {
+      "id": "mz09_w1_aquapark_villa",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 317.4,
+      "cz": -692.7,
+      "length": 10.0,
+      "width": 9.0,
+      "yawDeg": 0.0,
+      "baseY": 214.453,
+      "height": 12.45,
+      "aabb": [
+        312.4,
+        322.4,
+        -697.2,
+        -688.2
+      ],
+      "footprint_xz": [
+        [
+          312.4,
+          -688.2
+        ],
+        [
+          322.4,
+          -688.2
+        ],
+        [
+          322.4,
+          -697.2
+        ],
+        [
+          312.4,
+          -697.2
+        ]
+      ]
+    },
+    {
+      "id": "mz09_w2_gartenhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 317.4,
+      "cz": -681.8,
+      "length": 10.0,
+      "width": 9.2,
+      "yawDeg": 0.0,
+      "baseY": 214.48,
+      "height": 9.51,
+      "aabb": [
+        312.4,
+        322.4,
+        -686.4,
+        -677.2
+      ],
+      "footprint_xz": [
+        [
+          312.4,
+          -677.2
+        ],
+        [
+          322.4,
+          -677.2
+        ],
+        [
+          322.4,
+          -686.4
+        ],
+        [
+          312.4,
+          -686.4
+        ]
+      ]
+    },
+    {
+      "id": "mz09_w3_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 330.7,
+      "cz": -692.4,
+      "length": 9.6,
+      "width": 9.4,
+      "yawDeg": 90.0,
+      "baseY": 214.512,
+      "height": 12.332,
+      "aabb": [
+        326.0,
+        335.4,
+        -697.2,
+        -687.6
+      ],
+      "footprint_xz": [
+        [
+          326.0,
+          -687.6
+        ],
+        [
+          335.4,
+          -687.6
+        ],
+        [
+          335.4,
+          -697.2
+        ],
+        [
+          326.0,
+          -697.2
+        ]
+      ]
+    },
+    {
+      "id": "mz09_w4_doppelhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 330.7,
+      "cz": -681.5,
+      "length": 9.0,
+      "width": 8.6,
+      "yawDeg": 0.0,
+      "baseY": 214.479,
+      "height": 9.38,
+      "aabb": [
+        326.2,
+        335.2,
+        -685.8,
+        -677.2
+      ],
+      "footprint_xz": [
+        [
+          326.2,
+          -677.2
+        ],
+        [
+          335.2,
+          -677.2
+        ],
+        [
+          335.2,
+          -685.8
+        ],
+        [
+          326.2,
+          -685.8
+        ]
+      ]
+    },
+    {
+      "id": "mz09_c1_maxriegel_haus",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 438.5,
+      "cz": -683.75,
+      "length": 10.5,
+      "width": 9.0,
+      "yawDeg": 90.0,
+      "baseY": 211.45,
+      "height": 12.6,
+      "aabb": [
+        434.0,
+        443.0,
+        -689.0,
+        -678.5
+      ],
+      "footprint_xz": [
+        [
+          434.0,
+          -678.5
+        ],
+        [
+          443.0,
+          -678.5
+        ],
+        [
+          443.0,
+          -689.0
+        ],
+        [
+          434.0,
+          -689.0
+        ]
+      ]
+    },
+    {
+      "id": "mz09_n4_kristallweg_haus",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 541.9,
+      "cz": -704.25,
+      "length": 8.7,
+      "width": 8.6,
+      "yawDeg": 90.0,
+      "baseY": 211.111,
+      "height": 9.63,
+      "aabb": [
+        537.6,
+        546.2,
+        -708.6,
+        -699.9
+      ],
+      "footprint_xz": [
+        [
+          537.6,
+          -699.9
+        ],
+        [
+          546.2,
+          -699.9
+        ],
+        [
+          546.2,
+          -708.6
+        ],
+        [
+          537.6,
+          -708.6
+        ]
+      ]
+    },
+    {
+      "id": "mz09_n5_mrh_wohnhaus",
+      "kind": "building",
+      "landmark_id": "bz_mz09_altenritter_nmid",
+      "cx": 551.8,
+      "cz": -703.4,
+      "length": 8.8,
+      "width": 7.2,
+      "yawDeg": 0.0,
+      "baseY": 210.93,
+      "height": 11.786,
+      "aabb": [
+        547.4,
+        556.2,
+        -707.0,
+        -699.8
+      ],
+      "footprint_xz": [
+        [
+          547.4,
+          -699.8
+        ],
+        [
+          556.2,
+          -699.8
+        ],
+        [
+          556.2,
+          -707.0
+        ],
+        [
+          547.4,
+          -707.0
+        ]
       ]
     }
   ],
@@ -534,6 +786,48 @@
           -739.98
         ],
         "max_above_fsb_m": 0.022
+      }
+    ],
+    "hedges": [
+      {
+        "seed": 901,
+        "n_stations": 25,
+        "length_m": 22.8
+      },
+      {
+        "seed": 902,
+        "n_stations": 10,
+        "length_m": 8.5
+      },
+      {
+        "seed": 908,
+        "n_stations": 11,
+        "length_m": 9.5
+      },
+      {
+        "seed": 903,
+        "n_stations": 10,
+        "length_m": 8.5
+      },
+      {
+        "seed": 904,
+        "n_stations": 9,
+        "length_m": 7.6
+      },
+      {
+        "seed": 905,
+        "n_stations": 9,
+        "length_m": 7.6
+      },
+      {
+        "seed": 907,
+        "n_stations": 7,
+        "length_m": 5.7
+      },
+      {
+        "seed": 909,
+        "n_stations": 3,
+        "length_m": 1.9
       }
     ]
   }

@@ -44,12 +44,13 @@ MICROZONES_DIR = os.path.dirname(BASE_DIR)
 REDZONE_DIR = os.path.dirname(MICROZONES_DIR)
 V300_DIR = "/home/user/Documents/driving-simulator.blend/models/baunatal_v300"
 CROSSWALK_DIR = os.path.join(MICROZONES_DIR, "mz_crosswalks")
-for _p in (CROSSWALK_DIR, REDZONE_DIR, V300_DIR):
+for _p in (BASE_DIR, CROSSWALK_DIR, REDZONE_DIR, V300_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
 import redzone_common as rc
 import fsb_exact as fx
+import plan_traffic_signals as pts_mod
 
 LID = "bz_redzone_traffic_signals_de"
 GLB_SRC = os.path.join(BASE_DIR, "exports", f"{LID}.glb")
@@ -220,7 +221,7 @@ def main():
             ys_all = [hy for _, hy, _ in hits]
             u_gmax[i] = max(ys_all)
             u_gmin[i] = min(ys_all)
-            rys = [hy for m, hy, _ in hits if m == 0]
+            rys = [hy for m, hy, _ in hits if m in (0, 1, 10, 13)]
             if rys:
                 u_asph[i] = True
                 u_has_road[i] = True
@@ -229,7 +230,9 @@ def main():
             gy = idx.hgt_at(qx, qz)
             u_gmax[i] = gy
             u_gmin[i] = gy
-        if idx.has_asphalt_pad(qx, qz, pad=0.50):
+        d = 0.50 * 0.70710678
+        if any(any(m in (0, 1, 10, 13) for m, _y, _ in idx.hits_at(qx + ox, qz + oz))
+               for ox, oz in ((0, 0), (0.50, 0), (-0.50, 0), (0, 0.50), (0, -0.50), (d, d), (-d, d), (d, -d), (-d, -d))):
             u_pad50[i] = True
     v_gmax = u_gmax[inv]
     v_gmin = u_gmin[inv]
@@ -336,8 +339,8 @@ def main():
         ov_sample = None
         for k in np.where(ov_mask)[0]:
             qx, qz, qy = float(all_wx[k]), float(all_wz[k]), float(all_wy[k])
-            ry = idx.max_y(qx, qz, allowed_mats={0})
-            if ry is None and idx.has_asphalt(qx, qz):
+            ry = idx.max_y(qx, qz, allowed_mats={0, 1, 10, 13})
+            if ry is None:
                 ry = idx.max_y(qx, qz)
             if ry is not None:
                 c = qy - ry

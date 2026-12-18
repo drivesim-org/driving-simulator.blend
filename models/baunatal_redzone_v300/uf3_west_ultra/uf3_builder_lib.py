@@ -124,6 +124,27 @@ class AsphaltGuard:
                 return True
         return False
 
+    def hits_fsb_kerb(self, wx, wz):
+        """True if (wx, wz) lies inside any live .fsb kerb/sidewalk/paving TIN (mats 2,3,7,8)."""
+        cx = int(math.floor(wx / self.cell_size))
+        cz = int(math.floor(wz / self.cell_size))
+        for tid in self.kerb_grid.get((cx, cz), ()):
+            if self._pt_in_tri_xz(self.kerb_tris[tid], wx, wz):
+                return True
+        return False
+
+    def hits_fsb_kerb_pad(self, wx, wz, pad_m=0.06):
+        if self.hits_fsb_kerb(wx, wz):
+            return True
+        if pad_m <= 1e-5:
+            return False
+        d = pad_m * 0.70710678
+        for ox, oz in ((pad_m, 0.0), (-pad_m, 0.0), (0.0, pad_m), (0.0, -pad_m),
+                       (d, d), (-d, d), (d, -d), (-d, -d)):
+            if self.hits_fsb_kerb(wx + ox, wz + oz):
+                return True
+        return False
+
     def hits(self, wx, wz, pad_m=0.0):
         if self.hits_live_asph(wx, wz):
             return True
@@ -563,10 +584,10 @@ class ArchBuilder:
 
         def _pick_stem_mat(cs):
             for nm, core in (
-                ("UF_HedgeFoliageMask", "UF_HedgeWoodyCore"), ("UF_IvyCurtainMask", "UF_HedgeWoodyCore"),
-                ("UF_HedgeWoodyCore", "UF_HedgeWoodyCore"), ("UF_MugoShrubMask", "UF_MugoShrubCore"),
-                ("UF_MugoShrubCore", "UF_MugoShrubCore"), ("UF_AutumnShrubMask", "UF_AutumnShrubCore"),
-                ("UF_AutumnShrubCore", "UF_AutumnShrubCore"),
+                ("UF_HedgeFoliageMask", "UF_HedgeFoliageMask"), ("UF_IvyCurtainMask", "UF_HedgeFoliageMask"),
+                ("UF_HedgeFoliageMask", "UF_HedgeFoliageMask"), ("UF_MugoShrubMask", "UF_MugoShrubMask"),
+                ("UF_MugoShrubMask", "UF_MugoShrubMask"), ("UF_AutumnShrubMask", "UF_AutumnShrubMask"),
+                ("UF_AutumnShrubMask", "UF_AutumnShrubMask"),
             ):
                 if nm in cs["mnames"] and core in name_to_idx:
                     return name_to_idx[core]
@@ -662,6 +683,187 @@ class ArchBuilder:
                     self.add_quad(q_bot0, q_bot1, q_top1, q_top0, [(0, 0), (0.1, 0), (0.1, 1.0), (0, 1.0)], mat_r, smooth=False)
             added += 1
         return added
+
+    def sanitize_ground_overlays(self, ts, materials, lift=0.014, max_over=0.020):
+        """
+        Final geometric guarantee pass over flat ground overlay materials:
+          - removes grass (UF_ParkGrassPBR) faces whose dense triangle samples touch live FSB
+            GM_ASPHALT (mat==0) -> 0 grass-on-asphalt;
+          - clamps any overlay face whose linear interpolation between its FSB-fitted vertices
+            would hover > max_over (2.0 cm) above FSB max_ground at vertices / edge midpoints /
+            triangle centroids -> flat-min over all samples + lift (0 raised overlays > 2.5 cm).
+        Faces are independent (no shared vertices between quads/tris) so per-face edits are safe.
+        Returns (removed_grass_faces, clamped_overlay_faces).
+        """
+        overlay_names = ("UF_ParkGrassPBR", "UF_Asphalt02PBR", "UF_CycleCrossingRed", "UF_CourtPavingStone")
+        mat_names = [getattr(m, "name", "") for m in materials]
+        overlay_idx = {i for i, nm in enumerate(mat_names) if nm in overlay_names}
+        if not overlay_idx:
+            return 0, 0
+        grass_idx = mat_names.index("UF_ParkGrassPBR") if "UF_ParkGrassPBR" in mat_names else -1
+
+        # exact 2D point check against live FSB triangle materials in ts.grid (mat 0 asphalt, 2/3/7/8 kerb)
+        cs = float(getattr(ts, "cell_size", 4.0))
+        def _hit_mats(wx_a, wz_a, mats_want):
+            cx_a = int(math.floor(wx_a / cs))
+            cz_a = int(math.floor(wz_a / cs))
+            for tid in ts.grid.get((cx_a, cz_a), ()):
+                if int(ts.tri_mats[tid]) not in mats_want:
+                    continue
+                tr = ts.tris[tid]
+                x0_, z0_ = float(tr[0, 0]), float(tr[0, 2])
+                x1_, z1_ = float(tr[1, 0]), float(tr[1, 2])
+                x2_, z2_ = float(tr[2, 0]), float(tr[2, 2])
+                den_ = (z1_ - z2_) * (x0_ - x2_) + (x2_ - x1_) * (z0_ - z2_)
+                if abs(den_) < 1e-8:
+                    continue
+                w0_ = ((z1_ - z2_) * (wx_a - x2_) + (x2_ - x1_) * (wz_a - z2_)) / den_
+                w1_ = ((z2_ - z0_) * (wx_a - x2_) + (x0_ - x2_) * (wz_a - z2_)) / den_
+                if w0_ >= -1e-4 and w1_ >= -1e-4 and (1.0 - w0_ - w1_) >= -1e-4:
+                    return True
+            return False
+
+        bm = self.bm
+        bm.faces.ensure_lookup_table()
+        bm.normal_update()
+        rm_faces = []
+        clamped = 0
+        for f in bm.faces:
+            mi = int(f.material_index)
+            if mi not in overlay_idx:
+                continue
+            if f.normal.z < 0.55:
+                continue
+            vs = list(f.verts)
+            if len(vs) < 3:
+                continue
+            wpts = [(ts.anc_wx + v.co.x, ts.anc_wz - v.co.y, ts.anc_y + v.co.z) for v in vs]
+            # 1) grass-on-asphalt removal with dense sampling (vertices, edge sub-samples, interior grid)
+            if mi == grass_idx:
+                hit = False
+                n_v = len(wpts)
+                # edges + diagonals
+                edges = [(i, (i + 1) % n_v) for i in range(n_v)]
+                if n_v == 4:
+                    edges += [(0, 2), (1, 3)]
+                for ia_, ib_ in edges:
+                    xa_, za_ = wpts[ia_][0], wpts[ia_][1]
+                    xb_, zb_ = wpts[ib_][0], wpts[ib_][1]
+                    for k_s in range(1, 10):
+                        t_s = k_s / 10.0
+                        if _hit_mats(xa_ + (xb_ - xa_) * t_s, za_ + (zb_ - za_) * t_s, (0,)):
+                            hit = True
+                            break
+                    if hit:
+                        break
+                if not hit:
+                    xs_ = [p[0] for p in wpts]
+                    zs_ = [p[1] for p in wpts]
+                    minx_, maxx_, minz_, maxz_ = min(xs_), max(xs_), min(zs_), max(zs_)
+                    # bilinear interior samples
+                    if n_v == 4:
+                        p0_, p1_, p2_, p3_ = wpts
+                        for fu in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
+                            for fv in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
+                                qx_ = (1 - fu) * ((1 - fv) * p0_[0] + fv * p3_[0]) + fu * ((1 - fv) * p1_[0] + fv * p2_[0])
+                                qz_ = (1 - fu) * ((1 - fv) * p0_[1] + fv * p3_[1]) + fu * ((1 - fv) * p1_[1] + fv * p2_[1])
+                                if _hit_mats(qx_, qz_, (0,)):
+                                    hit = True
+                                    break
+                            if hit:
+                                break
+                    elif n_v == 3:
+                        p0_, p1_, p2_ = wpts
+                        for ia_ in range(1, 10):
+                            for ib_ in range(1, 10 - ia_):
+                                wa_, wb_ = ia_ / 10.0, ib_ / 10.0
+                                wc_ = 1.0 - wa_ - wb_
+                                qx_ = wa_ * p0_[0] + wb_ * p1_[0] + wc_ * p2_[0]
+                                qz_ = wa_ * p0_[1] + wb_ * p1_[1] + wc_ * p2_[1]
+                                if _hit_mats(qx_, qz_, (0,)):
+                                    hit = True
+                                    break
+                            if hit:
+                                break
+                if hit:
+                    rm_faces.append(f)
+                    continue
+            # 2) flush hover clamp: compute mg at verts, edges, centroids, center
+            mgs_v = [ts.surface_y(p[0], p[1], mode="max_ground") for p in wpts]
+            samples = []
+            n_v = len(wpts)
+            for i in range(n_v):
+                a_ = wpts[i]
+                b_ = wpts[(i + 1) % n_v]
+                for t_s in (0.25, 0.5, 0.75):
+                    samples.append((a_[0] + (b_[0] - a_[0]) * t_s, a_[1] + (b_[1] - a_[1]) * t_s))
+            # triangle/fan centroids (both diagonals for quads)
+            if n_v == 3:
+                samples.append(((wpts[0][0] + wpts[1][0] + wpts[2][0]) / 3.0, (wpts[0][1] + wpts[1][1] + wpts[2][1]) / 3.0))
+                lin_list = [sum(mgs_v) / 3.0]
+                ceil_list = [ts.surface_y(samples[-1][0], samples[-1][1], mode="max_ground")]
+                edges_list = [((0, 1), 0.5), ((1, 2), 0.5), ((2, 0), 0.5)]
+            else:
+                p0_, p1_, p2_, p3_ = wpts
+                tri_defs = [((0, 1, 2),), ((0, 2, 3),)]
+                # both diagonals: (0,2) and (1,3)
+                samples += [
+                    ((p0_[0] + p1_[0] + p2_[0]) / 3.0, (p0_[1] + p1_[1] + p2_[1]) / 3.0),
+                    ((p0_[0] + p2_[0] + p3_[0]) / 3.0, (p0_[1] + p2_[1] + p3_[1]) / 3.0),
+                    ((p0_[0] + p1_[0] + p3_[0]) / 3.0, (p0_[1] + p1_[1] + p3_[1]) / 3.0),
+                    ((p1_[0] + p2_[0] + p3_[0]) / 3.0, (p1_[1] + p2_[1] + p3_[1]) / 3.0),
+                    (0.25 * (p0_[0] + p1_[0] + p2_[0] + p3_[0]), 0.25 * (p0_[1] + p1_[1] + p2_[1] + p3_[1])),
+                    (0.5 * (p0_[0] + p2_[0]), 0.5 * (p0_[1] + p2_[1])),
+                    (0.5 * (p1_[0] + p3_[0]), 0.5 * (p1_[1] + p3_[1])),
+                ]
+                over = max(0.0, max(wpts[k][2] - mgs_v[k] for k in range(4)) - lift)
+                over = max(over, (sum(mgs_v) / 4.0) - ts.surface_y(samples[-3][0], samples[-3][1], mode="max_ground"))
+                over = max(over, (mgs_v[0] + mgs_v[1] + mgs_v[2]) / 3.0 - ts.surface_y(samples[0][0], samples[0][1], mode="max_ground"))
+                over = max(over, (mgs_v[0] + mgs_v[2] + mgs_v[3]) / 3.0 - ts.surface_y(samples[1][0], samples[1][1], mode="max_ground"))
+                over = max(over, (mgs_v[0] + mgs_v[1] + mgs_v[3]) / 3.0 - ts.surface_y(samples[2][0], samples[2][1], mode="max_ground"))
+                over = max(over, (mgs_v[1] + mgs_v[2] + mgs_v[3]) / 3.0 - ts.surface_y(samples[3][0], samples[3][1], mode="max_ground"))
+                over = max(over, 0.5 * (mgs_v[0] + mgs_v[2]) - ts.surface_y(samples[5][0], samples[5][1], mode="max_ground"))
+                over = max(over, 0.5 * (mgs_v[1] + mgs_v[3]) - ts.surface_y(samples[6][0], samples[6][1], mode="max_ground"))
+                # edge midpoint over (included in samples 0..7: edge0 mid = samples[1], edge1=samples[3], edge2=samples[5]? careful recompute explicitly)
+                for (ia_, ib_), fr_ in (((0, 1), 0.5), ((1, 2), 0.5), ((2, 3), 0.5), ((3, 0), 0.5)):
+                    mx_ = 0.5 * (wpts[ia_][0] + wpts[ib_][0])
+                    mz_ = 0.5 * (wpts[ia_][1] + wpts[ib_][1])
+                    over = max(over, 0.5 * (mgs_v[ia_] + mgs_v[ib_]) - ts.surface_y(mx_, mz_, mode="max_ground"))
+                if over > max_over:
+                    all_mg = list(mgs_v) + [ts.surface_y(sx_, sz_, mode="max_ground") for sx_, sz_ in samples]
+                    y_flat = min(all_mg) + lift
+                    z_loc = (y_flat - ts.anc_y)
+                    # only lower (never raise) to guarantee no >+2.5cm overlay
+                    cur_maxz = max(v.co.z for v in vs)
+                    if z_loc < cur_maxz:
+                        for v in vs:
+                            v.co.z = z_loc
+                        clamped += 1
+                continue
+            # tri case
+            over = max(0.0, max(wpts[k][2] - mgs_v[k] for k in range(3)) - lift)
+            over = max(over, sum(mgs_v) / 3.0 - ts.surface_y(samples[-1][0], samples[-1][1], mode="max_ground"))
+            for (ia_, ib_), fr_ in edges_list:
+                mx_ = 0.5 * (wpts[ia_][0] + wpts[ib_][0])
+                mz_ = 0.5 * (wpts[ia_][1] + wpts[ib_][1])
+                over = max(over, 0.5 * (mgs_v[ia_] + mgs_v[ib_]) - ts.surface_y(mx_, mz_, mode="max_ground"))
+            if over > max_over:
+                all_mg = list(mgs_v) + [ts.surface_y(sx_, sz_, mode="max_ground") for sx_, sz_ in samples]
+                y_flat = min(all_mg) + lift
+                z_loc = (y_flat - ts.anc_y)
+                cur_maxz = max(v.co.z for v in vs)
+                if z_loc < cur_maxz:
+                    for v in vs:
+                        v.co.z = z_loc
+                    clamped += 1
+        for f in rm_faces:
+            bm.faces.remove(f)
+        try:
+            bm.normal_update()
+        except Exception:
+            pass
+        return len(rm_faces), clamped
+
 
     def to_object(self, name, materials):
         used = sorted({f.material_index for f in self.bm.faces})
@@ -909,11 +1111,9 @@ def create_uf3_materials():
     add("TURF_PITCH", _make_pbr_local("UF_StadiumTurfPitch", os.path.join(TEX_DIR, "uf3_turf_pitch.jpg"), roughness=0.90, spec=0.12))
     add("TARTAN_TRACK", _make_pbr_local("UF_TartanTrackRed", os.path.join(TEX_DIR, "uf3_tartan_track.jpg"), roughness=0.86, spec=0.16))
     add("CLAY_COURT", _make_pbr_local("UF_TennisClayCourt", os.path.join(TEX_DIR, "uf3_clay_court.jpg"), roughness=0.92, spec=0.12))
-    add("HEDGE_CORE", _make_solid("UF_HedgeWoodyCore", (0.028, 0.058, 0.022), roughness=0.94, spec=0.06))
+    # Pure alphaMode='MASK' foliage only (0 opaque core geometry/materials; compact <= 4 leaf layers)
     add("HEDGE_FOLIAGE_MASK", _make_alpha_mask_mat("UF_HedgeFoliageMask", hedge_clean_png, "uf3_hedge_foliage_512", tint=(0.72, 0.84, 0.70), roughness=0.78))
-    add("MUGO_CORE", _make_solid("UF_MugoShrubCore", (0.016, 0.038, 0.016), roughness=0.94, spec=0.05))
     add("MUGO_SHRUB_MASK", _make_alpha_mask_mat("UF_MugoShrubMask", os.path.join(TEX_DIR, "uf3_mugo_shrub_512.png"), "uf3_mugo_shrub_512", tint=(0.76, 0.88, 0.76), roughness=0.80))
-    add("AUTUMN_CORE", _make_solid("UF_AutumnShrubCore", (0.14, 0.06, 0.03), roughness=0.94, spec=0.06))
     add("AUTUMN_SHRUB_MASK", _make_alpha_mask_mat("UF_AutumnShrubMask", os.path.join(TEX_DIR, "uf3_autumn_shrub_512.png"), "uf3_autumn_shrub_512", tint=(1.0, 0.96, 0.92), roughness=0.78))
     add("IVY_CURTAIN_MASK", _make_alpha_mask_mat("UF_IvyCurtainMask", os.path.join(TEX_DIR, "uf3_ivy_curtain_512.png"), "uf3_ivy_curtain_512", tint=(0.88, 0.94, 0.86), roughness=0.76))
     add("CURTAIN_GLASS_GREEN", _make_pbr_local("UF_CurtainWallGlassDarkReflective", os.path.join(TEX_DIR, "uf3_curtain_glass_green.jpg"), os.path.join(TEX_DIR, "uf3_curtain_glass_nor.jpg"), roughness=0.11, metallic=0.24, spec=0.78, normal_strength=0.32, tint=(0.96, 0.98, 0.97)))
@@ -1011,11 +1211,10 @@ def record_collision(boxes, cid, kind, cx, cz, L, W, yaw_rad, base_y, height):
 
 def add_organic_hedge_world(ab, ts, asph, p0_xz, p1_xz, M, width=0.85, height=1.25, seed=101, leaf_card_size=0.52, boxes=None, cid=None):
     """
-    Build a lush, non-boxy German trimmed hedge (Formhecke) along p0_xz -> p1_xz using
-    ultra_pbr_kit.add_organic_trimmed_hedge() PLUS full Z5-style dense overlapping
-    alphaMode='MASK' botanical leaf-cluster cards across BOTH end caps (p0 and p1) and
-    upper shoulders so ZERO dark rectangular woody core faces ever show from any angle!
-    Splits around asphalt automatically so road_hits == 0!
+    Compact overdraw-optimized alphaMode='MASK' botanical Formhecke along p0_xz -> p1_xz
+    with ZERO opaque core geometry (<= 4 leaf layers per station: 2 side cards + 1 cross-blade +
+    1 tilted crown card, plus grounded end caps). Every bottom vertex is buried below local
+    terrain/FSB so zero floaters occur. Splits around live asphalt automatically (road_hits == 0).
     """
     x0, z0 = p0_xz
     x1, z1 = p1_xz
@@ -1040,11 +1239,18 @@ def add_organic_hedge_world(ab, ts, asph, p0_xz, p1_xz, M, width=0.85, height=1.
     if len(cur) >= 2:
         runs.append((cur[0], cur[-1]))
 
-    def z_fn(bx, by):
-        wx = ts.anc_wx + bx
-        wz = ts.anc_wz - by
+    def z_fn_world(wx, wz):
         return ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y
 
+    def _card_corners(pos_c, cu, cv, hu, hv):
+        return (
+            pos_c - cu * hu - cv * hv,
+            pos_c + cu * hu - cv * hv,
+            pos_c + cu * hu + cv * hv,
+            pos_c - cu * hu + cv * hv,
+        )
+
+    leaf_mat_idx = M["HEDGE_FOLIAGE_MASK"]
     for ri, (ra, rb) in enumerate(runs):
         bp0 = (ra[0] - ts.anc_wx, -(ra[1] - ts.anc_wz))
         bp1 = (rb[0] - ts.anc_wx, -(rb[1] - ts.anc_wz))
@@ -1052,116 +1258,295 @@ def add_organic_hedge_world(ab, ts, asph, p0_xz, p1_xz, M, width=0.85, height=1.
         if seg_b < 0.25:
             continue
         r_seed = seed + ri * 37
-        upk.add_organic_trimmed_hedge(
-            ab.bm, ab.uv, bp0, bp1, z_fn,
-            width=width, height=height,
-            core_mat_idx=M["HEDGE_CORE"],
-            leaf_mat_idx=M["HEDGE_FOLIAGE_MASK"],
-            seed=r_seed,
-            leaf_card_size=leaf_card_size,
-        )
-        # Full Z5-style overlapping leaf cards across BOTH end caps (bp0 & bp1)
-        ux, uy = (bp1[0] - bp0[0]) / seg_b, (bp1[1] - bp0[1]) / seg_b
-        U = Vector((ux, uy, 0.0))
-        N = Vector((-uy, ux, 0.0))
         rng = random.Random(r_seed + 9091)
-        n_w = max(2, int(math.ceil(width / (leaf_card_size * 0.52))))
-        n_h = max(2, int(math.ceil(height / (leaf_card_size * 0.52))))
+        ux, uy = (bp1[0] - bp0[0]) / seg_b, (bp1[1] - bp0[1]) / seg_b
+        nx, ny = -uy, ux
+        U = Vector((ux, uy, 0.0))
+        N = Vector((nx, ny, 0.0))
+        spacing = max(0.82, min(1.22, float(leaf_card_size) * 1.55))
+        n_st = max(2, int(math.ceil(seg_b / spacing)))
+        hl = max(0.46, spacing * 0.60)
+        w_half = 0.5 * float(width)
+
+        def _z_b(bx, by):
+            return z_fn_world(ts.anc_wx + bx, ts.anc_wz - by)
+
+        def _min_ground(cx_b, cy_b, du, dn):
+            pts = [
+                (cx_b, cy_b),
+                (cx_b + ux * du, cy_b + uy * du), (cx_b - ux * du, cy_b - uy * du),
+                (cx_b - uy * dn, cy_b + ux * dn), (cx_b + uy * dn, cy_b - ux * dn),
+            ]
+            for sx_u in (-1.0, 1.0):
+                for sx_n in (-1.0, 1.0):
+                    pts.append((cx_b + ux * du * sx_u - uy * dn * sx_n,
+                                cy_b + uy * du * sx_u + ux * dn * sx_n))
+            return min(_z_b(px, py) for (px, py) in pts)
+
+        def _card_world_clear(p_c, cu, cv, hu, hv):
+            for cc in _card_corners(p_c, cu, cv, hu, hv):
+                wx_c = ts.anc_wx + cc.x
+                wz_c = ts.anc_wz - cc.y
+                if asph.hits(wx_c, wz_c, pad_m=0.03):
+                    return False
+            return True
+
+        stations = []
+        inset = min(0.24 * seg_b, hl * 0.42)
+        for k in range(n_st + 1):
+            t = k / float(n_st)
+            stations.append(inset + (seg_b - 2.0 * inset) * t)
+
+        for s in stations:
+            cx_b = bp0[0] + ux * s
+            cy_b = bp0[1] + uy * s
+            gy = _z_b(cx_b, cy_b)
+            mg = _min_ground(cx_b, cy_b, hl + 0.30, w_half + 0.25)
+            z_bot = mg - 0.22
+
+            # 1-2) One vertical leaf card per side (2 layers)
+            for side in (-1.0, 1.0):
+                lat = side * (w_half * 0.78)
+                px = cx_b + nx * lat + ux * rng.uniform(-0.06, 0.06)
+                py = cy_b + ny * lat + uy * rng.uniform(-0.06, 0.06)
+                gy_c = _z_b(px, py)
+                top_z = gy_c + height * rng.uniform(0.92, 1.04)
+                bot_z = min(z_bot, _min_ground(px, py, hl + 0.30, w_half + 0.25) - 0.22)
+                hh = max(0.42, top_z - bot_z)
+                yaw_c = side * rng.uniform(0.10, 0.22)
+                cu = (U * math.cos(yaw_c) + N * math.sin(yaw_c)).normalized()
+                lean = side * rng.uniform(0.03, 0.10)
+                cv = (UP + N * lean).normalized()
+                pos_c = Vector((px, py, bot_z + 0.5 * hh)) + N * (lean * 0.5 * hh)
+                hu = max(0.50, spacing * 0.62)
+                hv = 0.5 * hh + 0.03
+                c0, c1, c2, c3 = _card_corners(pos_c, cu, cv, hu, hv)
+                if _card_world_clear(pos_c, cu, cv, hu, hv):
+                    ab.add_quad(c0, c1, c2, c3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
+            # 3) One perpendicular cross-blade (1 layer) for solid leafy volume
+            top_x = gy + height * rng.uniform(0.94, 1.06)
+            bot_x = min(z_bot, mg - 0.18)
+            hh_x = max(0.46, top_x - bot_x)
+            yaw_x = math.pi * 0.5 + rng.uniform(-0.14, 0.14)
+            cu_x = (U * math.cos(yaw_x) + N * math.sin(yaw_x)).normalized()
+            cv_x = (UP + U * rng.uniform(-0.04, 0.04)).normalized()
+            pos_x = Vector((cx_b, cy_b, bot_x + 0.5 * hh_x))
+            hu_x = max(0.34, w_half * 1.00)
+            hv_x = 0.5 * hh_x + 0.02
+            x0q, x1q, x2q, x3q = _card_corners(pos_x, cu_x, cv_x, hu_x, hv_x)
+            if _card_world_clear(pos_x, cu_x, cv_x, hu_x, hv_x):
+                ab.add_quad(x0q, x1q, x2q, x3q, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
+            # 4) One tilted crown card closing the top ridge (1 layer)
+            px_c = cx_b + nx * rng.uniform(-0.06, 0.06) + ux * rng.uniform(-0.06, 0.06)
+            py_c = cy_b + ny * rng.uniform(-0.06, 0.06) + uy * rng.uniform(-0.06, 0.06)
+            gy_cr = _z_b(px_c, py_c)
+            pos_cr = Vector((px_c, py_c, gy_cr + height * rng.uniform(0.92, 0.98)))
+            yaw_t = rng.uniform(0.0, math.tau)
+            tilt_t = rng.uniform(-0.16, 0.16)
+            cyw, syw = math.cos(yaw_t), math.sin(yaw_t)
+            ct, st_ = math.cos(tilt_t), math.sin(tilt_t)
+            cu_t = Vector((cyw * ct, syw * ct, st_)).normalized()
+            cv_t = Vector((-syw * 0.24, cyw * 0.24, 0.97)).normalized()
+            hu_t = max(0.50, spacing * 0.60)
+            hv_t = max(0.32, w_half * 0.98)
+            c0, c1, c2, c3 = _card_corners(pos_cr, cu_t, cv_t, hu_t, hv_t)
+            if _card_world_clear(pos_cr, cu_t, cv_t, hu_t, hv_t):
+                ab.add_quad(c0, c1, c2, c3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
+        # Grounded end caps: one vertical card per end (spanning full width)
         for end_pt, sgn in ((bp0, -1.0), (bp1, 1.0)):
-            ex, ey = end_pt[0], end_pt[1]
-            ez0 = z_fn(ex, ey)
-            for iw in range(n_w):
-                tw = ((iw + 0.5) / n_w - 0.5) * width * 0.84
-                for ih in range(n_h):
-                    zh = (ih + rng.uniform(0.24, 0.84)) * (height / n_h)
-                    pos = Vector((ex, ey, ez0 + zh)) + U * (sgn * rng.uniform(0.03, 0.16)) + N * (tw + rng.uniform(-0.08, 0.08))
-                    yaw = rng.uniform(-0.42, 0.42)
-                    tilt = rng.uniform(-0.38, 0.38)
-                    cu = (N * math.cos(yaw) + U * math.sin(yaw)).normalized()
-                    cv = (UP * math.cos(tilt) + U * (sgn * math.sin(tilt))).normalized()
-                    hs = leaf_card_size * rng.uniform(0.48, 0.65)
-                    ab.add_quad(
-                        pos - cu * hs - cv * hs, pos + cu * hs - cv * hs,
-                        pos + cu * hs + cv * hs, pos - cu * hs + cv * hs,
-                        [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-                        M["HEDGE_FOLIAGE_MASK"],
-                    )
+            ex_b, ey_b = end_pt[0], end_pt[1]
+            g_e = _z_b(ex_b, ey_b)
+            m_e = _min_ground(ex_b, ey_b, hl + 0.25, w_half + 0.25)
+            b_e = m_e - 0.22
+            t_e = g_e + height * rng.uniform(0.90, 1.02)
+            hh_e = max(0.42, t_e - b_e)
+            yaw_e = rng.uniform(-0.22, 0.22)
+            cu_e = (N * math.cos(yaw_e) + U * math.sin(yaw_e)).normalized()
+            cv_e = (UP + U * (sgn * rng.uniform(-0.05, 0.05))).normalized()
+            pos_e = Vector((ex_b, ey_b, b_e + 0.5 * hh_e)) + U * (sgn * 0.03)
+            hu_e = max(0.30, w_half * 0.86)
+            hv_e = 0.5 * hh_e + 0.02
+            if _card_world_clear(pos_e, cu_e, cv_e, hu_e, hv_e):
+                c0, c1, c2, c3 = _card_corners(pos_e, cu_e, cv_e, hu_e, hv_e)
+                ab.add_quad(c0, c1, c2, c3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
         if boxes is not None and cid:
             mx, mz = 0.5 * (ra[0] + rb[0]), 0.5 * (ra[1] + rb[1])
             seg_l = math.hypot(rb[0] - ra[0], rb[1] - ra[1])
             record_collision(boxes, f"{cid}_{ri}", "hedge", mx, mz, seg_l, width, math.atan2(rb[1] - ra[1], rb[0] - ra[0]), ts.hgt_at(mx, mz), height)
 
 
-def add_mugo_pine_cluster(ab, center_pos, radius, height, M, seed=1, n_cards=52):
+def _add_leaf_shrub_dome(ab, center_pos, radius, height, leaf_mat_idx, seed=1, natural_wild=False):
     """
-    Dense dark-green spreading mountain/mugo pine (Latschenkiefer) evergreen mound for
-    NE Altenritter Roundabout central island (1:1 step_28_shot_1 & step_33_shot_1!):
-    wide multi-lobe dark evergreen core + dense spreading pine-needle tuft cards!
+    Compact overdraw-optimized organic shrub mound: pure double-sided alphaMode='MASK' leaf cards,
+    ZERO opaque cores (<= 3-4 leaf layers): internal cross-plane cards + 2 grounded leaf-card rings
+    + 1 tilted crown card per lobe. Bottom ring cards & crosses are buried below local ground
+    (center_pos.z - 0.50) so every shrub sits firmly grounded (0 floaters) on lawns, planters,
+    mulch beds and berms (caller center anchors carry dz <= 0.45 above FSB).
     """
-    rng = random.Random(seed)
-    ab.add_cylinder(center_pos - UP * 0.06, radius * 0.68, radius * 0.40, height * 0.68, 9, M["MUGO_CORE"], cap_top=True, smooth=True)
-    for lobe_i in range(4):
-        la = lobe_i * (math.tau / 4.0) + rng.uniform(-0.32, 0.32)
-        lr = radius * 0.34
-        lc = center_pos + Vector((lr * math.cos(la), lr * math.sin(la), -0.05))
-        ab.add_cylinder(lc, radius * 0.48, radius * 0.26, height * 0.58, 8, M["MUGO_CORE"], cap_top=True, smooth=True)
-    for k in range(n_cards):
-        ang = rng.uniform(0.0, math.tau)
-        elev = rng.uniform(0.02, 0.98)
-        r_ring = radius * (1.08 - 0.54 * elev) * rng.uniform(0.68, 1.05)
-        cx = center_pos.x + r_ring * math.cos(ang)
-        cy = center_pos.y + r_ring * math.sin(ang)
-        cz = center_pos.z + height * elev * rng.uniform(0.82, 1.06)
-        c_p = Vector((cx, cy, cz))
-        rad_v = Vector((math.cos(ang), math.sin(ang), 0.0))
-        tan_v = Vector((-math.sin(ang), math.cos(ang), 0.0))
-        yaw_j = rng.uniform(-0.55, 0.55)
-        tilt_j = rng.uniform(-0.55, 0.55)
-        cu = (tan_v * math.cos(yaw_j) + rad_v * math.sin(yaw_j)).normalized()
-        cv = (UP * math.cos(tilt_j) + rad_v * math.sin(tilt_j)).normalized()
-        hs = min(0.80, max(0.36, radius * rng.uniform(0.38, 0.54)))
+    rng = random.Random(seed + 4177)
+    u = Vector((1.0, 0.0, 0.0))
+    n = Vector((0.0, 1.0, 0.0))
+    c_base = Vector((center_pos.x, center_pos.y, center_pos.z))
+    z_floor = c_base.z - 0.50
+    card_size = max(0.34, min(0.85, float(radius) * 0.40))
+
+    # Internal cross-plane cards from buried floor to near crown
+    n_int = 3 if natural_wild else 2
+    int_top = c_base.z + height * 0.92
+    int_hh = max(0.35, int_top - z_floor)
+    for ci in range(n_int):
+        ang_c = (ci * math.pi / float(n_int)) + rng.uniform(-0.22, 0.22)
+        cu_c = (u * math.cos(ang_c) + n * math.sin(ang_c)).normalized()
+        cv_c = (UP + (u * rng.uniform(-0.10, 0.10) + n * rng.uniform(-0.10, 0.10))).normalized()
+        off_u = rng.uniform(-0.14, 0.14) * radius
+        off_v = rng.uniform(-0.14, 0.14) * radius
+        pos_c = c_base + u * off_u + n * off_v + UP * (z_floor + 0.5 * int_hh - c_base.z)
+        hu_c = max(0.28, radius * rng.uniform(0.56, 0.72))
+        hv_c = 0.5 * int_hh * rng.uniform(0.92, 1.0)
         ab.add_quad(
-            c_p - cu * hs - cv * hs, c_p + cu * hs - cv * hs,
-            c_p + cu * hs + cv * hs, c_p - cu * hs + cv * hs,
-            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-            M["MUGO_SHRUB_MASK"],
+            pos_c - cu_c * hu_c - cv_c * hv_c, pos_c + cu_c * hu_c - cv_c * hv_c,
+            pos_c + cu_c * hu_c + cv_c * hv_c, pos_c - cu_c * hu_c + cv_c * hv_c,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
         )
+
+    # 1-3 organic lobes
+    lobes = [(0.0, 0.0, 1.0, 1.0)]
+    if natural_wild and radius >= 2.3:
+        for li in range(2):
+            az_l = 2.0 * math.pi * (li + rng.uniform(-0.22, 0.22)) / 2.0 + rng.uniform(0.0, 0.8)
+            dist_l = rng.uniform(0.26, 0.38)
+            lobes.append((math.cos(az_l) * dist_l * radius, math.sin(az_l) * dist_l * radius,
+                          rng.uniform(0.62, 0.76), rng.uniform(0.74, 0.98)))
+    elif radius >= 1.8:
+        az_l = rng.uniform(0.0, math.tau)
+        dist_l = rng.uniform(0.22, 0.32)
+        lobes.append((math.cos(az_l) * dist_l * radius, math.sin(az_l) * dist_l * radius, 0.68, 0.88))
+
+    for (l_ox, l_oy, l_rs, l_hs) in lobes:
+        l_r = radius * l_rs
+        l_h = height * l_hs
+        lc = c_base + u * l_ox + n * l_oy
+        rings = [
+            (0.20, 0.94, max(4, int(round(1.05 * math.pi * l_r / (card_size * 1.45))))),
+            (0.62, 0.76, max(3, int(round(0.85 * math.pi * l_r / (card_size * 1.50))))),
+        ]
+        for ir, (z_fac, r_fac, n_cards) in enumerate(rings):
+            a0 = rng.uniform(0.0, math.tau)
+            for k in range(n_cards):
+                ang = a0 + math.tau * k / n_cards + rng.uniform(-0.24, 0.24)
+                jr = rng.uniform(0.78, 1.04)
+                dx = l_r * r_fac * jr * math.cos(ang)
+                dy = l_r * r_fac * jr * math.sin(ang)
+                dz = l_h * (z_fac + rng.uniform(-0.07, 0.08))
+                pos = lc + u * dx + n * dy + UP * max(0.08, dz)
+                out_n = (u * math.cos(ang) + n * math.sin(ang) + UP * (z_fac * 0.70 + 0.12)).normalized()
+                ref = UP if abs(out_n.z) < 0.90 else u
+                cu = ref.cross(out_n).normalized()
+                cv = out_n.cross(cu).normalized()
+                roll = rng.uniform(-0.55, 0.55)
+                cu2 = (cu * math.cos(roll) + cv * math.sin(roll)).normalized()
+                cv2 = (cv * math.cos(roll) - cu * math.sin(roll)).normalized()
+                hs = card_size * rng.uniform(0.80, 1.00)
+                corners = (
+                    pos - cu2 * hs - cv2 * hs,
+                    pos + cu2 * hs - cv2 * hs,
+                    pos + cu2 * hs + cv2 * hs,
+                    pos - cu2 * hs + cv2 * hs,
+                )
+                # Ground bottom ring cards so their lowest vertex sits at/below buried floor (zero floaters)
+                if ir == 0:
+                    z_min_card = min(p.z for p in corners)
+                    if z_min_card > z_floor:
+                        shift = UP * (z_floor - z_min_card)
+                        corners = tuple(p + shift for p in corners)
+                ab.add_quad(
+                    corners[0], corners[1], corners[2], corners[3],
+                    [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
+                )
+        # 1 tilted crown card per lobe
+        ang_cr = rng.uniform(0.0, math.tau)
+        pos_cr = lc + u * (rng.uniform(-0.16, 0.16) * l_r) + n * (rng.uniform(-0.16, 0.16) * l_r) + UP * (l_h * rng.uniform(0.84, 0.95))
+        cu_cr = Vector((math.cos(ang_cr), math.sin(ang_cr), rng.uniform(-0.28, 0.28))).normalized()
+        cv_cr = Vector((-math.sin(ang_cr), math.cos(ang_cr), rng.uniform(-0.28, 0.28))).normalized()
+        hs_cr = card_size * rng.uniform(0.85, 1.02)
+        ab.add_quad(
+            pos_cr - cu_cr * hs_cr - cv_cr * hs_cr, pos_cr + cu_cr * hs_cr - cv_cr * hs_cr,
+            pos_cr + cu_cr * hs_cr + cv_cr * hs_cr, pos_cr - cu_cr * hs_cr + cv_cr * hs_cr,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
+        )
+
+
+def add_mugo_pine_cluster(ab, center_pos, radius, height, M, seed=1, n_cards=28):
+    """
+    Dark-green spreading mountain/mugo pine (Latschenkiefer) evergreen mound for NE Altenritter
+    Roundabout central island: pure alphaMode='MASK' needle-tuft leaf cards, ZERO opaque cores.
+    """
+    _add_leaf_shrub_dome(ab, center_pos, radius, height, M["MUGO_SHRUB_MASK"], seed=seed, natural_wild=True)
 
 
 def add_autumn_shrub_cluster(ab, center_pos, radius, height, M, seed=1, n_cards=40):
-    """Warm bronze-red autumn deciduous shrub mound (NE Altenritter Roundabout center, step_28_shot_1.png)."""
-    rng = random.Random(seed)
-    ab.add_cylinder(center_pos - UP * 0.05, radius * 0.62, radius * 0.36, height * 0.64, 8, M["AUTUMN_CORE"], cap_top=True, smooth=True)
-    for k in range(n_cards):
-        ang = rng.uniform(0.0, math.tau)
-        elev = rng.uniform(0.05, 0.98)
-        r_ring = radius * (1.05 - 0.56 * elev) * rng.uniform(0.68, 1.04)
-        c_p = Vector((
-            center_pos.x + r_ring * math.cos(ang),
-            center_pos.y + r_ring * math.sin(ang),
-            center_pos.z + height * elev * rng.uniform(0.84, 1.06),
-        ))
-        rad_v = Vector((math.cos(ang), math.sin(ang), 0.0))
-        tan_v = Vector((-math.sin(ang), math.cos(ang), 0.0))
-        yaw_j = rng.uniform(-0.55, 0.55)
-        tilt_j = rng.uniform(-0.55, 0.55)
-        cu = (tan_v * math.cos(yaw_j) + rad_v * math.sin(yaw_j)).normalized()
-        cv = (UP * math.cos(tilt_j) + rad_v * math.sin(tilt_j)).normalized()
-        hs = min(0.76, max(0.32, radius * rng.uniform(0.36, 0.52)))
-        ab.add_quad(
-            c_p - cu * hs - cv * hs, c_p + cu * hs - cv * hs,
-            c_p + cu * hs + cv * hs, c_p - cu * hs + cv * hs,
-            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-            M["AUTUMN_SHRUB_MASK"],
-        )
+    """Warm bronze-red autumn deciduous shrub mound: pure alphaMode='MASK' leaf cards, ZERO opaque cores."""
+    _add_leaf_shrub_dome(ab, center_pos, radius, height, M["AUTUMN_SHRUB_MASK"], seed=seed, natural_wild=(radius >= 1.8))
+
+
+def _fit_base_plane(samples_xz_y):
+    """Least-squares plane y = a*x + b*z + c over (wx, wz, wy) samples (3x3 normal equations, pure Python)."""
+    n = float(len(samples_xz_y))
+    sx = sy = sz = 0.0
+    sxx = sxy = sxz = syy = syz = szz = 0.0
+    for x, z, y in samples_xz_y:
+        sx += x; sy += y; sz += z
+        sxx += x * x; sxy += x * y; sxz += x * z
+        syy += y * y; syz += y * z; szz += z * z
+    # Solve [Sxx Sxy Sxz; Sxy Syy Syz; Sxz Syz Szz] * [a,b,c]^T = [Sx, Sy, Sz]^T via Cramer (np on centered coords for stability)
+    mx, my, mz = sx / n, sy / n, sz / n
+    cxx = cxy = cxz = cyy = cyz = czz = 0.0
+    b0 = b1 = b2 = 0.0
+    for x, z, y in samples_xz_y:
+        dx, dz, dy = x - mx, z - mz, y - my
+        cxx += dx * dx; cxy += dx * dz; cxz += dx * dy
+        czz += dz * dz; cyz += dz * dy; cyy += dy * dy
+        b0 += dx * dy; b1 += dz * dy; b2 += dy
+    # solve [cxx cxy; cxy czz] * [a,b] = [cxz, cyz]
+    det = cxx * czz - cxy * cxy
+    if abs(det) < 1e-9:
+        a = b = 0.0
+    else:
+        a = (cxz * czz - cyz * cxy) / det
+        b = (cyz * cxx - cxz * cxy) / det
+    c = my - a * mx - b * mz
+    return float(a), float(b), float(c)
+
+
+def _local_road_offset(ts, asph, wx, wz, search_r=2.2):
+    """Median elevation of live mat0 road surface above raw terrain hgt near (wx, wz), or 0 if no road."""
+    import numpy as _np
+    diffs = []
+    st = 0.35
+    nr = int(math.ceil(search_r / st))
+    for ix in range(-nr, nr + 1):
+        for iz in range(-nr, nr + 1):
+            px, pz = wx + ix * st, wz + iz * st
+            if (px - wx) ** 2 + (pz - wz) ** 2 > search_r * search_r:
+                continue
+            if asph.hits_live_asph(px, pz):
+                diffs.append(ts.surface_y(px, pz, mode="road") - ts.hgt_at(px, pz))
+    if len(diffs) < 3:
+        return 0.0, len(diffs)
+    return float(_np.median(diffs)), len(diffs)
 
 
 def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18, curb_h=0.145, pad_m=0.0, fill_mat=None, curb_mat=None, allow_on_asphalt=False, base_dz=None):
     """
     Build a raised granite-sett traffic splitter island.
-    allow_on_asphalt=True intentionally places a physically raised median island centered inside a
-    live-FSB carriageway that lacks median TIN data (centered 0.9m basalt splitter between lanes);
-    its faces sit >= 6 cm above road level and are audited as legitimate raised islands.
+    allow_on_asphalt=True places a physically raised median island centered inside a live carriageway:
+    its top/bottom follow an exact linear least-squares plane fitted to live mat0 asphalt (smooth,
+    zero waves) at constant curb_h. Non-asphalt islands fit a smooth least-squares plane to local
+    terrain + median live-road crown offset, so curbs never inherit max_ground TIN steps.
     """
     n_p = len(poly_pts_xz)
     if n_p < 4:
@@ -1218,11 +1603,47 @@ def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18,
         off_xy = nb * (curb_w * scale_m)
         in_pts.append((pc[0] + off_xy.x, pc[1] - off_xy.y))
 
-    # Ensure curb_h clears all local .fsb GM_KERB (8) + 3.2 cm (raised on-asphalt median uses flat design height)
+    # 1) Fit a smooth linear baseline plane for the island top/bottom (zero steps/waves)
+    icx = sum(p[0] for p in in_pts) / n_p
+    icz = sum(p[1] for p in in_pts) / n_p
     if allow_on_asphalt:
-        dz_pts = [curb_h] * n_p
+        # Exact live mat0 asphalt samples around perimeter + center -> smooth plane
+        samples = []
+        for wx, wz in pts[::max(1, n_p // 18)] + [(icx, icz)]:
+            if asph.hits_live_asph(wx, wz):
+                samples.append((wx, wz, ts.surface_y(wx, wz, mode="road")))
+            else:
+                samples.append((wx, wz, ts.surface_y(wx, wz, mode="max_ground")))
+        # guarantee >= 3 non-collinear samples
+        for wx, wz in ((cx + 0.25, cz), (cx - 0.25, cz), (cx, cz + 0.25)):
+            samples.append((wx, wz, ts.surface_y(wx, wz, mode="road")))
+        pa, pb, pc_ = _fit_base_plane(samples)
+        plane_fn = lambda wx, wz: pa * wx + pb * wz + pc_
+        bdz = float(base_dz) if base_dz is not None else 0.014
     else:
-        dz_pts = [asph.kerb_clear_dz(ts, wx, wz, min_dz=curb_h) for wx, wz in pts]
+        # Local terrain + median live-road crown elevation offset (0 if no mat0 road nearby)
+        off_med, n_road = _local_road_offset(ts, asph, cx, cz, search_r=2.6)
+        if n_road < 3:
+            off_med = 0.0
+        # Sample local hgt across perimeter + interior for a smooth plane
+        samples = []
+        for wx, wz in pts[::max(1, n_p // 14)] + in_pts[::max(1, n_p // 10)] + [(icx, icz)]:
+            samples.append((wx, wz, ts.hgt_at(wx, wz) + off_med))
+        # If any FSB non-asphalt TIN already sits higher locally (verge/kerb), ensure plane clears it
+        pa, pb, pc_ = _fit_base_plane(samples)
+        plane_fn = lambda wx, wz: pa * wx + pb * wz + pc_
+        # Raise whole plane uniformly if local max_ground exceeds plane + 0.045 at perimeter
+        deficit = 0.0
+        for wx, wz in pts:
+            mg = ts.surface_y(wx, wz, mode="max_ground")
+            deficit = max(deficit, (mg + 0.045) - (plane_fn(wx, wz) + curb_h))
+        if deficit > 0.0:
+            pc_ += min(deficit, 0.12)
+            plane_fn = lambda wx, wz: pa * wx + pb * wz + pc_
+        bdz = float(base_dz) if base_dz is not None else -0.65
+
+    def loc_y(wx, wz, dz):
+        return Vector((wx - ts.anc_wx, -(wz - ts.anc_wz), (plane_fn(wx, wz) - ts.anc_y) + dz))
 
     acc = 0.0
     for i in range(n_p):
@@ -1239,17 +1660,15 @@ def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18,
         ):
             continue
         seg = math.hypot(ox1 - ox0, oz1 - oz0)
-        h0, h1 = dz_pts[i], dz_pts[j]
-        bdz = float(base_dz) if base_dz is not None else (0.014 if allow_on_asphalt else -0.65)
-        b_o0 = world_to_local(ts, ox0, oz0, dz=bdz, mode="max_ground")
-        b_o1 = world_to_local(ts, ox1, oz1, dz=bdz, mode="max_ground")
-        t_o0 = world_to_local(ts, ox0, oz0, dz=h0, mode="max_ground")
-        t_o1 = world_to_local(ts, ox1, oz1, dz=h1, mode="max_ground")
-        t_i0 = world_to_local(ts, ix0, iz0, dz=h0 + 0.008, mode="max_ground")
-        t_i1 = world_to_local(ts, ix1, iz1, dz=h1 + 0.008, mode="max_ground")
+        b_o0 = loc_y(ox0, oz0, bdz)
+        b_o1 = loc_y(ox1, oz1, bdz)
+        t_o0 = loc_y(ox0, oz0, curb_h)
+        t_o1 = loc_y(ox1, oz1, curb_h)
+        t_i0 = loc_y(ix0, iz0, curb_h + 0.008)
+        t_i1 = loc_y(ix1, iz1, curb_h + 0.008)
         ab.add_quad(
             b_o0, b_o1, t_o1, t_o0,
-            [(acc / 1.0, 0.0), ((acc + seg) / 1.0, 0.0), ((acc + seg) / 1.0, h1 / 0.5), (acc / 1.0, h0 / 0.5)],
+            [(acc / 1.0, 0.0), ((acc + seg) / 1.0, 0.0), ((acc + seg) / 1.0, curb_h / 0.5), (acc / 1.0, curb_h / 0.5)],
             mat_curb, smooth=False,
         )
         ab.add_quad(
@@ -1259,21 +1678,9 @@ def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18,
         )
         acc += seg
 
-    icx = sum(p[0] for p in in_pts) / n_p
-    icz = sum(p[1] for p in in_pts) / n_p
-    # Sample kerb_clear_dz across interior & midpoints so long curved islands (e.g. Bahnhofstr median) never sag below crowned .fsb m==1 TIN!
-    if allow_on_asphalt:
-        h_ctr = curb_h - 0.014
-        c_loc = world_to_local(ts, icx, icz, dz=h_ctr, mode="max_ground")
-        ring_in = [world_to_local(ts, in_pts[i][0], in_pts[i][1], dz=curb_h - 0.006, mode="max_ground") for i in range(n_p)]
-    else:
-        h_samples = [asph.kerb_clear_dz(ts, icx, icz, min_dz=curb_h + 0.045)]
-        for ipx, ipz in in_pts[::2]:
-            mx_s, mz_s = 0.5 * (icx + ipx), 0.5 * (icz + ipz)
-            h_samples.append(asph.kerb_clear_dz(ts, mx_s, mz_s, min_dz=curb_h + 0.045))
-        h_ctr = max(h_samples) + 0.025
-        c_loc = world_to_local(ts, icx, icz, dz=h_ctr, mode="max_ground")
-        ring_in = [world_to_local(ts, in_pts[i][0], in_pts[i][1], dz=max(dz_pts[i] + 0.022, h_ctr - 0.015), mode="max_ground") for i in range(n_p)]
+    h_ctr = curb_h - (0.014 if allow_on_asphalt else 0.0) + (0.0 if allow_on_asphalt else 0.012)
+    c_loc = loc_y(icx, icz, h_ctr)
+    ring_in = [loc_y(in_pts[i][0], in_pts[i][1], curb_h - 0.006 if allow_on_asphalt else curb_h + 0.016) for i in range(n_p)]
     for i in range(n_p):
         j = (i + 1) % n_p
         if not allow_on_asphalt and asph.quad_centroids_hit([(icx, icz), in_pts[i], in_pts[j]]):
@@ -1324,8 +1731,18 @@ def add_smooth_precast_curb_island(ab, ts, asph, arc_pts_xz, inner_anchor_xz, M,
         in_arc.append((wx + nx_w * curb_w, wz + nz_w * curb_w))
 
     acc = 0.0
-    h_anc = asph.kerb_clear_dz(ts, ax, az, min_dz=curb_h - 0.01)
-    c_anchor = world_to_local(ts, ax, az, dz=h_anc, mode="max_ground")
+    # Fit smooth linear plane to raw terrain hgt -> constant curb_h above the flush pavement overlay, zero waves
+    samples = [(wx, wz, ts.hgt_at(wx, wz)) for wx, wz in out_arc[::max(1, len(out_arc) // 18)]]
+    samples += [(wx, wz, ts.hgt_at(wx, wz)) for wx, wz in in_arc[::max(1, len(in_arc) // 12)]]
+    samples.append((ax, az, ts.hgt_at(ax, az)))
+    pa, pb, pc_ = _fit_base_plane(samples)
+    plane_fn = lambda wx, wz: pa * wx + pb * wz + pc_
+
+    def loc_y(wx, wz, dz):
+        return Vector((wx - ts.anc_wx, -(wz - ts.anc_wz), (plane_fn(wx, wz) - ts.anc_y) + dz))
+
+    h_anc = 0.016
+    c_anchor = loc_y(ax, az, h_anc)
     for i in range(len(out_arc) - 1):
         ox0, oz0 = out_arc[i]
         ox1, oz1 = out_arc[i + 1]
@@ -1339,14 +1756,12 @@ def add_smooth_precast_curb_island(ab, ts, asph, arc_pts_xz, inner_anchor_xz, M,
         ):
             continue
         seg = math.hypot(ox1 - ox0, oz1 - oz0)
-        ch0 = asph.kerb_clear_dz(ts, ox0, oz0, min_dz=curb_h)
-        ch1 = asph.kerb_clear_dz(ts, ox1, oz1, min_dz=curb_h)
-        bo0 = world_to_local(ts, ox0, oz0, dz=-0.65, mode="max_ground")
-        bo1 = world_to_local(ts, ox1, oz1, dz=-0.65, mode="max_ground")
-        mo0 = world_to_local(ts, ox0 + (ix0 - ox0) * 0.14, oz0 + (iz0 - oz0) * 0.14, dz=ch0, mode="max_ground")
-        mo1 = world_to_local(ts, ox1 + (ix1 - ox1) * 0.14, oz1 + (iz1 - oz1) * 0.14, dz=ch1, mode="max_ground")
-        ti0 = world_to_local(ts, ix0, iz0, dz=ch0, mode="max_ground")
-        ti1 = world_to_local(ts, ix1, iz1, dz=ch1, mode="max_ground")
+        bo0 = loc_y(ox0, oz0, -0.65)
+        bo1 = loc_y(ox1, oz1, -0.65)
+        mo0 = loc_y(ox0 + (ix0 - ox0) * 0.14, oz0 + (iz0 - oz0) * 0.14, curb_h)
+        mo1 = loc_y(ox1 + (ix1 - ox1) * 0.14, oz1 + (iz1 - oz1) * 0.14, curb_h)
+        ti0 = loc_y(ix0, iz0, curb_h)
+        ti1 = loc_y(ix1, iz1, curb_h)
 
         # Determine outward road-facing winding
         e_vec = bo1 - bo0
@@ -1365,40 +1780,53 @@ def add_smooth_precast_curb_island(ab, ts, asph, arc_pts_xz, inner_anchor_xz, M,
             [(acc / 1.2, 0.0), ((acc + seg) / 1.2, 0.0), ((acc + seg) / 1.2, 0.22), (acc / 1.2, 0.22)],
             M["CURB_GRANITE"], smooth=True,
         )
-        # Terrain-following concentric grass fill rings from inner curb edge to island anchor (0 float/leak!)
+        # Terrain-following flush grass fill from inner curb edge to island anchor (0 float/leak, 0 hover)
         if not asph.quad_hits([(ix0, iz0), (ix1, iz1), (ax, az), (ix0, iz0)], pad_m=0.0):
-            g0 = world_to_local(ts, ix0, iz0, dz=ch0 - 0.018, mode="max_ground")
-            g1 = world_to_local(ts, ix1, iz1, dz=ch1 - 0.018, mode="max_ground")
             mx0, mz0 = 0.55 * ix0 + 0.45 * ax, 0.55 * iz0 + 0.45 * az
             mx1, mz1 = 0.55 * ix1 + 0.45 * ax, 0.55 * iz1 + 0.45 * az
+            hx0, hz0 = 0.5 * (mx0 + ax), 0.5 * (mz0 + az)
+            hx1, hz1 = 0.5 * (mx1 + ax), 0.5 * (mz1 + az)
+
+            def _safe_y4(qxz):
+                ms = [ts.surface_y(qx, qz, mode="max_ground") for qx, qz in qxz]
+                cxm = 0.25 * sum(q[0] for q in qxz)
+                czm = 0.25 * sum(q[1] for q in qxz)
+                cm = ts.surface_y(cxm, czm, mode="max_ground")
+                if (max(ms) - min(ms)) > 0.045 or (sum(ms) / 4.0 - cm) > 0.008:
+                    yf = min(min(ms), cm) + 0.014
+                    return [yf, yf, yf, yf]
+                return [v + 0.014 for v in ms]
+
+            def _safe_y3(pxz):
+                ms = [ts.surface_y(qx, qz, mode="max_ground") for qx, qz in pxz]
+                cx3 = sum(q[0] for q in pxz) / 3.0
+                cz3 = sum(q[1] for q in pxz) / 3.0
+                cm = ts.surface_y(cx3, cz3, mode="max_ground")
+                if (max(ms) - min(ms)) > 0.045 or (sum(ms) / 3.0 - cm) > 0.008:
+                    yf = min(min(ms), cm) + 0.014
+                    return [yf, yf, yf]
+                return [v + 0.014 for v in ms]
+
+            def _emit_q(qxz):
+                ys = _safe_y4(qxz)
+                ps4 = [Vector((qx - ts.anc_wx, -(qz - ts.anc_wz), yy - ts.anc_y)) for (qx, qz), yy in zip(qxz, ys)]
+                if (ps4[1] - ps4[0]).cross(ps4[3] - ps4[0]).z < 0:
+                    ps4 = [ps4[3], ps4[2], ps4[1], ps4[0]]
+                ab.add_quad(ps4[0], ps4[1], ps4[2], ps4[3], [(p.x / 4.2, p.y / 4.2) for p in ps4], M["LAWN_GRASS"], smooth=True)
+
+            def _emit_t3(pxz):
+                ys = _safe_y3(pxz)
+                ps3 = [Vector((qx - ts.anc_wx, -(qz - ts.anc_wz), yy - ts.anc_y)) for (qx, qz), yy in zip(pxz, ys)]
+                if (ps3[1] - ps3[0]).cross(ps3[2] - ps3[0]).z < 0:
+                    ps3 = [ps3[0], ps3[2], ps3[1]]
+                ab.add_tri(ps3[0], ps3[1], ps3[2], [(p.x / 4.2, p.y / 4.2) for p in ps3], M["LAWN_GRASS"], smooth=True)
+
             if not asph.quad_hits([(ix0, iz0), (ix1, iz1), (mx1, mz1), (mx0, mz0)], pad_m=0.0):
-                gm0 = world_to_local(ts, mx0, mz0, dz=0.5 * (ch0 + h_anc) - 0.01, mode="max_ground")
-                gm1 = world_to_local(ts, mx1, mz1, dz=0.5 * (ch1 + h_anc) - 0.01, mode="max_ground")
-                q_in = [g0, g1, gm1, gm0]
-                if (q_in[1] - q_in[0]).cross(q_in[3] - q_in[0]).z < 0:
-                    q_in = [q_in[3], q_in[2], q_in[1], q_in[0]]
-                ab.add_quad(
-                    q_in[0], q_in[1], q_in[2], q_in[3],
-                    [(p.x / 4.2, p.y / 4.2) for p in q_in],
-                    M["LAWN_GRASS"], smooth=True,
-                )
-                if (gm1 - c_anchor).cross(gm0 - c_anchor).z > 0:
-                    a0_q, a1_q = gm1, gm0
-                else:
-                    a0_q, a1_q = gm0, gm1
-                ab.add_tri(
-                    c_anchor, a0_q, a1_q,
-                    [(p.x / 4.2, p.y / 4.2) for p in (c_anchor, a0_q, a1_q)],
-                    M["LAWN_GRASS"], smooth=True,
-                )
+                _emit_q([(ix0, iz0), (ix1, iz1), (mx1, mz1), (mx0, mz0)])
+                _emit_q([(mx0, mz0), (mx1, mz1), (hx1, hz1), (hx0, hz0)])
+                _emit_t3([(hx0, hz0), (hx1, hz1), (ax, az)])
             else:
-                if (g1 - c_anchor).cross(g0 - c_anchor).z > 0:
-                    g0, g1 = g1, g0
-                ab.add_tri(
-                    c_anchor, g0, g1,
-                    [(p.x / 4.2, p.y / 4.2) for p in (c_anchor, g0, g1)],
-                    M["LAWN_GRASS"], smooth=True,
-                )
+                _emit_t3([(ix0, iz0), (ix1, iz1), (ax, az)])
         acc += seg
 
 
@@ -1457,8 +1885,15 @@ def add_cobble_splitter_island(ab, ts, asph, cx, cz, yaw_rad, length, width, M, 
     if asph.hits(cx, cz, pad_m=pad_m):
         return False
 
-    c_loc = world_to_local(ts, cx, cz, dz=0.145, mode="max_ground")
-    ring_top = [world_to_local(ts, wx, wz, dz=0.135, mode="max_ground") for wx, wz in pts_w]
+    # Smooth linear baseline plane over raw terrain hgt -> flat sloped island top (zero waves)
+    pa_i, pb_i, pc_i = _fit_base_plane([(wx, wz, ts.hgt_at(wx, wz)) for wx, wz in pts_w] + [(cx, cz, ts.hgt_at(cx, cz))])
+    plane_i = lambda wx, wz: pa_i * wx + pb_i * wz + pc_i
+
+    def loc_i(wx, wz, dz):
+        return Vector((wx - ts.anc_wx, -(wz - ts.anc_wz), (plane_i(wx, wz) - ts.anc_y) + dz))
+
+    c_loc = loc_i(cx, cz, 0.132)
+    ring_top = [loc_i(wx, wz, 0.122) for wx, wz in pts_w]
     for i in range(len(pts_w)):
         j = (i + 1) % len(pts_w)
         v1, v2 = ring_top[i], ring_top[j]
@@ -1474,27 +1909,25 @@ def add_cobble_splitter_island(ab, ts, asph, cx, cz, yaw_rad, length, width, M, 
 
 def add_ivy_curtain_panel(ab, b0, b1, uw, nw, h_wall, M, seed=1):
     """
-    Lush cascading alpha-MASK ivy curtains spilling over the top & front/back of the
-    Glatzer Strasse 2.2m noise barrier wall (1:1 step_68_shot_2.png!).
+    Cascading alpha-MASK ivy curtains spilling over the top & front/back of the
+    Glatzer Strasse 2.2m noise barrier wall (ZERO opaque core box, <= 3 leaf layers).
     """
     rng = random.Random(seed)
     seg_l = (b1 - b0).length
     if seg_l < 0.5:
         return
-    # Inset dark woody backing bulge on upper two-thirds so ivy has real 3D volume
-    ab.add_obox(0.5 * (b0 + b1), uw, nw, -0.45 * seg_l, 0.45 * seg_l, -0.22, 0.24, 0.35, h_wall + 0.14, M["HEDGE_CORE"], uv=1.5)
-    # Cascading layered alpha-MASK ivy sheets draping down front (+nw), back (-nw), and over top!
-    n_cards = max(3, int(math.ceil(seg_l / 0.85)))
+    # Cascading alpha-MASK ivy sheets draping down front (+nw), back (-nw), and over top
+    n_cards = max(2, int(math.ceil(seg_l / 1.35)))
     for i in range(n_cards):
         t = (i + rng.uniform(0.25, 0.75)) / n_cards
         base = b0.lerp(b1, t)
-        card_w = rng.uniform(0.75, 1.25)
-        card_h = h_wall * rng.uniform(0.78, 1.04)
+        card_w = max(0.85, seg_l / n_cards * rng.uniform(0.62, 0.86))
+        card_h = h_wall * rng.uniform(0.86, 1.04)
         for side in (1.0, -1.0):
             # Angled drape slightly billowing outward at base
             off_top = side * rng.uniform(0.20, 0.30)
             off_bot = side * rng.uniform(0.30, 0.46)
-            z_top = h_wall + rng.uniform(0.05, 0.28)
+            z_top = h_wall + rng.uniform(0.05, 0.26)
             z_bot = max(0.15, z_top - card_h)
             c0 = base - uw * (0.5 * card_w) + nw * off_bot + UP * z_bot
             c1 = base + uw * (0.5 * card_w) + nw * off_bot + UP * z_bot
@@ -1505,8 +1938,8 @@ def add_ivy_curtain_panel(ab, b0, b1, uw, nw, h_wall, M, seed=1):
             else:
                 ab.add_quad(c1, c0, c3, c2, [(0, 0), (1, 0), (1, 1), (0, 1)], M["IVY_CURTAIN_MASK"])
         # Top crest bush overhang
-        c_top = base + UP * (h_wall + rng.uniform(0.12, 0.26))
-        hs = rng.uniform(0.45, 0.65)
+        c_top = base + UP * (h_wall + rng.uniform(0.12, 0.24))
+        hs = rng.uniform(0.42, 0.60)
         ab.add_quad(
             c_top - uw * hs - nw * hs * 0.7, c_top + uw * hs - nw * hs * 0.7,
             c_top + uw * hs + nw * hs * 0.7, c_top - uw * hs + nw * hs * 0.7,
@@ -1539,6 +1972,40 @@ def add_segmented_granite_curb_with_gullies(
         n = u.cross(UP).normalized()
         n_st = max(1, int(round(L / seg_len)))
         dl = L / n_st
+        # Smooth linear baseline plane along this curb polyline (local live-FSB surface samples at
+        # stone centers) -> constant curb_h above flush pavement, zero kerb_clear_dz spikes/waves.
+        c_samp = []
+        for k in range(n_st):
+            t_mid = (k + 0.5) / n_st
+            sxx = x0 + (x1 - x0) * t_mid
+            szz = z0 + (z1 - z0) * t_mid
+            if asph.hits_live_asph(sxx, szz) or asph.hits_fsb_kerb(sxx, szz):
+                continue
+            c_samp.append((sxx, szz, ts.surface_y(sxx, szz, mode="max_ground")))
+        if len(c_samp) >= 3:
+            pa, pb, pc_ = _fit_base_plane(c_samp)
+        elif len(c_samp) == 2:
+            g = (c_samp[1][2] - c_samp[0][2]) / max(1e-4, math.hypot(c_samp[1][0] - c_samp[0][0], c_samp[1][1] - c_samp[0][1]))
+            ax_ = (x1 - x0) / L
+            az_ = (z1 - z0) / L
+            pa, pb = g * ax_, g * az_
+            pc_ = c_samp[0][2] - pa * c_samp[0][0] - pb * c_samp[0][1]
+        elif len(c_samp) == 1:
+            pa, pb, pc_ = 0.0, 0.0, c_samp[0][2]
+        else:
+            continue
+        # Uniformly lift whole plane if any stone would sag below local FSB surface + 1.5 cm
+        deficit = 0.0
+        for k in range(n_st):
+            t_mid = (k + 0.5) / n_st
+            sxx = x0 + (x1 - x0) * t_mid
+            szz = z0 + (z1 - z0) * t_mid
+            if asph.hits_live_asph(sxx, szz) or asph.hits_fsb_kerb(sxx, szz):
+                continue
+            mg_s = ts.surface_y(sxx, szz, mode="max_ground")
+            deficit = max(deficit, (mg_s + 0.015) - (pa * sxx + pb * szz + pc_ + curb_h))
+        if deficit > 0.0:
+            pc_ += min(deficit, 0.24)
         for k in range(n_st):
             t_mid = (k + 0.5) / n_st
             mx = x0 + (x1 - x0) * t_mid
@@ -1552,10 +2019,6 @@ def add_segmented_granite_curb_with_gullies(
                 (ex1 + nx_w * 0.5 * curb_w, ez1 + nz_w * 0.5 * curb_w),
                 (ex0 + nx_w * 0.5 * curb_w, ez0 + nz_w * 0.5 * curb_w),
             ]
-            edge_mids = [
-                (0.5 * (q_corners[0][0] + q_corners[1][0]), 0.5 * (q_corners[0][1] + q_corners[1][1])),
-                (0.5 * (q_corners[2][0] + q_corners[3][0]), 0.5 * (q_corners[2][1] + q_corners[3][1])),
-            ]
             pm = min(float(pad_m), 0.006) if pad_m > 0.011 else float(pad_m)
             if (
                 asph.hits_live_asph(mx, mz)
@@ -1563,10 +2026,14 @@ def add_segmented_granite_curb_with_gullies(
                 or (pm > 1e-5 and any(asph.hits(qx, qz, pad_m=pm) for qx, qz in q_corners))
             ):
                 continue
-            c = world_to_local(ts, mx, mz, dz=-0.55, mode="max_ground")
+            # Skip double curbs over existing live .fsb kerb/sidewalk/paving (mats 2,3,7,8)
+            if asph.hits_fsb_kerb(mx, mz) or any(asph.hits_fsb_kerb(qx, qz) for qx, qz in q_corners) or asph.hits_fsb_kerb_pad(mx, mz, 0.04):
+                continue
+            base_y = pa * mx + pb * mz + pc_
+            c = Vector((mx - ts.anc_wx, -(mz - ts.anc_wz), (base_y - ts.anc_y) - 0.55))
             hx0, hx1 = -0.49 * dl, 0.49 * dl
             hy0, hy1 = -0.5 * curb_w, 0.5 * curb_w
-            hz1 = asph.kerb_clear_dz(ts, mx, mz, min_dz=curb_h) + 0.55
+            hz1 = curb_h + 0.55
             p00 = c + u * hx0 + n * hy0
             p10 = c + u * hx1 + n * hy0
             p11 = c + u * hx1 + n * hy1
@@ -1582,7 +2049,8 @@ def add_segmented_granite_curb_with_gullies(
                 gx = mx + (n.x * gutter_side) * (0.5 * curb_w + 0.22)
                 gz = mz - (n.y * gutter_side) * (0.5 * curb_w + 0.22)
                 if not asph.hits(gx, gz, pad_m=0.18):
-                    gc = world_to_local(ts, gx, gz, dz=0.032, mode="max_ground")
+                    gy_base = pa * gx + pb * gz + pc_
+                    gc = Vector((gx - ts.anc_wx, -(gz - ts.anc_wz), (gy_base - ts.anc_y) + 0.016))
                     is_gully = (stone_idx % gully_every == 4)
                     gmat = M["GULLY_GRATE"] if is_gully else M["COBBLE_DARK"]
                     gw = 0.20 if is_gully else 0.18
@@ -1784,37 +2252,10 @@ def add_waste_bin(ab, ts, asph, wx, wz, M):
 
 def add_organic_shrub_cluster(ab, center_pos, radius, height, M, seed=1, n_cards=36):
     """
-    Multi-lobe organic rounded 3D shrub dome (for Parkstadion planters & gardens):
-    3 inset low multi-lobe woody cores + dense multi-angle alpha-MASK botanical foliage cards!
+    Multi-lobe organic rounded 3D shrub dome (for Parkstadion planters, gardens & berms):
+    pure alphaMode='MASK' botanical leaf cards, ZERO opaque cores (<= 3-4 leaf layers).
     """
-    rng = random.Random(seed)
-    ab.add_cylinder(center_pos - UP * 0.04, radius * 0.58, radius * 0.32, height * 0.62, 8, M["HEDGE_CORE"], cap_top=True, smooth=True)
-    for lobe_i in range(3):
-        la = lobe_i * (math.tau / 3.0) + rng.uniform(-0.35, 0.35)
-        lr = radius * 0.28
-        lc = center_pos + Vector((lr * math.cos(la), lr * math.sin(la), -0.04))
-        ab.add_cylinder(lc, radius * 0.42, radius * 0.22, height * 0.52, 7, M["HEDGE_CORE"], cap_top=True, smooth=True)
-    for k in range(n_cards):
-        ang = rng.uniform(0.0, math.tau)
-        elev = rng.uniform(0.06, 0.96)
-        r_ring = radius * (1.02 - 0.60 * elev) * rng.uniform(0.70, 1.04)
-        cx = center_pos.x + r_ring * math.cos(ang)
-        cy = center_pos.y + r_ring * math.sin(ang)
-        cz = center_pos.z + height * elev * rng.uniform(0.84, 1.08)
-        c_p = Vector((cx, cy, cz))
-        rad_v = Vector((math.cos(ang), math.sin(ang), 0.0))
-        tan_v = Vector((-math.sin(ang), math.cos(ang), 0.0))
-        yaw_j = rng.uniform(-0.55, 0.55)
-        tilt_j = rng.uniform(-0.60, 0.60)
-        cu = (tan_v * math.cos(yaw_j) + rad_v * math.sin(yaw_j)).normalized()
-        cv = (UP * math.cos(tilt_j) + rad_v * math.sin(tilt_j)).normalized()
-        hs = min(0.62, max(0.26, radius * rng.uniform(0.34, 0.50)))
-        ab.add_quad(
-            c_p - cu * hs - cv * hs, c_p + cu * hs - cv * hs,
-            c_p + cu * hs + cv * hs, c_p - cu * hs + cv * hs,
-            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)],
-            M["HEDGE_FOLIAGE_MASK"],
-        )
+    _add_leaf_shrub_dome(ab, center_pos, radius, height, M["HEDGE_FOLIAGE_MASK"], seed=seed, natural_wild=(radius >= 2.0))
 
 
 def add_smooth_beetle_uf3(ab, center_pos, yaw_rad, pitch_deg, roll_deg, scale, body_mat, M, half_buried=True, submerge_z=None):
@@ -2563,7 +3004,8 @@ def export_and_validate_sector_glb(sector_id, max_mb=3.45, max_opaque_side=512, 
             except Exception:
                 pass
     raw_path = os.path.join(EXPORT_DIR, f"{sector_id}_raw.glb")
-    final_path = os.path.join(rc.LANDMARKS_DIR, f"{sector_id}.glb")
+    # Self-contained export only: NEVER write to docs/game_assets/landmarks/ (canonical deploy owned by Z1 West Ring).
+    final_path = os.path.join(EXPORT_DIR, f"{sector_id}.glb")
     bpy.ops.export_scene.gltf(
         filepath=raw_path,
         export_format="GLB",
@@ -2604,7 +3046,10 @@ def export_and_validate_sector_glb(sector_id, max_mb=3.45, max_opaque_side=512, 
     return final_path, rep
 
 def ground_and_to_object(ab, ts, name, materials):
-    """Run exact-gap grounding stem pass, then convert bmesh to Blender object."""
+    """Run final ground-overlay sanitation + exact-gap grounding stem pass, then convert bmesh to Blender object."""
+    rm_g, cl_o = ab.sanitize_ground_overlays(ts, materials)
+    if rm_g or cl_o:
+        print(f"  [OVERLAY SANITIZE] {name}: removed {rm_g} grass-on-asphalt faces, clamped {cl_o} hovered overlay faces")
     is_ss = any(k in name.lower() for k in ("streetscape", "plaza", "ground", "island", "rail", "overpass", "wheelset", "canopy"))
     n_fix = ab.ground_floating_components(ts, materials, is_streetscape=is_ss)
     if n_fix:

@@ -628,27 +628,77 @@ def compact_window_recessed(
     _emit_face_quad(scene, frame, u1 - fw, u1, y0, y1, fd1, frame_mat)
     _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y1 - fw, y1, fd1, frame_mat)
     _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0, y0 + fw, fd1, frame_mat)
+    u_vals = [u0, u0 + fw, u1 - fw, u1]
+    y_vals = [y0, y0 + fw, y1 - fw, y1]
+    mullions = []
+    transoms = []
     if style == "curtain_wall":
         nm = max(2, int(round((width - 2 * fw) / 1.25)))
         for k in range(1, nm):
             um = u0 + fw + (width - 2 * fw) * k / nm
-            _emit_face_quad(scene, frame, um - 0.022, um + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+            mullions.append((um - 0.022, um + 0.022))
         for frac in (0.36, 0.68):
             yt = y0 + height * frac
-            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, yt - 0.020, yt + 0.020, fd1, frame_mat)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0 + fw, y0 + min(0.38, height * 0.22), -rec + 0.012, "SpandrelPanelDE")
+            transoms.append((yt - 0.020, yt + 0.020))
     elif style == "ribbon":
         nm = max(2, int(round((width - 2 * fw) / 1.45)))
         for k in range(1, nm):
             um = u0 + fw + (width - 2 * fw) * k / nm
-            _emit_face_quad(scene, frame, um - 0.022, um + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+            mullions.append((um - 0.022, um + 0.022))
         ym = 0.5 * (y0 + y1)
-        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, ym - 0.020, ym + 0.020, fd1, frame_mat)
+        transoms.append((ym - 0.020, ym + 0.020))
     else:
-        _emit_face_quad(scene, frame, u_center - 0.022, u_center + 0.022, y0 + fw, y1 - fw, fd1, frame_mat)
+        mullions.append((u_center - 0.022, u_center + 0.022))
         if height > 1.38:
             y_tr = y0 + height * 0.77
-            _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y_tr - 0.018, y_tr + 0.018, fd1, frame_mat)
+            transoms.append((y_tr - 0.018, y_tr + 0.018))
+    for a, b in mullions:
+        if a > u0 + fw + 0.005 and b < u1 - fw - 0.005:
+            u_vals += [a, b]
+    for a, b in transoms:
+        if a > y0 + fw + 0.005 and b < y1 - fw - 0.005:
+            y_vals += [a, b]
+    def _usort(vals, eps=0.008):
+        out = []
+        for v in sorted(vals):
+            if not out or v - out[-1] > eps:
+                out.append(v)
+        return out
+    uc, yc = _usort(u_vals), _usort(y_vals)
+    nu, ny = len(uc), len(yc)
+    vmap = {}
+    def get_v(i, j):
+        k = (i, j)
+        if k not in vmap:
+            vmap[k] = scene.mesh.add_vert(*scene.to_local(*_face_pt(frame, uc[i], yc[j], fd1)))
+        return vmap[k]
+    onx, ony = frame["nx"], -frame["nz"]
+    uv_m = float(scene.mesh.uv_meters)
+    for i in range(nu - 1):
+        ul, ur = uc[i], uc[i + 1]
+        for j in range(ny - 1):
+            yb, yt = yc[j], yc[j + 1]
+            is_jamb = (ul <= u0 + 1e-4 or ur >= u1 - 1e-4)
+            is_bar = (yb <= y0 + 1e-4 or yt >= y1 - 1e-4)
+            is_mull = any(ul >= a - 1e-4 and ur <= b + 1e-4 for a, b in mullions)
+            is_trans = any(yb >= a - 1e-4 and yt <= b + 1e-4 for a, b in transoms)
+            if not (is_jamb or is_bar or is_mull or is_trans):
+                continue
+            ia, ib, ic, id_ = get_v(i, j), get_v(i + 1, j), get_v(i + 1, j + 1), get_v(i, j + 1)
+            pa, pb, pd_ = scene.mesh.verts[ia], scene.mesh.verts[ib], scene.mesh.verts[id_]
+            e1 = (pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2])
+            e2 = (pd_[0] - pa[0], pd_[1] - pa[1], pd_[2] - pa[2])
+            nx = e1[1] * e2[2] - e1[2] * e2[1]
+            ny_ = e1[2] * e2[0] - e1[0] * e2[2]
+            du = abs(ur - ul) / uv_m
+            dv = abs(yt - yb) / uv_m
+            uvs_ = [(0.0, 0.0), (du, 0.0), (du, dv), (0.0, dv)]
+            if nx * onx + ny_ * ony >= 0.0:
+                scene.mesh.add_face([ia, ib, ic, id_], frame_mat, uvs=uvs_, smooth=False)
+            else:
+                scene.mesh.add_face([ia, id_, ic, ib], frame_mat, uvs=[uvs_[0], uvs_[3], uvs_[2], uvs_[1]], smooth=False)
+    if style == "curtain_wall":
+        _emit_face_quad(scene, frame, u0 + fw, u1 - fw, y0 + fw, y0 + min(0.38, height * 0.22), -rec + 0.012, "SpandrelPanelDE")
 
     sill_out = 0.13
     p_a = scene.to_local(*_face_pt(frame, u0 - 0.055, y0 + 0.015, 0.0))
@@ -797,7 +847,13 @@ def install_compact_architecture():
 # 4c. Grounded Botanical Hedge (every leaf card anchored to ground: 0 levitation)
 # ==============================================================================
 
-def add_grounded_hedge(scene, pts_xz, height=1.05, width=0.68, seed=42, spacing=1.10):
+def add_grounded_hedge(scene, pts_xz, height=1.05, width=0.68, seed=42, spacing=0.95):
+    """Organic pure alpha-MASK leaf-card hedge: ZERO solid core geometry.
+
+    Only 2 leaf cards per station (one along tangent + one perpendicular
+    cross-blade) with a modest top cap every third station -> <= 3-4 leaf
+    layers from any view. Every card is anchored 0.30 m below local terrain.
+    """
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
     samples = []
@@ -815,81 +871,76 @@ def add_grounded_hedge(scene, pts_xz, height=1.05, width=0.68, seed=42, spacing=
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_w = width * 0.54
-    core_mat = "BotanicalLeafDarkDE"
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
-        tl = math.hypot(dx, dz) or 1.0
-        nx, nz = -dz / tl, dx / tl
-        hl = 0.5 * core_w
-        yb = gy - 0.22
-        yt = gy + height * 0.74
-        la = scene.to_local(wx + nx * hl, yb, wz + nz * hl)
-        lb = scene.to_local(wx - nx * hl, yb, wz - nz * hl)
-        lc = scene.to_local(wx - nx * hl * 0.76, yt, wz - nz * hl * 0.76)
-        ld = scene.to_local(wx + nx * hl * 0.76, yt, wz + nz * hl * 0.76)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
+    leaf_mats = ("BotanicalLeafMaskDE", "BotanicalLeafDarkDE")
 
-    def emit_anchored_card(center_w, u_vec, v_vec, half_u, half_v, gy, mat_c):
-        """Emit foliage card plus 2 dark anchor triangles down into ground (welded)."""
-        c = np.asarray(center_w, dtype=np.float64)
-        u = np.asarray(u_vec, dtype=np.float64)
-        v = np.asarray(v_vec, dtype=np.float64)
-        p0w = c - u * half_u - v * half_v
-        p1w = c + u * half_u - v * half_v
-        p2w = c + u * half_u + v * half_v
-        p3w = c - u * half_u + v * half_v
-        l0, l1, l2, l3 = [scene.to_local(float(q[0]), float(q[1]), float(q[2])) for q in (p0w, p1w, p2w, p3w)]
-        idxs = [scene.mesh.add_vert(*p) for p in (l0, l1, l2, l3)]
-        scene.mesh.add_face(idxs, mat_c, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
-        # Anchor triangles from bottom edge corners down to a buried center point (exact shared corners)
-        bm = (0.5 * (l0[0] + l1[0]), 0.5 * (l0[1] + l1[1]), 0.5 * (l0[2] + l1[2]))
-        anc_l = scene.to_local(float(0.5 * (p0w[0] + p1w[0])), float(gy - 0.25), float(0.5 * (p0w[2] + p1w[2])))
-        for pa, pb in ((l0, l1), (l1, l0)):
-            a_idx = scene.mesh.add_vert(*pa)
-            b_idx = scene.mesh.add_vert(*pb)
-            c_idx = scene.mesh.add_vert(*anc_l)
-            scene.mesh.add_face([a_idx, b_idx, c_idx], core_mat,
-                                uvs=[(0, 0), (0.2, 0), (0.1, 0.6)], smooth=False)
-            break
+    def local_min_ground(px, pz, r):
+        ys = [float(sample_ground_y(scene.fsb, px, pz))]
+        for dx, dz in ((r, 0.0), (-r, 0.0), (0.0, r), (0.0, -r)):
+            ys.append(float(sample_ground_y(scene.fsb, px + dx, pz + dz)))
+        return min(ys)
 
-    card_sz = 0.58
+    def emit_quad(wpts, mat_c):
+        locs = [scene.to_local(*p) for p in wpts]
+        idxs = [scene.mesh.add_vert(*p) for p in locs]
+        scene.mesh.add_face(idxs, mat_c, uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
+
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
         dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        yt = gy + height
-        for side in (-1.0, 1.0):
-            lat = side * (0.5 * width * 0.84 + rng.uniform(-0.03, 0.04))
-            px = wx + nx * lat + ux * rng.uniform(-0.08, 0.08)
-            pz = wz + nz * lat + uz * rng.uniform(-0.08, 0.08)
-            py = gy + height * rng.uniform(0.48, 0.68)
-            yaw_c = math.atan2(-nz * side, nx * side) + rng.uniform(-0.35, 0.35)
-            cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-            u_vec = (cy, sy, rng.uniform(-0.2, 0.2))
-            v_vec = (-sy, cy, 0.92)
-            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
-            emit_anchored_card((px, py, pz), u_vec, v_vec, card_sz * 0.54, card_sz * 0.42, gy, mat_c)
-        px = wx + nx * rng.uniform(-0.08, 0.08)
-        pz = wz + nz * rng.uniform(-0.08, 0.08)
-        py = yt - 0.06 + rng.uniform(-0.03, 0.04)
-        yaw_c = rng.uniform(0, math.tau)
-        tilt_c = math.pi * 0.5 + rng.uniform(-0.35, 0.35)
-        cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-        ct, st = math.cos(tilt_c), math.sin(tilt_c)
-        u_vec = (cy * ct, sy * ct, st)
-        v_vec = (-sy, cy, 0.92)
-        emit_anchored_card((px, py, pz), u_vec, v_vec, card_sz * 0.56, card_sz * 0.44, gy, "BotanicalLeafMaskDE")
+        mg = local_min_ground(wx, wz, 0.30)
+        y_bot = mg - 0.30
+        # 1) Tangent foliage card
+        hu = rng.uniform(0.50, 0.62)
+        yaw_j = rng.uniform(-0.18, 0.18)
+        cj, sj = math.cos(yaw_j), math.sin(yaw_j)
+        txj, tzj = ux * cj - uz * sj, ux * sj + uz * cj
+        top1 = mg + height * rng.uniform(0.92, 1.07)
+        mat_c = leaf_mats[idx % 2]
+        emit_quad((
+            (wx - txj * hu, y_bot, wz - tzj * hu),
+            (wx + txj * hu, y_bot, wz + tzj * hu),
+            (wx + txj * hu, top1, wz + tzj * hu),
+            (wx - txj * hu, top1, wz - tzj * hu),
+        ), mat_c)
+        # 2) Perpendicular cross-blade across width + optional top cap
+        hu2 = width * rng.uniform(0.50, 0.62)
+        top2 = mg + height * rng.uniform(0.88, 1.04)
+        emit_quad((
+            (wx - nx * hu2, y_bot, wz - nz * hu2),
+            (wx + nx * hu2, y_bot, wz + nz * hu2),
+            (wx + nx * hu2, top2, wz + nz * hu2),
+            (wx - nx * hu2, top2, wz - nz * hu2),
+        ), leaf_mats[(idx + 1) % 2])
+        if idx % 3 == 0:
+            wcap = width * 0.86
+            c0 = (wx - nx * wcap, top2, wz - nz * wcap)
+            c1 = (wx + nx * wcap, top2, wz + nz * wcap)
+            q2 = (wx + nx * hu2, top2, wz + nz * hu2)
+            q3 = (wx - nx * hu2, top2, wz - nz * hu2)
+            emit_quad((q3, q2, c1, c0), leaf_mats[idx % 2])
+    # End caps
+    for end_idx, sgn_e in ((0, -1.0), (n_s - 1, 1.0)):
+        wx, wz, gy = samples[end_idx]
+        i0 = max(0, end_idx - 1); i1 = min(n_s - 1, end_idx + 1)
+        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        nx, nz = -dz / tl, dx / tl
+        hu = width * 0.52
+        mg = local_min_ground(wx, wz, 0.30)
+        yb = mg - 0.30
+        yt = mg + height * 0.95
+        emit_quad((
+            (wx - nx * hu, yb, wz - nz * hu),
+            (wx + nx * hu, yb, wz + nz * hu),
+            (wx + nx * hu, yt, wz + nz * hu),
+            (wx - nx * hu, yt, wz - nz * hu),
+        ), "BotanicalLeafMaskDE")
+    MZ09_TELEMETRY.setdefault("hedges", []).append({
+        "seed": int(seed), "n_stations": n_s, "length_m": round((n_s - 1) * spacing, 1),
+    })
 
 
 # ==============================================================================

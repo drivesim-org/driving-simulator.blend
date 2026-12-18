@@ -437,8 +437,13 @@ def _light_limestone_plinth(self):
 BuildingHandle._build_plinth = _light_limestone_plinth
 
 
-def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=1.45):
-    """Dense organic alpha-MASK hedge built strictly from leaf cards (zero solid core box)."""
+def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=1.10):
+    """Dense organic alpha-MASK hedge (<= 4 leaf layers per station, 0 opaque cores).
+
+    Overdraw-reduced structure: 1 vertical card per side (2) + 1 perpendicular
+    cross-blade (1) + 1 tilted crown card (1) = exactly 4 leaf layers per station,
+    every card buried to ground level (never floating), zero solid core box.
+    """
     import random
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
@@ -456,32 +461,67 @@ def _add_compact_hedge(scene, pts_xz, height=1.0, width=0.66, seed=42, spacing=1
     if len(samples) < 2:
         return
     n_s = len(samples)
-    card_sz = 0.74
+
+    def _local_min_ground(px, pz, half):
+        return min(
+            sample_ground_y(scene.fsb, px, pz),
+            sample_ground_y(scene.fsb, px + half, pz),
+            sample_ground_y(scene.fsb, px - half, pz),
+            sample_ground_y(scene.fsb, px, pz + half),
+            sample_ground_y(scene.fsb, px, pz - half),
+        )
+
     for idx, (wx, wz, gy) in enumerate(samples):
         i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
         dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        # Two dense side foliage layers per side (inner + outer) for full opacity from all angles
+        tang_yaw = math.atan2(uz, ux)
+
+        # 1-2) One vertical side card per side (2 layers total) with generous overlap
         for side in (-1.0, 1.0):
-            for dep_k, lat_k, sz_k in ((0.0, 0.42, 0.95), (0.5, 0.54, 0.85)):
-                lat = side * (0.5 * width * lat_k + rng.uniform(-0.03, 0.03))
-                px = wx + nx * lat + ux * rng.uniform(-0.10, 0.10)
-                pz = wz + nz * lat + uz * rng.uniform(-0.10, 0.10)
-                yaw_c = math.atan2(uz, ux) + side * (0.25 + dep_k * 0.5) + rng.uniform(-0.28, 0.28)
-                cy, sy = math.cos(yaw_c), math.sin(yaw_c)
-                cy_w = gy + height * (0.48 + 0.10 * dep_k + rng.uniform(-0.04, 0.04))
-                scene.add_foliage_card(scene.to_local(px, cy_w, pz), (cy, sy, 0.0), (0.0, 0.0, 1.0),
-                                       card_sz * 0.52 * sz_k, height * 0.54 * sz_k, mat_name="BotanicalLeafMaskDE")
-        # Top crown crossed cards
-        for yaw_off in (0.0, 1.15):
-            px = wx + nx * rng.uniform(-0.06, 0.06)
-            pz = wz + nz * rng.uniform(-0.06, 0.06)
-            yaw_t = rng.uniform(0.0, math.tau) + yaw_off * 0.4
-            scene.add_foliage_card(scene.to_local(px, gy + height * 0.94, pz),
-                                   (math.cos(yaw_t), math.sin(yaw_t), 0.0), (0.0, 0.0, 1.0),
-                                   card_sz * 0.50, card_sz * 0.38, mat_name="BotanicalLeafMaskDE")
+            lat = side * (0.5 * width * 0.66 + rng.uniform(-0.03, 0.03))
+            px = wx + nx * lat + ux * rng.uniform(-0.10, 0.10)
+            pz = wz + nz * lat + uz * rng.uniform(-0.10, 0.10)
+            mg = _local_min_ground(px, pz, 0.22)
+            y_bot = mg - 0.18
+            top_y = gy + height * rng.uniform(0.92, 1.04)
+            hh = max(0.45, top_y - y_bot)
+            cy = y_bot + 0.5 * hh
+            yaw_c = tang_yaw + side * 0.24 + rng.uniform(-0.18, 0.18)
+            cyw, syw = math.cos(yaw_c), math.sin(yaw_c)
+            scene.add_foliage_card(
+                scene.to_local(px, cy, pz), (cyw, syw, 0.0), (0.0, 0.0, 1.0),
+                max(0.56, spacing * 0.58), 0.5 * hh, mat_name="BotanicalLeafMaskDE",
+            )
+
+        # 3) One perpendicular cross-blade for solid organic depth
+        mg_x = _local_min_ground(wx, wz, 0.26)
+        y_bot_x = mg_x - 0.18
+        top_x = gy + height * rng.uniform(0.94, 1.06)
+        hh_x = max(0.48, top_x - y_bot_x)
+        cy_x = y_bot_x + 0.5 * hh_x
+        yaw_x = tang_yaw + math.pi * 0.5 + rng.uniform(-0.16, 0.16)
+        scene.add_foliage_card(
+            scene.to_local(wx, cy_x, wz),
+            (math.cos(yaw_x), math.sin(yaw_x), 0.0), (0.0, 0.0, 1.0),
+            max(0.34, width * 0.56), 0.5 * hh_x, mat_name="BotanicalLeafMaskDE",
+        )
+
+        # 4) One tilted crown card closing the top ridge
+        px_c = wx + nx * rng.uniform(-0.08, 0.08) + ux * rng.uniform(-0.10, 0.10)
+        pz_c = wz + nz * rng.uniform(-0.08, 0.08) + uz * rng.uniform(-0.10, 0.10)
+        yaw_t = rng.uniform(0.0, math.tau)
+        tilt_t = rng.uniform(-0.18, 0.18)
+        cyw, syw = math.cos(yaw_t), math.sin(yaw_t)
+        ct, st_ = math.cos(tilt_t), math.sin(tilt_t)
+        scene.add_foliage_card(
+            scene.to_local(px_c, gy + height * 0.94, pz_c),
+            (cyw * ct, syw * ct, st_), (-syw * 0.24, cyw * 0.24, 0.97),
+            max(0.56, spacing * 0.58), max(0.36, width * 0.56),
+            mat_name="BotanicalLeafMaskDE",
+        )
 
 LID = "bz_mz11_12_15_fea_polish"
 TILES = [(400, 399), (401, 399)]
@@ -759,8 +799,45 @@ def _add_parapet_box(scene, bld, face_side, u_c, width=1.5, height=0.85, depth=0
 # ------------------------------------------------------------------------------
 # Elevated tactile pads & cast-iron gullies (strictly outside GM_ASPHALT)
 # ------------------------------------------------------------------------------
-def _emit_tactile_pad(scene, wx, wz, yaw_deg=0.0, style="blister", size=0.66, height=0.036):
-    """Raised DIN 32984 tactile pad with concrete curb frame seated proud on sidewalk/verge."""
+def _qp_bounded_profile(s, lo, hi, iters=60000):
+    """Bounded curvature-minimizing QP profile: min sum (d2y/ds2)^2 s.t. lo<=y<=hi."""
+    s = np.asarray(s, dtype=np.float64)
+    lo = np.asarray(lo, dtype=np.float64)
+    hi = np.asarray(hi, dtype=np.float64)
+    n = len(s)
+    if n < 3:
+        return np.clip(0.5 * (lo + hi), lo, hi)
+    ds = np.diff(s)
+    a = ds[1:]
+    b = ds[:-1]
+    den = 0.5 * (a + b)
+    c1 = 2.0 / (den * a)
+    c2 = 2.0 / (den * b)
+    y = np.clip(0.5 * (lo + hi), lo, hi)
+    for _ in range(int(iters)):
+        d2 = c1 * (y[2:] - y[1:-1]) - c2 * (y[1:-1] - y[:-2])
+        g = np.zeros(n)
+        diag = np.zeros(n)
+        g[1:-1] += -2.0 * (c1 + c2) * d2
+        g[2:] += 2.0 * c1 * d2
+        g[:-2] += 2.0 * c2 * d2
+        diag[1:-1] += 2.0 * (c1 + c2) ** 2
+        diag[2:] += 2.0 * c1 ** 2
+        diag[:-2] += 2.0 * c2 ** 2
+        diag = np.maximum(diag, 1e-12)
+        yn = y - 0.7 * g / diag
+        yn[1:-1] = np.clip(yn[1:-1], lo[1:-1], hi[1:-1])
+        yn[0] = lo[0]
+        yn[-1] = lo[-1]
+        if float(np.max(np.abs(yn - y))) < 2e-5:
+            y = yn
+            break
+        y = yn
+    return y
+
+
+def _emit_tactile_pad(scene, wx, wz, yaw_deg=0.0, style="blister", size=0.66, height=0.024):
+    """Low-profile DIN 32984 tactile pad seated +2.4 cm on flat sidewalk/verge (zero bump)."""
     mat_top = "mz_tactile_blister" if style == "blister" else "mz_tactile_ribbed"
     ang = math.radians(yaw_deg)
     ca, sa = math.cos(ang), math.sin(ang)
@@ -774,10 +851,10 @@ def _emit_tactile_pad(scene, wx, wz, yaw_deg=0.0, style="blister", size=0.66, he
     # Ground elevation at corners
     corners_w = [P(-hs, -hs, 0), P(hs, -hs, 0), P(hs, hs, 0), P(-hs, hs, 0)]
     ys = [float(sample_ground_y(scene.fsb, c[0], c[2])) for c in corners_w]
-    y_base = min(ys) + 0.010
+    y_base = min(ys) + 0.006
     y_top = max(ys) + height
     y_bot = y_base - 0.32
-    bev = 0.025
+    bev = 0.022
     frame_w = 0.055
 
     def add_q(pts_w, mat_name, uvs, outward=None):
@@ -824,8 +901,8 @@ def _emit_tactile_pad(scene, wx, wz, yaw_deg=0.0, style="blister", size=0.66, he
         add_q([c_t[i], c_t[j], c_o[j], c_o[i]], "TactileFrameConcreteDE",
               [(0, 0), (size, 0), (size, 0.03), (0, 0.03)], outward=(cx_l, 0.0, -cz_l))
 
-    # Raised textured DIN 32984 plate (+0.012 m proud above concrete frame for EGL readability)
-    pl_y = y_top + 0.012
+    # Raised textured DIN 32984 plate (+0.006 m proud above concrete frame, total <= +0.030 m)
+    pl_y = y_top + 0.006
     pl = [P(-hi + 0.01, -hi + 0.01, pl_y), P(hi - 0.01, -hi + 0.01, pl_y),
           P(hi - 0.01, hi - 0.01, pl_y), P(-hi + 0.01, hi - 0.01, pl_y)]
     rim = [(p[0], y_top, p[2]) for p in pl]
@@ -848,10 +925,10 @@ def _emit_gully(scene, wx, wz, yaw_deg=0.0, along=0.50, width=0.30):
     nx, nz = -sa, ca
     hl, hw = along * 0.5, width * 0.5
     gy = float(sample_ground_y(scene.fsb, wx, wz))
-    y_top = gy + 0.040
+    y_top = gy + 0.026
     y_bot = gy - 0.28
     bw = 0.028
-    grate_y = y_top - 0.016
+    grate_y = y_top - 0.012
 
     def P(su, sv, wy):
         return (wx + tx * su + nx * sv, wy, wz + tz * su + nz * sv)
@@ -1224,7 +1301,13 @@ def build_scene():
     # Placed strictly outside GM_ASPHALT on real verge/frontage edges (no stacking!)
     # ==========================================================================
     def add_clean_curb_sidewalk(pts, side=+1, foot_w=1.30, curb_h=0.12, curb_w=0.16, name="curb"):
-        from mapkit.terrain_math import smooth_road_edge_y
+        """Terrain-hugging chamfered granite curb + draped paver footpath.
+
+        Every curb top is bounded to [local_fsb_ground + 0.032, +0.038] and every
+        footpath vertex is draped to [g + 0.032, y_top + 0.006] so there is ZERO
+        floating edge / bump on the sidewalk or road (max +4.4 cm above live FSB),
+        smooth QP curvature <= 0.015, buried skirts, and zero GM_ASPHALT hits.
+        """
         from mapkit.streets import _polyline_normals, _emit_oriented_curb_strip, _add_vertical_cap
 
         # Ensure strictly outside GM_ASPHALT (check point + 0.35m halo)
@@ -1246,47 +1329,62 @@ def build_scene():
                     px -= 0.02
                     pz += 0.20
             pts_safe.append((px, pz))
-        prof = smooth_road_edge_y(scene.fsb, pts_safe, sigma_m=3.5, max_curv=0.015, curb_h=curb_h)
-        p_xz = prof["pts_xz"]
-        y_road = np.asarray(prof["y_road"], dtype=np.float64)
-        y_top = np.asarray(prof["y_top"], dtype=np.float64)
-        n = len(p_xz)
-        if n < 2:
+
+        # Densify to ~2 m stations and precompute local FSB ground in one pass
+        arr = []
+        for i in range(len(pts_safe) - 1):
+            x0, z0 = pts_safe[i]
+            x1, z1 = pts_safe[i + 1]
+            seg_len = math.hypot(x1 - x0, z1 - z0)
+            n_st = max(1, int(math.ceil(seg_len / 2.0)))
+            for k in range(n_st + (1 if i == len(pts_safe) - 2 else 0)):
+                t = k / float(n_st)
+                arr.append((x0 + (x1 - x0) * t, z0 + (z1 - z0) * t))
+        if len(arr) < 2:
             return
+        p_xz = np.asarray(arr, dtype=np.float64)
+        n = len(p_xz)
         normals = _polyline_normals(p_xz)
         sgn = 1.0 if float(side) >= 0.0 else -1.0
+        s = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(p_xz[:, 0]), np.diff(p_xz[:, 1])))])
 
-        # Bump curb top >= fsb max_ground + 0.036 so pavers never Z-fight with FSB sidewalk, keep smooth
-        g_band = np.zeros(n, dtype=np.float64)
+        g_curb = np.zeros(n, dtype=np.float64)
+        g_mid = np.zeros(n, dtype=np.float64)
+        g_out = np.zeros(n, dtype=np.float64)
         for i in range(n):
             wx, wz = float(p_xz[i, 0]), float(p_xz[i, 1])
             nx, nz = normals[i]
             nx *= sgn; nz *= sgn
-            vals = []
-            for d in (0.0, 0.10, 0.22, 0.38):
-                vals.append(float(scene.fsb.surface_y(wx + nx * d, wz + nz * d, mode="max_ground")))
-            g_band[i] = max(vals)
-        y_bump = np.maximum(y_top, g_band + 0.036)
-        if float(np.max(y_bump - y_top)) > 1e-4:
-            y_sm = y_bump.copy()
-            for _ in range(3):
-                y_sm = 0.25 * np.roll(y_sm, 1) + 0.5 * y_sm + 0.25 * np.roll(y_sm, -1)
-                y_sm[0] = y_bump[0]; y_sm[-1] = y_bump[-1]
-                y_sm = np.maximum(y_sm, g_band + 0.035)
-            y_top = y_sm
+            g_curb[i] = float(sample_ground_y(scene.fsb, wx, wz))
+            g_mid[i] = float(sample_ground_y(scene.fsb, wx + nx * foot_w * 0.55, wz + nz * foot_w * 0.55))
+            g_out[i] = float(sample_ground_y(scene.fsb, wx + nx * foot_w, wz + nz * foot_w))
+
+        # Terrain-hugging bounded QP curb top profile: [g_curb + 0.032, g_curb + 0.038]
+        y_lo = g_curb + 0.032
+        y_hi = g_curb + 0.038
+        y_top = _qp_bounded_profile(s, y_lo, y_hi, iters=60000)
+        y_top = np.clip(y_top, y_lo, y_hi)
+        max_curv_fine = float(np.max(np.abs(2.0 * np.diff(np.diff(y_top) / np.maximum(np.diff(s), 1e-4)) / (np.diff(s)[1:] + np.diff(s)[:-1])))) if n >= 3 else 0.0
+        nbin = max(2, int(math.ceil(float(s[-1]) / 1.0)))
+        bu = np.linspace(0.0, float(s[-1]), nbin)
+        by = np.interp(bu, s, y_top)
+        bd1 = np.diff(by) / np.maximum(np.diff(bu), 1e-4)
+        bd2 = 2.0 * np.diff(bd1) / (np.diff(bu)[1:] + np.diff(bu)[:-1]) if len(bd1) >= 2 else np.array([0.0])
+        max_curv_1m = float(np.max(np.abs(bd2)))
 
         scene.curb_profiles.append({
             "kind": "sidewalk",
-            "max_curv": prof["max_curv"],
-            "max_curv_allowed": prof["max_curv_allowed"],
+            "max_curv": max_curv_fine,
+            "max_curv_allowed": 0.015,
             "pts_xz": p_xz,
-            "y_road": y_road,
+            "y_road": g_curb,
             "y_top": y_top,
         })
         TELEM["kerb_profiles"].append({
             "name": name, "n_pts": n,
-            "max_curv": round(float(prof["max_curv"]), 5),
-            "allowed": float(prof["max_curv_allowed"]),
+            "max_curv": round(float(max_curv_fine), 5),
+            "max_curv_1m": round(float(max_curv_1m), 5),
+            "allowed": 0.015,
         })
 
         skirt = 0.25
@@ -1295,37 +1393,51 @@ def build_scene():
         n_side_out = [(normals[i][0] * sgn, normals[i][1] * sgn) for i in range(n)]
         curb_mat = "BordsteinGranitDE"
 
-        c_riser_bot = [(float(p_xz[i, 0]), float(y_road[i]) - skirt, float(p_xz[i, 1])) for i in range(n)]
+        c_riser_bot = [(float(p_xz[i, 0]), float(g_curb[i]) - skirt, float(p_xz[i, 1])) for i in range(n)]
         c_riser_top = [(float(p_xz[i, 0]), float(y_top[i]) - bev, float(p_xz[i, 1])) for i in range(n)]
-        c_bev_top = [(float(p_xz[i, 0]) + normals[i][0] * sgn * bev, float(y_top[i]), float(p_xz[i, 1]) + normals[i][1] * sgn * bev) for i in range(n)]
-        c_top_out = [(float(p_xz[i, 0]) + normals[i][0] * sgn * curb_w, float(y_top[i]), float(p_xz[i, 1]) + normals[i][1] * sgn * curb_w) for i in range(n)]
+        c_bev_top = [(float(p_xz[i, 0]) + n_side_out[i][0] * bev, float(y_top[i]), float(p_xz[i, 1]) + n_side_out[i][1] * bev) for i in range(n)]
+        c_top_out = [(float(p_xz[i, 0]) + n_side_out[i][0] * curb_w, float(y_top[i]), float(p_xz[i, 1]) + n_side_out[i][1] * curb_w) for i in range(n)]
 
         # 1) Single chamfered granite Hochbordstein ribbon (riser + bevel + top)
         _emit_oriented_curb_strip(scene, c_riser_bot, c_riser_top, curb_mat, n_road_out, uv_s=1.0, v_from_z=True)
         _emit_oriented_curb_strip(scene, c_riser_top, c_bev_top, curb_mat, n_road_out, uv_s=1.0, v_from_z=True)
         _emit_oriented_curb_strip(scene, c_bev_top, c_top_out, curb_mat, n_road_out, uv_s=1.0, v_from_z=False)
 
-        # 2) Warm-grey concrete paver sidewalk strip + buried outer skirt
+        # 2) Warm-grey draped paver sidewalk interpolating down to local ground +3.6 cm
         sett_w = 0.20
-        g_out = [(c_top_out[i][0] + normals[i][0] * sgn * sett_w, float(y_top[i]) - 0.003, c_top_out[i][2] + normals[i][1] * sgn * sett_w) for i in range(n)]
-        sb_out = [(float(p_xz[i, 0]) + normals[i][0] * sgn * foot_w, float(y_top[i]) + 0.006, float(p_xz[i, 1]) + normals[i][1] * sgn * foot_w) for i in range(n)]
-        sb_bot = [(sb_out[i][0], float(y_road[i]) - skirt, sb_out[i][2]) for i in range(n)]
-        _emit_oriented_curb_strip(scene, c_top_out, g_out, "cobble_cool_de", n_side_out, uv_s=2.0, v_from_z=False)
-        _emit_oriented_curb_strip(scene, g_out, sb_out, "concrete_block_de", n_side_out, uv_s=float(scene.mesh.uv_meters), v_from_z=False)
-        _emit_oriented_curb_strip(scene, sb_bot, sb_out, "concrete_block_de", n_side_out, uv_s=1.0, v_from_z=True)
-        _add_vertical_cap(scene, c_top_out[0], sb_out[0], c_riser_bot[0], sb_bot[0],
+        g_strip = [(c_top_out[i][0] + n_side_out[i][0] * sett_w, float(y_top[i]) - 0.003, c_top_out[i][2] + n_side_out[i][1] * sett_w) for i in range(n)]
+        sw_mid_y = [min(float(y_top[i]) + 0.004, float(g_mid[i]) + 0.036, max(float(g_mid[i]) + 0.034, float(y_top[i]) - 0.35)) for i in range(n)]
+        sw_mid = [(float(p_xz[i, 0]) + n_side_out[i][0] * foot_w * 0.55, float(sw_mid_y[i]), float(p_xz[i, 1]) + n_side_out[i][1] * foot_w * 0.55) for i in range(n)]
+        sw_out_y = [min(float(y_top[i]) + 0.002, float(g_out[i]) + 0.036, max(float(g_out[i]) + 0.034, float(y_top[i]) - 0.40)) for i in range(n)]
+        sw_out = [(float(p_xz[i, 0]) + n_side_out[i][0] * foot_w, float(sw_out_y[i]), float(p_xz[i, 1]) + n_side_out[i][1] * foot_w) for i in range(n)]
+        sb_bot = [(sw_out[i][0], float(g_out[i]) - 0.14, sw_out[i][2]) for i in range(n)]
+        _emit_oriented_curb_strip(scene, c_top_out, g_strip, "cobble_cool_de", n_side_out, uv_s=2.0, v_from_z=False)
+        _emit_oriented_curb_strip(scene, g_strip, sw_mid, "concrete_block_de", n_side_out, uv_s=float(scene.mesh.uv_meters), v_from_z=False)
+        _emit_oriented_curb_strip(scene, sw_mid, sw_out, "concrete_block_de", n_side_out, uv_s=float(scene.mesh.uv_meters), v_from_z=False)
+        _emit_oriented_curb_strip(scene, sb_bot, sw_out, "concrete_block_de", n_side_out, uv_s=1.0, v_from_z=True)
+        _add_vertical_cap(scene, c_top_out[0], sw_out[0], c_riser_bot[0], sb_bot[0],
                           (c_riser_bot[0][0] - c_riser_bot[1][0], c_riser_bot[0][2] - c_riser_bot[1][2]), curb_mat)
-        _add_vertical_cap(scene, c_top_out[-1], sb_out[-1], c_riser_bot[-1], sb_bot[-1],
+        _add_vertical_cap(scene, c_top_out[-1], sw_out[-1], c_riser_bot[-1], sb_bot[-1],
                           (c_riser_bot[-1][0] - c_riser_bot[-2][0], c_riser_bot[-1][2] - c_riser_bot[-2][2]), curb_mat)
 
-    # 2A) MZ-11 West frontage sidewalk along new apartments (x=149.8, z=-308..-236, side=-1 = west of alley)
-    add_clean_curb_sidewalk([(150.4, -307.0), (150.4, -296.0), (150.4, -285.0), (150.4, -272.0), (150.4, -258.0), (150.4, -242.0)], side=-1.0, foot_w=1.30, name="K_MZ11_west_walk")
-    # 2B) MZ-12 Justus-von-Liebig / MZ12_N1 north frontage (z=-228.2, x=337..376, side=+1 = north towards block)
-    add_clean_curb_sidewalk([(338.0, -228.4), (348.5, -228.4), (360.0, -228.4), (375.0, -228.4)], side=+1.0, foot_w=1.30, name="K_MZ12_north_walk")
-    # 2C) MZ-15 East frontage sidewalk west of office/apartment row (x=764.8, z=-421..-228, side=-1 = west)
-    # Split around the Nordhoff crossing (z=-342..-358) to keep crossing open!
-    add_clean_curb_sidewalk([(764.8, -420.5), (764.8, -408.0), (764.8, -394.0), (764.8, -380.0), (764.8, -364.0)], side=-1.0, foot_w=1.30, name="K_MZ15_east_walk_s")
-    add_clean_curb_sidewalk([(764.8, -334.0), (764.8, -320.0), (764.8, -304.0), (764.8, -288.0), (764.8, -270.0), (764.8, -254.0), (764.8, -240.0)], side=-1.0, foot_w=1.30, name="K_MZ15_east_walk_n")
+    # 2A) MZ-11 West frontage terrain-hugging sidewalk segments (x=150.4, side=-1)
+    for seg_i, (za, zb) in enumerate([
+        (-301.0, -296.0), (-295.0, -288.0), (-287.0, -280.0),
+        (-276.0, -268.0), (-266.0, -259.0), (-257.0, -249.0),
+    ], start=1):
+        add_clean_curb_sidewalk([(150.4, za), (150.4, 0.5 * (za + zb)), (150.4, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ11_west_walk_{seg_i}")
+    # 2B) MZ-12 Justus-von-Liebig / MZ12_N1 north frontage (z=-228.4, x=338..375, side=+1)
+    add_clean_curb_sidewalk([(338.0, -228.4), (346.5, -228.4), (356.0, -228.4), (366.0, -228.4), (375.0, -228.4)], side=+1.0, foot_w=1.30, name="K_MZ12_north_walk")
+    # 2C) MZ-15 East frontage terrain-hugging sidewalk segments (x=764.8, side=-1)
+    for seg_i, (za, zb) in enumerate([
+        (-410.0, -405.0), (-394.0, -388.0), (-387.0, -379.0), (-370.0, -364.0),
+    ], start=1):
+        add_clean_curb_sidewalk([(764.8, za), (764.8, 0.5 * (za + zb)), (764.8, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ15_east_walk_s{seg_i}")
+    for seg_i, (za, zb) in enumerate([
+        (-284.0, -278.0), (-266.0, -261.0), (-259.0, -252.0),
+        (-251.0, -246.0), (-246.0, -240.0),
+    ], start=1):
+        add_clean_curb_sidewalk([(764.8, za), (764.8, 0.5 * (za + zb)), (764.8, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ15_east_walk_n{seg_i}")
 
     # ==========================================================================
     # SECTION 3: MANICURED ALPHA-MASK HEDGES & GARDEN FRONTAGES (replace bare GM_VERGE)
@@ -1363,7 +1475,7 @@ def build_scene():
         if any(scene.is_asphalt(p[0], p[1]) for p in pts_h):
             print(f"  [skip hedge seed={seed}] on asphalt")
             continue
-        _add_compact_hedge(scene, pts_h, height=hh, width=hw, seed=seed, spacing=1.55)
+        _add_compact_hedge(scene, pts_h, height=hh, width=hw, seed=seed, spacing=1.30)
         TELEM["hedges"].append({"p0": [round(pts_h[0][0], 1), round(pts_h[0][1], 1)], "p1": [round(pts_h[-1][0], 1), round(pts_h[-1][1], 1)]})
 
     # ==========================================================================
@@ -1377,41 +1489,40 @@ def build_scene():
                     return False
         return True
 
-    # MZ-11 West Junction tactile pads + gully
+    # MZ-11 West Junction tactile pads + gully (all on flat, off-asphalt spots)
     for wx, wz, yw, st in [
-        (238.2, -312.0, 0.0, "blister"),
-        (240.6, -311.8, 0.0, "ribbed"),
+        (236.7, -312.5, 0.0, "blister"),
+        (240.95, -310.25, 0.0, "ribbed"),
         (234.2, -305.8, 90.0, "blister"),
     ]:
-        if _safe_for_pad(wx, wz, 0.55):
-            _emit_tactile_pad(scene, wx, wz, yaw_deg=yw, style=st, size=0.68, height=0.038)
-    if _safe_for_pad(245.0, -311.2, 0.45):
-        _emit_gully(scene, 245.0, -311.2, yaw_deg=0.0)
+        if _safe_for_pad(wx, wz, 0.50):
+            _emit_tactile_pad(scene, wx, wz, yaw_deg=yw, style=st, size=0.68)
+    if _safe_for_pad(245.5, -310.45, 0.42):
+        _emit_gully(scene, 245.5, -310.45, yaw_deg=0.0)
 
-    # MZ-12 Justus-von-Liebig crossing tactile pads + gully (on GM_ASPHALT_OLD 10 / sidewalk strip z=-296..-298)
+    # MZ-12 Justus-von-Liebig crossing tactile pads + gully (flat strip z=-295.7)
     for wx, wz, yw, st in [
-        (340.0, -296.6, 0.0, "blister"),
-        (341.1, -296.6, 0.0, "ribbed"),
-        (350.0, -296.5, 0.0, "blister"),
-        (351.1, -296.5, 0.0, "ribbed"),
+        (339.8, -295.7, 0.0, "blister"),
+        (340.9, -295.7, 0.0, "ribbed"),
+        (349.8, -295.7, 0.0, "blister"),
+        (350.9, -295.7, 0.0, "ribbed"),
     ]:
         if _safe_for_pad(wx, wz, 0.50):
-            _emit_tactile_pad(scene, wx, wz, yaw_deg=yw, style=st, size=0.66, height=0.038)
+            _emit_tactile_pad(scene, wx, wz, yaw_deg=yw, style=st, size=0.66)
     if _safe_for_pad(348.2, -297.9, 0.40):
         _emit_gully(scene, 348.2, -297.9, yaw_deg=0.0)
 
-    # MZ-15 FEA Nordhoff Crossing crisp elevated tactile pads + cast-iron gullies
+    # MZ-15 FEA Nordhoff Crossing tactile pads + cast-iron gullies (flat, off-asphalt)
     for wx, wz, yw, st in [
-        (700.0, -359.4, 90.0, "ribbed"),
-        (712.0, -359.4, 90.0, "blister"),
-        (711.0, -359.4, 90.0, "ribbed"),
-        (734.0, -357.8, 90.0, "ribbed"),
-        (751.6, -345.2, 0.0, "blister"),
-        (750.6, -345.2, 0.0, "ribbed"),
-        (747.0, -338.2, 90.0, "blister"),
+        (701.0, -359.4, 90.0, "ribbed"),
+        (707.5, -357.0, 90.0, "blister"),
+        (708.2, -357.0, 90.0, "ribbed"),
+        (747.0, -338.7, 90.0, "blister"),
+        (747.7, -338.7, 90.0, "ribbed"),
+        (750.1, -343.2, 0.0, "blister"),
     ]:
-        if _safe_for_pad(wx, wz, 0.48):
-            _emit_tactile_pad(scene, wx, wz, yaw_deg=yw, style=st, size=0.68, height=0.038)
+        if _safe_for_pad(wx, wz, 0.44):
+            _emit_tactile_pad(scene, wx, wz, yaw_deg=yw, style=st, size=0.64)
     for wx, wz, yw in [
         (750.2, -339.2, 0.0),
         (730.2, -359.8, 90.0),
@@ -1464,7 +1575,7 @@ def build_scene():
         ("10", (764.2, -241.0), "birch", 0.76, 155.0),
         ("11", (764.2, -371.5), "linden", 0.80, 230.0),
         ("12", (764.2, -392.0), "oak", 0.84, 310.0),
-        ("13", (765.0, -417.5), "birch", 0.76, 45.0),
+        ("13", (762.0, -408.0), "birch", 0.76, 45.0),
         ("14", (586.0, -309.2), "linden", 0.80, 130.0),
     ]
     for idx_s, pt, sp, sc, yw in tree_specs:

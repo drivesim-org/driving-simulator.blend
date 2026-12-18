@@ -431,6 +431,9 @@ def main():
         if gid == "bz_z4_streetscape_roundabouts":
             ent["groundMask"] = z4_fea_seam_ground_masks()
             ent["drivableDecks"] = z4_fea_seam_drivable_decks()
+        if gid == "bz_z4_rathaus_shell_kirchbaunaer":
+            # LIVE-12: suppress native procedural bus stop (H) inside Shell forecourt
+            ent["stopMasks"] = [{"minX": 979.0, "maxX": 1020.0, "minZ": -222.0, "maxZ": -178.0}]
         owned_entries.append(ent)
 
     tree_entries = zhu.get_z4_street_trees(guard)

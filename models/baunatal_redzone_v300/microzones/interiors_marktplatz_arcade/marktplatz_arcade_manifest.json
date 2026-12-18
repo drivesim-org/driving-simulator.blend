@@ -9,8 +9,8 @@
   "anchor_y": 204.072,
   "radius": 96.0,
   "glb": "landmarks/bz_marktplatz_arcade_interior.glb",
-  "glb_size_mib": 1.7964,
-  "total_verts": 19695,
+  "glb_size_mib": 1.7538,
+  "total_verts": 18298,
   "total_tris": 12150,
   "road_hits": 0,
   "road_hit_samples": [],
@@ -117,8 +117,8 @@
       "maxX": 907.34,
       "minZ": -43.39,
       "maxZ": -42.51,
-      "minY": 203.834,
-      "maxY": 207.734,
+      "minY": 203.82,
+      "maxY": 207.72,
       "kind": "tg_pylon"
     },
     {
@@ -126,8 +126,8 @@
       "maxX": 905.92,
       "minZ": -43.97,
       "maxZ": -43.53,
-      "minY": 203.864,
-      "maxY": 205.284,
+      "minY": 203.849,
+      "maxY": 205.269,
       "kind": "schranke_pedestal"
     },
     {
@@ -135,8 +135,8 @@
       "maxX": 921.01,
       "minZ": -49.43,
       "maxZ": -49.21,
-      "minY": 203.904,
-      "maxY": 204.894,
+      "minY": 203.758,
+      "maxY": 204.748,
       "kind": "bollard"
     },
     {
@@ -144,8 +144,8 @@
       "maxX": 921.01,
       "minZ": -43.89,
       "maxZ": -43.67,
-      "minY": 203.772,
-      "maxY": 204.762,
+      "minY": 203.99,
+      "maxY": 204.98,
       "kind": "bollard"
     },
     {
@@ -324,7 +324,7 @@
       "maxX": 867.56,
       "minZ": -116.31,
       "maxZ": -115.89,
-      "minY": 205.134,
+      "minY": 205.051,
       "maxY": 209.445,
       "kind": "arcade_pier"
     },
@@ -333,7 +333,7 @@
       "maxX": 867.56,
       "minZ": -112.76,
       "maxZ": -112.34,
-      "minY": 205.039,
+      "minY": 204.964,
       "maxY": 209.394,
       "kind": "arcade_pier"
     },
@@ -342,7 +342,7 @@
       "maxX": 867.56,
       "minZ": -110.0,
       "maxZ": -109.58,
-      "minY": 204.987,
+      "minY": 204.973,
       "maxY": 209.354,
       "kind": "arcade_pier"
     },
@@ -351,7 +351,7 @@
       "maxX": 867.56,
       "minZ": -106.8,
       "maxZ": -106.38,
-      "minY": 205.085,
+      "minY": 204.903,
       "maxY": 209.308,
       "kind": "arcade_pier"
     },
@@ -360,7 +360,7 @@
       "maxX": 867.56,
       "minZ": -103.6,
       "maxZ": -103.18,
-      "minY": 205.126,
+      "minY": 204.943,
       "maxY": 209.261,
       "kind": "arcade_pier"
     },
@@ -369,7 +369,7 @@
       "maxX": 867.56,
       "minZ": -100.32,
       "maxZ": -99.9,
-      "minY": 205.176,
+      "minY": 205.135,
       "maxY": 209.214,
       "kind": "arcade_pier"
     },
@@ -378,7 +378,7 @@
       "maxX": 867.56,
       "minZ": -97.06,
       "maxZ": -96.64,
-      "minY": 204.943,
+      "minY": 204.785,
       "maxY": 209.167,
       "kind": "arcade_pier"
     },
@@ -387,8 +387,8 @@
       "maxX": 882.26,
       "minZ": -109.07,
       "maxZ": -108.63,
-      "minY": 204.687,
-      "maxY": 206.957,
+      "minY": 204.55,
+      "maxY": 206.82,
       "kind": "wayfinding_kiosk"
     },
     {
@@ -396,8 +396,8 @@
       "maxX": 875.0,
       "minZ": -116.325,
       "maxZ": -115.475,
-      "minY": 204.865,
-      "maxY": 206.045,
+      "minY": 204.81,
+      "maxY": 205.99,
       "kind": "planter"
     },
     {
@@ -405,8 +405,8 @@
       "maxX": 887.0,
       "minZ": -116.325,
       "maxZ": -115.475,
-      "minY": 204.721,
-      "maxY": 205.901,
+      "minY": 204.649,
+      "maxY": 205.829,
       "kind": "planter"
     },
     {
@@ -414,8 +414,8 @@
       "maxX": 876.52,
       "minZ": -109.21,
       "maxZ": -108.69,
-      "minY": 204.856,
-      "maxY": 205.886,
+      "minY": 204.784,
+      "maxY": 205.814,
       "kind": "bench"
     },
     {
@@ -423,8 +423,8 @@
       "maxX": 890.52,
       "minZ": -109.21,
       "maxZ": -108.69,
-      "minY": 204.156,
-      "maxY": 205.186,
+      "minY": 204.031,
+      "maxY": 205.061,
       "kind": "bench"
     },
     {
@@ -432,8 +432,8 @@
       "maxX": 871.12,
       "minZ": -109.05,
       "maxZ": -108.85,
-      "minY": 205.091,
-      "maxY": 207.061,
+      "minY": 205.014,
+      "maxY": 206.984,
       "kind": "cart_sign"
     },
     {
@@ -441,8 +441,8 @@
       "maxX": 866.52,
       "minZ": -93.25,
       "maxZ": -91.95,
-      "minY": 205.242,
-      "maxY": 206.402,
+      "minY": 205.025,
+      "maxY": 206.185,
       "kind": "planter"
     },
     {
@@ -450,8 +450,8 @@
       "maxX": 866.52,
       "minZ": -75.45,
       "maxZ": -74.15,
-      "minY": 204.976,
-      "maxY": 206.136,
+      "minY": 204.682,
+      "maxY": 205.842,
       "kind": "planter"
     }
   ],
@@ -513,11 +513,11 @@
       "tris": 4644
     },
     "FS_DRIVABLE_ArcadeWalkway": {
-      "verts": 8808,
+      "verts": 7792,
       "tris": 6284
     },
     "FS_DRIVABLE_ForecourtPave": {
-      "verts": 1795,
+      "verts": 1414,
       "tris": 1212
     },
     "FS_DRIVABLE_TGDeck": {
@@ -535,9 +535,9 @@
     "blend_materials": 1,
     "names": [
       "FS_DRIVABLE_PavePaving",
+      "FS_DRIVABLE_PlazaPaving",
       "FS_DRIVABLE_TGFloorConcrete",
       "FS_DRIVABLE_TGRampConcrete",
-      "FS_DRIVABLE_WalkPaving",
       "MZ_ApothekeBlue",
       "MZ_ApothekeGreen",
       "MZ_ApothekeRed",
@@ -656,7 +656,7 @@
     "drivable_decks_count": 2
   },
   "hard_gates": {
-    "size_mib": 1.7964,
+    "size_mib": 1.7538,
     "sof2": 0,
     "webp": 0,
     "draco": 0,

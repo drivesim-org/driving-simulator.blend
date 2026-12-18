@@ -4,10 +4,10 @@
   "id": "bz_mz09_10_stadtpark_wall",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_09_10_stadtpark_wall/exports/bz_mz09_10_stadtpark_wall.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz09_10_stadtpark_wall.glb",
-  "size_mib": 2.2252,
+  "size_mib": 2.4629,
   "within_2_50_mib": true,
   "actual_bbox": [
-    508.92,
+    508.91,
     796.53,
     -806.16,
     -585.85
@@ -48,27 +48,27 @@
   "kerb_profiles": [
     {
       "name": "C_AmStadtpark12_front",
-      "n_pts": 4,
-      "max_curv": 0.01489,
+      "n_pts": 16,
+      "max_curv": 0.01476,
       "allowed": 0.015
     },
     {
       "name": "C_EastGarageA_west",
-      "n_pts": 3,
-      "max_curv": 0.00051,
+      "n_pts": 13,
+      "max_curv": 0.00181,
       "allowed": 0.015
     },
     {
       "name": "C_EastGarageB_west",
-      "n_pts": 3,
-      "max_curv": 0.00612,
+      "n_pts": 19,
+      "max_curv": 0.00549,
       "allowed": 0.015
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.2252,
+    "size_mib": 2.4629,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -78,7 +78,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.01489,
+    "wavy_curb_max_curv": 0.01476,
     "max_parking_above_fsb_m": 0.0,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": null,
@@ -175,20 +175,20 @@
     "kerb_profiles": [
       {
         "name": "C_AmStadtpark12_front",
-        "n_pts": 4,
-        "max_curv": 0.01489,
+        "n_pts": 16,
+        "max_curv": 0.01476,
         "allowed": 0.015
       },
       {
         "name": "C_EastGarageA_west",
-        "n_pts": 3,
-        "max_curv": 0.00051,
+        "n_pts": 13,
+        "max_curv": 0.00181,
         "allowed": 0.015
       },
       {
         "name": "C_EastGarageB_west",
-        "n_pts": 3,
-        "max_curv": 0.00612,
+        "n_pts": 19,
+        "max_curv": 0.00549,
         "allowed": 0.015
       }
     ],

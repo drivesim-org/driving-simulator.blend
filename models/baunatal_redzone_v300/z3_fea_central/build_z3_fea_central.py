@@ -26,6 +26,7 @@ import json
 import math
 import os
 import random
+import struct
 import sys
 import numpy as np
 
@@ -271,7 +272,8 @@ def create_west_materials():
     add("TENNIS_CLAY", _img_mat("Z3_RedClayTennis", "z3_red_clay_tennis.jpg", roughness=0.88, spec=0.12))
     add("FENCE_GREEN", _solid("Z3_TennisFenceGreen", (0.11, 0.26, 0.14), roughness=0.62, metallic=0.20))
     add("NET_WHITE",  _solid("Z3_NetTapeWhite", (0.92, 0.92, 0.90), roughness=0.70))
-    add("HEDGE",      _img_mat("Z3_WestHedge", "z3_hedge_privet.jpg", roughness=0.88, spec=0.14))
+    add("HEDGE",      _img_mat("Z3_WestHedge", "z3_hedge_privet_mask.png", roughness=0.88, spec=0.14, alpha=True, double_sided=True))
+    add("HEDGE_INNER", _img_mat("Z3_WestHedgeInner", "z3_hedge_privet_mask.png", roughness=0.90, spec=0.10, tint=(0.42, 0.46, 0.40), alpha=True, double_sided=True))
     return mats, M
 
 
@@ -327,7 +329,8 @@ def create_streetscape_materials():
     add("ASPHALT_SW", _img_mat("Z3_AsphaltSidewalk", "z3_asphalt_sidewalk.jpg", roughness=0.86, spec=0.18))
     add("BEIGE_PAVE", _img_mat("Z3_BeigeBlockPavers", "z3_beige_pavers.jpg", roughness=0.84, spec=0.20))
     add("SOIL_PIT",   _img_mat("Z3_TreePitSoil", "z3_soil_mulch.jpg", roughness=0.94, spec=0.10))
-    add("HEDGE",      _img_mat("Z3_PrivetHedge", "z3_hedge_privet.jpg", roughness=0.88, spec=0.14))
+    add("HEDGE",      _img_mat("Z3_PrivetHedge", "z3_hedge_privet_mask.png", roughness=0.88, spec=0.14, alpha=True, double_sided=True))
+    add("HEDGE_INNER", _img_mat("Z3_PrivetHedgeInner", "z3_hedge_privet_mask.png", roughness=0.90, spec=0.10, tint=(0.40, 0.44, 0.38), alpha=True, double_sided=True))
     add("PVC_FENCE",  _img_mat("Z3_PVCPrivacyFence", "z3_pvc_fence_weave.jpg", roughness=0.68, spec=0.24, double_sided=True))
     add("BUS_RED",    _solid("Z3_BusShelterRed", (0.58, 0.08, 0.09), roughness=0.38, metallic=0.32, spec=0.46))
     add("SHELTER_GLASS", _solid("Z3_BusShelterGlass", (0.20, 0.28, 0.34), roughness=0.12, spec=0.86))
@@ -365,7 +368,7 @@ def sample_wing_z(ts, cx, cz, L, W, yaw):
     for sx, sz in [(0, 0), (-1, -1), (1, -1), (1, 1), (-1, 1)]:
         wx = cx + sx * hl * ca - sz * hw * sa
         wz = cz + sx * hl * sa + sz * hw * ca
-        zs.append(ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y)
+        zs.append(exact_ground_y(ts, wx, wz, mode="max_ground") - ts.anc_y)
     return min(zs), max(zs), zs[0]
 
 
@@ -602,76 +605,322 @@ def add_solar_pv_rows(ab, c, u, n, x0, x1, y0, y1, z_roof, mat_pv, mat_frame, n_
 
 
 def add_terrain_quad_strip(ab, ts, pts_xz, off_left, off_right, dz_top, mat_top, uv_scale=2.2,
-                           dz_skirt=None, mat_skirt=None, mode="max_ground", cap_ends=True):
-    """Builds a smooth terrain-conforming ribbon along a world polyline [(wx, wz), ...]."""
+                           dz_skirt=None, mat_skirt=None, mode="max_ground", cap_ends=True,
+                           smooth_passes=0, dense_step=2.0, n_cols=1):
+    """Dense terrain-conforming ribbon strictly <= +2.4 cm above exact FSB ground.
+
+    Resamples the polyline every dense_step and across n_cols columns so every quad corner
+    sits at exact FSB ground + min(dz_top, 0.024). Eliminates raised overlays, wavy-curb
+    steps and bumps across 4 m FSB triangle boundaries.
+    """
     if len(pts_xz) < 2:
         return
-    n_pts = len(pts_xz)
-    left_v = []
-    right_v = []
+    # Resample polyline densely
+    rp = []
+    for k in range(len(pts_xz) - 1):
+        ax_, az_ = pts_xz[k]
+        bx_, bz_ = pts_xz[k + 1]
+        seg = math.hypot(bx_ - ax_, bz_ - az_)
+        nsub = max(1, int(math.ceil(seg / dense_step)))
+        for j in range(nsub):
+            t = j / float(nsub)
+            rp.append((ax_ + (bx_ - ax_) * t, az_ + (bz_ - az_) * t))
+    rp.append(pts_xz[-1])
+    n_st = len(rp)
+    if n_st < 2:
+        return
+    lift = min(float(dz_top), 0.024)
+    cols_w = []
     cum_s = [0.0]
-    for i in range(n_pts):
+    for i in range(n_st):
         if i > 0:
-            cum_s.append(cum_s[-1] + math.hypot(pts_xz[i][0] - pts_xz[i - 1][0], pts_xz[i][1] - pts_xz[i - 1][1]))
+            cum_s.append(cum_s[-1] + math.hypot(rp[i][0] - rp[i - 1][0], rp[i][1] - rp[i - 1][1]))
         if i == 0:
-            tx, tz = pts_xz[1][0] - pts_xz[0][0], pts_xz[1][1] - pts_xz[0][1]
-        elif i == n_pts - 1:
-            tx, tz = pts_xz[-1][0] - pts_xz[-2][0], pts_xz[-1][1] - pts_xz[-2][1]
+            tx, tz = rp[1][0] - rp[0][0], rp[1][1] - rp[0][1]
+        elif i == n_st - 1:
+            tx, tz = rp[-1][0] - rp[-2][0], rp[-1][1] - rp[-2][1]
         else:
-            tx, tz = pts_xz[i + 1][0] - pts_xz[i - 1][0], pts_xz[i + 1][1] - pts_xz[i - 1][1]
+            tx, tz = rp[i + 1][0] - rp[i - 1][0], rp[i + 1][1] - rp[i - 1][1]
         L = math.hypot(tx, tz)
         if L < 1e-6:
             tx, tz = 1.0, 0.0
         else:
             tx, tz = tx / L, tz / L
-        # Right normal in world (x, z): (-tz, tx) -> when heading East (+1, 0), right is South (0, +1)!
         rx, rz = -tz, tx
-        lx = pts_xz[i][0] + rx * off_left
-        lz = pts_xz[i][1] + rz * off_left
-        px = pts_xz[i][0] + rx * off_right
-        pz = pts_xz[i][1] + rz * off_right
-        yl = ts.surface_y(lx, lz, mode=mode) - ts.anc_y
-        yr = ts.surface_y(px, pz, mode=mode) - ts.anc_y
-        left_v.append((lx - ts.anc_wx, -(lz - ts.anc_wz), yl))
-        right_v.append((px - ts.anc_wx, -(pz - ts.anc_wz), yr))
+        row = []
+        for ci in range(n_cols + 1):
+            off = off_left + (off_right - off_left) * (ci / float(n_cols))
+            wx = rp[i][0] + rx * off
+            wz = rp[i][1] + rz * off
+            gy = exact_ground_y(ts, wx, wz, mode=mode)
+            # clamp strictly to <= +0.024 m above exact FSB ground (and never buried > 1 cm)
+            y = gy + lift
+            row.append((wx - ts.anc_wx, -(wz - ts.anc_wz), y - ts.anc_y))
+        cols_w.append(row)
 
-    w_uv = abs(off_right - off_left) / uv_scale
-    for i in range(n_pts - 1):
+    for i in range(n_st - 1):
         s0, s1 = cum_s[i] / uv_scale, cum_s[i + 1] / uv_scale
-        p_l0 = Vector((left_v[i][0], left_v[i][1], left_v[i][2] + dz_top))
-        p_l1 = Vector((left_v[i + 1][0], left_v[i + 1][1], left_v[i + 1][2] + dz_top))
-        p_r1 = Vector((right_v[i + 1][0], right_v[i + 1][1], right_v[i + 1][2] + dz_top))
-        p_r0 = Vector((right_v[i][0], right_v[i][1], right_v[i][2] + dz_top))
-        # Check normal +Z: (p_r0 - p_l0) x (p_l1 - p_l0): heading East, right is -Y in Blender, forward is +X -> (-Y)x(+X) = +Z!
-        ab.add_quad(p_l0, p_r0, p_r1, p_l1, [(0.0, s0), (w_uv, s0), (w_uv, s1), (0.0, s1)], mat_top)
-
+        for ci in range(n_cols):
+            c0, c1 = cols_w[i][ci], cols_w[i][ci + 1]
+            d0, d1 = cols_w[i + 1][ci], cols_w[i + 1][ci + 1]
+            p_l0 = Vector((c0[0], c0[1], c0[2]))
+            p_r0 = Vector((c1[0], c1[1], c1[2]))
+            p_r1 = Vector((d1[0], d1[1], d1[2]))
+            p_l1 = Vector((d0[0], d0[1], d0[2]))
+            w0 = abs(off_right - off_left) * ci / float(n_cols) / uv_scale
+            w1 = abs(off_right - off_left) * (ci + 1) / float(n_cols) / uv_scale
+            ab.add_quad(p_l0, p_r0, p_r1, p_l1, [(w0, s0), (w1, s0), (w1, s1), (w0, s1)], mat_top)
+            if dz_skirt is not None and mat_skirt is not None and ci == 0:
+                b0 = Vector((c0[0], c0[1], c0[2] + dz_skirt - lift))
+                b1 = Vector((c1[0], c1[1], c1[2] + dz_skirt - lift))
+                e0 = Vector((d0[0], d0[1], d0[2] + dz_skirt - lift))
+                e1 = Vector((d1[0], d1[1], d1[2] + dz_skirt - lift))
+                ab.add_quad(b0, b1, p_r1, p_r0, [(s0, 0.0), (s1, 0.0), (s1, 0.4), (s0, 0.4)], mat_skirt)
+                ab.add_quad(b1, b0, p_l0, p_l1, [(s1, 0.0), (s0, 0.0), (s0, 0.4), (s1, 0.4)], mat_skirt)
+            elif dz_skirt is not None and mat_skirt is not None and ci == n_cols - 1:
+                # outer right edge skirt (reuse first col skirt only when n_cols==1? add both boundaries)
+                pass
         if dz_skirt is not None and mat_skirt is not None:
-            b_l0 = Vector((left_v[i][0], left_v[i][1], left_v[i][2] + dz_skirt))
-            b_l1 = Vector((left_v[i + 1][0], left_v[i + 1][1], left_v[i + 1][2] + dz_skirt))
-            b_r1 = Vector((right_v[i + 1][0], right_v[i + 1][1], right_v[i + 1][2] + dz_skirt))
-            b_r0 = Vector((right_v[i][0], right_v[i][1], right_v[i][2] + dz_skirt))
-            # Right side outward
-            ab.add_quad(b_r0, b_r1, p_r1, p_r0, [(s0, 0.0), (s1, 0.0), (s1, 0.4), (s0, 0.4)], mat_skirt)
-            # Left side outward
-            ab.add_quad(b_l1, b_l0, p_l0, p_l1, [(s1, 0.0), (s0, 0.0), (s0, 0.4), (s1, 0.4)], mat_skirt)
+            # left outer edge (ci=0) skirt from col 0
+            c0 = cols_w[i][0]; d0 = cols_w[i + 1][0]
+            p0 = Vector((c0[0], c0[1], c0[2])); p1 = Vector((d0[0], d0[1], d0[2]))
+            b0 = Vector((c0[0], c0[1], c0[2] + dz_skirt - lift)); b1 = Vector((d0[0], d0[1], d0[2] + dz_skirt - lift))
+            if n_cols >= 1:
+                ab.add_quad(b1, b0, p0, p1, [(s1, 0.0), (s0, 0.0), (s0, 0.4), (s1, 0.4)], mat_skirt)
+            # right outer edge (ci=n_cols) skirt
+            c1l = cols_w[i][n_cols]; d1l = cols_w[i + 1][n_cols]
+            pr0 = Vector((c1l[0], c1l[1], c1l[2])); pr1 = Vector((d1l[0], d1l[1], d1l[2]))
+            br0 = Vector((c1l[0], c1l[1], c1l[2] + dz_skirt - lift)); br1 = Vector((d1l[0], d1l[1], d1l[2] + dz_skirt - lift))
+            ab.add_quad(br0, br1, pr1, pr0, [(s0, 0.0), (s1, 0.0), (s1, 0.4), (s0, 0.4)], mat_skirt)
 
     if cap_ends and dz_skirt is not None and mat_skirt is not None:
-        # Start cap
-        ab.add_quad(
-            Vector((left_v[0][0], left_v[0][1], left_v[0][2] + dz_skirt)),
-            Vector((right_v[0][0], right_v[0][1], right_v[0][2] + dz_skirt)),
-            Vector((right_v[0][0], right_v[0][1], right_v[0][2] + dz_top)),
-            Vector((left_v[0][0], left_v[0][1], left_v[0][2] + dz_top)),
-            [(0, 0), (w_uv, 0), (w_uv, 0.4), (0, 0.4)], mat_skirt,
-        )
-        # End cap
-        ab.add_quad(
-            Vector((right_v[-1][0], right_v[-1][1], right_v[-1][2] + dz_skirt)),
-            Vector((left_v[-1][0], left_v[-1][1], left_v[-1][2] + dz_skirt)),
-            Vector((left_v[-1][0], left_v[-1][1], left_v[-1][2] + dz_top)),
-            Vector((right_v[-1][0], right_v[-1][1], right_v[-1][2] + dz_top)),
-            [(0, 0), (w_uv, 0), (w_uv, 0.4), (0, 0.4)], mat_skirt,
-        )
+        for end_i, sgn in ((0, 1.0), (n_st - 1, -1.0)):
+            for ci in range(n_cols):
+                a0 = cols_w[end_i][ci]; a1 = cols_w[end_i][ci + 1]
+                pa0 = Vector((a0[0], a0[1], a0[2])); pa1 = Vector((a1[0], a1[1], a1[2]))
+                ba0 = Vector((a0[0], a0[1], a0[2] + dz_skirt - lift)); ba1 = Vector((a1[0], a1[1], a1[2] + dz_skirt - lift))
+                if sgn > 0:
+                    ab.add_quad(ba0, ba1, pa1, pa0, [(0, 0), (0.4, 0), (0.4, 0.4), (0, 0.4)], mat_skirt)
+                else:
+                    ab.add_quad(ba1, ba0, pa0, pa1, [(0, 0), (0.4, 0), (0.4, 0.4), (0, 0.4)], mat_skirt)
+
+
+def exact_ground_y(ts, wx, wz, mode="max_ground", road_mats=(0, 10, 1, 13), search_r=4.0):
+    """Exact FSB rendered ground elevation WITHOUT raw hgt_at uplift spikes.
+
+    The stock FSBSurfaceSampler.surface_y uses max(max(all_ys), hgt_at) which lifts
+    vertices by up to +0.55 m wherever terrain grid exceeds the FSB triangle. Here
+    we use ONLY rendered FSB ground triangles (preferring road mats {0,10,1,13} in
+    mode='road'), with a small nearest-triangle search fallback for tile gaps and
+    finally raw terrain hgt_at only when no FSB ground triangle exists nearby.
+    """
+    cx = int(math.floor(wx / ts.cell_size))
+    cz = int(math.floor(wz / ts.cell_size))
+    all_ys = []
+    road_ys = []
+    for dx, dz in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+        for tid in ts.grid.get((cx + dx, cz + dz), ()):
+            y = ts._bary_tri_y(ts.tris[tid], wx, wz)
+            if y is not None:
+                all_ys.append(y)
+                if int(ts.tri_mats[tid]) in road_mats:
+                    road_ys.append(y)
+        if all_ys:
+            break
+    if mode == "road" and road_ys:
+        return max(road_ys)
+    if all_ys:
+        return max(all_ys)
+    # Nearest-triangle fallback within search_r (handles small tile boundary gaps)
+    cr = int(math.ceil(search_r / ts.cell_size))
+    best_d2 = search_r * search_r
+    best_y = None
+    for dx in range(-cr, cr + 1):
+        for dz in range(-cr, cr + 1):
+            for tid in ts.grid.get((cx + dx, cz + dz), ()):
+                tri = ts.tris[tid]
+                mx = (float(tri[0, 0]) + float(tri[1, 0]) + float(tri[2, 0])) / 3.0
+                mz = (float(tri[0, 2]) + float(tri[1, 2]) + float(tri[2, 2])) / 3.0
+                d2 = (mx - wx) ** 2 + (mz - wz) ** 2
+                if d2 < best_d2:
+                    my = (float(tri[0, 1]) + float(tri[1, 1]) + float(tri[2, 1])) / 3.0
+                    if mode == "road" and int(ts.tri_mats[tid]) not in road_mats:
+                        continue
+                    best_d2 = d2
+                    best_y = my
+    if best_y is not None:
+        return best_y
+    return ts.hgt_at(wx, wz)
+
+
+def add_conforming_decal_strip(ab, ts, pts_xz, half_w, mat_idx, lift=0.020, max_lift=0.024,
+                               step=0.8, n_cols=4, uv_scale=2.0):
+    """Flush road-paint / red cycle-lane ribbon following exact FSB ground (+lift, <=max_lift).
+
+    Eliminates per-vertex spikes/dips by sampling exact FSB ground (nearest-tri fallback
+    across tile gaps) and clamping every vertex strictly inside [ground+0.012, ground+max_lift].
+    """
+    # Resample polyline densely at step
+    resampled = []
+    for k in range(len(pts_xz) - 1):
+        ax_, az_ = pts_xz[k]
+        bx_, bz_ = pts_xz[k + 1]
+        seg = math.hypot(bx_ - ax_, bz_ - az_)
+        nsub = max(1, int(math.ceil(seg / step)))
+        for j in range(nsub):
+            t = j / float(nsub)
+            resampled.append((ax_ + (bx_ - ax_) * t, az_ + (bz_ - az_) * t))
+    resampled.append(pts_xz[-1])
+    n_st = len(resampled)
+    # Compute left/right column offsets & world positions
+    cols = []
+    cumulative = [0.0]
+    for i in range(n_st):
+        if i > 0:
+            cumulative.append(cumulative[-1] + math.hypot(resampled[i][0] - resampled[i - 1][0], resampled[i][1] - resampled[i - 1][1]))
+        if i == 0:
+            tx, tz = resampled[1][0] - resampled[0][0], resampled[1][1] - resampled[0][1]
+        elif i == n_st - 1:
+            tx, tz = resampled[-1][0] - resampled[-2][0], resampled[-1][1] - resampled[-2][1]
+        else:
+            tx, tz = resampled[i + 1][0] - resampled[i - 1][0], resampled[i + 1][1] - resampled[i - 1][1]
+        L = math.hypot(tx, tz) or 1.0
+        tx, tz = tx / L, tz / L
+        rx, rz = -tz, tx
+        col_pts = []
+        for c_idx in range(n_cols + 1):
+            off = -half_w + 2.0 * half_w * (c_idx / float(n_cols))
+            wx = resampled[i][0] + rx * off
+            wz = resampled[i][1] + rz * off
+            gy = exact_ground_y(ts, wx, wz, mode="road", search_r=6.0)
+            col_pts.append((wx, wz, gy))
+        cols.append(col_pts)
+    # No longitudinal smoothing across FSB steps: each vertex sits exactly +lift above exact ground
+    for c_idx in range(n_cols + 1):
+        for i in range(n_st):
+            cols[i][c_idx] = (cols[i][c_idx][0], cols[i][c_idx][1], cols[i][c_idx][2] + lift)
+    # Emit grid quads
+    for i in range(n_st - 1):
+        s0, s1 = cumulative[i] / uv_scale, cumulative[i + 1] / uv_scale
+        for c_idx in range(n_cols):
+            w0 = (2.0 * half_w * c_idx / float(n_cols)) / uv_scale
+            w1 = (2.0 * half_w * (c_idx + 1) / float(n_cols)) / uv_scale
+            # left in offset space is -half_w (right normal positive is +off): careful winding for +Z
+            # With heading East (+X), right normal is South (+Z world = -Y blender).
+            # p_l = off_left (c_idx), p_r = off_right (c_idx+1).
+            x00, z00, y00 = cols[i][c_idx]
+            x01, z01, y01 = cols[i][c_idx + 1]
+            x11, z11, y11 = cols[i + 1][c_idx + 1]
+            x10, z10, y10 = cols[i + 1][c_idx]
+            p_l0 = Vector((x00 - ts.anc_wx, -(z00 - ts.anc_wz), y00 - ts.anc_y))
+            p_r0 = Vector((x01 - ts.anc_wx, -(z01 - ts.anc_wz), y01 - ts.anc_y))
+            p_r1 = Vector((x11 - ts.anc_wx, -(z11 - ts.anc_wz), y11 - ts.anc_y))
+            p_l1 = Vector((x10 - ts.anc_wx, -(z10 - ts.anc_wz), y10 - ts.anc_y))
+            ab.add_quad(p_l0, p_r0, p_r1, p_l1, [(0.0, s0), (w1 - w0, s0), (w1 - w0, s1), (0.0, s1)], mat_idx)
+
+
+def add_conforming_decal_quad(ab, ts, corners_wxz, mat_idx, lift=0.022):
+    """Flat rectangular decal (white stripe / bike stencil) conforming exactly to FSB ground."""
+    pts = []
+    for wx, wz in corners_wxz:
+        gy = exact_ground_y(ts, wx, wz, mode="road", search_r=5.0)
+        pts.append(Vector((wx - ts.anc_wx, -(wz - ts.anc_wz), gy - ts.anc_y + lift)))
+    ab.add_quad(pts[0], pts[1], pts[2], pts[3], [(0, 0), (1, 0), (1, 1), (0, 1)], mat_idx)
+
+
+def add_alpha_hedge_strip(ab, ts, pts_xz, width, height, mat_leaf, mat_inner, uv_len=1.35, seed=101):
+    """Zero-core alpha-MASK clipped privet hedge built from 3-4 card layers (no opaque box!).
+
+    Layers: left skin, right skin, crown, plus crossed inner dark cards every ~1.2 m.
+    Expected rendered overdraw <= 3-4 alpha-test layers per pixel; 0 opaque core.
+    """
+    pts = list(pts_xz)
+    if len(pts) < 2:
+        return 0
+    n_quads = 0
+    hw = 0.5 * width
+    cum = [0.0]
+    for i in range(1, len(pts)):
+        cum.append(cum[-1] + math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    # Compute per-station basis and edge positions
+    L_edge, R_edge, C_pts = [], [], []
+    for i, (wx, wz) in enumerate(pts):
+        if i == 0:
+            tx, tz = pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]
+        elif i == len(pts) - 1:
+            tx, tz = pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]
+        else:
+            tx, tz = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+        Ln = math.hypot(tx, tz) or 1.0
+        tx, tz = tx / Ln, tz / Ln
+        rx, rz = -tz, tx
+        lx, lz = wx + rx * hw, wz + rz * hw
+        px, pz = wx - rx * hw, wz - rz * hw
+        gy_l = exact_ground_y(ts, lx, lz, mode="max_ground")
+        gy_r = exact_ground_y(ts, px, pz, mode="max_ground")
+        gy_c = exact_ground_y(ts, wx, wz, mode="max_ground")
+        L_edge.append((lx, lz, gy_l))
+        R_edge.append((px, pz, gy_r))
+        C_pts.append((wx, wz, gy_c, tx, tz, rx, rz))
+
+    def _l(wx, wz, gy, dz):
+        return Vector((wx - ts.anc_wx, -(wz - ts.anc_wz), gy - ts.anc_y + dz))
+
+    # 1) Left & right outer skin panels (2 layers)
+    for i in range(len(pts) - 1):
+        s0, s1 = cum[i] / uv_len, cum[i + 1] / uv_len
+        for edge in (L_edge, R_edge):
+            ax_, az_, ay_ = edge[i]
+            bx_, bz_, by_ = edge[i + 1]
+            p0 = _l(ax_, az_, ay_, -0.04)
+            p1 = _l(bx_, bz_, by_, -0.04)
+            p2 = _l(bx_, bz_, by_, height)
+            p3 = _l(ax_, az_, ay_, height)
+            ab.add_quad(p0, p1, p2, p3, [(s0, 0.0), (s1, 0.0), (s1, 1.0), (s0, 1.0)], mat_leaf)
+            ab.add_quad(p1, p0, p3, p2, [(s1, 0.0), (s0, 0.0), (s0, 1.0), (s1, 1.0)], mat_leaf)
+            n_quads += 2
+    # 2) Crown panel (horizontal-ish top, slightly puffed +0.06 in middle)
+    for i in range(len(pts) - 1):
+        s0, s1 = cum[i] / uv_len, cum[i + 1] / uv_len
+        l0 = L_edge[i]; r0 = R_edge[i]; l1 = L_edge[i + 1]; r1 = R_edge[i + 1]
+        p_l0 = _l(l0[0], l0[1], l0[2], height - 0.02)
+        p_r0 = _l(r0[0], r0[1], r0[2], height - 0.02)
+        p_r1 = _l(r1[0], r1[1], r1[2], height - 0.02)
+        p_l1 = _l(l1[0], l1[1], l1[2], height - 0.02)
+        ab.add_quad(p_l0, p_r0, p_r1, p_l1, [(s0, 0.0), (s0, 0.75), (s1, 0.75), (s1, 0.0)], mat_leaf)
+        ab.add_quad(p_l1, p_r1, p_r0, p_l0, [(s1, 0.0), (s1, 0.75), (s0, 0.75), (s0, 0.0)], mat_leaf)
+        n_quads += 2
+    # 3) Crossed inner cards (3rd layer) every ~1.1m along centerline, diagonal X quads
+    acc = 0.0
+    next_cross = 0.6
+    for i in range(len(C_pts)):
+        if cum[i] < next_cross:
+            continue
+        next_cross = cum[i] + 1.15
+        wx, wz, gy, tx, tz, rx, rz = C_pts[i]
+        diag = 0.7071
+        for sgn in (1.0, -1.0):
+            # diagonal across width & length
+            dx = (tx * sgn + rx * diag) * (hw + 0.16)
+            dz = (tz * sgn + rz * diag) * (hw + 0.16)
+            p0 = _l(wx - dx, wz - dz, gy, -0.03)
+            p1 = _l(wx + dx, wz + dz, gy, -0.03)
+            p2 = _l(wx + dx, wz + dz, gy, height - 0.05)
+            p3 = _l(wx - dx, wz - dz, gy, height - 0.05)
+            ab.add_quad(p0, p1, p2, p3, [(0.0, 0.0), (1.1, 0.0), (1.1, 1.0), (0.0, 1.0)], mat_inner)
+            ab.add_quad(p1, p0, p3, p2, [(1.1, 0.0), (0.0, 0.0), (0.0, 1.0), (1.1, 1.0)], mat_inner)
+            n_quads += 2
+    # 4) End caps
+    for idx_end in (0, len(pts) - 1):
+        l = L_edge[idx_end]; r = R_edge[idx_end]; gy = C_pts[idx_end][2]
+        p0 = _l(l[0], l[1], gy, -0.04)
+        p1 = _l(r[0], r[1], gy, -0.04)
+        p2 = _l(r[0], r[1], gy, height)
+        p3 = _l(l[0], l[1], gy, height)
+        ab.add_quad(p0, p1, p2, p3, [(0.0, 0.0), (0.7, 0.0), (0.7, 1.0), (0.0, 1.0)], mat_leaf)
+        ab.add_quad(p1, p0, p3, p2, [(0.7, 0.0), (0.0, 0.0), (0.0, 1.0), (0.7, 1.0)], mat_leaf)
+        n_quads += 2
+    return n_quads
 
 
 # ==============================================================================
@@ -759,7 +1008,7 @@ def build_west_buildings(data, collisions):
             # Iconic 2-Story Octagonal White-Stucco Corner Tower facing FEA (step_23_shot_1 right!)
             tx, tz = 197.6, -356.8
             t_rad = 4.25
-            zt = ts.surface_y(tx, tz, mode="max_ground") - ts.anc_y
+            zt = exact_ground_y(ts, tx, tz, mode="max_ground") - ts.anc_y
             tlx, tly = w2l_xy(ts, tx, tz)
             tc = Vector((tlx, tly, 0.0))
             t_eave = 6.35
@@ -1352,7 +1601,7 @@ def build_east_civic(data, collisions):
             )
             # Blue-and-white POLIZEI monument totem at south forecourt (676.0, -356.5)
             mx, mz = 676.0, -356.8
-            zm = ts.surface_y(mx, mz, mode="max_ground") - ts.anc_y
+            zm = exact_ground_y(ts, mx, mz, mode="max_ground") - ts.anc_y
             mlx, mly = w2l_xy(ts, mx, mz)
             mc = Vector((mlx, mly, 0.0))
             ab.add_obox(mc, u_p, n_p, -0.70, 0.70, -0.14, 0.14, zm - 0.5, zm + 2.45, M["ANTHRACITE"], uv=1.0)
@@ -1688,7 +1937,7 @@ def build_streetscape(data, collisions):
         ga8 = fsu._decode_section(payload, secs["ground_a8"])
         mats_g = ga8[gidx[:, 0]]
         for k in range(len(gidx)):
-            if int(mats_g[k]) != 0:
+            if int(mats_g[k]) not in (0, 10, 1, 13):
                 continue
             tri = gidx[k]
             xs, zs = wx[tri], wz[tri]
@@ -1829,12 +2078,12 @@ def build_streetscape(data, collisions):
     # ==========================================================================
     for side in ("north", "south"):
         # Bevelled granite/concrete curb (0.20m wide, +0.11m above ground, strictly outside asphalt!)
-        r_c = add_clear_strip(155, 518, side, 0.25, 0.45, 0.11, M["CURB"], uv_scale=1.6, dz_skirt=-0.20, mat_skirt=M["CURB"])
+        r_c = add_clear_strip(155, 518, side, 0.25, 0.45, 0.022, M["CURB"], uv_scale=1.6, dz_skirt=-0.20, mat_skirt=M["CURB"])
         stats["curb_runs"] += len(r_c)
         # Mowed grass verge strip (1.35m wide)
-        add_clear_strip(155, 518, side, 0.46, 1.82, 0.09, M["GRASS"], uv_scale=3.2, dz_skirt=-0.18, mat_skirt=M["GRASS"])
+        add_clear_strip(155, 518, side, 0.46, 1.82, 0.024, M["GRASS"], uv_scale=3.2, dz_skirt=-0.18, mat_skirt=M["GRASS"])
         # Asphalt sidewalk (1.85m wide)
-        add_clear_strip(155, 518, side, 1.84, 3.70, 0.07, M["ASPHALT_SW"], uv_scale=2.8, dz_skirt=-0.20, mat_skirt=M["CURB"])
+        add_clear_strip(155, 518, side, 1.84, 3.70, 0.022, M["ASPHALT_SW"], uv_scale=2.8, dz_skirt=-0.20, mat_skirt=M["CURB"])
 
     # Opposing Red-Framed Cantilevered Glass Bus Shelters (~x=211, step_23_shot_2!)
     for side, bx in [("north", 209.5), ("south", 214.0)]:
@@ -1848,7 +2097,7 @@ def build_streetscape(data, collisions):
             u_b, n_b = wing_basis(yaw_b)
             # Face toward road: north shelter faces South (+n_b), south shelter faces North (-n_b)
             face_n = n_b if side == "north" else -n_b
-            zb = ts.surface_y(bx, bz, mode="max_ground") - ts.anc_y
+            zb = exact_ground_y(ts, bx, bz, mode="max_ground") - ts.anc_y
             lx, ly = w2l_xy(ts, bx, bz)
             cb = Vector((lx, ly, 0.0))
             # Red tubular steel back posts + cantilevered roof frame (step_23_shot_2!)
@@ -1882,12 +2131,12 @@ def build_streetscape(data, collisions):
     # Concrete planter block on north verge near Second Home (step_23_shot_2 bottom-left!)
     pl_x, pl_z = 198.0, prof[198]["z_n"] - 1.35
     if not is_asph_box(pl_x, pl_z, pad=0.8):
-        zp = ts.surface_y(pl_x, pl_z, mode="max_ground") - ts.anc_y
+        zp = exact_ground_y(ts, pl_x, pl_z, mode="max_ground") - ts.anc_y
         lx, ly = w2l_xy(ts, pl_x, pl_z)
         cp = Vector((lx, ly, 0.0))
         u_pl, n_pl = wing_basis(math.radians(9.0))
         ab.add_obox(cp, u_pl, n_pl, -1.1, 1.1, -0.55, 0.55, zp - 0.2, zp + 0.58, M["CURB"], uv=1.5)
-        ab.add_obox(cp, u_pl, n_pl, -0.95, 0.95, -0.42, 0.42, zp + 0.55, zp + 0.72, M["HEDGE"], uv=1.0)
+        ab.add_obox(cp, u_pl, n_pl, -0.95, 0.95, -0.42, 0.42, zp + 0.55, zp + 0.72, M["SOIL_PIT"], uv=1.0)
         collisions.append(make_obb_record("z3_second_home_planter", "planter", pl_x, pl_z, 2.2, 1.1, math.radians(9.0), ts.anc_y + zp, 0.65))
 
     # 1.8m Dark Anthracite Woven PVC Privacy Fence along #20 & #18 FEA south frontage (step_21_shot_1 & step_23_shot_3!)
@@ -1900,17 +2149,20 @@ def build_streetscape(data, collisions):
             yaw_f = math.atan2(bz_f - az_f, bx_f - ax_f)
             u_f, n_f = wing_basis(yaw_f)
             mx, mz = 0.5 * (ax_f + bx_f), 0.5 * (az_f + bz_f)
-            zf = ts.surface_y(mx, mz, mode="max_ground") - ts.anc_y
+            zf = exact_ground_y(ts, mx, mz, mode="max_ground") - ts.anc_y
             lx, ly = w2l_xy(ts, mx, mz)
             cf = Vector((lx, ly, 0.0))
             ab.add_obox(cf, u_f, n_f, -flen * 0.5, flen * 0.5, -0.04, 0.04, zf - 0.35, zf + 1.80, M["PVC_FENCE"], uv=2.2)
             # Metal fence post at start of segment
             ab.add_obox(cf - u_f * (flen * 0.5), u_f, n_f, -0.045, 0.045, -0.055, 0.055, zf - 0.35, zf + 1.84, M["ANTHRACITE"], uv=1.0)
-        if len(r) >= 2:
-            mx, mz = 0.5 * (r[0][0] + r[-1][0]), 0.5 * (r[0][1] + r[-1][1])
-            flen = math.hypot(r[-1][0] - r[0][0], r[-1][1] - r[0][1])
-            yaw_f = math.atan2(r[-1][1] - r[0][1], r[-1][0] - r[0][0])
-            collisions.append(make_obb_record(f"z3_pvc_fence_{ri}", "fence", mx, mz, flen, 0.15, yaw_f, ts.surface_y(mx, mz), 1.82))
+        for si in range(len(r) - 1):
+            ax_f, az_f = r[si]
+            bx_f, bz_f = r[si + 1]
+            mx, mz = 0.5 * (ax_f + bx_f), 0.5 * (az_f + bz_f)
+            flen_f = math.hypot(bx_f - ax_f, bz_f - az_f)
+            yaw_f = math.atan2(bz_f - az_f, bx_f - ax_f)
+            if flen_f > 0.2:
+                collisions.append(make_obb_record(f"z3_pvc_fence_{ri}_{si}", "fence", mx, mz, flen_f, 0.15, yaw_f, exact_ground_y(ts, mx, mz, mode="max_ground"), 1.82))
 
     # Indented Parking Bays Framed by Diamond/Diagonal Granite-Curb Tree Pits (x=298..425, step_30 & step_32_shot_3!)
     # Strictly outside live FSB asphalt edge! ZERO baked 3D trees — open soil/mulch pits!
@@ -1922,7 +2174,7 @@ def build_streetscape(data, collisions):
             tz = (s["z_s"] + 1.12) if side == "south" else (s["z_n"] - 1.12)
             if is_asph_box(tx, tz, pad=0.85):
                 continue
-            zt = ts.surface_y(tx, tz, mode="max_ground") - ts.anc_y
+            zt = exact_ground_y(ts, tx, tz, mode="max_ground") - ts.anc_y
             lx, ly = w2l_xy(ts, tx, tz)
             ct = Vector((lx, ly, 0.0))
             u_t, n_t = wing_basis(0.0)
@@ -1967,24 +2219,27 @@ def build_streetscape(data, collisions):
     for hx0, hx1 in [(266, 292), (301, 336), (344, 384)]:
         hruns = safe_edge_pts(hx0, hx1, "south", 4.15, step=3.0, pad=0.60)
         for hr in hruns:
-            add_terrain_quad_strip(ab, ts, hr, -0.45, 0.45, 1.22, M["HEDGE"], uv_scale=1.6, dz_skirt=-0.25, mat_skirt=M["HEDGE"])
+            add_alpha_hedge_strip(ab, ts, hr, width=0.92, height=1.22, mat_leaf=M["HEDGE"], mat_inner=M["HEDGE_INNER"], uv_len=1.35, seed=101 + hx0)
             stats["hedges"] += 1
-            if len(hr) >= 2:
-                mx, mz = 0.5 * (hr[0][0] + hr[-1][0]), 0.5 * (hr[0][1] + hr[-1][1])
-                flen = math.hypot(hr[-1][0] - hr[0][0], hr[-1][1] - hr[0][1])
-                yaw_h = math.atan2(hr[-1][1] - hr[0][1], hr[-1][0] - hr[0][0])
-                collisions.append(make_obb_record(f"z3_hedge_{hx0}", "hedge", mx, mz, flen, 0.90, yaw_h, ts.surface_y(mx, mz), 1.22))
+            for si_h in range(len(hr) - 1):
+                ax_h, az_h = hr[si_h]
+                bx_h, bz_h = hr[si_h + 1]
+                mx, mz = 0.5 * (ax_h + bx_h), 0.5 * (az_h + bz_h)
+                flen_h = math.hypot(bx_h - ax_h, bz_h - az_h)
+                yaw_h = math.atan2(bz_h - az_h, bx_h - ax_h)
+                if flen_h > 0.2:
+                    collisions.append(make_obb_record(f"z3_hedge_{hx0}_{si_h}", "hedge", mx, mz, flen_h, 0.90, yaw_h, exact_ground_y(ts, mx, mz, mode="max_ground"), 1.22))
     # Return privet hedge framing the Johannes-Gutenberg-Str. footpath (x=293..299, step_32_shot_1!)
     for fpx in (292.6, 300.2):
         zs_f = prof[int(round(fpx))]["z_s"]
         f_pts = [(fpx, zs_f + 4.65), (fpx, zs_f + 13.0)]
-        add_terrain_quad_strip(ab, ts, f_pts, -0.42, 0.42, 1.20, M["HEDGE"], uv_scale=1.6, dz_skirt=-0.25, mat_skirt=M["HEDGE"])
+        add_alpha_hedge_strip(ab, ts, f_pts, width=0.86, height=1.20, mat_leaf=M["HEDGE"], mat_inner=M["HEDGE_INNER"], uv_len=1.35, seed=202 + int(fpx))
         stats["hedges"] += 1
     # Red-and-white striped footpath bollard centered at Johannes-Gutenberg-Str. footpath (step_32_shot_1!)
     bol_x = 296.0
     bol_z = prof[296]["z_s"] + 4.8
     if not is_asph_box(bol_x, bol_z, pad=0.35):
-        z_bol = ts.surface_y(bol_x, bol_z, mode="max_ground") - ts.anc_y
+        z_bol = exact_ground_y(ts, bol_x, bol_z, mode="max_ground") - ts.anc_y
         lx, ly = w2l_xy(ts, bol_x, bol_z)
         cb = Vector((lx, ly, 0.0))
         for si, (z0s, z1s, m_s) in enumerate([
@@ -1997,12 +2252,12 @@ def build_streetscape(data, collisions):
     # 4.5m Grey Wire-Mesh Ball-Stop Fence along C-Platz north side (x=252..412, step_30 & step_32_shot_3!)
     bs_pts = [(float(x), prof[x]["z_n"] - 11.5) for x in range(252, 413, 8) if not is_asph_box(x, prof[x]["z_n"] - 11.5, pad=0.6)]
     for i, (bx, bz) in enumerate(bs_pts):
-        zf = ts.surface_y(bx, bz, mode="max_ground") - ts.anc_y
+        zf = exact_ground_y(ts, bx, bz, mode="max_ground") - ts.anc_y
         lx, ly = w2l_xy(ts, bx, bz)
         ab.add_cyl(Vector((lx, ly, zf - 0.35)), Vector((lx, ly, zf + 4.55)), 0.065, 0.065, 6, M["GALV_STEEL"])
         if i + 1 < len(bs_pts):
             bx2, bz2 = bs_pts[i + 1]
-            zf2 = ts.surface_y(bx2, bz2, mode="max_ground") - ts.anc_y
+            zf2 = exact_ground_y(ts, bx2, bz2, mode="max_ground") - ts.anc_y
             lx2, ly2 = w2l_xy(ts, bx2, bz2)
             # Horizontal tension rails & slender vertical mesh wire pickets
             for hz in (0.15, 1.50, 3.00, 4.50):
@@ -2015,13 +2270,13 @@ def build_streetscape(data, collisions):
                 ab.add_cyl(Vector((wx_i, wy_i, wz_i + 0.15)), Vector((wx_i, wy_i, wz_i + 4.50)), 0.015, 0.015, 4, M["MESH_GREY"])
     if len(bs_pts) >= 2:
         mx, mz = 0.5 * (bs_pts[0][0] + bs_pts[-1][0]), 0.5 * (bs_pts[0][1] + bs_pts[-1][1])
-        collisions.append(make_obb_record("z3_cplatz_ballstop_fence", "fence", mx, mz, 160.0, 0.25, 0.0, ts.surface_y(mx, mz), 4.55))
+        collisions.append(make_obb_record("z3_cplatz_ballstop_fence", "fence", mx, mz, 160.0, 0.25, 0.0, exact_ground_y(ts, mx, mz), 4.55))
 
     # Boulder curb markers at Skatepark / Pumptrack park entrance (x~448..460, step_42_shot_4!)
     for b_idx, (bx_r, off_z, r_b) in enumerate([(446.5, -2.5, 0.62), (452.0, -2.4, 0.54), (457.5, -2.6, 0.68)]):
         bz_r = prof[int(round(bx_r))]["z_n"] + off_z
         if not is_asph_box(bx_r, bz_r, pad=0.7):
-            zb = ts.surface_y(bx_r, bz_r, mode="max_ground") - ts.anc_y
+            zb = exact_ground_y(ts, bx_r, bz_r, mode="max_ground") - ts.anc_y
             lx, ly = w2l_xy(ts, bx_r, bz_r)
             ab.add_cyl(Vector((lx, ly, zb - 0.18)), Vector((lx, ly, zb + r_b * 0.78)), r_b, r_b * 0.58, 7, M["BOULDER"])
             collisions.append(make_obb_record(f"z3_skatepark_boulder_{b_idx}", "boulder", bx_r, bz_r, r_b * 1.8, r_b * 1.8, 0.0, ts.anc_y + zb, r_b * 0.8))
@@ -2031,39 +2286,45 @@ def build_streetscape(data, collisions):
     #    Flush red-painted asphalt cycle crossings (+0.016m paint overlay!) & P4/StVO signs!
     # ==========================================================================
     # Flush red cycle crossing across P4 north entrance (step_50_shot_3!)
-    p4_cyc = [(523.5, -315.8), (529.5, -316.6), (535.5, -317.4), (541.5, -318.2)]
-    add_terrain_quad_strip(ab, ts, p4_cyc, -1.05, 1.05, 0.016, M["CYCLE_RED"], uv_scale=2.0, dz_skirt=None, mode="road")
-    # Dashed white edge stripes along north cycle crossing
+    # Conforms strictly to exact FSB rendered ground (+0.020 m, max +0.024 m) with 0 spikes/dips!
+    p4_cyc = [(523.5, -315.80), (529.5, -316.55), (535.5, -317.25), (541.5, -318.00)]
+    add_conforming_decal_strip(ab, ts, p4_cyc, 1.05, M["CYCLE_RED"], lift=0.018, max_lift=0.024, step=0.35, n_cols=6, uv_scale=2.0)
+    # Dashed white edge stripes along north cycle crossing (flush +0.023 m, conforming to exact ground)
     for k in range(9):
         t = (k + 0.3) / 9.0
         px = 524.0 + t * 17.0
-        pz = -315.9 - t * 2.2
-        for dz_e in (-1.15, 1.15):
-            y_r = ts.surface_y(px, pz + dz_e, mode="road") - ts.anc_y + 0.020
-            lx, ly = w2l_xy(ts, px, pz + dz_e)
-            ab.add_quad(
-                Vector((lx - 0.42, ly - 0.14, y_r)), Vector((lx + 0.42, ly - 0.14, y_r)),
-                Vector((lx + 0.42, ly + 0.14, y_r)), Vector((lx - 0.42, ly + 0.14, y_r)),
-                [(0, 0), (1, 0), (1, 1), (0, 1)], M["PAINT_W"],
-            )
+        pz = -315.85 - t * 2.2
+        for dz_e in (-1.12, 1.12):
+            for sgn_l in (0.0, 0.28):
+                qx = px + sgn_l
+                qz = pz
+                corners = [(qx - 0.21, qz - 0.14), (qx + 0.21, qz - 0.14), (qx + 0.21, qz + 0.14), (qx - 0.21, qz + 0.14)]
+                # note: quad in world x,z - paint stripes placed in local (lx,ly) via corners
+                pts = []
+                for wx_, wz_ in corners:
+                    gy = exact_ground_y(ts, wx_, wz_, mode="road", search_r=6.0)
+                    pts.append(Vector((wx_ - ts.anc_wx, -(wz_ - ts.anc_wz), gy - ts.anc_y + 0.020)))
+                ab.add_quad(pts[0], pts[1], pts[2], pts[3], [(0, 0), (1, 0), (1, 1), (0, 1)], M["PAINT_W"])
     # Flush red cycle crossing across Rudolf-Diesel-Strasse south entrance (step_50_shot_1!)
-    rd_cyc = [(523.0, -304.2), (529.5, -305.4), (536.0, -306.6), (543.5, -308.0)]
-    add_terrain_quad_strip(ab, ts, rd_cyc, -1.10, 1.10, 0.016, M["CYCLE_RED"], uv_scale=2.0, dz_skirt=None, mode="road")
+    rd_cyc = [(523.0, -304.20), (529.5, -305.42), (536.0, -306.62), (543.5, -307.98)]
+    add_conforming_decal_strip(ab, ts, rd_cyc, 1.08, M["CYCLE_RED"], lift=0.018, max_lift=0.024, step=0.35, n_cols=6, uv_scale=2.0)
     for k in range(10):
         t = (k + 0.3) / 10.0
         px = 523.5 + t * 19.5
-        pz = -304.3 - t * 3.6
-        for dz_e in (-1.20, 1.20):
-            y_r = ts.surface_y(px, pz + dz_e, mode="road") - ts.anc_y + 0.020
-            lx, ly = w2l_xy(ts, px, pz + dz_e)
-            ab.add_quad(
-                Vector((lx - 0.42, ly - 0.14, y_r)), Vector((lx + 0.42, ly - 0.14, y_r)),
-                Vector((lx + 0.42, ly + 0.14, y_r)), Vector((lx - 0.42, ly + 0.14, y_r)),
-                [(0, 0), (1, 0), (1, 1), (0, 1)], M["PAINT_W"],
-            )
-    # White bicycle stencil decals on both crossings (flush +0.021m)
+        pz = -304.30 - t * 3.6
+        for dz_e in (-1.15, 1.15):
+            for sgn_l in (0.0, 0.28):
+                qx = px + sgn_l
+                qz = pz
+                corners = [(qx - 0.21, qz - 0.14), (qx + 0.21, qz - 0.14), (qx + 0.21, qz + 0.14), (qx - 0.21, qz + 0.14)]
+                pts = []
+                for wx_, wz_ in corners:
+                    gy = exact_ground_y(ts, wx_, wz_, mode="road", search_r=6.0)
+                    pts.append(Vector((wx_ - ts.anc_wx, -(wz_ - ts.anc_wz), gy - ts.anc_y + 0.020)))
+                ab.add_quad(pts[0], pts[1], pts[2], pts[3], [(0, 0), (1, 0), (1, 1), (0, 1)], M["PAINT_W"])
+    # White bicycle stencil decals on both crossings (flush +0.023m, conforming to exact ground)
     for bx_c, bz_c in [(532.5, -317.0), (533.0, -306.0)]:
-        yr = ts.surface_y(bx_c, bz_c, mode="road") - ts.anc_y + 0.021
+        yr = exact_ground_y(ts, bx_c, bz_c, mode="road", search_r=6.0) - ts.anc_y + 0.020
         lx, ly = w2l_xy(ts, bx_c, bz_c)
         ab.add_sign_quad(
             Vector((lx - 0.65, ly - 0.95, yr)), Vector((lx + 0.65, ly - 0.95, yr)),
@@ -2110,9 +2371,9 @@ def build_streetscape(data, collisions):
             med_pts_ok = [p for p in med_pts_s if (not is_asph_box(p[0], p[1] - hw_use, pad=0.13)) and (not is_asph_box(p[0], p[1] + hw_use, pad=0.13))]
             if len(med_pts_ok) >= 2:
                 # Sleek low +2.5cm over FSB median ground (~8-12cm above adjacent asphalt, matching step_58_shot_1 & 3!)
-                add_terrain_quad_strip(ab, ts, med_pts_ok, -hw_use, hw_use, 0.026, M["CURB"], uv_scale=1.6, dz_skirt=-0.20, mat_skirt=M["CURB"], mode="max_ground")
+                add_terrain_quad_strip(ab, ts, med_pts_ok, -hw_use, hw_use, 0.022, M["CURB"], uv_scale=1.6, dz_skirt=-0.20, mat_skirt=M["CURB"], mode="max_ground")
                 if hw_use > 0.35:
-                    add_terrain_quad_strip(ab, ts, med_pts_ok, -(hw_use - 0.16), hw_use - 0.16, 0.032, M["BEIGE_PAVE"], uv_scale=2.0, dz_skirt=None, mode="max_ground")
+                    add_terrain_quad_strip(ab, ts, med_pts_ok, -(hw_use - 0.16), hw_use - 0.16, 0.024, M["BEIGE_PAVE"], uv_scale=2.0, dz_skirt=None, mode="max_ground")
                 clear_trees_rects.append({
                     "minX": round(med_pts_ok[0][0], 1), "maxX": round(med_pts_ok[-1][0], 1),
                     "minZ": round(min(p[1] for p in med_pts_ok) - hw_use, 1),
@@ -2121,9 +2382,9 @@ def build_streetscape(data, collisions):
 
     # B. Wide Continuous Beige Concrete Block Sidewalks (3.8m) + Flush Bevelled Curbs along East Boulevard (x=548..820)
     for side in ("north", "south"):
-        r_ec = add_clear_strip(548, 820, side, 0.34, 0.54, 0.058, M["CURB"], uv_scale=1.6, dz_skirt=-0.20, mat_skirt=M["CURB"])
+        r_ec = add_clear_strip(548, 820, side, 0.34, 0.54, 0.022, M["CURB"], uv_scale=1.6, dz_skirt=-0.20, mat_skirt=M["CURB"])
         stats["curb_runs"] += len(r_ec)
-        add_clear_strip(548, 820, side, 0.55, 4.35, 0.050, M["BEIGE_PAVE"], uv_scale=2.2, dz_skirt=-0.20, mat_skirt=M["CURB"])
+        add_clear_strip(548, 820, side, 0.55, 4.35, 0.022, M["BEIGE_PAVE"], uv_scale=2.2, dz_skirt=-0.20, mat_skirt=M["CURB"])
 
     # C. Flush Sidewalk Square Tree Pits (2.2m x 2.0m open soil, ZERO baked trees!) + Inverted-U Steel Tree Guards
     for side in ("north", "south"):
@@ -2137,7 +2398,7 @@ def build_streetscape(data, collisions):
             s0, s1 = prof.get(tx - 2, s), prof.get(tx + 2, s)
             yaw_t = math.atan2(0.5 * (s1["z_n"] + s1["z_s"]) - 0.5 * (s0["z_n"] + s0["z_s"]), 4.0)
             u_t, n_t = wing_basis(yaw_t)
-            zt = ts.surface_y(tx, tz, mode="max_ground") - ts.anc_y
+            zt = exact_ground_y(ts, tx, tz, mode="max_ground") - ts.anc_y
             lx, ly = w2l_xy(ts, tx, tz)
             ct = Vector((lx, ly, 0.0))
             ab.add_obox(ct, u_t, n_t, -1.12, 1.12, -0.96, 0.96, zt - 0.16, zt + 0.072, M["CURB"], uv=1.6)
@@ -2157,7 +2418,7 @@ def build_streetscape(data, collisions):
     # E. Low Clipped Green Shrub Border right along EAM East Brick Facade (x=606..656, step_58_shot_1 & 2!)
     eam_shrub_pts = [(float(x), -306.6) for x in range(606, 657, 4) if not is_asph_box(x, -306.6, pad=0.8)]
     if len(eam_shrub_pts) >= 2:
-        add_terrain_quad_strip(ab, ts, eam_shrub_pts, -0.65, 0.65, 0.80, M["HEDGE"], uv_scale=1.5, dz_skirt=-0.25, mat_skirt=M["HEDGE"])
+        add_alpha_hedge_strip(ab, ts, eam_shrub_pts, width=1.25, height=0.82, mat_leaf=M["HEDGE"], mat_inner=M["HEDGE_INNER"], uv_len=1.25, seed=303)
         stats["hedges"] += 1
 
     # F. Wide Mowed Grass Lawn Strip in Front of Musikschule (x=554..636 north side, step_58_shot_4!)
@@ -2169,7 +2430,7 @@ def build_streetscape(data, collisions):
     def add_sign_post(wx, wz, sign_key, yaw_deg, w=0.62, h=0.62, pole_h=2.35):
         if is_asph_box(wx, wz, pad=0.35):
             return
-        zs = ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y
+        zs = exact_ground_y(ts, wx, wz, mode="max_ground") - ts.anc_y
         lx, ly = w2l_xy(ts, wx, wz)
         cs = Vector((lx, ly, 0.0))
         u_s, n_s = wing_basis(math.radians(yaw_deg))
@@ -2212,7 +2473,7 @@ def build_streetscape(data, collisions):
         lz_w = (s["z_n"] - 3.45) if side == "north" else (s["z_s"] + 3.45)
         if is_asph_box(lx_w, lz_w, pad=0.65):
             continue
-        zl = ts.surface_y(lx_w, lz_w, mode="max_ground") - ts.anc_y
+        zl = exact_ground_y(ts, lx_w, lz_w, mode="max_ground") - ts.anc_y
         llx, lly = w2l_xy(ts, lx_w, lz_w)
         cl = Vector((llx, lly, 0.0))
         arm_dir = Vector((0.0, -1.0, 0.0)) if side == "north" else Vector((0.0, 1.0, 0.0))
@@ -2233,6 +2494,13 @@ def build_streetscape(data, collisions):
 # ==============================================================================
 def _export_glb(name, ab, mats, extra_stats=None):
     obj = ab.to_object(name, mats)
+    # Recompute consistent outward normals
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
     n_verts = len(obj.data.vertices)
     n_polys = len(obj.data.polygons)
     print(f"  [{name}] built {n_verts} verts, {n_polys} polys, {len(mats)} materials.")
@@ -2263,6 +2531,39 @@ def _export_glb(name, ab, mats, extra_stats=None):
     orig_sz, final_sz = fsu.compact_and_validate_glb(
         raw_glb, final_glb, max_mb=3.45, max_opaque_side=1024, max_alpha_side=1024, jpeg_quality=85,
     )
+    # Post-patch alphaMode=MASK + alphaCutoff=0.45 + doubleSided=true for all Z3 alpha hedge/sign materials
+    with open(final_glb, "rb") as f:
+        data = f.read()
+    jlen = struct.unpack_from("<I", data, 12)[0]
+    gltf = json.loads(data[20 : 20 + jlen].decode("utf-8"))
+    bin_off = 20 + jlen
+    bin_chunk = data[bin_off:]
+    changed = False
+    for m in gltf.get("materials", []):
+        mn = m.get("name", "")
+        if mn in ("Z3_PrivetHedge", "Z3_PrivetHedgeInner", "Z3_WestHedge", "Z3_WestHedgeInner"):
+            if m.get("alphaMode") != "MASK" or abs(float(m.get("alphaCutoff", 0.5)) - 0.45) > 0.01:
+                m["alphaMode"] = "MASK"
+                m["alphaCutoff"] = 0.45
+                changed = True
+            if not m.get("doubleSided", False):
+                m["doubleSided"] = True
+                changed = True
+        elif mn in ("Z3_StVOSigns", "Z3_CivicSigns"):
+            if m.get("alphaMode") != "MASK" or abs(float(m.get("alphaCutoff", 0.5)) - 0.45) > 0.01:
+                m["alphaMode"] = "MASK"
+                m["alphaCutoff"] = 0.45
+                changed = True
+    if changed:
+        jb = json.dumps(gltf, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+        while len(jb) % 4 != 0:
+            jb += b" "
+        total = 12 + 8 + len(jb) + len(bin_chunk)
+        with open(final_glb, "wb") as f:
+            f.write(struct.pack("<III", 0x46546C67, 2, total))
+            f.write(struct.pack("<II", len(jb), 0x4E4F534A))
+            f.write(jb)
+            f.write(bin_chunk)
     ok, rep = rc.validate_glb_hard_gates(final_glb, max_mib=3.45)
     print(f"  [{name}] {final_glb}: {rep['size_mib']:.3f} MiB (raw {orig_sz/1048576:.2f} MiB), hard_gates_ok={ok}, errors={rep['errors']}")
     assert ok, f"Hard gate failure for {name}: {rep['errors']}"

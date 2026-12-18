@@ -4,11 +4,11 @@
   "id": "bz_mz13_14_rd_fea_detail",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_13_14/exports/bz_mz13_14_rd_fea_detail.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz13_14_rd_fea_detail.glb",
-  "size_mib": 2.186,
+  "size_mib": 2.0071,
   "within_2_50_mib": true,
   "actual_bbox": [
     395.5,
-    661.32,
+    661.37,
     -291.0,
     -165.91
   ],
@@ -36,8 +36,8 @@
       "name": "K1_ns_road_east",
       "n_pts": 39,
       "length_m": 76.0,
-      "max_curv_fine": 0.0014,
-      "max_curv_1m": 0.00279,
+      "max_curv_fine": 0.00142,
+      "max_curv_1m": 0.00283,
       "max_step_1m": 0.0146,
       "min_gap_vs_fsb_kerb_m": 0.036,
       "max_gap_vs_fsb_kerb_m": 0.044
@@ -46,8 +46,8 @@
       "name": "K2_branch_road_west",
       "n_pts": 46,
       "length_m": 92.57,
-      "max_curv_fine": 0.00536,
-      "max_curv_1m": 0.00883,
+      "max_curv_fine": 0.00539,
+      "max_curv_1m": 0.00895,
       "max_step_1m": 0.0249,
       "min_gap_vs_fsb_kerb_m": 0.036,
       "max_gap_vs_fsb_kerb_m": 0.044
@@ -60,13 +60,13 @@
       "max_curv_1m": 0.00041,
       "max_step_1m": 0.034,
       "min_gap_vs_fsb_kerb_m": 0.036,
-      "max_gap_vs_fsb_kerb_m": 0.0427
+      "max_gap_vs_fsb_kerb_m": 0.0426
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.186,
+    "size_mib": 2.0071,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -76,7 +76,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00536,
+    "wavy_curb_max_curv": 0.00539,
     "max_parking_above_fsb_m": 0.02,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 35.61,

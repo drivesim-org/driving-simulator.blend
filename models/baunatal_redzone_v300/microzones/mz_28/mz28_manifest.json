@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4707,
+    "size_mib": 2.4735,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -20,10 +20,10 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.0143,
+    "wavy_curb_max_curv": 0.01179,
     "max_parking_above_fsb_m": 0.022,
     "wheel_sink_m": 0.0,
-    "min_lamp_sep_m": 15.73,
+    "min_lamp_sep_m": 16.23,
     "mask_overlaps": 0,
     "alpha_mask_mats": 3,
     "has_tha7": true,
@@ -766,74 +766,74 @@
       -684.6
     ],
     [
-      1085.3,
-      -695.75
+      1084.6,
+      -696.4
     ]
   ],
   "mz28_telemetry": {
     "kerb_profiles": [
       {
         "name": "K_NE_north",
-        "max_curv_fine": 0.01171,
-        "max_curv_1m": 0.01108,
-        "max_step_1m": 0.0301,
-        "min_gap_vs_fsb_kerb_m": 0.032,
+        "max_curv_fine": 0.00765,
+        "max_curv_1m": 0.00729,
+        "max_step_1m": 0.0363,
+        "min_gap_vs_fsb_kerb_m": 0.03,
         "lam": 1.0
       },
       {
         "name": "K_NE_corner",
-        "max_curv_fine": 0.00373,
-        "max_curv_1m": 0.00269,
-        "max_step_1m": 0.0238,
-        "min_gap_vs_fsb_kerb_m": 0.032,
+        "max_curv_fine": 0.00642,
+        "max_curv_1m": 0.00585,
+        "max_step_1m": 0.0242,
+        "min_gap_vs_fsb_kerb_m": 0.03,
         "lam": 1.0
       },
       {
         "name": "K_CENT_north",
-        "max_curv_fine": 0.01197,
-        "max_curv_1m": 0.0122,
-        "max_step_1m": 0.1021,
-        "min_gap_vs_fsb_kerb_m": 0.032,
-        "lam": 80.0
+        "max_curv_fine": 0.00784,
+        "max_curv_1m": 0.00808,
+        "max_step_1m": 0.0924,
+        "min_gap_vs_fsb_kerb_m": 0.03,
+        "lam": 1.0
       },
       {
         "name": "K_CENT_south",
-        "max_curv_fine": 0.01351,
-        "max_curv_1m": 0.01377,
-        "max_step_1m": 0.1328,
-        "min_gap_vs_fsb_kerb_m": 0.032,
-        "lam": 80.0
+        "max_curv_fine": 0.00792,
+        "max_curv_1m": 0.00829,
+        "max_step_1m": 0.0959,
+        "min_gap_vs_fsb_kerb_m": 0.03,
+        "lam": 1.0
       },
       {
         "name": "K_273875_W",
-        "max_curv_fine": 0.0143,
-        "max_curv_1m": 0.01178,
-        "max_step_1m": 0.1413,
-        "min_gap_vs_fsb_kerb_m": 0.032,
-        "lam": 80.0
+        "max_curv_fine": 0.00382,
+        "max_curv_1m": 0.0035,
+        "max_step_1m": 0.0569,
+        "min_gap_vs_fsb_kerb_m": 0.03,
+        "lam": 1.0
       },
       {
         "name": "K_273875_E",
-        "max_curv_fine": 0.01112,
-        "max_curv_1m": 0.01073,
-        "max_step_1m": 0.1595,
-        "min_gap_vs_fsb_kerb_m": 0.032,
-        "lam": 10.0
+        "max_curv_fine": 0.01179,
+        "max_curv_1m": 0.00882,
+        "max_step_1m": 0.0772,
+        "min_gap_vs_fsb_kerb_m": 0.03,
+        "lam": 1.0
       },
       {
         "name": "K_273876_NW",
-        "max_curv_fine": 0.01228,
-        "max_curv_1m": 0.01104,
-        "max_step_1m": 0.0794,
-        "min_gap_vs_fsb_kerb_m": 0.032,
-        "lam": 5.0
+        "max_curv_fine": 0.00416,
+        "max_curv_1m": 0.00299,
+        "max_step_1m": 0.0402,
+        "min_gap_vs_fsb_kerb_m": 0.03,
+        "lam": 1.0
       },
       {
         "name": "K_SW_road",
-        "max_curv_fine": 0.00391,
-        "max_curv_1m": 0.00359,
-        "max_step_1m": 0.0078,
-        "min_gap_vs_fsb_kerb_m": 0.032,
+        "max_curv_fine": 0.00161,
+        "max_curv_1m": 0.00148,
+        "max_step_1m": 0.0075,
+        "min_gap_vs_fsb_kerb_m": 0.03,
         "lam": 1.0
       }
     ],

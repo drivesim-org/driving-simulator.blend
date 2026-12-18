@@ -68,6 +68,7 @@ MZ29_TELEMETRY = {
     "kerb_profiles": [],
     "bldg_custom_details": [],
     "parking_aprons": [],
+    "hedges": [],
 }
 
 
@@ -388,34 +389,49 @@ def add_retaining_wall(scene, pts_xz, thickness=0.34, top_offset=0.22, min_heigh
 # 3. Flush Cobble Walkway / Driveway Apron (strictly <= +0.022 m above FSB)
 # ==============================================================================
 
-def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, name="apron"):
-    x0, x1, z0, z1 = [float(v) for v in rect_xz]
-    nx = max(2, int(math.ceil((x1 - x0) / grid_step)))
-    nz = max(2, int(math.ceil((z1 - z0) / grid_step)))
-    pts = []
-    for i in range(nx + 1):
-        x = x0 + (x1 - x0) * i / nx
-        row = []
-        for j in range(nz + 1):
-            z = z0 + (z1 - z0) * j / nz
-            gy = sample_road_or_ground_y_safe(scene.fsb, x, z)
-            row.append((x, gy + 0.022, z))
-        pts.append(row)
-
+def _emit_apron_grid(scene, pts, mat, name, lift=0.020):
+    """Emit a dense terrain-hugging apron grid with perimeter skirts buried below ground.
+    pts is a 2D list of (wx, wz); interior vertex heights are exact local max ground + lift
+    (clamped <= 0.024 m above ground); edges have downturned skirts to ground - 0.22 m."""
+    fsb = scene.fsb
+    nu = len(pts) - 1
+    nv = len(pts[0]) - 1
     inv_uv = 1.0 / scene.mesh.uv_meters
+    ys = [[0.0] * (nv + 1) for _ in range(nu + 1)]
     max_above = 0.0
-    for i in range(nx):
-        for j in range(nz):
-            p00, p10 = pts[i][j], pts[i + 1][j]
-            p11, p01 = pts[i + 1][j + 1], pts[i][j + 1]
+    for i in range(nu + 1):
+        for j in range(nv + 1):
+            x, z = pts[i][j]
+            base = float(sample_ground_y(fsb, x, z))
+            hh = float(fsb.hgt_at(x, z))
+            g = base
+            # exact ground max from local triangles (guard +-1.2 m)
+            cell = float(fsb.cell_size)
+            cx = int(math.floor(x / cell)); cz = int(math.floor(z / cell))
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for tid in fsb.grid.get((cx + dx, cz + dz), ()):
+                        if fsb.tri_mats[tid] == 0:
+                            continue
+                        yy = fsb._bary_tri_y(fsb.tris[tid], x, z)
+                        if yy is not None:
+                            yy = float(yy)
+                            if hh - 2.0 <= yy <= hh + 1.2 and yy > g:
+                                g = yy
+            yv = g + lift
+            ys[i][j] = yv
+            d = yv - g
+            if d > max_above:
+                max_above = d
+    for i in range(nu):
+        for j in range(nv):
+            p00 = (pts[i][j][0], ys[i][j], pts[i][j][1])
+            p10 = (pts[i + 1][j][0], ys[i + 1][j], pts[i + 1][j][1])
+            p11 = (pts[i + 1][j + 1][0], ys[i + 1][j + 1], pts[i + 1][j + 1][1])
+            p01 = (pts[i][j + 1][0], ys[i][j + 1], pts[i][j + 1][1])
             l00 = scene.to_local(*p00); l10 = scene.to_local(*p10)
             l11 = scene.to_local(*p11); l01 = scene.to_local(*p01)
-            uvs = [
-                (p00[0] * inv_uv, p00[2] * inv_uv),
-                (p10[0] * inv_uv, p10[2] * inv_uv),
-                (p11[0] * inv_uv, p11[2] * inv_uv),
-                (p01[0] * inv_uv, p01[2] * inv_uv),
-            ]
+            uvs = [(p[0] * inv_uv, p[2] * inv_uv) for p in (p00, p10, p11, p01)]
             e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
             e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
             if e1x * e2y - e1y * e2x >= 0.0:
@@ -424,22 +440,51 @@ def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=1.6, 
                 scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], mat,
                                     uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
 
-    for i in range(nx + 1):
-        for j in range(nz + 1):
-            p = pts[i][j]
-            gy = sample_road_or_ground_y_safe(scene.fsb, p[0], p[2])
-            max_above = max(max_above, p[1] - gy)
+    def skirt_edge(x0, yt0, z0, x1, yt1, z1, sacc):
+        yb0 = min(yt0 - 0.06, float(sample_ground_y(fsb, x0, z0)) - 0.22)
+        yb1 = min(yt1 - 0.06, float(sample_ground_y(fsb, x1, z1)) - 0.22)
+        q = [scene.to_local(x0, yt0, z0), scene.to_local(x1, yt1, z1),
+             scene.to_local(x1, yb1, z1), scene.to_local(x0, yb0, z0)]
+        el = math.hypot(x1 - x0, z1 - z0)
+        u0 = sacc * inv_uv; u1 = (sacc + el) * inv_uv
+        v1 = max(0.06, (max(yt0, yt1) - min(yb0, yb1)) * inv_uv)
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in q], mat,
+                            uvs=[(u0, 0.0), (u1, 0.0), (u1, v1), (u0, v1)], smooth=False)
+        return sacc + el
+
+    sa = 0.0
+    for i in range(nu):
+        sa = skirt_edge(pts[i][0][0], ys[i][0], pts[i][0][1], pts[i + 1][0][0], ys[i + 1][0], pts[i + 1][0][1], sa)
+    for i in range(nu):
+        sa = skirt_edge(pts[i][nv][0], ys[i][nv], pts[i][nv][1], pts[i + 1][nv][0], ys[i + 1][nv], pts[i + 1][nv][1], sa)
+    for j in range(nv):
+        sa = skirt_edge(pts[0][j][0], ys[0][j], pts[0][j][1], pts[0][j + 1][0], ys[0][j + 1], pts[0][j + 1][1], sa)
+    for j in range(nv):
+        sa = skirt_edge(pts[nu][j][0], ys[nu][j], pts[nu][j][1], pts[nu][j + 1][0], ys[nu][j + 1], pts[nu][j + 1][1], sa)
+    xs = [p[0] for row in pts for p in row]
+    zs = [p[1] for row in pts for p in row]
+    return max_above, [min(xs), max(xs), min(zs), max(zs)]
+
+
+def add_flush_cobble_apron(scene, rect_xz, mat="cobble_cool_de", grid_step=0.5, name="apron"):
+    """Dense terrain-hugging cobble apron (<= +0.022 m above FSB) with grounded skirts."""
+    x0, x1, z0, z1 = [float(v) for v in rect_xz]
+    step = min(float(grid_step), 0.5)
+    nx = max(2, int(math.ceil((x1 - x0) / step)))
+    nz = max(2, int(math.ceil((z1 - z0) / step)))
+    pts = [[(x0 + (x1 - x0) * i / nx, z0 + (z1 - z0) * j / nz) for j in range(nz + 1)] for i in range(nx + 1)]
+    max_above, uaabb = _emit_apron_grid(scene, pts, mat, name, lift=0.020)
     scene.parking_surfaces.append({
-        "uaabb": [x0, x1, z0, z1],
+        "uaabb": uaabb,
         "max_above_fsb_m": round(max_above, 4),
         "bays": 0,
         "samples": [],
     })
-    MZ29_TELEMETRY["parking_aprons"].append({"name": name, "rect": [x0, x1, z0, z1], "max_above_fsb_m": round(max_above, 4)})
+    MZ29_TELEMETRY["parking_aprons"].append({"name": name, "rect": [round(v, 2) for v in uaabb], "max_above_fsb_m": round(max_above, 4)})
 
 
-def add_oriented_apron(scene, p0_xz, p1_xz, width=1.35, mat="cobble_cool_de", name="walkway", step=1.5):
-    """Oriented rectangular flush cobble apron from p0 to p1 with width `width`."""
+def add_oriented_apron(scene, p0_xz, p1_xz, width=1.35, mat="cobble_cool_de", name="walkway", step=0.5):
+    """Oriented rectangular dense terrain-hugging cobble apron from p0 to p1 with width `width`."""
     x0, z0 = float(p0_xz[0]), float(p0_xz[1])
     x1, z1 = float(p1_xz[0]), float(p1_xz[1])
     L = math.hypot(x1 - x0, z1 - z0)
@@ -448,8 +493,9 @@ def add_oriented_apron(scene, p0_xz, p1_xz, width=1.35, mat="cobble_cool_de", na
     ux, uz = (x1 - x0) / L, (z1 - z0) / L
     nx, nz = -uz, ux
     hw = 0.5 * width
+    step = min(float(step), 0.5)
     nu = max(2, int(math.ceil(L / step)))
-    nv = max(1, int(math.ceil(width / step)))
+    nv = max(2, int(math.ceil(width / step)))
     grid = []
     for i in range(nu + 1):
         t = i / nu
@@ -458,45 +504,18 @@ def add_oriented_apron(scene, p0_xz, p1_xz, width=1.35, mat="cobble_cool_de", na
             s = -hw + width * j / nv
             wx = x0 + (x1 - x0) * t + nx * s
             wz = z0 + (z1 - z0) * t + nz * s
-            gy = sample_road_or_ground_y_safe(scene.fsb, wx, wz)
-            row.append((wx, gy + 0.022, wz))
+            row.append((wx, wz))
         grid.append(row)
-    inv_uv = 1.0 / scene.mesh.uv_meters
-    max_above = 0.0
-    for i in range(nu):
-        for j in range(nv):
-            p00, p10 = grid[i][j], grid[i + 1][j]
-            p11, p01 = grid[i + 1][j + 1], grid[i][j + 1]
-            l00 = scene.to_local(*p00); l10 = scene.to_local(*p10)
-            l11 = scene.to_local(*p11); l01 = scene.to_local(*p01)
-            uvs = [
-                (p00[0] * inv_uv, p00[2] * inv_uv),
-                (p10[0] * inv_uv, p10[2] * inv_uv),
-                (p11[0] * inv_uv, p11[2] * inv_uv),
-                (p01[0] * inv_uv, p01[2] * inv_uv),
-            ]
-            e1x, e1y = l10[0] - l00[0], l10[1] - l00[1]
-            e2x, e2y = l01[0] - l00[0], l01[1] - l00[1]
-            if e1x * e2y - e1y * e2x >= 0.0:
-                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l10, l11, l01)], mat, uvs=uvs, smooth=True)
-            else:
-                scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (l00, l01, l11, l10)], mat,
-                                    uvs=[uvs[0], uvs[3], uvs[2], uvs[1]], smooth=True)
-    for row in grid:
-        for p in row:
-            gy = sample_road_or_ground_y_safe(scene.fsb, p[0], p[2])
-            max_above = max(max_above, p[1] - gy)
-    xs = [p[0] for row in grid for p in row]
-    zs = [p[2] for row in grid for p in row]
+    max_above, uaabb = _emit_apron_grid(scene, grid, mat, name, lift=0.020)
     scene.parking_surfaces.append({
-        "uaabb": [min(xs), max(xs), min(zs), max(zs)],
+        "uaabb": uaabb,
         "max_above_fsb_m": round(max_above, 4),
         "bays": 0,
         "samples": [],
     })
     MZ29_TELEMETRY["parking_aprons"].append({
         "name": name,
-        "rect": [round(min(xs), 2), round(max(xs), 2), round(min(zs), 2), round(max(zs), 2)],
+        "rect": [round(v, 2) for v in uaabb],
         "max_above_fsb_m": round(max_above, 4),
     })
 
@@ -678,8 +697,9 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
     d_rib = 0.048
     d_port = 0.115
     # Protruding portal jambs + lintel (concrete surround)
+    _y_port_bot = float(getattr(bld, "ground_y_min", y0 - 0.6)) - 0.35
     for su0, su1 in ((u0 - 0.18, u0), (u1, u1 + 0.18)):
-        _emit_face_box(scene, fr, su0, su1, y0 - 0.05, y1 + 0.20, 0.0, d_port, "concrete_conc")
+        _emit_face_box(scene, fr, su0, su1, min(y0 - 0.05, _y_port_bot), y1 + 0.20, 0.0, d_port, "concrete_conc")
     _emit_face_box(scene, fr, u0 - 0.20, u1 + 0.20, y1, y1 + 0.20, 0.0, d_port + 0.015, "granite_de")
     # Anthracite inner reveal linner at +0.022
     _emit_face_quad(scene, fr, u0, u1, y0, y1, 0.022, "PortalAnthraciteDE")
@@ -694,6 +714,10 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
     _emit_face_box(scene, fr, u0, u1, y0 - 0.035, y0 + 0.06, 0.0, d_port + 0.02, "granite_de")
     # Small central lift handle
     _emit_face_box(scene, fr, u_c - 0.13, u_c + 0.13, y0 + 0.32, y0 + 0.38, d_panel, d_rib + 0.03, "BrushedSteelDE")
+    # Vertical steel stiles welding all horizontal ribs to panel + grounded portal jambs
+    y_embed = float(getattr(bld, "ground_y_min", y0 - 0.6)) - 0.35
+    for st_u0, st_u1 in ((u0 + 0.035, u0 + 0.11), (u1 - 0.11, u1 - 0.035)):
+        _emit_face_box(scene, fr, st_u0, st_u1, min(y0 - 0.05, y_embed), y1 - 0.02, d_panel, d_rib + 0.012, "GalvSteelDE")
     MZ29_TELEMETRY["bldg_custom_details"].append({"building": bld.name, "detail": "garage_door", "face": face, "u": round(u_c, 2)})
 
 
@@ -963,18 +987,13 @@ def install_compact_architecture():
 
 
 def add_compact_hedge(scene, pts_xz, height=0.98, width=0.62, seed=42, spacing=0.44):
-    """
-    Dense, continuous trimmed German garden hedge (Hecke), H=0.88..1.05 m,
-    W=0.58 m: an opaque, slightly irregular dark-foliage inner box core
-    (HedgeCoreDE, grounded -0.30 m below terrain, full width*0.84 / height*0.90)
-    tightly wrapped on all 5 visible faces + both end caps with overlapping
-    upright alphaMode=MASK leaf-cluster cards (tilt <= 10 deg from vertical,
-    staggered like shingles) so it reads full and lush from eye level with zero
-    see-through gaps and zero diagonal 45-degree spikes.
-    """
+    """Compact trimmed German garden hedge built STRICTLY from alphaMode=MASK botanical
+    leaf cards: 4 layers per station (2 sides + 1 perpendicular cross + 1 crown),
+    zero opaque cores, all card bottoms buried 0.35 m below lowest local ground."""
     import random
     pts = [tuple(map(float, p[:2])) for p in pts_xz]
     rng = random.Random(int(seed))
+    spacing = min(float(spacing), 0.55)
     samples = []
     for i in range(len(pts) - 1):
         x0, z0 = pts[i]
@@ -985,106 +1004,72 @@ def add_compact_hedge(scene, pts_xz, height=0.98, width=0.62, seed=42, spacing=0
             t = k / float(n_st)
             wx = x0 + (x1 - x0) * t
             wz = z0 + (z1 - z0) * t
+            if is_asphalt(scene.fsb, wx, wz):
+                raise RuntimeError(f"Hedge on asphalt ({wx:.2f},{wz:.2f})")
             gy = sample_ground_y(scene.fsb, wx, wz)
-            samples.append((wx, wz, gy))
+            gmin = gy
+            for ox in (-0.75, -0.375, 0.0, 0.375, 0.75):
+                for oz in (-0.75, -0.375, 0.0, 0.375, 0.75):
+                    gmin = min(gmin, float(sample_ground_y(scene.fsb, wx + ox, wz + oz)))
+            samples.append((wx, wz, gy, gmin))
     if len(samples) < 2:
         return
     n_s = len(samples)
-    core_mat = "HedgeCoreDE"
-    core_w = width * 0.86
-    core_h = height * 0.90
-    core_hw = 0.5 * core_w
-    frames = []
-    for idx, (wx, wz, gy) in enumerate(samples):
+
+    def add_vertical_card(px, y_bot, y_top, pz, dir_local, half_u, mat_c):
+        py_c = 0.5 * (y_bot + y_top)
+        hv = 0.5 * (y_top - y_bot)
+        scene.add_foliage_card(scene.to_local(px, py_c, pz),
+                               (dir_local[0], dir_local[1], 0.0), (0.0, 0.0, 1.0),
+                               half_u, hv, mat_name=mat_c)
+
+    half_u_side = max(0.34, 0.66 * spacing)
+    for idx, (wx, wz, gy, gmin) in enumerate(samples):
         i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
-        dx = samples[i1][0] - samples[i0][0]; dz = samples[i1][1] - samples[i0][1]
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
         tl = math.hypot(dx, dz) or 1.0
         ux, uz = dx / tl, dz / tl
         nx, nz = -uz, ux
-        hw_r = core_hw * (1.0 + rng.uniform(-0.04, 0.04))
-        h_r = core_h * (1.0 + rng.uniform(-0.03, 0.04))
-        frames.append((ux, uz, nx, nz, hw_r, h_r))
-
-    # 1) Opaque slightly irregular dark-foliage inner box core (grounded -0.30 m)
-    core_rows = []
-    for idx, (wx, wz, gy) in enumerate(samples):
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        yb = gy - 0.30
-        yt = gy + h_r
-        ts_ = 0.88
-        la = scene.to_local(wx + nx * hw_r, yb, wz + nz * hw_r)
-        lb = scene.to_local(wx - nx * hw_r, yb, wz - nz * hw_r)
-        lc = scene.to_local(wx - nx * hw_r * ts_, yt, wz - nz * hw_r * ts_)
-        ld = scene.to_local(wx + nx * hw_r * ts_, yt, wz + nz * hw_r * ts_)
-        core_rows.append((la, lb, lc, ld))
-    for i in range(n_s - 1):
-        a0, b0, c0, d0 = core_rows[i]
-        a1, b1, c1, d1 = core_rows[i + 1]
-        # left side, right side, top crown (all opaque solid HedgeCoreDE)
-        for pa0, pb0, pa1, pb1 in ((a0, d0, a1, d1), (b0, c0, b1, c1), (d0, c0, d1, c1),
-                                   (a0, d0, a1, d1), (c0, b0, c1, b1)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in (pa0, pa1, pb1, pb0)],
-                                core_mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
-    # End caps closing both ends of the opaque core
-    for idx in (0, n_s - 1):
-        la, lb, lc, ld = core_rows[idx]
-        for quad in ((la, lb, lc, ld), (la, ld, lc, lb)):
-            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in quad], core_mat,
-                                uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
-
-    # 2) Dense upright alphaMode=MASK leaf-cluster cards wrapped tightly on sides/top/ends
-    def add_card(px, py, pz, yaw_rad, tilt_rad, half_u, half_v, mat_c):
-        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
-        ct, st = math.cos(tilt_rad), math.sin(tilt_rad)
-        # Card plane roughly vertical: u horizontal along hedge (pitch <= 10 deg),
-        # v vertical +Z; never diagonal 45-degree spikes.
-        u_vec = (cy * ct, sy * ct, st)
-        v_vec = (-sy * 0.10, cy * 0.10, 0.99)
-        scene.add_foliage_card(scene.to_local(px, py, pz), u_vec, v_vec, half_u, half_v, mat_name=mat_c)
-
-    for idx, (wx, wz, gy) in enumerate(samples):
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        yt = gy + h_r
-        base_yaw = math.atan2(uz, ux)
+        tan_l = (ux, -uz)
+        nor_l = (nx, -nz)
+        y_bot = gmin - 0.35
+        y_top = gy + height + 0.03
         for side in (-1.0, 1.0):
-            for tier, frac in enumerate((0.30, 0.76)):
-                u_shift = (-0.11 if tier == 0 else 0.11) + rng.uniform(-0.04, 0.04)
-                lat = side * (hw_r * 0.93 + 0.035 + rng.uniform(0.0, 0.02))
-                px = wx + nx * lat + ux * u_shift
-                pz = wz + nz * lat + uz * u_shift
-                py = gy + core_h * frac + rng.uniform(-0.025, 0.025)
-                tilt = rng.uniform(-0.16, 0.16)  # max ~9.2 deg tilt from vertical
-                yaw_c = base_yaw + rng.uniform(-0.20, 0.20)
-                mat_c = "BotanicalLeafMaskDE" if ((idx + tier) % 3 != 0) else "BotanicalLeafDarkDE"
-                add_card(px, py, pz, yaw_c, tilt, 0.30, 0.26, mat_c)
-        # Crown upright leaf cards along top center hiding core edge
-        for cu_shift, tilt in ((-0.10, rng.uniform(-0.14, 0.14)), (0.12, rng.uniform(-0.14, 0.14))):
-            px = wx + ux * cu_shift + nx * rng.uniform(-0.03, 0.03)
-            pz = wz + uz * cu_shift + nz * rng.uniform(-0.03, 0.03)
-            py = yt + 0.0 + rng.uniform(-0.02, 0.03)
-            add_card(px, py, pz, base_yaw + rng.uniform(-0.22, 0.22), tilt,
-                     0.28, 0.23,
-                     "BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE")
-        # One horizontal leaf card lying flush over core top (fills crown from above)
-        yaw_t = rng.uniform(0, math.tau)
-        ct, st = math.cos(yaw_t), math.sin(yaw_t)
-        scene.add_foliage_card(
-            scene.to_local(wx, yt + 0.025 + rng.uniform(-0.01, 0.012), wz),
-            (ct, st, 0.08), (-st, ct, 0.03), 0.31, 0.25,
-            mat_name="BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE",
-        )
-    # Tight upright end-cap leaf cards at both hedge ends
+            lat = side * (0.5 * width * 0.86 + rng.uniform(-0.015, 0.02))
+            px = wx + nx * lat + ux * rng.uniform(-0.04, 0.04)
+            pz = wz + nz * lat + uz * rng.uniform(-0.04, 0.04)
+            ang = rng.uniform(-0.14, 0.14)
+            ca, sa = math.cos(ang), math.sin(ang)
+            dir_l = (tan_l[0] * ca - tan_l[1] * sa, tan_l[0] * sa + tan_l[1] * ca)
+            mat_c = "BotanicalLeafMaskDE" if ((idx + int(side)) % 2 == 0) else "BotanicalLeafDarkDE"
+            add_vertical_card(px, y_bot, y_top, pz, dir_l, half_u_side, mat_c)
+        px = wx + nx * rng.uniform(-0.02, 0.02)
+        pz = wz + nz * rng.uniform(-0.02, 0.02)
+        ang = rng.uniform(-0.12, 0.12)
+        ca, sa = math.cos(ang), math.sin(ang)
+        dir_l = (nor_l[0] * ca - nor_l[1] * sa, nor_l[0] * sa + nor_l[1] * ca)
+        add_vertical_card(px, y_bot, y_top, pz, dir_l,
+                          max(0.28, 0.5 * width * 0.72),
+                          "BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE")
+        dg = (tan_l[0] + nor_l[0], tan_l[1] + nor_l[1])
+        dl = math.hypot(dg[0], dg[1]) or 1.0
+        add_vertical_card(px, y_bot, y_top + 0.02, pz, (dg[0] / dl, dg[1] / dl),
+                          max(0.28, 0.5 * width * 0.72),
+                          "BotanicalLeafMaskDE" if idx % 2 == 0 else "BotanicalLeafDarkDE")
     for idx, sgn in ((0, -1.0), (n_s - 1, 1.0)):
-        wx, wz, gy = samples[idx]
-        ux, uz, nx, nz, hw_r, h_r = frames[idx]
-        end_yaw = math.atan2(uz, ux) + math.pi * 0.5
-        for dyf in (0.32, 0.78):
-            for latf in (-0.40, 0.40):
-                ex = wx + ux * sgn * 0.06 + nx * hw_r * latf
-                ez = wz + uz * sgn * 0.06 + nz * hw_r * latf
-                ey = gy + core_h * dyf + rng.uniform(-0.02, 0.02)
-                add_card(ex, ey, ez, end_yaw + rng.uniform(-0.18, 0.18),
-                         rng.uniform(-0.12, 0.12), 0.29, 0.26, "BotanicalLeafMaskDE")
+        wx, wz, gy, gmin = samples[idx]
+        i0 = max(0, idx - 1); i1 = min(n_s - 1, idx + 1)
+        dx = samples[i1][0] - samples[i0][0]
+        dz = samples[i1][1] - samples[i0][1]
+        tl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / tl, dz / tl
+        nx, nz = -uz, ux
+        ex = wx + ux * sgn * 0.05
+        ez = wz + uz * sgn * 0.05
+        add_vertical_card(ex, gmin - 0.35, gy + height + 0.03, ez, (nx, -nz),
+                          max(0.28, 0.5 * width * 0.72), "BotanicalLeafMaskDE")
+    MZ29_TELEMETRY["hedges"].append({"name": "hedge", "height": height, "width": width, "stations": n_s, "card_only": True})
 
 
 # ==============================================================================
@@ -1127,7 +1112,6 @@ def build_scene():
     scene.mat_bank.register_solid_mat("DoorTimberDE", (0.165, 0.078, 0.036), 0.56, 0.0, 0.24)
     scene.mat_bank.register_solid_mat("DoorFrostGlassDE", (0.32, 0.40, 0.44), 0.22, 0.08, 0.58)
     scene.mat_bank.register_solid_mat("BrushedSteelDE", (0.62, 0.64, 0.68), 0.28, 0.82, 0.52)
-    scene.mat_bank.register_solid_mat("HedgeCoreDE", (0.022, 0.048, 0.016), 0.92, 0.0, 0.12)
 
     # ------------------------------------------------------------------
     # A) Bingeweg west kerb & paver footpath (edge derived from exact FSB

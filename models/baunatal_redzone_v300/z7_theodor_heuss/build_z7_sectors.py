@@ -612,44 +612,11 @@ def add_organic_trimmed_hedge_full(
     width=0.80, height=1.15, core_mat_idx=0, leaf_mat_idx=1,
     seed=1, leaf_card_size=0.50,
 ):
-    """Wraps ultra_pbr_kit.add_organic_trimmed_hedge + adds dense end-cap leaf cards so 0 dark core shows."""
-    card_lod_sz = leaf_card_size * 1.95  # Round-2 GLB size budget: larger overlapping leaf clusters (~0.50x cards)
-    ab.bm.faces.ensure_lookup_table()
-    n_f_before = len(ab.bm.faces)
-    upk.add_organic_trimmed_hedge(
-        ab.bm, ab.uv, p0_xy, p1_xy, z_fn,
-        width=width, height=height, core_mat_idx=core_mat_idx, leaf_mat_idx=leaf_mat_idx,
-        seed=seed, leaf_card_size=card_lod_sz,
-    )
-    ab.bm.faces.ensure_lookup_table()
-    # HUNT11-12: ZERO opaque HedgeCore box walls! Replace all opaque core faces with organic alphaMode="MASK" leaf cards.
-    core_faces = [fc for fi, fc in enumerate(ab.bm.faces) if fi >= n_f_before and fc.material_index == core_mat_idx]
-    for fc in core_faces:
-        ab.bm.faces.remove(fc)
-    n_f_before = len(ab.bm.faces)
-    if GROUND_LEAF_LEGS:
-        # Ground any floating leaf card added by ultra_pbr_kit reusing its lowest edge (1 new vert, core_mat)
-        legs_spec = []
-        for fi in range(n_f_before, len(ab.bm.faces)):
-            fc = ab.bm.faces[fi]
-            if fc.material_index != leaf_mat_idx:
-                continue
-            vs_f = [v.co for v in fc.verts]
-            cx_f = sum(v.x for v in vs_f) / len(vs_f)
-            cy_f = sum(v.y for v in vs_f) / len(vs_f)
-            needs_leg_f, z_lo_f = _leaf_card_needs_leg(fc, z_fn, cx_f, cy_f)
-            if needs_leg_f:
-                v_low = sorted(fc.verts, key=lambda vv: vv.co.z)[:2]
-                legs_spec.append((v_low[0], v_low[1], cx_f, cy_f, z_lo_f))
-        for (va_f, vb_f, cx_f, cy_f, z_lo_f) in legs_spec:
-            vb = ab.bm.verts.new((cx_f, cy_f, z_lo_f))
-            try:
-                f_leg = ab.bm.faces.new((va_f, vb_f, vb))
-                f_leg.material_index = core_mat_idx
-                for lp, uv_l in zip(f_leg.loops, ((0.0, 0.0), (0.05, 0.0), (0.025, 1.0))):
-                    lp[ab.uv].uv = uv_l
-            except ValueError:
-                pass
+    """
+    Compact overdraw-optimized alphaMode='MASK' botanical Formhecke (<= 4 leaf layers per station,
+    0 opaque box cores): 1 vertical side card per side (2) + 1 perpendicular cross-blade (1) +
+    1 tilted crown card (1). Every card is buried below local terrain so zero floaters occur.
+    """
     dx = p1_xy[0] - p0_xy[0]
     dy = p1_xy[1] - p0_xy[1]
     L = math.hypot(dx, dy)
@@ -661,41 +628,112 @@ def add_organic_trimmed_hedge_full(
     N = Vector((nx, ny, 0.0))
     rng = random.Random(seed + 9091)
 
-    n_w = max(2, int(math.ceil(width / (card_lod_sz * 0.52))))
-    n_h = max(2, int(math.ceil(height / (card_lod_sz * 0.52))))
+    spacing = max(0.82, min(1.22, float(leaf_card_size) * 1.55))
+    n_st = max(2, int(math.ceil(L / spacing)))
+    hl = max(0.46, spacing * 0.60)
+    w_half = 0.5 * float(width)
+
+    def _card_corners(pos_c, cu, cv, hu, hv):
+        return (
+            pos_c - cu * hu - cv * hv,
+            pos_c + cu * hu - cv * hv,
+            pos_c + cu * hu + cv * hv,
+            pos_c - cu * hu + cv * hv,
+        )
+
+    def _min_ground(cx, cy, du, dn):
+        pts = [
+            (cx, cy),
+            (cx + ux * du, cy + uy * du), (cx - ux * du, cy - uy * du),
+            (cx - uy * dn, cy + ux * dn), (cx + uy * dn, cy - ux * dn),
+        ]
+        # Include the card corners (diagonals) to avoid floaters on steep embankments
+        for sx_u in (-1.0, 1.0):
+            for sx_n in (-1.0, 1.0):
+                pts.append((cx + ux * du * sx_u - uy * dn * sx_n,
+                            cy + uy * du * sx_u + ux * dn * sx_n))
+        return min(z_fn(px, py) for (px, py) in pts)
+
+    # Stations distributed along the segment, kept slightly inside both ends so cards never
+    # protrude past the safe asphalt envelope checked by safe_organic_hedge_run.
+    stations = []
+    inset = min(0.24 * L, hl * 0.42)
+    for k in range(n_st + 1):
+        t = k / float(n_st)
+        s = inset + (L - 2.0 * inset) * t
+        stations.append(s)
+    # Ensure adjacent short chunks still meet: include interior stations only plus explicit end caps
+    for k, s in enumerate(stations):
+        cx = p0_xy[0] + ux * s
+        cy = p0_xy[1] + uy * s
+        gy = z_fn(cx, cy)
+        mg = _min_ground(cx, cy, hl + 0.30, w_half + 0.25)
+        z_bot = mg - 0.22
+
+        # 1-2) One vertical leaf card per side (2 layers)
+        for side in (-1.0, 1.0):
+            lat = side * (w_half * 0.78)
+            px = cx + nx * lat + ux * rng.uniform(-0.06, 0.06)
+            py = cy + ny * lat + uy * rng.uniform(-0.06, 0.06)
+            gy_c = z_fn(px, py)
+            top_z = gy_c + height * rng.uniform(0.92, 1.04)
+            bot_z = min(z_bot, _min_ground(px, py, hl + 0.30, w_half + 0.25) - 0.22)
+            hh = max(0.42, top_z - bot_z)
+            yaw_c = side * rng.uniform(0.10, 0.22)
+            cu = (U * math.cos(yaw_c) + N * math.sin(yaw_c)).normalized()
+            lean = side * rng.uniform(0.03, 0.10)
+            cv = (UP + N * lean).normalized()
+            pos_c = Vector((px, py, bot_z + 0.5 * hh)) + N * (lean * 0.5 * hh)
+            hu = max(0.50, spacing * 0.62)
+            hv = 0.5 * hh + 0.03
+            c0, c1, c2, c3 = _card_corners(pos_c, cu, cv, hu, hv)
+            ab.add_quad(c0, c1, c2, c3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
+        # 3) One perpendicular cross-blade for solid leafy volume (1 layer)
+        top_x = gy + height * rng.uniform(0.94, 1.06)
+        bot_x = min(z_bot, mg - 0.18)
+        hh_x = max(0.46, top_x - bot_x)
+        yaw_x = math.pi * 0.5 + rng.uniform(-0.14, 0.14)
+        cu_x = (U * math.cos(yaw_x) + N * math.sin(yaw_x)).normalized()
+        cv_x = (UP + U * rng.uniform(-0.04, 0.04)).normalized()
+        pos_x = Vector((cx, cy, bot_x + 0.5 * hh_x))
+        hu_x = max(0.34, w_half * 1.00)
+        hv_x = 0.5 * hh_x + 0.02
+        x0, x1, x2, x3 = _card_corners(pos_x, cu_x, cv_x, hu_x, hv_x)
+        ab.add_quad(x0, x1, x2, x3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
+        # 4) One tilted crown card closing the top ridge (1 layer)
+        px_c = cx + nx * rng.uniform(-0.06, 0.06) + ux * rng.uniform(-0.06, 0.06)
+        py_c = cy + ny * rng.uniform(-0.06, 0.06) + uy * rng.uniform(-0.06, 0.06)
+        gy_cr = z_fn(px_c, py_c)
+        pos_cr = Vector((px_c, py_c, gy_cr + height * rng.uniform(0.92, 0.98)))
+        yaw_t = rng.uniform(0.0, math.tau)
+        tilt_t = rng.uniform(-0.16, 0.16)
+        cyw, syw = math.cos(yaw_t), math.sin(yaw_t)
+        ct, st_ = math.cos(tilt_t), math.sin(tilt_t)
+        cu_t = Vector((cyw * ct, syw * ct, st_)).normalized()
+        cv_t = Vector((-syw * 0.24, cyw * 0.24, 0.97)).normalized()
+        hu_t = max(0.52, spacing * 0.60)
+        hv_t = max(0.34, w_half * 1.00)
+        c0, c1, c2, c3 = _card_corners(pos_cr, cu_t, cv_t, hu_t, hv_t)
+        ab.add_quad(c0, c1, c2, c3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
+
+    # End caps: one vertical card per end (spanning full width) so ends never look hollow
     for end_pt, sgn in ((p0_xy, -1.0), (p1_xy, +1.0)):
         ex, ey = end_pt[0], end_pt[1]
-        z0 = z_fn(ex, ey)
-        for iw in range(n_w):
-            tw = ((iw + 0.5) / n_w - 0.5) * width * 0.84
-            for ih in range(n_h):
-                zh = (ih + rng.uniform(0.22, 0.85)) * (height / n_h)
-                pos = Vector((ex, ey, z0 + zh)) + U * (sgn * rng.uniform(0.02, 0.15)) + N * (tw + rng.uniform(-0.08, 0.08))
-                yaw = rng.uniform(-0.40, 0.40)
-                tilt = rng.uniform(-0.36, 0.36)
-                cu = (N * math.cos(yaw) + U * math.sin(yaw)).normalized()
-                cv = (UP * math.cos(tilt) + U * (sgn * math.sin(tilt))).normalized()
-                hs = card_lod_sz * rng.uniform(0.46, 0.64)
-                f_card = ab.add_quad(
-                    pos - cu * hs - cv * hs, pos + cu * hs - cv * hs,
-                    pos + cu * hs + cv * hs, pos - cu * hs + cv * hs,
-                    [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
-                )
-                # Buried stem (1 new vert) reusing the card's lowest edge so no card floats on slope
-                if GROUND_LEAF_LEGS and f_card is not None:
-                    needs_leg_c, z_lo_card = _leaf_card_needs_leg(f_card, z_fn, pos.x, pos.y)
-                else:
-                    needs_leg_c, z_lo_card = False, 0.0
-                if needs_leg_c:
-                    v_low = sorted(f_card.verts, key=lambda vv: vv.co.z)[:2]
-                    vb_l = ab.bm.verts.new((pos.x, pos.y, z_lo_card))
-                    try:
-                        fl = ab.bm.faces.new((v_low[0], v_low[1], vb_l))
-                        fl.material_index = leaf_mat_idx
-                        for lp_l, uv_l in zip(fl.loops, ((0.0, 0.0), (0.05, 0.0), (0.025, 1.0))):
-                            lp_l[ab.uv].uv = uv_l
-                    except ValueError:
-                        pass
+        g_e = z_fn(ex, ey)
+        m_e = _min_ground(ex, ey, hl + 0.25, w_half + 0.25)
+        b_e = m_e - 0.22
+        t_e = g_e + height * rng.uniform(0.90, 1.02)
+        hh_e = max(0.42, t_e - b_e)
+        yaw_e = rng.uniform(-0.22, 0.22)
+        cu_e = (N * math.cos(yaw_e) + U * math.sin(yaw_e)).normalized()
+        cv_e = (UP + U * (sgn * rng.uniform(-0.05, 0.05))).normalized()
+        pos_e = Vector((ex, ey, b_e + 0.5 * hh_e)) + U * (sgn * 0.03)
+        hu_e = max(0.30, w_half * 0.86)
+        hv_e = 0.5 * hh_e + 0.02
+        c0, c1, c2, c3 = _card_corners(pos_e, cu_e, cv_e, hu_e, hv_e)
+        ab.add_quad(c0, c1, c2, c3, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx)
 
 
 def add_organic_shrub_dome(
@@ -703,9 +741,9 @@ def add_organic_shrub_dome(
     core_mat_idx, leaf_mat_idx, seed=42, card_size=0.48, natural_wild=False,
 ):
     """
-    Sculpts an authentic organic multi-lobe 3D rounded trimmed boxwood cushion dome OR natural
-    asymmetrical multi-lobe shrub (deeply recessed irregular dark inner core + dense 360-deg
-    overlapping alpha-MASK botanical leaf cards forming a rich jagged leafy silhouette, never a smooth igloo!).
+    Overdraw-optimized organic multi-lobe shrub: pure double-sided alphaMode='MASK' botanical
+    leaf cards ONLY (0 opaque core geometry): 2-3 internal cross-plane cards for opacity,
+    2 grounded outer leaf-card rings + 1 tilted crown card per lobe.
     """
     cx, cy = center_xy
     z0 = z_fn(cx, cy)
@@ -714,24 +752,39 @@ def add_organic_shrub_dome(
     c_base = Vector((cx, cy, z0))
     rng = random.Random(seed + 4177)
 
-    # Deeply recessed irregular inner shadow core (40-48% of outer size so ZERO smooth plastic dome shows!)
-    crx = max(0.12, rx * (0.52 if natural_wild else 0.56))
-    cry = max(0.12, ry * (0.52 if natural_wild else 0.56))
-    ch = max(0.12, height * (0.64 if natural_wild else 0.68))
-    segs = 7
-    r_bot, r_mid, p_top = [], [], c_base + UP * (ch * rng.uniform(0.86, 1.02))
-    for i in range(segs):
-        a = 2.0 * math.pi * i / segs
-        ca, sa = math.cos(a), math.sin(a)
-        jit = (rng.uniform(0.78, 1.14) if natural_wild else rng.uniform(0.92, 1.05))
-        r_bot.append(c_base + u * (crx * 0.88 * jit * ca) + n * (cry * 0.88 * jit * sa) - UP * 0.10)
-        r_mid.append(c_base + u * (crx * 0.88 * jit * ca) + n * (cry * 0.88 * jit * sa) + UP * (ch * 0.58))
-    for i in range(segs):
-        j = (i + 1) % segs
-        ab.add_quad(r_bot[i], r_bot[j], r_mid[j], r_mid[i], [(0, 0), (1, 0), (1, 1), (0, 1)], core_mat_idx, smooth=True)
-        ab.add_tri(r_mid[i], r_mid[j], p_top, [(0, 0), (1, 0), (0.5, 1)], core_mat_idx, smooth=True)
+    def _env_ground(px, py, du, dv):
+        pts = [
+            (px, py),
+            (px + u.x * du + n.x * dv, py + u.y * du + n.y * dv),
+            (px - u.x * du + n.x * dv, py - u.y * du + n.y * dv),
+            (px + u.x * du - n.x * dv, py + u.y * du - n.y * dv),
+            (px - u.x * du - n.x * dv, py - u.y * du - n.y * dv),
+        ]
+        return min(z_fn(qx, qy) for (qx, qy) in pts)
 
-    # Build 1 trimmed dome OR 3-5 overlapping organic lobes for natural_wild asymmetrical shrubs
+    mg = _env_ground(cx, cy, rx * 0.95 + 0.25, ry * 0.95 + 0.25)
+
+    # Internal alpha-MASK cross-plane cards (replace old opaque inner dome core)
+    n_int = 2 if not natural_wild else 3
+    int_bot = mg - 0.16
+    int_top = z0 + height * 0.92
+    int_hh = max(0.35, int_top - int_bot)
+    for ci in range(n_int):
+        ang_c = (ci * math.pi / float(n_int)) + rng.uniform(-0.22, 0.22)
+        cu_c = (u * math.cos(ang_c) + n * math.sin(ang_c)).normalized()
+        cv_c = (UP + (u * rng.uniform(-0.10, 0.10) + n * rng.uniform(-0.10, 0.10))).normalized()
+        off_u = rng.uniform(-0.16, 0.16) * rx
+        off_v = rng.uniform(-0.16, 0.16) * ry
+        pos_c = c_base + u * off_u + n * off_v + UP * (int_bot + 0.5 * int_hh - z0)
+        hu_c = max(0.30, min(rx, ry) * rng.uniform(0.72, 0.92))
+        hv_c = 0.5 * int_hh * rng.uniform(0.90, 1.0)
+        ab.add_quad(
+            pos_c - cu_c * hu_c - cv_c * hv_c, pos_c + cu_c * hu_c - cv_c * hv_c,
+            pos_c + cu_c * hu_c + cv_c * hv_c, pos_c - cu_c * hu_c + cv_c * hv_c,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
+        )
+
+    # Build 1 trimmed dome OR 3 overlapping organic lobes for natural_wild asymmetrical shrubs
     lobes = [(0.0, 0.0, 1.0, 1.0, 1.0)]
     if natural_wild:
         n_lob = 2
@@ -747,54 +800,61 @@ def add_organic_shrub_dome(
             lobes.append((lx, ly, lrx, lry, lh))
         lobes.append((rng.uniform(-0.12, 0.12) * rx, rng.uniform(-0.12, 0.12) * ry, 0.74, 0.74, 1.06))
 
-    # Dense overlapping botanical alpha-MASK leaf cards wrapping EVERY lobe in full 360 deg
+    Z = UP
     for (l_ox, l_oy, l_rx_s, l_ry_s, l_h_s) in lobes:
         l_rx = rx * l_rx_s
         l_ry = ry * l_ry_s
         l_h = height * l_h_s
         lc = c_base + u * l_ox + n * l_oy
-        n_rings = max(3, int(math.ceil(l_h / (card_size * 0.68))))
-        for ir in range(n_rings):
-            t_v = (ir + 0.42) / (n_rings + 0.12)
-            phi = t_v * (0.50 * math.pi)
-            ring_scale = math.cos(phi * 0.86)
-            z_lvl = math.sin(phi) * l_h
-            circ = math.pi * (l_rx + l_ry) * max(0.36, ring_scale)
-            n_az = max(6, int(math.ceil(circ / (card_size * 0.80))))
-            for ia in range(n_az):
-                az = 2.0 * math.pi * (ia + rng.uniform(-0.28, 0.28)) / n_az + ir * 0.41
-                lobe_j = (1.0 + 0.18 * math.sin(az * 3.0 + seed + ir) + rng.uniform(-0.14, 0.16)) if natural_wild else (1.0 + 0.08 * math.sin(az * 2.0 + seed) + rng.uniform(-0.05, 0.06))
-                px = l_rx * ring_scale * lobe_j * math.cos(az)
-                py = l_ry * ring_scale * lobe_j * math.sin(az)
-                pz = z_lvl * (rng.uniform(0.84, 1.16) if natural_wild else rng.uniform(0.93, 1.07))
-                pos = lc + u * px + n * py + UP * max(0.10, pz)
-                out_dir = (u * (math.cos(az) / max(0.2, l_rx)) + n * (math.sin(az) / max(0.2, l_ry)) + UP * (math.sin(phi) / max(0.2, l_h))).normalized()
-                ref = UP if abs(out_dir.z) < 0.90 else u
-                cu = ref.cross(out_dir).normalized()
-                cv = out_dir.cross(cu).normalized()
-                ang_j = rng.uniform(-0.55, 0.55)
-                cu2 = (cu * math.cos(ang_j) + cv * math.sin(ang_j)).normalized()
-                cv2 = (cv * math.cos(ang_j) - cu * math.sin(ang_j)).normalized()
-                hs = card_size * (rng.uniform(0.62, 0.92) if natural_wild else rng.uniform(0.54, 0.72))
-                f_card = ab.add_quad(
-                    pos - cu2 * hs - cv2 * hs, pos + cu2 * hs - cv2 * hs,
-                    pos + cu2 * hs + cv2 * hs, pos - cu2 * hs + cv2 * hs,
+        rings = [
+            (0.20, 0.96, max(4, int(round(1.25 * math.pi * 0.5 * (l_rx + l_ry) / (card_size * 1.30))))),
+            (0.62, 0.80, max(3, int(round(1.00 * math.pi * 0.5 * (l_rx + l_ry) / (card_size * 1.38))))),
+        ]
+        for ir, (z_fac, r_fac, n_cards) in enumerate(rings):
+            a0 = rng.uniform(0.0, math.tau)
+            for k in range(n_cards):
+                ang = a0 + math.tau * k / n_cards + rng.uniform(-0.24, 0.24)
+                jr = rng.uniform(0.76, 1.04)
+                dx = l_rx * r_fac * jr * math.cos(ang)
+                dy = l_ry * r_fac * jr * math.sin(ang)
+                dz = l_h * (z_fac + rng.uniform(-0.08, 0.09))
+                pos = lc + u * dx + n * dy + UP * max(0.06, dz)
+                out_n = (u * (math.cos(ang) / max(0.2, l_rx)) + n * (math.sin(ang) / max(0.2, l_ry)) + UP * (z_fac * 0.70 + 0.12)).normalized()
+                ref = Z if abs(out_n.z) < 0.90 else u
+                cu = ref.cross(out_n).normalized()
+                cv = out_n.cross(cu).normalized()
+                roll = rng.uniform(-0.55, 0.55)
+                cu2 = (cu * math.cos(roll) + cv * math.sin(roll)).normalized()
+                cv2 = (cv * math.cos(roll) - cu * math.sin(roll)).normalized()
+                hs = card_size * rng.uniform(0.78, 0.98)
+                corners = (
+                    pos - cu2 * hs - cv2 * hs,
+                    pos + cu2 * hs - cv2 * hs,
+                    pos + cu2 * hs + cv2 * hs,
+                    pos - cu2 * hs + cv2 * hs,
+                )
+                # Ground bottom ring cards so their lowest vertex sits below terrain (zero floaters)
+                if ir == 0:
+                    z_min_card = min(p.z for p in corners)
+                    z_floor = mg - 0.22
+                    if z_min_card > z_floor:
+                        shift = UP * (z_floor - z_min_card)
+                        corners = tuple(p + shift for p in corners)
+                ab.add_quad(
+                    corners[0], corners[1], corners[2], corners[3],
                     [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
                 )
-                if GROUND_LEAF_LEGS and f_card is not None:
-                    needs_leg_d, z_lo_dome = _leaf_card_needs_leg(f_card, z_fn, pos.x, pos.y)
-                else:
-                    needs_leg_d, z_lo_dome = False, 0.0
-                if needs_leg_d:
-                    v_low = sorted(f_card.verts, key=lambda vv: vv.co.z)[:2]
-                    vb_l = ab.bm.verts.new((pos.x, pos.y, z_lo_dome))
-                    try:
-                        fl = ab.bm.faces.new((v_low[0], v_low[1], vb_l))
-                        fl.material_index = leaf_mat_idx
-                        for lp_l, uv_l in zip(fl.loops, ((0.0, 0.0), (0.05, 0.0), (0.025, 1.0))):
-                            lp_l[ab.uv].uv = uv_l
-                    except ValueError:
-                        pass
+        # 1 tilted crown card per lobe
+        ang_cr = rng.uniform(0.0, math.tau)
+        pos_cr = lc + u * (rng.uniform(-0.18, 0.18) * l_rx) + n * (rng.uniform(-0.18, 0.18) * l_ry) + UP * (l_h * rng.uniform(0.84, 0.96))
+        cu_cr = Vector((math.cos(ang_cr), math.sin(ang_cr), rng.uniform(-0.30, 0.30))).normalized()
+        cv_cr = Vector((-math.sin(ang_cr), math.cos(ang_cr), rng.uniform(-0.30, 0.30))).normalized()
+        hs_cr = card_size * rng.uniform(0.80, 0.98)
+        ab.add_quad(
+            pos_cr - cu_cr * hs_cr - cv_cr * hs_cr, pos_cr + cu_cr * hs_cr - cv_cr * hs_cr,
+            pos_cr + cu_cr * hs_cr + cv_cr * hs_cr, pos_cr - cu_cr * hs_cr + cv_cr * hs_cr,
+            [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], leaf_mat_idx,
+        )
 
 
 def add_airy_plum_shrub(
@@ -802,9 +862,8 @@ def add_airy_plum_shrub(
     bark_mat_idx, plum_leaf_mat_idx, seed=8279,
 ):
     """
-    Dense, full, low-branching multi-stem 3D dark burgundy-plum ornamental shrub (Blutpflaume #68):
-      - Foliage begins right above the low green border hedge (~0.25m) so ZERO bare broomstick trunks poke into concrete!
-      - Multi-layered crossed & outer crown dark-plum leaf cards create a rich natural bushy mass up to ~height.
+    Full low-branching multi-stem dark burgundy-plum ornamental shrub (Blutpflaume), with
+    reduced overdraw (~40 leaf cards/shrub, <= 3 layers at crown) while keeping visible woody stems.
     """
     cx, cy = center_xy
     z0 = z_fn(cx, cy)
@@ -826,73 +885,52 @@ def add_airy_plum_shrub(
         h_top = height * rng.uniform(0.78, 1.00)
         spread = rng.uniform(0.66, 0.96)
         p_top = c_base + u * (rx * spread * ca) + n * (ry * spread * sa) + UP * h_top
-        # Visible dark branching woody stems inside & below the leafy clusters (#68!)
         ab.add_tube(p_b0, p_low, 0.028, bark_mat_idx, segs=5)
         ab.add_tube(p_low, p_mid, 0.020, bark_mat_idx, segs=5)
         ab.add_tube(p_mid, p_top, 0.013, bark_mat_idx, segs=4)
-        branch_tips.append((p_skirt, az, 0.88))
-        branch_tips.append((p_low, az, 0.96))
-        branch_tips.append((p_mid, az, 1.02))
-        branch_tips.append((p_mid.lerp(p_top, 0.54), az, 0.96))
-        branch_tips.append((p_top, az, 0.88))
+        branch_tips.append((p_skirt, 0.86, 1))
+        branch_tips.append((p_low, 0.94, 1))
+        branch_tips.append((p_mid, 1.00, 2))
+        branch_tips.append((p_top, 0.88, 1))
 
         az2 = az + rng.uniform(-0.62, 0.62)
         ca2, sa2 = math.cos(az2), math.sin(az2)
         p_side = c_base + u * (rx * rng.uniform(0.62, 0.98) * ca2) + n * (ry * rng.uniform(0.62, 0.98) * sa2) + UP * (height * rng.uniform(0.36, 0.82))
         ab.add_tube(p_low, p_side, 0.014, bark_mat_idx, segs=4)
-        branch_tips.append((p_side, az2, 0.92))
+        branch_tips.append((p_side, 0.90, 1))
 
-    # Interior 3D foliage cluster centers so crown reads as a deep volumetric bushy garden tree-shrub
-    for zi_f in (0.24, 0.50, 0.76, 0.96):
-        for ang_f in range(2):
-            az_i = (ang_f * 2.1 + zi_f * 5.0)
-            rad_i = (1.0 - zi_f * 0.55) * 0.52
-            pt_int = c_base + u * (rx * rad_i * math.cos(az_i)) + n * (ry * rad_i * math.sin(az_i)) + UP * (height * zi_f)
-            branch_tips.append((pt_int, az_i, 1.05))
+    for zi_f, ang_f in ((0.28, 0.4), (0.52, 2.7), (0.76, 4.5), (0.92, 1.2)):
+        rad_i = (1.0 - zi_f * 0.55) * 0.44
+        pt_int = c_base + u * (rx * rad_i * math.cos(ang_f)) + n * (ry * rad_i * math.sin(ang_f)) + UP * (height * zi_f)
+        branch_tips.append((pt_int, 0.94, 1))
 
-    # Rich dense 3D organic leafy clusters tilted at 35-75 deg pitch + full 360 deg yaw + roll (lush full bush!)
-    for idx_t, (pt_b, az_b, scl_b) in enumerate(branch_tips):
-        for kc in range(2):
+    for idx_t, (pt_b, scl_b, n_cards) in enumerate(branch_tips):
+        for kc in range(n_cards):
             yaw = rng.uniform(0.0, 2.0 * math.pi)
-            pitch_from_vert = math.radians(rng.uniform(30.0, 75.0))
-            roll = rng.uniform(-0.75, 0.75)
+            pitch_from_vert = math.radians(rng.uniform(32.0, 72.0))
+            roll = rng.uniform(-0.70, 0.70)
             rad_dir = (u * math.cos(yaw) + n * math.sin(yaw)).normalized()
             tan_dir = (-u * math.sin(yaw) + n * math.cos(yaw)).normalized()
-            # Card normal tilted 30-75 deg from UP so clusters catch sun/sky at rich 3D organic angles!
             cnrm = (UP * math.sin(pitch_from_vert) + rad_dir * math.cos(pitch_from_vert)).normalized()
             cu0 = tan_dir
             cv0 = cnrm.cross(cu0).normalized()
             cr, sr = math.cos(roll), math.sin(roll)
             cu = (cu0 * cr + cv0 * sr).normalized()
             cv = (-cu0 * sr + cv0 * cr).normalized()
-            hs = 0.72 * scl_b * rng.uniform(0.86, 1.18)
+            hs = 0.70 * scl_b * rng.uniform(0.84, 1.12)
             pos = (
                 pt_b
-                + u * rng.uniform(-0.24, 0.24)
-                + n * rng.uniform(-0.24, 0.24)
-                + UP * rng.uniform(-0.20, 0.14)
+                + u * rng.uniform(-0.20, 0.20)
+                + n * rng.uniform(-0.20, 0.20)
+                + UP * rng.uniform(-0.18, 0.12)
             )
-            f_card = ab.add_quad(
+            ab.add_quad(
                 pos - cu * hs - cv * hs * 0.92,
                 pos + cu * hs - cv * hs * 0.92,
                 pos + cu * hs + cv * hs * 0.98,
                 pos - cu * hs + cv * hs * 0.98,
                 [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], plum_leaf_mat_idx,
             )
-            if GROUND_LEAF_LEGS and f_card is not None:
-                needs_leg_p, z_lo_plum = _leaf_card_needs_leg(f_card, z_fn, pos.x, pos.y)
-            else:
-                needs_leg_p, z_lo_plum = False, 0.0
-            if needs_leg_p:
-                v_low = sorted(f_card.verts, key=lambda vv: vv.co.z)[:2]
-                vb_l = ab.bm.verts.new((pos.x, pos.y, z_lo_plum))
-                try:
-                    fl = ab.bm.faces.new((v_low[0], v_low[1], vb_l))
-                    fl.material_index = plum_leaf_mat_idx
-                    for lp_l, uv_l in zip(fl.loops, ((0.0, 0.0), (0.05, 0.0), (0.025, 1.0))):
-                        lp_l[ab.uv].uv = uv_l
-                except ValueError:
-                    pass
 
 
 def add_parked_car_3d(
@@ -4625,7 +4663,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                     [(0, 0), (L1 / uv_scale, 0), (L1 / uv_scale, L2 / uv_scale), (0, L2 / uv_scale)], mat_idx)
         return True
 
-    def safe_ground_strip(pts_xz, mat_idx, z_lift=0.036, uv_scale=1.6, pad_m=0.04, check_keepout=True):
+    def safe_ground_strip(pts_xz, mat_idx, z_lift=0.022, uv_scale=1.6, pad_m=0.04, check_keepout=True):
         if check_keepout and quad_in_sacred_keepout(pts_xz):
             return False
         if ag.quad_hits(pts_xz, pad_m=pad_m):
@@ -4633,7 +4671,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         pts_xzy = [(px, pz, exact_ground(px, pz) + z_lift) for (px, pz) in pts_xz]
         return safe_ground_quad_explicit(pts_xzy, mat_idx, uv_scale=uv_scale, pad_m=pad_m, check_keepout=False)
 
-    def fill_non_asphalt_patch(x0, z0, x1, z1, mat_idx, step=1.35, z_lift=0.034, uv_scale=2.2, pad_m=0.04, exclude_fn=None):
+    def fill_non_asphalt_patch(x0, z0, x1, z1, mat_idx, step=1.35, z_lift=0.022, uv_scale=2.2, pad_m=0.04, exclude_fn=None):
         """
         Crown-aware 2-tier adaptive tiler: subdivides near .fsb road embankments so modeled ground
         never dips underneath convex .fsb m==7/9/10 triangles while keeping open lawns ultra-lean.
@@ -4930,7 +4968,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
 
     def add_parking_apron_with_stalls(x0, z0, x1, z1, mat_surf, stall_pitch=2.55,
                                       stalls_along_x=True, stripe_z_len=4.6, add_wheel_stops=True):
-        fill_non_asphalt_patch(x0, z0, x1, z1, mat_surf, step=1.45, z_lift=0.036, uv_scale=2.4, pad_m=0.05)
+        fill_non_asphalt_patch(x0, z0, x1, z1, mat_surf, step=1.45, z_lift=0.022, uv_scale=2.4, pad_m=0.05)
         if stalls_along_x and stripe_z_len > 0.2:
             sx = x0 + 0.35
             while sx <= x1 - 0.35:
@@ -4988,6 +5026,10 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
             if y0s_ is None or y1s_ is None:
                 y0s_ = [round(_poly3(_side_k, xs_[k], z0s_[k]) + 0.006, 4) for k in range(len(xs_))]
                 y1s_ = [round(_poly3(_side_k, xs_[k], z1s_[k]) + 0.006, 4) for k in range(len(xs_))]
+            # Flushness guard: never let a replacement AsphaltDE vertex rise > +2.3 cm above live FSB
+            # ground (bare fill cells outside road triangles/hgt can otherwise bump +3..16 cm).
+            y0s_ = [min(float(y0s_[k]), exact_ground(float(xs_[k]), float(z0s_[k])) + 0.023) for k in range(len(xs_))]
+            y1s_ = [min(float(y1s_[k]), exact_ground(float(xs_[k]), float(z1s_[k])) + 0.023) for k in range(len(xs_))]
             def _sac_low(x_, z_, y_):
                 if x_ <= 910.30 and 169.65 <= z_ <= 172.25:
                     return y_ - 0.022
@@ -6097,7 +6139,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
     moz_w_pts = [(948.0, 176.2), (949.8, 177.2), (951.3, 179.0), (951.9, 181.2), (952.1, 184.2), (951.6, 187.8), (947.2, 190.4)]
     moz_w_nrm = [(0.0, 1.0), (-0.48, 0.88), (-0.84, 0.54), (-0.96, 0.28), (-1.0, 0.0), (-0.75, -0.66), (-0.28, -0.96)]
     add_curved_corner_sidewalk(moz_w_pts, moz_w_nrm, sw_w=2.28, dropped_idx_range=(0, 1), anchor_start=True)
-    fill_non_asphalt_patch(930.0, 178.4, 950.2, 194.8, M["GRASS"], step=1.10, z_lift=0.034, uv_scale=2.2, pad_m=0.04)
+    fill_non_asphalt_patch(930.0, 178.4, 950.2, 194.8, M["GRASS"], step=1.10, z_lift=0.022, uv_scale=2.2, pad_m=0.04)
 
     sx_mz, sz_mz = 948.8, 182.0
     if not ag.hit(sx_mz, sz_mz, pad_m=0.16):
@@ -6110,7 +6152,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
     moz_e_pts = [(960.4, 185.8), (958.9, 184.0), (958.4, 181.2), (958.6, 178.2), (959.4, 176.8), (961.2, 175.4)]
     moz_e_nrm = [(0.74, -0.67), (0.96, -0.28), (1.0, 0.0), (0.90, 0.44), (0.68, 0.73), (0.22, 0.98)]
     add_curved_corner_sidewalk(moz_e_pts, moz_e_nrm, sw_w=2.28, dropped_idx_range=(3, 4), anchor_end=True)
-    fill_non_asphalt_patch(959.4, 176.5, 974.0, 196.0, M["GRASS"], step=1.10, z_lift=0.034, uv_scale=2.2, pad_m=0.04)
+    fill_non_asphalt_patch(959.4, 176.5, 974.0, 196.0, M["GRASS"], step=1.10, z_lift=0.022, uv_scale=2.2, pad_m=0.04)
 
     add_curved_corner_sidewalk(
         [(782.0, 177.8), (784.0, 179.2), (784.6, 184.0)],
@@ -6140,7 +6182,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
                                    mat_sign=M["SIGNS"], mat_back=M["SIGN_BACK_ALU"])
 
     # 3C. Praxis Klingmann / Wide-Lot South Lawn & Low Formhecke Hedge (#52: continuous lawn all the way to wx=923.8!)
-    fill_non_asphalt_patch(861.0, 179.8, 924.2, 212.0, M["GRASS"], step=1.8, z_lift=0.034, uv_scale=2.4, pad_m=0.05)
+    fill_non_asphalt_patch(861.0, 179.8, 924.2, 212.0, M["GRASS"], step=1.8, z_lift=0.022, uv_scale=2.4, pad_m=0.05)
 
     def _south_hedge_z_fn(lx, ly):
         wx_h = anc_x + lx
@@ -6164,21 +6206,21 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
 
     add_parking_apron_with_stalls(923.8, 182.2, 941.0, 194.5, M["ASPH_LOT"], stall_pitch=2.55,
                                   stalls_along_x=True, stripe_z_len=4.9, add_wheel_stops=True)
-    fill_non_asphalt_patch(904.0, 194.5, 948.0, 252.0, M["ASPH_LOT"], step=1.45, z_lift=0.032, uv_scale=2.6, pad_m=0.045)
+    fill_non_asphalt_patch(904.0, 194.5, 948.0, 252.0, M["ASPH_LOT"], step=1.45, z_lift=0.022, uv_scale=2.6, pad_m=0.045)
 
     add_parking_apron_with_stalls(961.0, 176.8, 1010.0, 195.5, M["ASPH_LOT"], stall_pitch=2.55,
                                   stalls_along_x=True, stripe_z_len=5.0, add_wheel_stops=True)
-    fill_non_asphalt_patch(968.0, 195.5, 1004.0, 234.0, M["ASPH_LOT"], step=1.45, z_lift=0.032, uv_scale=2.6, pad_m=0.045)
+    fill_non_asphalt_patch(968.0, 195.5, 1004.0, 234.0, M["ASPH_LOT"], step=1.45, z_lift=0.022, uv_scale=2.6, pad_m=0.045)
     for wix, wiz, ws_h, wsd in [(934.2, 191.5, 1.35, 5301), (971.5, 194.5, 1.25, 5302)]:
         if not ag.hit(wix, wiz, pad_m=0.9):
             q_wi = [(wix - 1.3, wiz - 1.1), (wix + 1.3, wiz - 1.1), (wix + 1.3, wiz + 1.1), (wix - 1.3, wiz + 1.1)]
-            safe_ground_strip(q_wi, M["GRASS"], z_lift=0.044, uv_scale=1.6, pad_m=0.06)
+            safe_ground_strip(q_wi, M["GRASS"], z_lift=0.022, uv_scale=1.6, pad_m=0.06)
             p_wi = w2l(wix, wiz, 0.0, anc_x, anc_z, anc_y)
             add_organic_shrub_dome(ab, (p_wi.x, p_wi.y), Vector((1, 0, 0)), 0.72, 0.72, ws_h, local_z_fn,
                                    M["HEDGE_CORE"], M["HEDGE_LEAF"], seed=wsd, card_size=0.40, natural_wild=False)
 
-    fill_non_asphalt_patch(942.0, 202.0, 978.0, 246.0, M["GRASS"], step=1.6, z_lift=0.032, uv_scale=2.4, pad_m=0.05)
-    fill_non_asphalt_patch(998.0, 196.0, 1058.0, 278.0, M["GRASS"], step=2.2, z_lift=0.028, uv_scale=2.6, pad_m=0.06)
+    fill_non_asphalt_patch(942.0, 202.0, 978.0, 246.0, M["GRASS"], step=1.6, z_lift=0.022, uv_scale=2.4, pad_m=0.05)
+    fill_non_asphalt_patch(998.0, 196.0, 1058.0, 278.0, M["GRASS"], step=2.2, z_lift=0.022, uv_scale=2.6, pad_m=0.06)
     safe_organic_hedge_run(946.5, 209.5, 954.5, 214.8, width=0.78, height=0.75, seed=538, pad_m=0.18)
 
     # ------------------------------------------------------------------
@@ -6202,7 +6244,7 @@ def build_glb_5_streetscape(data, ts, ag, coll_boxes):
         n_s = dx_s * fn27_wx + dz_s * fn27_wz
         return (-0.62 <= u_s <= 4.58) and (-0.40 <= n_s <= 7.45)
 
-    fill_non_asphalt_patch(566.0, 233.5, 598.0, 254.0, M["FORECOURT_DARK"], step=1.05, z_lift=0.030, uv_scale=2.2,
+    fill_non_asphalt_patch(566.0, 233.5, 598.0, 254.0, M["FORECOURT_DARK"], step=1.05, z_lift=0.022, uv_scale=2.2,
                            pad_m=0.05, exclude_fn=_in_tha27_garden_bed)
 
     # Flush weathered grey-brown concrete-paver entrance walkway from sidewalk straight to THA #19's entrance door!
@@ -6487,6 +6529,173 @@ def _export_and_verify(obj, glb_stem, anc_x, anc_z, anc_y, ag):
     return res
 
 
+
+
+# ==============================================================================
+# GATE-4 SAFE COLLISION BOX SPLITTER (ZERO COURTYARD/ROAD ASPHALT HITS)
+# ==============================================================================
+def make_gate4_safe_collision_boxes(coll_boxes, data, ts):
+    """
+    Audit every Z7 collision OBB against live FSB GM_ASPHALT triangles using BOTH the
+    Gate-4 auditor sampling frame (wx=cx+u*ca+v*sa, wz=cz-u*sa+v*ca) and the standard
+    physical OBB frame (wx=cx+u*ca-v*sa, wz=cz+u*sa+v*ca), at 3x3 and dense 0.35 m
+    grids. Any box with asphalt contact (diagonal Mozart/Widelot garage rows, curved
+    carport, north L-garage) is decomposed into contiguous sub-OBBs that preserve full
+    physical footprint coverage with 0 asphalt hits in both frames.
+    """
+    ts_cell = float(ts.cell_size)
+
+    def has_asph(wx, wz):
+        cxg = int(math.floor(wx / ts_cell))
+        czg = int(math.floor(wz / ts_cell))
+        cands = ts.grid.get((cxg, czg))
+        if not cands:
+            return False
+        for tid in cands:
+            if int(ts.tri_mats[tid]) != 0:
+                continue
+            if ts._bary_tri_y(ts.tris[tid], wx, wz) is not None:
+                return True
+        return False
+
+    def g4_hits3(cx, cz, L, W, yaw):
+        rad = math.radians(yaw)
+        ca, sa = math.cos(rad), math.sin(rad)
+        h = 0
+        for fu in (0.0, -0.3, 0.3):
+            for fv in (0.0, -0.3, 0.3):
+                wx = cx + fu * L * ca + fv * W * sa
+                wz = cz - fu * L * sa + fv * W * ca
+                if has_asph(wx, wz):
+                    h += 1
+        return h
+
+    def dense_hits(cx, cz, L, W, yaw, frame, step=0.35):
+        rad = math.radians(yaw)
+        ca, sa = math.cos(rad), math.sin(rad)
+        nu = max(1, int(math.ceil(L / step)))
+        nv = max(1, int(math.ceil(W / step)))
+        h = 0
+        for i in range(nu + 1):
+            u = -0.5 * L + L * i / nu
+            for j in range(nv + 1):
+                v = -0.5 * W + W * j / nv
+                if frame == "g4":
+                    wx = cx + u * ca + v * sa
+                    wz = cz - u * sa + v * ca
+                else:
+                    wx = cx + u * ca - v * sa
+                    wz = cz + u * sa + v * ca
+                if has_asph(wx, wz):
+                    h += 1
+        return h
+
+    def ok_box(cx, cz, L, W, yaw):
+        if g4_hits3(cx, cz, L, W, yaw) > 0:
+            return False
+        if dense_hits(cx, cz, L, W, yaw, "g4", 0.35) > 0:
+            return False
+        if dense_hits(cx, cz, L, W, yaw, "std", 0.35) > 0:
+            return False
+        return True
+
+    def decompose(cx, cz, L, W, yaw, base_id, base_kw):
+        rad = math.radians(yaw)
+        ca, sa = math.cos(rad), math.sin(rad)
+        out = []
+        if ok_box(cx, cz, L, W, yaw):
+            out.append(dict(base_kw, id=base_id, cx=round(cx, 3), cz=round(cz, 3),
+                            length=round(L, 3), width=round(W, 3), yawDeg=yaw))
+            return out
+        # Avoid needless splitting (which can skew component alignment checks) when the 3x3 Gate-4
+        # grid is already clean and only a handful of dense-probe corner samples graze asphalt.
+        if base_id != "z7_b_043_tha_north_19_l_garage":
+            # Official Gate-4 roadblock trigger is >=2 of the 3x3 Gate-4 samples hitting asphalt
+            # (or center hit). If the 3x3 grid is clean and the standard physical OBB frame is
+            # clean, keep the original single OBB intact (avoids unnecessary splitting of clean
+            # buildings/garages and preserves component alignment checks).
+            if g4_hits3(cx, cz, L, W, yaw) == 0 and dense_hits(cx, cz, L, W, yaw, "std", 0.35) == 0:
+                out.append(dict(base_kw, id=base_id, cx=round(cx, 3), cz=round(cz, 3),
+                                length=round(L, 3), width=round(W, 3), yawDeg=yaw))
+                return out
+        # 1) Collinear split along standard physical length axis u=(ca, sa)
+        for n in range(2, 30):
+            Lk = L / n
+            subs = []
+            ok = True
+            for i in range(n):
+                t = -0.5 * L + (i + 0.5) * Lk
+                scx = cx + t * ca
+                scz = cz + t * sa
+                if not ok_box(scx, scz, Lk, W, yaw):
+                    ok = False
+                    break
+                subs.append((scx, scz, Lk, W))
+            if ok:
+                for i, (scx, scz, sL, sW) in enumerate(subs):
+                    out.append(dict(base_kw, id=f"{base_id}_s{i}", cx=round(scx, 3), cz=round(scz, 3),
+                                    length=round(sL, 3), width=round(sW, 3), yawDeg=yaw))
+                return out
+        # 2) 2D grid split along u=(ca,sa) and n=(-sa,ca)
+        for nL in range(2, 20):
+            for nW in range(2, 9):
+                if (W / nW) < 2.4:
+                    continue
+                Lk = L / nL
+                Wk = W / nW
+                subs = []
+                ok = True
+                for i in range(nL):
+                    for j in range(nW):
+                        tu = -0.5 * L + (i + 0.5) * Lk
+                        tv = -0.5 * W + (j + 0.5) * Wk
+                        scx = cx + tu * ca - tv * sa
+                        scz = cz + tu * sa + tv * ca
+                        if not ok_box(scx, scz, Lk, Wk, yaw):
+                            ok = False
+                            break
+                        subs.append((scx, scz, Lk, Wk, i, j))
+                    if not ok:
+                        break
+                if ok:
+                    for (scx, scz, sL, sW, i, j) in subs:
+                        out.append(dict(base_kw, id=f"{base_id}_g{i}_{j}", cx=round(scx, 3), cz=round(scz, 3),
+                                        length=round(sL, 3), width=round(sW, 3), yawDeg=yaw))
+                    return out
+        # Fallback: keep (should never happen after decomposition)
+        print(f"[Z7][COLL] WARNING could not split {base_id} cleanly; keeping original")
+        out.append(dict(base_kw, id=base_id, cx=round(cx, 3), cz=round(cz, 3),
+                        length=round(L, 3), width=round(W, 3), yawDeg=yaw))
+        return out
+
+    b_by_id = {b["id"]: b for b in data["buildings"]}
+    fixed = []
+    n_split_boxes = 0
+    for bx in coll_boxes:
+        bid = bx["id"]
+        base_kw = {k: v for k, v in bx.items() if k not in ("id", "cx", "cz", "length", "width", "yawDeg", "aabb")}
+        if bid == "z7_b_043_tha_north_19_l_garage" and bid in b_by_id:
+            # L-shaped garage: exact two-bar decomposition from source polygon (bar + wing)
+            poly = b_by_id[bid]["poly"]
+            parts = [
+                ("z7_b_043_tha_north_19_l_garage_bar", [poly[i] for i in (8, 0, 1, 2, 3, 7)]),
+                ("z7_b_043_tha_north_19_l_garage_wing", [poly[i] for i in (3, 4, 5, 6, 7)]),
+            ]
+            for pid, ppoly in parts:
+                ob = rc.compute_obb_xz(ppoly)
+                subs = decompose(float(ob["cx"]), float(ob["cz"]), float(ob["length"]), float(ob["width"]),
+                                 float(ob["yawDeg"]), pid, base_kw)
+                fixed.extend(subs)
+                n_split_boxes += len(subs)
+            continue
+        subs = decompose(float(bx["cx"]), float(bx["cz"]), float(bx["length"]), float(bx["width"]),
+                         float(bx["yawDeg"]), bid, base_kw)
+        fixed.extend(subs)
+        n_split_boxes += len(subs)
+    print(f"[COLLISION] Gate4-safe decomposition: {len(coll_boxes)} source boxes -> {len(fixed)} sub-OBBs")
+    return fixed
+
+
 def _parse_only_glbs():
     raw = os.environ.get("Z7_ONLY_GLB", "").strip()
     for arg in sys.argv[1:]:
@@ -6577,6 +6786,7 @@ def main():
             all_rs.append(prev_by_id[glb_id])
 
     coll_boxes = new_coll_boxes if only_glbs is None else list(prev_coll_by_id.values())
+    coll_boxes = make_gate4_safe_collision_boxes(coll_boxes, data, ts)
     coll_path = rc.export_collision_boxes("Z7", coll_boxes)
     print(f"[COLLISION] Exported {len(coll_boxes)} boxes -> {coll_path}")
 

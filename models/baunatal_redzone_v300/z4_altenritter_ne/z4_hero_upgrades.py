@@ -390,9 +390,6 @@ def build_europaplatz_cineplex_aral_v2(data, collisions, guard, export_fn, safe_
         "Z4_NWFlatGravel", "cobblestone_05_diff.jpg", "cobblestone_05_nor.jpg", None,
         base_color_factor=(0.42, 0.42, 0.40, 1.0), roughness=0.92, normal_strength=0.70, max_dim=384))
 
-    add("HEDGE_CORE", upk.make_polyhaven_pbr_mat(
-        "Z4_P3ShrubCore", "park_grass_diff.jpg", "park_grass_nor.jpg", None,
-        base_color_factor=(0.24, 0.26, 0.16, 1.0), roughness=0.94, normal_strength=0.80, max_dim=384))
     add("HEDGE_LEAF", upk.make_organic_hedge_foliage_mat("Z4_P3ShrubLeafMask", tint=(0.56, 0.58, 0.40)))
 
     add("MULLION_DARK",  zb.make_solid_mat("Z4_CineplexMullionDark", (0.09, 0.10, 0.12), roughness=0.34, metallic=0.50, spec=0.55))
@@ -653,10 +650,13 @@ def build_europaplatz_cineplex_aral_v2(data, collisions, guard, export_fn, safe_
             if not guard.hits_point(x_sa, z_sa, margin_m=0.65) and not guard.hits_point(x_sb, z_sb, margin_m=0.65):
                 la_x, la_y = zb.w2l_xy(ts, x_sa, z_sa)
                 lb_x, lb_y = zb.w2l_xy(ts, x_sb, z_sb)
-                upk.add_organic_trimmed_hedge(
-                    ab.bm, ab.uv, (la_x, la_y), (lb_x, lb_y), z_fn_local,
-                    width=w_sh, height=h_sh, core_mat_idx=M["HEDGE_CORE"], leaf_mat_idx=M["HEDGE_LEAF"],
-                    seed=sd_sh + k_sh, leaf_card_size=0.45,
+                def _p3_road(lx_q, ly_q):
+                    qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                    return guard.hits_point(qxw, qzw, margin_m=0.25)
+                zb.add_low_leaf_hedge(
+                    ab, (la_x, la_y), (lb_x, lb_y), z_fn_local,
+                    width=w_sh, height=max(0.36, h_sh), leaf_mat_idx=M["HEDGE_LEAF"],
+                    seed=sd_sh + k_sh, layers=3, card_size=0.52, is_road_fn=_p3_road,
                 )
 
     # 2d. Origami low-poly static cars stripped in Round 2 (clean asphalt deck, 0 levitation hits).
@@ -862,9 +862,6 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
     add("PILOTIS_WHITE", upk.make_polyhaven_pbr_mat(
         "Z4_PilotisWhiteConcrete", "painted_plaster_wall_diff.jpg", "painted_plaster_wall_nor.jpg", None,
         base_color_factor=(0.90, 0.90, 0.88, 1.0), roughness=0.76, normal_strength=0.55, max_dim=512))
-    add("DARK_RED_BRICK", upk.make_polyhaven_pbr_mat(
-        "Z4_MarktstrRedBrick", "red_brick_03_diff.jpg", "red_brick_03_nor.jpg", "red_brick_03_rough.jpg",
-        base_color_factor=(0.62, 0.34, 0.28, 1.0), roughness=0.84, normal_strength=1.05, max_dim=512))
     add("STUCCO_CREAM", upk.make_polyhaven_pbr_mat(
         "Z4_SEStuccoCream", "painted_plaster_wall_diff.jpg", "painted_plaster_wall_nor.jpg", None,
         base_color_factor=(0.82, 0.78, 0.68, 1.0), roughness=0.86, normal_strength=0.65, max_dim=512))
@@ -892,20 +889,16 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
     add("STUCCO_COOL_GREY", upk.make_polyhaven_pbr_mat(
         "Z4_SECoolLightGrey", "painted_plaster_wall_diff.jpg", "painted_plaster_wall_nor.jpg", None,
         base_color_factor=(0.74, 0.76, 0.77, 1.0), roughness=0.85, normal_strength=0.60, max_dim=384))
-    add("VISTA_GREEN_GREY", upk.make_polyhaven_pbr_mat(
-        "Z4_KirchVistaGreenGrey", "painted_plaster_wall_diff.jpg", "painted_plaster_wall_nor.jpg", None,
-        base_color_factor=(0.46, 0.53, 0.49, 1.0), roughness=0.86, normal_strength=0.55, max_dim=384))
     add("BRONZE_FRAME",  zb.make_solid_mat("Z4_RathausBronzeFrame", (0.22, 0.21, 0.20), roughness=0.34, metallic=0.58, spec=0.55))
     add("SUNBLIND_OR",   zb.make_solid_mat("Z4_RathausSunblindOrange", (0.72, 0.26, 0.12), roughness=0.62, spec=0.28))
     add("ANTHRACITE",    zb.make_solid_mat("Z4_SEAnthracite", (0.10, 0.11, 0.13), roughness=0.44, metallic=0.24, spec=0.42))
     add("WHITE_FRAME",   zb.make_solid_mat("Z4_SEWhiteFrame", (0.91, 0.91, 0.89), roughness=0.34, spec=0.46))
     add("ALUM_SILL",     zb.make_solid_mat("Z4_SEAlumSill", (0.60, 0.62, 0.64), roughness=0.34, metallic=0.72))
     add("PLINTH",        zb.make_solid_mat("Z4_SEPlinth", (0.32, 0.33, 0.33), roughness=0.86))
-    add("BALC_SKYBLUE",  zb.make_solid_mat("Z4_Marktstr2BalcBlue", (0.28, 0.48, 0.78), roughness=0.46, metallic=0.18))
     add("SHELL_YELLOW",  zb.make_solid_mat("Z4_ShellYellow", (1.00, 0.81, 0.00), roughness=0.22, metallic=0.04, spec=0.68))
     add("SHELL_RED",     zb.make_solid_mat("Z4_ShellRed", (0.89, 0.08, 0.09), roughness=0.24, metallic=0.06, spec=0.66))
     add("SHELL_WHITE",   zb.make_solid_mat("Z4_ShellWhite", (0.95, 0.95, 0.94), roughness=0.32, spec=0.52))
-    add("GARDEN_HEDGE",  zb.make_solid_mat("Z4_KirchGardenHedge", (0.13, 0.21, 0.10), roughness=0.90, spec=0.12))
+    add("GARDEN_HEDGE",  upk.make_organic_hedge_foliage_mat("Z4_KirchGardenHedgeMask", tint=(0.52, 0.64, 0.42)))
 
     # ==========================================================================
     # 1. FORENSIC 1:1 STEPPED 5-STORY BRUTALIST RATHAUS BAUNATAL (#102!)
@@ -1118,25 +1111,44 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
             seed = bi * 37 + wi * 11 + 505
 
             if role == "marktstrasse_2" and bid == "z4_b064":
-                h_m2 = 13.4
-                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_min - SKIRT_DEPTH, z_mid + h_m2, M["DARK_RED_BRICK"], uv=3.0)
-                zb.add_flat_roof_parapet(ab, c, u, n, hl + 0.15, hw + 0.15, z_mid + h_m2, M["FLAT_GRAVEL"], M["WHITE_FRAME"], ph=0.28)
-                w_side = _pick_road_side(u, n, cx, cz, 960.0, -355.0)
-                fc_w, fu_w, fn_w, sp_w = _face_frame(c, u, n, hl, hw, w_side)
-                ab.add_obox(fc_w, fu_w, fn_w, -sp_w * 0.48, sp_w * 0.48, 0.0, 1.35, z_mid - 0.2, z_mid + 3.15, M["WHITE_FRAME"], uv=2.0)
-                ab.add_obox(fc_w, fu_w, fn_w, -sp_w * 0.50, sp_w * 0.50, 0.0, 1.45, z_mid + 3.02, z_mid + 3.30, M["SHELL_RED"], uv=1.5, skip_bottom=False)
-                for k_s in (-0.25, 0.25):
-                    zb.add_recessed_window(ab, fc_w + fu_w * (sp_w * k_s) + fn_w * 1.35 + UP * (z_mid + 1.65), fu_w, fn_w,
-                                           sp_w * 0.40, 2.15, M["WIN_THA7"], M["ANTHRACITE"], M["ALUM_SILL"], variant="win_3pane_mirror", depth=0.06)
-                n_side = _pick_road_side(u, n, cx, cz, cx, cz - 30.0)
-                fc_n, fu_n, fn_n, sp_n = _face_frame(c, u, n, hl, hw, n_side)
-                for fl_b in range(1, 4):
-                    zf_b = z_mid + 0.5 + fl_b * 3.15
-                    bc = fc_n + UP * zf_b
-                    ab.add_obox(bc, fu_n, fn_n, -2.1, 2.1, 0.0, 1.15, 0.0, 0.16, M["PILOTIS_WHITE"], uv=1.5, skip_bottom=False)
-                    ab.add_obox(bc, fu_n, fn_n, -2.1, 2.1, 1.02, 1.15, 0.16, 1.06, M["BALC_SKYBLUE"], uv=1.5)
-                zb.add_facade_windows(ab, c, u, n, hl, hw, z_mid + 0.6, 4, 3.15, M["WIN_THA7"], M["WHITE_FRAME"], M["ALUM_SILL"], seed=seed, bay_step=4.2, win_w=1.35)
-                z_base, h_use = z_mid, h_m2
+                # Real Baunatal Marktstrasse 2: 4F light cream/white stucco residential-commercial
+                # block with dark grey GF plinth, slate pitched roof and muted anthracite balconies.
+                h_eave_64 = 12.6
+                h_ridge_64 = 15.2
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_min - SKIRT_DEPTH, z_mid + 0.55, M["ANTHRACITE"], uv=3.0)
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_mid + 0.55, z_mid + h_eave_64, M["STUCCO_WHITE"], uv=3.2)
+                zb.add_pitched_roof(
+                    ab, c, u, n, hl, hw, z_mid + h_eave_64, z_mid + h_ridge_64,
+                    M["ROOF_SLATE"], M["STUCCO_WHITE"], M["ANTHRACITE"],
+                    eave_ov=0.50, gable_ov=0.34, ridge_along_n=True,
+                )
+                # Ground-floor commercial plinth band + windows toward Marktstrasse / FEA
+                road_side64 = _pick_road_side(u, n, cx, cz, 1010.0, -333.0)
+                fc_w, fu_w, fn_w, sp_w = _face_frame(c, u, n, hl, hw, road_side64)
+                ab.add_obox(fc_w, fu_w, fn_w, -sp_w * 0.46, sp_w * 0.46, 0.0, 0.14, z_mid + 0.65, z_mid + 3.25, M["PILOTIS_WHITE"], uv=2.0, skip_bottom=False)
+                for k_s in (-0.24, 0.24):
+                    zb.add_recessed_window(
+                        ab, fc_w + fu_w * (sp_w * k_s) + fn_w * 0.16 + UP * (z_mid + 1.95), fu_w, fn_w,
+                        sp_w * 0.34, 1.85, M["WIN_THA7"], M["ANTHRACITE"], M["ALUM_SILL"],
+                        variant="win_3pane_mirror", depth=0.14,
+                    )
+                # Regular upper-floor THA7 windows on all four facades (4 storeys)
+                zb.add_facade_windows(
+                    ab, c, u, n, hl, hw, z_mid + 0.65, 4, 2.95,
+                    M["WIN_THA7"], M["WHITE_FRAME"], M["ALUM_SILL"],
+                    seed=seed, bay_step=3.65, win_w=1.38, win_h=1.35,
+                )
+                # Two muted anthracite-railed balconies on street-facing side (2F/3F)
+                fc_n, fu_n, fn_n, sp_n = _face_frame(c, u, n, hl, hw, road_side64)
+                for fl_b in (1, 2):
+                    zf_b = z_mid + 0.65 + fl_b * 2.95 + 0.05
+                    for ub in (-sp_n * 0.26, sp_n * 0.18):
+                        bc = fc_n + fu_n * ub + UP * zf_b
+                        ab.add_obox(bc, fu_n, fn_n, -1.45, 1.45, 0.0, 1.02, 0.0, 0.16, M["PILOTIS_WHITE"], uv=1.5, skip_bottom=False)
+                        ab.add_obox(bc, fu_n, fn_n, -1.45, 1.45, 0.94, 1.02, 0.16, 1.02, M["ANTHRACITE"], uv=1.4)
+                        ab.add_obox(bc - fu_n * 1.45 + fn_n * 0.47, fu_n, fn_n, -0.05, 0.05, 0.0, 0.94, 0.16, 1.02, M["ANTHRACITE"], uv=1.2)
+                        ab.add_obox(bc + fu_n * 1.45 + fn_n * 0.47, fu_n, fn_n, -0.05, 0.05, 0.0, 0.94, 0.16, 1.02, M["ANTHRACITE"], uv=1.2)
+                z_base, h_use = z_mid, h_ridge_64 + 0.3
 
             elif role == "cellino_block":
                 # ==============================================================
@@ -1326,7 +1338,8 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
             lx_ss, ly_ss = zb.w2l_xy(ts, scx_try, scz_try)
             css = Vector((lx_ss, ly_ss, 0.0))
             ab.add_obox(css, u_ss, n_ss, -sL_try * 0.5, sL_try * 0.5, -sW_try * 0.5, sW_try * 0.5, lz_ss - 1.2, lz_ss + 3.85, M["SHELL_WHITE"], uv=2.8)
-            ab.add_obox(css, u_ss, n_ss, -sL_try * 0.5 - 0.10, sL_try * 0.5 + 0.10, -sW_try * 0.5 - 0.10, sW_try * 0.5 + 0.10, lz_ss + 3.85, lz_ss + 4.45, M["STUCCO_SLATE"], uv=2.2, skip_bottom=False)
+            ab.add_obox(css, u_ss, n_ss, -sL_try * 0.5 - 0.10, sL_try * 0.5 + 0.10, -sW_try * 0.5 - 0.10, sW_try * 0.5 + 0.10, lz_ss + 3.85, lz_ss + 4.45, M["SHELL_YELLOW"], uv=2.2, skip_bottom=False)
+            ab.add_obox(css, u_ss, n_ss, -sL_try * 0.5 - 0.12, sL_try * 0.5 + 0.12, -sW_try * 0.5 - 0.12, sW_try * 0.5 + 0.12, lz_ss + 4.45, lz_ss + 4.62, M["SHELL_RED"], uv=2.0, skip_bottom=False)
             zb.add_flat_roof_parapet(ab, css, u_ss, n_ss, sL_try * 0.5, sW_try * 0.5, lz_ss + 4.45, M["FLAT_GRAVEL"], M["ANTHRACITE"], ph=0.18)
             fc_ss = css + u_ss * (sL_try * 0.5)
             zb.add_recessed_window(ab, fc_ss + UP * (lz_ss + 1.65), -n_ss, u_ss, 3.8, 2.25, M["WIN_THA7"], M["ANTHRACITE"], M["ALUM_SILL"], variant="win_2pane_warm")
@@ -1362,12 +1375,7 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
     # ==========================================================================
     # 5. FORENSIC FIX FOR #94 + FAR VANISHING-POINT VISTA SLAB:
     # ==========================================================================
-    bg94_specs = [
-        # West non-asphalt pad (wx=963.8..972.4, wz=-167.2): stepped 3.5F off-white modern block with dark shopfront & dark-railed balconies
-        (968.4, -167.2, 8.0, 6.8, 4.0, 11.2, "STUCCO_WHITE", True, True),
-        # East non-asphalt pad (wx=979.4..991.8, wz=-167.5): stepped 3.5F cool light-grey & white ensemble set well behind Shell (100% occluding cyan ET7!)
-        (985.6, -167.5, 10.6, 6.4, 3.0, 11.4, "STUCCO_COOL_GREY", True, True),
-    ]
+    bg94_specs = []  # LIVE-12: removed hacky 11m grey concrete occlusion boxes behind Shell
     for idx94, (b94_x0, b94_z0, b94_L, b94_W, b94_yd, b94_h, wkey, has_ph, has_bal) in enumerate(bg94_specs):
         b94_yaw = math.radians(b94_yd)
         b94_found = None
@@ -1466,13 +1474,23 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
             ab, cwh, u_wh, n_wh, hl_wh, hw_wh, z_mid_wh + 0.70, 3, (h_eave_wh - 0.85) / 3.0,
             M["WIN_THA7"], M["ANTHRACITE"], M["ALUM_SILL"], seed=1109, bay_step=3.5, win_w=1.22, win_h=1.18,
         )
-        # Clipped dark-green garden hedge along south-southeast camera-facing terrace (-n_wh)
+        # Low clipped leaf-card-only garden hedge along south-southeast terrace (-n_wh)
         hg_cx = wh_cx + n_wh.x * (hw_wh + 2.2)
         hg_cz = wh_cz - n_wh.y * (hw_wh + 2.2)
         if not guard.hits_obb_exact(hg_cx, hg_cz, wh_L + 4.0, 1.3, wh_yaw):
-            lxh, lyh = zb.w2l_xy(ts, hg_cx, hg_cz)
-            lzh = ts.surface_y(hg_cx, hg_cz, mode="max_ground") - ts.anc_y
-            ab.add_obox(Vector((lxh, lyh, 0.0)), u_wh, n_wh, -(hl_wh + 2.0), hl_wh + 2.0, -0.55, 0.55, lzh - 0.40, lzh + 1.75, M["GARDEN_HEDGE"], uv=2.2)
+            lxa_h, lya_h = zb.w2l_xy(ts, hg_cx - u_wh.x * (hl_wh + 1.8), hg_cz + u_wh.y * (hl_wh + 1.8))
+            lxb_h, lyb_h = zb.w2l_xy(ts, hg_cx + u_wh.x * (hl_wh + 1.8), hg_cz - u_wh.y * (hl_wh + 1.8))
+            def _hg_road(lx_q, ly_q):
+                qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                return guard.hits_point(qxw, qzw, margin_m=0.35)
+            def _hg_z(lx_q, ly_q):
+                qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                return ts.surface_y(qxw, qzw, mode="max_ground") - ts.anc_y
+            zb.add_low_leaf_hedge(
+                ab, (lxa_h, lya_h), (lxb_h, lyb_h), _hg_z,
+                width=0.86, height=1.15, leaf_mat_idx=M["GARDEN_HEDGE"],
+                seed=11091, layers=3, card_size=0.92, is_road_fn=_hg_road,
+            )
         collisions.append(zb.make_obb_record("z4_kirchbaunaer_11_white3f", "building", wh_cx, wh_cz, wh_L, wh_W, wh_yaw, z_mid_wh + ts.anc_y, h_ridge_wh))
 
     _ensure_zero_road_hits_bm(ab, ts, guard)
@@ -1496,12 +1514,15 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     add_mat("PH_PAVER_LIGHT", upk.make_polyhaven_pbr_mat(
         "Z4_FEABlockPaverLight", "rectangular_paving_diff.jpg", "rectangular_paving_nor.jpg", "rectangular_paving_rough.jpg",
         base_color_factor=(0.56, 0.56, 0.55, 1.0), roughness=0.82, normal_strength=1.10, max_dim=384))
-    add_mat("PH_LAYBY_COOL", zb.make_img_mat(
-        "Z4_LaybyBlockCoolDE", "z4_median_block_de.jpg", roughness=0.82, tint=(0.54, 0.55, 0.56)))
-    add_mat("PH_MEDIAN_BLOCK", zb.make_img_mat(
-        "Z4_MedianBlockWarmDE", "z4_median_block_de.jpg", roughness=0.82, tint=(0.48, 0.46, 0.43)))
-    add_mat("PH_RADWEG_PAVER", zb.make_img_mat(
-        "Z4_RadwegBlockDE", "z4_median_block_de.jpg", roughness=0.83, tint=(0.56, 0.53, 0.50)))
+    add_mat("PH_LAYBY_COOL", upk.make_polyhaven_pbr_mat(
+        "Z4_LaybyBlockCoolDE", "rectangular_paving_diff.jpg", "rectangular_paving_nor.jpg", "rectangular_paving_rough.jpg",
+        base_color_factor=(0.60, 0.61, 0.60, 1.0), roughness=0.84, normal_strength=1.0, max_dim=384))
+    add_mat("PH_MEDIAN_BLOCK", upk.make_polyhaven_pbr_mat(
+        "Z4_MedianBlockLightGreyDE", "rectangular_paving_diff.jpg", "rectangular_paving_nor.jpg", "rectangular_paving_rough.jpg",
+        base_color_factor=(0.68, 0.69, 0.67, 1.0), roughness=0.84, normal_strength=0.92, max_dim=384))
+    add_mat("PH_RADWEG_PAVER", upk.make_polyhaven_pbr_mat(
+        "Z4_RadwegBlockDE", "rectangular_paving_diff.jpg", "rectangular_paving_nor.jpg", "rectangular_paving_rough.jpg",
+        base_color_factor=(0.63, 0.63, 0.61, 1.0), roughness=0.84, normal_strength=1.0, max_dim=384))
     add_mat("PH_GRANITE_CURB", upk.make_polyhaven_pbr_mat(
         "Z4_GraniteCurbPBR", "granite_tile_02_diff.jpg", "granite_tile_02_nor.jpg", None,
         base_color_factor=(0.70, 0.70, 0.68, 1.0), roughness=0.76, normal_strength=0.85, max_dim=384))
@@ -1532,13 +1553,30 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     ax_anc, az_anc = float(ts.anc_wx), float(ts.anc_wz)
 
     # Round 2 smooth slope-safe height fields for FEA / Kirchbaunaer / P1 (Gate 2 & Gate 3 clean)
-    SF_fea = rcs.SmoothHeightField(ts, (760.0, 992.0, -390.0, -225.0), step=1.2, sigma_m=4.0, mode="max_ground", roof_clamp=0.75)
-    # Round 3: upper envelope stays above raw FSB / raised verge strips (old grad_limit dragged FEA down up to 1.2m!)
-    SF_fea.build_upper_envelope(radius=3, sigma_m=5.5, lift_m=0.16)
-    SF_kb = rcs.SmoothHeightField(ts, (995.0, 1060.0, -270.0, -170.0), step=1.0, sigma_m=3.0, mode="max_ground", roof_clamp=0.75)
-    SF_kb.grad_limit(0.014, 120)
-    SF_p1 = rcs.SmoothHeightField(ts, (900.0, 1045.0, -275.0, -165.0), step=1.2, sigma_m=4.0, mode="max_ground", roof_clamp=0.75)
-    SF_p1.grad_limit(0.012, 120)
+    SF_fea = rcs.SmoothHeightField(ts, (760.0, 992.0, -390.0, -225.0), step=1.2, sigma_m=2.5, mode="max_ground", roof_clamp=0.55)
+    SF_kb = rcs.SmoothHeightField(ts, (995.0, 1060.0, -270.0, -170.0), step=1.0, sigma_m=2.8, mode="max_ground", roof_clamp=0.55)
+    SF_p1 = rcs.SmoothHeightField(ts, (900.0, 1045.0, -275.0, -165.0), step=1.2, sigma_m=3.2, mode="max_ground", roof_clamp=0.55)
+
+    def _fsb_z(wx, wz, mode="max_ground"):
+        try:
+            return float(ts.surface_y(wx, wz, mode=mode)) - ts.anc_y
+        except Exception:
+            return float(SF_fea(wx, wz)) - ts.anc_y
+
+    # Exact FSB mat0 (asphalt) triangles for true north/south FEA road edge detection
+    _fea_mat0_tris = []
+    for _tid, _tm in enumerate(ts.tri_mats):
+        if _tm != 0:
+            continue
+        _tri = ts.tris[_tid]
+        _xmin, _xmax = float(_tri[:, 0].min()), float(_tri[:, 0].max())
+        _zmin, _zmax = float(_tri[:, 2].min()), float(_tri[:, 2].max())
+        if _xmax < 760.0 or _xmin > 990.0 or _zmax < -372.0 or _zmin > -344.0:
+            continue
+        # ignore Aral north driveway throat branch (wx 823..839, wz < -362.2)
+        if _xmin >= 822.0 and _xmax <= 840.0 and _zmax <= -362.0:
+            continue
+        _fea_mat0_tris.append(_tri)
 
     def safe_wz_fea(wx, wz_start, step_dir):
         wz_cur = float(wz_start)
@@ -1549,26 +1587,26 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
         return wz_cur
 
     def find_fea_raw_edge(wx, side_dir):
-        ix = max(0, min(guard.nx - 1, int(round((wx - guard.gx0) / guard.res))))
-        z_mid_r = -354.5 - (wx - 780.0) * (9.5 / 204.0)
-        iz = max(0, min(guard.nz - 1, int(round((z_mid_r - guard.gz0) / guard.res))))
-        step_i = -1 if side_dir < 0 else 1
-        if not guard.grid[iz, ix]:
-            for d_in in range(1, 24):
-                for sgn in (-1, 1):
-                    iz_t = iz + sgn * d_in
-                    if 0 <= iz_t < guard.nz and guard.grid[iz_t, ix]:
-                        iz = iz_t
-                        break
-                if guard.grid[iz, ix]:
-                    break
-        while 0 <= iz + step_i < guard.nz and guard.grid[iz + step_i, ix]:
-            # Ignore isolated Aral north driveway branch at wx in [826..836] when scanning north road curb
-            z_next = guard.gz0 + (iz + step_i) * guard.res
-            if side_dir < 0 and 825.0 <= wx <= 837.0 and z_next < -362.4:
-                break
-            iz += step_i
-        return safe_wz_fea(wx, guard.gz0 + (iz + step_i * 0.508) * guard.res, side_dir)
+        zs_hit = []
+        for tri in _fea_mat0_tris:
+            xs = (float(tri[0, 0]), float(tri[1, 0]), float(tri[2, 0]))
+            if wx < min(xs) - 1e-4 or wx > max(xs) + 1e-4:
+                continue
+            for ia, ib in ((0, 1), (1, 2), (2, 0)):
+                xa, xb = xs[ia], xs[ib]
+                if (xa - wx) * (xb - wx) <= 0.0 and abs(xb - xa) > 1e-7:
+                    t = (wx - xa) / (xb - xa)
+                    if -1e-4 <= t <= 1.0001:
+                        za = float(tri[ia, 2])
+                        zb_ = float(tri[ib, 2])
+                        zs_hit.append(za + t * (zb_ - za))
+                elif abs(xa - wx) <= 1e-4:
+                    zs_hit.append(float(tri[ia, 2]))
+        if not zs_hit:
+            return safe_wz_fea(wx, -354.0, side_dir)
+        if side_dir < 0:
+            return safe_wz_fea(wx, min(zs_hit) - 0.10, -1.0)
+        return safe_wz_fea(wx, max(zs_hit) + 0.10, +1.0)
 
     # --------------------------------------------------------------------------
     # 1. 1 FRIEDRICH-EBERT-ALLEE LASER-STRAIGHT CURBS, DARK GUTTERS, LAY-BYS,
@@ -1612,17 +1650,16 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
 
     FEA_DRIVABLE_MATS = {M["PH_ASPH_APRON"], M["PH_LAYBY_COOL"], M["PH_PAVER_LIGHT"], M["PH_RADWEG_PAVER"]}
 
+    def _flush_z(wx, wz, dy_off):
+        lz = _fsb_z(wx, wz, "max_ground") + dy_off
+        if dy_off > -0.02 and rcs.fsb_has_asphalt(ts, wx, wz):
+            ry = _fsb_z(wx, wz, "road")
+            lz = min(lz, ry + (0.008 if dy_off <= 0.03 else 0.012))
+        return lz
+
     def fea_v(wx, wz, dy_off, road_ref_z=None, clamp_road=False):
         lx, ly = zb.w2l_xy(ts, wx, wz)
-        # Smooth slope-limited field (exact Lipschitz projection <=0.024 m/m) + continuous offsets.
-        # Only drivable overlay materials clamp flush onto exact FSB asphalt (Gate 3); non-drivable
-        # curb/gutter/median ribbons remain purely continuous (no edge step -> Gate 2 = 0).
-        lz = float(SF_fea(wx, wz)) - ts.anc_y + dy_off
-        if clamp_road and rcs.fsb_has_asphalt(ts, wx, wz):
-            try:
-                lz = min(lz, float(ts.surface_y(wx, wz, mode="road")) - ts.anc_y + 0.010)
-            except Exception:
-                pass
+        lz = _flush_z(wx, wz, dy_off)
         return Vector((lx, ly, lz))
 
     def add_fea_strip_quad(x0, z0_in, z0_out, x1, z1_in, z1_out, h_in, h_out, mat_idx, uv_u0, uv_u1, uv_v0, uv_v1, side_dir, rref0, rref1):
@@ -1679,11 +1716,11 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                 sz_cb = eval_curb_line(sx_b, kzs) + side_dir * 0.14
                 add_fea_strip_quad(
                     sx_a, sz_ra, sz_ca, sx_b, sz_rb, sz_cb,
-                    0.056, 0.060, M["PH_ASPH_APRON"], (u0_uv + sub_k * 0.50) / 2.5, (u0_uv + (sub_k + 1) * 0.50) / 2.5, 0.0, 0.15, side_dir, sz_ra, sz_rb,
+                    0.012, 0.016, M["PH_ASPH_APRON"], (u0_uv + sub_k * 0.50) / 2.5, (u0_uv + (sub_k + 1) * 0.50) / 2.5, 0.0, 0.15, side_dir, sz_ra, sz_rb,
                 )
                 if not _hits_f32_asph(guard, ax_anc, az_anc, sx_a, sz_ra) and not _hits_f32_asph(guard, ax_anc, az_anc, sx_b, sz_rb):
-                    pa_b, pa_t = fea_v(sx_a, sz_ra, -0.14, sz_ra), fea_v(sx_a, sz_ra, 0.056, sz_ra)
-                    pb_b, pb_t = fea_v(sx_b, sz_rb, -0.14, sz_rb), fea_v(sx_b, sz_rb, 0.056, sz_rb)
+                    pa_b, pa_t = fea_v(sx_a, sz_ra, -0.14, sz_ra), fea_v(sx_a, sz_ra, 0.016, sz_ra)
+                    pb_b, pb_t = fea_v(sx_b, sz_rb, -0.14, sz_rb), fea_v(sx_b, sz_rb, 0.016, sz_rb)
                     if side_dir < 0:
                         ab.add_quad(pb_b, pa_b, pa_t, pb_t, [(0, 0), (0.5, 0), (0.5, 0.15), (0, 0.15)], M["PH_ASPH_APRON"])
                     else:
@@ -1692,14 +1729,14 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             # A1) Laser-straight Dark Granite Sett Gutter + Bevelled Dark Road Curb (0.00..0.40m from straight curb line)
             add_fea_strip_quad(
                 x0, zc0, zc0 + side_dir * 0.24, x1, zc1, zc1 + side_dir * 0.24,
-                0.058, 0.064, M["PH_DARK_CURB"], u0_uv / 1.1, u1_uv / 1.1, 0.0, 0.24, side_dir, zr0, zr1,
+                0.014, 0.018, M["PH_DARK_CURB"], u0_uv / 1.1, u1_uv / 1.1, 0.0, 0.24, side_dir, zr0, zr1,
             )
             add_fea_strip_quad(
                 x0, zc0 + side_dir * 0.24, zc0 + side_dir * 0.40, x1, zc1 + side_dir * 0.24, zc1 + side_dir * 0.40,
-                0.064, 0.106, M["PH_DARK_CURB"], u0_uv / 1.1, u1_uv / 1.1, 0.24, 0.42, side_dir, zr0, zr1,
+                0.018, 0.052, M["PH_DARK_CURB"], u0_uv / 1.1, u1_uv / 1.1, 0.24, 0.42, side_dir, zr0, zr1,
             )
-            p_lip0_b, p_lip0_t = fea_v(x0, zc0, -0.10, zr0), fea_v(x0, zc0, 0.058, zr0)
-            p_lip1_b, p_lip1_t = fea_v(x1, zc1, -0.10, zr1), fea_v(x1, zc1, 0.058, zr1)
+            p_lip0_b, p_lip0_t = fea_v(x0, zc0, -0.10, zr0), fea_v(x0, zc0, 0.014, zr0)
+            p_lip1_b, p_lip1_t = fea_v(x1, zc1, -0.10, zr1), fea_v(x1, zc1, 0.014, zr1)
             if not _hits_f32_asph(guard, ax_anc, az_anc, x0, zc0) and not _hits_f32_asph(guard, ax_anc, az_anc, x1, zc1):
                 if side_dir < 0:
                     ab.add_quad(p_lip1_b, p_lip0_b, p_lip0_t, p_lip1_t, [(0, 0), (1, 0), (1, 0.12), (0, 0.12)], M["PH_DARK_CURB"])
@@ -1713,7 +1750,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             if is_pit:
                 add_fea_strip_quad(
                     x0, zc0 + side_dir * 0.40, zc0 + side_dir * 2.62, x1, zc1 + side_dir * 0.40, zc1 + side_dir * 2.62,
-                    0.102, 0.108, M["PH_PIT_MULCH"], u0_uv / 1.4, u1_uv / 1.4, 0.0, 1.5, side_dir, zr0, zr1,
+                    0.030, 0.034, M["PH_PIT_MULCH"], u0_uv / 1.4, u1_uv / 1.4, 0.0, 1.5, side_dir, zr0, zr1,
                 )
                 yaw_p = math.atan2(zc1 - zc0, x1 - x0)
                 u_p, n_p = zb.wing_basis(yaw_p)
@@ -1735,19 +1772,19 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             else:
                 add_fea_strip_quad(
                     x0, zc0 + side_dir * 0.40, zc0 + side_dir * 2.62, x1, zc1 + side_dir * 0.40, zc1 + side_dir * 2.62,
-                    0.106, 0.116, M["PH_LAYBY_COOL"], u0_uv / 1.10, u1_uv / 1.10, 0.0, 2.22 / 1.10, side_dir, zr0, zr1,
+                    0.028, 0.032, M["PH_LAYBY_COOL"], u0_uv / 1.10, u1_uv / 1.10, 0.0, 2.22 / 1.10, side_dir, zr0, zr1,
                 )
 
             # B2) Signature Laser-Straight Dark Anthracite Stone Divider Curb between Lay-By & Sidewalk (step_139_shot_1 #98!)
             add_fea_strip_quad(
                 x0, zc0 + side_dir * 2.62, zc0 + side_dir * 2.82, x1, zc1 + side_dir * 2.62, zc1 + side_dir * 2.82,
-                0.116, 0.150, M["PH_DARK_CURB"], u0_uv / 1.1, u1_uv / 1.1, 0.0, 0.22, side_dir, zr0, zr1,
+                0.034, 0.058, M["PH_DARK_CURB"], u0_uv / 1.1, u1_uv / 1.1, 0.0, 0.22, side_dir, zr0, zr1,
             )
 
             # C) Laser-Straight Wide Concrete-Block Promenade Sidewalk (2.82..7.25m, seamlessly meeting Cineplex & P3 wall!)
             add_fea_strip_quad(
                 x0, zc0 + side_dir * 2.82, zc0 + side_dir * 7.25, x1, zc1 + side_dir * 2.82, zc1 + side_dir * 7.25,
-                0.150, 0.165, M["PH_LAYBY_COOL"], u0_uv / 1.35, u1_uv / 1.35, 0.0, 4.43 / 1.35, side_dir, zr0, zr1,
+                0.056, 0.064, M["PH_LAYBY_COOL"], u0_uv / 1.35, u1_uv / 1.35, 0.0, 4.43 / 1.35, side_dir, zr0, zr1,
             )
 
     # --------------------------------------------------------------------------
@@ -1799,12 +1836,14 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
 
         def _fmv(wx_p, wz_p, dz_h):
             lx_p, ly_p = zb.w2l_xy(ts, wx_p, wz_p)
-            ry_p = float(SF_fea(wx_p, wz_p)) - ts.anc_y
+            ry_p = _fsb_z(wx_p, wz_p, "max_ground")
+            if rcs.fsb_has_asphalt(ts, wx_p, wz_p):
+                ry_p = min(ry_p, _fsb_z(wx_p, wz_p, "road"))
             return Vector((lx_p, ly_p, ry_p + dz_h))
 
         if w_avg < 0.36:
             # Subtle dark basalt/bitumen central longitudinal lane-separator joint through foreground box #99!
-            h_sep = 0.024
+            h_sep = 0.012
             p0n, p0s = _fmv(x0_m, za0, h_sep), _fmv(x0_m, zb0, h_sep)
             p1n, p1s = _fmv(x1_m, za1, h_sep), _fmv(x1_m, zb1, h_sep)
             ab.add_quad(p0s, p1s, p1n, p0n, [(u0_m, 0.0), (u1_m, 0.0), (u1_m, 0.25), (u0_m, 0.25)], M["PH_DARK_CURB"])
@@ -1812,8 +1851,8 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             ab.add_quad(_fmv(x1_m, za1, -0.03), _fmv(x0_m, za0, -0.03), p0n, p1n, [(0, 0), (1, 0), (1, 0.06), (0, 0.06)], M["PH_DARK_CURB"])
         else:
             # Wide concrete-block-paved Mittelstreifen with bevelled white granite curbs!
-            h_cb = 0.055
-            h_cr = 0.068
+            h_cb = 0.030
+            h_cr = 0.042
             c0 = min(0.16, (zb0 - za0) * 0.22)
             c1 = min(0.16, (zb1 - za1) * 0.22)
             za0_i, zb0_i = za0 + c0, zb0 - c0
@@ -1837,7 +1876,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     # Blue circular Zeichen 222 keep-right sign on the FEA median splitter island nose at (828.75, -356.0)!
     if not _hits_f32_asph(guard, ax_anc, az_anc, 828.75, -356.0):
         z2_lx, z2_ly = zb.w2l_xy(ts, 828.75, -356.0)
-        z2_lz = ts.surface_y(828.75, -356.0, mode="road") - ts.anc_y
+        z2_lz = _fsb_z(828.75, -356.0, "max_ground") + 0.03
         z2_c = Vector((z2_lx, z2_ly, 0.0))
         ab.add_cyl(z2_c + UP * z2_lz, z2_c + UP * (z2_lz + 1.25), 0.032, 0.030, 8, M["GALV_STEEL"])
         u_z2, n_z2 = zb.wing_basis(math.radians(93.0))
@@ -1859,7 +1898,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
         lamp_z = lz_override if lz_override is not None else (eval_curb_line(lx_f, south_kzs) + 3.85)
         if not guard.hits_point(lx_f, lamp_z, margin_m=0.8) and not guard.hits_point(lx_f, lamp_z - 1.3, margin_m=0.45):
             llx, lly = zb.w2l_xy(ts, lx_f, lamp_z)
-            llz = rcs.smooth_field_road_safe(ts, SF_fea, lx_f, lamp_z, lift=0.150, road_cap=0.010)
+            llz = _fsb_z(lx_f, lamp_z, "max_ground") + 0.060
             pc_l = Vector((llx, lly, 0.0))
             h_lp = 9.05
             # Sleek tapered dark-anthracite modern streetlamp pole + angled arm extending north toward carriageway!
@@ -1953,12 +1992,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
 
     def kb_v(wx, wz, dy_off, rref_x=None, clamp_road=False):
         lx, ly = zb.w2l_xy(ts, wx, wz)
-        lz = float(SF_kb(wx, wz)) - ts.anc_y + dy_off
-        if clamp_road and rcs.fsb_has_asphalt(ts, wx, wz):
-            try:
-                lz = min(lz, float(ts.surface_y(wx, wz, mode="road")) - ts.anc_y + 0.010)
-            except Exception:
-                pass
+        lz = _flush_z(wx, wz, dy_off)
         return Vector((lx, ly, lz))
 
     # Unit lateral shift scale: dx_per_perp = 1.0 / cos(24.5 deg) = 1.099 so true perpendicular width matches 1:1!
@@ -1991,12 +2025,12 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                     (m0_a + cb0, z0), (m0_b - cb0, z0), (m1_a + cb1, z1), (m1_b - cb1, z1),
                 ]
                 if not any(_hits_f32_asph(guard, ax_anc, az_anc, vx, vz) for vx, vz in v_chk):
-                    hm_cb = 0.065
-                    hm_cr = 0.082
-                    pL0_b, pL0_t = kb_v(m0_a, z0, -0.12), kb_v(m0_a, z0, hm_cb)
-                    pL1_b, pL1_t = kb_v(m1_a, z1, -0.12), kb_v(m1_a, z1, hm_cb)
-                    pR0_b, pR0_t = kb_v(m0_b, z0, -0.12), kb_v(m0_b, z0, hm_cb)
-                    pR1_b, pR1_t = kb_v(m1_b, z1, -0.12), kb_v(m1_b, z1, hm_cb)
+                    hm_cb = 0.030
+                    hm_cr = 0.044
+                    pL0_b, pL0_t = kb_v(m0_a, z0, -0.06), kb_v(m0_a, z0, hm_cb)
+                    pL1_b, pL1_t = kb_v(m1_a, z1, -0.06), kb_v(m1_a, z1, hm_cb)
+                    pR0_b, pR0_t = kb_v(m0_b, z0, -0.06), kb_v(m0_b, z0, hm_cb)
+                    pR1_b, pR1_t = kb_v(m1_b, z1, -0.06), kb_v(m1_b, z1, hm_cb)
                     pIL0, pIL1 = kb_v(m0_a + cb0, z0, hm_cr), kb_v(m1_a + cb1, z1, hm_cr)
                     pIR0, pIR1 = kb_v(m0_b - cb0, z0, hm_cr), kb_v(m1_b - cb1, z1, hm_cr)
 
@@ -2029,8 +2063,11 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
         #       - 6.65..7.18m: coursed slate natural stone retaining wall!
         # ------------------------------------------------------------------
         def add_kb_east_band(off_a, off_b, ha, hb, mat_i, uv_sc=1.1):
-            xa0, xb0 = xe0 + off_a * KP, xe0 + off_b * KP
-            xa1, xb1 = xe1 + off_a * KP, xe1 + off_b * KP
+            # Snap each corner outward (+x, away from roadway) until strictly off FSB asphalt -> zero gaps exposing green verge!
+            xa0 = safe_vx_kb(xe0 + off_a * KP, z0, +1.0)
+            xb0 = safe_vx_kb(xe0 + off_b * KP, z0, +1.0)
+            xa1 = safe_vx_kb(xe1 + off_a * KP, z1, +1.0)
+            xb1 = safe_vx_kb(xe1 + off_b * KP, z1, +1.0)
             if any(_hits_f32_asph(guard, ax_anc, az_anc, vx, vz) or rcs.fsb_has_asphalt(ts, vx, vz) for vx, vz in [(xa0, z0), (xb0, z0), (xa1, z1), (xb1, z1)]):
                 return False
             _clp = mat_i in FEA_DRIVABLE_MATS
@@ -2049,20 +2086,20 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             xe_r0_s = safe_vx_kb(xe_r0, z0, +1.0)
             xe_r1_s = safe_vx_kb(xe_r1, z1, +1.0)
             if not any(_hits_f32_asph(guard, ax_anc, az_anc, vx, vz) or rcs.fsb_has_asphalt(ts, vx, vz) for vx, vz in [(xe_r0_s, z0), (xe0 + 0.10, z0), (xe_r1_s, z1), (xe1 + 0.10, z1)]):
-                ab.add_quad(kb_v(xe_r1_s, z1, 0.056, xe_r1_s), kb_v(xe1 + 0.10, z1, 0.060, xe_r1_s),
-                            kb_v(xe0 + 0.10, z0, 0.060, xe_r0_s), kb_v(xe_r0_s, z0, 0.056, xe_r0_s),
+                ab.add_quad(kb_v(xe_r1_s, z1, -0.06, xe_r1_s), kb_v(xe1 + 0.10, z1, 0.012, xe_r1_s),
+                            kb_v(xe0 + 0.10, z0, 0.012, xe_r0_s), kb_v(xe_r0_s, z0, -0.06, xe_r0_s),
                             [(0, 0.5), (0.2, 0.5), (0.2, 0), (0, 0)], M["PH_ASPH_APRON"])
                 ab.add_quad(kb_v(xe_r0_s, z0, -0.14, xe_r0_s), kb_v(xe_r1_s, z1, -0.14, xe_r1_s),
-                            kb_v(xe_r1_s, z1, 0.056, xe_r1_s), kb_v(xe_r0_s, z0, 0.056, xe_r0_s),
+                            kb_v(xe_r1_s, z1, 0.012, xe_r1_s), kb_v(xe_r0_s, z0, 0.012, xe_r0_s),
                             [(0, 0), (0.5, 0), (0.5, 0.15), (0, 0.15)], M["PH_ASPH_APRON"])
 
-            add_kb_east_band(0.00, 0.28, 0.058, 0.062, M["PH_DARK_CURB"], uv_sc=1.0)
-            add_kb_east_band(0.28, 0.46, 0.062, 0.104, M["PH_DARK_CURB"], uv_sc=1.0)
+            add_kb_east_band(0.00, 0.28, 0.014, 0.018, M["PH_DARK_CURB"], uv_sc=1.0)
+            add_kb_east_band(0.28, 0.46, 0.018, 0.050, M["PH_DARK_CURB"], uv_sc=1.0)
 
             if zm <= -207.5:
                 is_kpit = any(pa <= zm <= pb for pa, pb in kb_pit_ranges)
                 if is_kpit:
-                    add_kb_east_band(0.46, 2.86, 0.098, 0.106, M["PH_PIT_MULCH"], uv_sc=1.4)
+                    add_kb_east_band(0.46, 2.86, 0.028, 0.032, M["PH_PIT_MULCH"], uv_sc=1.4)
                     for pa, pb in kb_pit_ranges:
                         if abs(z0 - pa) < 0.26 or abs(z1 - pb) < 0.26:
                             px_u = xe0 + 1.66 * KP
@@ -2077,11 +2114,11 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                                 ab.add_cyl(cpu - out_k * 0.56 + UP * 0.56, cpu + out_k * 0.56 + UP * 0.56, 0.026, 0.026, 6, M["ANTHRACITE"])
                 else:
                     # 2.40m wide block-paved parallel car parking lay-by!
-                    add_kb_east_band(0.46, 2.86, 0.104, 0.114, M["PH_RADWEG_PAVER"], uv_sc=1.05)
+                    add_kb_east_band(0.46, 2.86, 0.028, 0.032, M["PH_RADWEG_PAVER"], uv_sc=1.05)
 
                 # Subtle flush light-grey concrete divider stone + 4.06m wide combined Geh-/Radweg (#85, #90!)
-                add_kb_east_band(2.86, 3.00, 0.114, 0.118, M["PH_GRANITE_CURB"], uv_sc=1.0)
-                add_kb_east_band(3.00, 7.06, 0.118, 0.136, M["PH_RADWEG_PAVER"], uv_sc=1.06)
+                add_kb_east_band(2.86, 3.00, 0.032, 0.038, M["PH_GRANITE_CURB"], uv_sc=1.0)
+                add_kb_east_band(3.00, 7.06, 0.038, 0.058, M["PH_RADWEG_PAVER"], uv_sc=1.06)
 
                 # Coursed Natural Stone Retaining Wall at 7.34m setback + Open Elevated Grassy Cemetery Lawn (#88, #89!)
                 if i % 2 == 0 and i + 2 < len(kb_slices):
@@ -2097,22 +2134,38 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                             out_ew = -n_ew
                             wc_e = kb_v(mx_w, mz_w, 0.0, xe_r0)
                             wall_h = 1.20
+                            wall_base = _fsb_z(mx_w, mz_w, "max_ground")
+                            wc_e = Vector((kb_v(mx_w, mz_w, 0.0).x, kb_v(mx_w, mz_w, 0.0).y, wall_base))
                             ab.add_obox(wc_e, u_ew, out_ew, -seg_lw * 0.52, seg_lw * 0.52, -0.27, 0.27, -0.55, wall_h, M["PH_STONE_WALL"], uv=1.75)
                             ab.add_obox(wc_e, u_ew, out_ew, -seg_lw * 0.53, seg_lw * 0.53, -0.31, 0.31, wall_h, wall_h + 0.075, M["PH_GRANITE_CURB"], uv=1.4, skip_bottom=False)
                             # Authentic 8.5m open grassy cemetery park lawn right above stone wall (#89!)
                             ab.add_obox(wc_e + out_ew * 5.2, u_ew, out_ew, -seg_lw * 0.52, seg_lw * 0.52, -5.0, 5.0, wall_h - 0.12, wall_h + 0.06, M["PH_CEMETERY_LAWN"], uv=3.6)
                             if mz_w > -216.5:
-                                ab.add_obox(wc_e + out_ew * 1.4, u_ew, out_ew, -seg_lw * 0.52, seg_lw * 0.52, -0.50, 0.50, wall_h - 0.05, wall_h + 1.15, M["HEDGE"], uv=2.0)
+                                la_hx, la_hy = zb.w2l_xy(ts, mx_w - u_ew.x * seg_lw * 0.48, mz_w + u_ew.y * seg_lw * 0.48)
+                                lb_hx, lb_hy = zb.w2l_xy(ts, mx_w + u_ew.x * seg_lw * 0.48, mz_w - u_ew.y * seg_lw * 0.48)
+                                hbox_x = mx_w + out_ew.x * 1.4
+                                hbox_z = mz_w - out_ew.y * 1.4
+                                def _cem_wall_road(lx_q, ly_q):
+                                    qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                                    return guard.hits_point(qxw, qzw, margin_m=0.35)
+                                def _cem_wall_z(lx_q, ly_q):
+                                    qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                                    return ts.surface_y(qxw, qzw, mode="max_ground") - ts.anc_y + wall_h + 0.04
+                                zb.add_low_leaf_hedge(
+                                    ab, (la_hx, la_hy), (lb_hx, lb_hy), _cem_wall_z,
+                                    width=0.80, height=1.05, leaf_mat_idx=M["HEDGE"],
+                                    seed=8800 + i, layers=3, card_size=0.88, is_road_fn=_cem_wall_road,
+                                )
                             if i % 6 == 0:
                                 collisions.append(zb.make_obb_record(f"z4_kirch_stone_wall_{i}", "wall", mx_w, mz_w, seg_lw * 2.9, 0.56, yaw_ew, ts.surface_y(mx_w, mz_w, mode="max_ground"), wall_h + 0.08))
                             stats["walls"] += 1
             else:
-                add_kb_east_band(0.46, 3.85, 0.105, 0.125, M["PH_ASPH_APRON"], uv_sc=2.2)
+                add_kb_east_band(0.46, 3.85, 0.028, 0.040, M["PH_ASPH_APRON"], uv_sc=2.2)
 
     # Organic Deep-Set Cemetery Yew/Shrub Treeline 8.6m BACK behind the open grass lawn (hides Im Wiesental house in #88 while keeping open grass behind #89!)
     def _cem_z_local(lx_c, ly_c):
         wxc, wzc = ts.anc_wx + lx_c, ts.anc_wz - ly_c
-        return ts.surface_y(wxc, wzc, mode="max_ground") - ts.anc_y + 1.10
+        return ts.surface_y(wxc, wzc, mode="max_ground") - ts.anc_y + 0.02
 
     for k_cm in range(7):
         zc_a = -246.0 + k_cm * 5.0
@@ -2122,10 +2175,13 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
         if not guard.hits_point(xc_a, zc_a, margin_m=0.8) and not guard.hits_point(xc_b, zc_b, margin_m=0.8):
             lax, lay = zb.w2l_xy(ts, xc_a, zc_a)
             lbx, lby = zb.w2l_xy(ts, xc_b, zc_b)
-            upk.add_organic_trimmed_hedge(
-                ab.bm, ab.uv, (lax, lay), (lbx, lby), _cem_z_local,
-                width=2.8, height=5.1, core_mat_idx=M["HEDGE"], leaf_mat_idx=M["CEM_YEW_LEAF"],
-                seed=880 + k_cm, leaf_card_size=0.95,
+            def _cem_yew_road(lx_q, ly_q):
+                qxw, qzw = ts.anc_wx + lx_q, ts.anc_wz - ly_q
+                return guard.hits_point(qxw, qzw, margin_m=0.45)
+            zb.add_low_leaf_hedge(
+                ab, (lax, lay), (lbx, lby), _cem_z_local,
+                width=0.95, height=1.55, leaf_mat_idx=M["CEM_YEW_LEAF"],
+                seed=880 + k_cm, layers=3, card_size=1.25, is_road_fn=_cem_yew_road,
             )
 
         # ------------------------------------------------------------------
@@ -2136,8 +2192,11 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
         #       wide grey block-paved sidewalk seamlessly joining Shell forecourt!
         # ------------------------------------------------------------------
         def add_kb_west_band(off_a, off_b, ha, hb, mat_i, uv_sc=1.1):
-            xa0, xb0 = xw0 - off_b * KP, xw0 - off_a * KP
-            xa1, xb1 = xw1 - off_b * KP, xw1 - off_a * KP
+            # Snap each corner outward (-x, away from roadway) until strictly off FSB asphalt -> zero gaps exposing green verge!
+            xa0 = safe_vx_kb(xw0 - off_b * KP, z0, -1.0)
+            xb0 = safe_vx_kb(xw0 - off_a * KP, z0, -1.0)
+            xa1 = safe_vx_kb(xw1 - off_b * KP, z1, -1.0)
+            xb1 = safe_vx_kb(xw1 - off_a * KP, z1, -1.0)
             if any(_hits_f32_asph(guard, ax_anc, az_anc, vx, vz) or rcs.fsb_has_asphalt(ts, vx, vz) for vx, vz in [(xa0, z0), (xb0, z0), (xa1, z1), (xb1, z1)]):
                 return False
             _clp = mat_i in FEA_DRIVABLE_MATS
@@ -2152,22 +2211,22 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
         xw_r0_s = safe_vx_kb(xw_r0, z0, -1.0)
         xw_r1_s = safe_vx_kb(xw_r1, z1, -1.0)
         if not any(_hits_f32_asph(guard, ax_anc, az_anc, vx, vz) or rcs.fsb_has_asphalt(ts, vx, vz) for vx, vz in [(xw0 - 0.10, z0), (xw_r0_s, z0), (xw1 - 0.10, z1), (xw_r1_s, z1)]):
-            ab.add_quad(kb_v(xw1 - 0.10, z1, 0.060, xw_r1_s, True), kb_v(xw_r1_s, z1, 0.056, xw_r1_s, True),
-                        kb_v(xw_r0_s, z0, 0.056, xw_r0_s, True), kb_v(xw0 - 0.10, z0, 0.060, xw_r0_s, True),
+            ab.add_quad(kb_v(xw1 - 0.10, z1, 0.012, xw_r1_s, True), kb_v(xw_r1_s, z1, -0.06, xw_r1_s, True),
+                        kb_v(xw_r0_s, z0, -0.06, xw_r0_s, True), kb_v(xw0 - 0.10, z0, 0.012, xw_r0_s, True),
                         [(0, 0.5), (0.2, 0.5), (0.2, 0), (0, 0)], M["PH_ASPH_APRON"])
             ab.add_quad(kb_v(xw_r1_s, z1, -0.14, xw_r1_s, True), kb_v(xw_r0_s, z0, -0.14, xw_r0_s, True),
-                        kb_v(xw_r0_s, z0, 0.056, xw_r0_s, True), kb_v(xw_r1_s, z1, 0.056, xw_r1_s, True),
+                        kb_v(xw_r0_s, z0, 0.012, xw_r0_s, True), kb_v(xw_r1_s, z1, 0.012, xw_r1_s, True),
                         [(0, 0), (0.5, 0), (0.5, 0.15), (0, 0.15)], M["PH_ASPH_APRON"])
 
         if zm <= -234.0:
             # Raised Bus Stop Boarding Platform with crisp white Kasseler Sonderbord curb & weathered grey platform (#86!)
-            add_kb_west_band(0.00, 0.20, 0.056, 0.060, M["PH_DARK_CURB"], uv_sc=1.0)
-            add_kb_west_band(0.20, 0.46, 0.062, 0.175, M["CURB_WHITE"], uv_sc=0.8)
-            add_kb_west_band(0.46, 3.85, 0.175, 0.180, M["PH_PAVER_LIGHT"], uv_sc=1.35)
+            add_kb_west_band(0.00, 0.20, 0.014, 0.018, M["PH_DARK_CURB"], uv_sc=1.0)
+            add_kb_west_band(0.20, 0.46, 0.020, 0.120, M["CURB_WHITE"], uv_sc=0.8)
+            add_kb_west_band(0.46, 3.85, 0.120, 0.125, M["PH_PAVER_LIGHT"], uv_sc=1.35)
         else:
             # Flush dark granite sett Shell driveway drop-curb + grey block sidewalk (step_109_shot_1 right!)
-            add_kb_west_band(0.00, 0.52, 0.056, 0.072, M["PH_DARK_CURB"], uv_sc=0.9)
-            add_kb_west_band(0.52, 3.45, 0.072, 0.105, M["PH_PAVER_LIGHT"], uv_sc=1.35)
+            add_kb_west_band(0.00, 0.52, 0.014, 0.020, M["PH_DARK_CURB"], uv_sc=0.9)
+            add_kb_west_band(0.52, 3.45, 0.022, 0.032, M["PH_PAVER_LIGHT"], uv_sc=1.35)
 
     # --------------------------------------------------------------------------
     # 2D. FULLY PAVED P1 PARKING LOT & SHELL FORECOURT APRON (#93 -> 0.00m2 GRASS!)
@@ -2181,35 +2240,54 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     def _snap_kb_pt(qx, qz):
         if not _p1_is_road(qx, qz):
             return qx, qz
-        for r_s in (0.06, 0.13, 0.22, 0.34, 0.48, 0.65, 0.85, 1.10):
-            for ai_s in range(12):
-                ang_s = ai_s * (math.pi / 6.0)
+        for r_s in (0.06, 0.13, 0.22, 0.34, 0.48, 0.65, 0.85, 1.10, 1.35, 1.65):
+            for ai_s in range(16):
+                ang_s = ai_s * (math.pi / 8.0)
                 tx, tz = qx + math.cos(ang_s) * r_s, qz + math.sin(ang_s) * r_s
                 if not _p1_is_road(tx, tz):
                     return tx, tz
         return None
 
-    def _emit_p1_cell(xa, xb, za, zb_z):
+    def _emit_p1_cell(xa, xb, za, zb_z, depth=0):
         mx_c, mz_c = 0.5 * (xa + xb), 0.5 * (za + zb_z)
-        if _p1_is_road(mx_c, mz_c):
-            return
         raw_s = [(xa, za), (xb, za), (xb, zb_z), (xa, zb_z)]
+        all_road = _p1_is_road(mx_c, mz_c) and all(_p1_is_road(qx, qz) for qx, qz in raw_s)
+        if all_road:
+            return False
         snap_s = [_snap_kb_pt(qx, qz) for qx, qz in raw_s]
         if any(sp is None for sp in snap_s):
-            return
-        is_forecourt = (982.0 <= mx_c <= 1018.0 and -224.0 <= mz_c <= -180.0)
+            if depth < 3 and (xb - xa) > 0.30:
+                xm, zm = 0.5 * (xa + xb), 0.5 * (za + zb_z)
+                ok_sub = False
+                for (a0, a1, b0, b1) in ((xa, xm, za, zm), (xm, xb, za, zm), (xa, xm, zm, zb_z), (xm, xb, zm, zb_z)):
+                    if _emit_p1_cell(a0, a1, b0, b1, depth + 1):
+                        ok_sub = True
+                return ok_sub
+            return False
+        if _p1_is_road(mx_c, mz_c) and depth < 2 and (xb - xa) > 0.45:
+            xm, zm = 0.5 * (xa + xb), 0.5 * (za + zb_z)
+            ok_sub = False
+            for (a0, a1, b0, b1) in ((xa, xm, za, zm), (xm, xb, za, zm), (xa, xm, zm, zb_z), (xm, xb, zm, zb_z)):
+                if _emit_p1_cell(a0, a1, b0, b1, depth + 1):
+                    ok_sub = True
+            return ok_sub
+        # Shell station forecourt & Im Wiesental corner: light cool concrete pavers (no dark asphalt hump)
+        is_forecourt = (mz_c > -236.0 and mx_c >= 970.0)
         p_mat = M["PH_PAVER_LIGHT"] if is_forecourt else M["PH_ASPH_APRON"]
         pts_s = []
         for qx, qz in snap_s:
             lxs, lys = zb.w2l_xy(ts, qx, qz)
-            lzs = float(SF_p1(qx, qz)) - ts.anc_y + 0.014
+            lzs = _flush_z(qx, qz, 0.012)
             pts_s.append(Vector((lxs, lys, lzs)))
         ab.add_quad(pts_s[3], pts_s[2], pts_s[1], pts_s[0],
                     [(xa / 3.0, zb_z / 3.0), (xb / 3.0, zb_z / 3.0), (xb / 3.0, za / 3.0), (xa / 3.0, za / 3.0)],
                     p_mat)
+        return True
 
-    sh_gx = np.linspace(920.0, 1033.0, 64)
-    sh_gz = np.linspace(-266.0, -175.3, 52)
+    # Finer 0.62m grid near Kirchbaunaer/Shell (coarser 3m far west to save GLB budget)
+    sh_gx = np.concatenate([np.linspace(920.0, 965.0, 12), np.linspace(965.0, 1033.0, 78)])
+    sh_gz = np.linspace(-266.0, -173.4, 112)
+    p1_cells = 0
     for ix_s in range(len(sh_gx) - 1):
         xa, xb = float(sh_gx[ix_s]), float(sh_gx[ix_s + 1])
         mx_s = 0.5 * (xa + xb)
@@ -2219,14 +2297,16 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             xw_lim = float(np.polyval(poly_w, mz_s)) - (3.55 if mz_s <= -234.0 else 3.15) * KP
             if mx_s > xw_lim + 0.25:
                 continue
-            _emit_p1_cell(xa, xb, za, zb_z)
+            if _emit_p1_cell(xa, xb, za, zb_z):
+                p1_cells += 1
+    print(f"  [P1/SHELL APRON] emitted {p1_cells} flush paver/asphalt cells")
 
     # Right-side Bus Shelter (shifted to -254.5 so its brown frame doesn't clip bottom-right border!), (H) Stop Sign & P1 Cars (#86 & #93!)
     bsh_z = -254.5
     bsh_x = float(np.polyval(poly_w, bsh_z)) - 2.55 * KP
     if not guard.hits_obb(bsh_x, bsh_z, 4.0, 1.9, math.radians(114.5), margin_m=0.45):
         lxb, lyb = zb.w2l_xy(ts, bsh_x, bsh_z)
-        lzb = rcs.smooth_field_road_safe(ts, SF_kb, bsh_x, bsh_z, lift=0.178, road_cap=0.010)
+        lzb = _fsb_z(bsh_x, bsh_z, "max_ground") + 0.130
         u_bs, n_bs = zb.wing_basis(math.radians(114.5))
         zb.add_curved_bus_shelter(ab, Vector((lxb, lyb, lzb)), -u_bs, -n_bs, 2, M["BROWN_METAL"], M["SHELTER_GL"],
                                   M["WOOD_BENCH"], M["CURB_WHITE"], M["SIGNS"], flat_roof=True)
@@ -2236,7 +2316,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     bh_x = float(np.polyval(poly_w, bh_z)) - 1.25 * KP
     if not guard.hits_point(bh_x, bh_z, margin_m=0.45):
         hlx, hly = zb.w2l_xy(ts, bh_x, bh_z)
-        hlz = rcs.smooth_field_road_safe(ts, SF_kb, bh_x, bh_z, lift=0.176, road_cap=0.010)
+        hlz = _fsb_z(bh_x, bh_z, "max_ground") + 0.130
         chp = Vector((hlx, hly, 0.0))
         ab.add_cyl(chp + UP * (hlz - 0.55), chp + UP * (hlz + 2.65), 0.036, 0.034, 8, M["GALV_STEEL"])
         u_bh, n_bh = zb.wing_basis(math.radians(28.0))
@@ -2248,7 +2328,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     cab_x = float(np.polyval(poly_w, cab_z)) - 2.35 * KP
     if not guard.hits_point(cab_x, cab_z, margin_m=0.55):
         clx_u, cly_u = zb.w2l_xy(ts, cab_x, cab_z)
-        clz_u = rcs.smooth_field_road_safe(ts, SF_kb, cab_x, cab_z, lift=0.176, road_cap=0.010)
+        clz_u = _fsb_z(cab_x, cab_z, "max_ground") + 0.125
         u_cb, n_cb = zb.wing_basis(math.radians(114.5))
         ab.add_obox(Vector((clx_u, cly_u, 0.0)), u_cb, n_cb, -0.58, 0.58, -0.22, 0.22, clz_u - 0.45, clz_u + 0.86, M["PH_GRANITE_CURB"], uv=1.2)
     rail_z0, rail_z1 = -243.5, -235.5
@@ -2257,8 +2337,8 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     if not guard.hits_point(rx0_b, rail_z0, margin_m=0.45) and not guard.hits_point(rx1_b, rail_z1, margin_m=0.45):
         rlx0, rly0 = zb.w2l_xy(ts, rx0_b, rail_z0)
         rlx1, rly1 = zb.w2l_xy(ts, rx1_b, rail_z1)
-        rlz0 = rcs.smooth_field_road_safe(ts, SF_kb, rx0_b, rail_z0, lift=0.176, road_cap=0.010)
-        rlz1 = rcs.smooth_field_road_safe(ts, SF_kb, rx1_b, rail_z1, lift=0.176, road_cap=0.010)
+        rlz0 = _fsb_z(rx0_b, rail_z0, "max_ground") + 0.125
+        rlz1 = _fsb_z(rx1_b, rail_z1, "max_ground") + 0.125
         for h_rl in (0.48, 0.92):
             ab.add_cyl(Vector((rlx0, rly0, rlz0 + h_rl)), Vector((rlx1, rly1, rlz1 + h_rl)), 0.028, 0.028, 8, M["GALV_STEEL"])
         for t_rp in (0.0, 0.33, 0.67, 1.0):
@@ -2276,7 +2356,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     fg_px = float(np.polyval(poly_e, fg_pz)) + 6.55 * KP
     if not guard.hits_point(fg_px, fg_pz, margin_m=0.45):
         plx, ply = zb.w2l_xy(ts, fg_px, fg_pz)
-        plz = rcs.smooth_field_road_safe(ts, SF_kb, fg_px, fg_pz, lift=0.130, road_cap=0.010)
+        plz = _fsb_z(fg_px, fg_pz, "max_ground") + 0.070
         pc_fg = Vector((plx, ply, 0.0))
         ab.add_cyl(pc_fg + UP * (plz - 0.55), pc_fg + UP * (plz + 0.38), 0.125, 0.120, 14, M["ANTHRACITE"], cap_top=True)
         ab.add_cyl(pc_fg + UP * (plz + 0.38), pc_fg + UP * (plz + 8.95), 0.110, 0.074, 14, M["GALV_STEEL"], cap_top=True)
@@ -2308,7 +2388,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             if not guard.hits_point(ps_x + dx_try, ps_z, margin_m=0.42):
                 slx, sly = zb.w2l_xy(ts, ps_x + dx_try, ps_z)
                 _lift_ps = 0.176 if ps_z <= -234.0 else 0.085
-                slz = rcs.smooth_field_road_safe(ts, SF_kb, ps_x + dx_try, ps_z, lift=_lift_ps, road_cap=0.010)
+                slz = _fsb_z(ps_x + dx_try, ps_z, "max_ground") + _lift_ps
                 pc_s = Vector((slx, sly, 0.0))
                 ab.add_cyl(pc_s + UP * (slz - 0.55), pc_s + UP * (slz + 2.38), 0.028, 0.027, 8, M["GALV_STEEL"])
                 u_ps, n_ps = zb.wing_basis(math.radians(ps_yaw))
@@ -2334,7 +2414,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     gs_x = float(np.polyval(poly_e, -198.0)) + 1.85 * KP
     if not guard.hits_point(gs_x, -198.0, margin_m=0.55):
         glx, gly = zb.w2l_xy(ts, gs_x, -198.0)
-        glz = rcs.smooth_field_road_safe(ts, SF_kb, gs_x, -198.0, lift=0.120, road_cap=0.010)
+        glz = _fsb_z(gs_x, -198.0, "max_ground") + 0.060
         cgp = Vector((glx, gly, 0.0))
         u_gp, n_gp = zb.wing_basis(math.radians(24.5))
         for sx_g in (-0.55, 0.55):
@@ -2347,7 +2427,7 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     for klx_w, klz_w in [(1018.5, -226.5), (1006.5, -203.0)]:
         if not guard.hits_point(klx_w, klz_w, margin_m=0.75):
             llx, lly = zb.w2l_xy(ts, klx_w, klz_w)
-            llz = rcs.smooth_field_road_safe(ts, SF_p1, klx_w, klz_w, lift=0.050, road_cap=0.010)
+            llz = _fsb_z(klx_w, klz_w, "max_ground") + 0.045
             plc = Vector((llx, lly, 0.0))
             ab.add_cyl(plc + UP * (llz - 0.55), plc + UP * (llz + 8.6), 0.082, 0.050, 8, M["GALV_STEEL"])
             ab.add_cyl(plc + UP * (llz + 8.55), plc + Vector((1.20, -0.45, 0.0)) + UP * (llz + 8.82), 0.040, 0.032, 6, M["GALV_STEEL"])

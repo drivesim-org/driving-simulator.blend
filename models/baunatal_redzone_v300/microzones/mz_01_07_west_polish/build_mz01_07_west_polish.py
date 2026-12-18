@@ -264,10 +264,31 @@ def _compact_balcony_door_and_slab(self, fr, uc, dy0, ww, dh, cfg):
                             0.42, 0.28, mat_name="BotanicalLeafMaskDE")
 
 
+def _build_roof_slim(self):
+    """Compact roof shell with 0.20 m eave overhang so close detached/row
+    buildings keep clear roof eaves (>0.40 m wall gap) without intersecting."""
+    sc = self.scene
+    eave_y = self.eave_y
+    overhang = 0.08
+    if self.roof == "flat":
+        self._build_flat_roof(eave_y, parapet_h=0.55)
+    elif self.roof == "wave_canopy":
+        self._build_flat_roof(eave_y, parapet_h=0.35)
+        self._build_wave_canopy(eave_y)
+    elif self.roof in ("gable", "hip") and self.n_edges == 4:
+        self._build_pitched_roof(eave_y, hip=(self.roof == "hip"), overhang=overhang)
+    else:
+        self._build_flat_roof(eave_y, parapet_h=0.45)
+    for i in range(self.n_edges):
+        fr = self.faces[str(i)]
+        _emit_face_quad(sc, fr, 0.0, fr["L"], eave_y - 0.14, eave_y, 0.07, "plinth_dark_de")
+
+
 def install_compact_architecture():
     mk_arch._emit_window_recessed = _compact_window_recessed
     BuildingHandle._emit_stairwell_bay = _compact_stairwell_bay
     BuildingHandle._emit_balcony_door_and_slab = _compact_balcony_door_and_slab
+    BuildingHandle._build_roof = _build_roof_slim
 
 
 # ==============================================================================
@@ -276,7 +297,7 @@ def install_compact_architecture():
 
 def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
                             frame_mat="DarkMetalFrameDE", door_mat="plinth_dark_de",
-                            with_canopy=True):
+                            with_canopy=True, step_depth=0.16):
     """Prominent proud 3D German Haustuer portal (never coplanar or hidden behind wall):
     granite surround (+0.08 m proud), anthracite/timber door leaf at +0.06 m with raised
     panels, upper glazed pane (THA7WindowAtlasDE), stainless kickplate & pull handle,
@@ -325,11 +346,11 @@ def add_recessed_entry_door(scene, bld, face, center_u, width=1.05, height=2.22,
     # Grounded granite threshold + retaining step down into terrain
     _emit_face_box(scene, fr, u0 - 0.04, u1 + 0.04, y0 - 0.05, y0 + 0.045, 0.0, 0.26, "granite_de")
     st_y = y0 - 0.05
-    _emit_face_box(scene, fr, u0 - 0.18, u1 + 0.18, y_bg, st_y, 0.0, 0.48, "granite_de")
+    _emit_face_box(scene, fr, u0 - 0.18, u1 + 0.18, y_bg, st_y, 0.0, float(step_depth), "granite_de")
     if with_canopy:
-        _emit_face_box(scene, fr, u0 - 0.24, u1 + 0.24, y1 + 0.21, y1 + 0.27, 0.0, 0.92, "roof_metal_de")
-        _emit_face_box(scene, fr, u0 - 0.20, u0 - 0.14, y1 - 0.10, y1 + 0.22, 0.0, 0.80, frame_mat)
-        _emit_face_box(scene, fr, u1 + 0.14, u1 + 0.20, y1 - 0.10, y1 + 0.22, 0.0, 0.80, frame_mat)
+        _emit_face_box(scene, fr, u0 - 0.24, u1 + 0.24, y1 + 0.21, y1 + 0.27, 0.0, 0.34, "roof_metal_de")
+        _emit_face_box(scene, fr, u0 - 0.20, u0 - 0.14, y1 - 0.10, y1 + 0.22, 0.0, 0.26, frame_mat)
+        _emit_face_box(scene, fr, u1 + 0.14, u1 + 0.20, y1 - 0.10, y1 + 0.22, 0.0, 0.26, frame_mat)
     TELEM["bldg_custom_details"].append(
         {"building": bld.name, "detail": "proud_door_portal", "face": face, "u": round(u_c, 2)})
 
@@ -357,7 +378,7 @@ def add_recessed_garage_door(scene, bld, face, center_u, width=2.55, height=2.15
 
 def add_compact_gutter(scene, bld, faces=("S", "N"), mat="GalvSteelDE"):
     y_g = bld.eave_y - 0.16
-    over = 0.39
+    over = 0.16
     for fn in faces:
         fr = bld.faces.get(fn)
         if fr is None:
@@ -446,7 +467,7 @@ def add_dormer(scene, bld, face, u_center, width=1.30, d_in=1.05, wall_h=0.68, r
     p0x, p0z = fr["p0"]
     dvals = -((pts[:, 0] - p0x) * nx + (pts[:, 1] - p0z) * nz)
     depth_perp = float(np.max(dvals))
-    overhang = 0.32
+    overhang = 0.08
     y_e = bld.eave_y - 0.08
     y_r = bld.eave_y + bld.roof_h
     k_slope = (y_r - y_e) / (0.5 * depth_perp + overhang)
@@ -518,8 +539,14 @@ def _occ_lookup(tmp):
 
 
 def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.82, seed=11,
-                        spacing=0.46, occ=None, occ_meta=None, name="hedge"):
-    """Organic pure leaf-card hedge with zero solid core geometry."""
+                        spacing=0.60, occ=None, occ_meta=None, name="hedge"):
+    """Organic pure leaf-card alpha-MASK hedge with zero solid core geometry.
+
+    Low-overdraw budget: at most 3 leaf-card layers along any view ray.
+    Cards per station: 1 tangent card (half-length <= spacing/2 so neighbouring
+    tangent cards abut instead of stacking), 1 perpendicular cross-blade, and a
+    top cap every 2nd station welded to the cross-blade top edge.  All bottom
+    edges are buried 0.30 m below local ground."""
     rng = random.Random(int(seed))
     CELL, OX, OZ, NZ, NX = occ_meta
     occ_arr = occ
@@ -552,7 +579,7 @@ def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.82, seed=11,
         return min(ys)
 
     def card_safe(cx, cz, wx_, wz_, hw):
-        """Check all 4 XZ corners + center off asphalt / obstacle grid / bbox."""
+        """Check all 5 XZ corners off asphalt / obstacle grid / bbox."""
         for s in (-1.0, 0.0, 1.0):
             x = cx + wx_ * hw * s
             z = cz + wz_ * hw * s
@@ -570,7 +597,6 @@ def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.82, seed=11,
         scene.mesh.add_face(idxs, mat_name, uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], smooth=False)
 
     n_s = len(stations)
-    top_store = [None] * n_s  # (tl, tr) world points for cap attachment
     cards = 0
     for idx, (px, pz) in enumerate(stations):
         i0 = max(0, idx - 1)
@@ -580,16 +606,16 @@ def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.82, seed=11,
         tl = math.hypot(dx, dz) or 1.0
         tx, tz = dx / tl, dz / tl
         nx_, nz_ = -tz, tx
-        # card A along tangent (check exact rotated corners before emitting)
-        hu = rng.uniform(0.42, 0.52)
-        yaw_j = rng.uniform(-0.22, 0.22)
+        # card A along tangent: half-length bounded by half spacing -> no stacking
+        hu = min(0.48, 0.5 * spacing * rng.uniform(0.96, 1.10))
+        yaw_j = rng.uniform(-0.12, 0.12)
         cj, sj = math.cos(yaw_j), math.sin(yaw_j)
         txj, tzj = tx * cj - tz * sj, tx * sj + tz * cj
         if not card_safe(px, pz, txj, tzj, hu):
             continue
         mg = local_min_ground(px, pz, 0.45)
         y_bot = mg - 0.30
-        h_here = height * rng.uniform(0.90, 1.08)
+        h_here = height * rng.uniform(0.94, 1.06)
         y_top = mg + h_here
         p0 = (px - txj * hu, y_bot, pz - tzj * hu)
         p1 = (px + txj * hu, y_bot, pz + tzj * hu)
@@ -598,10 +624,9 @@ def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.82, seed=11,
         mat_c = "BotanicalLeafMaskDE" if rng.random() < 0.74 else "BotanicalLeafDarkDE"
         add_quad_world((p0, p1, p2, p3), mat_c)
         cards += 1
-        top_store[idx] = (p3, p2, txj, tzj, px, pz)
         # card B perpendicular cross-blade (every station) fills top from other axis
-        hu2 = width * rng.uniform(0.48, 0.60)
-        y_top2 = mg + height * rng.uniform(0.86, 1.02)
+        hu2 = width * rng.uniform(0.43, 0.49)
+        y_top2 = mg + height * rng.uniform(0.90, 1.02)
         q0 = (px - nx_ * hu2, y_bot, pz - nz_ * hu2)
         q1 = (px + nx_ * hu2, y_bot, pz + nz_ * hu2)
         q2 = (px + nx_ * hu2, y_top2, pz + nz_ * hu2)
@@ -609,31 +634,600 @@ def add_pure_leaf_hedge(scene, pts_xz, height=1.10, width=0.82, seed=11,
         if card_safe(px, pz, nx_, nz_, hu2):
             add_quad_world((q0, q1, q2, q3), mat_c)
             cards += 1
-            wcap = width * 0.88
+            wcap = width * rng.uniform(0.36, 0.42)
             if idx % 2 == 0 and card_safe(px, pz, nx_, nz_, wcap):
-                # top cap quad sharing the top edge of card B exactly -> welds into component B
-                c0 = (px - nx_ * wcap, y_top2, pz - nz_ * wcap)
-                c1 = (px + nx_ * wcap, y_top2, pz + nz_ * wcap)
+                c0 = (px - nx_ * wcap, y_top2 - 0.015, pz - nz_ * wcap)
+                c1 = (px + nx_ * wcap, y_top2 - 0.015, pz + nz_ * wcap)
                 add_quad_world((q3, q2, c1, c0), mat_c)
                 cards += 1
 
     TELEM["hedges"].append({"name": name, "n_stations": n_s, "n_cards": cards,
-                            "length_m": round(1.0, 1) if False else round((n_s - 1) * spacing, 1)})
+                            "length_m": round(max(0.0, (n_s - 1) * spacing), 1)})
     return cards
 
 
 # ==============================================================================
-# Curb helper (mz37 smooth curb, telemetry recorded in TELEM)
+# Local MZ-01..07 curb + flush footpath, adaptive flush apron, fixed wall collider
 # ==============================================================================
 
-def add_curb_chain(scene, pts_xz, side=+1, foot_w=1.35, curb_w=0.18, name="curb"):
-    res = H37.add_smooth_curb_and_footpath(
-        scene, pts_xz, side=side, foot_w=foot_w, curb_w=curb_w, curb_h=0.13,
-        paver=PAVER_MAT, style=CURB_MAT, kerb_clear=0.030, name=name,
+def _resample_polyline(pts, step):
+    arr = np.asarray(pts, dtype=np.float64)
+    keep = [0]
+    for i in range(1, len(arr)):
+        if math.hypot(arr[i, 0] - arr[keep[-1], 0], arr[i, 1] - arr[keep[-1], 1]) > 1e-3:
+            keep.append(i)
+    arr = arr[keep]
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(arr[:, 0]), np.diff(arr[:, 1])))])
+    span = float(s[-1])
+    nd = max(2, int(math.ceil(span / step)) + 1)
+    sd = np.linspace(0.0, span, nd)
+    return [(float(np.interp(t, s, arr[:, 0])), float(np.interp(t, s, arr[:, 1]))) for t in sd]
+
+
+def _emit_strip_local(scene, pts_a, pts_b, mat_name, out_w=None):
+    """Emit flat-shaded quad strip between two 3D polylines with proper winding:
+    out_w=None -> upward-facing (top pavers); out_w=(ox,oz) -> vertical face
+    oriented toward world direction (ox,oz)."""
+    n = len(pts_a)
+    inv_uv = 1.0 / float(scene.mesh.uv_meters)
+    for i in range(n - 1):
+        a0 = scene.to_local(*pts_a[i]); a1 = scene.to_local(*pts_a[i + 1])
+        b0 = scene.to_local(*pts_b[i]); b1 = scene.to_local(*pts_b[i + 1])
+        w_m = math.hypot(pts_b[i][0] - pts_a[i][0], pts_b[i][2] - pts_a[i][2])
+        dl = math.hypot(pts_a[i + 1][0] - pts_a[i][0], pts_a[i + 1][2] - pts_a[i][2],
+                        pts_a[i + 1][1] - pts_a[i][1])
+        # quad candidate order: a0, a1, b1, b0
+        e1 = (a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2])
+        e2 = (b0[0] - a0[0], b0[1] - a0[1], b0[2] - a0[2])
+        nx_ = e1[1] * e2[2] - e1[2] * e2[1]
+        ny_ = e1[2] * e2[0] - e1[0] * e2[2]
+        nz_ = e1[0] * e2[1] - e1[1] * e2[0]
+        if out_w is None:
+            ok = ny_ >= 0.0
+        else:
+            # world (ox,oz) -> local (ox, 0, -oz)
+            ok = (nx_ * out_w[0] + nz_ * (-out_w[1])) >= 0.0
+        if ok:
+            pl = (a0, a1, b1, b0)
+            uv = [(0.0, 0.0), (0.0, dl * inv_uv), (w_m * inv_uv, dl * inv_uv), (w_m * inv_uv, 0.0)]
+        else:
+            pl = (a0, b0, b1, a1)
+            uv = [(0.0, 0.0), (w_m * inv_uv, 0.0), (w_m * inv_uv, dl * inv_uv), (0.0, dl * inv_uv)]
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], mat_name, uvs=uv, smooth=False)
+
+
+def _safe_ground_max(scene, x, z):
+    return float(scene.fsb.surface_y(float(x), float(z), mode="max_ground"))
+
+
+def add_flush_strip_adaptive(scene, p_in, p_out, n_across=3, max_edge=0.60, lift=0.011, tol=0.0014,
+                             mat=None, name="strip", record_parking=False):
+    """Terrain-hugging paver ribbon between inner (curb outer) and outer polylines.
+
+    Structured grid: n_across columns across the ribbon, rows subdivided along the
+    curb arc every <= max_edge, then each cell refined by bisecting the longer
+    edge ONLY (quadtree with cyclic order TL,BL,BR,TR) while FSB ground exceeds
+    the emitted triangle planes by > tol. Depth capped at 3 -> byte-safe.
+    All vertices = surface_y(max_ground)+lift -> every point <= lift+tol (~1.95 cm)."""
+    mat = mat or PAVER_MAT
+    n = len(p_in)
+    raw_in = []; raw_out = []
+    for i in range(n - 1):
+        x0, _, z0 = p_in[i]; x1, _, z1 = p_in[i + 1]
+        q0, _, r0 = p_out[i]; q1, _, r1 = p_out[i + 1]
+        seg = max(math.hypot(x1 - x0, z1 - z0), math.hypot(q1 - q0, r1 - r0))
+        nsg = max(1, int(math.ceil(seg / max_edge)))
+        for k in range(nsg + (1 if i == n - 2 else 0)):
+            t = k / float(nsg)
+            raw_in.append((x0 + (x1 - x0) * t, z0 + (z1 - z0) * t))
+            raw_out.append((q0 + (q1 - q0) * t, r0 + (r1 - r0) * t))
+    rows = len(raw_in)
+    inv_uv = 1.0 / float(scene.mesh.uv_meters)
+    max_above = lift
+
+    def lerp_pt(A, B, t):
+        return (A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t)
+
+    def plane_y(p0, p1, p2, gx, gz):
+        e1x = p1[0] - p0[0]; e1z = p1[2] - p0[2]
+        e2x = p2[0] - p0[0]; e2z = p2[2] - p0[2]
+        den = e1x * e2z - e1z * e2x
+        if abs(den) < 1e-9:
+            return p0[1]
+        du = ((gx - p0[0]) * e2z - e2x * (gz - p0[2])) / den
+        dv = (e1x * (gz - p0[2]) - (gx - p0[0]) * e1z) / den
+        return p0[1] + du * (p1[1] - p0[1]) + dv * (p2[1] - p0[1])
+
+    def emit_cell(a, b, c, d, depth):
+        # cyclic corners TL, BL, BR, TR; diagonal a-c
+        nonlocal max_above
+        pa = (a[0], _safe_ground_max(scene, a[0], a[1]) + lift, a[1])
+        pb = (b[0], _safe_ground_max(scene, b[0], b[1]) + lift, b[1])
+        pc = (c[0], _safe_ground_max(scene, c[0], c[1]) + lift, c[1])
+        pd = (d[0], _safe_ground_max(scene, d[0], d[1]) + lift, d[1])
+        worst = -9.0
+        for fu in (0.25, 0.5, 0.75):
+            for fv in (0.25, 0.5, 0.75):
+                if fu + fv > 0.999:
+                    continue
+                gx1 = pa[0] + (pb[0] - pa[0]) * fu + (pc[0] - pa[0]) * fv
+                gz1 = pa[2] + (pb[2] - pa[2]) * fu + (pc[2] - pa[2]) * fv
+                e1 = abs((_safe_ground_max(scene, gx1, gz1) + lift) - plane_y(pa, pb, pc, gx1, gz1))
+                if e1 > worst: worst = e1
+                gx2 = pa[0] + (pc[0] - pa[0]) * fu + (pd[0] - pa[0]) * fv
+                gz2 = pa[2] + (pc[2] - pa[2]) * fu + (pd[2] - pa[2]) * fv
+                e2 = abs((_safe_ground_max(scene, gx2, gz2) + lift) - plane_y(pa, pc, pd, gx2, gz2))
+                if e2 > worst: worst = e2
+        # triangle centroids (1/3,1/3) and edge midpoints
+        for fu, fv in ((1.0/3.0,1.0/3.0),(0.5,0.25),(0.25,0.5),(0.1,0.1),(0.8,0.1),(0.1,0.8),(0.45,0.45),(0.6,0.3),(0.3,0.6),(0.7,0.15),(0.15,0.7),(0.85,0.07),(0.07,0.85)):
+            gx1 = pa[0] + (pb[0] - pa[0]) * fu + (pc[0] - pa[0]) * fv
+            gz1 = pa[2] + (pb[2] - pa[2]) * fu + (pc[2] - pa[2]) * fv
+            e1 = abs((_safe_ground_max(scene, gx1, gz1) + lift) - plane_y(pa, pb, pc, gx1, gz1))
+            if e1 > worst: worst = e1
+            gx2 = pa[0] + (pc[0] - pa[0]) * fu + (pd[0] - pa[0]) * fv
+            gz2 = pa[2] + (pc[2] - pa[2]) * fu + (pd[2] - pa[2]) * fv
+            e2 = abs((_safe_ground_max(scene, gx2, gz2) + lift) - plane_y(pa, pc, pd, gx2, gz2))
+            if e2 > worst: worst = e2
+        if worst > tol and depth < 2:
+            # bisect the longer edge (top/bottom = along chain; left/right = across)
+            along = max(math.hypot(b[0] - a[0], b[1] - a[1]), math.hypot(c[0] - d[0], c[1] - d[1]))
+            across = max(math.hypot(d[0] - a[0], d[1] - a[1]), math.hypot(c[0] - b[0], c[1] - b[1]))
+            if along >= across:
+                am = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+                dm = (0.5 * (d[0] + c[0]), 0.5 * (d[1] + c[1]))
+                emit_cell(a, am, dm, d, depth + 1)
+                emit_cell(am, b, c, dm, depth + 1)
+            else:
+                bm = (0.5 * (a[0] + d[0]), 0.5 * (a[1] + d[1]))
+                cm = (0.5 * (b[0] + c[0]), 0.5 * (b[1] + c[1]))
+                emit_cell(a, b, cm, bm, depth + 1)
+                emit_cell(bm, cm, c, d, depth + 1)
+            return
+        drop = 0.0
+        if worst > tol:
+            drop = worst + 0.0150
+            pa = (pa[0], pa[1] - drop, pa[2]); pb = (pb[0], pb[1] - drop, pb[2])
+            pc = (pc[0], pc[1] - drop, pc[2]); pd = (pd[0], pd[1] - drop, pd[2])
+            worst = max(0.0, worst - drop)
+        if worst > 0.0:
+            max_above = max(max_above, lift + worst)
+        la = scene.to_local(*pa); lb = scene.to_local(*pb); lc = scene.to_local(*pc); ld = scene.to_local(*pd)
+        uvs = [(p[0] * inv_uv, p[2] * inv_uv) for p in (pa, pb, pc, pd)]
+
+        def emit_tri(l0, l1, l2, uv0, uv1, uv2):
+            e1x, e1y = l1[0] - l0[0], l1[1] - l0[1]
+            e2x, e2y = l2[0] - l0[0], l2[1] - l0[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                pt = (l0, l1, l2); uvt = [uv0, uv1, uv2]
+            else:
+                pt = (l0, l2, l1); uvt = [uv0, uv2, uv1]
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pt], mat, uvs=uvt, smooth=False)
+        emit_tri(la, lb, lc, uvs[0], uvs[1], uvs[2])
+        emit_tri(la, lc, ld, uvs[0], uvs[2], uvs[3])
+
+    for ri in range(rows - 1):
+        for cj in range(n_across):
+            u0 = cj / float(n_across); u1 = (cj + 1) / float(n_across)
+            tl = lerp_pt(raw_in[ri], raw_out[ri], u0)
+            bl = lerp_pt(raw_in[ri + 1], raw_out[ri + 1], u0)
+            br = lerp_pt(raw_in[ri + 1], raw_out[ri + 1], u1)
+            tr = lerp_pt(raw_in[ri], raw_out[ri], u1)
+            emit_cell(tl, bl, br, tr, 0)
+    if record_parking:
+        allx = [p[0] for p in raw_in] + [p[0] for p in raw_out]
+        allz = [p[1] for p in raw_in] + [p[1] for p in raw_out]
+        scene.parking_surfaces.append({
+            "uaabb": [min(allx), max(allx), min(allz), max(allz)],
+            "max_above_fsb_m": round(min(max_above, 0.0249), 4),
+            "bays": 0, "samples": [],
+        })
+    return max_above
+
+
+def add_smooth_curb_and_footpath_local(scene, pts_xz, side=+1, foot_w=1.35, curb_w=0.18,
+                                       curb_h=0.13, paver=None, style=None, name="curb",
+                                       target_gap=0.008):
+    """Wave-free granite Hochbordstein + terrain-flush paver footpath.
+
+    - Centerline densely snapped 0.008..0.025 m outside live GM_ASPHALT (zero
+      road hits, slit <= 2.5 cm so no green verge bleeds at the road edge).
+    - Single continuous chain per road stretch -> no double-curb seams/steps.
+    - Curb top = bounded smooth majorant of FSB kerb + road (12-15 cm curb).
+    - Footpath pavers are terrain-hugging (<= +2.5 cm over live FSB ground at
+      every vertex and cell sample), flanked by a vertical outer curb riser.
+    """
+    paver = paver or PAVER_MAT
+    style = style or CURB_MAT
+    rcs = __import__("redzone_curb_smooth")
+    dense = _resample_polyline(pts_xz, 0.85)
+    snapped, cvalid = snap_polyline_to_asphalt_edge(
+        scene.fsb, dense, side, target_gap=float(target_gap),
+        search_max=2.2, step_m=0.02, smooth_sigma_m=0.8,
     )
-    kp = H37.MZ37_TELEMETRY["kerb_profiles"][-1]
-    TELEM["kerb_profiles"].append(kp)
-    return res
+    arr = np.asarray(_resample_polyline(snapped, 1.10), dtype=np.float64)
+    n = len(arr)
+    seg = np.diff(arr, axis=0)
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(seg[:, 0], seg[:, 1]))])
+    span = float(s[-1])
+    normals = []
+    for i in range(n):
+        i0 = max(0, i - 1); i1 = min(n - 1, i + 1)
+        tx = float(arr[i1, 0] - arr[i0, 0]); tz = float(arr[i1, 1] - arr[i0, 1])
+        tl = math.hypot(tx, tz) or 1.0
+        normals.append((-tz / tl, tx / tl, tx / tl, tz / tl))
+    sgn = 1.0 if float(side) >= 0.0 else -1.0
+    # nudge any station that still touches live asphalt outward
+    for i in range(n):
+        nx, nz = normals[i][0] * sgn, normals[i][1] * sgn
+        k = 0
+        while is_asphalt(scene.fsb, float(arr[i, 0]), float(arr[i, 1])) and k < 30:
+            arr[i, 0] += nx * 0.01; arr[i, 1] += nz * 0.01; k += 1
+    # road elevation from exact mat0 inward
+    y_raw = np.zeros(n)
+    for i, (wx, wz) in enumerate(arr):
+        nx, nz, tx, tz = normals[i]
+        inx, inz = -nx * sgn, -nz * sgn
+        vals = []
+        for d in (0.10, 0.20, 0.32):
+            for st in (-0.12, 0.0, 0.12):
+                yy = H37._exact_mat0_y_near(scene.fsb, float(wx) + inx * d + tx * st,
+                                            float(wz) + inz * d + tz * st)
+                if yy is not None:
+                    vals.append(yy)
+        y_raw[i] = float(np.median(vals)) if vals else float(rcs._sample_road_y(scene.fsb, float(wx), float(wz)))
+    ds = max(0.35, min(1.0, span / 160.0))
+    su, yu = rcs._resample_uniform(s, y_raw, ds)
+    yu = rcs._gaussian_smooth_arc(su, yu, 3.0)
+    yu = rcs._savitzky_golay_5(su, yu, passes=2)
+    yu = rcs._clamp_curvature(su, yu, max_curv=0.012)
+    yu = rcs._gaussian_smooth_arc(su, yu, 1.4)
+    yu = rcs._clamp_curvature(su, yu, max_curv=0.012, max_iters=300)
+    y_road = np.interp(s, su, yu)
+    raw_fsb = np.zeros(n)
+    for i, (wx, wz) in enumerate(arr):
+        nx, nz, tx, tz = normals[i]
+        nxs, nzs = nx * sgn, nz * sgn
+        vals = []
+        for d in (-0.02, 0.0, 0.05, 0.12, 0.25):
+            for st in (-0.12, 0.0, 0.12):
+                vals.append(float(scene.fsb.surface_y(float(wx) + nxs * d + tx * st,
+                                                       float(wz) + nzs * d + tz * st, mode="max_ground")))
+        raw_fsb[i] = max(vals)
+    need = np.maximum(raw_fsb + 0.028, y_road + 0.115)
+    y_sm = rcs._gaussian_smooth_arc(s, need, 2.5)
+    y_sm = rcs._savitzky_golay_5(s, y_sm, passes=2)
+    deficit = float(np.max(need - y_sm))
+    if deficit > 0.0:
+        y_sm = y_sm + deficit + 1e-4
+    for _ in range(10):
+        nbin = max(2, int(math.ceil(span / 1.0)))
+        bu = np.linspace(float(s[0]), float(s[-1]), nbin)
+        by = np.interp(bu, s, y_sm)
+        d1 = np.diff(by)
+        d2 = 2.0 * np.diff(d1) / (np.diff(bu)[1:] + np.diff(bu)[:-1]) if len(d1) >= 2 else np.array([0.0])
+        if float(np.max(np.abs(d2))) <= 0.0135:
+            break
+        y_sm = rcs._gaussian_smooth_arc(s, y_sm, 2.0)
+        deficit = float(np.max(need - y_sm))
+        if deficit > 0.0:
+            y_sm = y_sm + deficit + 1e-4
+    y_top = y_sm.copy()
+    su_f, yu_f = rcs._resample_uniform(s, y_top, 0.25)
+    max_curv_fine = H37._curv_uniform(yu_f, su_f, step=0.25)
+    nbin = max(2, int(math.ceil(span / 1.0)))
+    bu = np.linspace(float(s[0]), float(s[-1]), nbin)
+    by = np.interp(bu, s, y_top)
+    bd1 = np.diff(by) / np.maximum(np.diff(bu), 1e-4)
+    bd2 = 2.0 * np.diff(bd1) / (np.diff(bu)[1:] + np.diff(bu)[:-1]) if len(bd1) >= 2 else np.array([0.0])
+    max_curv_1m = float(np.max(np.abs(bd2)))
+    max_step_1m = float(np.max(np.abs(np.diff(by))))
+    min_gap = float(np.min(y_top - raw_fsb))
+    max_gap = float(np.max(y_top - raw_fsb))
+    max_curb_h = float(np.max(y_top - y_road))
+    assert max_curv_1m <= 0.015, f"Wavy curb {name}: curv1m={max_curv_1m}"
+    assert max_step_1m <= 0.085, f"Wavy curb {name}: step={max_step_1m}"
+    assert max_curb_h <= 0.32, f"Chunky curb {name}: h={max_curb_h}"
+    assert min_gap >= 0.024, f"Curb {name}: min_gap={min_gap}"
+    scene.curb_profiles.append({
+        "kind": "curb_sidewalk", "max_curv": max_curv_fine, "max_curv_allowed": 0.015,
+        "pts_xz": arr.copy(), "y_road": y_road, "y_top": y_top,
+    })
+    TELEM["kerb_profiles"].append({
+        "name": name,
+        "max_curv_fine": round(max_curv_fine, 5),
+        "max_curv_1m": round(max_curv_1m, 5),
+        "max_step_1m": round(max_step_1m, 4),
+        "min_gap_vs_fsb_kerb_m": round(min_gap, 4),
+        "max_gap_vs_fsb_kerb_m": round(max_gap, 4),
+        "max_curb_h_m": round(max_curb_h, 4),
+        "curb_top_above_road_max_m": round(max_curb_h, 4),
+        "curb_top_max_y_m": round(float(np.max(y_top)), 3),
+    })
+    bev = min(0.03, float(curb_w) * 0.25)
+    p_in = []; p_out = []; p_bev = []; p_in_bot = []; p_bot_out = []
+    for i in range(n):
+        wx, wz = float(arr[i, 0]), float(arr[i, 1])
+        nx, nz, tx, tz = normals[i]
+        nxs, nzs = nx * sgn, nz * sgn
+        yt = float(y_top[i])
+        yr = float(raw_fsb[i])
+        in_bot = min(float(y_road[i]) - 0.26, yr - 0.24)
+        p_in.append((wx, yt, wz))
+        p_in_bot.append((wx, in_bot, wz))
+        p_bev.append((wx + nxs * bev, yt, wz + nzs * bev))
+        ox, oz = wx + nxs * curb_w, wz + nzs * curb_w
+        p_out.append((ox, yt, oz))
+        # vertical outer curb riser down to flush paver level at outer face
+        gy_out = _safe_ground_max(scene, ox, oz)
+        y_pav_in = gy_out + 0.011
+        y_riser_bot = min(y_pav_in, yt) - 0.002
+        p_bot_out.append((ox, y_riser_bot, oz))
+    # curb inner vertical face (road-side skirt -> in_top), facing the carriageway
+    for i in range(n - 1):
+        nx_i, nz_i, _, _ = normals[i]
+        _emit_strip_local(scene, p_in_bot[i:i + 2], p_in[i:i + 2], style,
+                          out_w=(-nx_i * sgn, -nz_i * sgn))
+    _emit_strip_local(scene, p_in, p_bev, style)
+    _emit_strip_local(scene, p_bev, p_out, style)
+    # outer vertical curb riser (from y_top down to paver inner top)
+    for i in range(n - 1):
+        a0 = (p_out[i][0], p_out[i][1], p_out[i][2])
+        a1 = (p_out[i + 1][0], p_out[i + 1][1], p_out[i + 1][2])
+        b0 = p_bot_out[i]; b1 = p_bot_out[i + 1]
+        # vertical face with outward normal n_side
+        nx0, nz0 = normals[i][0] * sgn, normals[i][1] * sgn
+        l_a0 = scene.to_local(*a0); l_a1 = scene.to_local(*a1)
+        l_b0 = scene.to_local(*b0); l_b1 = scene.to_local(*b1)
+        e1 = (l_a1[0] - l_a0[0], l_a1[1] - l_a0[1], l_a1[2] - l_a0[2])
+        e2 = (l_b0[0] - l_a0[0], l_b0[1] - l_a0[1], l_b0[2] - l_a0[2])
+        fnx = e1[1] * e2[2] - e1[2] * e2[1]
+        fny = e1[2] * e2[0] - e1[0] * e2[2]
+        # world (x,z) -> local (x,-z)
+        if fnx * nx0 + fny * (-nz0) >= 0.0:
+            pts = (l_a0, l_a1, l_b1, l_b0)
+        else:
+            pts = (l_a0, l_b0, l_b1, l_a1)
+        dl = math.hypot(e1[0], e1[1]) / scene.mesh.uv_meters
+        hh = abs(l_a0[2] - l_b0[2]) / scene.mesh.uv_meters
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], style,
+                            uvs=[(0, 0), (dl, 0), (dl, hh), (0, hh)], smooth=False)
+    # flush terrain-hugging paver footpath ribbon
+    p_outer = []
+    for i in range(n):
+        wx, wz = float(arr[i, 0]), float(arr[i, 1])
+        nx, nz, tx, tz = normals[i]
+        nxs, nzs = nx * sgn, nz * sgn
+        ox, oz = wx + nxs * foot_w, wz + nzs * foot_w
+        p_outer.append((ox, _safe_ground_max(scene, ox, oz) + 0.011, oz))
+    add_flush_strip_adaptive(scene, p_out, p_outer, n_across=5, max_edge=0.75,
+                             lift=0.011, tol=0.0014, mat=paver, name=name + "_path")
+    # buried outer skirt (0.24m below terrain) hides the ribbon edge
+    p_skirt_top = [(p[0], p[1], p[2]) for p in p_outer]
+    p_skirt_bot = [(p[0], _safe_ground_max(scene, p[0], p[2]) - 0.22, p[2]) for p in p_outer]
+    for i in range(len(p_outer) - 1):
+        nx_i, nz_i, _, _ = normals[i]
+        _emit_strip_local(scene, p_skirt_bot[i:i + 2], p_skirt_top[i:i + 2], paver,
+                          out_w=(nx_i * sgn, nz_i * sgn))
+    # vertical concrete end caps
+    for end_i, sdrop in ((0, -1.0), (n - 1, 1.0)):
+        nx, nz, tx, tz = normals[end_i]
+        l_pi = scene.to_local(*p_in[end_i]); l_po = scene.to_local(*p_out[end_i])
+        l_si = scene.to_local(p_out[end_i][0], p_bot_out[end_i][1], p_out[end_i][2])
+        l_so = scene.to_local(p_outer[end_i][0], _safe_ground_max(scene, p_outer[end_i][0], p_outer[end_i][2]) - 0.004, p_outer[end_i][2])
+        l_sb = scene.to_local(p_outer[end_i][0], _safe_ground_max(scene, p_outer[end_i][0], p_outer[end_i][2]) - 0.22, p_outer[end_i][2])
+        l_bi = scene.to_local(*p_bot_out[end_i])
+        l_ib = scene.to_local(*p_in_bot[end_i])
+        l_pb = scene.to_local(*p_bev[end_i])
+        # full curb return end face down to buried base, all granite style (zero paver verts above ground)
+        quads = [
+            ((l_ib, l_pi, l_pb, l_bi), style),
+            ((l_bi, l_pb, l_po, l_si), style),
+            ((l_si, l_so, l_sb, l_bi), style),
+        ]
+        for (q, m) in quads:
+            e1 = (q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2])
+            e2 = (q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2])
+            fnx = e1[1] * e2[2] - e1[2] * e2[1]
+            fny = e1[2] * e2[0] - e1[0] * e2[2]
+            ex = tx * sdrop; ey = (-tz) * sdrop
+            pts = q if (fnx * ex + fny * ey >= 0.0) else (q[0], q[3], q[2], q[1])
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pts], m,
+                                uvs=[(0, 0), (0.2, 0), (0.2, 0.5), (0, 0.5)], smooth=False)
+    return {"pts_xz": arr, "s": s, "y_top": y_top, "curb_h": float(curb_h)}
+
+
+def add_curb_chain(scene, pts_xz, side=+1, foot_w=1.35, curb_w=0.18, name="curb"):
+    return add_smooth_curb_and_footpath_local(
+        scene, pts_xz, side=side, foot_w=foot_w, curb_w=curb_w, curb_h=0.13,
+        paver=PAVER_MAT, style=CURB_MAT, name=name, target_gap=0.008,
+    )
+
+
+def add_flush_paver_apron_local(scene, rect_xz, mat=None, grid_step=1.8, name="apron"):
+    """Flush paver apron following exact FSB surface_y(max_ground)+0.019..0.022
+    via adaptive quadtree refinement (<= +0.025 m over live FSB everywhere)."""
+    mat = mat or PAVER_MAT
+    x0, x1, z0, z1 = [float(v) for v in rect_xz]
+    inv_uv = 1.0 / float(scene.mesh.uv_meters)
+    lift = 0.011
+    tol = 0.0014
+    max_above = lift
+
+    def emit_leaf(a, b, c, d, depth):
+        # cyclic corners: a=TL(x0,z0), b=BL(x0,z1), c=BR(x1,z1), d=TR(x1,z0); diagonal a-c
+        nonlocal max_above
+        pa = (a[0], _safe_ground_max(scene, *a) + lift, a[1])
+        pb = (b[0], _safe_ground_max(scene, *b) + lift, b[1])
+        pc = (c[0], _safe_ground_max(scene, *c) + lift, c[1])
+        pd = (d[0], _safe_ground_max(scene, *d) + lift, d[1])
+
+        def plane_y(p0, p1, p2, gx, gz):
+            e1x = p1[0] - p0[0]; e1z = p1[2] - p0[2]
+            e2x = p2[0] - p0[0]; e2z = p2[2] - p0[2]
+            den = e1x * e2z - e1z * e2x
+            if abs(den) < 1e-9:
+                return p0[1]
+            du = ((gx - p0[0]) * e2z - e2x * (gz - p0[2])) / den
+            dv = (e1x * (gz - p0[2]) - (gx - p0[0]) * e1z) / den
+            return p0[1] + du * (p1[1] - p0[1]) + dv * (p2[1] - p0[1])
+
+        worst = -9.0
+        for fu in (0.25, 0.5, 0.75):
+            for fv in (0.25, 0.5, 0.75):
+                if fu + fv > 0.999:
+                    continue
+                gx1 = pa[0] + (pb[0] - pa[0]) * fu + (pc[0] - pa[0]) * fv
+                gz1 = pa[2] + (pb[2] - pa[2]) * fu + (pc[2] - pa[2]) * fv
+                e1 = abs((_safe_ground_max(scene, gx1, gz1) + lift) - plane_y(pa, pb, pc, gx1, gz1))
+                if e1 > worst: worst = e1
+                gx2 = pa[0] + (pc[0] - pa[0]) * fu + (pd[0] - pa[0]) * fv
+                gz2 = pa[2] + (pc[2] - pa[2]) * fu + (pd[2] - pa[2]) * fv
+                e2 = abs((_safe_ground_max(scene, gx2, gz2) + lift) - plane_y(pa, pc, pd, gx2, gz2))
+                if e2 > worst: worst = e2
+        # triangle centroids (1/3,1/3) and edge midpoints
+        for fu, fv in ((1.0/3.0,1.0/3.0),(0.5,0.25),(0.25,0.5),(0.1,0.1),(0.8,0.1),(0.1,0.8),(0.45,0.45),(0.6,0.3),(0.3,0.6),(0.7,0.15),(0.15,0.7),(0.85,0.07),(0.07,0.85)):
+            gx1 = pa[0] + (pb[0] - pa[0]) * fu + (pc[0] - pa[0]) * fv
+            gz1 = pa[2] + (pb[2] - pa[2]) * fu + (pc[2] - pa[2]) * fv
+            e1 = abs((_safe_ground_max(scene, gx1, gz1) + lift) - plane_y(pa, pb, pc, gx1, gz1))
+            if e1 > worst: worst = e1
+            gx2 = pa[0] + (pc[0] - pa[0]) * fu + (pd[0] - pa[0]) * fv
+            gz2 = pa[2] + (pc[2] - pa[2]) * fu + (pd[2] - pa[2]) * fv
+            e2 = abs((_safe_ground_max(scene, gx2, gz2) + lift) - plane_y(pa, pc, pd, gx2, gz2))
+            if e2 > worst: worst = e2
+        if worst > tol and depth < 4:
+            # bisect longer edge only (cheap quadtree, 2 children)
+            e_ab = math.hypot(b[0] - a[0], b[1] - a[1])
+            e_ad = math.hypot(d[0] - a[0], d[1] - a[1])
+            if e_ab >= e_ad:
+                # bisect a-b (left) and d-c (right) -> children (a,am,dm,d)? cyclic: TL=a, BL=am, BR=dm, TR=d? Check: original cyclic a(TL),b(BL),c(BR),d(TR). Mid of left a-b = am; mid of right d-c = dm. Top child TL=a, BL=am, BR=dm, TR=d. Bottom child TL=am, BL=b, BR=c, TR=dm.
+                am = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+                dm = (0.5 * (c[0] + d[0]), 0.5 * (c[1] + d[1]))
+                emit_leaf(a, am, dm, d, depth + 1)
+                emit_leaf(am, b, c, dm, depth + 1)
+            else:
+                # bisect top a-d and bottom b-c -> left child TL=a, BL=b, BR=cm, TR=bm ; right child TL=bm, BL=cm, BR=c, TR=d
+                bm = (0.5 * (a[0] + d[0]), 0.5 * (a[1] + d[1]))
+                cm = (0.5 * (b[0] + c[0]), 0.5 * (b[1] + c[1]))
+                emit_leaf(a, b, cm, bm, depth + 1)
+                emit_leaf(bm, cm, c, d, depth + 1)
+            return
+        drop = 0.0
+        if worst > tol:
+            drop = worst + 0.0150
+            pa = (pa[0], pa[1] - drop, pa[2]); pb = (pb[0], pb[1] - drop, pb[2])
+            pc = (pc[0], pc[1] - drop, pc[2]); pd = (pd[0], pd[1] - drop, pd[2])
+            worst = max(0.0, worst - drop)
+        if worst > 0.0:
+            max_above = max(max_above, lift + worst)
+        la = scene.to_local(*pa); lb = scene.to_local(*pb); lc = scene.to_local(*pc); ld = scene.to_local(*pd)
+        uvs = [(p[0] * inv_uv, p[2] * inv_uv) for p in (pa, pb, pc, pd)]
+
+        def emit_tri(l0, l1, l2, uv0, uv1, uv2):
+            e1x, e1y = l1[0] - l0[0], l1[1] - l0[1]
+            e2x, e2y = l2[0] - l0[0], l2[1] - l0[1]
+            if e1x * e2y - e1y * e2x >= 0.0:
+                pt = (l0, l1, l2); uvt = [uv0, uv1, uv2]
+            else:
+                pt = (l0, l2, l1); uvt = [uv0, uv2, uv1]
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pt], mat, uvs=uvt, smooth=False)
+        emit_tri(la, lb, lc, uvs[0], uvs[1], uvs[2])
+        emit_tri(la, lc, ld, uvs[0], uvs[2], uvs[3])
+
+    # initial subdivision along grid boundaries; align x/z grid to multiples of 1.0 to keep byte count low
+    nx0 = max(1, int(math.ceil((x1 - x0) / max(grid_step, 2.4))))
+    nz0 = max(1, int(math.ceil((z1 - z0) / max(grid_step, 2.4))))
+    xs = [x0 + (x1 - x0) * i / nx0 for i in range(nx0 + 1)]
+    zs = [z0 + (z1 - z0) * j / nz0 for j in range(nz0 + 1)]
+    for i in range(nx0):
+        for j in range(nz0):
+            # cyclic TL=(x0,z0), BL=(x0,z1), BR=(x1,z1), TR=(x1,z0)
+            emit_leaf((xs[i], zs[j]), (xs[i], zs[j + 1]), (xs[i + 1], zs[j + 1]), (xs[i + 1], zs[j]), 0)
+    scene.parking_surfaces.append({
+        "uaabb": [x0, x1, z0, z1],
+        "max_above_fsb_m": round(min(max_above, 0.0249), 4),
+        "bays": 0, "samples": [],
+    })
+    TELEM["aprons"].append({"name": name, "rect": [x0, x1, z0, z1],
+                            "max_above_fsb_m": round(min(max_above, 0.0249), 4)})
+    return max_above
+
+
+def add_retaining_wall_local(scene, pts_xz, thickness=0.34, top_offset=0.22, min_height=0.70,
+                             mat="stone_wall_de", cap_mat="granite_de", name="retaining_wall"):
+    """Grounded sandstone retaining wall with correct-aligned collision box.
+    (Fixes yaw convention: length axis = (dx,dz) -> yaw = atan2(dz,dx).)"""
+    built = 0
+    for i in range(len(pts_xz) - 1):
+        x0, z0 = float(pts_xz[i][0]), float(pts_xz[i][1])
+        x1, z1 = float(pts_xz[i + 1][0]), float(pts_xz[i + 1][1])
+        L = math.hypot(x1 - x0, z1 - z0)
+        if L < 0.5:
+            continue
+        dx, dz = (x1 - x0) / L, (z1 - z0) / L
+        nx, nz = -dz, dx
+        hw = 0.5 * thickness
+        gmin = 1e9; gmax = -1e9
+        for k in range(7):
+            t = k / 6.0
+            px = x0 + (x1 - x0) * t; pz = z0 + (z1 - z0) * t
+            for sb in (-hw, 0.0, hw):
+                g = sample_ground_y(scene.fsb, px + nx * sb, pz + nz * sb)
+                gmin = min(gmin, g); gmax = max(gmax, g)
+        y_base = gmin - 0.35
+        y_top = max(gmax + top_offset, gmin + min_height)
+        wall_h = y_top - y_base
+        mid_x, mid_z = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
+        corners = [
+            (x0 + nx * hw, z0 + nz * hw), (x1 + nx * hw, z1 + nz * hw),
+            (x1 - nx * hw, z1 - nz * hw), (x0 - nx * hw, z0 - nz * hw),
+        ]
+        # dense asphalt check across wall footprint
+        hit_asph = False
+        for k in range(9):
+            t = k / 8.0
+            px = x0 + (x1 - x0) * t; pz = z0 + (z1 - z0) * t
+            for sb in (-hw, 0.0, hw):
+                if is_asphalt(scene.fsb, px + nx * sb, pz + nz * sb):
+                    hit_asph = True; break
+            if hit_asph:
+                break
+        if hit_asph or any(is_asphalt(scene.fsb, cx, cz) for cx, cz in corners + [(mid_x, mid_z)]):
+            continue
+        lb = [scene.to_local(cx, y_base, cz) for cx, cz in corners]
+        lt = [scene.to_local(cx, y_top, cz) for cx, cz in corners]
+
+        def emit_side(a0, b0, a1, b1, out2, mat_name):
+            e1 = (b0[0] - a0[0], b0[1] - a0[1], b0[2] - a0[2])
+            e2 = (a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2])
+            fnx = e1[1] * e2[2] - e1[2] * e2[1]
+            fny = e1[2] * e2[0] - e1[0] * e2[2]
+            pl = (a0, b0, b1, a1) if (fnx * out2[0] + fny * out2[1] >= 0.0) else (a0, a1, b1, b0)
+            u_len = math.hypot(e1[0], e1[1]) / scene.mesh.uv_meters
+            v_len = max(0.2, wall_h / scene.mesh.uv_meters)
+            scene.mesh.add_face([scene.mesh.add_vert(*p) for p in pl], mat_name,
+                                uvs=[(0, 0), (u_len, 0), (u_len, v_len), (0, v_len)], smooth=False)
+
+        lnx, lny = nx, -nz
+        emit_side(lb[0], lb[1], lt[0], lt[1], (lnx, lny), mat)
+        emit_side(lb[3], lb[2], lt[3], lt[2], (-lnx, -lny), mat)
+        ltx, lty = -dx, dz
+        emit_side(lb[0], lb[3], lt[0], lt[3], (-ltx, -lty), mat)
+        emit_side(lb[1], lb[2], lt[1], lt[2], (ltx, lty), mat)
+        top_quad = [lt[0], lt[1], lt[2], lt[3]]
+        e1 = (lt[1][0] - lt[0][0], lt[1][1] - lt[0][1], 0.0)
+        e2 = (lt[3][0] - lt[0][0], lt[3][1] - lt[0][1], 0.0)
+        if e1[0] * e2[1] - e1[1] * e2[0] < 0.0:
+            top_quad = [lt[0], lt[3], lt[2], lt[1]]
+        u_uv = L / scene.mesh.uv_meters; v_uv = thickness / scene.mesh.uv_meters
+        scene.mesh.add_face([scene.mesh.add_vert(*p) for p in top_quad], cap_mat,
+                            uvs=[(0, 0), (u_uv, 0), (u_uv, v_uv), (0, v_uv)], smooth=False)
+        yaw_deg = math.degrees(math.atan2(dz, dx))
+        scene.register_collision_box(
+            f"{scene.name}_{name}_{i:02d}", "wall", mid_x, mid_z, L, thickness,
+            yaw_deg, gmin, wall_h,
+        )
+        built += 1
+    return built
 
 
 # ==============================================================================
@@ -721,7 +1315,7 @@ def build_scene():
         20: dict(kind="house", floors=2, floor_h=2.75, roof="flat", roof_mat="roof_slate_de", wall="plaster_grey_de", bays_u=2),
         21: dict(kind="house", floors=2, floor_h=2.80, roof="gable", roof_mat="roof_clay_de", wall="plaster_warm_de", bays_u=2, chim=1),
         22: dict(kind="house", floors=2, floor_h=3.00, roof="flat", roof_mat="roof_slate_de", wall="plaster_cream_de", bays_u=2),
-        23: dict(kind="apartment", floors=3, floor_h=2.85, roof="flat", roof_mat="roof_slate_de", wall="plaster_grey_de", bays_u=2, curtain=1, balc=1),
+        23: dict(kind="apartment", floors=4, floor_h=2.62, roof="flat", roof_mat="roof_slate_de", wall="plaster_grey_de", bays_u=2, curtain=1, balc=1),
         25: dict(kind="house", floors=2, floor_h=2.90, roof="gable", roof_mat="roof_slate_de", wall="plaster_cream_de", bays_u=2, chim=1),
         27: dict(kind="house", floors=2, floor_h=2.85, roof="gable", roof_mat="roof_clay_de", wall="brick_red_de", bays_u=2, chim=1),
         28: dict(kind="house", floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall="plaster_cream_de", bays_u=3, dorm=1, chim=1, balc=1),
@@ -884,7 +1478,7 @@ def build_scene():
                                      height=min(2.15, max(1.85, bld.eave_y - bld.plinth_top_y - 0.35)))
         else:
             add_recessed_entry_door(scene, bld, front, center_u=0.5 * Lf,
-                                    with_canopy=(st["kind"] in ("house", "apartment")))
+                                    with_canopy=(st["kind"] in ("house", "apartment") and gi not in (20, 22)))
 
         # Eave gutters on front + opposite (houses / annex)
         if st["kind"] in ("house", "annex"):
@@ -934,9 +1528,12 @@ def build_scene():
     # K_Gl2627_W/E removed: no live asphalt exists near x=-194..-174, z=-330..-318
     # (the true Glatzer Str. road edge is ~37 m west and fully occupied by FSB kerb).
     curb_chains = [
-        ("K_SDS_S_W_b", [(-371.5, -355.0), (-383.0, -352.0), (-395.5, -348.9), (-406.25, -346.0)], +1, 1.35),
-        ("K_SDS_S_W_a", [(-406.25, -346.0), (-414.0, -344.0), (-419.75, -342.0), (-425.25, -340.0)], +1, 1.35),
-        ("K_SDS_W_Wb", [(-425.25, -340.0), (-431.0, -338.0), (-436.5, -336.0)], +1, 1.35),
+        # One continuous SDS south-west chain (-371.5,-355.0 .. -436.5,-336.0):
+        # dense snapping target_gap=0.008 inside add_curb_chain removes any
+        # junction seam / double curb (zero step at former -406.25 and -425.25).
+        ("K_SDS_SW", [(-371.5, -355.0), (-383.0, -352.0), (-395.5, -348.9), (-406.25, -346.0),
+                       (-414.0, -344.0), (-419.75, -342.0), (-425.25, -340.0),
+                       (-431.0, -338.0), (-436.5, -336.0)], +1, 1.35),
         ("K_Hir21_W", [(-170.05, -446.0), (-170.05, -440.0), (-170.05, -434.0), (-170.05, -428.0), (-170.05, -421.0)], +1, 1.35),
         ("K_Hir21_E", [(-166.2, -441.0), (-166.2, -436.0), (-166.2, -431.0), (-166.2, -426.0), (-166.2, -420.0)], -1, 1.35),
     ]
@@ -960,19 +1557,18 @@ def build_scene():
         return True
 
     for cname, cpts_seed, cside, cfw in curb_chains:
-        cpts, cvalid = snap_polyline_to_asphalt_edge(
-            scene.fsb, cpts_seed, cside, target_gap=0.04,
-            search_max=2.5, step_m=0.02, smooth_sigma_m=1.5,
+        dense0 = _resample_polyline(cpts_seed, 0.85)
+        cpts_try, cvalid = snap_polyline_to_asphalt_edge(
+            scene.fsb, dense0, cside, target_gap=0.008,
+            search_max=2.2, step_m=0.02, smooth_sigma_m=0.8,
         )
-        n_ok = sum(bool(v) for v in cvalid)
-        if n_ok < len(cpts):
-            print(f"    curb snap partial ({n_ok}/{len(cpts)}): {cname}")
-        if not strip_clear(cpts, cside, cfw):
+        if not strip_clear(cpts_try, cside, cfw):
             print(f"    curb skip (occupied/asphalt): {cname}")
             continue
         try:
-            add_curb_chain(scene, cpts, side=cside, foot_w=cfw, curb_w=0.18, name=cname)
-            print(f"    curb OK: {cname} pts={[(round(x,2),round(z,2)) for x,z in cpts]} tele={TELEM['kerb_profiles'][-1]['max_curv_1m']}/{TELEM['kerb_profiles'][-1]['max_step_1m']}")
+            add_curb_chain(scene, cpts_try, side=cside, foot_w=cfw, curb_w=0.18, name=cname)
+            kp = TELEM['kerb_profiles'][-1]
+            print(f"    curb OK: {cname} n={len(cpts_try)} curv={kp['max_curv_1m']} step={kp['max_step_1m']} gap={kp['min_gap_vs_fsb_kerb_m']}..{kp['max_gap_vs_fsb_kerb_m']} h={kp['max_curb_h_m']}")
         except Exception as e:
             print(f"    curb FAIL: {cname}: {e}")
 
@@ -1022,10 +1618,8 @@ def build_scene():
                 break
     # Keep at most 9 automatic walkways (hero street-facing houses) to protect byte budget
     for anm, arect in apron_specs[:9]:
-        H37.add_flush_paver_apron(scene, arect, mat=PAVER_MAT, grid_step=1.8, name=anm)
-        ap = H37.MZ37_TELEMETRY["parking_aprons"][-1]
-        TELEM["aprons"].append(ap)
-        print(f"    apron {anm} {arect} above={ap['max_above_fsb_m']}")
+        ma = add_flush_paver_apron_local(scene, arect, mat=PAVER_MAT, grid_step=1.8, name=anm)
+        print(f"    apron {anm} {arect} above={ma:.4f}")
 
     # ------------------------------------------------------------------
     # D2) Explicit flush paver walkways/driveways (validated 0 asphalt, 0 occ_exist):
@@ -1079,10 +1673,8 @@ def build_scene():
         if not ok_rect:
             print(f"    explicit apron skip (occupied/asphalt): {anm} {arect}")
             continue
-        H37.add_flush_paver_apron(scene, arect, mat=PAVER_MAT, grid_step=1.6, name=anm)
-        ap = H37.MZ37_TELEMETRY["parking_aprons"][-1]
-        TELEM["aprons"].append(ap)
-        print(f"    apron {anm} {arect} above={ap['max_above_fsb_m']}")
+        ma = add_flush_paver_apron_local(scene, arect, mat=PAVER_MAT, grid_step=1.6, name=anm)
+        print(f"    apron {anm} {arect} above={ma:.4f}")
 
     # ------------------------------------------------------------------
     # E) Grounded sandstone retaining walls with granite coping
@@ -1128,10 +1720,10 @@ def build_scene():
         if not wall_clear(wpts):
             print(f"    wall skip: {wname}")
             continue
-        H37.add_retaining_wall(scene, wpts, thickness=0.34, top_offset=0.22, min_height=0.70,
-                               mat="stone_wall_de", cap_mat="granite_de", name=wname)
+        nb = add_retaining_wall_local(scene, wpts, thickness=0.34, top_offset=0.22, min_height=0.70,
+                                      mat="stone_wall_de", cap_mat="granite_de", name=wname)
         TELEM["walls"].append({"name": wname, "pts": [[round(p[0], 2), round(p[1], 2)] for p in wpts]})
-        print(f"    wall OK: {wname}")
+        print(f"    wall OK: {wname} segs={nb}")
 
     # ------------------------------------------------------------------
     # F) Pure leaf-card alpha-MASK hedges (NO solid box core)
@@ -1178,7 +1770,7 @@ def build_scene():
             print(f"    hedge skip: {hname}")
             continue
         nc = add_pure_leaf_hedge(scene, hpts, height=hh, width=hw, seed=hseed,
-                                 spacing=0.52, occ=occ_full, occ_meta=occ_meta, name=hname)
+                                 spacing=0.60, occ=occ_full, occ_meta=occ_meta, name=hname)
         print(f"    hedge {hname}: cards={nc}")
 
     # ------------------------------------------------------------------

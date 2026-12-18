@@ -4,13 +4,13 @@
   "id": "bz_mz11_12_15_fea_polish",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_11_12_15_fea/exports/bz_mz11_12_15_fea_polish.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz11_12_15_fea_polish.glb",
-  "size_mib": 2.42,
+  "size_mib": 2.458,
   "within_2_50_mib": true,
   "actual_bbox": [
     134.54,
     779.86,
     -422.12,
-    -213.43
+    -213.06
   ],
   "strict_bbox_clip_ok": true,
   "mz13_14_excl_hits": 0,
@@ -33,34 +33,122 @@
   },
   "kerb_profiles": [
     {
-      "name": "K_MZ11_west_walk",
-      "n_pts": 6,
-      "max_curv": 0.00618,
+      "name": "K_MZ11_west_walk_1",
+      "n_pts": 5,
+      "max_curv": 0.0105,
+      "max_curv_1m": 0.0105,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ11_west_walk_2",
+      "n_pts": 5,
+      "max_curv": 0.0094,
+      "max_curv_1m": 0.00815,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ11_west_walk_3",
+      "n_pts": 5,
+      "max_curv": 0.01167,
+      "max_curv_1m": 0.00875,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ11_west_walk_4",
+      "n_pts": 5,
+      "max_curv": 0.00147,
+      "max_curv_1m": 0.00193,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ11_west_walk_5",
+      "n_pts": 5,
+      "max_curv": 0.01162,
+      "max_curv_1m": 0.00872,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ11_west_walk_6",
+      "n_pts": 5,
+      "max_curv": 0.0141,
+      "max_curv_1m": 0.01851,
       "allowed": 0.015
     },
     {
       "name": "K_MZ12_north_walk",
-      "n_pts": 4,
-      "max_curv": 0.00191,
+      "n_pts": 21,
+      "max_curv": 0.00747,
+      "max_curv_1m": 0.01189,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ15_east_walk_s",
+      "name": "K_MZ15_east_walk_s1",
       "n_pts": 5,
-      "max_curv": 0.00402,
+      "max_curv": 0.00016,
+      "max_curv_1m": 0.00016,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ15_east_walk_n",
-      "n_pts": 7,
-      "max_curv": 0.00315,
+      "name": "K_MZ15_east_walk_s2",
+      "n_pts": 5,
+      "max_curv": 0.00011,
+      "max_curv_1m": 9e-05,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_s3",
+      "n_pts": 5,
+      "max_curv": 0.00147,
+      "max_curv_1m": 0.00192,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_s4",
+      "n_pts": 5,
+      "max_curv": 0.00445,
+      "max_curv_1m": 0.00417,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_n1",
+      "n_pts": 5,
+      "max_curv": 0.0128,
+      "max_curv_1m": 0.012,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_n2",
+      "n_pts": 5,
+      "max_curv": 0.00663,
+      "max_curv_1m": 0.00663,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_n3",
+      "n_pts": 5,
+      "max_curv": 0.00392,
+      "max_curv_1m": 0.00588,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_n4",
+      "n_pts": 5,
+      "max_curv": 0.00016,
+      "max_curv_1m": 0.00016,
+      "allowed": 0.015
+    },
+    {
+      "name": "K_MZ15_east_walk_n5",
+      "n_pts": 5,
+      "max_curv": 0.00042,
+      "max_curv_1m": 0.0004,
       "allowed": 0.015
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.42,
+    "size_mib": 2.458,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -70,7 +158,7 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.00618,
+    "wavy_curb_max_curv": 0.0141,
     "max_parking_above_fsb_m": 0.0,
     "wheel_sink_m": 0.0,
     "min_lamp_sep_m": 24.0,
@@ -175,35 +263,123 @@
     ],
     "kerb_profiles": [
       {
-        "name": "K_MZ11_west_walk",
-        "n_pts": 6,
-        "max_curv": 0.00618,
+        "name": "K_MZ11_west_walk_1",
+        "n_pts": 5,
+        "max_curv": 0.0105,
+        "max_curv_1m": 0.0105,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ11_west_walk_2",
+        "n_pts": 5,
+        "max_curv": 0.0094,
+        "max_curv_1m": 0.00815,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ11_west_walk_3",
+        "n_pts": 5,
+        "max_curv": 0.01167,
+        "max_curv_1m": 0.00875,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ11_west_walk_4",
+        "n_pts": 5,
+        "max_curv": 0.00147,
+        "max_curv_1m": 0.00193,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ11_west_walk_5",
+        "n_pts": 5,
+        "max_curv": 0.01162,
+        "max_curv_1m": 0.00872,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ11_west_walk_6",
+        "n_pts": 5,
+        "max_curv": 0.0141,
+        "max_curv_1m": 0.01851,
         "allowed": 0.015
       },
       {
         "name": "K_MZ12_north_walk",
-        "n_pts": 4,
-        "max_curv": 0.00191,
+        "n_pts": 21,
+        "max_curv": 0.00747,
+        "max_curv_1m": 0.01189,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ15_east_walk_s",
+        "name": "K_MZ15_east_walk_s1",
         "n_pts": 5,
-        "max_curv": 0.00402,
+        "max_curv": 0.00016,
+        "max_curv_1m": 0.00016,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ15_east_walk_n",
-        "n_pts": 7,
-        "max_curv": 0.00315,
+        "name": "K_MZ15_east_walk_s2",
+        "n_pts": 5,
+        "max_curv": 0.00011,
+        "max_curv_1m": 9e-05,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_s3",
+        "n_pts": 5,
+        "max_curv": 0.00147,
+        "max_curv_1m": 0.00192,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_s4",
+        "n_pts": 5,
+        "max_curv": 0.00445,
+        "max_curv_1m": 0.00417,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_n1",
+        "n_pts": 5,
+        "max_curv": 0.0128,
+        "max_curv_1m": 0.012,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_n2",
+        "n_pts": 5,
+        "max_curv": 0.00663,
+        "max_curv_1m": 0.00663,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_n3",
+        "n_pts": 5,
+        "max_curv": 0.00392,
+        "max_curv_1m": 0.00588,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_n4",
+        "n_pts": 5,
+        "max_curv": 0.00016,
+        "max_curv_1m": 0.00016,
+        "allowed": 0.015
+      },
+      {
+        "name": "K_MZ15_east_walk_n5",
+        "n_pts": 5,
+        "max_curv": 0.00042,
+        "max_curv_1m": 0.0004,
         "allowed": 0.015
       }
     ],
     "tactile_items": [
       {
         "pos": [
-          238.2,
-          -312.0
+          236.7,
+          -312.5
         ],
         "style": "blister",
         "yaw": 0.0,
@@ -211,8 +387,8 @@
       },
       {
         "pos": [
-          240.6,
-          -311.8
+          240.95,
+          -310.25
         ],
         "style": "ribbed",
         "yaw": 0.0,
@@ -229,8 +405,8 @@
       },
       {
         "pos": [
-          340.0,
-          -296.6
+          339.8,
+          -295.7
         ],
         "style": "blister",
         "yaw": 0.0,
@@ -238,8 +414,8 @@
       },
       {
         "pos": [
-          341.1,
-          -296.6
+          340.9,
+          -295.7
         ],
         "style": "ribbed",
         "yaw": 0.0,
@@ -247,8 +423,8 @@
       },
       {
         "pos": [
-          350.0,
-          -296.5
+          349.8,
+          -295.7
         ],
         "style": "blister",
         "yaw": 0.0,
@@ -256,8 +432,8 @@
       },
       {
         "pos": [
-          351.1,
-          -296.5
+          350.9,
+          -295.7
         ],
         "style": "ribbed",
         "yaw": 0.0,
@@ -265,55 +441,64 @@
       },
       {
         "pos": [
-          700.0,
+          701.0,
           -359.4
         ],
         "style": "ribbed",
         "yaw": 90.0,
-        "size": 0.68
+        "size": 0.64
       },
       {
         "pos": [
-          712.0,
-          -359.4
+          707.5,
+          -357.0
         ],
         "style": "blister",
         "yaw": 90.0,
-        "size": 0.68
+        "size": 0.64
       },
       {
         "pos": [
-          711.0,
-          -359.4
+          708.2,
+          -357.0
         ],
         "style": "ribbed",
         "yaw": 90.0,
-        "size": 0.68
-      },
-      {
-        "pos": [
-          734.0,
-          -357.8
-        ],
-        "style": "ribbed",
-        "yaw": 90.0,
-        "size": 0.68
+        "size": 0.64
       },
       {
         "pos": [
           747.0,
-          -338.2
+          -338.7
         ],
         "style": "blister",
         "yaw": 90.0,
-        "size": 0.68
+        "size": 0.64
+      },
+      {
+        "pos": [
+          747.7,
+          -338.7
+        ],
+        "style": "ribbed",
+        "yaw": 90.0,
+        "size": 0.64
+      },
+      {
+        "pos": [
+          750.1,
+          -343.2
+        ],
+        "style": "blister",
+        "yaw": 0.0,
+        "size": 0.64
       }
     ],
     "gullys": [
       {
         "pos": [
-          245.0,
-          -311.2
+          245.5,
+          -310.45
         ],
         "yaw": 0.0
       },

@@ -62,6 +62,10 @@ import baunatal_core_fsb_utils as fsu
 
 UP = uc.UP
 
+# Registry of built corridor station tops (anc_wx, anc_wz, wx, side, sgn, z_edge, d2, vg_local, sw_local,
+# y_lip, y_curb_top, y_vm, y_sw_far) so roadside props (streetlamps) seat on the actual rendered UF2 ribbon.
+SIDEWALK_TOPS = []
+
 
 # ==============================================================================
 # EXACT ANALYTICAL .FSB GM_ASPHALT GUARD + SLICE SCANNER (ZERO ROAD HITS, ZERO GAPS!)
@@ -126,7 +130,7 @@ class AsphaltGuard:
                 cx1 = int(math.floor(xmax / self.cell_size))
                 cz0 = int(math.floor(zmin / self.cell_size))
                 cz1 = int(math.floor(zmax / self.cell_size))
-                if m_id == 0:
+                if m_id in (0, 10, 1, 13):
                     tid = len(self.tris)
                     self.tris.append((
                         float(xs[0]), float(zs[0]),
@@ -313,6 +317,8 @@ def add_lush_shrub_mounds(
     for i, (wx, wz) in enumerate(pts_xz):
         if ag is not None and ag.hit_box(wx, wz, pad=pad):
             continue
+        if ag is not None and ag.dist_to_asphalt(wx, wz, max_r=max(rx, ry) * 1.05 + 0.30) < max(rx, ry) * 0.88:
+            continue
         z0 = ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y
         lx, ly = uc.w2l_xy(ts, wx, wz)
         uc.add_organic_shrub_mound(
@@ -360,12 +366,42 @@ def add_sleek_german_led_lamp(ab, ts, wx, wz, side, pole_mat, head_mat):
     tapered pole (~7.8m) with short upward-canted slim neck (~1.15m) & flat rectangular LED luminaire!
     """
     zl = ts.surface_y(wx, wz, mode="max_ground") - ts.anc_y
+    # Anchor base to the actual rendered UF2 corridor ribbon height at this station so the
+    # base collar is never buried under the sidewalk/verge ribbon (zero air gap around shaft!).
+    best_cover = None
+    best_dx = 1e9
+    for rec in SIDEWALK_TOPS:
+        if rec["anc_wx"] != ts.anc_wx or rec["anc_wz"] != ts.anc_wz:
+            continue
+        dx = abs(rec["wx"] - wx)
+        if dx > 1.2:
+            continue
+        z_a = rec["z_edge"]
+        z_b = rec["z_edge"] + rec["sgn"] * (rec["d2"] + rec["vg_local"] + rec["sw_local"])
+        lo, hi = (z_a, z_b) if z_a <= z_b else (z_b, z_a)
+        if not (lo - 0.45 <= wz <= hi + 0.45):
+            continue
+        if dx < best_dx:
+            best_dx = dx
+            best_cover = rec
+    if best_cover is not None:
+        off = (wz - best_cover["z_edge"]) * best_cover["sgn"]
+        d2_b = best_cover["d2"]
+        vg_b = best_cover["vg_local"]
+        y_cover = best_cover["y_curb_top"]
+        if off >= d2_b + vg_b - 0.02:
+            y_cover = max(best_cover["y_sw_far"], best_cover["y_curb_top"])
+        elif off >= d2_b:
+            y_cover = best_cover.get("y_vm", best_cover["y_curb_top"])
+        zl = max(zl, y_cover) + 0.004
     lx, ly = uc.w2l_xy(ts, wx, wz)
     cl = Vector((lx, ly, 0.0))
     arm_dir = Vector((0.0, -1.0, 0.0)) if side == "north" else Vector((0.0, 1.0, 0.0))
-    # Concrete base collar + sleek tapered mast
-    ab.add_cyl(cl + UP * (zl - 0.30), cl + UP * (zl + 0.12), 0.12, 0.10, 8, pole_mat)
-    ab.add_cyl(cl + UP * (zl + 0.10), cl + UP * (zl + 7.25), 0.088, 0.048, 8, pole_mat)
+    # Concrete base collar + sleek tapered mast (shaft buried deep inside collar => ZERO air gap!)
+    ab.add_cyl(cl + UP * (zl - 0.55), cl + UP * (zl + 0.14), 0.125, 0.105, 8, pole_mat)
+    ab.add_cyl(cl + UP * (zl - 0.15), cl + UP * (zl + 0.24), 0.098, 0.090, 8, pole_mat)
+    ab.add_cyl(cl + UP * (zl - 0.20), cl + UP * (zl + 3.70), 0.090, 0.068, 8, pole_mat)
+    ab.add_cyl(cl + UP * (zl + 3.68), cl + UP * (zl + 7.25), 0.068, 0.048, 8, pole_mat)
     # Short gentle upward-tilted swan neck (matches step_50_shot_3 & step_58_shot_4!)
     p_knee = cl + UP * (zl + 7.22)
     p_tip = cl + arm_dir * 1.08 + UP * (zl + 7.68)
@@ -699,11 +735,13 @@ def build_seamless_sidewalk_corridor(
                 mk(d1, y_curb_top),
                 mk(d2, y_curb_top),
             ]
+            y_vm_rec = y_curb_top
             if has_verge:
                 max_vg_y = ag.max_non_asphalt_y(
                     wx, z_edge + sgn * d2, z_edge + sgn * (d2 + vg_local), x_pad=0.65, fallback_y=(ts.anc_y + y_curb_top)
                 ) - ts.anc_y
                 y_vm = max(max_vg_y + 0.026, ts.surface_y(wx, z_edge + sgn * (d2 + vg_local), mode="max_ground") - ts.anc_y + 0.026, y_curb_top + 0.004)
+                y_vm_rec = y_vm
                 pts_out.append(mk(d2 + vg_local, y_vm))
                 pts_out.append(mk(d2 + vg_local + sw_local, y_sw_far))
                 pts_out.append(mk(d2 + vg_local + sw_local + 0.03, y_sw_far - 0.18))
@@ -714,6 +752,15 @@ def build_seamless_sidewalk_corridor(
             if side == "north":
                 pts_out = list(reversed(pts_out))
             stations.append((cum_s, pts_out))
+            SIDEWALK_TOPS.append({
+                "anc_wx": ts.anc_wx, "anc_wz": ts.anc_wz,
+                "wx": float(wx), "sgn": float(sgn), "z_edge": float(z_edge),
+                "d2": float(d2),
+                "vg_local": float(vg_local if has_verge else 0.0),
+                "sw_local": float(sw_local),
+                "y_lip": float(y_lip), "y_curb_top": float(y_curb_top),
+                "y_vm": float(y_vm_rec), "y_sw_far": float(y_sw_far),
+            })
 
             if gully_mat is not None and (wx - last_gully_x) >= gully_spacing and 1 < i < len(run) - 2:
                 yaw_g = math.atan2(run[i + 1][1] - run[i - 1][1], run[i + 1][0] - run[i - 1][0])
@@ -816,6 +863,7 @@ def create_west_street_materials():
 
 def build_streetscape_west(data, ag, collisions):
     print("\n=== Building GLB 4: uf2_fea_streetscape_west ===")
+    SIDEWALK_TOPS.clear()
     uc.clear_scene()
     anc_x, anc_z = 330.0, -310.0
     ts = fsu.FSBSurfaceSampler(uc.TILES, anc_x, anc_z, roi=(145.0, 535.0, -365.0, -235.0), cell_size=4.0)
@@ -967,7 +1015,9 @@ def build_streetscape_west(data, ag, collisions):
     # 2. JOHANNES-GUTENBERG-STRASSE FOOTPATH (step_32_shot_1 CENTER!)
     #    Interlocking grey concrete Verbundpflaster pavers framed by clean 8cm concrete edge curbs!
     fp_stations = []
-    z_start_fp = prof[296]["z_s"] + 3.70
+    _fp_runs = ag.exact_fea_slice(296.0, prof[296]["z_est"], half_span=12.0)
+    _fp_south = max(r[1] for r in _fp_runs if abs(0.5 * (r[0] + r[1]) - prof[296]["z_est"]) < 9.5) if _fp_runs else prof[296]["z_s"]
+    z_start_fp = _fp_south + 3.70
     cum_fp = 0.0
     for idx_z, wz in enumerate(np.arange(z_start_fp, -242.0, 2.5)):
         if idx_z > 0:
@@ -1060,12 +1110,19 @@ def build_streetscape_west(data, ag, collisions):
     def _south_sw_edge_z(x_q):
         s_q = prof.get(int(round(x_q)))
         z_est_q = s_q["z_est"] if s_q else -308.0
-        runs_q = [r for r in ag.exact_fea_slice(float(x_q), z_est_q, half_span=10.0) if (r[1] - r[0]) >= 3.0]
+        runs_q = ag.exact_fea_slice(float(x_q), z_est_q, half_span=12.0)
         if runs_q:
-            # Exact south carriageway edge = max z end of primary main carriageway
-            best_r = max(runs_q, key=lambda r: r[1] - r[0])
-            return best_r[1]
+            near = [r for r in runs_q if abs(0.5 * (r[0] + r[1]) - z_est_q) < 9.5]
+            return max(r[1] for r in near) if near else runs_q[-1][1]
         return s_q["z_s"] if s_q else -300.0
+    def _north_road_z(x_q):
+        s_q = prof.get(int(round(x_q)))
+        z_est_q = s_q["z_est"] if s_q else -308.0
+        runs_q = ag.exact_fea_slice(float(x_q), z_est_q, half_span=12.0)
+        if runs_q:
+            near = [r for r in runs_q if abs(0.5 * (r[0] + r[1]) - z_est_q) < 9.5]
+            return min(r[0] for r in near) if near else runs_q[0][0]
+        return s_q["z_n"] if s_q else -313.0
 
     #    A. HERO #9 CONTINUOUS NEAT ~1.18m TRIMMED PRIVET HEDGE running right along the sidewalk front lawn x=299.0..344.0 (step_30!)
     pts_9sidewalk = [(float(x), _south_sw_edge_z(x) + 3.28) for x in np.linspace(299.0, 344.0, 14)]
@@ -1080,7 +1137,7 @@ def build_streetscape_west(data, ag, collisions):
     add_lush_organic_hedge(ab, ts, pts_9tier2_w, width=1.12, height=1.92, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=903, card_size=0.46, wild_variation=0.08)
     #    C. WEST SIDE OF FOOTPATH CLIPPED PRIVET HEDGES INTERRUPTED BY WHITE-PAVED DRIVEWAY CUTOUTS (step_32_shot_1 RIGHT!)
     for h_i, (hz0, hz1, csz) in enumerate([
-        (prof[293]["z_s"] + 4.10, -281.8, 0.42),
+        (_south_sw_edge_z(293) + 4.10, -281.8, 0.42),
         (-277.6, -267.0, 0.54),
         (-262.6, -252.0, 0.60),
         (-247.6, -237.5, 0.64),
@@ -1089,9 +1146,9 @@ def build_streetscape_west(data, ag, collisions):
             add_lush_organic_hedge(ab, ts, [(292.9, hz0), (292.9, hz1)], width=0.80, height=1.16,
                                    inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=904 + h_i * 19, card_size=csz)
     #    D. West frontage hedge (#11-#17) & East frontage hedge (#7) + low cross-hedges framing driveways
-    pts_w1 = [(float(x), prof[int(x)]["z_s"] + 4.05) for x in np.linspace(266.0, 292.7, 7)]
+    pts_w1 = [(float(x), _south_sw_edge_z(x) + 4.05) for x in np.linspace(266.0, 292.7, 7)]
     add_lush_organic_hedge(ab, ts, pts_w1, width=0.80, height=1.16, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=905, card_size=0.58)
-    pts_e1 = [(float(x), prof[int(x)]["z_s"] + 2.95) for x in np.linspace(344.0, 386.0, 8)]
+    pts_e1 = [(float(x), _south_sw_edge_z(x) + 2.95) for x in np.linspace(344.0, 386.0, 8)]
     add_lush_organic_hedge(ab, ts, pts_e1, width=0.82, height=1.18, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"], seed=906, card_size=0.60)
     for hz_c in (-281.8, -267.0, -252.0):
         add_lush_organic_hedge(ab, ts, [(286.2, hz_c), (292.9, hz_c)], width=0.70, height=1.10,
@@ -1099,13 +1156,13 @@ def build_streetscape_west(data, ag, collisions):
     stats["hedges"] += 9
     for hx0, hx1 in [(266, 292), (299, 336), (344, 386)]:
         mx = 0.5 * (hx0 + hx1)
-        mz = prof[int(mx)]["z_s"] + 4.28
+        mz = _south_sw_edge_z(mx) + 4.28
         collisions.append(uc.make_obb_record(f"z3_hedge_{hx0}", "hedge", mx, mz, hx1 - hx0, 0.90, 0.0, ts.surface_y(mx, mz), 1.25))
 
     # 4. OPPOSING RED-FRAMED CANTILEVERED GLASS BUS SHELTERS (~x=211, step_23_shot_2!)
     for side, bx in [("north", 209.5), ("south", 214.0)]:
         s = prof[int(round(bx))]
-        bz = (s["z_n"] - 2.95) if side == "north" else (s["z_s"] + 2.95)
+        bz = (_north_road_z(bx) - 2.95) if side == "north" else (_south_sw_edge_z(bx) + 2.95)
         if not ag.hit_box(bx, bz, pad=1.25):
             s0, s1 = prof[int(round(bx)) - 4], prof[int(round(bx)) + 4]
             yaw_b = math.atan2(0.5 * (s1["z_n"] + s1["z_s"]) - 0.5 * (s0["z_n"] + s0["z_s"]), 8.0)
@@ -1237,8 +1294,8 @@ def build_streetscape_west(data, ag, collisions):
 
     # 6. 1.82m Dark Anthracite Woven PVC Privacy Fence — ENDS CLEANLY AT TREE TRUNK / BIOTONNE (x=189.6..199.6 OPEN!)
     for f_idx, (fx0, fx1) in enumerate([(166.0, 189.6), (199.6, 222.6)]):
-        pvc_pts = [(float(x), prof[int(round(x))]["z_s"] + 3.88) for x in np.linspace(fx0, fx1, max(3, int((fx1 - fx0) / 2.4) + 1))
-                   if not ag.hit_box(float(x), prof[int(round(x))]["z_s"] + 3.88, pad=0.35)]
+        pvc_pts = [(float(x), _south_sw_edge_z(x) + 3.88) for x in np.linspace(fx0, fx1, max(3, int((fx1 - fx0) / 2.4) + 1))
+                   if not ag.hit_box(float(x), _south_sw_edge_z(x) + 3.88, pad=0.35)]
         for i in range(len(pvc_pts) - 1):
             ax_f, az_f = pvc_pts[i]
             bx_f, bz_f = pvc_pts[i + 1]
@@ -1297,10 +1354,10 @@ def build_streetscape_west(data, ag, collisions):
         add_profile_ribbon(ab, ts, dw_st, [M["CURB"], M["GREY_PAVE"]], [0.9, 1.5])
 
     # Dark-brown 240L wheeled Biotonne standing IMMEDIATELY LEFT (East, x=190.25) of verge tree at driveway edge (step_23_shot_3!)
-    _add_wheeled_biotonne(190.25, prof[190]["z_s"] + 1.05, 12.0)
+    _add_wheeled_biotonne(190.25, _south_sw_edge_z(190) + 1.55, 12.0)
     # Tall galvanized streetlamp pole at #18/#20 driveway curb (set cleanly by #18 fence corner for step_23_shot_3 & step_23_shot_2!)
-    if not ag.hit_box(199.5, prof[200]["z_s"] + 3.80, pad=0.65):
-        add_sleek_german_led_lamp(ab, ts, 199.5, prof[200]["z_s"] + 3.80, "south", M["GALV_STEEL"], M["ANTHRACITE"])
+    if not ag.hit_box(199.5, _south_sw_edge_z(200) + 3.80, pad=0.65):
+        add_sleek_german_led_lamp(ab, ts, 199.5, _south_sw_edge_z(200) + 3.80, "south", M["GALV_STEEL"], M["ANTHRACITE"])
         stats["lamps"] += 1
 
     # Lush tall garden shrubs behind #20 wooden shed to thicken willow/conifer screening (step_23_shot_3 right!)
@@ -1378,11 +1435,11 @@ def build_streetscape_west(data, ag, collisions):
             stats["tree_pits"] += 1
 
     # 8. Unbroken Natural Park Forest Understory Shrubs + Recessed C-Platz Mesh Fence (step_30.png left!)
-    pts_park_wall = [(float(x), prof[int(round(x))]["z_n"] - (4.35 + 0.55 * math.sin(x * 0.25))) for x in np.linspace(284.0, 404.0, 14)]
+    pts_park_wall = [(float(x), _north_road_z(x) - (4.35 + 0.55 * math.sin(x * 0.25))) for x in np.linspace(284.0, 404.0, 14)]
     add_lush_organic_hedge(ab, ts, pts_park_wall, width=2.25, height=1.82, inner_mat=M["PRIVET_INNER"], leaf_mat=M["PRIVET_LEAF"], mulch_mat=M["SOIL_PIT"],
                            seed=3005, card_size=0.94, wild_variation=0.32)
-    park_bush_pts = [(291.5, prof[292]["z_n"] - 5.2), (296.5, prof[296]["z_n"] - 5.3), (302.0, prof[302]["z_n"] - 5.4)] + [
-        (float(x), prof[int(round(x))]["z_n"] - 6.8) for x in np.linspace(286.0, 398.0, 16)
+    park_bush_pts = [(291.5, _north_road_z(292) - 5.2), (296.5, _north_road_z(296) - 5.3), (302.0, _north_road_z(302) - 5.4)] + [
+        (float(x), _north_road_z(x) - 6.8) for x in np.linspace(286.0, 398.0, 16)
     ]
     stats["hedges"] += add_lush_shrub_mounds(
         ab, ts, ag, park_bush_pts, rx=3.15, ry=2.45, height=3.55,
@@ -1414,12 +1471,12 @@ def build_streetscape_west(data, ag, collisions):
 
     # Utility cabinets (Verteilerkasten) & StVO signs
     for ux, side in [(262.0, "south"), (492.0, "south")]:
-        uz = prof[int(ux)]["z_s"] + 3.85 if side == "south" else prof[int(ux)]["z_n"] - 3.85
+        uz = (_south_sw_edge_z(ux) + 3.85) if side == "south" else (_north_road_z(ux) - 3.85)
         add_utility_cabinet(ab, ts, ag, ux, uz, 0.0, M["CURB"], M["CABINET_GREY"], M["ANTHRACITE"])
 
-    if add_sign_post(ab, ts, ag, 442.0, prof[442]["z_s"] + 1.5, "z314_p", 90.0, M["GALV_STEEL"], M["SIGNS"], M["SIGN_BACK"], w=0.58, h=0.58, pole_h=2.30, sub_key="p_arrow_sub"):
+    if add_sign_post(ab, ts, ag, 442.0, _south_sw_edge_z(442) + 1.5, "z314_p", 90.0, M["GALV_STEEL"], M["SIGNS"], M["SIGN_BACK"], w=0.58, h=0.58, pole_h=2.30, sub_key="p_arrow_sub"):
         stats["signs"] += 1
-    if add_sign_post(ab, ts, ag, 478.0, prof[478]["z_s"] + 1.4, "z306_prio", -90.0, M["GALV_STEEL"], M["SIGNS"], M["SIGN_BACK"], w=0.62, h=0.62, pole_h=2.35):
+    if add_sign_post(ab, ts, ag, 478.0, _south_sw_edge_z(478) + 1.4, "z306_prio", -90.0, M["GALV_STEEL"], M["SIGNS"], M["SIGN_BACK"], w=0.62, h=0.62, pole_h=2.35):
         stats["signs"] += 1
 
     # Sleek German tapered LED streetlamps (strictly clear of #9 pin footpath camera sightline!)
@@ -1430,7 +1487,7 @@ def build_streetscape_west(data, ag, collisions):
         s = prof.get(lx_w)
         if not s:
             continue
-        lz_w = (s["z_n"] - 3.35) if side == "north" else (s["z_s"] + 3.45)
+        lz_w = (_north_road_z(lx_w) - 3.35) if side == "north" else (_south_sw_edge_z(lx_w) + 3.45)
         if not ag.hit_box(lx_w, lz_w, pad=0.65):
             add_sleek_german_led_lamp(ab, ts, float(lx_w), lz_w, side, M["GALV_STEEL"], M["ANTHRACITE"])
             stats["lamps"] += 1
@@ -1440,7 +1497,9 @@ def build_streetscape_west(data, ag, collisions):
         cx1 = min(519, cx0 + 30)
         sm = prof.get((cx0 + cx1) // 2)
         if sm:
-            clear_trees.append({"minX": float(cx0), "maxX": float(cx1), "minZ": round(sm["z_n"] - 4.1, 1), "maxZ": round(sm["z_s"] + 4.1, 1)})
+            if sm and (cx0 + cx1) // 2 in prof:
+                xm_c = float((cx0 + cx1) // 2)
+                clear_trees.append({"minX": float(cx0), "maxX": float(cx1), "minZ": round(_north_road_z(xm_c) - 4.1, 1), "maxZ": round(_south_sw_edge_z(xm_c) + 4.1, 1)})
     clear_trees.append({"minX": 284.5, "maxX": 302.5, "minZ": -303.5, "maxZ": -105.0})
 
     res = uc.export_uf2_glb("uf2_fea_streetscape_west", ab, mats, stats)
@@ -1483,9 +1542,9 @@ def create_east_street_materials():
         "UF2_SplitterFlushDecal", "uf2_splitter_wide_decal.jpg", pbr_pv_nor, None,
         roughness=0.80, normal_strength=1.05,
     ))
-    add("GREY_BLOCK_PAVE", uc.pbr_mat(
-        "UF2_EastGreyBlockPave", "rectangular_paving_diff.jpg", "rectangular_paving_nor.jpg", "rectangular_paving_rough.jpg",
-        tint=(0.82, 0.83, 0.82), roughness=0.82, normal_strength=1.12, max_dim=512,
+    add("GREY_BLOCK_PAVE", uc.local_tex_mat(
+        "UF2_EastGreyBlockPave", "uf2_verbundpflaster_diff.jpg", "uf2_verbundpflaster_nor.jpg", None,
+        roughness=0.82, normal_strength=1.08,
     ))
     add("ASPHALT_FILL", uc.pbr_mat(
         "UF2_EastAsphaltShoulder", "asphalt_02_diff.jpg", "asphalt_02_nor.jpg", None,
@@ -1504,10 +1563,6 @@ def create_east_street_materials():
         "UF2_EastMeadowGrass", "uf2_meadow_grass_diff.jpg", pbr_gr_nor, None,
         roughness=0.93, normal_strength=0.88,
     ))
-    add("AUTUMN_GRASS", uc.local_tex_mat(
-        "UF2_EastAutumnLeafGrass", "uf2_autumn_leaf_grass_diff.jpg", pbr_gr_nor, None,
-        roughness=0.92, normal_strength=0.75,
-    ))
     add("TREE_PIT_GRASS", uc.pbr_mat(
         "UF2_EastTreePitGrass", "park_grass_diff.jpg", "park_grass_nor.jpg", None,
         tint=(0.76, 0.86, 0.56), roughness=0.92, normal_strength=0.85, max_dim=256,
@@ -1522,14 +1577,6 @@ def create_east_street_materials():
     ))
     add("SHRUB_INNER", uc.local_tex_mat(
         "UF2_ShrubInnerDarkMask", "uf2_botanical_shrub_512.png",
-        roughness=0.88, alpha_mask=True, double_sided=True,
-    ))
-    add("AUTUMN_LEAF", uc.local_tex_mat(
-        "UF2_AutumnLeafMask", "uf2_botanical_autumn_512.png",
-        roughness=0.80, alpha_mask=True, double_sided=True,
-    ))
-    add("AUTUMN_INNER", uc.local_tex_mat(
-        "UF2_AutumnInnerDarkMask", "uf2_botanical_autumn_512.png",
         roughness=0.88, alpha_mask=True, double_sided=True,
     ))
     add("MULCH", uc.pbr_mat(
@@ -1576,6 +1623,7 @@ def _add_rounded_u_guard(ab, center, u_dir, n_dir, z_base, pole_mat, half_w=0.54
 
 def build_streetscape_east(data, ag, collisions):
     print("\n=== Building GLB 5: uf2_fea_streetscape_east ===")
+    SIDEWALK_TOPS.clear()
     uc.clear_scene()
     anc_x, anc_z = 645.0, -328.0
     ts = fsu.FSBSurfaceSampler(uc.TILES, anc_x, anc_z, roi=(505.0, 832.0, -382.0, -280.0), cell_size=4.0)
@@ -1584,6 +1632,22 @@ def build_streetscape_east(data, ag, collisions):
     prof = {int(round(s["x"])): s for s in data["fea_profile"]}
     stats = {"curb_runs": 0, "gullies": 0, "hedges": 0, "tree_pits": 0, "traffic_lights": 0, "lamps": 0, "signs": 0}
     clear_trees = []
+    def _e_south_z(x_q):
+        s_q = prof.get(int(round(x_q)))
+        z_est_q = s_q["z_est"] if s_q else -345.0
+        runs_q = ag.exact_fea_slice(float(x_q), z_est_q, half_span=14.0)
+        if runs_q:
+            near = [r for r in runs_q if abs(r[1] - z_est_q) < 10.5]
+            return max(r[1] for r in near) if near else runs_q[-1][1]
+        return s_q["z_s"] if s_q else -320.0
+    def _e_north_z(x_q):
+        s_q = prof.get(int(round(x_q)))
+        z_est_q = s_q["z_est"] if s_q else -345.0
+        runs_q = ag.exact_fea_slice(float(x_q), z_est_q, half_span=14.0)
+        if runs_q:
+            near = [r for r in runs_q if abs(r[0] - z_est_q) < 10.5]
+            return min(r[0] for r in near) if near else runs_q[0][0]
+        return s_q["z_n"] if s_q else -360.0
 
     # 1. NARROWED (~1.32 m!) REAL-WORLD CENTRAL BEIGE MEDIAN & SPLITTER ISLAND (x=552..670.5, 683.5..706.5, 735.15..770.2)!
     #    - Outer shoulders of wide .fsb median gap are covered seamlessly with ASPHALT_FILL at >=2.2cm clear of mat=0
@@ -1905,11 +1969,11 @@ def build_streetscape_east(data, ag, collisions):
         M["GUTTER"], M["CURB"], M["BEIGE_PAVE"], verge_mat=None,
         sw_width=3.85, verge_width=0.0, sw_uv=1.55, gully_mat=M["GULLY"], gully_spacing=22, step_x=1.0,
     )
-    # EXACT REALITY MATCH FOR compare_04 LEFT FOREGROUND (x=731.5..776.0 south side):
-    # Asphalt -> granite curb -> 1.42m LEAF-STREWN AUTUMN GRASS VERGE -> 3.15m outer GREY BLOCK-PAVER SIDEWALK!
+    # P3 Europaplatz south side (x=731.5..776.0):
+    # Asphalt -> granite curb -> 1.42m clean green meadow grass verge -> 3.15m neutral grey block-paver sidewalk!
     c_es2, g_es2 = build_seamless_sidewalk_corridor(
         ab, ts, ag, prof, 731.5, 776, "south",
-        M["GUTTER"], M["CURB"], M["GREY_BLOCK_PAVE"], verge_mat=M["AUTUMN_GRASS"],
+        M["GUTTER"], M["CURB"], M["GREY_BLOCK_PAVE"], verge_mat=M["MEADOW_GRASS"],
         sw_width=3.15, verge_width=1.42, sw_uv=1.35, gully_mat=M["GULLY"], gully_spacing=22, step_x=0.5,
     )
     stats["curb_runs"] += c_en + c_es1 + c_es2; stats["gullies"] += g_en + g_es1 + g_es2
@@ -2054,14 +2118,7 @@ def build_streetscape_east(data, ag, collisions):
         u_w, n_w = uc.wing_basis(math.atan2(bz_w - az_w, bx_w - ax_w))
         zw0 = ts.surface_y(mx_w, mz_w, mode="max_ground") - ts.anc_y
         ab.add_obox(Vector((*uc.w2l_xy(ts, mx_w, mz_w), 0.0)), u_w, n_w, -wlen * 0.49, wlen * 0.49, -0.13, 0.13, zw0 - 0.45, zw0 + 1.02, M["CURB"], uv=1.8)
-    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, p3_shrub_pts, rx=1.25, ry=1.05, height=1.18, inner_mat=M["AUTUMN_INNER"], leaf_mat=M["AUTUMN_LEAF"], mulch_mat=M["MULCH"], seed=7502, card_size=0.62, pad=0.65)
-    # Overhanging golden-orange November autumn canopy boughs on far-left margin of compare_04 (step_75_shot_3!)
-    for aut_x, aut_z, aut_h in [(756.5, -340.6, 3.65), (753.2, -339.8, 4.15), (749.5, -338.8, 4.05)]:
-        if not ag.hit_box(aut_x, aut_z, pad=1.2):
-            za0 = ts.surface_y(aut_x, aut_z, mode="max_ground") - ts.anc_y + aut_h
-            alx, aly = uc.w2l_xy(ts, aut_x, aut_z)
-            uc.add_organic_shrub_mound(ab.bm, ab.uv, alx, aly, za0, radius_x=2.35, radius_y=2.05, height=2.25,
-                                       leaf_mat_idx=M["AUTUMN_LEAF"], inner_mat_idx=M["AUTUMN_INNER"], seed=int(aut_x * 13), card_size=0.82)
+    stats["hedges"] += add_lush_shrub_mounds(ab, ts, ag, p3_shrub_pts, rx=1.00, ry=0.86, height=0.68, inner_mat=M["SHRUB_INNER"], leaf_mat=M["SHRUB_LEAF"], mulch_mat=None, seed=7502, card_size=0.50, pad=1.00)
 
     # 4. FIXED EAM #3 LANDSCAPING (EXACT REAL-WORLD MATCH TO step_58_shot_1, step_58_shot_2 & step_50_shot_4!)
     #    A. FEATHERY MULTI-LOBE NATURAL ORGANIC ALPHA-MASK SHRUB BORDER RIGHT BEHIND BEIGE SIDEWALK (x=584..621.6!)
@@ -2072,8 +2129,8 @@ def build_streetscape_east(data, ag, collisions):
         s_es = prof.get(int(round(x_es)))
         if not s_es:
             continue
-        zf_s = s_es["z_s"] + 4.95
-        zm_s = min(-306.4, s_es["z_s"] + 6.65)
+        zf_s = _e_south_z(x_es) + 4.95
+        zm_s = min(-306.4, _e_south_z(x_es) + 6.65)
         eam_sw_shrubs.append((float(x_es), zf_s))
         if zm_s > zf_s + 0.8:
             eam_mid_shrubs.append((float(x_es), zm_s))
@@ -2086,7 +2143,7 @@ def build_streetscape_east(data, ag, collisions):
         s_eb = prof.get(int(round(bx_e)))
         if not s_eb:
             continue
-        zf_eb = s_eb["z_s"] + 4.28
+        zf_eb = _e_south_z(bx_e) + 4.28
         zb_eb = -305.3
         if zb_eb <= zf_eb + 0.5 or ag.hit_box(float(bx_e), zf_eb, pad=0.35):
             continue
@@ -2102,7 +2159,7 @@ def build_streetscape_east(data, ag, collisions):
         add_profile_ribbon(ab, ts, eb_st, [M["GRASS"]], [3.4])
 
     #    B. Brick-paved EAM side entrance walkway at x=[622.2..624.8] connecting sidewalk to EAM (visible in step_58_shot_1!)
-    pw_z0 = prof[623]["z_s"] + 4.25
+    pw_z0 = _e_south_z(623) + 4.25
     pw_z1 = -305.4
     if pw_z1 > pw_z0:
         ypw = ts.surface_y(623.5, 0.5 * (pw_z0 + pw_z1), mode="max_ground") - ts.anc_y + 0.025
@@ -2121,8 +2178,8 @@ def build_streetscape_east(data, ag, collisions):
             s = prof.get(int(round(bx)))
             if not s:
                 continue
-            z_front = s["z_s"] + 4.30
-            z_back = -305.4 if bx > 580.0 else (s["z_s"] + 10.5)
+            z_front = _e_south_z(bx) + 4.30
+            z_back = -305.4 if bx > 580.0 else (_e_south_z(bx) + 10.5)
             if z_back <= z_front + 1.0 or ag.hit_box(float(bx), z_front, pad=0.35):
                 continue
             if i > 0:
@@ -2237,8 +2294,7 @@ def build_streetscape_east(data, ag, collisions):
                 qb.append(Vector((lxq, lyq, yq)))
             ab.add_sign_quad(qb[0], qb[1], qb[2], qb[3], "cycle_bike", M["SIGNS"])
 
-    _add_cycle_crossing([(523.5, -315.8), (529.5, -316.6), (535.5, -317.4), (541.5, -318.2)], half_w=1.05, n_dashes=9, bike_xy=(532.5, -317.0))
-    _add_cycle_crossing([(523.0, -304.2), (529.5, -305.4), (536.0, -306.6), (543.5, -308.0)], half_w=1.10, n_dashes=10, bike_xy=(533.0, -306.0))
+    # West-end cycle crossing x <= 549.5 is owned by Z2 (removed duplicate UF2 crossing here to stop z-fighting).
     # Note: Europaplatz Roundabout white zebra crosswalks are already present in native .fsb mark_pos!
 
     #    B. Triangular Block-Paved Splitter Island in Rudolf-Diesel-Strasse South Throat (step_50_shot_1!)
@@ -2282,22 +2338,24 @@ def build_streetscape_east(data, ag, collisions):
     tl_specs = [
         # (wx, wz, yaw_deg, cantilever) — yaw_deg: +X local faces approaching traffic!
         # Eastbound approach (West side of junction, facing West = 180 deg, cantilever arm extends +Y = North over EB lane!)
-        (520.5, prof[520]["z_s"] + 1.15, 180.0, True),
+        (516.0, -303.4, 180.0, True),
         # Eastbound secondary pole on central median tip (facing West = 180 deg, step_50_shot_4!)
         (553.0, 0.5 * (prof[553]["z_med_n"] + prof[553]["z_med_s"]), 180.0, False),
         # Eastbound secondary pole on south sidewalk east of junction (facing West = 180 deg, step_50_shot_4!)
-        (550.5, prof[550]["z_s"] + 1.10, 180.0, False),
+        (550.5, -303.9, 180.0, False),
         # Westbound approach (East side of junction on north sidewalk, facing East = 0 deg, cantilever arm extends +Y = South? Wait: local +Y at yaw=0 is Blender +Y = North! So use yaw=0 for facing East & place cantilever on south or use pole!)
-        (550.5, prof[550]["z_n"] - 1.10, 0.0, False),
+        (550.5, -320.6, 0.0, False),
         # Westbound secondary pole on median tip (facing East = 0 deg, step_58_shot_3!)
         (554.5, 0.5 * (prof[554]["z_med_n"] + prof[554]["z_med_s"]), 0.0, False),
         # Westbound far-side pole on north sidewalk west of junction (facing East = 0 deg)
-        (520.5, prof[520]["z_n"] - 1.10, 0.0, False),
+        (516.0, -316.0, 0.0, False),
     ]
     for tx_l, tz_l, yaw_d, cant in tl_specs:
         if ag.hit_box(tx_l, tz_l, pad=0.25):
             continue
         ztl = ts.surface_y(tx_l, tz_l, mode="max_ground") - ts.anc_y
+        if abs(tx_l - 550.5) < 0.01 and abs(tz_l + 303.9) < 0.01:
+            ztl = 213.405 - ts.anc_y
         lx, ly = uc.w2l_xy(ts, tx_l, tz_l)
         upk.add_german_traffic_light(
             ab.bm, ab.uv, (lx, ly, ztl), math.radians(yaw_d),
@@ -2313,23 +2371,23 @@ def build_streetscape_east(data, ag, collisions):
         stats["signs"] += 2
 
     sign_list = [
-        (547.0, prof[547]["z_n"] - 4.8, "p4_sign", 0.0, 0.85, 1.25, 2.25, None),
-        (541.5, prof[541]["z_n"] - 5.2, "z30_zone", 0.0, 0.56, 0.56, 2.20, None),
+        (547.0, _e_north_z(547) - 4.8, "p4_sign", 0.0, 0.85, 1.25, 2.25, None),
+        (541.5, _e_north_z(541) - 5.2, "z30_zone", 0.0, 0.56, 0.56, 2.20, None),
         (556.0, 0.5 * (prof[556]["z_med_n"] + prof[556]["z_med_s"]), "z222", 90.0, 0.58, 0.58, 1.65, None),
         (556.0, 0.5 * (prof[556]["z_med_n"] + prof[556]["z_med_s"]), "z283_nostop", -90.0, 0.56, 0.56, 2.28, None),
         (668.0, 0.5 * (prof[668]["z_med_n"] + prof[668]["z_med_s"]), "z222", -90.0, 0.58, 0.58, 1.75, None),
         (685.5, 0.5 * (prof[686]["z_med_n"] + prof[686]["z_med_s"]), "z222", 90.0, 0.58, 0.58, 1.75, None),
         (685.5, 0.5 * (prof[686]["z_med_n"] + prof[686]["z_med_s"]), "z283_nostop", 90.0, 0.56, 0.56, 2.38, None),
-        (696.0, prof[696]["z_n"] - 4.2, "p2_sign", -85.0, 0.54, 1.05, 1.85, None),
-        (674.0, prof[674]["z_n"] - 3.0, "z350_walk", -90.0, 0.62, 0.62, 2.45, None),
+        (696.0, _e_north_z(696) - 4.2, "p2_sign", -85.0, 0.54, 1.05, 1.85, None),
+        (674.0, _e_north_z(674) - 3.0, "z350_walk", -90.0, 0.62, 0.62, 2.45, None),
         (704.0, -341.0, "z222", 90.0, 0.56, 0.56, 1.45, None),
         (703.0, -334.0, "z215_rbt", 90.0, 0.60, 0.60, 2.15, "z205_yield"),
         (735.65, -347.20, "z222", 90.0, 0.56, 0.56, 1.38, None),
         (743.55, -356.05, "z350_walk", -90.0, 0.66, 0.66, 2.30, None),
         (742.60, -360.15, "p2_sign", -86.0, 0.56, 1.12, 1.82, None),
         (733.20, -356.35, "z205_yield", -90.0, 0.62, 0.62, 2.42, "z215_rbt"),
-        (632.0, prof[632]["z_s"] + 1.5, "z314_p", 90.0, 0.58, 0.58, 2.25, "p_arrow_sub"),
-        (578.0, prof[578]["z_n"] - 1.5, "z314_p", -90.0, 0.58, 0.58, 2.25, "p_arrow_sub"),
+        (632.0, _e_south_z(632) + 1.5, "z314_p", 90.0, 0.58, 0.58, 2.25, "p_arrow_sub"),
+        (578.0, _e_north_z(578) - 1.5, "z314_p", -90.0, 0.58, 0.58, 2.25, "p_arrow_sub"),
     ]
     for sx, sz, sk, syaw, sw, sh, sph, subk in sign_list:
         if add_sign_post(ab, ts, ag, sx, sz, sk, syaw, M["GALV_STEEL"], M["SIGNS"], M["SIGN_BACK"], w=sw, h=sh, pole_h=sph, sub_key=subk):
@@ -2337,10 +2395,10 @@ def build_streetscape_east(data, ag, collisions):
 
     # Utility cabinets & sleek street waste bins along boulevard (NO false knee-high grey sign/bin on Musikschule lawn!)
     for ux, side in [(562.0, "north"), (656.0, "south")]:
-        uz = prof[int(ux)]["z_n"] - 4.0 if side == "north" else prof[int(ux)]["z_s"] + 4.0
+        uz = (_e_north_z(ux) - 4.0) if side == "north" else (_e_south_z(ux) + 4.0)
         add_utility_cabinet(ab, ts, ag, ux, uz, 0.0, M["CURB"], M["CABINET_GREY"], M["ANTHRACITE"])
     for bx_w, side in [(614.0, "south"), (650.0, "south")]:
-        bz_w = prof[int(bx_w)]["z_s"] + 3.6 if side == "south" else prof[int(bx_w)]["z_n"] - 3.6
+        bz_w = (_e_south_z(bx_w) + 3.6) if side == "south" else (_e_north_z(bx_w) - 3.6)
         if not ag.hit_box(bx_w, bz_w, pad=0.45):
             zw = ts.surface_y(bx_w, bz_w, mode="max_ground") - ts.anc_y
             lx, ly = uc.w2l_xy(ts, bx_w, bz_w)
@@ -2390,7 +2448,8 @@ def build_streetscape_east(data, ag, collisions):
         cx1 = min(776, cx0 + 30)
         sm = prof.get((cx0 + cx1) // 2)
         if sm:
-            clear_trees.append({"minX": float(cx0), "maxX": float(cx1), "minZ": round(sm["z_n"] - 4.4, 1), "maxZ": round(sm["z_s"] + 4.4, 1)})
+            xm_e = float((cx0 + cx1) // 2)
+            clear_trees.append({"minX": float(cx0), "maxX": float(cx1), "minZ": round(_e_north_z(xm_e) - 4.4, 1), "maxZ": round(_e_south_z(xm_e) + 4.4, 1)})
 
     res = uc.export_uf2_glb("uf2_fea_streetscape_east", ab, mats, stats)
     res["clear_trees"] = clear_trees

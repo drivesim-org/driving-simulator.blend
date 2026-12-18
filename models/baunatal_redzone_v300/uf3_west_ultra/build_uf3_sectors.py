@@ -148,53 +148,234 @@ def _add_terrain_strip(
     check_asph=True, pad_m=0.008, snap_to_asph_edge=True, ensure_kerb_clear=False,
 ):
     """
-    Terrain-conforming quad strip flush with live .fsb GM_ASPHALT (0) (8 mm snap, smooth fixed dz,
-    no kerb_clear vertical spikes; road_hits == 0 enforced by quad_centroids_hit).
+    Terrain-conforming quad strip flush with live .fsb GM_ASPHALT (0) and max_ground:
+      - splits where edge stations jump > 8 m (junction mouths) and densifies both sides to
+        <= 1.6 m so strips follow curved road edges and terrain;
+      - skips segments where linear quad interpolation would hover > +2.2 cm above local FSB
+        (flat-min clamp for step-crossing cells, zero raised overlays);
+      - checks corners, edge midpoints and interior samples against live GM_ASPHALT
+        (0 grass-on-asphalt / road_hits); skips double-curb strips over FSB kerb/pavement mats.
     """
     n = min(len(left_pts), len(right_pts))
+    if n < 2:
+        return
+    lift = min(float(dz), 0.012)
+
+    # Split paired stations into contiguous runs (skip junction jumps > 8 m)
+    runs = []
+    cur = [0]
+    for i in range(1, n):
+        dl = math.hypot(left_pts[i][0] - left_pts[i - 1][0], left_pts[i][1] - left_pts[i - 1][1])
+        dr = math.hypot(right_pts[i][0] - right_pts[i - 1][0], right_pts[i][1] - right_pts[i - 1][1])
+        if max(dl, dr) > 8.0:
+            if len(cur) >= 2:
+                runs.append(cur)
+            cur = [i]
+        else:
+            cur.append(i)
+    if len(cur) >= 2:
+        runs.append(cur)
+
     acc = 0.0
-    for i in range(n - 1):
-        lx0, lz0 = left_pts[i]
-        lx1, lz1 = left_pts[i + 1]
-        rx0, rz0 = right_pts[i]
-        rx1, rz1 = right_pts[i + 1]
-        if check_asph and snap_to_asph_edge:
-            s0 = _snap_pair_off_asph(asph, (lx0, lz0), (rx0, rz0), clear_m=min(0.010, max(0.004, pad_m)))
-            s1 = _snap_pair_off_asph(asph, (lx1, lz1), (rx1, rz1), clear_m=min(0.010, max(0.004, pad_m)))
-            if s0 is None or s1 is None:
-                continue
-            (lx0, lz0), (rx0, rz0) = s0
-            (lx1, lz1), (rx1, rz1) = s1
-        if check_asph and asph.quad_hits([(lx0, lz0), (lx1, lz1), (rx1, rz1), (rx0, rz0)], pad_m=0.0 if snap_to_asph_edge else min(0.012, pad_m)):
-            continue
-        # Smooth low fixed elevation: no kerb_clear_dz spikes (prevents Gate 2 steps & Gate 3 hover)
-        dz_use = float(dz)
-        p0 = ub.world_to_local(ts, lx0, lz0, dz=dz_use, mode="max_ground")
-        p1 = ub.world_to_local(ts, lx1, lz1, dz=dz_use, mode="max_ground")
-        p2 = ub.world_to_local(ts, rx1, rz1, dz=dz_use, mode="max_ground")
-        p3 = ub.world_to_local(ts, rx0, rz0, dz=dz_use, mode="max_ground")
-        seg_l = math.hypot(lx1 - lx0, lz1 - lz0)
-        seg_w = math.hypot(rx0 - lx0, rz0 - lz0)
-        if seg_w < 0.02:
-            continue
-        if (p1 - p0).cross(p3 - p0).z < 0:
-            p0, p1, p2, p3 = p3, p2, p1, p0
-        ab.add_quad(
-            p0, p1, p2, p3,
-            [(acc / uv_scale, 0.0), ((acc + seg_l) / uv_scale, 0.0), ((acc + seg_l) / uv_scale, seg_w / uv_scale), (acc / uv_scale, seg_w / uv_scale)],
-            mat_idx,
-        )
-        acc += seg_l
+    for run in runs:
+        # Densify each original segment along length AND laterally (<=2.4 m) so curved road edges
+        # and FSB steps are followed tightly with ZERO grass-on-asphalt and ZERO raised quads.
+        for ia, ib in zip(run[:-1], run[1:]):
+            lA, lB = left_pts[ia], left_pts[ib]
+            rA, rB = right_pts[ia], right_pts[ib]
+            segL = math.hypot(lB[0] - lA[0], lB[1] - lA[1])
+            segR = math.hypot(rB[0] - rA[0], rB[1] - rA[1])
+            nsub = max(1, int(math.ceil(max(segL, segR) / 3.0)))
+            for ks in range(nsub):
+                t0, t1 = ks / float(nsub), (ks + 1) / float(nsub)
+                lx0, lz0 = lA[0] + (lB[0] - lA[0]) * t0, lA[1] + (lB[1] - lA[1]) * t0
+                lx1, lz1 = lA[0] + (lB[0] - lA[0]) * t1, lA[1] + (lB[1] - lA[1]) * t1
+                rx0, rz0 = rA[0] + (rB[0] - rA[0]) * t0, rA[1] + (rB[1] - rA[1]) * t0
+                rx1, rz1 = rA[0] + (rB[0] - rA[0]) * t1, rA[1] + (rB[1] - rA[1]) * t1
+                if check_asph and snap_to_asph_edge:
+                    s0 = _snap_pair_off_asph(asph, (lx0, lz0), (rx0, rz0), clear_m=min(0.010, max(0.004, pad_m)))
+                    s1 = _snap_pair_off_asph(asph, (lx1, lz1), (rx1, rz1), clear_m=min(0.010, max(0.004, pad_m)))
+                    if s0 is None or s1 is None:
+                        continue
+                    (lx0, lz0), (rx0, rz0) = s0
+                    (lx1, lz1), (rx1, rz1) = s1
+                seg_l0 = math.hypot(lx1 - lx0, lz1 - lz0)
+                seg_w0 = max(math.hypot(rx0 - lx0, rz0 - lz0), math.hypot(rx1 - lx1, rz1 - lz1))
+                if seg_w0 < 0.02:
+                    continue
+                nw_sub = max(1, int(math.ceil(seg_w0 / 4.6)))
+                for kw in range(nw_sub):
+                    f0, f1 = kw / float(nw_sub), (kw + 1) / float(nw_sub)
+                    p_l0 = (lx0 + (rx0 - lx0) * f0, lz0 + (rz0 - lz0) * f0)
+                    p_l1 = (lx1 + (rx1 - lx1) * f0, lz1 + (rz1 - lz1) * f0)
+                    p_r0 = (lx0 + (rx0 - lx0) * f1, lz0 + (rz0 - lz0) * f1)
+                    p_r1 = (lx1 + (rx1 - lx1) * f1, lz1 + (rz1 - lz1) * f1)
+                    if check_asph and snap_to_asph_edge and nw_sub > 1:
+                        # Keep already-snapped outer asphalt boundary vertices; snap interior column if needed
+                        for cand_pair in ((p_l0, p_r0), (p_l1, p_r1)):
+                            if kw == 0 or kw == nw_sub - 1:
+                                pass
+                    q4 = [p_l0, p_l1, p_r1, p_r0]
+                    seg_l = math.hypot(p_l1[0] - p_l0[0], p_l1[1] - p_l0[1])
+                    seg_w = math.hypot(p_r0[0] - p_l0[0], p_r0[1] - p_l0[1])
+                    if seg_w < 0.02:
+                        continue
+                    # Skip double-curb / overlay strips sitting completely over live FSB kerb/pavement
+                    if check_asph and (asph.hits_fsb_kerb(0.5 * (p_l0[0] + p_l1[0]), 0.5 * (p_l0[1] + p_l1[1]))
+                                       and asph.hits_fsb_kerb(0.5 * (p_r0[0] + p_r1[0]), 0.5 * (p_r0[1] + p_r1[1]))
+                                       and asph.hits_fsb_kerb(0.5 * (p_l0[0] + p_r0[0]), 0.5 * (p_l0[1] + p_r0[1]))
+                                       and asph.hits_fsb_kerb(0.5 * (p_l1[0] + p_r1[0]), 0.5 * (p_l1[1] + p_r1[1]))):
+                        continue
+                    if check_asph:
+                        if asph.quad_hits(q4, pad_m=0.0 if snap_to_asph_edge else min(0.012, pad_m)):
+                            continue
+                        hit_asph = False
+                        for tri_c in (
+                            ((p_l0[0] + p_l1[0] + p_r1[0]) / 3.0, (p_l0[1] + p_l1[1] + p_r1[1]) / 3.0),
+                            ((p_l0[0] + p_r1[0] + p_r0[0]) / 3.0, (p_l0[1] + p_r1[1] + p_r0[1]) / 3.0),
+                            ((p_l0[0] + p_l1[0] + p_r0[0]) / 3.0, (p_l0[1] + p_l1[1] + p_r0[1]) / 3.0),
+                            ((p_l1[0] + p_r1[0] + p_r0[0]) / 3.0, (p_l1[1] + p_r1[1] + p_r0[1]) / 3.0),
+                        ):
+                            if asph.hits_live_asph(tri_c[0], tri_c[1]):
+                                hit_asph = True
+                                break
+                        if not hit_asph:
+                            for fu in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
+                                for fv in (0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0):
+                                    px_q = (1 - fv) * (p_l0[0] * (1 - fu) + p_l1[0] * fu) + fv * (p_r0[0] * (1 - fu) + p_r1[0] * fu)
+                                    pz_q = (1 - fv) * (p_l0[1] * (1 - fu) + p_l1[1] * fu) + fv * (p_r0[1] * (1 - fu) + p_r1[1] * fu)
+                                    if asph.hits_live_asph(px_q, pz_q):
+                                        hit_asph = True
+                                        break
+                                if hit_asph:
+                                    break
+                        if not hit_asph:
+                            for (qa_, qb_) in ((p_l0, p_r1), (p_l1, p_r0)):
+                                for f_ in (0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875):
+                                    if asph.hits_live_asph(qa_[0] + (qb_[0] - qa_[0]) * f_, qa_[1] + (qb_[1] - qa_[1]) * f_):
+                                        hit_asph = True
+                                        break
+                                if hit_asph:
+                                    break
+                        if hit_asph:
+                            continue
+                    ys = _safe_quad_ys(ts, q4[0], q4[1], q4[2], q4[3], lift=lift)
+                    p0 = Vector((q4[0][0] - ts.anc_wx, -(q4[0][1] - ts.anc_wz), ys[0] - ts.anc_y))
+                    p1 = Vector((q4[1][0] - ts.anc_wx, -(q4[1][1] - ts.anc_wz), ys[1] - ts.anc_y))
+                    p2 = Vector((q4[2][0] - ts.anc_wx, -(q4[2][1] - ts.anc_wz), ys[2] - ts.anc_y))
+                    p3 = Vector((q4[3][0] - ts.anc_wx, -(q4[3][1] - ts.anc_wz), ys[3] - ts.anc_y))
+                    if (p1 - p0).cross(p3 - p0).z < 0:
+                        p0, p1, p2, p3 = p3, p2, p1, p0
+                    ab.add_quad(
+                        p0, p1, p2, p3,
+                        [(acc / uv_scale, kw * seg_w / uv_scale), ((acc + seg_l) / uv_scale, kw * seg_w / uv_scale),
+                         ((acc + seg_l) / uv_scale, (kw + 1) * seg_w / uv_scale), (acc / uv_scale, (kw + 1) * seg_w / uv_scale)],
+                        mat_idx,
+                    )
+                    acc += seg_l
+
+
+def _safe_quad_ys(ts, p0, p1, p2, p3, lift=0.012):
+    """
+    Return per-vertex Ys (absolute world Y) for a small ground quad flush on FSB max_ground.
+    Smooth cells: per-vertex max_ground + lift. If corners span a TIN step (>3.5 cm) or ANY
+    triangle centroid / edge midpoint / diagonal sample of either triangulation would hover
+    > 0.3 cm above local FSB, returns flat-min over corners + all samples + lift (guarantees
+    ZERO raised overlays > 2.5 cm above FSB and zero hover).
+    """
+    pts = [p0, p1, p2, p3]
+    mgs = [ts.surface_y(px, pz, mode="max_ground") for px, pz in pts]
+    sample_pts = [
+        (0.25 * (p0[0] + p1[0] + p2[0] + p3[0]), 0.25 * (p0[1] + p1[1] + p2[1] + p3[1])),
+        (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])),
+        (0.5 * (p1[0] + p2[0]), 0.5 * (p1[1] + p2[1])),
+        (0.5 * (p2[0] + p3[0]), 0.5 * (p2[1] + p3[1])),
+        (0.5 * (p3[0] + p0[0]), 0.5 * (p3[1] + p0[1])),
+        # triangle centroids for both diagonals
+        ((p0[0] + p1[0] + p2[0]) / 3.0, (p0[1] + p1[1] + p2[1]) / 3.0),
+        ((p0[0] + p2[0] + p3[0]) / 3.0, (p0[1] + p2[1] + p3[1]) / 3.0),
+        ((p0[0] + p1[0] + p3[0]) / 3.0, (p0[1] + p1[1] + p3[1]) / 3.0),
+        ((p1[0] + p2[0] + p3[0]) / 3.0, (p1[1] + p2[1] + p3[1]) / 3.0),
+        # diagonal samples (both diagonals)
+        (0.5 * (p0[0] + p2[0]), 0.5 * (p0[1] + p2[1])),
+        (0.5 * (p1[0] + p3[0]), 0.5 * (p1[1] + p3[1])),
+    ]
+    samp_mg = [ts.surface_y(px, pz, mode="max_ground") for px, pz in sample_pts]
+    over = 0.0
+    # linear center vs actual
+    over = max(over, sum(mgs) / 4.0 - samp_mg[0])
+    # 4 triangle centroid interps
+    for lin, mg_act in (
+        ((mgs[0] + mgs[1] + mgs[2]) / 3.0, samp_mg[5]),
+        ((mgs[0] + mgs[2] + mgs[3]) / 3.0, samp_mg[6]),
+        ((mgs[0] + mgs[1] + mgs[3]) / 3.0, samp_mg[7]),
+        ((mgs[1] + mgs[2] + mgs[3]) / 3.0, samp_mg[8]),
+    ):
+        over = max(over, lin - mg_act)
+    # edge midpoints
+    for lin, mg_act in (
+        (0.5 * (mgs[0] + mgs[1]), samp_mg[1]),
+        (0.5 * (mgs[1] + mgs[2]), samp_mg[2]),
+        (0.5 * (mgs[2] + mgs[3]), samp_mg[3]),
+        (0.5 * (mgs[3] + mgs[0]), samp_mg[4]),
+    ):
+        over = max(over, lin - mg_act)
+    if max(mgs) - min(mgs) <= 0.035 and over <= 0.003:
+        return [m + lift for m in mgs]
+    all_mg = list(mgs) + samp_mg
+    y_flat = min(all_mg) + lift
+    return [y_flat, y_flat, y_flat, y_flat]
+
+
+def _emit_flush_quad_safe(ab, ts, asph, mat_idx, q_pts, lift=0.014, uv_scale_quad=0.25, smooth=True, check_asph=True, check_kerb_block=True):
+    """
+    Emit a single ground/grass quad flush on FSB max_ground:
+      - rejects the quad if any corner / edge midpoint / bilinear interior sample hits live GM_ASPHALT
+        (or lies completely inside live FSB kerb/pavement mats 2/3/7/8);
+      - per-vertex max_ground + lift when smooth; flat-min clamp on step-crossing cells / diagonals
+        so linear interpolation never hovers > ~1.4 cm above local FSB.
+    Returns True if emitted.
+    """
+    p0, p1, p2, p3 = [(float(p[0]), float(p[1])) for p in q_pts]
+    if check_asph:
+        if (asph.hits_live_asph(p0[0], p0[1]) or asph.hits_live_asph(p1[0], p1[1])
+                or asph.hits_live_asph(p2[0], p2[1]) or asph.hits_live_asph(p3[0], p3[1])):
+            return False
+        for u_s in (0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875):
+            for v_s in (0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0):
+                wx = (1 - u_s) * ((1 - v_s) * p0[0] + v_s * p3[0]) + u_s * ((1 - v_s) * p1[0] + v_s * p2[0])
+                wz = (1 - u_s) * ((1 - v_s) * p0[1] + v_s * p3[1]) + u_s * ((1 - v_s) * p1[1] + v_s * p2[1])
+                if asph.hits_live_asph(wx, wz):
+                    return False
+        for (qa_, qb_) in ((p0, p2), (p1, p3)):
+            for f_ in (0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875):
+                if asph.hits_live_asph(qa_[0] + (qb_[0] - qa_[0]) * f_, qa_[1] + (qb_[1] - qa_[1]) * f_):
+                    return False
+        if check_kerb_block:
+            if (asph.hits_fsb_kerb(0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+                    and asph.hits_fsb_kerb(0.5 * (p3[0] + p2[0]), 0.5 * (p3[1] + p2[1]))
+                    and asph.hits_fsb_kerb(0.5 * (p0[0] + p3[0]), 0.5 * (p0[1] + p3[1]))
+                    and asph.hits_fsb_kerb(0.5 * (p1[0] + p2[0]), 0.5 * (p1[1] + p2[1]))):
+                return False
+    ys = _safe_quad_ys(ts, p0, p1, p2, p3, lift=lift)
+    ps = [Vector((px - ts.anc_wx, -(pz - ts.anc_wz), y - ts.anc_y)) for (px, pz), y in zip((p0, p1, p2, p3), ys)]
+    if (ps[1] - ps[0]).cross(ps[3] - ps[0]).z < 0:
+        ps = [ps[3], ps[2], ps[1], ps[0]]
+    ab.add_quad(ps[0], ps[1], ps[2], ps[3], [(p.x * uv_scale_quad, p.y * uv_scale_quad) for p in ps], mat_idx, smooth=smooth)
+    return True
 
 
 def _add_paved_grid_off_asph(ab, ts, asph, x0, x1, z0, z1, nx, nz, mat_idx, dz=0.032, uv_scale=3.4, exclude_fn=None):
     """
     Fine 2D grid paver that fills 100% of non-asphalt ground inside [x0..x1]x[z0..z1],
-    snapping boundary cells flush (~8 mm) to live .fsb GM_ASPHALT (0) with smooth uniform dz
-    (no kerb_clear_dz spikes => Gate 2 step/curv = 0, Gate 3 hover < 0.03).
+    snapping boundary cells flush (~8 mm) to live .fsb GM_ASPHALT (0). Clamps lifted vertices
+    to local FSB max_ground + <=1.6 cm (flat-min on step-crossing cells) so zero raised overlays.
     """
+    lift = min(float(dz), 0.012)
+
     def _emit_quad_xz(sq):
-        ps = [ub.world_to_local(ts, px, pz, dz=dz, mode="max_ground") for px, pz in sq]
+        ys = _safe_quad_ys(ts, sq[0], sq[1], sq[2], sq[3], lift=lift)
+        ps = [Vector((px - ts.anc_wx, -(pz - ts.anc_wz), y - ts.anc_y)) for (px, pz), y in zip(sq, ys)]
         if (ps[1] - ps[0]).cross(ps[3] - ps[0]).z < 0:
             ps = [ps[3], ps[2], ps[1], ps[0]]
         ab.add_quad(ps[0], ps[1], ps[2], ps[3], [(p.x / uv_scale, p.y / uv_scale) for p in ps], mat_idx)
@@ -204,7 +385,20 @@ def _add_paved_grid_off_asph(ab, ts, asph, x0, x1, z0, z1, nx, nz, mat_idx, dz=0
         cz_t = (tq[0][1] + tq[1][1] + tq[2][1]) / 3.0
         if asph.hits_live_asph(cx_t, cz_t):
             return
-        ps = [ub.world_to_local(ts, px, pz, dz=dz, mode="max_ground") for px, pz in tq]
+        mgs = [ts.surface_y(px, pz, mode="max_ground") for px, pz in tq]
+        mg_c = ts.surface_y(cx_t, cz_t, mode="max_ground")
+        mids = [((tq[0][0] + tq[1][0]) * 0.5, (tq[0][1] + tq[1][1]) * 0.5),
+                ((tq[1][0] + tq[2][0]) * 0.5, (tq[1][1] + tq[2][1]) * 0.5),
+                ((tq[2][0] + tq[0][0]) * 0.5, (tq[2][1] + tq[0][1]) * 0.5)]
+        mid_mg = [ts.surface_y(px, pz, mode="max_ground") for px, pz in mids]
+        lin_c = sum(mgs) / 3.0
+        over = max(lin_c - mg_c, 0.5 * (mgs[0] + mgs[1]) - mid_mg[0],
+                   0.5 * (mgs[1] + mgs[2]) - mid_mg[1], 0.5 * (mgs[2] + mgs[0]) - mid_mg[2])
+        if (max(mgs) - min(mgs)) > 0.035 or over > 0.003:
+            y_flat = min(list(mgs) + [mg_c] + mid_mg) + lift
+            ps = [Vector((px - ts.anc_wx, -(pz - ts.anc_wz), y_flat - ts.anc_y)) for px, pz in tq]
+        else:
+            ps = [Vector((px - ts.anc_wx, -(pz - ts.anc_wz), (y + lift) - ts.anc_y)) for (px, pz), y in zip(tq, mgs)]
         if (ps[1] - ps[0]).cross(ps[2] - ps[0]).z < 0:
             ps = [ps[0], ps[2], ps[1]]
         ab.add_tri(ps[0], ps[1], ps[2], [(p.x / uv_scale, p.y / uv_scale) for p in ps], mat_idx)
@@ -244,14 +438,12 @@ def _add_paved_grid_off_asph(ab, ts, asph, x0, x1, z0, z1, nx, nz, mat_idx, dz=0
                             continue
                         sq = [(sxa, sza), (sxb, sza), (sxb, szb), (sxa, szb)]
                         if any(hits_s):
-                            # Snap the sub-cell corners lying on asphalt 8 mm off the boundary
                             sq_s = []
                             for k_q in range(4):
                                 qx, qz = sq[k_q]
                                 if not hits_s[k_q]:
                                     sq_s.append((qx, qz))
                                     continue
-                                # nudge corner toward sub-cell center on the non-asphalt side
                                 dxq, dzq = scx - qx, scz - qz
                                 dl = max(1e-5, math.hypot(dxq, dzq))
                                 uxq, uzq = dxq / dl, dzq / dl
@@ -615,9 +807,22 @@ def build_sector_1_parkstadion(sec, asph, boxes):
     _add_terrain_strip(ab, ts, asph, [(x, -389.5) for x in lawn_xs], [(x, -363.4) for x in lawn_xs], M["LAWN_GRASS"], dz=0.030, uv_scale=4.0, check_asph=True, snap_to_asph_edge=True, ensure_kerb_clear=False)
     # Circular granite-sett tree ring around the small courtyard tree at (14.2, -375.0)
     if not asph.hits(14.2, -375.0, pad_m=1.4):
-        tr_c = ub.world_to_local(ts, 14.2, -375.0, dz=0.03, mode="max_ground")
-        ab.add_cylinder(tr_c, 1.35, 1.32, 0.05, 14, M["COBBLE_GREY_SETT"], cap_top=True, smooth=False)
-        ab.add_cylinder(tr_c + UP * 0.02, 0.98, 0.95, 0.05, 14, M["LAWN_GRASS"], cap_top=True, smooth=False)
+        # Terrain-conforming flush cobble tree-grate ring + inner grass disc (0 raised overlay, 0 slope hover)
+        tp_cx, tp_cz = 14.2, -375.0
+        n_tp = 16
+        tp_ring_o = [ub.world_to_local(ts, tp_cx + 1.35 * math.cos(math.tau * k / n_tp), tp_cz + 1.35 * math.sin(math.tau * k / n_tp), dz=0.012, mode="max_ground") for k in range(n_tp)]
+        tp_ring_i = [ub.world_to_local(ts, tp_cx + 0.98 * math.cos(math.tau * k / n_tp), tp_cz + 0.98 * math.sin(math.tau * k / n_tp), dz=0.013, mode="max_ground") for k in range(n_tp)]
+        tp_ctr = ub.world_to_local(ts, tp_cx, tp_cz, dz=0.014, mode="max_ground")
+        for k in range(n_tp):
+            kn = (k + 1) % n_tp
+            q_o = [tp_ring_o[k], tp_ring_o[kn], tp_ring_i[kn], tp_ring_i[k]]
+            if (q_o[1] - q_o[0]).cross(q_o[3] - q_o[0]).z < 0:
+                q_o = [q_o[3], q_o[2], q_o[1], q_o[0]]
+            ab.add_quad(q_o[0], q_o[1], q_o[2], q_o[3], [(p.x * 0.5, p.y * 0.5) for p in q_o], M["COBBLE_GREY_SETT"])
+            vi, vj = tp_ring_i[k], tp_ring_i[kn]
+            if (vi - tp_ctr).cross(vj - tp_ctr).z < 0:
+                vi, vj = vj, vi
+            ab.add_tri(tp_ctr, vi, vj, [(p.x * 0.4, p.y * 0.4) for p in (tp_ctr, vi, vj)], M["LAWN_GRASS"])
 
     # 4 Authentic Low Wide-Rimmed Pre-Cast Hexagonal Concrete Planter Bowls (1:1 step_93_shot_1.png!)
     #    ~0.42 m tall, flared bowl with 0.16 m rim lip, recessed soil bed & low dense shrubs.
@@ -1712,8 +1917,15 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
 
     def _add_ring_band_radial(
         cx_r, cz_r, n_s, rA, zA, rB, zB, mat_idx,
-        u_tile_m=2.40, v0_uv=0.0, v1_uv=0.50, smooth=False, ensure_kerb_A=False, ensure_kerb_B=False,
+        u_tile_m=2.40, v0_uv=0.0, v1_uv=0.50, smooth=False,
+        base_A=None, base_B=None, blend_to=None,
     ):
+        """
+        Radial ring quad band using smooth per-angle baselines (absolute world Y) + dz.
+        Edge A = base_A[i]+zA, Edge B = (base_B[i] if given else base_A[i])+zB.
+        If blend_to=(base_X, wB, zX): edge B height blends from base_A+wB toward base_X,
+        with a radial sub-strip for clean canted skirt / grey-sett transitions.
+        """
         acc_u = 0.0
         for i in range(n_s):
             j = (i + 1) % n_s
@@ -1728,19 +1940,126 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
             u0_c = acc_u / u_tile_m
             u1_c = (acc_u + seg_arc) / u_tile_m
             acc_u += seg_arc
-            za0 = asph.kerb_clear_dz(ts, ox0, oz0, min_dz=zA) if ensure_kerb_A else zA
-            za1 = asph.kerb_clear_dz(ts, ox1, oz1, min_dz=zA) if ensure_kerb_A else zA
-            zb1 = asph.kerb_clear_dz(ts, ix1, iz1, min_dz=zB) if ensure_kerb_B else zB
-            zb0 = asph.kerb_clear_dz(ts, ix0, iz0, min_dz=zB) if ensure_kerb_B else zB
-            p0 = ub.world_to_local(ts, ox0, oz0, dz=za0, mode="max_ground")
-            p1 = ub.world_to_local(ts, ox1, oz1, dz=za1, mode="max_ground")
-            p2 = ub.world_to_local(ts, ix1, iz1, dz=zb1, mode="max_ground")
-            p3 = ub.world_to_local(ts, ix0, iz0, dz=zb0, mode="max_ground")
+            bA0 = base_A[i] if base_A is not None else ts.surface_y(ox0, oz0, mode="max_ground")
+            bA1 = base_A[j] if base_A is not None else ts.surface_y(ox1, oz1, mode="max_ground")
+            y_o0 = bA0 + zA
+            y_o1 = bA1 + zA
+            if blend_to is not None:
+                base_X, wB, zX = blend_to
+                y_i0 = bA0 + (base_X[i] - bA0) * wB + zB
+                y_i1 = bA1 + (base_X[j] - bA1) * wB + zB
+            elif base_B is not None:
+                y_i0 = base_B[i] + zB
+                y_i1 = base_B[j] + zB
+            else:
+                y_i0 = bA0 + zB
+                y_i1 = bA1 + zB
+            p0 = Vector((ox0 - ts.anc_wx, -(oz0 - ts.anc_wz), y_o0 - ts.anc_y))
+            p1 = Vector((ox1 - ts.anc_wx, -(oz1 - ts.anc_wz), y_o1 - ts.anc_y))
+            p2 = Vector((ix1 - ts.anc_wx, -(iz1 - ts.anc_wz), y_i1 - ts.anc_y))
+            p3 = Vector((ix0 - ts.anc_wx, -(iz0 - ts.anc_wz), y_i0 - ts.anc_y))
             uvs = [(u0_c, v0_uv), (u1_c, v0_uv), (u1_c, v1_uv), (u0_c, v1_uv)]
             if (p1 - p0).cross(p3 - p0).z < 0:
                 p0, p1, p2, p3 = p3, p2, p1, p0
                 uvs = [uvs[3], uvs[2], uvs[1], uvs[0]]
             ab.add_quad(p0, p1, p2, p3, uvs, mat_idx, smooth=smooth)
+
+    def _circ_smooth(vals, sigma):
+        n_v = len(vals)
+        r_s = int(max(2, round(3.0 * sigma)))
+        kern = [math.exp(-0.5 * (d / sigma) ** 2) for d in range(-r_s, r_s + 1)]
+        ks = sum(kern)
+        kern = [k / ks for k in kern]
+        out = []
+        for ii in range(n_v):
+            s_v = 0.0
+            for d, w_k in zip(range(-r_s, r_s + 1), kern):
+                s_v += w_k * vals[(ii + d) % n_v]
+            out.append(s_v)
+        return out
+
+    def _ring_baselines(cx_r, cz_r, n_s, r_outer_arr, r_kerb_off):
+        """Smooth planar radial baselines (least-squares planes lifted so the edge never sags):
+           road_pl[i]: planar fit of live road edge Y just outside r_outer (follows road grade);
+           hgt_pl[i]:  planar fit of interior terrain Y inside r_kerb (follows dome/ground plane).
+        Planar baselines have ZERO angular waves (max step ~2 cm per segment)."""
+        import numpy as _np2
+        edge_y = []
+        edge_pts = []
+        for ii in range(n_s):
+            a_ = math.tau * ii / n_s
+            ca_, sa_ = math.cos(a_), math.sin(a_)
+            wx_p = cx_r + r_outer_arr[ii] * ca_
+            wz_p = cz_r + r_outer_arr[ii] * sa_
+            edge_pts.append((wx_p, wz_p))
+            y_e = None
+            for dr in (0.15, 0.30, 0.50, 0.75, 1.0):
+                wx_ = cx_r + (r_outer_arr[ii] + dr) * ca_
+                wz_ = cz_r + (r_outer_arr[ii] + dr) * sa_
+                if asph.hits_live_asph(wx_, wz_):
+                    y_e = ts.surface_y(wx_, wz_, mode="road")
+                    break
+            if y_e is None:
+                wx_ = cx_r + (r_outer_arr[ii] + 0.30) * ca_
+                wz_ = cz_r + (r_outer_arr[ii] + 0.30) * sa_
+                y_e = ts.hgt_at(wx_, wz_) + 0.24
+            edge_y.append(y_e)
+        # Fit plane via 2x2 centered least squares (normal equations)
+        mx_e = sum(p[0] for p in edge_pts) / n_s
+        mz_e = sum(p[1] for p in edge_pts) / n_s
+        my_e = sum(edge_y) / n_s
+        cxx = cxz = czz = cdx = cdz = 0.0
+        for (px_, pz_), py_ in zip(edge_pts, edge_y):
+            dx_, dz_, dy_ = px_ - mx_e, pz_ - mz_e, py_ - my_e
+            cxx += dx_ * dx_
+            cxz += dx_ * dz_
+            czz += dz_ * dz_
+            cdx += dx_ * dy_
+            cdz += dz_ * dy_
+        det_e = cxx * czz - cxz * cxz
+        if abs(det_e) < 1e-9:
+            ea = eb = 0.0
+        else:
+            ea = (cdx * czz - cdz * cxz) / det_e
+            eb = (cdz * cxx - cdx * cxz) / det_e
+        ec = my_e - ea * mx_e - eb * mz_e
+        plane_e = [ea * px_ + eb * pz_ + ec for px_, pz_ in edge_pts]
+        res_e = [edge_y[ii] - plane_e[ii] for ii in range(n_s)]
+        sm_e = _circ_smooth(res_e, 1.25)
+        road_pl = [plane_e[ii] + sm_e[ii] + 0.004 for ii in range(n_s)]
+
+        r_in_s = min(10.0, max(0.0, (sum(r_outer_arr) / n_s) + r_kerb_off - 0.35))
+        in_pts = []
+        in_y = []
+        for ii in range(n_s):
+            a_ = math.tau * ii / n_s
+            wx_ = cx_r + r_in_s * math.cos(a_)
+            wz_ = cz_r + r_in_s * math.sin(a_)
+            in_pts.append((wx_, wz_))
+            in_y.append(ts.hgt_at(wx_, wz_))
+        mx_h = sum(p[0] for p in in_pts) / n_s
+        mz_h = sum(p[1] for p in in_pts) / n_s
+        my_h = sum(in_y) / n_s
+        cxx = cxz = czz = cdx = cdz = 0.0
+        for (px_, pz_), py_ in zip(in_pts, in_y):
+            dx_, dz_, dy_ = px_ - mx_h, pz_ - mz_h, py_ - my_h
+            cxx += dx_ * dx_
+            cxz += dx_ * dz_
+            czz += dz_ * dz_
+            cdx += dx_ * dy_
+            cdz += dz_ * dy_
+        det_h = cxx * czz - cxz * cxz
+        if abs(det_h) < 1e-9:
+            ha = hb = 0.0
+        else:
+            ha = (cdx * czz - cdz * cxz) / det_h
+            hb = (cdz * cxx - cdx * cxz) / det_h
+        hc = my_h - ha * mx_h - hb * mz_h
+        plane_h = [ha * px_ + hb * pz_ + hc for px_, pz_ in in_pts]
+        res_h = [in_y[ii] - plane_h[ii] for ii in range(n_s)]
+        sm_h = _circ_smooth(res_h, 1.5)
+        hgt_pl = [plane_h[ii] + sm_h[ii] + 0.004 for ii in range(n_s)]
+        return road_pl, hgt_pl
 
     # 1. HERO NW VW-KAEFER ROUNDABOUT ((-359.11, -707.47) — 108-segment live-FSB seal, 1:1 step_21.png!)
     rb1 = sec["roundabouts"]["nw_vw_beetle"]
@@ -1765,14 +2084,16 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     r_dark     = [r - 0.48 for r in r_outer]
     r_apron    = [r - 1.66 for r in r_outer]
     r_kerb_in  = [r - 1.73 for r in r_outer]
+    road_b1, hgt_b1 = _ring_baselines(r1x, r1z, n_seg, r_outer, -1.73)
 
-    _add_ring_band_radial(r1x, r1z, n_seg, r_outer, -0.08, r_curb_lip, 0.095, M["CURB_CONC_WHITE"], u_tile_m=1.2, v0_uv=0.0, v1_uv=0.16, smooth=True)
-    _add_ring_band_radial(r1x, r1z, n_seg, r_curb_lip, 0.095, r_white, 0.102, M["CURB_CONC_WHITE"], u_tile_m=1.2, v0_uv=0.0, v1_uv=0.22, smooth=False)
-    _add_ring_band_radial(r1x, r1z, n_seg, r_white, 0.102, r_dark, 0.132, M["COBBLE_DARK"], u_tile_m=1.05, v0_uv=0.0, v1_uv=0.25, smooth=False)
-    _add_ring_band_radial(r1x, r1z, n_seg, r_dark, 0.132, r_apron, 0.755, M["COBBLE_TAN_APRON"], u_tile_m=1.55, v0_uv=0.0, v1_uv=0.761, smooth=False)
-    _add_ring_band_radial(r1x, r1z, n_seg, r_apron, 0.755, r_kerb_in, 0.780, M["COBBLE_TAN_APRON"], u_tile_m=1.55, v0_uv=0.761, v1_uv=0.793, smooth=False)
+    _add_ring_band_radial(r1x, r1z, n_seg, r_outer, -0.13, r_curb_lip, 0.095, M["CURB_CONC_WHITE"], u_tile_m=1.2, v0_uv=0.0, v1_uv=0.16, smooth=True, base_A=road_b1)
+    _add_ring_band_radial(r1x, r1z, n_seg, r_curb_lip, 0.095, r_white, 0.102, M["CURB_CONC_WHITE"], u_tile_m=1.2, v0_uv=0.0, v1_uv=0.22, smooth=False, base_A=road_b1)
+    _add_ring_band_radial(r1x, r1z, n_seg, r_white, 0.102, r_dark, 0.132, M["COBBLE_DARK"], u_tile_m=1.05, v0_uv=0.0, v1_uv=0.25, smooth=False, base_A=road_b1)
+    _add_ring_band_radial(r1x, r1z, n_seg, r_dark, 0.132, r_apron, 0.755, M["COBBLE_TAN_APRON"], u_tile_m=1.55, v0_uv=0.0, v1_uv=0.761, smooth=False, base_A=road_b1, blend_to=(hgt_b1, 1.0, 0.755))
+    _add_ring_band_radial(r1x, r1z, n_seg, r_apron, 0.755, r_kerb_in, 0.780, M["COBBLE_TAN_APRON"], u_tile_m=1.55, v0_uv=0.761, v1_uv=0.793, smooth=False, base_A=hgt_b1)
 
     # Lush Rich Green PBR Grass Dome reaching right down to the inner Kleinpflaster lip (peak +1.84 m!)
+    # Built strictly on the smooth circular terrain baseline hgt_b1 (zero max_ground TIN-step waves!)
     dome_fracs = [(1.00, 0.768), (0.80, 1.12), (0.58, 1.44), (0.36, 1.68), (0.16, 1.80)]
     dome_rings = []
     for frac, h_off in dome_fracs:
@@ -1780,9 +2101,11 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
         for i in range(n_seg):
             a = math.tau * i / n_seg
             rad = r_kerb_in[i] * frac
-            rv.append(ub.world_to_local(ts, r1x + rad * math.cos(a), r1z + rad * math.sin(a), dz=h_off, mode="max_ground"))
+            rv.append(Vector((r1x + rad * math.cos(a) - ts.anc_wx,
+                              -(r1z + rad * math.sin(a) - ts.anc_wz),
+                              (hgt_b1[i] + h_off) - ts.anc_y)))
         dome_rings.append(rv)
-    r1_c = ub.world_to_local(ts, r1x, r1z, dz=1.84, mode="max_ground")
+    r1_c = Vector((r1x - ts.anc_wx, -(r1z - ts.anc_wz), (sum(hgt_b1) / n_seg + 1.84) - ts.anc_y))
     for ri in range(len(dome_rings) - 1):
         for i in range(n_seg):
             j = (i + 1) % n_seg
@@ -1801,16 +2124,20 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     # Flush painted white Leitlinie edge line on outer dark-sett gutter / apron transition (1:1 step_21.png)
     r_line_a = [r - 0.22 for r in r_outer]
     r_line_b = [r - 0.36 for r in r_outer]
-    _add_ring_band_radial(r1x, r1z, n_seg, r_line_a, 0.104, r_line_b, 0.116, M["STRIPE_WHITE"], u_tile_m=1.8, v0_uv=0.0, v1_uv=0.08, smooth=False)
+    _add_ring_band_radial(r1x, r1z, n_seg, r_line_a, 0.104, r_line_b, 0.116, M["STRIPE_WHITE"], u_tile_m=1.8, v0_uv=0.0, v1_uv=0.08, smooth=False, base_A=road_b1)
 
     # HERO Raw Board-Formed Concrete Open Rectangular Portal Monolith at authentic modest GSV scale (1:1 step_21_shot_1.png!)
+    # Legs extended below FSB terrain (grounded), beam & soffit share exact corner vertices with legs (welded) -> 0 floating!
     pu, pn = ub.yaw_axes(0.32)
-    portal_base = ub.world_to_local(ts, r1x - 0.35, r1z - 1.15, dz=1.48, mode="max_ground")
-    ab.add_obox(portal_base, pu, pn, -1.28, -0.76, -0.34, 0.34, 0.0, 2.58, M["CONC_BOARD"], uv=1.8)
-    ab.add_obox(portal_base, pu, pn, 0.76, 1.28, -0.34, 0.34, 0.0, 2.58, M["CONC_BOARD"], uv=1.8)
-    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, 2.02, 2.58, M["CONC_BOARD"], uv=1.8, skip_bottom=False)
+    portal_top_local = ub.world_to_local(ts, r1x - 0.35, r1z - 1.15, dz=1.48 + 2.58, mode="max_ground").z
+    portal_base_z = max(-3.6, ub.world_to_local(ts, r1x - 0.35, r1z - 1.15, dz=-0.45, mode="max_ground").z - 1.65)
+    portal_base = Vector((r1x - 0.35 - ts.anc_wx, -(r1z - 1.15 - ts.anc_wz), portal_base_z))
+    leg_top_z = portal_top_local - 0.56
+    ab.add_obox(portal_base, pu, pn, -1.28, -0.76, -0.34, 0.34, 0.0, leg_top_z - portal_base_z, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, 0.76, 1.28, -0.34, 0.34, 0.0, leg_top_z - portal_base_z, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, leg_top_z - portal_base_z, portal_top_local - portal_base_z, M["CONC_BOARD"], uv=1.8, skip_bottom=False)
     ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, 0.0, 0.34, M["CONC_BOARD"], uv=1.8)
-    ab.add_obox(portal_base, pu, pn, -0.78, 0.78, -0.28, 0.28, 1.98, 2.03, M["CONC_DARK"], uv=1.5, skip_bottom=False)
+    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, (leg_top_z - 0.025) - portal_base_z, (leg_top_z + 0.03) - portal_base_z, M["CONC_DARK"], uv=1.5, skip_bottom=False)
     for psx, psz, psr, psh in [(-1.7, -1.4, 0.70, 0.42), (-0.3, 0.1, 0.76, 0.45), (1.1, -1.2, 0.68, 0.40)]:
         ub.add_organic_shrub_cluster(ab, ub.world_to_local(ts, r1x + psx, r1z + psz, dz=1.60, mode="max_ground"), psr, psh, M, seed=321 + int(abs(psx * 10)), n_cards=18)
 
@@ -1841,8 +2168,9 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     ]
     for b_idx, (dx, dz, byaw, bpitch, broll, bscale, bmat) in enumerate(beetle_specs):
         dome_h = _exact_dome_h(dx, dz)
-        z_pad_top = dome_h + 0.055
         bwx, bwz = r1x + dx, r1z + dz
+        # Pad top = local terrain + exact dome height at beetle radius + 5.5 cm (embedded cradle plinth, 0 hover)
+        z_pad_top = (ts.hgt_at(bwx, bwz) - ts.anc_y) + dome_h + 0.055
         rot_b = (_Mat.Rotation(-byaw, 4, "Z") @ _Mat.Rotation(math.radians(bpitch), 4, "Y") @ _Mat.Rotation(math.radians(broll), 4, "X"))
         wr_b = 0.315 * bscale
         lowest_z = 1e9
@@ -1914,31 +2242,26 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     _add_sign_post(ab, ts, asph, -341.0, -696.8, -math.pi * 0.5, "z205_yield", 0.66, 0.60, M, pole_h=2.60, sub_sign_key="z215_roundabout", sub_w=0.56, sub_h=0.56)
     _add_sign_post(ab, ts, asph, -375.5, -716.0, math.pi * 0.75, "z205_yield", 0.66, 0.60, M, pole_h=2.60, sub_sign_key="z215_roundabout", sub_w=0.56, sub_h=0.56)
 
-    # Seamless outer roundabout grass verges & outer approach curbs snapped 2.5 cm outside live GM_ASPHALT (0)!
-    for ang_band in range(84):
-        a0, a1 = math.tau * ang_band / 84.0, math.tau * (ang_band + 1) / 84.0
+    # Seamless outer roundabout grass verges snapped outside live GM_ASPHALT (0), flush on FSB (<= 1.8 cm)
+    for ang_band in range(96):
+        a0, a1 = math.tau * ang_band / 96.0, math.tau * (ang_band + 1) / 96.0
         r_out_asph0 = 13.5
-        for rr in np.arange(12.5, 24.0, 0.10):
+        for rr in np.arange(12.5, 24.0, 0.08):
             if not asph.hits_live_asph(r1x + float(rr) * math.cos(a0), r1z + float(rr) * math.sin(a0)) and not asph.hits_live_asph(r1x + float(rr) * math.cos(a1), r1z + float(rr) * math.sin(a1)):
                 r_out_asph0 = float(rr) + 0.03
                 break
-        for r_in_v, r_out_v in ((r_out_asph0, r_out_asph0 + 6.5), (r_out_asph0 + 6.5, r_out_asph0 + 16.0), (r_out_asph0 + 16.0, r_out_asph0 + 28.0)):
+        for r_in_v, r_out_v in ((r_out_asph0, r_out_asph0 + 3.4), (r_out_asph0 + 3.4, r_out_asph0 + 8.0), (r_out_asph0 + 8.0, r_out_asph0 + 16.0), (r_out_asph0 + 16.0, r_out_asph0 + 28.0)):
             q_pts = [
                 (r1x + r_in_v * math.cos(a0), r1z + r_in_v * math.sin(a0)),
                 (r1x + r_in_v * math.cos(a1), r1z + r_in_v * math.sin(a1)),
                 (r1x + r_out_v * math.cos(a1), r1z + r_out_v * math.sin(a1)),
                 (r1x + r_out_v * math.cos(a0), r1z + r_out_v * math.sin(a0)),
             ]
-            if asph.quad_hits(q_pts, pad_m=0.01):
-                continue
-            ps = [ub.world_to_local(ts, px, pz, dz=0.030, mode="max_ground") for px, pz in q_pts]
-            if (ps[1] - ps[0]).cross(ps[3] - ps[0]).z < 0:
-                ps = [ps[3], ps[2], ps[1], ps[0]]
-            ab.add_quad(ps[0], ps[1], ps[2], ps[3], [(p.x * 0.25, p.y * 0.25) for p in ps], M["LAWN_GRASS"], smooth=True)
+            _emit_flush_quad_safe(ab, ts, asph, M["LAWN_GRASS"], q_pts, lift=0.014, uv_scale_quad=0.25, smooth=True)
 
     # Open green NNW rural hill / highway embankment slope behind NW VW-Kaefer Roundabout (1:1 step_21.png background!)
-    emb_xs = np.linspace(-422.0, -354.0, 20)
-    emb_zs = np.linspace(-762.0, -723.5, 10)
+    emb_xs = np.linspace(-422.0, -354.0, 26)
+    emb_zs = np.linspace(-762.0, -723.5, 14)
     for iz_e in range(len(emb_zs) - 1):
         z0_e, z1_e = float(emb_zs[iz_e]), float(emb_zs[iz_e + 1])
         f0_e = math.sin(math.pi * min(1.0, max(0.0, (-723.5 - z0_e) / 38.5)))
@@ -1947,6 +2270,8 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
             x0_e, x1_e = float(emb_xs[ix_e]), float(emb_xs[ix_e + 1])
             q_e = [(x0_e, z0_e), (x1_e, z0_e), (x1_e, z1_e), (x0_e, z1_e)]
             if asph.quad_hits(q_e, pad_m=0.45):
+                continue
+            if any(asph.hits_live_asph(px, pz) for px, pz in q_e):
                 continue
             ps_e = [
                 ub.world_to_local(ts, x0_e, z0_e, dz=0.015 + 2.35 * f0_e, mode="max_ground"),
@@ -1991,19 +2316,30 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     r2_kerb   = [r - 1.48 for r in r2_outer]
     r2_cap_in = [r - 1.76 for r in r2_outer]
     r2_wl_mean = sum(r2_kerb) / n_s2
+    road_b2, hgt_b2 = _ring_baselines(r2x, r2z, n_s2, r2_outer, -1.48)
 
-    _add_ring_band_radial(r2x, r2z, n_s2, r2_outer, -0.08, r2_white, 0.088, M["CURB_CONC_WHITE"], u_tile_m=1.3, v0_uv=0.0, v1_uv=0.22, smooth=False)
-    _add_ring_band_radial(r2x, r2z, n_s2, r2_white, 0.088, r2_dark,  0.115, M["COBBLE_DARK"], u_tile_m=1.15, v0_uv=0.0, v1_uv=0.25, smooth=False)
-    _add_ring_band_radial(r2x, r2z, n_s2, r2_dark,  0.115, r2_kerb,  0.220, M["COBBLE_GREY_SETT"], u_tile_m=1.25, v0_uv=0.0, v1_uv=0.50, smooth=True)
-    # Low chamfered dark-grey granite inner roundabout ring curb (~0.15 m high above apron, replaces tall dry-stone wall)
+    # Smooth radial profile on road_b2/hgt_b2 baselines (zero max_ground TIN-step waves):
+    #   white outer curb ring (flush with road edge) -> dark setts -> grey granite sett apron
+    #   -> chamfered dark granite low ring -> recessed mulch lip.
+    _add_ring_band_radial(r2x, r2z, n_s2, r2_outer, -0.13, r2_white, 0.075, M["CURB_CONC_WHITE"], u_tile_m=1.3, v0_uv=0.0, v1_uv=0.22, smooth=False,
+                          base_A=road_b2)
+    # Dark basalt sett gutter: r2_white (road_b2+0.075) -> r2_dark (hgt_b2+0.165)
+    _add_ring_band_radial(r2x, r2z, n_s2, r2_white, 0.075, r2_dark, 0.165, M["COBBLE_DARK"], u_tile_m=1.15, v0_uv=0.0, v1_uv=0.25, smooth=False,
+                          base_A=road_b2, blend_to=(hgt_b2, 1.0, 0.165))
+    # Grey granite sett flat band: hgt_b2 + 0.165 -> hgt_b2 + 0.220 (meets stone ring base)
+    _add_ring_band_radial(r2x, r2z, n_s2, r2_dark, 0.165, r2_kerb, 0.220, M["COBBLE_GREY_SETT"], u_tile_m=1.25, v0_uv=0.0, v1_uv=0.50, smooth=True,
+                          base_A=hgt_b2)
+    # Low chamfered dark-grey granite inner roundabout ring curb (~0.14 m high above apron)
     r2_chamf = [r - 0.075 for r in r2_kerb]
-    _add_ring_band_radial(r2x, r2z, n_s2, r2_kerb, 0.220, r2_chamf, 0.360, M["STONE_WALL_DARK"], u_tile_m=1.1, v0_uv=0.0, v1_uv=0.18, smooth=False)
-    _add_ring_band_radial(r2x, r2z, n_s2, r2_chamf, 0.360, r2_cap_in, 0.360, M["STONE_WALL_DARK"], u_tile_m=1.1, v0_uv=0.18, v1_uv=0.40, smooth=False)
-    # Recessed mulch soil bed welded to inner curb ring (same ring coordinates at r2_cap_in, dz=0.35)
+    _add_ring_band_radial(r2x, r2z, n_s2, r2_kerb, 0.220, r2_chamf, 0.360, M["STONE_WALL_DARK"], u_tile_m=1.1, v0_uv=0.0, v1_uv=0.18, smooth=False, base_A=hgt_b2)
+    _add_ring_band_radial(r2x, r2z, n_s2, r2_chamf, 0.360, r2_cap_in, 0.360, M["STONE_WALL_DARK"], u_tile_m=1.1, v0_uv=0.18, v1_uv=0.40, smooth=False, base_A=hgt_b2)
+    # Recessed mulch soil bed welded to inner curb ring (same ring coordinates at r2_cap_in, hgt_b2+0.360)
     r2_c_inner = [r - 0.02 for r in r2_cap_in]
-    _add_ring_band_radial(r2x, r2z, n_s2, r2_cap_in, 0.360, r2_c_inner, 0.335, M["STONE_WALL_DARK"], u_tile_m=1.1, v0_uv=0.40, v1_uv=0.48, smooth=False)
-    r2_c = ub.world_to_local(ts, r2x, r2z, dz=0.345, mode="max_ground")
-    r2_ring = [ub.world_to_local(ts, r2x + r2_c_inner[i] * math.cos(math.tau * i / n_s2), r2z + r2_c_inner[i] * math.sin(math.tau * i / n_s2), dz=0.335, mode="max_ground") for i in range(n_s2)]
+    _add_ring_band_radial(r2x, r2z, n_s2, r2_cap_in, 0.360, r2_c_inner, 0.335, M["STONE_WALL_DARK"], u_tile_m=1.1, v0_uv=0.40, v1_uv=0.48, smooth=False, base_A=hgt_b2)
+    r2_c = Vector((r2x - ts.anc_wx, -(r2z - ts.anc_wz), (ts.hgt_at(r2x, r2z) + 0.335) - ts.anc_y))
+    r2_ring = [Vector((r2x + r2_c_inner[i] * math.cos(math.tau * i / n_s2) - ts.anc_wx,
+                       -(r2z + r2_c_inner[i] * math.sin(math.tau * i / n_s2) - ts.anc_wz),
+                       (hgt_b2[i] + 0.335) - ts.anc_y)) for i in range(n_s2)]
     for i in range(n_s2):
         j = (i + 1) % n_s2
         v1, v2 = r2_ring[i], r2_ring[j]
@@ -2139,26 +2475,21 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     for lx, lz, lyaw in [(-140.5, -686.4, -1.55), (-135.2, -669.2, 1.55), (-101.5, -667.5, 2.3), (-102.0, -689.0, -2.3)]:
         ub.add_german_streetlamp(ab, ts, asph, lx, lz, lyaw, M, height=8.8, pole_mat=M["GALV_WEATHERED"])
 
-    for ang_band in range(84):
-        a0, a1 = math.tau * ang_band / 84.0, math.tau * (ang_band + 1) / 84.0
+    for ang_band in range(96):
+        a0, a1 = math.tau * ang_band / 96.0, math.tau * (ang_band + 1) / 96.0
         r_out_a2 = 14.2
-        for rr in np.arange(13.0, 24.0, 0.10):
+        for rr in np.arange(13.0, 24.0, 0.08):
             if not asph.hits_live_asph(r2x + float(rr) * math.cos(a0), r2z + float(rr) * math.sin(a0)) and not asph.hits_live_asph(r2x + float(rr) * math.cos(a1), r2z + float(rr) * math.sin(a1)):
                 r_out_a2 = float(rr) + 0.03
                 break
-        for r_in_v, r_out_v in ((r_out_a2, r_out_a2 + 7.5), (r_out_a2 + 7.5, r_out_a2 + 19.5)):
+        for r_in_v, r_out_v in ((r_out_a2, r_out_a2 + 3.5), (r_out_a2 + 3.5, r_out_a2 + 8.0), (r_out_a2 + 8.0, r_out_a2 + 19.5)):
             q_pts = [
                 (r2x + r_in_v * math.cos(a0), r2z + r_in_v * math.sin(a0)),
                 (r2x + r_in_v * math.cos(a1), r2z + r_in_v * math.sin(a1)),
                 (r2x + r_out_v * math.cos(a1), r2z + r_out_v * math.sin(a1)),
                 (r2x + r_out_v * math.cos(a0), r2z + r_out_v * math.sin(a0)),
             ]
-            if asph.quad_hits(q_pts, pad_m=0.01):
-                continue
-            ps = [ub.world_to_local(ts, px, pz, dz=0.030, mode="max_ground") for px, pz in q_pts]
-            if (ps[1] - ps[0]).cross(ps[3] - ps[0]).z < 0:
-                ps = [ps[3], ps[2], ps[1], ps[0]]
-            ab.add_quad(ps[0], ps[1], ps[2], ps[3], [(p.x * 0.25, p.y * 0.25) for p in ps], M["LAWN_GRASS"], smooth=True)
+            _emit_flush_quad_safe(ab, ts, asph, M["LAWN_GRASS"], q_pts, lift=0.014, uv_scale_quad=0.25, smooth=True)
 
     # Parallel dark-asphalt cycleway/footpath & PBR grass verges along western Altenritter Str. (stopping clear of NE roundabout throat!)
     aw_v = [e for e in sec["alt_west_edges"] if e["x"] <= -162.0]
@@ -2449,12 +2780,8 @@ def build_sector_4b_streetscape_sds_fea(sec, anchor, asph, boxes):
             p_a, p_b = seg_pts[i_bw], seg_pts[i_bw + 1]
             if asph.hits(p_a[0], p_a[1], pad_m=0.75) or asph.hits(p_b[0], p_b[1], pad_m=0.75):
                 continue
+            # Ground-based tall bush bulge (pure alpha-MASK cards grounded at FSB, replaces old elevated crown cluster -> 0 floaters)
             ub.add_organic_hedge_world(ab, ts, asph, p_a, p_b, M, width=1.45, height=2.95, seed=5810 + i_bw * 13, leaf_card_size=0.62)
-            mx_bw, mz_bw = 0.5 * (p_a[0] + p_b[0]), 0.5 * (p_a[1] + p_b[1])
-            ub.add_organic_shrub_cluster(
-                ab, ub.world_to_local(ts, mx_bw, mz_bw + 0.35, dz=1.95, mode="max_ground"),
-                radius=1.55, height=1.75, M=M, seed=5920 + i_bw * 17, n_cards=24,
-            )
 
     # 7. HERO GLATZER STRASSE 2.2m IVY-DRAPED NOISE BARRIER WALL! (1:1 step_68_shot_2.png!)
     ss = sec["sds_south_edges"]
@@ -2624,8 +2951,8 @@ def build_sector_4b_streetscape_sds_fea(sec, anchor, asph, boxes):
                 px, pz = e["x"], e["zs"] + 3.55
                 if not asph.hits(px, pz, pad_m=0.8):
                     pc = ub.world_to_local(ts, px, pz, dz=-0.05, mode="max_ground")
-                    ab.add_obox(pc, u0, n0, -1.2, 1.2, -0.95, 0.95, -0.55, 0.16, M["CURB_GRANITE"], uv=1.5)
-                    ab.add_obox(pc, u0, n0, -1.05, 1.05, -0.80, 0.80, -0.55, 0.18, M["LAWN_GRASS"], uv=1.5)
+                    ab.add_obox(pc, u0, n0, -1.2, 1.2, -0.95, 0.95, -0.55, 0.060, M["CURB_GRANITE"], uv=1.5)
+                    ab.add_obox(pc, u0, n0, -1.05, 1.05, -0.80, 0.80, -0.55, 0.062, M["LAWN_GRASS"], uv=1.5)
 
     ub.ground_and_to_object(ab, ts, "bz_z1_streetscape_sds_fea", mats)
     return ub.export_and_validate_sector_glb("bz_z1_streetscape_sds_fea")
@@ -2839,7 +3166,26 @@ def main():
     _, reports["bz_z1_roundabouts_altenritter"] = build_sector_4a_roundabouts_altenritter(sec4, manifest["sectors"]["bz_z1_roundabouts_altenritter"]["anchor"], asph, boxes)
     _, reports["bz_z1_streetscape_sds_fea"] = build_sector_4b_streetscape_sds_fea(sec4, manifest["sectors"]["bz_z1_streetscape_sds_fea"]["anchor"], asph, boxes)
 
-    coll_path = rc.export_collision_boxes("Z1", boxes)
+    # Self-contained collision export inside uf3_west_ultra/exports/ (NEVER overwrite collision_boxes/z1_collisions.json).
+    export_dir = os.path.join(BASE_DIR, "exports")
+    os.makedirs(export_dir, exist_ok=True)
+    coll_path = os.path.join(export_dir, "z1_collisions_local.json")
+    clean_boxes = []
+    for item in boxes:
+        entry = dict(item)
+        if "aabb" not in entry:
+            hw = 0.5 * float(entry["width"])
+            hl = 0.5 * float(entry["length"])
+            rad = math.radians(float(entry.get("yawDeg", 0.0)))
+            cc, ss = abs(math.cos(rad)), abs(math.sin(rad))
+            rx = hl * cc + hw * ss
+            rz = hl * ss + hw * cc
+            cx, cz = float(entry["cx"]), float(entry["cz"])
+            entry["aabb"] = [round(cx - rx, 2), round(cx + rx, 2), round(cz - rz, 2), round(cz + rz, 2)]
+        clean_boxes.append(entry)
+    with open(coll_path, "w", encoding="utf-8") as f:
+        json.dump({"zone": "Z1", "zone_id": manifest.get("zone_id", "bz_west_ring_parkstadion"),
+                   "count": len(clean_boxes), "boxes": clean_boxes}, f, indent=2, ensure_ascii=True)
     print(f"\n=== EXPORTED {len(boxes)} COLLISION BOXES -> {coll_path} ===")
 
     with open(UF3_MANIFEST_JSON, "w", encoding="utf-8") as f:

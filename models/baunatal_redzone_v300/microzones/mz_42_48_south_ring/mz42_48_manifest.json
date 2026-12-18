@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4946,
+    "size_mib": 2.348,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -997,8 +997,8 @@
       335.0
     ],
     [
-      560.6,
-      339.6
+      564.5,
+      325.5
     ],
     [
       646.8,
@@ -1603,11 +1603,21 @@
         "name": "A_Beeth_N",
         "rect": [
           648.6,
-          660.4,
-          235.86,
+          655.6,
+          236.5,
           240.55
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "A_Beeth_N_pad",
+        "rect": [
+          655.6,
+          656.75,
+          239.0,
+          240.55
+        ],
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_Beeth_S",
@@ -1617,67 +1627,67 @@
           257.25,
           262.0
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_NorthDuerer",
         "rect": [
           640.9,
-          650.2,
+          647.8,
           159.75,
-          162.3
+          161.25
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_Duerer_S",
         "rect": [
           705.8,
-          717.8,
+          712.25,
           159.75,
-          163.2
+          160.95
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_KollwitzC",
         "rect": [
           634.0,
-          647.2,
+          639.6,
           181.4,
-          184.2
+          182.9
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_KollwitzC_E",
         "rect": [
           644.4,
-          647.2,
-          173.8,
-          181.4
+          645.95,
+          173.9,
+          178.6
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_KollwitzS",
         "rect": [
           613.3,
-          622.7,
+          617.3,
           191.1,
-          193.8
+          192.8
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_Haydn_E",
         "rect": [
-          735.5,
+          735.7,
           740.0,
           353.5,
           359.2
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_MC_S_front",
@@ -1687,67 +1697,107 @@
           179.85,
           183.8
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_MC_S_west",
         "rect": [
-          1017.3,
+          1017.8,
           1026.35,
           179.3,
           183.8
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_MC_W_yard",
         "rect": [
           1026.45,
           1030.15,
-          168.6,
+          171.4,
           179.7
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
-        "name": "A_M48_court",
+        "name": "A_M48_court_W",
         "rect": [
           1004.35,
-          1018.6,
+          1007.2,
           257.35,
           260.68
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
-        "name": "A_M48_W_walk",
+        "name": "A_M48_doorS",
+        "rect": [
+          1007.2,
+          1008.85,
+          257.35,
+          258.2
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "A_M48_court_E1",
+        "rect": [
+          1012.35,
+          1018.6,
+          257.35,
+          259.0
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "A_M48_court_E2",
+        "rect": [
+          1011.05,
+          1018.6,
+          259.0,
+          260.68
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "A_M48_W_N",
         "rect": [
           1002.1,
           1004.35,
           257.35,
+          264.2
+        ],
+        "max_above_fsb_m": 0.022
+      },
+      {
+        "name": "A_M48_W_S",
+        "rect": [
+          1002.2,
+          1004.35,
+          271.6,
           273.35
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_M48_S",
         "rect": [
-          1002.0,
+          1006.5,
           1018.1,
           273.35,
           277.8
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
-        "name": "A_M48_N_court",
+        "name": "A_M48_N",
         "rect": [
           1004.5,
-          1020.6,
+          1018.9,
           241.4,
           244.15
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "A_M48_E_gar",
@@ -1757,115 +1807,99 @@
           267.6,
           270.6
         ],
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner_W_foot",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner_E_foot",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner_E_entry",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner6_E2",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner_lane_a",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner_lane_b",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner2_S",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Wagner4_S",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_W4R_E",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_W4R_S_front",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_W4R_east",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Beeth_E_gar",
-        "max_above_fsb_m": 0.025
-      },
-      {
-        "name": "W_NorthD_link",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_NorthD_E_gar",
-        "max_above_fsb_m": 0.025
-      },
-      {
-        "name": "W_Duerer_link",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Duerer_W_gar",
-        "max_above_fsb_m": 0.025
-      },
-      {
-        "name": "W_KollW_link2",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_KollC_W_gar",
-        "max_above_fsb_m": 0.025
-      },
-      {
-        "name": "W_KollS_link",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_KollS_E_gar",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Haydn_E_door",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Haydn_E_stair",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Haydn_W_front",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Haydn_N_gar",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_MC_link_E",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_M48_N_link",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_M48_P_to_road",
-        "max_above_fsb_m": 0.025
+        "max_above_fsb_m": 0.022
       },
       {
         "name": "W_Haydn_retain",
@@ -1929,55 +1963,73 @@
         "seed": 4201,
         "runs": 1,
         "height": 1.15,
-        "width": 0.78
+        "width": 0.78,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4202,
         "runs": 1,
         "height": 1.1,
-        "width": 0.75
+        "width": 0.75,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4204,
         "runs": 1,
         "height": 1.1,
-        "width": 0.75
+        "width": 0.75,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4205,
         "runs": 1,
         "height": 1.12,
-        "width": 0.78
+        "width": 0.78,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4207,
         "runs": 1,
         "height": 1.1,
-        "width": 0.76
+        "width": 0.76,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4208,
         "runs": 1,
         "height": 1.08,
-        "width": 0.75
+        "width": 0.75,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4211,
         "runs": 1,
         "height": 1.12,
-        "width": 0.78
+        "width": 0.78,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4210,
         "runs": 1,
         "height": 1.12,
-        "width": 0.78
+        "width": 0.78,
+        "leaf_layers": 3,
+        "solid_core": false
       },
       {
         "seed": 4213,
         "runs": 1,
         "height": 1.08,
-        "width": 0.75
+        "width": 0.75,
+        "leaf_layers": 3,
+        "solid_core": false
       }
     ]
   }

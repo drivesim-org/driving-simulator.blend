@@ -389,12 +389,20 @@ def build_aquapark(ab, mb, ts, coll):
         ab.add_window_band(ce - u_aq * (eL * 0.5), n_aq, -eW * 0.36, eW * 0.36, zf0, zf1, M_THA7, M_DARKF, M_GALV, win_w=1.7, gap=1.1, seed=113, floor_idx=fl, kind="office", spandrel_mat=M_SPAND, depth=0.20)
     ab.add_ribbon_window(ce - n_aq * (eW * 0.5), -u_aq, -eL * 0.44, eL * 0.20, z_min_e - 1.6, z_avg_e + 3.45, M_THA7, M_DARKF, M_SPAND, mullion_step=1.7, seed=114, floor_idx=0, spandrel_h=0.30, depth=0.20)
     lib.add_collision(coll, "z2_aquapark_entrance_block", "building", ex, ez, eL, eW, yaw_aq, ts.anc_y + z_avg_e, eH + 0.45)
+    # Crimson-red NW corner tower box (comp 31 / 336.5,-708.5) and projecting entrance stair/ramp canopy apron
+    lib.add_collision(coll, "z2_aquapark_nw_red_tower", "building", 342.2, -714.8, 8.3, 8.3, yaw_aq, ts.anc_y + z_avg_e, 11.98)
+    lib.add_collision(coll, "z2_aquapark_entrance_stair_canopy", "structure", 346.5, -718.0, 18.0, 7.4, yaw_aq, ts.anc_y + z_min_e, 4.20)
 
     # ICONIC Crimson-Red Bubble-Dimpled NW Corner Tower!
     tx, tz, tL, tW, tH = 342.2, -714.8, 6.3, 6.3, 11.6
     ct = Vector((*lib.w2l_xy(ts, tx, tz), 0.0))
     ab.add_obox(ct, u_aq, n_aq, -tL * 0.5, tL * 0.5, -tW * 0.5, tW * 0.5, z_min_e - lib.SKIRT_DEPTH, z_avg_e + tH, M_RED_BUB, uv=3.1, skip_top=True)
     ab.add_parapet_roof(ct, u_aq, n_aq, -tL * 0.5, tL * 0.5, -tW * 0.5, tW * 0.5, z_avg_e + tH, M_GRAV_D, M_RED_BUB, M_GALV, 0.38, 0.28)
+    # Corner polish: crisp galvanized vertical corner guard pilasters + dark aluminum horizontal trims on street-facing NW corners
+    for _cx_s, _cy_s in ((-tL * 0.5 + 0.08, -tW * 0.5 + 0.08), (-tL * 0.5 + 0.08, tW * 0.5 - 0.08), (tL * 0.5 - 0.08, -tW * 0.5 + 0.08)):
+        ab.add_obox(ct + u_aq * _cx_s + n_aq * _cy_s, u_aq, n_aq, -0.11, 0.11, -0.11, 0.11, z_avg_e + 0.15, z_avg_e + tH - 0.05, M_GALV, uv=1.5)
+    for _zl_b in (z_avg_e + 3.85, z_avg_e + 7.40):
+        ab.add_obox(ct, u_aq, n_aq, -tL * 0.5 - 0.03, tL * 0.5 + 0.03, -tW * 0.5 - 0.03, tW * 0.5 + 0.03, _zl_b - 0.08, _zl_b + 0.08, M_ALUM, uv=2.0, skip_top=False, skip_bottom=False)
     lib.add_collision(coll, "z2_aquapark_red_tower", "building", tx, tz, tL, tW, yaw_aq, ts.anc_y + z_avg_e, tH + 0.38)
 
     # Projecting 'AquaPark Baunatal' Entrance Canopy + Concrete Steps & ADA Ramp
@@ -416,11 +424,16 @@ def build_aquapark(ab, mb, ts, coll):
         z_s = z_avg_e + 0.44 - step_i * 0.15
         y_f = -2.6 - step_i * 0.42
         ab.add_obox(can_c, u_aq, n_aq, -6.5, 4.0, y_f - 0.42, 2.4, z_min_e - 1.0, z_s, M_CONC, uv=2.5)
-    # Double handrails on stairs & ADA ramp
+    # Double handrails on stairs & ADA ramp with intermediate baluster pickets
     for rx_s in (-6.3, 3.9):
         ab.add_cyl(pt_can(rx_s, -2.6, z_avg_e + 0.44), pt_can(rx_s, -2.6, z_avg_e + 1.38), 0.035, 0.035, 6, M_GALV)
         ab.add_cyl(pt_can(rx_s, -4.2, z_avg_e - 0.05), pt_can(rx_s, -4.2, z_avg_e + 0.90), 0.035, 0.035, 6, M_GALV)
         ab.add_cyl(pt_can(rx_s, -2.6, z_avg_e + 1.35), pt_can(rx_s, -4.2, z_avg_e + 0.88), 0.032, 0.032, 6, M_GALV)
+        for _bf in (0.33, 0.67):
+            _yb = -2.6 + (-4.2 + 2.6) * _bf
+            _zb_b = z_avg_e + 0.40 * (1.0 - _bf) + 0.02 * _bf
+            _zt_b = z_avg_e + 1.35 * (1.0 - _bf) + 0.88 * _bf
+            ab.add_cyl(pt_can(rx_s, _yb, _zb_b), pt_can(rx_s, _yb, _zt_b), 0.020, 0.020, 6, M_GALV)
     ab.add_obox(can_c, u_aq, n_aq, 4.0, 10.6, -4.1, -2.5, z_min_e - 1.0, z_avg_e + 0.26, M_CONC, uv=2.5)
     for ry_r in (-4.05, -2.55):
         ab.add_cyl(pt_can(4.1, ry_r, z_avg_e + 0.26), pt_can(4.1, ry_r, z_avg_e + 1.22), 0.035, 0.035, 6, M_GALV)
@@ -498,6 +511,7 @@ def build_aquapark(ab, mb, ts, coll):
     ab.add_parapet_roof(ccf, u_aq, n_aq, -6.75, 6.75, -11.0, 11.0, z_ac + 5.2, M_BITUMEN, M_LGREY, M_GALV, 0.35, 0.30)
     _add_rooftop_hvac_assembly(ab, ccf + n_aq * 2.5, n_aq, -u_aq, z_ac + 5.2, 4.4, 2.2, 1.10, M_GALV, M_ALUM, M_DARKF, n_fans=2, duct_len=4.5, duct_dir_y=-1.0)
     ab.add_ribbon_window(ccf - u_aq * 6.75, n_aq, -9.5, 9.5, z_mc - 1.6, z_ac + 4.1, M_THA7, M_DARKF, M_SPAND, mullion_step=1.9, seed=135, floor_idx=0, depth=0.20)
+    lib.add_collision(coll, "z2_aquapark_cafeteria_annex", "building", cfx, cfz, 13.8, 22.4, yaw_aq, ts.anc_y + z_ac, 5.8)
 
     # 6. Pyramid Pavilion + Tall Slide Tower + INTERLOCKING ORANGE & YELLOW SPIRAL WATERSLIDES!
     px, pz = 376.0, -650.0
@@ -809,6 +823,8 @@ def build_max_riegel_and_ksv(ab, mb, ts, coll):
             ab.add_obox(cm + u_mr * sx + n_mr * sy, u_mr, n_mr, -4.2, 4.2, -1.8, 1.8, z_avg_m + mH - 0.05, z_avg_m + mH + 0.72, M_WHITE, uv=2.0, face_mats={"+z": M_SKY})
     ab.add_obox(cm + u_mr * (-6.0), u_mr, n_mr, -3.0, 3.0, -2.0, 2.0, z_avg_m + mH, z_avg_m + mH + 1.5, M_LGREY, uv=2.0, face_mats={"+z": M_GALV})
     lib.add_collision(coll, "z2_max_riegel_halle", "building", mx, mz, mL, mW + 7.5, yaw_mr, ts.anc_y + z_avg_m, mH + 0.50)
+    # Projecting 1F north entrance glazed arcade & fascia canopy (comps 108/109/110 at z ~ -688.3)
+    lib.add_collision(coll, "z2_max_riegel_entrance_arcade", "structure", 507.0, -684.8, 44.0, 10.0, yaw_mr, ts.anc_y + z_avg_m, 4.35)
 
     # 4. KSV Sportwelt (Altenritter Str. 37, x=534..565, z=-692..-632 — matched 1:1 to west/step_18.png!)
     # 4a. Low 1F glazed connector wing linking Max-Riegel-Halle to KSV (west/step_18.png right!)
@@ -836,6 +852,10 @@ def build_max_riegel_and_ksv(ab, mb, ts, coll):
     ab.add_obox(cv, u_mr, n_mr, -vL * 0.5, vL * 0.5, -vW * 0.5, vW * 0.5, z_mk - lib.SKIRT_DEPTH, z_ak + 3.60, M_WHITE, uv=3.0, skip_top=True)
     ab.add_obox(cv, u_mr, n_mr, -vL * 0.5 - 0.45, vL * 0.5 + 0.45, -vW * 0.5 - 0.55, vW * 0.5 + 0.1, z_ak + 3.60, z_ak + vH, M_LGREY, uv=2.5, skip_bottom=False, face_mats={"+z": M_GRAV_D, "-z": M_WHITE})
     ab.add_ribbon_window(cv - n_mr * (vW * 0.5), -u_mr, -vL * 0.46, vL * 0.46, z_mk - 1.6, z_ak + 3.48, M_THA7, M_ALUM, M_SPAND, mullion_step=1.70, seed=175, floor_idx=0, spandrel_h=0.0, depth=0.20)
+    # Corner trim fins & threshold plinth on KSV entrance vestibule corners
+    for _vx_c in (-vL * 0.5 - 0.42, vL * 0.5 + 0.42):
+        ab.add_obox(cv + u_mr * _vx_c, u_mr, n_mr, -0.09, 0.09, -vW * 0.5 - 0.56, -vW * 0.5 - 0.42, z_mk - 0.4, z_ak + vH + 0.02, M_GALV, uv=1.5)
+    ab.add_obox(cv - n_mr * (vW * 0.5 + 0.58), u_mr, n_mr, -vL * 0.5 - 0.42, vL * 0.5 + 0.42, -0.22, 0.22, z_mk - 0.20, z_ak + 0.16, M_PLINTH, uv=1.8)
 
     def pt_v(x, y, z):
         return cv + u_mr * x + n_mr * y + UP * z
@@ -854,7 +874,14 @@ def build_max_riegel_and_ksv(ab, mb, ts, coll):
     ab.add_parapet_roof(csg, u_mr, n_mr, -sgL * 0.5, sgL * 0.5, -sgW * 0.5, sgW * 0.5, z_asg + sgH, M_CREAM, M_WHITE, M_GALV, 0.45, 0.35)
     ab.add_ribbon_window(csg + n_mr * (sgW * 0.5), u_mr, -sgL * 0.42, sgL * 0.42, z_asg + 5.2, z_asg + 7.4, M_THA7, M_DARKF, M_SPAND, mullion_step=2.0, seed=178, floor_idx=1, depth=0.20)
     ab.add_ribbon_window(csg + u_mr * (sgL * 0.5), -n_mr, -sgW * 0.40, sgW * 0.40, z_asg + 5.2, z_asg + 7.4, M_THA7, M_DARKF, M_SPAND, mullion_step=2.0, seed=179, floor_idx=1, depth=0.20)
-    lib.add_collision(coll, "z2_ksv_sportwelt", "building", 553.0, -662.0, 21.0, 60.0, yaw_mr, ts.anc_y + z_ak, sgH + 0.45)
+    # 4e. Corrected per-wing KSV Sportwelt collision boxes matching the exact geometry footprints:
+    # - Main 2F fitness block (comp 23 actual center 552.5,-666.0, size 20.1 x 42.5 x 11.5)
+    # - South gym extension (comp 25 at 554.5,-638.8, 18.7 x 13.5 x 12.5)
+    # - Low 1F glazed link wing & projecting entrance vestibule
+    lib.add_collision(coll, "z2_ksv_sportwelt", "building", kx, kz, kL, kW, yaw_mr, ts.anc_y + z_ak, kH + 0.95)
+    lib.add_collision(coll, "z2_ksv_south_gym_extension", "building", sgx, sgz, sgL, sgW, yaw_mr, ts.anc_y + z_asg, sgH + 0.95)
+    lib.add_collision(coll, "z2_ksv_link_wing", "building", cnx, cnz, 11.6, 34.0, yaw_mr, ts.anc_y + z_acn, 4.4)
+    lib.add_collision(coll, "z2_ksv_entrance_vestibule", "structure", vx, vz, vL, vW, yaw_mr, ts.anc_y + z_ak, 4.4)
 
 
 def main():

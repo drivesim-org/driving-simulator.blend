@@ -926,251 +926,116 @@ class ArchBuilder:
 
     def add_organic_hedge_world(self, ts, guard, p0_wxz, p1_wxz, core_mat, leaf_mat, width=0.80, height=1.18, seed=101, leaf_card_size=0.52, pad=0.45):
         """
-        Organic trimmed German Formhecke hedge with dense ground-connected dark core and
-        every botanical leaf card corner welded onto a core vertex (zero detached floating cards).
+        Organic trimmed German Formhecke built ONLY from double-sided alphaMode='MASK'
+        botanical leaf cards (zero opaque core geometry, strictly 3 leaf layers per station):
+          - Layer 1: left flank leaf-card strip spanning ground (-0.35 m) to crown
+          - Layer 2: right flank leaf-card strip spanning ground (-0.35 m) to crown
+          - Layer 3: organic crown leaf-card strip sharing exact corner vertices with both flanks
+          - Grounded end caps sharing exact corner vertices (welded cluster, zero floating cards)
         """
         dxw = p1_wxz[0] - p0_wxz[0]
         dzw = p1_wxz[1] - p0_wxz[1]
         Lw = math.hypot(dxw, dzw)
         if Lw < 0.4:
             return
-        yaw_w = math.atan2(dzw, dxw)
         n_chk = max(2, int(math.ceil(Lw / 2.0)))
         for k in range(n_chk + 1):
             t = k / n_chk
             if guard.hit_pt(p0_wxz[0] + dxw * t, p0_wxz[1] + dzw * t, pad=pad + width * 0.5):
                 return
-
         p0_xy = w2l_xy(ts, p0_wxz[0], p0_wxz[1])
         p1_xy = w2l_xy(ts, p1_wxz[0], p1_wxz[1])
-
-        def z_fn(lx, ly):
-            wx = ts.anc_wx + lx
-            wz = ts.anc_wz - ly
-            return ts.surface_y(wx, wz, mode="hgt") - ts.anc_y
-
-        rng = random.Random(seed)
         dx, dy = p1_xy[0] - p0_xy[0], p1_xy[1] - p0_xy[1]
         L = math.hypot(dx, dy)
         if L < 0.2:
             return
+        rng = random.Random(seed)
         ux, uy = dx / L, dy / L
         nx, ny = -uy, ux
         U = Vector((ux, uy, 0.0))
         N = Vector((nx, ny, 0.0))
-        cw = width * 0.40
-        ch = height * 0.88
-
-        # 1. Dense ground-connected core cage (rings every ~0.42 m, 4 heights x 2 faces)
-        n_ring = max(2, int(math.ceil(L / 0.42)))
-        ring_h_fr = (0.0, 0.34, 0.68, 1.0)
-        core_cols = []
-        for ic in range(n_ring + 1):
-            t = ic / float(n_ring)
+        hw = width * 0.42
+        step_s = max(0.30, leaf_card_size * 0.72)
+        n_st = max(2, int(math.ceil(L / step_s)))
+        hu = max(0.5 * (L / float(n_st)) * 1.42, leaf_card_size * 0.34)
+        v_rep = max(1.0, round(height / 0.56))
+        uv = [(0.0, 0.0), (1.0, 0.0), (1.0, v_rep), (0.0, v_rep)]
+        uv_cap = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+        stations = []
+        for ic in range(n_st + 1):
+            t = ic / float(n_st)
             cx = p0_xy[0] + dx * t
             cy = p0_xy[1] + dy * t
             wx_c = ts.anc_wx + cx
             wz_c = ts.anc_wz - cy
-            z0 = ts.surface_y(wx_c, wz_c, mode="hgt") - ts.anc_y
-            z_base = _sample_min_ground(ts, wx_c, wz_c, r=width * 0.9) - ts.anc_y - 0.95
-            col = []
-            for ih, fr in enumerate(ring_h_fr):
-                zz = z_base if ih == 0 else (z0 + ch * fr)
-                # uv along length / height
-                col.append(Vector((cx - nx * cw, cy - ny * cw, zz)))
-                col.append(Vector((cx + nx * cw, cy + ny * cw, zz)))
-            core_cols.append(col)
-        s_arc = [L * ic / float(n_ring) for ic in range(n_ring + 1)]
-        for ic in range(n_ring):
-            s0, s1 = s_arc[ic], s_arc[ic + 1]
-            c0, c1 = core_cols[ic], core_cols[ic + 1]
-            for ih in range(len(ring_h_fr) - 1):
-                a0, b0 = c0[2 * ih], c0[2 * ih + 1]
-                a1, b1 = c1[2 * ih], c1[2 * ih + 1]
-                # front/back sides and both faces (double-sided core strips)
-                self._core_face([a0, a1, c1[2 * ih + 2], c0[2 * ih + 2]], [(s0, ih), (s1, ih), (s1, ih + 1), (s0, ih + 1)], core_mat)
-                self._core_face([b0, c0[2 * ih + 2], c1[2 * ih + 2], b1], [(s0, ih), (s0, ih + 1), (s1, ih + 1), (s1, ih)], core_mat)
-            # top cap
-            self._core_face([c0[6], c0[7], c1[7], c1[6]], [(s0, 0), (s0, 1), (s1, 1), (s1, 0)], core_mat)
-        # end caps
-        for ic, flip in ((0, False), (n_ring, True)):
-            c = core_cols[ic]
-            for ih in range(len(ring_h_fr) - 1):
-                pts = [c[2 * ih], c[2 * ih + 1], c[2 * ih + 3], c[2 * ih + 2]]
-                if flip:
-                    pts = pts[::-1]
-                self._core_face(pts, [(0, 0), (1, 0), (1, 1), (0, 1)], core_mat)
-
-        def _snap_card(corners, ic_hint=None):
-            # snap the corner closest to a nearby core vertex onto that core vertex
-            best = None
-            if ic_hint is None:
-                cols = core_cols
-            else:
-                cols = core_cols[max(0, ic_hint - 2): min(len(core_cols), ic_hint + 3)]
-            for col in cols:
-                for cv in col:
-                    for k, corner in enumerate(corners):
-                        d = (corner - cv).length_squared
-                        if best is None or d < best[0]:
-                            best = (d, k, cv)
-            if best is not None:
-                corners[best[1]] = best[2].copy()
-            return corners
-
-        # 2. Side & top botanical leaf clusters (every card anchored onto core cage)
-        n_vert = max(2, int(math.ceil(height / (leaf_card_size * 0.65))))
-        for i in range(n_ring + 1):
-            s = s_arc[i]
-            cx = p0_xy[0] + ux * s
-            cy = p0_xy[1] + uy * s
-            z0 = z_fn(cx, cy)
-            for side in (-1.0, 1.0):
-                for iv in range(n_vert):
-                    zh = (iv + rng.uniform(0.25, 0.85)) * (height / n_vert)
-                    pos = Vector((cx, cy, z0 + zh)) + N * (side * width * rng.uniform(0.38, 0.50))
-                    tilt = rng.uniform(-0.42, 0.42)
-                    yaw = rng.uniform(-0.45, 0.45)
-                    cu = (U * math.cos(yaw) + N * math.sin(yaw)).normalized()
-                    cv = (UP * math.cos(tilt) + N * (side * math.sin(tilt))).normalized()
-                    hs = leaf_card_size * rng.uniform(0.44, 0.60)
-                    corners = [
-                        pos - cu * hs - cv * hs,
-                        pos + cu * hs - cv * hs,
-                        pos + cu * hs + cv * hs,
-                        pos - cu * hs + cv * hs,
-                    ]
-                    _snap_card(corners, ic_hint=i)
-                    self.add_quad(corners[0], corners[1], corners[2], corners[3], [(0, 0), (1, 0), (1, 1), (0, 1)], leaf_mat)
-            pos_top = Vector((cx, cy, z0 + height * rng.uniform(0.92, 1.03))) + N * rng.uniform(-width * 0.22, width * 0.22)
-            ang = rng.uniform(0, math.pi)
-            cu = (U * math.cos(ang) + N * math.sin(ang) + UP * rng.uniform(-0.22, 0.22)).normalized()
-            cv = (-U * math.sin(ang) + N * math.cos(ang) + UP * rng.uniform(-0.22, 0.22)).normalized()
-            hs = leaf_card_size * rng.uniform(0.46, 0.62)
-            corners = [
-                pos_top - cu * hs - cv * hs,
-                pos_top + cu * hs - cv * hs,
-                pos_top + cu * hs + cv * hs,
-                pos_top - cu * hs + cv * hs,
-            ]
-            _snap_card(corners, ic_hint=i)
-            self.add_quad(corners[0], corners[1], corners[2], corners[3], [(0, 0), (1, 0), (1, 1), (0, 1)], leaf_mat)
-
-        # 3. End-cap botanical leaf cards (welded to end core rings)
-        rng_e = random.Random(seed + 9091)
-        n_w = max(2, int(math.ceil(width / (leaf_card_size * 0.55))))
-        n_h = max(2, int(math.ceil(height / (leaf_card_size * 0.55))))
-        for ic_e, sgn in ((0, -1.0), (n_ring, +1.0)):
-            col_e = core_cols[ic_e]
-            t_e = ic_e / float(n_ring)
-            ex, ey = p0_xy[0] + dx * t_e, p0_xy[1] + dy * t_e
-            z0 = z_fn(ex, ey)
-            for iw in range(n_w):
-                tw = ((iw + 0.5) / n_w - 0.5) * width * 0.82
-                for ih in range(n_h):
-                    zh = (ih + rng_e.uniform(0.25, 0.82)) * (height / n_h)
-                    pos = Vector((ex, ey, z0 + zh)) + U * (sgn * rng_e.uniform(0.02, 0.14)) + N * (tw + rng_e.uniform(-0.08, 0.08))
-                    yaw = rng_e.uniform(-0.38, 0.38)
-                    tilt = rng_e.uniform(-0.35, 0.35)
-                    cu = (N * math.cos(yaw) + U * math.sin(yaw)).normalized()
-                    cv = (UP * math.cos(tilt) + U * (sgn * math.sin(tilt))).normalized()
-                    hs = leaf_card_size * rng_e.uniform(0.46, 0.62)
-                    corners = [
-                        pos - cu * hs - cv * hs,
-                        pos + cu * hs - cv * hs,
-                        pos + cu * hs + cv * hs,
-                        pos - cu * hs + cv * hs,
-                    ]
-                    # snap one corner to end core ring vertex
-                    best = None
-                    for cvx in col_e:
-                        for k, corner in enumerate(corners):
-                            d = (corner - cvx).length_squared
-                            if best is None or d < best[0]:
-                                best = (d, k, cvx)
-                    if best is not None:
-                        corners[best[1]] = best[2].copy()
-                    self.add_quad(corners[0], corners[1], corners[2], corners[3], [(0, 0), (1, 0), (1, 1), (0, 1)], leaf_mat)
+            z_g = ts.surface_y(wx_c, wz_c, mode="hgt") - ts.anc_y
+            z_bot = z_g - 0.35
+            z_top = z_g + height + rng.uniform(-0.04, 0.06)
+            cxy = Vector((cx, cy, 0.0))
+            n_top_l = -(hw * rng.uniform(0.84, 0.98)) + rng.uniform(-0.04, 0.04)
+            n_top_r = +(hw * rng.uniform(0.84, 0.98)) + rng.uniform(-0.04, 0.04)
+            n_bot_l = -(hw * rng.uniform(1.04, 1.18)) + rng.uniform(-0.05, 0.05)
+            n_bot_r = +(hw * rng.uniform(1.04, 1.18)) + rng.uniform(-0.05, 0.05)
+            lb_a = cxy - U * hu + N * n_bot_l + Vector((0.0, 0.0, z_bot))
+            lb_b = cxy + U * hu + N * n_bot_l + Vector((0.0, 0.0, z_bot))
+            lt_a = cxy - U * hu + N * n_top_l + Vector((0.0, 0.0, z_top))
+            lt_b = cxy + U * hu + N * n_top_l + Vector((0.0, 0.0, z_top))
+            rb_a = cxy - U * hu + N * n_bot_r + Vector((0.0, 0.0, z_bot))
+            rb_b = cxy + U * hu + N * n_bot_r + Vector((0.0, 0.0, z_bot))
+            rt_a = cxy - U * hu + N * n_top_r + Vector((0.0, 0.0, z_top))
+            rt_b = cxy + U * hu + N * n_top_r + Vector((0.0, 0.0, z_top))
+            stations.append((lb_a, lb_b, lt_a, lt_b, rb_a, rb_b, rt_a, rt_b))
+            # Layer 1 + 2: grounded left/right flank leaf cards
+            self.add_quad(lb_a, lb_b, lt_b, lt_a, uv, leaf_mat)
+            self.add_quad(rb_a, rb_b, rt_b, rt_a, uv, leaf_mat)
+            # Layer 3: crown leaf card sharing exact top corners with both flanks
+            self.add_quad(lt_a, lt_b, rt_b, rt_a, uv, leaf_mat)
+        # Grounded welded end caps using exact end-station corner coordinates
+        st0 = stations[0]
+        st1 = stations[-1]
+        self.add_quad(st0[0], st0[4], st0[6], st0[2], uv_cap, leaf_mat)
+        self.add_quad(st1[1], st1[5], st1[7], st1[3], uv_cap, leaf_mat)
 
     def add_organic_shrub_world(self, ts, guard, wx, wz, core_mat, leaf_mat, radius=1.20, height=1.05, seed=303, pad=0.45):
-        """Multi-lobe organic 3D shrub mound with ground-connected core and anchored leaf cards."""
+        """
+        Organic 3D shrub mound built ONLY from four crossed double-sided alphaMode='MASK'
+        botanical leaf-card planes (4 leaf layers, zero opaque core geometry). Every plane
+        extends down to -0.35 m below local terrain, so each plane is naturally grounded.
+        """
         if guard.hit_pt(wx, wz, pad=pad + radius):
             return
         lx, ly = w2l_xy(ts, wx, wz)
-        z0 = ts.surface_y(wx, wz, mode="hgt") - ts.anc_y
-        z_base = _sample_min_ground(ts, float(wx), float(wz), r=radius * 1.15) - ts.anc_y - 0.95
-        center = Vector((lx, ly, z0))
+        z_g = ts.surface_y(wx, wz, mode="hgt") - ts.anc_y
+        z_bot = z_g - 0.35
+        z_top = z_g + height * 0.98
+        center_z = 0.5 * (z_bot + z_top)
+        hv = 0.5 * (z_top - z_bot)
         rng = random.Random(seed)
-
-        # Dense ground-connected dome core (8 azimuth x 4 elevation rings + apex)
-        n_az = 8
-        n_el = 4
-        rc_core = radius * 0.46
-        hc_core = height * 0.62
-        core_verts = []
-        ring_pts = []
-        # bottom grounding ring below terrain
-        bot_ring = []
-        for k in range(n_az):
-            a = 2.0 * math.pi * k / n_az
-            p = Vector((lx + math.cos(a) * rc_core * 0.98, ly + math.sin(a) * rc_core * 0.98, z_base + 0.02))
-            bot_ring.append(p)
-            core_verts.append(p)
-        prev = bot_ring
-        for ie in range(1, n_el + 1):
-            fr = ie / float(n_el)
-            rr = rc_core * math.cos(fr * math.pi * 0.48)
-            zz = hc_core * math.sin(fr * math.pi * 0.5)
-            cur = []
-            for k in range(n_az):
-                a = 2.0 * math.pi * (k + 0.5 * ie) / n_az
-                jr = rr * rng.uniform(0.88, 1.08)
-                p = center + Vector((math.cos(a) * jr, math.sin(a) * jr, zz))
-                cur.append(p)
-                core_verts.append(p)
-            ring_pts.append((prev, cur))
-            prev = cur
-        apex = center + UP * hc_core
-        core_verts.append(apex)
-        # build core faces
-        for r0, r1 in ring_pts:
-            for k in range(n_az):
-                kn = (k + 1) % n_az
-                self._core_face([r0[k], r0[kn], r1[kn], r1[k]], [(0, 0), (1, 0), (1, 1), (0, 1)], core_mat)
-        for k in range(n_az):
-            kn = (k + 1) % n_az
-            self._core_face([prev[k], prev[kn], apex], [(0, 0), (1, 0), (0.5, 1)], core_mat)
-
-        # 20 multi-angle exterior botanical leaf cards, each anchored to nearest core vertex
-        n_cards = max(16, int(round(18 * radius)))
-        for i in range(n_cards):
-            az = (2.0 * math.pi * i / n_cards) + rng.uniform(-0.25, 0.25)
-            el = rng.uniform(0.12, 1.28)
-            rr = radius * rng.uniform(0.45, 0.88)
-            pos = center + Vector((
-                math.cos(az) * math.cos(el) * rr,
-                math.sin(az) * math.cos(el) * rr,
-                0.18 + math.sin(el) * height * rng.uniform(0.65, 0.96),
+        hu = radius * 0.84
+        u_rep = max(1.0, round(2.0 * hu / 0.58))
+        v_rep = max(1.0, round((2.0 * hv) / 0.58))
+        uv = [(0.0, 0.0), (u_rep, 0.0), (u_rep, v_rep), (0.0, v_rep)]
+        Z = Vector((0.0, 0.0, 1.0))
+        for ip in range(4):
+            az = ip * (math.pi / 4.0) + rng.uniform(-0.10, 0.10)
+            cu_raw = Vector((math.cos(az), math.sin(az), 0.0))
+            perp = Vector((-math.sin(az), math.cos(az), 0.0))
+            tilt = rng.uniform(-0.16, 0.16)
+            cv = (Z * math.cos(tilt) + perp * math.sin(tilt)).normalized()
+            hs_u = hu * rng.uniform(0.88, 1.06)
+            hs_v = hv + radius * abs(math.sin(tilt)) + 0.04
+            pos = Vector((
+                lx + rng.uniform(-0.08, 0.08) * radius,
+                ly + rng.uniform(-0.08, 0.08) * radius,
+                center_z,
             ))
-            t_vec = Vector((-math.sin(az), math.cos(az), rng.uniform(-0.2, 0.2))).normalized()
-            n_rad = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))).normalized()
-            v_vec = n_rad.cross(t_vec).normalized()
-            hs = radius * rng.uniform(0.36, 0.52)
             corners = [
-                pos - t_vec * hs - v_vec * hs,
-                pos + t_vec * hs - v_vec * hs,
-                pos + t_vec * hs + v_vec * hs,
-                pos - t_vec * hs + v_vec * hs,
+                pos - cu_raw * hs_u - cv * hs_v,
+                pos + cu_raw * hs_u - cv * hs_v,
+                pos + cu_raw * hs_u + cv * hs_v,
+                pos - cu_raw * hs_u + cv * hs_v,
             ]
-            best = None
-            for cvx in core_verts:
-                for k, corner in enumerate(corners):
-                    d = (corner - cvx).length_squared
-                    if best is None or d < best[0]:
-                        best = (d, k, cvx)
-            if best is not None:
-                corners[best[1]] = best[2].copy()
-            self.add_quad(corners[0], corners[1], corners[2], corners[3], [(0, 0), (1, 0), (1, 1), (0, 1)], leaf_mat)
+            self.add_quad(corners[0], corners[1], corners[2], corners[3], uv, leaf_mat)
 
     # ==========================================================================
     # GERMAN CURBS, GULLYS, W-BEAM GUARDRAILS, LEITPFOSTEN & PBR EMBANKMENTS

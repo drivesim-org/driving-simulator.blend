@@ -2,17 +2,17 @@
   "id": "uf1_hotel_scirocco_corners",
   "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_hotel_scirocco_corners.glb",
   "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/uf1_scirocco_roundabout/exports/uf1_hotel_scirocco_corners.blend",
-  "size_mib": 3.334,
-  "verts": 68921,
-  "polys": 18232,
-  "materials": 43,
+  "size_mib": 3.43,
+  "verts": 61743,
+  "polys": 16288,
+  "materials": 42,
   "hard_gates": {
     "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_hotel_scirocco_corners.glb",
     "errors": [],
-    "size_mib": 3.334,
-    "image_count": 27,
+    "size_mib": 3.43,
+    "image_count": 24,
     "mesh_count": 1,
-    "material_count": 42
+    "material_count": 41
   },
   "buildings": 17,
   "masks": [
