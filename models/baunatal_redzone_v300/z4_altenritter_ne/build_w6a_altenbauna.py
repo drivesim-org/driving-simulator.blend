@@ -1105,6 +1105,7 @@ def build_w6a_altenritter_buildings(data, collisions, guard):
     bldgs = [b for b in data["buildings"] if b["group"] == "altenritter" and float(b["cx"]) >= 780.0 and b["id"] not in _SKIP_BLDG_IDS]
     for bi, b in enumerate(bldgs):
         role = b["role"]
+        bid = b["id"]
         addr = b.get("addr", "")
         for wi, w_raw in enumerate(b["wings"]):
             w = _safe_wing_w6a(guard, w_raw, extra_pad=1.45, min_wx=780.55, max_wz=-440.55)
@@ -1218,18 +1219,45 @@ def build_w6a_altenritter_buildings(data, collisions, guard):
                 )
                 z_base = z_mid
 
-            # 6. FEUERWEHR BAUNATAL-ALTENBAUNA (Heinrich-Nordhoff-Str 1)
+            # 6. FREIWILLIGE FEUERWEHR ALTENBAUNA (Aueweg 1, OSM 199991218: building=fire_station!)
+            elif bid == "z4_b055":
+                z_bot = z_min - SKIRT_DEPTH
+                # Real Feuerwehr Altenbauna is a long single/double-storey red-brick fire station
+                # with a wide vehicle-bay hall facing Aueweg (west) and a low dark flat roof.
+                h_fh = max(5.8, min(7.4, float(w["h_tot"]) * 0.58))
+                z_wt = z_mid + h_fh
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_bot, z_mid + 0.55, M["PLINTH"], uv=2.8)
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_mid + 0.55, z_wt, M["RED_BRICK"], uv=3.0)
+                zb.add_flat_roof_parapet(ab, c, u, n, hl, hw, z_wt, M["FLAT_GRAVEL"], M["ANTHRACITE"], ph=0.42, pt_w=0.22)
+                # 4 wide red/steel sectional apparatus bays across the long side facing Altenritter (west/north)
+                road_side = _pick_road_side(u, n, cx, cz, 1225.0, -560.0)
+                fc0, fu, fn, span = _face_frame(c, u, n, hl, hw, road_side)
+                n_bays_fh = max(2, min(5, int(span / 7.2)))
+                bay_w = min(3.3, (span - 2.2) / n_bays_fh - 0.45)
+                for di in range(n_bays_fh):
+                    off = -0.5 * (n_bays_fh * (bay_w + 0.45)) + (di + 0.5) * (bay_w + 0.45)
+                    dc = fc0 + fu * off + UP * (z_mid + 2.55)
+                    ab.add_obox(dc, fu, fn, -bay_w * 0.5, bay_w * 0.5, 0.01, 0.10, -2.25, 2.15, M["GARAGE_DOOR"], uv=bay_w, skip_bottom=False)
+                    ab.add_obox(dc + fu * (-bay_w * 0.5 - 0.09), fu, fn, -0.09, 0.09, 0.0, 0.18, -2.35, 2.25, M["FIRE_RED"], uv=1.0, skip_bottom=False)
+                    ab.add_obox(dc + fu * (bay_w * 0.5 + 0.09), fu, fn, -0.09, 0.09, 0.0, 0.18, -2.35, 2.25, M["FIRE_RED"], uv=1.0, skip_bottom=False)
+                    ab.add_obox(dc + UP * 2.34, fu, fn, -bay_w * 0.5 - 0.18, bay_w * 0.5 + 0.18, 0.0, 0.18, -0.10, 0.14, M["FIRE_RED"], uv=1.0, skip_bottom=False)
+                    ab.add_ground_sliver(dc + fu * (-bay_w * 0.5 - 0.09) + UP * (z_mid + 0.10), M["FIRE_RED"], z_bot - 0.5)
+                # Small hose-drying tower & upper personnel windows
+                tt = c - u * (hl - 3.0)
+                tz_h = z_mid + max(9.2, h_fh + 2.6)
+                ab.add_obox(tt, u, n, -1.8, 1.8, -hw * 0.55, hw * 0.55, z_bot, tz_h, M["RED_BRICK"], uv=2.6)
+                ab.add_obox(tt, u, n, -2.0, 2.0, -hw * 0.60, hw * 0.60, tz_h, tz_h + 0.36, M["ANTHRACITE"], uv=1.6, skip_bottom=False)
+                zb.add_facade_windows(ab, c + u * 2.0, u, n, hl - 2.6, hw, z_mid + 0.55, 1, h_fh - 0.9,
+                                      M["WIN_THA7"], M["WHITE_FRAME"], M["ALUM_SILL"], seed=seed, bay_step=4.2, win_w=1.25, win_h=1.2)
+                z_base, h_use = z_mid, tz_h + 0.36 - z_mid
+
+            # 6B. HEINRICH-NORDHOFF-STRASSE 1 (OSM 202912801: ordinary residential house beside the fire station)
             elif role == "feuerwehr_altenbauna":
                 road_side = _pick_road_side(u, n, cx, cz, 1205.0, -580.0)
                 z_base, h_use = build_upgraded_wing(
-                    w, M["RED_BRICK"], M["ROOF_CLAY"], seed=seed, roof_type="hipped",
-                    plinth_h=0.45, frame_mat=M["WHITE_FRAME"],
+                    w, M["STUCCO_CREAM"], M["ROOF_CLAY"], seed=seed, roof_type="hipped" if float(w["h_tot"]) < 10.0 else "pitched",
+                    plinth_h=0.45, frame_mat=M["WHITE_FRAME"], add_balc_side=road_side,
                 )
-                fc0, fu, fn, span = _face_frame(c, u, n, hl, hw, road_side)
-                for di in (-1, 0, 1):
-                    dc = fc0 + fu * (di * min(3.4, span * 0.28)) + UP * (z_mid + 1.85)
-                    ab.add_obox(dc, fu, fn, -1.38, 1.38, 0.01, 0.08, z_min - SKIRT_DEPTH - 0.1 - (z_mid + 1.85), 1.75, M["GARAGE_DOOR"], uv=2.7)
-                    ab.add_obox(dc, fu, fn, -1.46, 1.46, 0.0, 0.16, 1.75, 2.08, M["FIRE_RED"], uv=1.0, skip_bottom=False)
 
             # 7. FEINBAECKEREI DOEHNE / FLEISCHER KRUG (#2, step_47.png!)
             elif role == "doehne_fleischer_krug":

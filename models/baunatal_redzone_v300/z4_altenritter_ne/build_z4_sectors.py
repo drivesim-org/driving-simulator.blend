@@ -561,6 +561,7 @@ def build_nordhoff_scirocco(data, collisions, guard):
     bldgs = [b for b in data["buildings"] if b["group"] == "nordhoff" and b["id"] not in ul.UF1_BUILDING_IDS]
     for bi, b in enumerate(bldgs):
         role = b["role"]
+        bid = b["id"]
         for wi, w_raw in enumerate(b["wings"]):
             pad_e = 1.95 if role in ("hotel_scirocco_main", "hotel_scirocco_bay") else 1.35
             w = _safe_wing_dims(guard, w_raw, extra_pad=pad_e)
@@ -796,6 +797,113 @@ def build_nordhoff_scirocco(data, collisions, guard):
                     shop_sign="lattemann_shop", shop_side=road_side,
                     plinth_mat=M["SCIROCCO_DARK"], plinth_h=0.50, balcony_mat=M["BALC_ORANGE"],
                 )
+
+            # 3B. FRIEDENSKIRCHE BAUNATAL (Bingeweg 2, OSM 202912537: building=church)
+            elif bid == "z4_b051":
+                z_bot = z_min - SKIRT_DEPTH
+                h_nave = max(7.4, min(8.6, float(w["h_tot"]) * 0.46))
+                z_eave = z_mid + h_nave
+                z_ridge = z_mid + max(12.2, h_nave + 4.6)
+                # White plinth + cream nave with gable ridge along u
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_bot, z_mid + 0.85, M["CONC_PANEL"], uv=2.4)
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_mid + 0.85, z_eave, M["STUCCO_CREAM"], uv=3.0)
+                zb.add_pitched_roof(ab, c, u, n, hl, hw, z_eave, z_ridge, M["ROOF_SLATE"], M["STUCCO_CREAM"], M["ANTHRACITE"],
+                                    eave_ov=0.55, gable_ov=0.45, ridge_along_n=False)
+                # Tall lancet-style recessed THA7 windows on both long facades
+                for side_c in ("+n", "-n"):
+                    fc0, fu, fn, span = _face_frame(c, u, n, hl, hw, side_c)
+                    n_lw = max(3, int(span / 4.2))
+                    for li in range(n_lw):
+                        off_u = -0.5 * span + (li + 0.5) * (span / n_lw)
+                        zb.add_recessed_window(ab, fc0 + fu * off_u + UP * (z_mid + 4.2), fu, fn, 1.05, 3.4,
+                                               M["WIN_THA7"], M["STUCCO_WHITE"], M["ALUM_SILL"],
+                                               variant="win_stairwell", depth=0.16, add_sill=False)
+                        ab.add_obox(fc0 + fu * off_u + UP * (z_mid + 2.38), fu, fn, -0.66, 0.66, 0.0, 0.14,
+                                    z_mid - SKIRT_DEPTH, z_mid + 2.38, M["STUCCO_WHITE"], uv=1.2)
+                # Square slate-roofed bell tower with pyramidal spire at +u gable end
+                tl = min(2.7, hw * 0.52)
+                tc = c + u * (hl - tl - 0.25)
+                z_tw = z_mid + 16.4
+                z_ts = z_mid + 21.4
+                ab.add_obox(tc, u, n, -tl, tl, -tl, tl, z_bot, z_mid + 8.6, M["STUCCO_CREAM"], uv=2.8)
+                ab.add_obox(tc, u, n, -tl - 0.06, tl + 0.06, -tl - 0.06, tl + 0.06, z_mid + 8.6, z_mid + 9.1, M["CONC_PANEL"], uv=2.0, skip_bottom=False)
+                ab.add_obox(tc, u, n, -tl + 0.08, tl - 0.08, -tl + 0.08, tl - 0.08, z_mid + 9.1, z_tw, M["STUCCO_CREAM"], uv=2.8)
+                zb.add_hipped_roof(ab, tc, u, n, tl - 0.08, tl - 0.08, z_tw, z_ts, M["ROOF_SLATE"], M["ANTHRACITE"], ov=0.22)
+                ab.add_cyl(tc + UP * (z_ts - 0.2), tc + UP * (z_ts + 1.5), 0.05, 0.03, 6, M["SILVER_METAL"])
+                for side_t in ("+n", "-n", "+u", "-u"):
+                    tfc, tfu, tfn, _ = _face_frame(tc, u, n, tl - 0.08, tl - 0.08, side_t)
+                    zb.add_recessed_window(ab, tfc + UP * (z_mid + 13.0), tfu, tfn, 1.0, 1.9,
+                                           M["WIN_THA7"], M["ANTHRACITE"], M["ALUM_SILL"],
+                                           variant="win_stairwell", depth=0.14, add_sill=False)
+                    zb.add_recessed_window(ab, tfc + UP * (z_mid + 11.0), tfu, tfn, 0.9, 1.35,
+                                           M["WIN_THA7"], M["ANTHRACITE"], M["ALUM_SILL"],
+                                           variant="win_2pane", depth=0.12, add_sill=False)
+                # Covered church entry porch at -u gable end
+                pc = c - u * (hl + 0.05)
+                ab.add_obox(pc, u, n, -1.6, 1.6, -hw * 0.55, hw * 0.55, z_mid + 0.2, z_mid + 3.4, M["STUCCO_CREAM"], uv=2.4)
+                ab.add_obox(pc - u * 0.55, u, n, -2.1, 2.1, -hw * 0.62, hw * 0.62, z_mid + 3.4, z_mid + 3.72, M["ROOF_SLATE"], uv=2.2, skip_bottom=False)
+                ab.add_obox(pc - u * 1.56, u, n, -1.05, 1.05, -0.06, 0.08, z_mid + 0.3, z_mid + 2.9, M["WOOD_BROWN"], uv=2.0)
+                z_base, h_use = z_mid, z_ts + 1.5 - z_mid
+
+            # 3C. MULTI-STOREY PRIVATE PARKING DECK AN DER BAUNA 1 (OSM 198196985: building=parking multi-storey!)
+            elif bid == "z4_b137":
+                z_bot = z_min - SKIRT_DEPTH
+                n_lev = 3
+                lev_h = max(2.85, min(3.25, (float(w["h_tot"]) - 0.5) / n_lev))
+                z_top_pd = z_mid + 0.45 + n_lev * lev_h
+                # Solid concrete core behind open parking bays
+                ab.add_obox(c, u, n, -hl + 0.35, hl - 0.35, -hw + 0.35, hw - 0.35, z_bot, z_top_pd, M["ANTHRACITE"], uv=3.0)
+                # Concrete floor slabs & horizontal spandrel bands at each deck level
+                for lv in range(n_lev + 1):
+                    zs0 = z_mid + 0.45 + lv * lev_h
+                    ab.add_obox(c, u, n, -hl - 0.06, hl + 0.06, -hw - 0.06, hw + 0.06, max(z_bot, zs0 - 0.42), zs0, M["CONC_PANEL"], uv=2.6, skip_bottom=(lv == 0))
+                # Perimeter concrete columns & galvanized guard rails along each open deck
+                n_col_x = max(3, int(L / 5.6))
+                for ci in range(n_col_x + 1):
+                    ox = -hl + 0.30 + ci * ((L - 0.60) / n_col_x)
+                    for oy in (-hw + 0.30, hw - 0.30):
+                        ab.add_obox(c + u * ox + n * oy, u, n, -0.30, 0.30, -0.30, 0.30, z_bot, z_top_pd, M["CONC_PANEL"], uv=1.8)
+                n_col_y = max(2, int(W / 5.6))
+                for ci in range(n_col_y + 1):
+                    oy = -hw + 0.30 + ci * ((W - 0.60) / n_col_y)
+                    for ox in (-hl + 0.30, hl - 0.30):
+                        ab.add_obox(c + u * ox + n * oy, u, n, -0.30, 0.30, -0.30, 0.30, z_bot, z_top_pd, M["CONC_PANEL"], uv=1.8)
+                for lv in range(n_lev):
+                    z_rail = z_mid + 0.45 + lv * lev_h + 0.92
+                    for side_r in ("+n", "-n", "+u", "-u"):
+                        rfc, rfu, rfn, rspan = _face_frame(c, u, n, hl - 0.02, hw - 0.02, side_r)
+                        ab.add_obox(rfc + UP * z_rail, rfu, rfn, -rspan * 0.5, rspan * 0.5, -0.03, 0.03, -0.04, 0.04, M["SILVER_METAL"], uv=1.2, skip_bottom=False)
+                # Ground-floor ramp portal opening on +u short end facing the access lane
+                fc_rd, fu_rd, fn_rd, sp_rd = _face_frame(c, u, n, hl + 0.02, hw + 0.02, "+u")
+                ab.add_obox(fc_rd + UP * (z_mid + 1.55), fu_rd, fn_rd, -min(2.8, sp_rd * 0.32), min(2.8, sp_rd * 0.32), 0.0, 0.10, -1.25, 1.25, M["GARAGE_DOOR"], uv=2.6)
+                zb.add_flat_roof_parapet(ab, c, u, n, hl, hw, z_top_pd, M["FLAT_GRAVEL"], M["SILVER_METAL"], ph=0.55, pt_w=0.16)
+                z_base, h_use = z_mid, z_top_pd + 0.55 - z_mid
+
+            # 3D. KINDERTAGESSTAETTE ALBERT-SCHWEITZER-HAUS (Lohweg 3, OSM 753770184: amenity=kindergarten)
+            elif bid == "z4_b126":
+                z_bot = z_min - SKIRT_DEPTH
+                h_kg = max(4.4, min(5.4, float(w["h_tot"])))
+                z_wt = z_mid + h_kg
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_bot, z_mid + 0.42, M["CONC_PANEL"], uv=2.6)
+                ab.add_obox(c, u, n, -hl, hl, -hw, hw, z_mid + 0.42, z_wt, M["STUCCO_CREAM"], uv=3.0)
+                # Warm timber-clad vertical accent bays + wide low kindergarten ribbon windows
+                for side_k in ("+n", "-n", "+u", "-u"):
+                    kfc, kfu, kfn, kspan = _face_frame(c, u, n, hl, hw, side_k)
+                    if kspan < 4.0:
+                        continue
+                    n_kw = max(2, int(kspan / 3.6))
+                    for ki in range(n_kw):
+                        off_k = -0.5 * kspan + (ki + 0.5) * (kspan / n_kw)
+                        if (ki + (1 if side_k in ("+u", "-u") else 0)) % 3 == 2:
+                            ab.add_obox(kfc + kfu * off_k, kfu, kfn, -0.48, 0.48, 0.0, 0.09,
+                                        z_mid + 0.42, z_wt - 0.50, M["WOOD_BROWN"], uv=2.0)
+                        else:
+                            zb.add_recessed_window(ab, kfc + kfu * off_k + UP * (z_mid + 2.35), kfu, kfn,
+                                                   min(2.1, (kspan / n_kw) * 0.72), 1.75,
+                                                   M["WIN_THA7"], M["WOOD_BROWN"], M["ALUM_SILL"],
+                                                   variant="win_3pane_mirror", depth=0.14)
+                zb.add_flat_roof_parapet(ab, c, u, n, hl, hw, z_wt, M["FLAT_GRAVEL"], M["ANTHRACITE"], ph=0.34, pt_w=0.20)
+                z_base, h_use = z_mid, h_kg + 0.34
 
             elif role == "garage_outbuilding":
                 z_base, h_use = _build_generic_german_wing(

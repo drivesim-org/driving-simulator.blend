@@ -26,17 +26,17 @@
       "id": "bz_z4_nordhoff_scirocco",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_nordhoff_scirocco.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_nordhoff_scirocco.blend",
-      "size_mib": 2.32,
-      "verts": 21031,
-      "polys": 9881,
+      "size_mib": 2.319,
+      "verts": 20687,
+      "polys": 9834,
       "materials": 31,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_nordhoff_scirocco.glb",
         "errors": [],
-        "size_mib": 2.32,
+        "size_mib": 2.319,
         "image_count": 7,
         "mesh_count": 1,
-        "material_count": 20
+        "material_count": 21
       },
       "buildings": 34
     },
