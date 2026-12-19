@@ -77,6 +77,8 @@ FILE_PREFIX_HINTS = {
     "mz_11_12_15_fea_collisions.json": ("bz_mz11_12_15_",),
     "mz_13_14_collisions.json": ("bz_mz13_14_",),
     "mz_18_collisions.json": ("bz_mz18_",),
+    "mz22_collisions.json": ("bz_mz22_",),
+    "mz24_collisions.json": ("bz_mz24_",),
     "mz19_collisions.json": ("bz_mz19_altenbauna",),
     "mz19_20_21_collisions.json": ("bz_mz19_20_21_",),
     "mz_23_26_28_29_ne_collisions.json": ("bz_mz23_26_28_29_",),
@@ -272,6 +274,11 @@ def main():
         if not isinstance(boxes, list):
             continue
         hints = FILE_PREFIX_HINTS.get(fname, ())
+        # RZ15 low garden/retaining walls (mz22/mz24): accept walls down to 0.85 m
+        # and 0.25 m width while keeping all other zones on default 1.5 m / 0.35 m gates.
+        is_rz15_zone = fname in ("mz22_collisions.json", "mz24_collisions.json")
+        min_box_h = 0.85 if is_rz15_zone else 1.5
+        min_box_w = 0.25 if is_rz15_zone else 0.35
 
         for bx in boxes:
             stats["total_raw"] += 1
@@ -290,7 +297,7 @@ def main():
             except Exception:
                 stats["skipped_bad_schema"] += 1
                 continue
-            if height < 1.5 or length < 0.35 or width < 0.35:
+            if height < min_box_h or length < 0.35 or width < min_box_w:
                 stats["skipped_small"] += 1
                 continue
             if not all(math.isfinite(v) for v in (cx, cz, length, width, yaw_deg, base_y, height)):

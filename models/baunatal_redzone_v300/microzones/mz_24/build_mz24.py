@@ -2240,7 +2240,7 @@ def build_scene():
     make_windowed_house(
         "altenbauna_b2_buergerhaus", 1088.0, 1107.0, -559.0, -545.0,
         floors=3, floor_h=2.95, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=2.00, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
+        plinth_h=2.40, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
         door_u=7.5, chim_xy=(1097.2, -551.8), gutter_faces=("W", "E"),
         balcony_face="W", balcony_bays=(1,), balcony_floors=(1, 2),
     )
@@ -2248,7 +2248,7 @@ def build_scene():
         "altenbauna_b3_bergvilla", 1088.0, 1107.0, -542.0, -527.0,
         floors=2, floor_h=3.00, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
         plinth_h=2.30, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=3,
-        door_u=3.0, chim_xy=(1098.2, -534.4), gutter_faces=("W", "E"),
+        door_u=1.5, chim_xy=(1098.2, -534.4), gutter_faces=("W", "E"),
         stair_face="E", stair_u=7.5, stair_top="flat",
         garage_face="S", garage_u=9.5,
     )

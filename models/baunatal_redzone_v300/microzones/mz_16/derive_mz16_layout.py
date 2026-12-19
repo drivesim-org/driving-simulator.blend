@@ -478,7 +478,7 @@ print(f"Verified road-verge lamps: {len(lamps)} -> {lamps}")
 sign_specs = [
     (706.0, -778.0, 170.0, "Z274-30"),
     (728.0, -762.0, 250.0, "Z205"),
-    (758.0, -736.0, 95.0, "Z274-30"),
+    (758.0, -736.0, 275.0, "Z274-30"),
     (734.0, -736.0, 270.0, "Z101"),
     (700.0, -734.0, 180.0, "Z274-30"),
     (868.0, -724.0, 85.0, "Z274-30"),
@@ -523,6 +523,13 @@ for idx, (pt, sp, sc, yw) in enumerate(tree_candidates, start=1):
     print(f"  TREE {idx:02d} ({tx},{tz}) {sp} mat={m} ok={ok_pt}")
     if ok_pt:
         trees.append({"id": f"mz16_tree_{idx:02d}_{sp}", "x": tx, "z": tz, "species": sp, "scale": sc, "yawDeg": yw, "yOffset": -0.06})
+
+# Fix K6_south_connector hairpin: remove backwards spike (862.0,-681.0)->(860.21,-683.95)
+# where the jagged grid loop wrapped into the carriageway; keep clean monotonic road edge.
+for _cc in valid_chains:
+    if _cc["name"] == "K6_south_connector":
+        _cc["pts_xz"] = [[859.15, -684.00], [858.95, -680.00], [858.40, -674.50], [857.65, -668.82]]
+        _cc["length_m"] = 15.3
 
 out = {
     "bbox": list(BBOX),

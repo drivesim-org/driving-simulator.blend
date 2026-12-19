@@ -4,7 +4,7 @@
   "id": "bz_mz16_altenritter_north_detail",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_16/exports/bz_mz16_altenritter_north_detail.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz16_altenritter_north_detail.glb",
-  "size_mib": 2.4691,
+  "size_mib": 2.4671,
   "within_2_50_mib": true,
   "actual_bbox": [
     647.98,
@@ -78,12 +78,12 @@
     },
     {
       "name": "K6_south_connector",
-      "max_curv_fine": 0.00635,
-      "max_curv_1m": 0.00706,
-      "max_step_1m": 0.0517,
-      "min_gap_vs_fsb_kerb_m": 0.0322,
-      "max_gap_vs_fsb_kerb_m": 0.6017,
-      "max_curb_h_m": 0.1654
+      "max_curv_fine": 0.00131,
+      "max_curv_1m": 0.0013,
+      "max_step_1m": 0.0529,
+      "min_gap_vs_fsb_kerb_m": 0.1178,
+      "max_gap_vs_fsb_kerb_m": 0.1408,
+      "max_curb_h_m": 0.1288
     },
     {
       "name": "K7_central_link",
@@ -107,7 +107,7 @@
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4691,
+    "size_mib": 2.4671,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,

@@ -384,7 +384,7 @@
       "width": 14.0,
       "yawDeg": 0.0,
       "baseY": 202.362,
-      "height": 14.45,
+      "height": 14.85,
       "aabb": [
         1088.0,
         1107.0,
@@ -961,7 +961,7 @@
         "building": "altenbauna_b3_bergvilla",
         "detail": "recessed_door",
         "face": "W",
-        "u": 3.0
+        "u": 1.5
       },
       {
         "building": "altenbauna_b3_bergvilla",

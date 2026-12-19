@@ -759,8 +759,11 @@ def build_architectural_building(ab, M, b, all_bldgs, ax, az, ay, dense_mode=Fal
             # Anthracite entrance frame + cantilevered canopy (Vordach) + granite step
             c_ent = origin + u_dir * ex_c + n_out * 0.48 + Z_UP * (eh + 0.08)
             ab.add_oriented_box(c_ent, u_dir, -n_out, ew + 0.65, 1.05, 0.11, M["anthracite"])
-            c_step = origin + u_dir * ex_c + n_out * 0.35 - Z_UP * 0.22
-            ab.add_oriented_box(c_step, u_dir, -n_out, ew + 0.55, 0.80, 0.44, M["granite_curb"], skip_bottom=True)
+            step_bot = min(z_plinth - 0.44, (b["y_min"] - ay) - 0.35)
+            step_h = max(0.44, z_plinth - step_bot)
+            c_step = origin + u_dir * ex_c + n_out * 0.35 + Z_UP * (step_h * 0.5 - step_h)
+            c_step = Vector((c_step.x, c_step.y, z_plinth - step_h * 0.5))
+            ab.add_oriented_box(c_step, u_dir, -n_out, ew + 0.55, 0.80, step_h, M["granite_curb"], skip_bottom=True)
 
             # Vertical stairwell shaft above entrance on multi-story blocks (opaque SpandrelPanelDE + THA-7 glass!)
             if n_floors >= 2:

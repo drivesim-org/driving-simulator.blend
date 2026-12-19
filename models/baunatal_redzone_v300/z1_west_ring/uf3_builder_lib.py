@@ -1250,7 +1250,7 @@ def add_autumn_shrub_cluster(ab, center_pos, radius, height, M, seed=1, n_cards=
     _add_zero_core_shrub_dome(ab, center_pos, radius, height, M["AUTUMN_SHRUB_MASK"], seed=seed, n_cards=n_cards, asph=asph, ts=ts)
 
 
-def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18, curb_h=0.145, pad_m=0.0, fill_mat=None, curb_mat=None, allow_on_asphalt=False, base_dz=None):
+def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18, curb_h=0.145, pad_m=0.0, fill_mat=None, curb_mat=None, allow_on_asphalt=False, base_dz=None, max_dz=None):
     """
     Build a raised granite-sett traffic splitter island.
     allow_on_asphalt=True intentionally places a physically raised median island centered inside a
@@ -1317,6 +1317,8 @@ def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18,
         dz_pts = [curb_h] * n_p
     else:
         dz_pts = [asph.kerb_clear_dz(ts, wx, wz, min_dz=curb_h) for wx, wz in pts]
+        if max_dz is not None:
+            dz_pts = [min(float(max_dz), max(float(curb_h), float(v))) for v in dz_pts]
 
     acc = 0.0
     for i in range(n_p):
@@ -1366,8 +1368,10 @@ def add_custom_cobble_splitter_island(ab, ts, asph, poly_pts_xz, M, curb_w=0.18,
             mx_s, mz_s = 0.5 * (icx + ipx), 0.5 * (icz + ipz)
             h_samples.append(asph.kerb_clear_dz(ts, mx_s, mz_s, min_dz=curb_h + 0.045))
         h_ctr = max(h_samples) + 0.025
+        if max_dz is not None:
+            h_ctr = min(float(max_dz) + 0.025, max(float(curb_h) + 0.02, h_ctr))
         c_loc = world_to_local(ts, icx, icz, dz=h_ctr, mode="max_ground")
-        ring_in = [world_to_local(ts, in_pts[i][0], in_pts[i][1], dz=max(dz_pts[i] + 0.022, h_ctr - 0.015), mode="max_ground") for i in range(n_p)]
+        ring_in = [world_to_local(ts, in_pts[i][0], in_pts[i][1], dz=(min(float(max_dz), max(float(curb_h) + 0.015, dz_pts[i] + 0.022)) if max_dz is not None else max(dz_pts[i] + 0.022, h_ctr - 0.015)), mode="max_ground") for i in range(n_p)]
     for i in range(n_p):
         j = (i + 1) % n_p
         if not allow_on_asphalt and asph.quad_centroids_hit([(icx, icz), in_pts[i], in_pts[j]]):

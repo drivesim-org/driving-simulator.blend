@@ -1541,7 +1541,6 @@ def build_scene():
         (764.0, -398.0),
         (764.0, -286.0),
         (764.0, -262.0),
-        (765.4, -336.0),
     ]
     for lp in lamp_pts:
         n_add = scene.add_lamp_row([lp], spacing=100.0, style="de_galv_led", min_dedup_m=11.0)

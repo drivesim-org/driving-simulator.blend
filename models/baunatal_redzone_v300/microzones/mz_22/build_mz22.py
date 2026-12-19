@@ -1434,7 +1434,7 @@ def build_scene():
         door_u, chim_xy=None, gutter_faces=("S", "N"), stair_face=None, stair_u=None,
         stair_top="semicircular_arch", balcony_face=None, balcony_bays=(0,), balcony_floors=(1,),
         garage_face=None, garage_u=None, curtain_face=None, door_canopy=True,
-        balcony_depth=1.08,
+        balcony_depth=1.08, door_width=1.05,
     ):
         fp = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
         bld = scene.add_building(
@@ -1474,7 +1474,7 @@ def build_scene():
             )
         if garage_face is not None:
             add_recessed_garage_door(scene, bld, garage_face, center_u=garage_u if garage_u is not None else bld.faces[garage_face]["L"] * 0.5)
-        add_recessed_entry_door(scene, bld, front_face, center_u=door_u, with_canopy=door_canopy)
+        add_recessed_entry_door(scene, bld, front_face, center_u=door_u, width=door_width, with_canopy=door_canopy)
         add_compact_gutter(scene, bld, faces=gutter_faces)
         add_eave_fascia_and_downspouts(scene, bld, gutter_faces=gutter_faces, corner_spouts=("SW", "NE"))
         if chim_xy is not None and roof in ("gable", "hip"):
@@ -1495,7 +1495,7 @@ def build_scene():
         "mz22_p2_markt_west", 976.2, 989.2, -271.0, -264.6,
         floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
         plinth_h=0.80, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=6.5, chim_xy=(982.8, -268.0), gutter_faces=("E", "W"),
+        door_u=3.2, chim_xy=(982.8, -268.0), gutter_faces=("E", "W"),
         balcony_face="E", balcony_bays=(1,), balcony_floors=(1,),
         stair_face="W", stair_u=3.9, stair_top="semicircular_arch",
     )
@@ -1541,31 +1541,32 @@ def build_scene():
         plinth_h=0.70, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
         door_u=2.9, chim_xy=(1049.6, -212.3), gutter_faces=("W", "E"),
         balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
+        door_width=0.95,
     )
     # P8: East residential house (faces W toward road; 2F cream gable)
     make_windowed_house(
         "mz22_p8_east_wohn", 1066.7, 1073.8, -242.3, -236.7,
         floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
         plinth_h=0.80, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=3.55, chim_xy=(1070.3, -239.5), gutter_faces=("W", "E"),
+        door_u=2.8, chim_xy=(1070.3, -239.5), gutter_faces=("W", "E"),
         balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
-        garage_face="S",
+        garage_face="S", door_width=0.85,
     )
     # P9: Mid residential house (faces E/S; 2F warm hip)
     make_windowed_house(
         "mz22_p9_mid_wohn", 1017.7, 1023.8, -264.8, -258.4,
         floors=2, floor_h=3.00, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
         plinth_h=0.80, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=3.05, chim_xy=(1020.8, -261.6), gutter_faces=("E", "W"),
+        door_u=3.1, chim_xy=(1020.8, -261.6), gutter_faces=("E", "W"),
         balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
     )
-    # P10: SW residential house (faces E; 2F cream gable)
+    # P10: SW residential house (faces E; 2F cream gable, 4.9 x 5.5 m clear of old lane mat 10)
     make_windowed_house(
-        "mz22_p10_sw_wohn", 983.4, 989.1, -283.5, -278.0,
+        "mz22_p10_sw_wohn", 983.4, 988.3, -283.5, -278.0,
         floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
         plinth_h=0.80, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=2.85, chim_xy=(986.2, -280.8), gutter_faces=("E", "W"),
-        door_canopy=True,
+        door_u=2.75, chim_xy=(986.2, -280.8), gutter_faces=("E", "W"),
+        door_canopy=True, door_width=0.75,
     )
 
     # ------------------------------------------------------------------

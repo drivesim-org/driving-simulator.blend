@@ -57,7 +57,12 @@ H_MESS_MAST = 6.55
 H_MESS_MID = 6.05
 SAG = H_MESS_MAST - H_MESS_MID  # 0.50 m
 
-# Existing Z5/Z6 catenary masts to avoid exact coincidence (unless intentionally clustered)
+# Existing Z5/Z6 catenary masts/portals to avoid duplicate coincidence.
+# Z5 zob_plaza_ground.glb builds twin H-beam portal masts across BOTH tracks at
+# x = 737.5, 754.0, 782.0, 806.0, 828.0 and an east extension portal at x = 852.0
+# (spanning x = 569.9 .. 860.6). Z6 bz_z6_tram_north_streetscape.glb builds portal
+# masts at x = 516.0, 549.2, 568.4. RZ30 must NOT place duplicate H-beam masts in
+# x = [705, 860]; its east wire instead hangs from these existing portal heads.
 EXISTING_MASTS = [
     (516.0, -8.5, 0.9, 0.9),
     (549.2, -6.7, 0.9, 0.9),
@@ -68,6 +73,10 @@ EXISTING_MASTS = [
     (806.0, -19.0, 0.6, 0.6),
     (828.0, -20.0, 0.6, 0.6),
 ]
+# Existing Z5 portal mast x stations (twin H-beam portals already built in zob_plaza_ground.glb)
+EXISTING_Z5_PORTAL_XS = [737.5, 754.0, 782.0, 806.0, 828.0, 852.0]
+# Existing east Z5 wire end x (zob_plaza_ground.glb CatenaryWire spans x=570.0..852.1)
+EXISTING_Z5_WIRE_END_X = 852.0
 
 
 def in_box(wx, wz, box, pad=0.0):
@@ -213,26 +222,22 @@ def main():
     # 1. MAST PLANNING
     #    - West segment (ZOB west, x in [467..545]): double track (Z6), place mast at off=4.65m
     #      on south side (+n) or north side (-n) so >=1.65m from both Z6 tracks and outside Z6 ballast.
-    #    - East segment (x >= 705.5): double track in 708..811 (Z5 Gleis 2 to north), single track beyond 811.
-    #      Use south side (+n) off=2.65m (outside Z5 ballast 2.05m, >=2.65m from Gleis 1, >=6.4m from Gleis 2).
+    #    - East segment (x >= 870): single track beyond the Z5 portals. Z5 zob_plaza_ground.glb
+    #      already builds full twin-track H-beam portal masts at x = 737.5, 754.0, 782.0,
+    #      806.0, 828.0, 852.0 (and wires to x = 860.6), so RZ30 places ZERO duplicate masts in
+    #      x in [705, 855] and instead uses those existing portals as wire support points.
     #    - ZOB box wx in [545..705], wz in [-75..75] strictly EMPTY (0 masts/vertices).
     #    - Spans:
     #        West: start 467.6 -> masts at x=471.5, 502.0, 533.0 -> end wire 544.5 (into Z6/Z5 seam)
-    #        East: start wire 705.5 -> masts at x=710.0, 742.0, 776.0, 810.0, 841.0, 872.0,
-    #              903.0, 934.0, 965.0, 988.0, 1018.0, 1048.0, 1062.5 -> end wire 1066.5
+    #        East: start wire 705.4 -> existing Z5 portals x=737.5..852.0 -> RZ30 masts x=876..1062.2
+    #              -> end wire 1066.5
     # -------------------------------------------------------------------------
     planned_mast_x = [
         # West segment (outside ZOB box x < 545)
         ("M01", 471.5, 4.65, +1),
         ("M02", 502.0, 4.65, +1),
         ("M03", 533.0, 4.65, +1),
-        # East segment (outside ZOB box x > 705), staggered between Z5 portals
-        ("M04", 710.0, 2.65, +1),
-        ("M05", 745.5, 2.65, +1),
-        ("M06", 772.0, 2.65, +1),
-        ("M07", 794.0, 2.65, +1),
-        ("M08", 817.5, 2.65, +1),
-        ("M09", 845.0, 2.65, +1),
+        # East segment east of Z5 portal corridor (x >= 876.0), single track south side +n off=2.65m
         ("M10", 876.0, 2.65, +1),
         ("M11", 907.0, 2.65, +1),
         ("M12", 938.0, 2.65, +1),
@@ -419,7 +424,11 @@ def main():
     wire_segments = []
     # West segment: supports at start anchor (rail.s_min_safe) + west masts + end at x=544.5
     west_support_xs = [round(xw, 3)] + [m["wx"] for m in west_masts] + [544.5]
-    east_support_xs = [705.4] + [m["wx"] for m in east_masts] + [round(xe, 3)]
+    # East segment: Z5 zob_plaza_ground.glb already builds the twin-track portals and overhead
+    # wires from x = 569.9 through its last east portal at x = 852.0 (wires end x = 852.1).
+    # Start RZ30's east wire at x = 852.0 so it joins Z5's wire cleanly at that portal with ZERO
+    # duplicate masts and ZERO overlapping wire, then flows over RZ30 masts M10..M17 to the east.
+    east_support_xs = [852.0] + [m["wx"] for m in east_masts] + [round(xe, 3)]
     wire_segments.append({"name": "west", "support_xs": west_support_xs})
     wire_segments.append({"name": "east", "support_xs": east_support_xs})
 

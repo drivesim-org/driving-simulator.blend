@@ -219,16 +219,35 @@ def _add_paved_grid_off_asph(ab, ts, asph, x0, x1, z0, z1, nx, nz, mat_idx, dz=0
     snapping boundary cells flush (~8 mm) to live .fsb GM_ASPHALT (0) with smooth uniform dz
     (no kerb_clear_dz spikes => Gate 2 step/curv = 0, Gate 3 hover < 0.03).
     """
+    def _quad_clear_asph(sq):
+        # Strict clearance: reject if ANY corner, edge midpoint, center, or triangle centroid hits live GM_ASPHALT (mat 0).
+        pts_chk = list(sq)
+        for a_i, b_i in ((0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (1, 3)):
+            pts_chk.append((0.5 * (sq[a_i][0] + sq[b_i][0]), 0.5 * (sq[a_i][1] + sq[b_i][1])))
+        pts_chk.append((0.25 * sum(p[0] for p in sq), 0.25 * sum(p[1] for p in sq)))
+        pts_chk.append(((sq[0][0] + sq[1][0] + sq[2][0]) / 3.0, (sq[0][1] + sq[1][1] + sq[2][1]) / 3.0))
+        pts_chk.append(((sq[0][0] + sq[2][0] + sq[3][0]) / 3.0, (sq[0][1] + sq[2][1] + sq[3][1]) / 3.0))
+        return not any(asph.hits_live_asph(px, pz) for px, pz in pts_chk)
+
+    def _tri_clear_asph(tq):
+        c = ((tq[0][0] + tq[1][0] + tq[2][0]) / 3.0, (tq[0][1] + tq[1][1] + tq[2][1]) / 3.0)
+        mids = [((tq[0][0] + tq[1][0]) * 0.5, (tq[0][1] + tq[1][1]) * 0.5),
+                ((tq[1][0] + tq[2][0]) * 0.5, (tq[1][1] + tq[2][1]) * 0.5),
+                ((tq[2][0] + tq[0][0]) * 0.5, (tq[2][1] + tq[0][1]) * 0.5)]
+        return not any(asph.hits_live_asph(px, pz) for px, pz in list(tq) + [c] + mids)
+
     def _emit_quad_xz(sq):
+        if not _quad_clear_asph(sq):
+            _emit_tri_xz([sq[0], sq[1], sq[2]])
+            _emit_tri_xz([sq[0], sq[2], sq[3]])
+            return
         ps = [ub.world_to_local(ts, px, pz, dz=dz, mode="max_ground") for px, pz in sq]
         if (ps[1] - ps[0]).cross(ps[3] - ps[0]).z < 0:
             ps = [ps[3], ps[2], ps[1], ps[0]]
         ab.add_quad(ps[0], ps[1], ps[2], ps[3], [(p.x / uv_scale, p.y / uv_scale) for p in ps], mat_idx)
 
     def _emit_tri_xz(tq):
-        cx_t = (tq[0][0] + tq[1][0] + tq[2][0]) / 3.0
-        cz_t = (tq[0][1] + tq[1][1] + tq[2][1]) / 3.0
-        if asph.hits_live_asph(cx_t, cz_t):
+        if not _tri_clear_asph(tq):
             return
         ps = [ub.world_to_local(ts, px, pz, dz=dz, mode="max_ground") for px, pz in tq]
         if (ps[1] - ps[0]).cross(ps[2] - ps[0]).z < 0:
@@ -236,7 +255,7 @@ def _add_paved_grid_off_asph(ab, ts, asph, x0, x1, z0, z1, nx, nz, mat_idx, dz=0
         ab.add_tri(ps[0], ps[1], ps[2], [(p.x / uv_scale, p.y / uv_scale) for p in ps], mat_idx)
 
     def _emit_quad_smart(sq):
-        if not asph.quad_centroids_hit(sq):
+        if _quad_clear_asph(sq):
             _emit_quad_xz(sq)
             return
         _emit_tri_xz([sq[0], sq[1], sq[2]])
@@ -931,8 +950,10 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
                 ab.add_quad(dp0, dp1, dp1 + UP * 2.93, dp0 + UP * 2.93, [(0, 0), (1, 0), (1, 1), (0, 1)], M["GARAGE_DOOR"])
         ub.record_collision(boxes, wid, "school_building", cx, cz, L, W, 0.0, ymin, h_tot)
 
-    # Central white glazed atrium skylight on EKS roof
-    sky_c = Vector((-166.0 - anc_x, -(-244.0 - anc_z), ts.hgt_at(-166.0, -244.0) - ts.anc_y + 8.8))
+    # Central white glazed atrium skylight on EKS roof (sits flush on wing_ne gravel roof deck instead of floating 0.74 m above)
+    wg_ymin, wg_ymax = ub.min_corner_y(ts, -153.5, -252.0, 48.0, 42.0, 0.0)
+    zg_ne = wg_ymax - ts.anc_y
+    sky_c = Vector((-166.0 - anc_x, -(-244.0 - anc_z), zg_ne + 7.9 + 0.04))
     ab.add_obox(sky_c, u0, n0, -5.5, 5.5, -5.5, 5.5, 0.0, 2.2, M["WHITE_FASCIA"], uv=2.5)
     ab.add_obox(sky_c, u0, n0, -5.65, 5.65, -5.65, 5.65, 2.2, 2.45, M["DARK_STEEL"], uv=2.0)
 
@@ -1021,8 +1042,8 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
         # 1) Small curved right-foreground grass corner at FEA mouth (visible in bottom-right of step_82_shot_1.png!)
         if wz_q <= -340.5 and wx_q <= -234.0 - max(0.0, (wz_q - (-344.2)) * 1.45):
             return True
-        # 2) Rounded central turnaround grass island (wx in [-248.2..-234.4], wz in [-325.2..-307.2])
-        if -248.4 <= wx_q <= -234.35 and -325.3 <= wz_q <= -307.1:
+        # 2) Rounded central turnaround grass island inside live-FSB non-asphalt pocket (wx in [-247.4..-234.5], wz in [-317.5..-307.0])
+        if -247.4 <= wx_q <= -234.5 and -317.5 <= wz_q <= -307.0:
             return True
         return False
 
@@ -1034,7 +1055,7 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
     # Crisp flush white bus-bay edge line (Leitlinie) along inner apron edge
     for zb_w in np.linspace(-348.0, -330.0, 8):
         xa_w = -238.5 + (zb_w + 348.0) * 0.02
-        if not asph.hits(xa_w, float(zb_w), pad_m=0.25):
+        if not asph.hits(xa_w, float(zb_w), pad_m=0.25) and not asph.hits(xa_w + 0.02, float(zb_w) + 1.15, pad_m=0.25) and not asph.hits(xa_w + 0.04, float(zb_w) + 2.3, pad_m=0.25):
             va = ub.world_to_local(ts, xa_w, float(zb_w), dz=0.018, mode="max_ground")
             vb = ub.world_to_local(ts, xa_w + 0.04, float(zb_w) + 2.3, dz=0.018, mode="max_ground")
             u_wl = Vector((0.04, -2.3, 0.0)).normalized()
@@ -1054,21 +1075,23 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
     ub.add_smooth_precast_curb_island(ab, ts, asph, _catmull_spline(fg_ctrl, total_segs=24), (-242.5, -344.8), M, curb_w=0.20, curb_h=0.135, pad_m=0.02)
     _add_sign_post(ab, ts, asph, -234.8, -342.4, math.pi - 0.30, "z283_nostop", 0.68, 0.68, M, pole_h=2.34, sub_sign_key="zusatz_bus", sub_w=0.60, sub_h=0.30)
 
-    # Shaded turnaround grass tree island (wz = -325.2 .. -307.2) with smooth 32-seg concrete curb & slim weathered galvanized park lamp!
+    # Shaded turnaround grass tree island inside the live-FSB non-asphalt loop pocket (wx -247..-234.6, wz -317.4..-307.1),
+    # kept clear of live FSB asphalt loop (z <= -318) and the neighboring NVV bus shelter (-234.8,-321.25).
     isl_ctrl = [
-        (-248.5, -323.0),
-        (-241.5, -325.0),
-        (-235.8, -324.8),
-        (-234.4, -321.5),
-        (-234.3, -315.5),
-        (-234.5, -309.8),
-        (-236.8, -307.4),
-        (-243.5, -307.2),
-        (-248.8, -308.5),
+        (-246.8, -315.6),
+        (-245.0, -317.2),
+        (-241.0, -317.4),
+        (-237.2, -316.8),
+        (-235.2, -314.2),
+        (-234.8, -310.8),
+        (-236.0, -308.0),
+        (-240.5, -307.3),
+        (-245.2, -307.8),
+        (-247.2, -310.2),
     ]
-    ub.add_smooth_precast_curb_island(ab, ts, asph, _catmull_spline(isl_ctrl, total_segs=32), (-242.0, -316.0), M, curb_w=0.20, curb_h=0.135, pad_m=0.02)
-    if not asph.hits(-236.2, -318.0, pad_m=0.4):
-        lp_c = ub.world_to_local(ts, -236.2, -318.0, dz=-0.10, mode="max_ground")
+    ub.add_smooth_precast_curb_island(ab, ts, asph, _catmull_spline(isl_ctrl, total_segs=32), (-241.0, -312.4), M, curb_w=0.20, curb_h=0.135, pad_m=0.02)
+    if not asph.hits(-241.0, -312.4, pad_m=0.4):
+        lp_c = ub.world_to_local(ts, -241.0, -312.4, dz=-0.10, mode="max_ground")
         ab.add_cylinder(lp_c, 0.048, 0.038, 4.35, 8, M["WEATHERED_GALV"], cap_top=True, smooth=True)
         ab.add_cylinder(lp_c + UP * 4.28, 0.14, 0.08, 0.14, 10, M["DARK_STEEL"], cap_top=True, smooth=True)
 
@@ -1703,6 +1726,123 @@ def build_sector_3a_genohotel_hero(anchor, asph, boxes):
 # ==============================================================================
 # SECTORS 3B & 3C: GLATZER/KIELER WEST HOUSES (51) & NORTH ALTENRITTER HOUSES (99)
 # ==============================================================================
+def _sanitize_glatzer_buildings(bldgs):
+    """
+    Fix OBB interpenetration caused by irregular/concave FSB footprint polygons that share a parcel:
+      1) drop fragments mostly contained inside a larger same-parcel polygon (wn_b_095 in wn_b_094);
+      2) shrink non-rectangular OBBs to match real polygon area;
+      3) demote small tall overlapping fragments to single-story garages;
+      4) shift smaller member away (<= 6 m) or trim L/W to eliminate remaining overlaps.
+    Returns a new list of building dicts (original z1_data / masks untouched).
+    """
+    import copy as _copy
+    gl = [_copy.deepcopy(b) for b in bldgs]
+
+    def _sat_ov(a, b, margin=0.05):
+        w1, w2 = a["wings"][0], b["wings"][0]
+        c1, s1v = math.cos(w1["yaw"]), math.sin(w1["yaw"])
+        c2, s2v = math.cos(w2["yaw"]), math.sin(w2["yaw"])
+        u1, n1 = (c1, s1v), (-s1v, c1)
+        u2, n2 = (c2, s2v), (-s2v, c2)
+        dx, dz = w2["cx"] - w1["cx"], w2["cz"] - w1["cz"]
+        for ax, az in (u1, n1, u2, n2):
+            ra = 0.5 * w1["L"] * abs(u1[0] * ax + u1[1] * az) + 0.5 * w1["W"] * abs(n1[0] * ax + n1[1] * az)
+            rb = 0.5 * w2["L"] * abs(u2[0] * ax + u2[1] * az) + 0.5 * w2["W"] * abs(n2[0] * ax + n2[1] * az)
+            if abs(dx * ax + dz * az) >= ra + rb - margin:
+                return False
+        return True
+
+    def _cont_frac(a, b):
+        w1, w2 = a["wings"][0], b["wings"][0]
+        c1, s1v = math.cos(w1["yaw"]), math.sin(w1["yaw"])
+        c2, s2v = math.cos(w2["yaw"]), math.sin(w2["yaw"])
+        inside = 0
+        tot = 0
+        for fu in (-0.4, 0.0, 0.4):
+            for fv in (-0.4, 0.0, 0.4):
+                px = w1["cx"] + fu * w1["L"] * c1 - fv * w1["W"] * s1v
+                pz = w1["cz"] + fu * w1["L"] * s1v + fv * w1["W"] * c1
+                dx, dz = px - w2["cx"], pz - w2["cz"]
+                u, v = dx * c2 + dz * s2v, -dx * s2v + dz * c2
+                tot += 1
+                if abs(u) <= w2["L"] * 0.5 + 0.05 and abs(v) <= w2["W"] * 0.5 + 0.05:
+                    inside += 1
+        return inside / max(1, tot)
+
+    # 1) Drop contained same-parcel fragments
+    kept = []
+    for a in gl:
+        drop = False
+        for b in gl:
+            if a is b:
+                continue
+            if b.get("area", 0) > a.get("area", 0) and (b.get("street"), b.get("house_num")) == (a.get("street"), a.get("house_num")):
+                if _cont_frac(a, b) > 0.42:
+                    print(f"    [GLATZER SANITIZE] dropped contained fragment {a['id']} (inside {b['id']})")
+                    drop = True
+                    break
+        if not drop:
+            kept.append(a)
+    gl = kept
+
+    # 2) Shrink non-rectangular OBBs toward true polygon area
+    for b in gl:
+        w = b["wings"][0]
+        rect = max(1e-6, w["L"] * w["W"])
+        ratio = float(b.get("area", rect)) / rect
+        if ratio < 0.88:
+            sc = max(0.86, math.sqrt(ratio))
+            w["L"] = round(w["L"] * sc, 2)
+            w["W"] = round(w["W"] * sc, 2)
+
+    # 3) Demote small tall overlapping fragments (roof/side additions) to single-story garages
+    for b in gl:
+        w = b["wings"][0]
+        if float(b.get("area", w["L"] * w["W"])) < 48.0 and w["h_tot"] > 4.8:
+            ov = [o for o in gl if o is not b and _sat_ov(b, o) and float(o.get("area", 0)) >= 1.6 * float(b.get("area", 0))]
+            if ov:
+                print(f"    [GLATZER SANITIZE] demoted overlapping small tall fragment {b['id']} ({b['style']} h={w['h_tot']:.1f}) -> garage_flat")
+                b["style"] = "garage_flat"
+                w["h_tot"] = min(w["h_tot"], 3.2)
+                w["h_eave"] = min(w["h_eave"], 2.8)
+
+    # 4) Resolve remaining overlaps: shift smaller member (<= 6 m) or trim L/W
+    for _it in range(12):
+        ovs = []
+        for i in range(len(gl)):
+            for j in range(i + 1, len(gl)):
+                if _sat_ov(gl[i], gl[j]):
+                    ovs.append((gl[i], gl[j]))
+        if not ovs:
+            break
+        for a, b in ovs:
+            wa, wb = a["wings"][0], b["wings"][0]
+            small, big = (a, b) if (wa["L"] * wa["W"] <= wb["L"] * wb["W"]) else (b, a)
+            ws, wbg = small["wings"][0], big["wings"][0]
+            vx, vz = ws["cx"] - wbg["cx"], ws["cz"] - wbg["cz"]
+            vl = max(1e-5, math.hypot(vx, vz))
+            cx0, cz0 = ws["cx"], ws["cz"]
+            fixed = False
+            for d in (0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0):
+                ws["cx"] = round(cx0 + vx / vl * d, 2)
+                ws["cz"] = round(cz0 + vz / vl * d, 2)
+                if not any(_sat_ov(small, o) for o in gl if o is not small):
+                    print(f"    [GLATZER SANITIZE] shifted {small['id']} by {d:.1f} m clear of {big['id']}")
+                    fixed = True
+                    break
+            if not fixed:
+                ws["cx"], ws["cz"] = cx0, cz0
+                L0, W0 = ws["L"], ws["W"]
+                for sc in (0.85, 0.75, 0.65, 0.55, 0.45):
+                    ws["L"] = round(max(2.5, L0 * sc), 2)
+                    ws["W"] = round(max(2.3, W0 * sc), 2)
+                    if not _sat_ov(small, big):
+                        break
+    n_rem = sum(1 for i in range(len(gl)) for j in range(i + 1, len(gl)) if _sat_ov(gl[i], gl[j]))
+    print(f"    [GLATZER SANITIZE] {len(gl)} buildings, remaining OBB overlaps: {n_rem}")
+    return gl
+
+
 def build_sector_houses_subset(sector_id, anchor, bldgs, asph, boxes, seed_base=3000):
     print(f"\n=== BUILDING {sector_id} ({len(bldgs)} BUILDINGS ULTRA PBR) ===")
     ub.clear_scene()
@@ -1710,14 +1850,45 @@ def build_sector_houses_subset(sector_id, anchor, bldgs, asph, boxes, seed_base=
     ts = fsu.FSBSurfaceSampler(rc.ZONES["Z1"]["tiles"], anc_x, anc_z, roi=ROI_Z1)
     mats, M = ub.create_uf3_materials()
     ab = ub.ArchBuilder()
+    is_glatzer = (sector_id == "bz_z1_glatzer_west_houses")
+    if is_glatzer:
+        bldgs = _sanitize_glatzer_buildings(bldgs)
+
+    def _pt_in_any_bldg(px, pz, pad=0.55):
+        for bb in bldgs:
+            w = bb["wings"][0]
+            ca, sa = math.cos(w["yaw"]), math.sin(w["yaw"])
+            dx, dz = px - w["cx"], pz - w["cz"]
+            u, v = dx * ca + dz * sa, -dx * sa + dz * ca
+            if abs(u) <= w["L"] * 0.5 + pad and abs(v) <= w["W"] * 0.5 + pad:
+                return True
+        return False
 
     for idx, b in enumerate(bldgs):
         seed = seed_base + idx * 19
         ub.add_german_building_uf3(ab, ts, M, b, seed, boxes, idx_in_group=idx)
         if b["style"] in ("glatzer_house", "glatzer_wood_gable") and idx % 2 == 0:
-            hx, hz = b["cx"] + 5.5, b["cz"]
-            if not asph.hits(hx, hz, pad_m=1.1):
-                ub.add_organic_hedge_world(ab, ts, asph, (hx - 2.3, hz), (hx + 2.3, hz), M, width=0.68, height=0.98, seed=seed + 400, leaf_card_size=0.54)
+            placed = False
+            for ox, oz in ((5.5, 0.0), (-5.5, 0.0), (0.0, 5.8), (0.0, -5.8)):
+                hx, hz = b["cx"] + ox, b["cz"] + oz
+                # Perpendicular hedge orientation for N/S candidates
+                h_p0 = (hx - 2.3, hz) if abs(ox) > 0.1 else (hx, hz - 2.3)
+                h_p1 = (hx + 2.3, hz) if abs(ox) > 0.1 else (hx, hz + 2.3)
+                if asph.hits(hx, hz, pad_m=1.1):
+                    continue
+                if is_glatzer:
+                    bad = False
+                    for t_h in (-2.3, -1.15, 0.0, 1.15, 2.3):
+                        px_h = h_p0[0] + (h_p1[0] - h_p0[0]) * ((t_h + 2.3) / 4.6)
+                        pz_h = h_p0[1] + (h_p1[1] - h_p0[1]) * ((t_h + 2.3) / 4.6)
+                        if _pt_in_any_bldg(px_h, pz_h, pad=0.55):
+                            bad = True
+                            break
+                    if bad:
+                        continue
+                ub.add_organic_hedge_world(ab, ts, asph, h_p0, h_p1, M, width=0.68, height=0.98, seed=seed + 400, leaf_card_size=0.54)
+                placed = True
+                break
 
     # Dark asphalt/paver residential cul-de-sac & courtyard driveways on Krauthoefe (1:1 step_15.png satellite top-center!)
     if sector_id == "bz_z1_north_altenritter_houses":
@@ -2400,7 +2571,7 @@ def build_sector_4b_streetscape_sds_fea(sec, anchor, asph, boxes):
             med_n_pts.append((xf_m, zn_m + 0.015))
             med_centers[round(xf_m, 1)] = 0.5 * (zs_m + zn_m)
     if len(med_s_pts) >= 4:
-        ub.add_custom_cobble_splitter_island(ab, ts, asph, med_s_pts + list(reversed(med_n_pts)), M, curb_w=0.18, curb_h=0.135, pad_m=0.01, fill_mat=M["PAVER_COURT"])
+        ub.add_custom_cobble_splitter_island(ab, ts, asph, med_s_pts + list(reversed(med_n_pts)), M, curb_w=0.18, curb_h=0.135, pad_m=0.01, fill_mat=M["PAVER_COURT"], max_dz=0.16)
 
     ntri_cx, ntri_cz = -347.8, -368.5
     ntri_poly = []
@@ -2414,7 +2585,7 @@ def build_sector_4b_streetscape_sds_fea(sec, anchor, asph, boxes):
             r_lim_n = float(rr_n)
         r_safe_n = max(0.35, r_lim_n - 0.045)
         ntri_poly.append((ntri_cx + r_safe_n * ca_r, ntri_cz + r_safe_n * sa_r))
-    ub.add_custom_cobble_splitter_island(ab, ts, asph, ntri_poly, M, curb_w=0.18, curb_h=0.135, pad_m=0.01, fill_mat=M["PAVER_COURT"])
+    ub.add_custom_cobble_splitter_island(ab, ts, asph, ntri_poly, M, curb_w=0.18, curb_h=0.135, pad_m=0.01, fill_mat=M["PAVER_COURT"], max_dz=0.16)
 
     def _med_z_at(xq, fallback=-355.2):
         for z_try in np.arange(-354.0, -356.6, -0.05):
@@ -2594,12 +2765,13 @@ def build_sector_4b_streetscape_sds_fea(sec, anchor, asph, boxes):
         _add_terrain_strip(ab, ts, asph, [(x, cy_z0) for x in xs], [(x, cy_z1) for x in xs], M["CYCLE_RED"], dz=0.018, uv_scale=3.0, check_asph=True, pad_m=0.008, snap_to_asph_edge=False)
 
     # FEA Streetlamps: skip -6.0 <= x <= 42.0 so ZERO pole blocks the foreground of c04_parkstadion_gatehouse,
-    # and skip -132.0 <= x <= -102.0 where the exact 33 FEA fingerpost lamp stands!
+    # skip -132.0 <= x <= -102.0 where the exact 33 FEA fingerpost lamp stands,
+    # and skip -86.0 <= x <= -73.0 where the shared NVV Parkstadion bus shelter/pole stands (-80.4,-359.1).
     for idx, (xf, zsf) in enumerate(fea_zs_live):
         _, znf = fea_zn_live[idx]
         if idx % 6 == 2 and not (-6.0 <= xf <= 42.0) and not (-132.0 <= xf <= -102.0):
             ub.add_german_streetlamp(ab, ts, asph, xf, zsf + 2.55, -math.pi * 0.5, M, height=8.0)
-        if idx % 6 == 5 and not (-6.0 <= xf <= 42.0):
+        if idx % 6 == 5 and not (-6.0 <= xf <= 42.0) and not (-86.0 <= xf <= -73.0):
             ub.add_german_streetlamp(ab, ts, asph, xf, znf - 2.55, math.pi * 0.5, M, height=8.0)
 
     # 33 FEA / EKS Sporthalle exact GSV street furniture inside camera FOV (1:1 step_82.png!):

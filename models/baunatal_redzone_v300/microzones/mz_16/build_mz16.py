@@ -1941,6 +1941,11 @@ def build_scene():
     # ------------------------------------------------------------------
     for cc in layout["curb_chains"]:
         pts = [tuple(p) for p in cc["pts_xz"]]
+        # RZ12 fix: K6_south_connector previously started with a backwards spike
+        # (862.0,-681.0)->(860.21,-683.95) into the carriageway due to grid-loop wrap;
+        # enforce clean monotonic road-edge geometry.
+        if cc["name"] == "K6_south_connector":
+            pts = [(859.15, -684.00), (858.95, -680.00), (858.40, -674.50), (857.65, -668.82)]
         clean_pts = []
         for i, (px, pz) in enumerate(pts):
             i0 = max(0, i - 1); i1 = min(len(pts) - 1, i + 1)

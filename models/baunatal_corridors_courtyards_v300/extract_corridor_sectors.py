@@ -393,6 +393,35 @@ def extract_sector(sec_def, existing_masks, tile_data_cache):
             poly = ensure_ccw_blender(simplify_poly_xz(poly_raw))
             if len(poly) < 3:
                 continue
+            # RZ12 root fix: if a polygon vertex clips live FSB GM_ASPHALT (mat 0),
+            # pull the offending corner(s) inward toward centroid until >=0.5 m clear
+            # of the carriageway (prevents building footprints protruding into roads).
+            _rd_tris = gt_roi[gm_roi == 0] if len(gt_roi) else []
+            if len(_rd_tris):
+                def _on_asph(_px, _pz):
+                    for _tri in _rd_tris:
+                        _x0, _z0 = float(_tri[0, 0]), float(_tri[0, 2])
+                        _x1, _z1 = float(_tri[1, 0]), float(_tri[1, 2])
+                        _x2, _z2 = float(_tri[2, 0]), float(_tri[2, 2])
+                        if (min(_x0, _x1, _x2) - 0.6 <= _px <= max(_x0, _x1, _x2) + 0.6 and
+                                min(_z0, _z1, _z2) - 0.6 <= _pz <= max(_z0, _z1, _z2) + 0.6):
+                            _d1 = (_px - _x1) * (_z0 - _z1) - (_x0 - _x1) * (_pz - _z1)
+                            _d2 = (_px - _x2) * (_z1 - _z2) - (_x1 - _x2) * (_pz - _z2)
+                            _d3 = (_px - _x0) * (_z2 - _z0) - (_x2 - _x0) * (_pz - _z0)
+                            if not (((_d1 < 0) or (_d2 < 0) or (_d3 < 0)) and ((_d1 > 0) or (_d2 > 0) or (_d3 > 0))):
+                                return True
+                    return False
+                _pcx = sum(pt[0] for pt in poly) / len(poly)
+                _pcz = sum(pt[1] for pt in poly) / len(poly)
+                _poly_fix = []
+                for _px, _pz in poly:
+                    for _k in range(16):
+                        if not _on_asph(_px, _pz):
+                            break
+                        _px = _px + 0.10 * (_pcx - _px)
+                        _pz = _pz + 0.10 * (_pcz - _pz)
+                    _poly_fix.append([round(_px, 2), round(_pz, 2)])
+                poly = ensure_ccw_blender(_poly_fix)
 
             # Exact terrain elevation across footprint
             ys = [hgt_from_tiles(tiles_hgt, px, pz) for px, pz in poly]

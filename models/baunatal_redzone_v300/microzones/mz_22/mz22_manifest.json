@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.0803,
+    "size_mib": 2.0786,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -522,16 +522,16 @@
       "id": "mz22_p10_sw_wohn",
       "kind": "building",
       "landmark_id": "bz_mz22_birkenallee_west",
-      "cx": 986.25,
+      "cx": 985.85,
       "cz": -280.75,
-      "length": 5.7,
-      "width": 5.5,
-      "yawDeg": 0.0,
-      "baseY": 204.702,
-      "height": 8.45,
+      "length": 5.5,
+      "width": 4.9,
+      "yawDeg": 90.0,
+      "baseY": 204.697,
+      "height": 8.4,
       "aabb": [
         983.4,
-        989.1,
+        988.3,
         -283.5,
         -278.0
       ],
@@ -541,11 +541,11 @@
           -278.0
         ],
         [
-          989.1,
+          988.3,
           -278.0
         ],
         [
-          989.1,
+          988.3,
           -283.5
         ],
         [
@@ -621,7 +621,7 @@
     },
     {
       "minX": 983.25,
-      "maxX": 989.25,
+      "maxX": 988.45,
       "minZ": -283.65,
       "maxZ": -277.85,
       "label": "mz22_p10_sw_wohn"
@@ -944,7 +944,7 @@
         "building": "mz22_p2_markt_west",
         "detail": "entry_portal",
         "face": "E",
-        "u": 6.5
+        "u": 3.2
       },
       {
         "building": "mz22_p2_markt_west",
@@ -1046,7 +1046,7 @@
         "building": "mz22_p8_east_wohn",
         "detail": "entry_portal",
         "face": "W",
-        "u": 3.55
+        "u": 2.8
       },
       {
         "building": "mz22_p8_east_wohn",
@@ -1060,7 +1060,7 @@
         "building": "mz22_p9_mid_wohn",
         "detail": "entry_portal",
         "face": "E",
-        "u": 3.05
+        "u": 3.1
       },
       {
         "building": "mz22_p9_mid_wohn",
@@ -1074,7 +1074,7 @@
         "building": "mz22_p10_sw_wohn",
         "detail": "entry_portal",
         "face": "E",
-        "u": 2.85
+        "u": 2.75
       },
       {
         "building": "mz22_p10_sw_wohn",

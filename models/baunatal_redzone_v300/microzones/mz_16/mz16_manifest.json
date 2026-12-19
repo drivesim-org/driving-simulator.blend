@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4691,
+    "size_mib": 2.4671,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -1140,12 +1140,12 @@
       },
       {
         "name": "K6_south_connector",
-        "max_curv_fine": 0.00635,
-        "max_curv_1m": 0.00706,
-        "max_step_1m": 0.0517,
-        "min_gap_vs_fsb_kerb_m": 0.0322,
-        "max_gap_vs_fsb_kerb_m": 0.6017,
-        "max_curb_h_m": 0.1654
+        "max_curv_fine": 0.00131,
+        "max_curv_1m": 0.0013,
+        "max_step_1m": 0.0529,
+        "min_gap_vs_fsb_kerb_m": 0.1178,
+        "max_gap_vs_fsb_kerb_m": 0.1408,
+        "max_curb_h_m": 0.1288
       },
       {
         "name": "K7_central_link",
