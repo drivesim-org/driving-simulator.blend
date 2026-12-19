@@ -4,19 +4,19 @@
   "id": "bz_mz11_12_15_fea_polish",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_11_12_15_fea/exports/bz_mz11_12_15_fea_polish.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz11_12_15_fea_polish.glb",
-  "size_mib": 2.458,
+  "size_mib": 1.4299,
   "within_2_50_mib": true,
   "actual_bbox": [
-    134.54,
-    779.86,
-    -422.12,
-    -213.06
+    134.44,
+    750.45,
+    -360.05,
+    -233.04
   ],
   "strict_bbox_clip_ok": true,
   "mz13_14_excl_hits": 0,
   "road_hits": 0,
   "road_hit_samples": [],
-  "mask_count": 16,
+  "mask_count": 3,
   "intra_mask_overlaps": 0,
   "global_mask_overlaps": 0,
   "global_overlap_details": [],
@@ -26,7 +26,7 @@
     "has_spandrel": true,
     "has_garage": false,
     "alpha_mask_mats": 2,
-    "normal_mats": 19,
+    "normal_mats": 15,
     "baked_trees": 0,
     "parked_cars": 0,
     "bad_emissive": 0
@@ -34,121 +34,86 @@
   "kerb_profiles": [
     {
       "name": "K_MZ11_west_walk_1",
-      "n_pts": 5,
-      "max_curv": 0.0105,
-      "max_curv_1m": 0.0105,
+      "n_pts": 3,
+      "max_curv": 0.00187,
+      "max_curv_1m": 0.00141,
       "allowed": 0.015
     },
     {
       "name": "K_MZ11_west_walk_2",
-      "n_pts": 5,
-      "max_curv": 0.0094,
-      "max_curv_1m": 0.00815,
+      "n_pts": 3,
+      "max_curv": 0.0,
+      "max_curv_1m": 0.0,
       "allowed": 0.015
     },
     {
       "name": "K_MZ11_west_walk_3",
-      "n_pts": 5,
-      "max_curv": 0.01167,
-      "max_curv_1m": 0.00875,
+      "n_pts": 3,
+      "max_curv": 0.0,
+      "max_curv_1m": 0.0,
       "allowed": 0.015
     },
     {
       "name": "K_MZ11_west_walk_4",
-      "n_pts": 5,
-      "max_curv": 0.00147,
-      "max_curv_1m": 0.00193,
+      "n_pts": 3,
+      "max_curv": 0.00562,
+      "max_curv_1m": 0.00422,
       "allowed": 0.015
     },
     {
       "name": "K_MZ11_west_walk_5",
-      "n_pts": 5,
-      "max_curv": 0.01162,
-      "max_curv_1m": 0.00872,
+      "n_pts": 3,
+      "max_curv": 0.00375,
+      "max_curv_1m": 0.00281,
       "allowed": 0.015
     },
     {
       "name": "K_MZ11_west_walk_6",
-      "n_pts": 5,
-      "max_curv": 0.0141,
-      "max_curv_1m": 0.01851,
+      "n_pts": 3,
+      "max_curv": 0.005,
+      "max_curv_1m": 0.00375,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ12_north_walk",
-      "n_pts": 21,
-      "max_curv": 0.00747,
-      "max_curv_1m": 0.01189,
+      "name": "K_MZ11_west_walk_7",
+      "n_pts": 3,
+      "max_curv": 0.00656,
+      "max_curv_1m": 0.00492,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ15_east_walk_s1",
-      "n_pts": 5,
-      "max_curv": 0.00016,
-      "max_curv_1m": 0.00016,
+      "name": "K_MZ11_west_walk_8",
+      "n_pts": 3,
+      "max_curv": 1e-05,
+      "max_curv_1m": 0.0,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ15_east_walk_s2",
-      "n_pts": 5,
-      "max_curv": 0.00011,
-      "max_curv_1m": 9e-05,
+      "name": "K_MZ11_west_walk_9",
+      "n_pts": 3,
+      "max_curv": 0.0125,
+      "max_curv_1m": 0.00938,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ15_east_walk_s3",
-      "n_pts": 5,
-      "max_curv": 0.00147,
-      "max_curv_1m": 0.00192,
+      "name": "K_MZ11_west_walk_10",
+      "n_pts": 3,
+      "max_curv": 0.00906,
+      "max_curv_1m": 0.0068,
       "allowed": 0.015
     },
     {
-      "name": "K_MZ15_east_walk_s4",
-      "n_pts": 5,
-      "max_curv": 0.00445,
-      "max_curv_1m": 0.00417,
-      "allowed": 0.015
-    },
-    {
-      "name": "K_MZ15_east_walk_n1",
-      "n_pts": 5,
-      "max_curv": 0.0128,
-      "max_curv_1m": 0.012,
-      "allowed": 0.015
-    },
-    {
-      "name": "K_MZ15_east_walk_n2",
-      "n_pts": 5,
-      "max_curv": 0.00663,
-      "max_curv_1m": 0.00663,
-      "allowed": 0.015
-    },
-    {
-      "name": "K_MZ15_east_walk_n3",
-      "n_pts": 5,
-      "max_curv": 0.00392,
-      "max_curv_1m": 0.00588,
-      "allowed": 0.015
-    },
-    {
-      "name": "K_MZ15_east_walk_n4",
-      "n_pts": 5,
-      "max_curv": 0.00016,
-      "max_curv_1m": 0.00016,
-      "allowed": 0.015
-    },
-    {
-      "name": "K_MZ15_east_walk_n5",
-      "n_pts": 5,
-      "max_curv": 0.00042,
-      "max_curv_1m": 0.0004,
+      "name": "K_MZ11_west_walk_11",
+      "n_pts": 3,
+      "max_curv": 1e-05,
+      "max_curv_1m": 0.0,
       "allowed": 0.015
     }
   ],
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.458,
+    "size_mib": 1.4299,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -158,10 +123,10 @@
     "road_hits": 0,
     "max_levitation_m": 0.0,
     "wavy_curb_ok": true,
-    "wavy_curb_max_curv": 0.0141,
+    "wavy_curb_max_curv": 0.0125,
     "max_parking_above_fsb_m": 0.0,
     "wheel_sink_m": 0.0,
-    "min_lamp_sep_m": 24.0,
+    "min_lamp_sep_m": 32.2,
     "mask_overlaps": 0,
     "alpha_mask_mats": 2,
     "has_tha7": true,
@@ -173,18 +138,7 @@
   "registered_tree_ids": [
     "mz11_12_15_tree_01_linden",
     "mz11_12_15_tree_02_birch",
-    "mz11_12_15_tree_03_oak",
-    "mz11_12_15_tree_04_linden",
-    "mz11_12_15_tree_05_birch",
-    "mz11_12_15_tree_06_linden",
-    "mz11_12_15_tree_07_oak",
-    "mz11_12_15_tree_08_linden",
-    "mz11_12_15_tree_09_linden",
-    "mz11_12_15_tree_10_birch",
-    "mz11_12_15_tree_11_linden",
-    "mz11_12_15_tree_12_oak",
-    "mz11_12_15_tree_13_birch",
-    "mz11_12_15_tree_14_linden"
+    "mz11_12_15_tree_03_oak"
   ],
   "anchor_xz": [
     458.0,
@@ -192,8 +146,8 @@
   ],
   "anchor_y": 213.56,
   "radius": 340.0,
-  "min_tree_sep_to_existing_m": 8.47,
-  "collision_boxes_count": 16,
+  "min_tree_sep_to_existing_m": 30.18,
+  "collision_boxes_count": 3,
   "telemetry": {
     "buildings": [
       {
@@ -205,173 +159,86 @@
         "mz": "MZ-11"
       },
       {
-        "name": "mz11_wc_corner_apt",
+        "name": "mz11_w3_apartment",
         "mz": "MZ-11"
-      },
-      {
-        "name": "mz11_wshed_brick_annex",
-        "mz": "MZ-11"
-      },
-      {
-        "name": "mz11_w3_ochre_house",
-        "mz": "MZ-11"
-      },
-      {
-        "name": "mz12_n1_apartment_row",
-        "mz": "MZ-12"
-      },
-      {
-        "name": "mz12_n2_corner_house",
-        "mz": "MZ-12"
-      },
-      {
-        "name": "mz12_c_brick_apt",
-        "mz": "MZ-12"
-      },
-      {
-        "name": "mz12_s1_stucco_house",
-        "mz": "MZ-12"
-      },
-      {
-        "name": "mz12_s2_praxis_commercial",
-        "mz": "MZ-12"
-      },
-      {
-        "name": "mz15_e1a_office_block",
-        "mz": "MZ-15"
-      },
-      {
-        "name": "mz15_e1b_corner_block",
-        "mz": "MZ-15"
-      },
-      {
-        "name": "mz15_e2_apartment",
-        "mz": "MZ-15"
-      },
-      {
-        "name": "mz15_e3_apartment",
-        "mz": "MZ-15"
-      },
-      {
-        "name": "mz15_e4_apartment",
-        "mz": "MZ-15"
-      },
-      {
-        "name": "mz15_eam_service_annex",
-        "mz": "MZ-15"
       }
     ],
     "kerb_profiles": [
       {
         "name": "K_MZ11_west_walk_1",
-        "n_pts": 5,
-        "max_curv": 0.0105,
-        "max_curv_1m": 0.0105,
+        "n_pts": 3,
+        "max_curv": 0.00187,
+        "max_curv_1m": 0.00141,
         "allowed": 0.015
       },
       {
         "name": "K_MZ11_west_walk_2",
-        "n_pts": 5,
-        "max_curv": 0.0094,
-        "max_curv_1m": 0.00815,
+        "n_pts": 3,
+        "max_curv": 0.0,
+        "max_curv_1m": 0.0,
         "allowed": 0.015
       },
       {
         "name": "K_MZ11_west_walk_3",
-        "n_pts": 5,
-        "max_curv": 0.01167,
-        "max_curv_1m": 0.00875,
+        "n_pts": 3,
+        "max_curv": 0.0,
+        "max_curv_1m": 0.0,
         "allowed": 0.015
       },
       {
         "name": "K_MZ11_west_walk_4",
-        "n_pts": 5,
-        "max_curv": 0.00147,
-        "max_curv_1m": 0.00193,
+        "n_pts": 3,
+        "max_curv": 0.00562,
+        "max_curv_1m": 0.00422,
         "allowed": 0.015
       },
       {
         "name": "K_MZ11_west_walk_5",
-        "n_pts": 5,
-        "max_curv": 0.01162,
-        "max_curv_1m": 0.00872,
+        "n_pts": 3,
+        "max_curv": 0.00375,
+        "max_curv_1m": 0.00281,
         "allowed": 0.015
       },
       {
         "name": "K_MZ11_west_walk_6",
-        "n_pts": 5,
-        "max_curv": 0.0141,
-        "max_curv_1m": 0.01851,
+        "n_pts": 3,
+        "max_curv": 0.005,
+        "max_curv_1m": 0.00375,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ12_north_walk",
-        "n_pts": 21,
-        "max_curv": 0.00747,
-        "max_curv_1m": 0.01189,
+        "name": "K_MZ11_west_walk_7",
+        "n_pts": 3,
+        "max_curv": 0.00656,
+        "max_curv_1m": 0.00492,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ15_east_walk_s1",
-        "n_pts": 5,
-        "max_curv": 0.00016,
-        "max_curv_1m": 0.00016,
+        "name": "K_MZ11_west_walk_8",
+        "n_pts": 3,
+        "max_curv": 1e-05,
+        "max_curv_1m": 0.0,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ15_east_walk_s2",
-        "n_pts": 5,
-        "max_curv": 0.00011,
-        "max_curv_1m": 9e-05,
+        "name": "K_MZ11_west_walk_9",
+        "n_pts": 3,
+        "max_curv": 0.0125,
+        "max_curv_1m": 0.00938,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ15_east_walk_s3",
-        "n_pts": 5,
-        "max_curv": 0.00147,
-        "max_curv_1m": 0.00192,
+        "name": "K_MZ11_west_walk_10",
+        "n_pts": 3,
+        "max_curv": 0.00906,
+        "max_curv_1m": 0.0068,
         "allowed": 0.015
       },
       {
-        "name": "K_MZ15_east_walk_s4",
-        "n_pts": 5,
-        "max_curv": 0.00445,
-        "max_curv_1m": 0.00417,
-        "allowed": 0.015
-      },
-      {
-        "name": "K_MZ15_east_walk_n1",
-        "n_pts": 5,
-        "max_curv": 0.0128,
-        "max_curv_1m": 0.012,
-        "allowed": 0.015
-      },
-      {
-        "name": "K_MZ15_east_walk_n2",
-        "n_pts": 5,
-        "max_curv": 0.00663,
-        "max_curv_1m": 0.00663,
-        "allowed": 0.015
-      },
-      {
-        "name": "K_MZ15_east_walk_n3",
-        "n_pts": 5,
-        "max_curv": 0.00392,
-        "max_curv_1m": 0.00588,
-        "allowed": 0.015
-      },
-      {
-        "name": "K_MZ15_east_walk_n4",
-        "n_pts": 5,
-        "max_curv": 0.00016,
-        "max_curv_1m": 0.00016,
-        "allowed": 0.015
-      },
-      {
-        "name": "K_MZ15_east_walk_n5",
-        "n_pts": 5,
-        "max_curv": 0.00042,
-        "max_curv_1m": 0.0004,
+        "name": "K_MZ11_west_walk_11",
+        "n_pts": 3,
+        "max_curv": 1e-05,
+        "max_curv_1m": 0.0,
         "allowed": 0.015
       }
     ],
@@ -534,243 +401,73 @@
     "hedges": [
       {
         "p0": [
-          148.4,
-          -274.2
+          151.5,
+          -275.4
         ],
         "p1": [
-          148.4,
-          -266.0
+          151.5,
+          -269.2
         ]
       },
       {
         "p0": [
-          148.4,
-          -264.8
+          151.5,
+          -268.2
         ],
         "p1": [
-          148.4,
-          -257.2
+          151.5,
+          -262.0
         ]
       },
       {
         "p0": [
-          148.4,
-          -253.8
+          151.5,
+          -262.2
         ],
         "p1": [
-          148.4,
-          -246.0
+          151.5,
+          -255.4
         ]
       },
       {
         "p0": [
-          148.4,
-          -244.8
+          151.5,
+          -254.4
         ],
         "p1": [
-          148.4,
-          -237.0
+          151.5,
+          -248.4
         ]
       },
       {
         "p0": [
-          147.2,
-          -289.0
+          151.5,
+          -248.6
         ],
         "p1": [
-          147.2,
-          -280.0
+          151.5,
+          -241.6
         ]
       },
       {
         "p0": [
-          338.0,
-          -227.4
+          151.5,
+          -240.6
         ],
         "p1": [
-          348.0,
-          -227.4
-        ]
-      },
-      {
-        "p0": [
-          359.0,
-          -227.4
-        ],
-        "p1": [
-          368.0,
-          -227.4
-        ]
-      },
-      {
-        "p0": [
-          369.0,
-          -227.4
-        ],
-        "p1": [
-          376.8,
-          -227.4
-        ]
-      },
-      {
-        "p0": [
-          337.0,
-          -230.2
-        ],
-        "p1": [
-          343.0,
-          -230.2
-        ]
-      },
-      {
-        "p0": [
-          360.2,
-          -213.8
-        ],
-        "p1": [
-          360.2,
-          -226.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -286.8
-        ],
-        "p1": [
-          765.6,
-          -278.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -277.0
-        ],
-        "p1": [
-          765.6,
-          -268.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -256.0
-        ],
-        "p1": [
-          765.6,
-          -246.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -245.0
-        ],
-        "p1": [
-          765.6,
-          -236.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -379.2
-        ],
-        "p1": [
-          765.6,
-          -370.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -369.0
-        ],
-        "p1": [
-          765.6,
-          -361.8
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -401.5
-        ],
-        "p1": [
-          765.6,
-          -392.0
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -391.0
-        ],
-        "p1": [
-          765.6,
-          -382.4
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -420.8
-        ],
-        "p1": [
-          765.6,
-          -411.5
-        ]
-      },
-      {
-        "p0": [
-          765.6,
-          -410.5
-        ],
-        "p1": [
-          765.6,
-          -403.6
-        ]
-      },
-      {
-        "p0": [
-          562.0,
-          -294.0
-        ],
-        "p1": [
-          574.8,
-          -294.0
+          151.5,
+          -234.8
         ]
       }
     ],
     "lamps": [
       [
-        149.6,
-        -281.5
+        151.8,
+        -272.2
       ],
       [
-        149.6,
-        -247.0
-      ],
-      [
-        345.5,
-        -227.5
-      ],
-      [
-        764.0,
-        -398.0
-      ],
-      [
-        764.0,
-        -286.0
-      ],
-      [
-        764.0,
-        -262.0
-      ],
-      [
-        765.4,
-        -336.0
+        151.8,
+        -240.0
       ]
     ],
     "signs": [
@@ -783,29 +480,8 @@
       },
       {
         "pos": [
-          351.5,
-          -296.2
-        ],
-        "code": "Z205"
-      },
-      {
-        "pos": [
-          700.2,
-          -357.4
-        ],
-        "code": "Z350"
-      },
-      {
-        "pos": [
-          752.5,
-          -343.4
-        ],
-        "code": "Z205"
-      },
-      {
-        "pos": [
-          764.2,
-          -255.0
+          151.7,
+          -256.3
         ],
         "code": "Z274-30"
       }

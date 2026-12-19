@@ -7,13 +7,13 @@ Werner-von-Siemens-Str.), and MZ-15 (Friedrich-Ebert-Allee East / EAM / Europapl
 across Baunatal Red-Zone Z3.
 
 Target GLB ID : bz_mz11_12_15_fea_polish
-Anchor XZ     : (320.0, -300.0), radius: 420.0
+Anchor XZ     : (458.0, -310.0), radius: 340.0
 Output GLB    : exports/bz_mz11_12_15_fea_polish.glb (<= 2.50 MiB, SOF0 JPEG/PNG, 0 Cyrillic,
                 0 baked 3D trees, 0 origami cars, road_hits == 0, 0 mask overlaps)
 
 Covers all previously plain/unmasked native OSM clay footprints & streetscape gaps in
 MZ-11, MZ-12, and MZ-15 (untouched by mz_13_14 / MZ-13/14):
-  1. 15 real 1:1 Hessian residential apartment blocks + commercial infill buildings
+  1. 3 real OSM-verified Hessian apartment blocks (MZ-11 Carl-Benz row)
      with Poly Haven PBR stucco/brick facades, pitched clay/slate roofs with dormers
      and chimneys, recessed framed windows (THA7WindowAtlasDE rough 0.34), projecting
      balconies with planter boxes, proud front doors with canopies + granite steps,
@@ -1001,16 +1001,16 @@ def build_scene():
     # ==========================================================================
 
     # --- MZ-11 West Residential Edge (Grifter Weg / Carl-Benz-Str. West) ---
-    # 1) MZ11_W1: x=[136.0,146.0], z=[-275.4,-255.8] (10.0 x 19.6 m, 3F warm cream Hessian apartment)
+    # 1) MZ11_W1: OSM 202947734 Carl-Benz-Str. west apartment x=[135.9,150.8], z=[-276.7,-261.4] (14.9 x 15.3 m, 3F cream)
     b = scene.add_building(
-        [(136.0, -275.4), (146.0, -275.4), (146.0, -255.8), (136.0, -255.8)],
+        [(135.9, -276.0), (150.8, -276.0), (150.8, -262.0), (135.9, -262.0)],
         floors=3, floor_h=2.98, roof="hip", roof_mat="roof_clay_de",
         wall_mat="plaster_cream_de", plinth_h=0.48, mask=True, collider=True, name="mz11_w1_apartment",
     )
     b.add_window_grid("E", floors=3, bays=4, style="casement_de", recess=0.11)
     b.add_window_grid("W", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
+    b.add_window_grid("N", floors=[0, 1, 2], bays=3, style="casement_de", recess=0.10)
+    b.add_window_grid("S", floors=[0, 1, 2], bays=3, style="casement_de", recess=0.10)
     b.add_balcony_stack("E", bay_indices=[1, 3], floors=[1, 2], depth=1.25, style="chamfered_concrete", parapet_h=1.02, flowers="lush")
     b.add_balcony_stack("W", bay_indices=[1], floors=[1, 2], depth=1.15, style="metal_railing", parapet_h=1.00, flowers="normal")
     b.add_stairwell_bay("E", center_u=b.faces["E"]["L"] * 0.5, width=2.2, top="flat", grid=(2, 5))
@@ -1021,16 +1021,16 @@ def build_scene():
     _finish_building(scene, b, cellar_faces=("N", "S", "W"), cellar_step=5.5, skip_u={"N": [b.faces["N"]["L"] * 0.5]})
     TELEM["buildings"].append({"name": b.name, "mz": "MZ-11"})
 
-    # 2) MZ11_W2: x=[136.0,146.0], z=[-255.4,-235.8] (10.0 x 19.6 m, 3F sand/sienna stucco apartment)
+    # 2) MZ11_W2: OSM 202947667 Carl-Benz-Str. west apartment x=[136.0,150.7], z=[-263.2,-247.9] (14.7 x 15.3 m, 3F sand)
     b = scene.add_building(
-        [(136.0, -255.4), (146.0, -255.4), (146.0, -235.8), (136.0, -235.8)],
+        [(136.0, -261.6), (150.7, -261.6), (150.7, -247.8), (136.0, -247.8)],
         floors=3, floor_h=2.95, roof="gable", roof_mat="roof_brown_de",
         wall_mat="plaster_sand_de", plinth_h=0.46, mask=True, collider=True, name="mz11_w2_apartment",
     )
     b.add_window_grid("E", floors=3, bays=4, style="casement_de", recess=0.11)
     b.add_window_grid("W", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
+    b.add_window_grid("S", floors=[0, 1, 2], bays=3, style="casement_de", recess=0.10)
+    b.add_window_grid("N", floors=[0, 1, 2], bays=3, style="casement_de", recess=0.10)
     b.add_balcony_stack("E", bay_indices=[0, 2], floors=[1, 2], depth=1.22, style="metal_railing", parapet_h=1.00, flowers="lush")
     b.add_balcony_stack("W", bay_indices=[2], floors=[1, 2], depth=1.15, style="chamfered_concrete", parapet_h=1.00, flowers="normal")
     b.add_entry_door("E", center_u=b.faces["E"]["L"] * 0.5, width=1.08, height=2.22, with_canopy=True)
@@ -1040,16 +1040,16 @@ def build_scene():
     _finish_building(scene, b, cellar_faces=("S", "N", "W"), cellar_step=5.5, skip_u={"S": [b.faces["S"]["L"] * 0.5]})
     TELEM["buildings"].append({"name": b.name, "mz": "MZ-11"})
 
-    # 3) MZ11_Wc: x=[135.8,145.2], z=[-290.2,-277.9] (9.4 x 12.3 m, 3F corner apartment)
+    # 3) MZ11_W3: OSM 202947686 Carl-Benz-Str. west apartment x=[136.2,150.9], z=[-249.7,-234.4] (14.7 x 15.3 m, 3F warm plaster)
     b = scene.add_building(
-        [(135.8, -290.2), (145.2, -290.2), (145.2, -277.9), (135.8, -277.9)],
-        floors=3, floor_h=2.94, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_warm_de", plinth_h=0.46, mask=True, collider=True, name="mz11_wc_corner_apt",
+        [(136.2, -247.4), (150.9, -247.4), (150.9, -234.4), (136.2, -234.4)],
+        floors=3, floor_h=2.94, roof="hip", roof_mat="roof_clay_de",
+        wall_mat="plaster_warm_de", plinth_h=0.46, mask=True, collider=True, name="mz11_w3_apartment",
     )
-    b.add_window_grid("E", floors=3, bays=3, style="casement_de", recess=0.10)
-    b.add_window_grid("W", floors=3, bays=3, style="casement_de", recess=0.10)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
+    b.add_window_grid("E", floors=3, bays=4, style="casement_de", recess=0.10)
+    b.add_window_grid("W", floors=3, bays=4, style="casement_de", recess=0.10)
+    b.add_window_grid("N", floors=[0, 1, 2], bays=3, style="casement_de", recess=0.10)
+    b.add_window_grid("S", floors=[0, 1, 2], bays=3, style="casement_de", recess=0.10)
     b.add_balcony_stack("E", bay_indices=[1], floors=[1, 2], depth=1.20, style="chamfered_concrete", parapet_h=1.02, flowers="lush")
     b.add_balcony_stack("S", bay_indices=[1], floors=[1, 2], depth=1.12, style="metal_railing", parapet_h=1.00, flowers="normal")
     b.add_entry_door("E", center_u=b.faces["E"]["L"] * 0.5, width=1.06, height=2.22, with_canopy=True)
@@ -1058,244 +1058,6 @@ def build_scene():
     _add_roof_dormers_and_chimney(scene, b, face_side="E", dormers=2, chim_side="E")
     _finish_building(scene, b, cellar_faces=("N", "S", "W"), cellar_step=5.0, skip_u={"N": [b.faces["N"]["L"] * 0.5]})
     TELEM["buildings"].append({"name": b.name, "mz": "MZ-11"})
-
-    # 4) MZ11_Wshed: x=[143.4,148.1], z=[-298.8,-293.6] (4.7 x 5.2 m, 1.5F warm-brick & cream gable German annex)
-    b = scene.add_building(
-        [(143.4, -298.8), (148.1, -298.8), (148.1, -293.6), (143.4, -293.6)],
-        floors=1, floor_h=3.05, roof="gable", roof_mat="roof_brown_de",
-        wall_mat="plaster_cream_de", plinth_h=0.38, mask=True, collider=True, name="mz11_wshed_brick_annex",
-    )
-    b.add_window_grid("E", floors=1, bays=2, style="casement_de", recess=0.11)
-    b.add_window_grid("W", floors=1, bays=2, style="casement_de", recess=0.11)
-    b.add_window_grid("N", floors=1, bays=1, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=1, bays=1, style="casement_de", recess=0.11)
-    b.add_entry_door("E", center_u=2.60, width=0.96, height=2.18, with_canopy=True)
-    _add_house_number_plaque(scene, b, "E", 0.22, "19A")
-    _add_wshed_details(scene, b)
-    _finish_building(scene, b, cellar_faces=("E", "W"), cellar_step=2.4, skip_u={"E": [2.60]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-11"})
-
-    # 5) MZ11_W3: x=[138.9,145.3], z=[-309.2,-299.2] (6.4 x 10.0 m, 2F ochre stucco infill)
-    b = scene.add_building(
-        [(138.9, -309.2), (145.3, -309.2), (145.3, -299.2), (138.9, -299.2)],
-        floors=2, floor_h=3.02, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_ochre_de", plinth_h=0.46, mask=True, collider=True, name="mz11_w3_ochre_house",
-    )
-    b.add_window_grid("E", floors=2, bays=3, style="casement_de", recess=0.11)
-    b.add_window_grid("W", floors=2, bays=3, style="casement_de", recess=0.11)
-    b.add_window_grid("N", floors=2, bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=2, bays=2, style="casement_de", recess=0.10)
-    b.add_balcony_stack("E", bay_indices=[1], floors=[1], depth=1.18, style="chamfered_concrete", parapet_h=1.00, flowers="lush")
-    b.add_balcony_stack("S", bay_indices=[0], floors=[1], depth=1.10, style="metal_railing", parapet_h=0.98, flowers="normal")
-    b.add_entry_door("E", center_u=b.faces["E"]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
-    _add_house_number_plaque(scene, b, "E", b.faces["E"]["L"] * 0.5 + 0.88, "19")
-    _add_roof_dormers_and_chimney(scene, b, face_side="E", dormers=1, chim_side="S")
-    _finish_building(scene, b, cellar_faces=("N", "S", "W"), cellar_step=4.0)
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-11"})
-
-    # --- MZ-12 North & South Infill Apartments (Justus-von-Liebig / Werner-von-Siemens) ---
-    # 6) MZ12_N1: x=[336.2,377.6], z=[-245.6,-229.8] (41.4 x 15.8 m, 3F double-width Hessian apartment block)
-    b = scene.add_building(
-        [(336.2, -245.6), (377.6, -245.6), (377.6, -229.8), (336.2, -229.8)],
-        floors=3, floor_h=2.98, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_cream_de", plinth_h=0.50, mask=True, collider=True, name="mz12_n1_apartment_row",
-    )
-    b.add_window_grid("N", floors=3, bays=7, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=3, bays=7, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=3, bays=3, style="casement_de", recess=0.11)
-    b.add_window_grid("W", floors=3, bays=3, style="casement_de", recess=0.11)
-    b.add_balcony_stack("N", bay_indices=[1, 3, 5], floors=[1, 2], depth=1.25, style="chamfered_concrete", parapet_h=1.02, flowers="lush")
-    b.add_balcony_stack("S", bay_indices=[2, 4], floors=[1, 2], depth=1.18, style="metal_railing", parapet_h=1.00, flowers="lush")
-    b.add_balcony_stack("W", bay_indices=[1], floors=[1, 2], depth=1.18, style="chamfered_concrete", parapet_h=1.00, flowers="normal")
-    b.add_stairwell_bay("N", center_u=b.faces["N"]["L"] * 0.5, width=2.4, top="semicircular_arch", grid=(2, 5))
-    b.add_entry_door("N", center_u=b.faces["N"]["L"] * 0.5, width=1.12, height=2.26, with_canopy=True)
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.08, height=2.24, with_canopy=True)
-    b.add_shopfront("S", ground_h=3.35, sign_text="BAVIERT BAECKEREI & CAFE", awning_color=(148, 36, 34), margin_ratio=0.04)
-    _add_house_number_plaque(scene, b, "N", b.faces["N"]["L"] * 0.5 + 1.15, "4")
-    _add_roof_dormers_and_chimney(scene, b, face_side="S", dormers=4, chim_side="W")
-    _finish_building(scene, b, cellar_faces=("N", "W", "E"), cellar_step=6.5, skip_u={"N": [b.faces["N"]["L"] * 0.5], "W": [b.faces["W"]["L"] * 0.5]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-12"})
-
-    # 7) MZ12_N2: x=[349.8,358.0], z=[-228.6,-214.2] (8.2 x 14.4 m, 3F corner stucco house)
-    b = scene.add_building(
-        [(349.8, -228.6), (358.0, -228.6), (358.0, -214.2), (349.8, -214.2)],
-        floors=3, floor_h=2.92, roof="hip", roof_mat="roof_brown_de",
-        wall_mat="plaster_sand_de", plinth_h=0.46, mask=True, collider=True, name="mz12_n2_corner_house",
-    )
-    b.add_window_grid("W", floors=3, bays=3, style="casement_de", recess=0.10)
-    b.add_window_grid("E", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=1, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=1, style="casement_de", recess=0.10)
-    b.add_balcony_stack("W", bay_indices=[1], floors=[1, 2], depth=1.18, style="chamfered_concrete", parapet_h=1.00, flowers="lush")
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
-    _add_house_number_plaque(scene, b, "W", b.faces["W"]["L"] * 0.5 + 0.88, "6")
-    _add_roof_dormers_and_chimney(scene, b, face_side="W", dormers=2, chim_side="E")
-    _finish_building(scene, b, cellar_faces=("W", "N", "E"), cellar_step=5.0, skip_u={"W": [b.faces["W"]["L"] * 0.5]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-12"})
-
-    # 8) MZ12_C: x=[321.2,335.2], z=[-246.0,-228.5] (14.0 x 17.5 m, 3F warm-brick & cream Hessian apartment)
-    b = scene.add_building(
-        [(321.2, -246.0), (335.2, -246.0), (335.2, -228.5), (321.2, -228.5)],
-        floors=3, floor_h=2.96, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="brick_warm_de", plinth_h=0.50, mask=True, collider=True, name="mz12_c_brick_apt",
-    )
-    b.add_window_grid("N", floors=3, bays=3, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=3, bays=3, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=3, bays=3, style="casement_de", recess=0.11)
-    b.add_window_grid("W", floors=3, bays=3, style="casement_de", recess=0.11)
-    b.add_balcony_stack("E", bay_indices=[1], floors=[1, 2], depth=1.22, style="metal_railing", parapet_h=1.02, flowers="lush")
-    b.add_balcony_stack("W", bay_indices=[1], floors=[1, 2], depth=1.18, style="chamfered_concrete", parapet_h=1.00, flowers="lush")
-    b.add_balcony_stack("N", bay_indices=[1], floors=[1, 2], depth=1.15, style="chamfered_concrete", parapet_h=1.00, flowers="normal")
-    b.add_entry_door("N", center_u=b.faces["N"]["L"] * 0.5, width=1.08, height=2.24, with_canopy=True)
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
-    _add_house_number_plaque(scene, b, "N", b.faces["N"]["L"] * 0.5 + 0.95, "2A")
-    _add_roof_dormers_and_chimney(scene, b, face_side="E", dormers=2, chim_side="N")
-    _finish_building(scene, b, cellar_faces=("W", "N", "E", "S"), cellar_step=5.2,
-                     skip_u={"W": [b.faces["W"]["L"] * 0.5], "N": [b.faces["N"]["L"] * 0.5]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-12"})
-
-    # 9) MZ12_S1: x=[264.2,272.0], z=[-295.0,-281.8] (7.8 x 13.2 m, 2F warm cream + slate roof)
-    b = scene.add_building(
-        [(264.2, -295.0), (272.0, -295.0), (272.0, -281.8), (264.2, -281.8)],
-        floors=2, floor_h=3.04, roof="gable", roof_mat="roof_slate_de",
-        wall_mat="plaster_cream_de", plinth_h=0.44, mask=True, collider=True, name="mz12_s1_stucco_house",
-    )
-    b.add_window_grid("E", floors=2, bays=3, style="casement_de", recess=0.10)
-    b.add_window_grid("W", floors=2, bays=3, style="casement_de", recess=0.10)
-    b.add_window_grid("N", floors=2, bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=2, bays=2, style="casement_de", recess=0.10)
-    b.add_balcony_stack("E", bay_indices=[1], floors=[1], depth=1.20, style="chamfered_concrete", parapet_h=1.00, flowers="lush")
-    b.add_balcony_stack("W", bay_indices=[0], floors=[1], depth=1.12, style="metal_railing", parapet_h=0.98, flowers="normal")
-    b.add_entry_door("E", center_u=b.faces["E"]["L"] * 0.5, width=1.04, height=2.20, with_canopy=True)
-    b.add_entry_door("N", center_u=b.faces["N"]["L"] * 0.5, width=1.00, height=2.18, with_canopy=True)
-    _add_house_number_plaque(scene, b, "E", b.faces["E"]["L"] * 0.5 + 0.88, "16")
-    _add_roof_dormers_and_chimney(scene, b, face_side="E", dormers=2, chim_side="N")
-    _finish_building(scene, b, cellar_faces=("N", "W", "S"), cellar_step=4.8, skip_u={"N": [b.faces["N"]["L"] * 0.5]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-12"})
-
-    # 10) MZ12_S2: x=[245.8,262.8], z=[-305.6,-296.2] (17.0 x 9.4 m, bright travertine commercial Praxis)
-    b = scene.add_building(
-        [(245.8, -305.6), (262.8, -305.6), (262.8, -296.2), (245.8, -296.2)],
-        floors=2, floor_h=3.28, roof="flat",
-        roof_mat="roof_metal_de", wall_mat="clad_travertine", plinth_h=0.48, mask=True, collider=True, name="mz12_s2_praxis_commercial",
-    )
-    b.add_window_grid("N", floors=[1], bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=2, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=2, bays=2, style="ribbon", recess=0.10)
-    b.add_window_grid("W", floors=2, bays=2, style="ribbon", recess=0.10)
-    b.add_shopfront("N", ground_h=3.45, sign_text="PRAXIS AM CARL-BENZ-PARK", awning_color=None, margin_ratio=0.06)
-    b.add_entry_door("E", center_u=b.faces["E"]["L"] * 0.5, width=1.10, height=2.25, with_canopy=True)
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.08, height=2.22, with_canopy=True)
-    _add_parapet_box(scene, b, "N", b.faces["N"]["L"] * 0.5, width=2.2, height=0.92, depth=1.1, mat="clad_modern_grey")
-    _add_parapet_box(scene, b, "S", b.faces["S"]["L"] * 0.5, width=2.4, height=0.88, depth=1.0, mat="clad_modern_grey")
-    _finish_building(scene, b, cellar_faces=("W", "E", "S"), cellar_step=5.0, skip_u={"W": [b.faces["W"]["L"] * 0.5], "E": [b.faces["E"]["L"] * 0.5]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-12"})
-
-    # --- MZ-15 East Corridor (EAM Netz / ALDI / Europaplatz Cineplex West Frontage) ---
-    # 11) MZ15_E1a: x=[767.0,779.5], z=[-288.0,-254.0] (12.5 x 34.0 m, 4F commercial/office block facing FEA)
-    b = scene.add_building(
-        [(767.0, -288.0), (779.5, -288.0), (779.5, -254.0), (767.0, -254.0)],
-        floors=4, floor_h=2.98, roof="flat",
-        roof_mat="roof_metal_de", wall_mat="clad_modern_grey", plinth_h=0.52, mask=True, collider=True, name="mz15_e1a_office_block",
-    )
-    b.add_window_grid("W", floors=4, bays=7, style="ribbon", recess=0.11)
-    b.add_window_grid("E", floors=4, bays=7, style="ribbon", recess=0.11)
-    b.add_window_grid("N", floors=[0, 1, 2, 3], bays=3, style="curtain_wall", recess=0.10)
-    b.add_window_grid("S", floors=[0, 1, 2, 3], bays=3, style="curtain_wall", recess=0.10)
-    b.add_stairwell_bay("W", center_u=b.faces["W"]["L"] * 0.5, width=2.6, top="flat", grid=(2, 6))
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.15, height=2.28, with_canopy=True)
-    b.add_shopfront("N", ground_h=3.55, sign_text="BANK & FINANZ BAUNATAL", awning_color=None, margin_ratio=0.05)
-    _add_parapet_box(scene, b, "W", 8.5, width=3.0, height=1.05, depth=1.4, mat="clad_modern_grey")
-    _add_parapet_box(scene, b, "W", 24.0, width=2.8, height=1.05, depth=1.4, mat="clad_modern_grey")
-    _finish_building(scene, b, cellar_faces=("N", "S", "E"), cellar_step=7.0)
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-15"})
-
-    # 12) MZ15_E1b: x=[767.0,779.5], z=[-253.4,-226.6] (12.5 x 26.8 m, 3F warm plaster corner block)
-    b = scene.add_building(
-        [(767.0, -253.4), (779.5, -253.4), (779.5, -226.6), (767.0, -226.6)],
-        floors=3, floor_h=3.02, roof="hip", roof_mat="roof_clay_de",
-        wall_mat="plaster_warm_de", plinth_h=0.48, mask=True, collider=True, name="mz15_e1b_corner_block",
-    )
-    b.add_window_grid("W", floors=3, bays=5, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=3, bays=5, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_balcony_stack("W", bay_indices=[1, 3], floors=[1, 2], depth=1.22, style="chamfered_concrete", parapet_h=1.02, flowers="lush")
-    b.add_balcony_stack("N", bay_indices=[0], floors=[1, 2], depth=1.15, style="metal_railing", parapet_h=1.00, flowers="normal")
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.10, height=2.24, with_canopy=True)
-    _add_house_number_plaque(scene, b, "W", b.faces["W"]["L"] * 0.5 + 0.95, "8")
-    _add_roof_dormers_and_chimney(scene, b, face_side="W", dormers=3, chim_side="S")
-    _finish_building(scene, b, cellar_faces=("N", "S", "E"), cellar_step=5.5)
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-15"})
-
-    # 13) MZ15_E2: x=[767.0,779.5], z=[-380.4,-362.4] (12.5 x 18.0 m)
-    b = scene.add_building(
-        [(767.0, -380.4), (779.5, -380.4), (779.5, -362.4), (767.0, -362.4)],
-        floors=3, floor_h=2.98, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_sand_de", plinth_h=0.46, mask=True, collider=True, name="mz15_e2_apartment",
-    )
-    b.add_window_grid("W", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_balcony_stack("W", bay_indices=[1, 3], floors=[1, 2], depth=1.20, style="chamfered_concrete", parapet_h=1.02, flowers="lush")
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.08, height=2.22, with_canopy=True)
-    _add_house_number_plaque(scene, b, "W", b.faces["W"]["L"] * 0.5 + 0.92, "11")
-    _add_roof_dormers_and_chimney(scene, b, face_side="W", dormers=2, chim_side="N")
-    _finish_building(scene, b, cellar_faces=("N", "E", "S"), cellar_step=5.0)
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-15"})
-
-    # 14) MZ15_E3 + MZ15_E4: x=[767.0,779.5], z=[-421.8,-382.0]
-    b = scene.add_building(
-        [(767.0, -402.5), (779.5, -402.5), (779.5, -382.0), (767.0, -382.0)],
-        floors=3, floor_h=2.98, roof="gable", roof_mat="roof_brown_de",
-        wall_mat="plaster_cream_de", plinth_h=0.48, mask=True, collider=True, name="mz15_e3_apartment",
-    )
-    b.add_window_grid("W", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_balcony_stack("W", bay_indices=[1, 3], floors=[1, 2], depth=1.20, style="metal_railing", parapet_h=1.02, flowers="lush")
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.08, height=2.22, with_canopy=True)
-    _add_house_number_plaque(scene, b, "W", b.faces["W"]["L"] * 0.5 + 0.92, "13")
-    _add_roof_dormers_and_chimney(scene, b, face_side="W", dormers=2, chim_side="S")
-    _finish_building(scene, b, cellar_faces=("N", "E", "S"), cellar_step=5.5)
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-15"})
-
-    b = scene.add_building(
-        [(767.0, -421.8), (779.5, -421.8), (779.5, -403.5), (767.0, -403.5)],
-        floors=3, floor_h=2.96, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_ochre_de", plinth_h=0.46, mask=True, collider=True, name="mz15_e4_apartment",
-    )
-    b.add_window_grid("W", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=3, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("N", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("S", floors=[0, 1, 2], bays=2, style="casement_de", recess=0.10)
-    b.add_balcony_stack("W", bay_indices=[1, 3], floors=[1, 2], depth=1.20, style="chamfered_concrete", parapet_h=1.02, flowers="lush")
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.08, height=2.22, with_canopy=True)
-    _add_house_number_plaque(scene, b, "W", b.faces["W"]["L"] * 0.5 + 0.92, "15")
-    _add_roof_dormers_and_chimney(scene, b, face_side="W", dormers=2, chim_side="N")
-    _finish_building(scene, b, cellar_faces=("N", "S", "E"), cellar_step=5.0)
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-15"})
-
-    # 15) MZ15_EAM_annex: x=[560.6,576.4], z=[-305.0,-294.6] (15.8 x 10.4 m, 2F EAM technical annex)
-    b = scene.add_building(
-        [(560.6, -305.0), (576.4, -305.0), (576.4, -294.6), (560.6, -294.6)],
-        floors=2, floor_h=3.25, roof="flat",
-        roof_mat="roof_metal_de", wall_mat="brick_warm_de", plinth_h=0.50, mask=True, collider=True, name="mz15_eam_service_annex",
-    )
-    b.add_window_grid("N", floors=[1], bays=4, style="ribbon", recess=0.11)
-    b.add_window_grid("S", floors=2, bays=4, style="casement_de", recess=0.11)
-    b.add_window_grid("E", floors=2, bays=2, style="casement_de", recess=0.10)
-    b.add_window_grid("W", floors=2, bays=2, style="casement_de", recess=0.10)
-    b.add_shopfront("N", ground_h=3.35, sign_text="EAM NETZ SERVICE", awning_color=None, margin_ratio=0.06)
-    b.add_entry_door("E", center_u=b.faces["E"]["L"] * 0.5, width=1.12, height=2.25, with_canopy=True)
-    b.add_entry_door("W", center_u=b.faces["W"]["L"] * 0.5, width=1.08, height=2.22, with_canopy=True)
-    _add_parapet_box(scene, b, "N", b.faces["N"]["L"] * 0.5, width=2.4, height=0.95, depth=1.1, mat="clad_modern_grey")
-    _add_parapet_box(scene, b, "S", b.faces["S"]["L"] * 0.5, width=2.5, height=0.92, depth=1.0, mat="clad_modern_grey")
-    _finish_building(scene, b, cellar_faces=("W", "E"), cellar_step=4.5, skip_u={"W": [b.faces["W"]["L"] * 0.5], "E": [b.faces["E"]["L"] * 0.5]})
-    TELEM["buildings"].append({"name": b.name, "mz": "MZ-15"})
-
     # ==========================================================================
     # SECTION 2: CLEAN SINGLE CHAMFERED GRANITE CURBS (BordsteinGranitDE) + FOOTPATHS
     # Placed strictly outside GM_ASPHALT on real verge/frontage edges (no stacking!)
@@ -1420,55 +1182,26 @@ def build_scene():
         _add_vertical_cap(scene, c_top_out[-1], sw_out[-1], c_riser_bot[-1], sb_bot[-1],
                           (c_riser_bot[-1][0] - c_riser_bot[-2][0], c_riser_bot[-1][2] - c_riser_bot[-2][2]), curb_mat)
 
-    # 2A) MZ-11 West frontage terrain-hugging sidewalk segments (x=150.4, side=-1)
+    # 2A) MZ-11 West frontage terrain-hugging sidewalk segments (x=151.6, side=-1, just east of the 3 OSM apartments)
     for seg_i, (za, zb) in enumerate([
-        (-301.0, -296.0), (-295.0, -288.0), (-287.0, -280.0),
-        (-276.0, -268.0), (-266.0, -259.0), (-257.0, -249.0),
+        (-275.6, -272.4), (-271.8, -268.6), (-268.0, -264.8), (-264.2, -261.0),
+        (-261.2, -258.0), (-257.4, -254.2), (-253.6, -250.4), (-249.8, -246.6),
+        (-246.0, -242.8), (-242.2, -239.0), (-238.4, -235.2),
     ], start=1):
-        add_clean_curb_sidewalk([(150.4, za), (150.4, 0.5 * (za + zb)), (150.4, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ11_west_walk_{seg_i}")
-    # 2B) MZ-12 Justus-von-Liebig / MZ12_N1 north frontage (z=-228.4, x=338..375, side=+1)
-    add_clean_curb_sidewalk([(338.0, -228.4), (346.5, -228.4), (356.0, -228.4), (366.0, -228.4), (375.0, -228.4)], side=+1.0, foot_w=1.30, name="K_MZ12_north_walk")
-    # 2C) MZ-15 East frontage terrain-hugging sidewalk segments (x=764.8, side=-1)
-    for seg_i, (za, zb) in enumerate([
-        (-410.0, -405.0), (-394.0, -388.0), (-387.0, -379.0), (-370.0, -364.0),
-    ], start=1):
-        add_clean_curb_sidewalk([(764.8, za), (764.8, 0.5 * (za + zb)), (764.8, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ15_east_walk_s{seg_i}")
-    for seg_i, (za, zb) in enumerate([
-        (-284.0, -278.0), (-266.0, -261.0), (-259.0, -252.0),
-        (-251.0, -246.0), (-246.0, -240.0),
-    ], start=1):
-        add_clean_curb_sidewalk([(764.8, za), (764.8, 0.5 * (za + zb)), (764.8, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ15_east_walk_n{seg_i}")
+        add_clean_curb_sidewalk([(151.6, za), (151.6, 0.5 * (za + zb)), (151.6, zb)], side=-1.0, foot_w=1.30, name=f"K_MZ11_west_walk_{seg_i}")
 
     # ==========================================================================
     # SECTION 3: MANICURED ALPHA-MASK HEDGES & GARDEN FRONTAGES (replace bare GM_VERGE)
     # All strictly off asphalt, outside building masks
     # ==========================================================================
     hedge_runs = [
-        # MZ-11 apartments front hedges
-        ([(148.4, -274.2), (148.4, -266.0)], 1.02, 0.68, 1101),
-        ([(148.4, -264.8), (148.4, -257.2)], 0.96, 0.64, 1102),
-        ([(148.4, -253.8), (148.4, -246.0)], 1.02, 0.68, 1103),
-        ([(148.4, -244.8), (148.4, -237.0)], 0.98, 0.65, 1104),
-        ([(147.2, -289.0), (147.2, -280.0)], 0.92, 0.62, 1105),
-        # MZ-12 north apartment row garden hedge & corner accents
-        ([(338.0, -227.4), (348.0, -227.4)], 1.06, 0.70, 1201),
-        ([(359.0, -227.4), (368.0, -227.4)], 1.06, 0.70, 1202),
-        ([(369.0, -227.4), (376.8, -227.4)], 1.02, 0.68, 1203),
-        ([(337.0, -230.2), (343.0, -230.2)], 0.95, 0.64, 1204),
-        ([(360.2, -213.8), (360.2, -226.0)], 1.02, 0.66, 1205),
-        # MZ-15 East frontage hedges & evergreen garden screens
-        ([(765.6, -286.8), (765.6, -278.0)], 1.04, 0.68, 1501),
-        ([(765.6, -277.0), (765.6, -268.0)], 0.98, 0.64, 1502),
-        ([(765.6, -256.0), (765.6, -246.0)], 1.04, 0.68, 1503),
-        ([(765.6, -245.0), (765.6, -236.0)], 0.98, 0.65, 1504),
-        ([(765.6, -379.2), (765.6, -370.0)], 1.02, 0.66, 1505),
-        ([(765.6, -369.0), (765.6, -361.8)], 0.96, 0.64, 1506),
-        ([(765.6, -401.5), (765.6, -392.0)], 1.02, 0.66, 1507),
-        ([(765.6, -391.0), (765.6, -382.4)], 0.96, 0.64, 1508),
-        ([(765.6, -420.8), (765.6, -411.5)], 1.02, 0.66, 1509),
-        ([(765.6, -410.5), (765.6, -403.6)], 0.96, 0.64, 1510),
-        # MZ-15 EAM annex frontage hedge
-        ([(562.0, -294.0), (574.8, -294.0)], 0.96, 0.62, 1520),
+        # MZ-11 OSM apartment row front hedges along the east sidewalk (x=151.4)
+        ([(151.5, -275.4), (151.5, -269.2)], 1.02, 0.68, 1101),
+        ([(151.5, -268.2), (151.5, -262.0)], 0.96, 0.64, 1102),
+        ([(151.5, -262.2), (151.5, -255.4)], 1.02, 0.68, 1103),
+        ([(151.5, -254.4), (151.5, -248.4)], 0.98, 0.65, 1104),
+        ([(151.5, -248.6), (151.5, -241.6)], 1.02, 0.68, 1105),
+        ([(151.5, -240.6), (151.5, -234.8)], 0.96, 0.64, 1106),
     ]
     for pts_h, hh, hw, seed in hedge_runs:
         # Verify start/end clear of asphalt
@@ -1535,12 +1268,8 @@ def build_scene():
     # SECTION 5: GROUNDED GALVANIZED LED LAMPS (dedup >= 11 m) & StVO SIGNS
     # ==========================================================================
     lamp_pts = [
-        (149.6, -281.5),
-        (149.6, -247.0),
-        (345.5, -227.5),
-        (764.0, -398.0),
-        (764.0, -286.0),
-        (764.0, -262.0),
+        (151.8, -272.2),
+        (151.8, -240.0),
     ]
     for lp in lamp_pts:
         n_add = scene.add_lamp_row([lp], spacing=100.0, style="de_galv_led", min_dedup_m=11.0)
@@ -1549,10 +1278,7 @@ def build_scene():
 
     sign_specs = [
         ((237.4, -310.6), 180.0, "Z350", 2.35),
-        ((351.5, -296.2), 90.0, "Z205", 2.25),
-        ((700.2, -357.4), 90.0, "Z350", 2.35),
-        ((752.5, -343.4), 270.0, "Z205", 2.25),
-        ((764.2, -255.0), 90.0, "Z274-30", 2.25),
+        ((151.7, -256.3), 270.0, "Z274-30", 2.25),
     ]
     for (sx, sz), yw, cd, ht in sign_specs:
         scene.add_stvo_sign((sx, sz), yaw=yw, code=cd, height=ht)
@@ -1562,20 +1288,9 @@ def build_scene():
     # SECTION 6: NATIVE TREE REGISTRATIONS (prefix mz11_12_15_tree_*, 0 baked trees)
     # ==========================================================================
     tree_specs = [
-        ("01", (149.5, -263.0), "linden", 0.82, 35.0),
-        ("02", (149.5, -248.0), "birch", 0.76, 120.0),
-        ("03", (149.0, -301.5), "oak", 0.84, 210.0),
-        ("04", (342.0, -227.2), "linden", 0.82, 60.0),
-        ("05", (383.0, -233.0), "birch", 0.78, 170.0),
-        ("06", (348.4, -227.8), "linden", 0.80, 250.0),
-        ("07", (267.5, -280.5), "oak", 0.84, 300.0),
-        ("08", (267.5, -274.0), "linden", 0.78, 10.0),
-        ("09", (764.2, -270.0), "linden", 0.82, 80.0),
-        ("10", (764.2, -241.0), "birch", 0.76, 155.0),
-        ("11", (764.2, -371.5), "linden", 0.80, 230.0),
-        ("12", (764.2, -392.0), "oak", 0.84, 310.0),
-        ("13", (762.0, -408.0), "birch", 0.76, 45.0),
-        ("14", (586.0, -309.2), "linden", 0.80, 130.0),
+        ("01", (151.9, -270.6), "linden", 0.82, 35.0),
+        ("02", (151.9, -243.4), "birch", 0.76, 120.0),
+        ("03", (151.9, -237.6), "oak", 0.84, 210.0),
     ]
     for idx_s, pt, sp, sc, yw in tree_specs:
         if scene.is_asphalt(pt[0], pt[1]):
