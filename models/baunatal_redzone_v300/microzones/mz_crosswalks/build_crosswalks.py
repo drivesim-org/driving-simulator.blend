@@ -744,7 +744,22 @@ def main():
         return False
     n_before = len(items)
     items = [it for it in items if not _is_filtered_item(it)]
-    print(f"[build] filtered {n_before - len(items)} conflicting items (HUNT09-02 / HUNT11-01 / HUNT12-02 + custom-deck conflicts)")
+    # Drop paired tactile_ribbed warning strips whose leading tactile_full/tactile_blister pad was removed
+    # by the custom-deck conflict filter (otherwise a lone ribbed strip sits by itself at a removed kerb pad).
+    def _has_base_partner(rib_it, all_items):
+        lab = str(rib_it.get("label", ""))
+        base_lab = lab[:-4] if lab.endswith("_rib") else lab
+        rx, rz = float(rib_it.get("x", 0.0)), float(rib_it.get("z", 0.0))
+        for other in all_items:
+            if other is rib_it:
+                continue
+            olab = str(other.get("label", ""))
+            if olab == base_lab and other.get("type") in ("tactile_full", "tactile_blister"):
+                if math.hypot(float(other.get("x", 0.0)) - rx, float(other.get("z", 0.0)) - rz) <= 1.5:
+                    return True
+        return False
+    items = [it for it in items if not (it.get("type") == "tactile_ribbed" and not _has_base_partner(it, items))]
+    print(f"[build] filtered {n_before - len(items)} conflicting items (HUNT09-02 / HUNT11-01 / HUNT12-02 + custom-deck conflicts + orphan ribs)")
 
     # 3) Exact FSB index for anchor height + in-build audit
     idx = fx.ExactFSBIndex()

@@ -264,19 +264,19 @@ def gen_signs_atlas():
     # Crisp white hand/press icon + dots inside button
     dr.ellipse([cx_b - 10, cy_b - 30, cx_b + 10, cy_b - 10], fill=(232, 236, 240))
     dr.rounded_rectangle([cx_b - 12, cy_b - 12, cx_b + 14, cy_b + 26], radius=6, fill=(232, 236, 240))
-    # 3x2 tactile dots below pad
+    # 3x2 tactile dots below pad (kept clear of the instruction label)
     for r_ in range(2):
         for c_ in range(3):
-            ddx = x1 + 104 + c_ * 24
-            ddy = 204 + r_ * 20
-            dr.ellipse([ddx - 6, ddy - 6, ddx + 6, ddy + 6], fill=(24, 26, 28))
-    # Small "DRUECKEN" instruction label at bottom
-    txt = "DRUECKEN"
+            ddx = x1 + 108 + c_ * 20
+            ddy = 190 + r_ * 15
+            dr.ellipse([ddx - 5, ddy - 5, ddx + 5, ddy + 5], fill=(24, 26, 28))
+    # Small "DRUECKEN" instruction label at bottom, well below the tactile dots
+    txt = "DR\u00dcCKEN"
     assert not has_cyrillic(txt)
-    fnt = load_font(30)
+    fnt = load_font(26)
     bb = dr.textbbox((0, 0), txt, font=fnt)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    dr.text((x1 + (256 - tw) // 2 - bb[0], 204 + 2 - bb[1] + 18), txt, font=fnt, fill=(18, 20, 22))
+    dr.text((x1 + (256 - tw) // 2 - bb[0], 220 - bb[1]), txt, font=fnt, fill=(18, 20, 22))
 
     save_png(im, os.path.join(TEX_DIR, "ts_signs_atlas.png"))
 

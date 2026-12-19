@@ -116,7 +116,7 @@ ITEMS = [
     # --- Kirchbaunaer Str Commercial Strip ---
     {"id": "sw_kirch_1",         "kind": "cart_shelter", "x": 972.0,  "z": -276.0,  "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",       "zone": "Kirchbaunaer"},
     {"id": "sw_kirch_2",         "kind": "cart_shelter", "x": 981.0,  "z": -276.0,  "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",       "zone": "Kirchbaunaer"},
-    {"id": "py_kirch_1",         "kind": "pylon",        "x": 997.0,  "z": -278.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "KIRCHBAUNAER","H": 3.95, "zone": "Kirchbaunaer"},
+    {"id": "py_kirch_1",         "kind": "pylon",        "x": 1026.0, "z": -260.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "KIRCHBAUNAER","H": 3.95, "zone": "Kirchbaunaer"},
     {"id": "py_kirch_2",         "kind": "pylon",        "x": 1002.5, "z": -273.5,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 3.95, "zone": "Kirchbaunaer"},
     {"id": "ev_kirch",           "kind": "ev_station",   "x": 1004.0, "z": -274.5,  "yaw": 0,  "L": 1.2,  "W": 1.3,  "zone": "Kirchbaunaer"},
     {"id": "lc_kirch_1",         "kind": "light_column", "x": 966.0,  "z": -276.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.6,  "zone": "Kirchbaunaer"},

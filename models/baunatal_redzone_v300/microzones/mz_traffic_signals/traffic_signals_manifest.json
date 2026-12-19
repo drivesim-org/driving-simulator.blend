@@ -9,7 +9,7 @@
  "anchor_y": 213.5804,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_traffic_signals_de.glb",
- "glb_size_mib": 1.6967,
+ "glb_size_mib": 1.6964,
  "counts": {
   "junctions": 19,
   "cantilever_masts": 19,

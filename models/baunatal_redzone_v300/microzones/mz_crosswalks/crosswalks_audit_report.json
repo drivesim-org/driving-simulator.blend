@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_junction_microdetails",
  "errors": [],
- "size_mib": 1.7556,
+ "size_mib": 1.7534,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_crosswalks/exports/bz_redzone_junction_microdetails.glb",
   "errors": [],
-  "size_mib": 1.756,
+  "size_mib": 1.753,
   "image_count": 12,
   "mesh_count": 1,
   "material_count": 9
@@ -21,15 +21,15 @@
  "levitation_issues": 0,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
- "registered_entries": 2530,
+ "registered_entries": 2521,
  "counts": {
   "tactile_full": 30,
-  "tactile_ribbed": 21,
+  "tactile_ribbed": 20,
   "tactile_blister": 10,
   "gully": 144,
   "bollard": 55
  },
- "total_items": 260,
+ "total_items": 259,
  "anchor_xz": [
   389.25,
   -222.55
@@ -37,5 +37,5 @@
  "anchor_y": 213.5804,
  "radius": 2500.0,
  "ok": true,
- "elapsed_s": 11.4
+ "elapsed_s": 51.5
 }

@@ -84,7 +84,7 @@ SEEDS = [
     ("bench", "FEA_Boulevard_E1", "german_park_bench", 621.0, -336.0, (0, 90, 180, -90)),
     ("bench", "Stadtpark_Edge1",  "german_park_bench", 640.0, -656.0, (0, 90, 180, -90)),
     ("bench", "Stadtpark_Edge2",  "german_park_bench", 663.0, -654.0, (0, 90, 180, -90)),
-    ("bench", "Kirchbaunaer_S",   "german_park_bench", 1002.0, -275.0, (0, 90, 180, -90)),
+    ("bench", "Kirchbaunaer_S",   "german_park_bench", 1005.0, -282.0, (0, 90, 180, -90)),
     ("bench", "Altenbauna_W",     "german_park_bench", 1004.0, -619.0, (-90,)),
     ("bench", "TheodorHeuss_Mid", "german_park_bench", 856.0, 274.0, (0, 90, 180, -90)),
 

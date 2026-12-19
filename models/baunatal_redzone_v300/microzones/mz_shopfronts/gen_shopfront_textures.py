@@ -161,7 +161,7 @@ PYLON_SPECS = [
     ("KSV",         "KSV SPORTWELT", "BAUNATAL",            (176, 26, 32),  (246, 246, 246), (248, 248, 246), "badge"),
     ("KIRCHBAUNAER","KIRCHBAUNAER",  "STRASSE",             (24, 62, 112),  (236, 192, 44), (248, 250, 252), "arcade"),
     ("ZOB",         "ZOB BAUNATAL",  "BUS & TRAM",          (30, 36, 42),   (48, 168, 86),  (246, 248, 246), "transit"),
-    ("PARKEN",      "P ARENA",       "E-CENTER PARKEN",     (20, 68, 138),  (246, 206, 42), (248, 250, 252), "p"),
+    ("PARKEN",      "P E-CENTER",    "HERKULES BAUNATAL",   (20, 68, 138),  (246, 206, 42), (248, 250, 252), "p"),
     ("WELCOME",     "BAUNATAL",      "WILLKOMMEN",          (34, 44, 56),   (196, 152, 64), (246, 247, 244), "crest"),
 ]
 
@@ -331,7 +331,7 @@ def build_flag_atlas():
         dr = ImageDraw.Draw(im)
         dr.rectangle([0, ch - 58, cw, ch], fill=(246, 200, 28))
         _draw_cart_icon(dr, cw // 2, ch // 2 - 22, 46, fill=(250, 252, 254))
-        _fit_text(dr, (14, 14, cw - 14, 54), "HEUTE", 34, "bold", (250, 252, 254))
+        _fit_text(dr, (14, 14, cw - 14, 54), "HERKULES", 34, "bold", (250, 252, 254))
         _fit_text(dr, (14, ch - 54, cw - 14, ch - 8), "E-CENTER", 38, "xbold", (16, 62, 128))
         return im
 

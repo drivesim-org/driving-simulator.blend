@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_traffic_signals_de",
  "errors": [],
- "size_mib": 1.6967,
+ "size_mib": 1.6964,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_traffic_signals/exports/bz_redzone_traffic_signals_de.glb",
   "errors": [],
-  "size_mib": 1.697,
+  "size_mib": 1.696,
   "image_count": 11,
   "mesh_count": 1,
   "material_count": 12
@@ -37,7 +37,7 @@
  "overhead_clearance_violations": 0,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
- "registered_entries": 2530,
+ "registered_entries": 2521,
  "counts": {
   "junctions": 19,
   "cantilever_masts": 19,
@@ -380,5 +380,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 21.7
+ "elapsed_s": 108.6
 }

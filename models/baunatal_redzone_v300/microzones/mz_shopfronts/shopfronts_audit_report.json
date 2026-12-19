@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_shopfronts_plazas",
  "errors": [],
- "size_mib": 1.159,
+ "size_mib": 1.1609,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_shopfronts/exports/bz_redzone_shopfronts_plazas.glb",
   "errors": [],
-  "size_mib": 1.159,
+  "size_mib": 1.161,
   "image_count": 18,
   "mesh_count": 1,
   "material_count": 17
@@ -28,7 +28,7 @@
  "min_context_glb_clearance_m": 0.619,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
- "registered_entries": 2530,
+ "registered_entries": 2521,
  "counts": {
   "total_items": 45,
   "cart_shelters": 6,
@@ -460,12 +460,12 @@
   {
    "id": "py_kirch_1",
    "kind": "pylon",
-   "x": 997.0,
-   "z": -278.0,
-   "bottom_y": 203.743,
-   "fsb_min": 204.692,
-   "levitation_gap_m": -0.9495,
-   "d_ctx_glb_m": 0.9
+   "x": 1026.0,
+   "z": -260.0,
+   "bottom_y": 203.028,
+   "fsb_min": 203.932,
+   "levitation_gap_m": -0.9043,
+   "d_ctx_glb_m": 3.33
   },
   {
    "id": "py_kirch_2",
@@ -475,7 +475,7 @@
    "bottom_y": 203.487,
    "fsb_min": 204.456,
    "levitation_gap_m": -0.9687,
-   "d_ctx_glb_m": 2.39
+   "d_ctx_glb_m": 2.55
   },
   {
    "id": "ev_kirch",
@@ -499,5 +499,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 17.2
+ "elapsed_s": 75.7
 }
