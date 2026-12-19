@@ -171,9 +171,8 @@ def build_29_awo_wood_block_and_east_villa(ab, mb, ts, guard, coll):
     for fl in range(4):
         zf = z_avg + 0.45 + fl * 3.0
         z0w, z1w = zf + 0.55, zf + 2.35
-        if fl == 0:
-            ab.add_window_band(c - n * (W * 0.5), -u, -L * 0.44, L * 0.44, z_min - 1.6, z1w, M_THA7, M_DARKF, M_GALV, win_w=1.65, gap=1.45, seed=413, floor_idx=0, depth=0.20)
-        else:
+        ab.add_window_band(c - n * (W * 0.5), -u, -L * 0.44, L * 0.44, z0w, z1w, M_THA7, M_DARKF, M_GALV, win_w=1.65, gap=1.45, seed=413, floor_idx=fl, depth=0.20)
+        if fl >= 1:
             ab.add_window_band(c - n * (W * 0.5 + 0.42), -u, -1.0, 6.2, z0w, z1w, M_THA7, M_DARKF, M_GALV, win_w=1.75, gap=1.40, seed=414, floor_idx=fl, depth=0.20)
             ab.add_window_band(c - n * (W * 0.5), -u, -L * 0.44, -6.8, z0w, z1w, M_THA7, M_DARKF, M_GALV, win_w=1.65, gap=1.35, seed=415, floor_idx=fl, depth=0.20)
         ab.add_window_band(c + n * (W * 0.5), u, -L * 0.44, L * 0.44, z0w, z1w, M_THA7, M_DARKF, M_GALV, win_w=1.75, gap=1.40, seed=416, floor_idx=fl, kind="balcony", depth=0.20)
@@ -192,7 +191,7 @@ def build_29_awo_wood_block_and_east_villa(ab, mb, ts, guard, coll):
         ab.add_parapet_roof(cv, u0, n0, -vL * 0.5, vL * 0.5, -vW * 0.5, vW * 0.5, z_av + vH, M_SEDUM, M_WHITE, M_GALV, 0.42, 0.32)
         for fl in range(3):
             zf = z_av + 0.50 + fl * 3.0
-            z0v, z1v = ((z_mv - 1.6) if fl == 0 else (zf + 0.55)), zf + 2.35
+            z0v, z1v = zf + 0.55, zf + 2.35
             ab.add_window_band(cv + n0 * (vW * 0.5), u0, -vL * 0.42, vL * 0.42, z0v, z1v, M_THA7, M_DARKF, M_GALV, win_w=1.7, gap=1.3, seed=419, floor_idx=fl, depth=0.20)
             ab.add_window_band(cv - n0 * (vW * 0.5), -u0, -vL * 0.42, vL * 0.42, z0v, z1v, M_THA7, M_DARKF, M_GALV, win_w=1.7, gap=1.3, seed=424, floor_idx=fl, depth=0.20)
         lib.add_collision(coll, "z2_am_stadtpark_east_villa", "building", vx, vz, vL, vW, 0.0, ts.anc_y + z_av, vH + 0.42)
@@ -279,7 +278,7 @@ def build_stadtpark_cube_villas(ab, mb, ts, guard, coll):
 
         for fl in range(3):
             zf = z_avg + 0.55 + fl * 3.05
-            z0, z1 = ((z_min - 1.6) if fl == 0 else (zf + 0.55)), zf + 2.45
+            z0, z1 = zf + 0.55, zf + 2.45
             ab.add_window_band(c + n * (W * 0.5), u, -L * 0.44, L * 0.44, z0, z1, M_THA7, M_DARKF, M_GALV, win_w=1.85, gap=1.35, seed=sd, floor_idx=fl, depth=0.20)
             ab.add_window_band(c - n * (W * 0.5), -u, -L * 0.44, L * 0.44, z0, z1, M_THA7, M_DARKF, M_GALV, win_w=1.85, gap=1.35, seed=sd + 5, floor_idx=fl, depth=0.20)
             ab.add_window_band(c + u * (L * 0.5), -n, -W * 0.42, W * 0.42, z0, z1, M_THA7, M_DARKF, M_GALV, win_w=1.75, gap=1.35, seed=sd + 10, floor_idx=fl, depth=0.20)
@@ -292,8 +291,9 @@ def build_stadtpark_cube_villas(ab, mb, ts, guard, coll):
         def pt_v(x, y, z):
             return c + u * x + n * y + UP * z
 
+        z_gar_bot = z_avg + 0.08
         ab.add_quad(
-            pt_v(2.6, -W * 0.5 - 0.04, z_min - 1.6), pt_v(-2.2, -W * 0.5 - 0.04, z_min - 1.6),
+            pt_v(2.6, -W * 0.5 - 0.04, z_gar_bot), pt_v(-2.2, -W * 0.5 - 0.04, z_gar_bot),
             pt_v(-2.2, -W * 0.5 - 0.04, z_avg + 2.30), pt_v(2.6, -W * 0.5 - 0.04, z_avg + 2.30),
             [(0, 0), (1, 0), (1, 1), (0, 1)], M_GARAGE,
         )

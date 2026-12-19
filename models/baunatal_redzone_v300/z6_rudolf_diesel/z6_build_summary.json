@@ -61,11 +61,11 @@
     "bz_z6_south_plaza_streetscape.glb": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z6_south_plaza_streetscape.glb",
       "errors": [],
-      "size_mib": 2.445,
+      "size_mib": 2.48,
       "image_count": 33,
       "mesh_count": 1,
       "material_count": 30,
-      "verts_binary": 41890,
+      "verts_binary": 42938,
       "road_hits": 0,
       "emissives": [],
       "normal_mats": 12,

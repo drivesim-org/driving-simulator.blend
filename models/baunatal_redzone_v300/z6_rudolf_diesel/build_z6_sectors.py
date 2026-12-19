@@ -2289,8 +2289,9 @@ def _add_field_grid(ab, asph, field, x0, x1, z0, z1, cell, mat_idx, add_m=0.032,
 # SHARED STREETSCAPE MICRO-ASSET HELPERS (LAMPS, CURBS, GUTTERS, TRAM RAILS)
 # ==============================================================================
 def _pca_flat_y(pts3, slope=0.030, sigma=1.8, iters=8):
-    """Slope-capped PCA-axis majorant for a flat-across Gate-2 strip/grid quad."""
-    P = np.array([[p.x, p.z, p.y] for p in pts3], dtype=np.float64)
+    """Slope-capped PCA-axis majorant for a flat-across Gate-2 strip/grid quad.
+    Blender Vector layout: x=east, y=north (-world_z), z=up; 2D plane is (x, y), height is z."""
+    P = np.array([[p.x, p.y, p.z] for p in pts3], dtype=np.float64)
     c = P[:, :2].mean(axis=0)
     xz = P[:, :2] - c
     cov = xz.T @ xz

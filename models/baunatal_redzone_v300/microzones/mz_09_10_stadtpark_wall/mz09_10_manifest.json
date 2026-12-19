@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4629,
+    "size_mib": 2.4609,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -114,7 +114,7 @@
       "width": 3.6,
       "yawDeg": 0.0,
       "baseY": 211.643,
-      "height": 8.65,
+      "height": 9.968,
       "aabb": [
         510.2,
         517.8,
@@ -258,7 +258,7 @@
       "width": 1.05,
       "yawDeg": 0.0,
       "baseY": 208.434,
-      "height": 3.75,
+      "height": 4.088,
       "aabb": [
         731.8,
         740.0,
@@ -294,7 +294,7 @@
       "width": 7.4,
       "yawDeg": 1.13,
       "baseY": 221.146,
-      "height": 8.862,
+      "height": 8.908,
       "aabb": [
         717.15,
         732.71,
@@ -330,7 +330,7 @@
       "width": 3.4,
       "yawDeg": 90.0,
       "baseY": 218.555,
-      "height": 3.82,
+      "height": 4.546,
       "aabb": [
         702.65,
         706.05,
@@ -366,7 +366,7 @@
       "width": 4.75,
       "yawDeg": 0.0,
       "baseY": 218.347,
-      "height": 7.72,
+      "height": 9.628,
       "aabb": [
         711.2,
         716.15,
@@ -402,7 +402,7 @@
       "width": 1.4,
       "yawDeg": 0.0,
       "baseY": 219.518,
-      "height": 3.71,
+      "height": 4.782,
       "aabb": [
         761.3,
         765.5,
@@ -438,7 +438,7 @@
       "width": 1.4,
       "yawDeg": 0.0,
       "baseY": 218.561,
-      "height": 3.65,
+      "height": 3.93,
       "aabb": [
         684.4,
         688.4,
@@ -721,28 +721,6 @@
         ]
       }
     ],
-    "accessories": [
-      {
-        "name": "c611_riser_downspout",
-        "pos": [
-          611.86,
-          -668.25
-        ]
-      },
-      {
-        "name": "m66_sk_vent_stack",
-        "pos": [
-          796.32,
-          -631.56
-        ]
-      },
-      {
-        "name": "c49_corner_downspout",
-        "pos": [
-          777.79,
-          -711.82
-        ]
-      }
-    ]
+    "accessories": []
   }
 }

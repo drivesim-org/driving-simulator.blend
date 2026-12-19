@@ -66,7 +66,24 @@ from mapkit import MapScene
 from mapkit import core as mk_core
 from mapkit import architecture as mk_arch
 from mapkit.architecture import BuildingHandle, _emit_face_box, _emit_face_quad, _face_pt
-from mapkit.terrain_math import sample_ground_y
+from mapkit.terrain_math import footprint_min_ground_y, sample_ground_y
+
+
+def _hillside_plinth_h(scene, fp, min_h):
+    """Compute plinth height so the top of plinth sits above the highest
+    uphill footprint corner terrain (prevents hillside ground burying ground-floor
+    windows and entry doors on steep slopes)."""
+    xs = [float(p[0]) for p in fp]
+    zs = [float(p[1]) for p in fp]
+    cx, cz = sum(xs) / len(xs), sum(zs) / len(zs)
+    gmin = float(footprint_min_ground_y(scene.fsb, cx, cz, 1.0))
+    gmax = float(sample_ground_y(scene.fsb, cx, cz))
+    for i in range(len(fp)):
+        a, b = fp[i], fp[(i + 1) % len(fp)]
+        for pt in (a, (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))):
+            gmin = min(gmin, float(footprint_min_ground_y(scene.fsb, float(pt[0]), float(pt[1]), 0.8)))
+            gmax = max(gmax, float(sample_ground_y(scene.fsb, float(pt[0]), float(pt[1]))))
+    return max(float(min_h), gmax - gmin + 0.18)
 
 
 # ------------------------------------------------------------------------------
@@ -1295,10 +1312,11 @@ def build_scene():
     # ==========================================================================
     # SECTION 3: MZ-09 ALTENRITTER STR. NORTH HILLSIDE HOUSE (BEHIND BUS STOP)
     # ==========================================================================
+    fp_m = [(510.20, -750.60), (517.80, -750.60), (517.80, -754.20), (510.20, -754.20)]
     bm = scene.add_building(
-        [(510.20, -750.60), (517.80, -750.60), (517.80, -754.20), (510.20, -754.20)],
+        fp_m,
         floors=2, floor_h=2.75, roof="gable", roof_mat="roof_slate_de",
-        wall_mat="plaster_warm_de", plinth_h=1.55, mask=False, collider=True,
+        wall_mat="plaster_warm_de", plinth_h=_hillside_plinth_h(scene, fp_m, 1.55), mask=False, collider=True,
         name="mz09_house_north_altenritter",
     )
     fm_s = _pick_face(bm, 0.0, 1.0)    # street side (south toward Altenritter / bus stop)
@@ -1415,10 +1433,11 @@ def build_scene():
     TELEM["buildings"].append({"name": bw.name, "site": "COMP39_AWO_WestBay"})
 
     # South porch: 1-storey glazed curtain-wall entrance arcade along AWO south facade
+    fp_porch = [(731.80, -630.90), (740.00, -630.90), (740.00, -629.85), (731.80, -629.85)]
     bp = scene.add_building(
-        [(731.80, -630.90), (740.00, -630.90), (740.00, -629.85), (731.80, -629.85)],
+        fp_porch,
         floors=1, floor_h=2.85, roof="flat", roof_mat="roof_metal_de",
-        wall_mat="plaster_cream_de", plinth_h=0.35, mask=False, collider=True,
+        wall_mat="plaster_cream_de", plinth_h=_hillside_plinth_h(scene, fp_porch, 0.35), mask=False, collider=True,
         name="mz10_awo_south_entrance_porch",
     )
     fp_s = _pick_face(bp, 0.0, 1.0)
@@ -1432,10 +1451,11 @@ def build_scene():
     # SECTION 6: NORTHERN MZ-16/MZ-10 BOUNDARY INFILL ROW (S1..S4 + C681)
     # ==========================================================================
     # S1: 2-storey stucco house closing the northern row
+    fp_s1 = [(717.30, -805.80), (732.70, -804.90), (732.40, -798.10), (717.20, -798.40)]
     bs1 = scene.add_building(
-        [(717.30, -805.80), (732.70, -804.90), (732.40, -798.10), (717.20, -798.40)],
+        fp_s1,
         floors=2, floor_h=2.75, roof="gable", roof_mat="roof_clay_de",
-        wall_mat="plaster_cream_de", plinth_h=1.32, mask=False, collider=True,
+        wall_mat="plaster_cream_de", plinth_h=_hillside_plinth_h(scene, fp_s1, 1.32), mask=False, collider=True,
         name="mznorth_s1_house",
     )
     fs1_s = _pick_face(bs1, 0.0, 1.0)
@@ -1455,10 +1475,11 @@ def build_scene():
     # The large mznorth_infill_row1 mask already covers this slope cleanly.
 
     # S2: small 1F brick garage/annex west of existing courtyard garage
+    fp_s2 = [(702.65, -793.45), (706.05, -793.45), (706.05, -789.10), (702.65, -789.10)]
     bs2 = scene.add_building(
-        [(702.65, -793.45), (706.05, -793.45), (706.05, -789.10), (702.65, -789.10)],
+        fp_s2,
         floors=1, floor_h=2.85, roof="flat", roof_mat="roof_metal_de",
-        wall_mat="brick_sand_de", plinth_h=0.42, mask=False, collider=True,
+        wall_mat="brick_sand_de", plinth_h=_hillside_plinth_h(scene, fp_s2, 0.42), mask=False, collider=True,
         name="mznorth_s2_garage_annex",
     )
     fs2_s = _pick_face(bs2, 0.0, 1.0)
@@ -1466,10 +1487,11 @@ def build_scene():
     TELEM["buildings"].append({"name": bs2.name, "site": "MZ16_north_S2"})
 
     # S3: 2-storey warm-stucco corner annex house
+    fp_s3 = [(711.20, -793.45), (716.15, -793.45), (716.15, -788.70), (711.20, -788.70)]
     bs3 = scene.add_building(
-        [(711.20, -793.45), (716.15, -793.45), (716.15, -788.70), (711.20, -788.70)],
+        fp_s3,
         floors=2, floor_h=2.65, roof="gable", roof_mat="roof_slate_de",
-        wall_mat="plaster_warm_de", plinth_h=0.82, mask=False, collider=True,
+        wall_mat="plaster_warm_de", plinth_h=_hillside_plinth_h(scene, fp_s3, 0.82), mask=False, collider=True,
         name="mznorth_s3_annex_house",
     )
     fs3_s = _pick_face(bs3, 0.0, 1.0)
@@ -1493,10 +1515,11 @@ def build_scene():
     TELEM["buildings"].append({"name": bs3.name, "site": "MZ16_north_S3"})
 
     # S4: low garden shed/annex east of existing north_courtyards house
+    fp_s4 = [(761.30, -793.85), (765.50, -793.85), (765.50, -792.45), (761.30, -792.45)]
     bs4 = scene.add_building(
-        [(761.30, -793.85), (765.50, -793.85), (765.50, -792.45), (761.30, -792.45)],
+        fp_s4,
         floors=1, floor_h=2.50, roof="flat", roof_mat="roof_clay_de",
-        wall_mat="plaster_grey_de", plinth_h=0.66, mask=False, collider=True,
+        wall_mat="plaster_grey_de", plinth_h=_hillside_plinth_h(scene, fp_s4, 0.66), mask=False, collider=True,
         name="mznorth_s4_garden_shed",
     )
     fs4_s = _pick_face(bs4, 0.0, 1.0)
@@ -1506,10 +1529,11 @@ def build_scene():
     TELEM["buildings"].append({"name": bs4.name, "site": "MZ16_north_S4"})
 
     # C681: small 1F stucco annex shed abutting existing courtyard house south wall
+    fp_c681 = [(684.40, -778.95), (688.40, -778.95), (688.40, -777.55), (684.40, -777.55)]
     bc681 = scene.add_building(
-        [(684.40, -778.95), (688.40, -778.95), (688.40, -777.55), (684.40, -777.55)],
+        fp_c681,
         floors=1, floor_h=2.70, roof="flat", roof_mat="roof_metal_de",
-        wall_mat="plaster_grey_de", plinth_h=0.40, mask=False, collider=True,
+        wall_mat="plaster_grey_de", plinth_h=_hillside_plinth_h(scene, fp_c681, 0.40), mask=False, collider=True,
         name="mznorth_c681_shed",
     )
     fc_s = _pick_face(bc681, 0.0, 1.0)
@@ -1519,19 +1543,12 @@ def build_scene():
     TELEM["buildings"].append({"name": bc681.name, "site": "MZ16_north_C681"})
 
     # ==========================================================================
-    # SECTION 7: SLIVER CORNER ACCESSORIES (GROUNDED DOWNSPOUT / VENT STACKS)
+    # SECTION 7: SLIVER CORNER ACCESSORIES
+    # Removed 3 unsupported stilt/box props (c611_riser_downspout, m66_sk_vent_stack,
+    # c49_corner_downspout) that were 5.7-7.8 m fake poles/boxes with no FSB
+    # building behind them and caused false duplicate-lamp detections with z4.
+    # Masks above still seal native FSB slivers without adding phantom geometry.
     # ==========================================================================
-    gy611 = float(sample_ground_y(scene.fsb, 611.86, -668.25))
-    _add_vent_box(scene, 611.86, -668.25, 0.075, 0.075, gy611 - 0.25, 218.0, mat="GalvSteelDE")
-    TELEM["accessories"].append({"name": "c611_riser_downspout", "pos": [611.86, -668.25]})
-
-    gy66s = float(sample_ground_y(scene.fsb, 796.32, -631.56))
-    _add_vent_box(scene, 796.32, -631.56, 0.42, 0.42, gy66s - 0.20, 214.2, mat="brick_sand_de")
-    TELEM["accessories"].append({"name": "m66_sk_vent_stack", "pos": [796.32, -631.56]})
-
-    gy49 = float(sample_ground_y(scene.fsb, 777.79, -711.82))
-    _add_vent_box(scene, 777.79, -711.82, 0.08, 0.08, gy49 - 0.25, 220.6, mat="GalvSteelDE")
-    TELEM["accessories"].append({"name": "c49_corner_downspout", "pos": [777.79, -711.82]})
 
     # ==========================================================================
     # SECTION 8: ALPHA-MASK BOTANICAL HEDGES & GARDEN SCREENS
