@@ -1100,7 +1100,9 @@ def build_w6a_altenritter_buildings(data, collisions, guard):
 
         return z_base, h_tot
 
-    bldgs = [b for b in data["buildings"] if b["group"] == "altenritter" and float(b["cx"]) >= 780.0]
+    # Skip duplicate building Altenritter Strasse 13 (z4_b025 entirely overlapped by z4_b004)
+    _SKIP_BLDG_IDS = {"z4_b025"}
+    bldgs = [b for b in data["buildings"] if b["group"] == "altenritter" and float(b["cx"]) >= 780.0 and b["id"] not in _SKIP_BLDG_IDS]
     for bi, b in enumerate(bldgs):
         role = b["role"]
         addr = b.get("addr", "")
@@ -2680,10 +2682,12 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
 
                     def mv_k(wx_m, wz_m, dz_m, by_b=None):
                         lxm, lym = zb.w2l_xy(ts, wx_m, wz_m)
+                        _loc_g = max(ts.surface_y(wx_m, wz_m, mode="road"), ts.surface_y(wx_m, wz_m, mode="max_ground")) - ts.anc_y
                         if by_b is None:
-                            bym = max(ts.surface_y(wx_m, wz_m, mode="road"), ts.surface_y(wx_m, wz_m, mode="max_ground")) - ts.anc_y
+                            bym = _loc_g
                         else:
-                            bym = float(by_b)
+                            # Clamp lane strips/arrows to local FSB ground height
+                            bym = min(float(by_b), _loc_g + 0.015)
                         return Vector((lxm, lym, bym + dz_m))
 
                     def mv_k_s(wx_m, wz_m, dz_m):

@@ -472,9 +472,14 @@ def _add_sign_post(ab, ts, asph, wx, wz, face_yaw_rad, sign_key, w, h, M, pole_h
     ab.add_sign_plate(sc, u, n, w, h, UF3_SIGN_UVS[sign_key], M["SIGN_ATLAS"], M["GALV_STEEL"])
     # Rear mounting clamp collar
     ab.add_obox(base + UP * (pole_h - 0.5 * h + 0.05), u, n, -0.05, 0.05, -0.05, 0.04, -0.04, 0.04, M["DARK_STEEL"], uv=0.5)
+    # Vertical galvanized mounting spine from collar up to pole top ring (welds collar/plates to grounded pole)
+    z_sp_bot = pole_h - 0.5 * h - 0.04
+    ab.add_obox(base, u, n, -0.05, 0.05, -0.05, 0.06, z_sp_bot, pole_h + 0.09, M["GALV_STEEL"], uv=0.5, skip_bottom=False)
     if sub_sign_key is not None:
         sub_c = sc - UP * (0.5 * h + 0.5 * sub_h + 0.06)
         ab.add_sign_plate(sub_c, u, n, sub_w, sub_h, UF3_SIGN_UVS[sub_sign_key], M["SIGN_ATLAS"], M["GALV_STEEL"])
+        z_sub_top = pole_h - 0.5 * h - 0.06 - 0.5 * sub_h
+        ab.add_obox(base, u, n, -0.05, 0.05, -0.05, 0.06, z_sub_top - 0.02, z_sp_bot + 0.02, M["GALV_STEEL"], uv=0.5, skip_bottom=False)
 
 
 def _add_leitpfosten(ab, ts, asph, wx, wz, face_yaw_rad, M):
@@ -2133,10 +2138,10 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     portal_base_z = max(-3.6, ub.world_to_local(ts, r1x - 0.35, r1z - 1.15, dz=-0.45, mode="max_ground").z - 1.65)
     portal_base = Vector((r1x - 0.35 - ts.anc_wx, -(r1z - 1.15 - ts.anc_wz), portal_base_z))
     leg_top_z = portal_top_local - 0.56
-    ab.add_obox(portal_base, pu, pn, -1.28, -0.76, -0.34, 0.34, 0.0, leg_top_z - portal_base_z, M["CONC_BOARD"], uv=1.8)
-    ab.add_obox(portal_base, pu, pn, 0.76, 1.28, -0.34, 0.34, 0.0, leg_top_z - portal_base_z, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, -1.28, -0.76, -0.34, 0.34, -3.20, leg_top_z - portal_base_z, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, 0.76, 1.28, -0.34, 0.34, -3.20, leg_top_z - portal_base_z, M["CONC_BOARD"], uv=1.8)
     ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, leg_top_z - portal_base_z, portal_top_local - portal_base_z, M["CONC_BOARD"], uv=1.8, skip_bottom=False)
-    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, 0.0, 0.34, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, -3.20, 0.34, M["CONC_BOARD"], uv=1.8)
     ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, (leg_top_z - 0.025) - portal_base_z, (leg_top_z + 0.03) - portal_base_z, M["CONC_DARK"], uv=1.5, skip_bottom=False)
     for psx, psz, psr, psh in [(-1.7, -1.4, 0.70, 0.42), (-0.3, 0.1, 0.76, 0.45), (1.1, -1.2, 0.68, 0.40)]:
         ub.add_organic_shrub_cluster(ab, ub.world_to_local(ts, r1x + psx, r1z + psz, dz=1.60, mode="max_ground"), psr, psh, M, seed=321 + int(abs(psx * 10)), n_cards=18)
@@ -2552,10 +2557,10 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
             if mid_x < -68.0:
                 continue
             if -12.0 <= mid_x <= 32.0:
-                ab.add_obox(0.5 * (b0 + b1), u_g, n_g, -0.5 * seg_l, 0.5 * seg_l, -0.06, 0.06, 0.0, 1.12, M["BRIDGE_BLUE"], uv=2.0)
+                ab.add_obox(0.5 * (b0 + b1), u_g, n_g, -0.5 * seg_l, 0.5 * seg_l, -0.06, 0.06, -0.95, 1.12, M["BRIDGE_BLUE"], uv=2.0)
                 ab.add_obox(0.5 * (b0 + b1), u_g, n_g, -0.5 * seg_l, 0.5 * seg_l, -0.09, 0.09, 1.08, 1.18, M["BRIDGE_BLUE"], uv=2.0)
             else:
-                ab.add_obox(b0 - UP * 0.12, u_g, n_g, -0.04, 0.04, -0.05, 0.05, 0.0, 0.82, M["GALV_STEEL"], uv=1.0)
+                ab.add_obox(b0 - UP * 0.12, u_g, n_g, -0.04, 0.04, -0.05, 0.05, -0.95, 0.82, M["GALV_STEEL"], uv=1.0)
                 ab.add_quad(b0 + UP * 0.42 + n_g * 0.07, b1 + UP * 0.42 + n_g * 0.07, b1 + UP * 0.74 + n_g * 0.07, b0 + UP * 0.74 + n_g * 0.07, [(0, 0), (seg_l / 2.0, 0), (seg_l / 2.0, 0.4), (0, 0.4)], M["GALV_STEEL"])
                 ab.add_quad(b1 + UP * 0.42 - n_g * 0.07, b0 + UP * 0.42 - n_g * 0.07, b0 + UP * 0.74 - n_g * 0.07, b1 + UP * 0.74 - n_g * 0.07, [(0, 0), (seg_l / 2.0, 0), (seg_l / 2.0, 0.4), (0, 0.4)], M["GALV_STEEL"])
                 ab.add_quad(b0 + UP * 0.74 - n_g * 0.07, b1 + UP * 0.74 - n_g * 0.07, b1 + UP * 0.74 + n_g * 0.07, b0 + UP * 0.74 + n_g * 0.07, [(0, 0), (seg_l / 2.0, 0), (seg_l / 2.0, 0.2), (0, 0.2)], M["GALV_STEEL"])

@@ -2,14 +2,14 @@
   "id": "uf1_east_roundabout_streetscape",
   "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_east_roundabout_streetscape.glb",
   "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/uf1_scirocco_roundabout/exports/uf1_east_roundabout_streetscape.blend",
-  "size_mib": 3.375,
-  "verts": 73724,
-  "polys": 18704,
+  "size_mib": 3.368,
+  "verts": 73494,
+  "polys": 18663,
   "materials": 39,
   "hard_gates": {
     "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/uf1_east_roundabout_streetscape.glb",
     "errors": [],
-    "size_mib": 3.375,
+    "size_mib": 3.368,
     "image_count": 27,
     "mesh_count": 1,
     "material_count": 29
@@ -17,11 +17,11 @@
   "stats": {
     "curbstones": 365,
     "paver_quads": 1079,
-    "cobble_quads": 155,
-    "asphalt_quads": 4091,
+    "cobble_quads": 154,
+    "asphalt_quads": 3849,
     "gully_grates": 7,
-    "lamps": 10,
-    "signs": 16,
+    "lamps": 11,
+    "signs": 18,
     "bollards": 4,
     "bike_racks": 5,
     "walls": 6
@@ -34,10 +34,10 @@
       "maxZ": -356.0
     },
     {
-      "minX": 1063.4,
-      "maxX": 1080.4,
-      "minZ": -349.85,
-      "maxZ": -332.85
+      "minX": 1063.43,
+      "maxX": 1080.37,
+      "minZ": -349.82,
+      "maxZ": -332.88
     }
   ],
   "trees": [
@@ -152,7 +152,7 @@
       "length": 2.67,
       "width": 0.6,
       "yawDeg": 110.41,
-      "baseY": 203.71,
+      "baseY": 203.85,
       "height": 1.49
     },
     {
@@ -163,7 +163,7 @@
       "length": 2.88,
       "width": 0.6,
       "yawDeg": 119.77,
-      "baseY": 203.68,
+      "baseY": 203.82,
       "height": 1.49
     },
     {
@@ -174,7 +174,7 @@
       "length": 2.77,
       "width": 0.6,
       "yawDeg": 115.45,
-      "baseY": 203.69,
+      "baseY": 203.78,
       "height": 1.49
     },
     {
@@ -185,7 +185,7 @@
       "length": 2.76,
       "width": 0.6,
       "yawDeg": 115.27,
-      "baseY": 203.6,
+      "baseY": 203.74,
       "height": 1.49
     },
     {
@@ -196,7 +196,7 @@
       "length": 2.88,
       "width": 0.6,
       "yawDeg": 119.77,
-      "baseY": 203.55,
+      "baseY": 203.7,
       "height": 1.49
     },
     {
@@ -207,7 +207,7 @@
       "length": 2.76,
       "width": 0.6,
       "yawDeg": 115.27,
-      "baseY": 203.52,
+      "baseY": 203.66,
       "height": 1.49
     }
   ]

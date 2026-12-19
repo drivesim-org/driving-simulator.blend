@@ -16,19 +16,19 @@
       "id": "bz_z4_altenritter_altenbauna",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_altenritter_altenbauna.blend",
-      "size_mib": 2.922,
-      "verts": 63376,
-      "polys": 16728,
+      "size_mib": 2.913,
+      "verts": 63102,
+      "polys": 16655,
       "materials": 44,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
         "errors": [],
-        "size_mib": 2.922,
+        "size_mib": 2.913,
         "image_count": 19,
         "mesh_count": 1,
         "material_count": 43
       },
-      "buildings": 59
+      "buildings": 58
     },
     {
       "id": "bz_z4_altenbauna_streetscape",
@@ -354,17 +354,6 @@
       "yawDeg": 179.75,
       "baseY": 208.85,
       "height": 6.24
-    },
-    {
-      "id": "z4_b025_w0",
-      "kind": "building",
-      "cx": 980.09,
-      "cz": -614.14,
-      "length": 5.96,
-      "width": 5.71,
-      "yawDeg": 87.25,
-      "baseY": 207.16,
-      "height": 7.5
     },
     {
       "id": "z4_b026_w0",

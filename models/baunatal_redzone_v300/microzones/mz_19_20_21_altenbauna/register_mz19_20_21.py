@@ -320,7 +320,7 @@ def main():
         "groundAnchor": [ANCHOR[0], ANCHOR[1]],
         "yawDeg": 0.0,
         "scale": 1.0,
-        "radius": float(man.get("radius", 185.0)),
+        "radius": float(man.get("radius", 270.0)),
         "masks": new_masks,
         "clearTrees": new_masks,
     }

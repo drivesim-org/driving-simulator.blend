@@ -1,7 +1,7 @@
 {
   "zone": "Z1",
   "zone_id": "bz_west_ring_parkstadion",
-  "count": 333,
+  "count": 338,
   "boxes": [
     {
       "id": "parkstadion_west_grandstand",
@@ -5662,6 +5662,91 @@
         53.53,
         -614.03,
         -577.97
+      ]
+    },
+    {
+      "id": "genohotel_east_wing_f24",
+      "kind": "hotel",
+      "cx": -386.4,
+      "cz": -383.8,
+      "length": 39.2,
+      "width": 18.0,
+      "yawDeg": -100.2,
+      "baseY": 225.53,
+      "height": 11.27,
+      "aabb": [
+        -398.729,
+        -374.071,
+        -404.684,
+        -362.916
+      ]
+    },
+    {
+      "id": "genohotel_mid_wing_f25",
+      "kind": "hotel",
+      "cx": -389.5,
+      "cz": -428.1,
+      "length": 39.2,
+      "width": 15.6,
+      "yawDeg": 79.5,
+      "baseY": 227.27,
+      "height": 10.55,
+      "aabb": [
+        -400.741,
+        -378.259,
+        -448.793,
+        -407.407
+      ]
+    },
+    {
+      "id": "genohotel_rear_conn_f23",
+      "kind": "hotel",
+      "cx": -396.1,
+      "cz": -452.5,
+      "length": 10.2,
+      "width": 9.8,
+      "yawDeg": -13.8,
+      "baseY": 228.05,
+      "height": 9.93,
+      "aabb": [
+        -402.222,
+        -389.978,
+        -458.475,
+        -446.525
+      ]
+    },
+    {
+      "id": "genohotel_low_annex_f21",
+      "kind": "hotel",
+      "cx": -404.0,
+      "cz": -491.2,
+      "length": 8.0,
+      "width": 4.0,
+      "yawDeg": 169.5,
+      "baseY": 228.23,
+      "height": 6.8,
+      "aabb": [
+        -408.297,
+        -399.703,
+        -493.895,
+        -488.505
+      ]
+    },
+    {
+      "id": "genohotel_utility_f9",
+      "kind": "hotel",
+      "cx": -406.5,
+      "cz": -501.6,
+      "length": 12.8,
+      "width": 4.4,
+      "yawDeg": -100.2,
+      "baseY": 228.34,
+      "height": 3.8,
+      "aabb": [
+        -409.799,
+        -403.201,
+        -508.288,
+        -494.912
       ]
     }
   ]

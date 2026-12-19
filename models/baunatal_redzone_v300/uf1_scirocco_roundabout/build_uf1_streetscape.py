@@ -151,7 +151,7 @@ def build_uf1_streetscape():
     ts = fsu.FSBSurfaceSampler(ul.TILES, anc_x, anc_z, roi=(rcx - 115.0, rcx + 120.0, rcz - 115.0, rcz + 115.0), cell_size=4.0)
     # Flush height field: NO upper-envelope dilation (that lifted curbs/aprons +0.35..0.78m above FSB
     # and produced jagged elevated wedges at the roundabout; all vertices are clamped flush to FSB below).
-    SF_uf1 = rcs.SmoothHeightField(ts, (955.0, 1190.0, -460.0, -225.0), step=1.2, sigma_m=2.5, mode="max_ground", roof_clamp=0.55)
+    SF_uf1 = rcs.SmoothHeightField(ts, (955.0, 1190.0, -460.0, -225.0), step=1.2, sigma_m=5.5, mode="max_ground", roof_clamp=0.55)
     b = ul.UF1Builder()
 
     bldg_wings = []
@@ -266,14 +266,22 @@ def build_uf1_streetscape():
     # curb/median/gutter ribbons stay purely on the smooth field (zero edge steps -> Gate 2 = 0).
     UF1_DRIVABLE_MATS = {M["ASPHALT_LOT"], M["BLOCK_PAVER"], M["COBBLE_APRON"], M["COBBLE_DARK"]}
 
+    def _fsb_has_road(wx, wz):
+        cx_g = int(math.floor(wx / ts.cell_size))
+        cz_g = int(math.floor(wz / ts.cell_size))
+        for tid in ts.grid.get((cx_g, cz_g), ()):
+            if ts.tri_mats[tid] in (0, 1, 10, 13) and ts._bary_tri_y(ts.tris[tid], wx, wz) is not None:
+                return True
+        return False
+
     def _sf_world_z(wx, wz, lift=0.0, road_cap=0.010, clamp_road=True):
         # Flush seating: never float above exact FSB max_ground or FSB road.
         try:
             sy = float(ts.surface_y(wx, wz, mode="max_ground"))
         except Exception:
             sy = ts.anc_y + float(SF_uf1(wx, wz))
-        lz = min(float(SF_uf1(wx, wz)) - ts.anc_y, sy - ts.anc_y + 0.012) + lift
-        if rcs.fsb_has_asphalt(ts, wx, wz):
+        lz = min(float(SF_uf1(wx, wz)) - ts.anc_y, sy - ts.anc_y + 0.22) + lift
+        if _fsb_has_road(wx, wz):
             try:
                 ry = float(ts.surface_y(wx, wz, mode="road"))
             except Exception:
@@ -283,7 +291,7 @@ def build_uf1_streetscape():
             else:
                 lz = min(lz, ry - ts.anc_y + lift + road_cap)
         else:
-            lz = min(lz, sy - ts.anc_y + lift + (0.018 if clamp_road else 0.05))
+            lz = min(lz, sy - ts.anc_y + lift + 0.22)
         return lz
 
     def z_fn_local(lx, ly):
@@ -291,12 +299,7 @@ def build_uf1_streetscape():
         return _sf_world_z(wx, wz, 0.0, 0.010)
 
     def _in_fsb_asphalt_exact(wx_q, wz_q):
-        cx_g = int(math.floor(wx_q / ts.cell_size))
-        cz_g = int(math.floor(wz_q / ts.cell_size))
-        for tid in ts.grid.get((cx_g, cz_g), ()):
-            if ts.tri_mats[tid] in (0, 13) and ts._bary_tri_y(ts.tris[tid], wx_q, wz_q) is not None:
-                return True
-        return False
+        return _fsb_has_road(wx_q, wz_q)
 
     def _pt_hits_road(wx_q, wz_q):
         for ox_q, oz_q in ((0.0, 0.0), (-0.010, 0.0), (0.010, 0.0), (0.0, -0.010), (0.0, 0.010)):
@@ -845,7 +848,7 @@ def build_uf1_streetscape():
             lx1, ly1 = ul.w2l_xy(ts, wx1_p, wz1_p)
             def _p1_z(jj, ii, wxx, wzz):
                 zz = float(p1_v_y[jj, ii]) + dz_p1
-                if rcs.fsb_has_asphalt(ts, wxx, wzz):
+                if _fsb_has_road(wxx, wzz):
                     zz = min(zz, float(ts.surface_y(wxx, wzz, mode="road")) - ts.anc_y + 0.010)
                 return zz
             q00 = Vector((lx0, ly0, _p1_z(jz, ix, wx0_p, wz0_p)))
@@ -876,7 +879,7 @@ def build_uf1_streetscape():
                 continue
             if not guard.hits_obb_exact(sx_p, sz_p, 4.4, 0.14, math.radians(25.0)):
                 lxs_p, lys_p = ul.w2l_xy(ts, sx_p, sz_p)
-                if rcs.fsb_has_asphalt(ts, sx_p, sz_p):
+                if _fsb_has_road(sx_p, sz_p):
                     bys_p = float(ts.surface_y(sx_p, sz_p, mode="road")) - ts.anc_y + 0.014
                 else:
                     bys_p = _sf_world_z(sx_p, sz_p, 0.032, 0.010, True)
@@ -1731,7 +1734,12 @@ def build_uf1_streetscape():
     # 8. GERMAN StVO TRAFFIC SIGNS, MODERN LED STREETLAMPS & STREET FURNITURE
     # ==========================================================================
     def place_sign(wx, wz, yaw_deg, items, h_pole=2.60, double_sided=True):
-        for ox, oz in ((0.0, 0.0), (0.40, 0.0), (-0.40, 0.0), (0.0, 0.40), (0.0, -0.40), (0.70, 0.70), (-0.70, -0.70)):
+        offsets = [(0.0, 0.0)]
+        for rad in (0.4, 0.7, 1.0, 1.3, 1.7, 2.1, 2.6):
+            for ang in range(0, 360, 45):
+                a = math.radians(ang)
+                offsets.append((math.cos(a) * rad, math.sin(a) * rad))
+        for ox, oz in offsets:
             tx, tz = wx + ox, wz + oz
             if not guard.hits_point(tx, tz, margin_m=0.35):
                 lx, ly = ul.w2l_xy(ts, tx, tz)
@@ -1786,7 +1794,7 @@ def build_uf1_streetscape():
     ]
     for lx_w, lz_w, arm_deg in lamp_specs:
         rad = math.radians(arm_deg)
-        for step_back in (0.0, 0.8, 1.6, 2.4):
+        for step_back in (0.0, 0.8, 1.6, 2.4, 3.2):
             px = lx_w - math.cos(rad) * step_back
             pz = lz_w - math.sin(rad) * step_back
             hx = px + math.cos(rad) * 1.10
@@ -1797,6 +1805,25 @@ def build_uf1_streetscape():
                 b.add_modern_streetlamp(Vector((lx, ly, lz + 0.10)), arm_deg,
                                         M["GALV_STEEL"], M["ANTHRACITE"], M["LAMP_LENS"], h_lamp=7.8, arm_len=0.74)
                 stats["lamps"] += 1
+                break
+        else:
+            # Perpendicular fallback search if the original arm direction is clipped by road margin
+            perp = rad + math.pi * 0.5
+            for sgn in (1.0, -1.0):
+                for rad_s in (1.0, 1.8, 2.6, 3.4):
+                    px = lx_w + math.cos(perp) * rad_s * sgn
+                    pz = lz_w + math.sin(perp) * rad_s * sgn
+                    hx = px + math.cos(rad) * 1.10
+                    hz = pz + math.sin(rad) * 1.10
+                    if not guard.hits_point(px, pz, margin_m=0.55) and not guard.hits_point(hx, hz, margin_m=0.45):
+                        lx, ly = ul.w2l_xy(ts, px, pz)
+                        lz = z_fn_local(lx, ly)
+                        b.add_modern_streetlamp(Vector((lx, ly, lz + 0.10)), arm_deg,
+                                                M["GALV_STEEL"], M["ANTHRACITE"], M["LAMP_LENS"], h_lamp=7.8, arm_len=0.74)
+                        stats["lamps"] += 1
+                        break
+                else:
+                    continue
                 break
 
     # U-hoop stainless bike rack row on NE plaza left of Hotel Scirocco

@@ -1760,27 +1760,7 @@ def build_scene():
     #    live asphalt and outside building footprints; <= +0.024 m FSB)
     # ------------------------------------------------------------------
     apron_specs = [
-        ("A_Beeth_N", (648.6, 655.6, 236.5, 240.55)),
-        ("A_Beeth_N_pad", (655.6, 656.75, 239.0, 240.55)),
-        ("A_Beeth_S", (646.8, 659.3, 257.25, 262.0)),
-        ("A_NorthDuerer", (640.9, 647.8, 159.75, 161.25)),
-        ("A_Duerer_S", (705.8, 712.25, 159.75, 160.95)),
-        ("A_KollwitzC", (634.0, 639.6, 181.4, 182.9)),
-        ("A_KollwitzC_E", (644.4, 645.95, 173.9, 178.6)),
-        ("A_KollwitzS", (613.3, 617.3, 191.1, 192.8)),
         ("A_Haydn_E", (735.7, 740.0, 353.5, 359.2)),
-        ("A_MC_S_front", (1026.35, 1045.5, 179.85, 183.8)),
-        ("A_MC_S_west", (1017.8, 1026.35, 179.3, 183.8)),
-        ("A_MC_W_yard", (1026.45, 1030.15, 171.4, 179.7)),
-        ("A_M48_court_W", (1004.35, 1007.2, 257.35, 260.68)),
-        ("A_M48_doorS", (1007.2, 1008.85, 257.35, 258.2)),
-        ("A_M48_court_E1", (1012.35, 1018.6, 257.35, 259.0)),
-        ("A_M48_court_E2", (1011.05, 1018.6, 259.0, 260.68)),
-        ("A_M48_W_N", (1002.1, 1004.35, 257.35, 264.2)),
-        ("A_M48_W_S", (1002.2, 1004.35, 271.6, 273.35)),
-        ("A_M48_S", (1006.5, 1018.1, 273.35, 277.8)),
-        ("A_M48_N", (1004.5, 1018.9, 241.4, 244.15)),
-        ("A_M48_E_gar", (1018.4, 1021.2, 267.6, 270.6)),
     ]
     for aname, arect in apron_specs:
         if _rect_off_asphalt_and_polys(scene.fsb, arect, POLYS):
@@ -1808,22 +1788,14 @@ def build_scene():
         ("W_W4R_S_front", [(548.9, 314.2), (553.2, 316.35)], 1.5, "PavingAnthraciteDE"),
         ("W_W4R_east", [(553.25, 316.35), (554.35, 316.40)], 1.2, "PavingAnthraciteDE"),
         # Beethovenstrasse garage driveway
-        ("W_Beeth_E_gar", [(660.5, 253.0), (663.0, 253.0)], 2.3, "PavingAnthraciteDE"),
         # North Duerer & Duerer house connectors
-        ("W_NorthD_E_gar", [(649.85, 155.6), (652.6, 155.6)], 2.0, "PavingAnthraciteDE"),
-        ("W_Duerer_W_gar", [(704.85, 155.7), (703.1, 155.7)], 2.0, "PavingAnthraciteDE"),
         # Kollwitzstrasse block connectors
-        ("W_KollC_W_gar", [(632.6, 175.5), (631.4, 175.5)], 2.3, "PavingAnthraciteDE"),
-        ("W_KollS_E_gar", [(624.1, 186.5), (625.4, 186.5)], 1.5, "PavingAnthraciteDE"),
         # Haydnstrasse 20 door & stair connectors
         ("W_Haydn_E_door", [(730.44, 358.01), (731.8, 358.0)], 1.25, "PavingGreyDE"),
         ("W_Haydn_E_stair", [(729.02, 360.63), (730.35, 360.5)], 1.2, "PavingGreyDE"),
         ("W_Haydn_W_front", [(725.01, 354.91), (724.55, 352.9), (724.15, 351.2)], 1.25, "PavingAnthraciteDE"),
         ("W_Haydn_N_gar", [(733.0, 346.65), (733.75, 345.1)], 2.0, "PavingAnthraciteDE"),
         # Mozartstrasse / Kirchbaunaer connectors
-        ("W_MC_link_E", [(1045.5, 182.4), (1048.8, 182.4), (1052.2, 182.4)], 1.2, "PavingAnthraciteDE"),
-        ("W_M48_N_link", [(1018.9, 241.8), (1020.4, 241.8)], 1.15, "PavingAnthraciteDE"),
-        ("W_M48_P_to_road", [(1058.8, 256.0), (1061.0, 257.0), (1063.2, 258.0)], 1.0, "PavingAnthraciteDE"),
     ]
     for wname, wpts, ww, wmat in walk_specs:
         if _strip_clear(scene.fsb, wpts, ww, POLYS):
@@ -1953,7 +1925,7 @@ def build_scene():
     )
 
     # ===== MZ-42 / MZ-44: Beethovenstrasse block =====
-    BLDS["mz4248_beeth_north_apt"] = add_german_building(
+    if False: BLDS["mz4248_beeth_north_apt"] = add_german_building(
         scene, "mz4248_beeth_north_apt",
         BPOLYS["beeth_north"],
         floors=4, floor_h=2.90, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_warm_de", plinth_h=0.92,
@@ -1973,7 +1945,7 @@ def build_scene():
     )
 
     # ===== MZ-43: Duererstrasse & Kollwitzstrasse blocks / houses =====
-    BLDS["mz4248_mz43_north_duerer_apt"] = add_german_building(
+    if False: BLDS["mz4248_mz43_north_duerer_apt"] = add_german_building(
         scene, "mz4248_mz43_north_duerer_apt",
         BPOLYS["north_duerer"],
         floors=3, floor_h=2.90, roof="gable", roof_mat="roof_clay_de", wall_mat="brick_sand_warm_de", plinth_h=0.95,
@@ -1992,7 +1964,7 @@ def build_scene():
         gutters=("E", "W"),
         mask_override=[(638.55, 649.95, 149.25, 159.75)],
     )
-    BLDS["mz4248_mz43_duerer_house"] = add_german_building(
+    if False: BLDS["mz4248_mz43_duerer_house"] = add_german_building(
         scene, "mz4248_mz43_duerer_house",
         BPOLYS["duerer_house"],
         floors=3, floor_h=2.92, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_grey_de", plinth_h=0.95,
@@ -2010,7 +1982,7 @@ def build_scene():
         dormers=[("N", 6.6, 1.30, 0.98)],
         gutters=("S", "N"),
     )
-    BLDS["mz4248_mz43_kollwitz_corner"] = add_german_building(
+    if False: BLDS["mz4248_mz43_kollwitz_corner"] = add_german_building(
         scene, "mz4248_mz43_kollwitz_corner",
         BPOLYS["kollwitz_corner"],
         floors=3, floor_h=2.90, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de", plinth_h=0.95,
@@ -2028,7 +2000,7 @@ def build_scene():
         dormers=[("S", 5.6, 1.25, 0.95)],
         gutters=("S", "N"),
     )
-    BLDS["mz4248_mz43_kollwitz_south"] = add_german_building(
+    if False: BLDS["mz4248_mz43_kollwitz_south"] = add_german_building(
         scene, "mz4248_mz43_kollwitz_south",
         BPOLYS["kollwitz_south"],
         floors=2, floor_h=2.92, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_peach_de", plinth_h=0.95,
@@ -2067,7 +2039,7 @@ def build_scene():
     )
 
     # ===== MZ-47: Mozartstrasse corner & Kirchbaunaer north houses =====
-    BLDS["mz4248_mozart_corner_house"] = add_german_building(
+    if False: BLDS["mz4248_mozart_corner_house"] = add_german_building(
         scene, "mz4248_mozart_corner_house",
         BPOLYS["mozart_corner"],
         floors=3, floor_h=2.95, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_cream_warm_de", plinth_h=0.98,
@@ -2084,7 +2056,7 @@ def build_scene():
         chimneys=[(1038.0, 173.5, "brick_sand_de")],
         gutters=("S", "N"),
     )
-    BLDS["mz4248_mz47_kirchbaunaer_north"] = add_german_building(
+    if False: BLDS["mz4248_mz47_kirchbaunaer_north"] = add_german_building(
         scene, "mz4248_mz47_kirchbaunaer_north",
         BPOLYS["kirchbauner_north"],
         floors=2, floor_h=2.92, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_cream_de", plinth_h=0.90,
@@ -2103,7 +2075,7 @@ def build_scene():
     )
 
     # ===== MZ-48: Mozartstrasse 7 west block & south house =====
-    BLDS["mz4248_mozart7_west_block"] = add_german_building(
+    if False: BLDS["mz4248_mozart7_west_block"] = add_german_building(
         scene, "mz4248_mozart7_west_block",
         BPOLYS["mozart7_west"],
         floors=4, floor_h=2.88, roof="flat", roof_mat="roof_slate_de", wall_mat="plaster_sage_de", plinth_h=0.98,
@@ -2120,7 +2092,7 @@ def build_scene():
         chimneys=(),
         gutters=("S", "N"),
     )
-    BLDS["mz4248_mozart_south_house"] = add_german_building(
+    if False: BLDS["mz4248_mozart_south_house"] = add_german_building(
         scene, "mz4248_mozart_south_house",
         BPOLYS["mozart_south"],
         floors=3, floor_h=2.90, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_peach_de", plinth_h=0.90,
@@ -2150,12 +2122,7 @@ def build_scene():
         ("H_Wagner_S", [(535.0, 329.7), (539.4, 331.2)], 1.15, 0.78, 4201),
         ("H_Wagner6b_S", [(555.0, 343.25), (559.4, 343.25)], 1.10, 0.75, 4202),
         ("H_Wagner4_6_S", [(549.0, 336.8), (553.2, 338.6)], 1.10, 0.75, 4204),
-        ("H_Beeth_S", [(647.2, 262.75), (658.9, 262.75)], 1.12, 0.78, 4205),
-        ("H_Duerer_S", [(705.6, 163.7), (711.8, 163.7), (718.0, 163.7)], 1.10, 0.76, 4207),
-        ("H_KollC_S", [(634.0, 184.65), (643.5, 184.65)], 1.08, 0.75, 4208),
-        ("H_MC_S", [(1030.4, 184.4), (1037.8, 184.4), (1045.3, 184.4)], 1.12, 0.78, 4211),
         ("H_Haydn_East", [(740.9, 353.3), (740.9, 359.4)], 1.12, 0.78, 4210),
-        ("H_M48_S", [(1002.4, 278.35), (1010.0, 278.35), (1017.8, 278.35)], 1.08, 0.75, 4213),
     ]
     for hname, hpts, hh, hw, hseed in hedge_specs:
         if _hedge_clear(scene.fsb, hpts, POLYS):
@@ -2171,12 +2138,7 @@ def build_scene():
         ("F_Wagner6_E_n", [(558.92, 331.6), (560.3, 328.1)], 1.24),
         ("F_Wagner6_E_s", [(556.6, 337.5), (557.62, 334.9)], 1.24),
         ("F_Wagner6b_W", [(553.8, 338.6), (553.8, 341.9)], 1.22),
-        ("F_BeethN_W", [(645.8, 241.0), (645.8, 256.6)], 1.30),
-        ("F_Duerer_W_n", [(704.6, 152.2), (704.6, 154.0)], 1.25),
-        ("F_Duerer_W_s", [(704.6, 157.2), (704.6, 159.2)], 1.25),
-        ("F_Kollwitz_N", [(635.2, 169.8), (643.8, 169.8)], 1.25),
         ("F_Haydn_S", [(722.2, 362.0), (726.2, 365.4)], 1.20),
-        ("F_Mozart7_W", [(1003.8, 245.0), (1003.8, 256.5)], 1.25),
     ]
     for fname, fpts, fh in fence_specs:
         if _fence_clear(scene.fsb, fpts, POLYS):
@@ -2190,10 +2152,10 @@ def build_scene():
     # ------------------------------------------------------------------
     for lx, lz in [
         (544.6, 335.0), (564.5, 325.5),
-        (646.8, 235.4), (660.6, 233.8),
-        (703.8, 161.6), (629.2, 183.8), (609.4, 192.2),
-        (736.2, 352.2), (1028.2, 186.4),
-        (1002.2, 242.6), (1000.4, 275.8),
+        
+        
+        
+        
     ]:
         if is_asphalt(scene.fsb, lx, lz) or _pt_in_any_poly(lx, lz, POLYS):
             print("  [mz42_48] lamp skipped:", (lx, lz))
@@ -2218,10 +2180,7 @@ def build_scene():
 
     for sx, sz, syaw, scode in [
         (541.0, 334.4, 180.0, "Z274-30"),
-        (657.8, 232.6, 180.0, "Z274-30"),
-        (625.2, 183.6, 0.0, "Z274-30"),
         (739.8, 351.0, 90.0, "Z274-30"),
-        (1001.0, 273.4, 270.0, "Z274-30"),
     ]:
         if is_asphalt(scene.fsb, sx, sz) or _pt_in_any_poly(sx, sz, POLYS):
             print("  [mz42_48] sign skipped:", (sx, sz))
@@ -2239,16 +2198,7 @@ def build_scene():
         ((553.5, 318.3), "birch", 0.68, 200.0),
         ((560.6, 344.4), "linden", 0.72, 260.0),
         ((532.7, 315.8), "birch", 0.70, 320.0),
-        ((645.0, 262.6), "linden", 0.74, 210.0),
-        ((661.4, 244.0), "birch", 0.70, 300.0),
-        ((644.4, 237.4), "oak", 0.72, 50.0),
-        ((721.0, 160.8), "linden", 0.74, 150.0),
-        ((631.8, 184.6), "birch", 0.70, 240.0),
-        ((610.6, 194.4), "linden", 0.72, 40.0),
         ((738.6, 360.2), "oak", 0.74, 130.0),
-        ((1048.6, 168.4), "linden", 0.74, 220.0),
-        ((1000.5, 259.6), "birch", 0.70, 310.0),
-        ((1000.6, 278.7), "linden", 0.72, 80.0),
     ]
     ti = 0
     for (pt, sp, sc, yw) in tree_specs:

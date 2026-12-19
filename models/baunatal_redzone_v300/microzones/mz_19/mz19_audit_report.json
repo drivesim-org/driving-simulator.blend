@@ -4,7 +4,7 @@
   "id": "bz_mz19_altenbauna_sw",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_19/exports/bz_mz19_altenbauna_sw.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz19_altenbauna_sw.glb",
-  "size_mib": 1.7928,
+  "size_mib": 1.7901,
   "within_2_50_mib": true,
   "actual_bbox": [
     806.75,
@@ -58,7 +58,7 @@
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.7928,
+    "size_mib": 1.7901,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,

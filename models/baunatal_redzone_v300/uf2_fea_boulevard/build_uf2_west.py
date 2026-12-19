@@ -675,14 +675,14 @@ def build_west_heroes(data, collisions):
             z_min, _, _ = uc.sample_wing_z(ts, w["cx"], w["cz"], w["L"], w["W"], yaw)
             z_base = z_min
 
-            # 1. Boulevard Main E-W Wing (cx=320.2, cz=-292.2, L=14.4, W=9.8 -> x=[313.0..327.4], z=[-297.1..-287.3])
-            #    x_west=313.0 is >39 deg left of Camera 01 BOTTOM (100% outside footpath FOV!)
-            #    while exposing the warm sand-beige West gable + 1 small dark window right behind the tree in compare_01 TOP!
-            mcx, mcz, mL, mW = 320.2, -292.2, 14.4, 9.8
+            # 1. Boulevard Main E-W Wing: aligned to exact FSB/SV footprint x=[306.2..323.3], z=[-291.0..-282.0]
+            #    (FSB bbox x=[302.3..323.3], z=[-291.0..-273.9]; north eave z=-291.0 leaves clean front lawn
+            #     behind sidewalk/privet hedge instead of protruding onto the sidewalk/hedge at z=-297.1!)
+            mcx, mcz, mL, mW = 314.75, -286.45, 17.1, 9.0
             mhl, mhw = mL * 0.5, mW * 0.5
             mlx, mly = uc.w2l_xy(ts, mcx, mcz)
             cm = Vector((mlx, mly, 0.0))
-            m_eave, m_ridge = 5.25, 8.62
+            m_eave, m_ridge = 6.10, 8.68
 
             ab.add_obox(cm, u, n, -mhl - 0.06, mhl + 0.06, -mhw - 0.06, mhw + 0.06, z_base - SKIRT_DEPTH, z_base + 0.40, M["PLINTH"], uv=2.4)
             main_fm = {

@@ -922,13 +922,21 @@ def add_compact_gutter(scene, bld, faces=("S", "N"), mat="GalvSteelDE"):
             # Outlet elbow under gutter trough
             _emit_face_box(scene, fr, u_lo - 0.008, u_hi + 0.008, y_g - 0.155, y_g + 0.025,
                            over - 0.095, over + 0.012, mat)
-            # 4-sided grounded vertical downspout shaft
-            _emit_face_box(scene, fr, u_lo, u_hi, y_dp_bot, y_g - 0.13, 0.055, 0.115, mat)
-            # Two galvanized/dark bracket clamps fixing downspout to facade
-            for yb in (y_g - 1.15, bld.plinth_top_y + 0.32):
-                if y_dp_bot + 0.25 < yb < y_g - 0.25:
-                    _emit_face_box(scene, fr, max(0.03, u_lo - 0.014), min(L - 0.03, u_hi + 0.014),
-                                   yb - 0.028, yb + 0.028, 0.042, 0.125, "DarkMetalFrameDE")
+            # Two galvanized/dark bracket clamps fixing downspout to facade (anchored to wall d=0.0)
+            clamp_ys = [yb for yb in (y_g - 1.15, bld.plinth_top_y + 0.32)
+                        if y_dp_bot + 0.25 < yb < y_g - 0.25]
+            # 4-sided grounded vertical downspout shaft split at clamp rings so clamp
+            # vertices share y/u with shaft vertices (welded, zero detached components)
+            shaft_ys = [y_dp_bot]
+            for yb in clamp_ys:
+                shaft_ys.extend((yb - 0.028, yb + 0.028))
+            shaft_ys.append(y_g - 0.13)
+            for ya, yz in zip(shaft_ys[:-1], shaft_ys[1:]):
+                if yz - ya > 0.004:
+                    _emit_face_box(scene, fr, u_lo, u_hi, ya, yz, 0.055, 0.115, mat)
+            for yb in clamp_ys:
+                _emit_face_box(scene, fr, max(0.03, u_lo - 0.014), min(L - 0.03, u_hi + 0.014),
+                               yb - 0.028, yb + 0.028, 0.0, 0.125, "DarkMetalFrameDE")
 
 
 def add_corner_quoins(scene, bld, mat="concrete_conc", w=0.15, proud=0.058):

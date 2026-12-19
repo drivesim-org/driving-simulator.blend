@@ -1102,7 +1102,7 @@ def build_scene():
     # ------------------------------------------------------------------
     # Driveways / aprons connecting garages and houses directly to footpaths
     for ap_name, ap_rect, ap_mat, ap_gs in [
-        ("apron_gar_w", (839.0, 858.0, -469.8, -460.85), "cobble_cool_de", 2.0),
+        ("apron_gar_w", (839.0, 858.0, -466.55, -460.85), "cobble_cool_de", 2.0),
         ("apron_gar_e", (915.5, 934.0, -469.8, -462.95), "cobble_cool_de", 2.0),
         ("m1_apron", (856.0, 866.8, -453.15, -440.5), "cobble_cool_de", 2.0),
         ("e1_main", (920.0, 933.4, -454.8, -444.5), "cobble_cool_de", 2.0),
@@ -1292,7 +1292,7 @@ def build_scene():
     )
 
     # Low garage rows with ribbed steel GarageDoorSteelDE doors
-    make_garage_row("mz19_gar_n1_doppelgarage", 839.0, 855.5, -475.0, -469.5, plinth_h=0.75, doors_u=(4.5, 12.0))
+    make_garage_row("mz19_gar_n1_doppelgarage", 839.0, 855.5, -472.05, -466.55, plinth_h=0.75, doors_u=(4.5, 12.0))
     make_garage_row("mz19_gar_n2_doppelgarage", 918.0, 930.0, -475.0, -469.5, plinth_h=0.78, doors_u=(3.5, 8.5))
 
     # ------------------------------------------------------------------

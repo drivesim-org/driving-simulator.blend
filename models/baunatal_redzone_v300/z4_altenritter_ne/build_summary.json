@@ -2,25 +2,25 @@
   "zone": "Z4",
   "zone_id": "bz_altenritter_ne_nordhoff",
   "collision_boxes_path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/collision_boxes/z4_collisions.json",
-  "collision_boxes_count": 185,
+  "collision_boxes_count": 184,
   "glbs": [
     {
       "id": "bz_z4_altenritter_altenbauna",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_altenritter_altenbauna.blend",
-      "size_mib": 2.588,
-      "verts": 47382,
-      "polys": 11869,
-      "materials": 26,
+      "size_mib": 2.913,
+      "verts": 63102,
+      "polys": 16655,
+      "materials": 44,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenritter_altenbauna.glb",
         "errors": [],
-        "size_mib": 2.588,
-        "image_count": 10,
+        "size_mib": 2.913,
+        "image_count": 19,
         "mesh_count": 1,
-        "material_count": 25
+        "material_count": 43
       },
-      "buildings": 56
+      "buildings": 58
     },
     {
       "id": "bz_z4_nordhoff_scirocco",
@@ -44,14 +44,14 @@
       "id": "bz_z4_europaplatz_cineplex_aral",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_europaplatz_cineplex_aral.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_europaplatz_cineplex_aral.blend",
-      "size_mib": 3.296,
-      "verts": 28091,
-      "polys": 15299,
+      "size_mib": 3.289,
+      "verts": 27929,
+      "polys": 15227,
       "materials": 36,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_europaplatz_cineplex_aral.glb",
         "errors": [],
-        "size_mib": 3.296,
+        "size_mib": 3.289,
         "image_count": 21,
         "mesh_count": 1,
         "material_count": 28
@@ -62,14 +62,14 @@
       "id": "bz_z4_rathaus_shell_kirchbaunaer",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_rathaus_shell_kirchbaunaer.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_rathaus_shell_kirchbaunaer.blend",
-      "size_mib": 2.56,
-      "verts": 20364,
-      "polys": 9250,
+      "size_mib": 2.561,
+      "verts": 20370,
+      "polys": 9252,
       "materials": 27,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_rathaus_shell_kirchbaunaer.glb",
         "errors": [],
-        "size_mib": 2.56,
+        "size_mib": 2.561,
         "image_count": 19,
         "mesh_count": 1,
         "material_count": 24
@@ -80,23 +80,23 @@
       "id": "bz_z4_streetscape_roundabouts",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_streetscape_roundabouts.blend",
-      "size_mib": 3.423,
-      "verts": 31602,
-      "polys": 21243,
+      "size_mib": 3.429,
+      "verts": 31670,
+      "polys": 21285,
       "materials": 35,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_streetscape_roundabouts.glb",
         "errors": [],
-        "size_mib": 3.423,
+        "size_mib": 3.429,
         "image_count": 17,
         "mesh_count": 1,
         "material_count": 28
       },
-      "medians": 326,
+      "medians": 325,
       "shelters": 3,
       "walls": 51,
       "guardrails": 24,
-      "lamps": 25,
+      "lamps": 24,
       "signs": 8,
       "bollards": 57,
       "clear_trees": [
@@ -105,6 +105,43 @@
           "maxX": 1217.78,
           "minZ": -590.16,
           "maxZ": -576.16
+        }
+      ]
+    },
+    {
+      "id": "bz_z4_altenbauna_streetscape",
+      "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
+      "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_altenbauna_streetscape.blend",
+      "size_mib": 2.894,
+      "verts": 57873,
+      "polys": 15662,
+      "materials": 48,
+      "hard_gates": {
+        "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
+        "errors": [],
+        "size_mib": 2.894,
+        "image_count": 23,
+        "mesh_count": 1,
+        "material_count": 38
+      },
+      "curb_slices": 779,
+      "hedges": 18,
+      "lamps": 8,
+      "signals": 2,
+      "signs": 3,
+      "hero_structures": 9,
+      "clear_trees": [
+        {
+          "minX": 960.0,
+          "maxX": 1002.0,
+          "minZ": -125.0,
+          "maxZ": -44.0
+        },
+        {
+          "minX": 1004.0,
+          "maxX": 1068.0,
+          "minZ": -151.0,
+          "maxZ": -134.0
         }
       ]
     }

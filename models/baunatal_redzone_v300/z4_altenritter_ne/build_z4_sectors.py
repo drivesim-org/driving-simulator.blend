@@ -1099,7 +1099,12 @@ def build_streetscape_roundabouts(data, collisions, guard):
         ab.add_sign_plate(pc + UP * (lz + h_pole - h_s * 0.45), u_s, n_s, w_s, h_s, sign_key, M["SIGNS"], back_mat=M["SIGN_BACK"], depth=0.04, ground_y=lz - 0.55)
         stats["signs"] += 1
 
+    _W6A_CURVED_LAMPS = [(1158.6, -469.5), (1139.2, -486.5), (1176.2, -552.0), (1194.5, -601.5), (1216.5, -566.5), (1195.1, -580.0)]
+
     def add_streetlamp(wx, wz, arm_yaw_deg, h_lamp=7.4):
+        # Avoid duplicates with curved street lamps from bz_z4_altenbauna_streetscape.glb
+        if any(math.hypot(wx - _lx, wz - _lz) < 5.5 for _lx, _lz in _W6A_CURVED_LAMPS):
+            return
         rad = math.radians(arm_yaw_deg)
         # Ensure BOTH pole base AND luminaire head tip stay strictly off live asphalt (0 road_hits!)
         arm_len = 0.75
@@ -1343,7 +1348,21 @@ def build_streetscape_roundabouts(data, collisions, guard):
     build_median_runs(st["nordhoff_median"], M["BASALT_GRAV"], M["CURB_WHITE"], max_gap=4.2, h_med=0.18)
     build_median_runs(st["kirchbaunaer_median"], M["COBBLE"], M["CURB_WHITE"], max_gap=4.2, h_med=0.16)
     build_median_runs(st["fea_median"], M["COBBLE"], M["CURB_WHITE"], max_gap=4.2, h_med=0.16, is_ew=True)
-    build_median_runs(st["altenritter_median"], M["GRASS"], M["RED_BRICK"], max_gap=4.5, h_med=0.18, is_ew=True)
+    # Filter false altenritter_median outliers (hits in side asphalt pocket x=944..974)
+    _am_raw = list(st["altenritter_median"])
+    _am_good = [p for p in _am_raw if not (944.0 <= float(p[0]) <= 974.0 and float(p[1]) < -650.0)]
+    _am_clean = []
+    if len(_am_good) >= 2:
+        _gx_a = [float(p[0]) for p in _am_good]
+        _gz_a = [float(p[1]) for p in _am_good]
+        for p in _am_raw:
+            if 944.0 <= float(p[0]) <= 974.0 and float(p[1]) < -650.0:
+                _am_clean.append((float(p[0]), float(np.interp(float(p[0]), _gx_a, _gz_a)), p[2] if len(p) > 2 else 5.0))
+            else:
+                _am_clean.append(p)
+    else:
+        _am_clean = _am_raw
+    build_median_runs(_am_clean, M["GRASS"], M["RED_BRICK"], max_gap=4.5, h_med=0.18, is_ew=True)
 
     # ------------------------------------------------------------------
     # 4. BAUNA STREAM BRIDGE STEEL VERTICAL-BAR GUARDRAILS (Heinrich-Nordhoff-Str, step_88_shot_3!)
@@ -1403,7 +1422,14 @@ def build_streetscape_roundabouts(data, collisions, guard):
                                   M["WOOD_BENCH"], M["CURB_WHITE"], M["SIGNS"], M["ORANGE_BIN"], M["TRANSF_GREEN"], add_transformer=True)
         # White tactile boarding strip in front of shelter
         if not guard.hits_obb(sh1_x, sh1_z + 1.6, 8.0, 0.65, 0.0, margin_m=0.25):
-            ab.add_obox(Vector((lx, ly - 1.6, lz)), u_s, n_s, -4.0, 4.0, -0.32, 0.32, -0.02, 0.03, M["TACTILE_W"], uv=1.0)
+            n_seg_t = 8
+            for si_t in range(n_seg_t):
+                xa_t = -4.0 + 8.0 * si_t / n_seg_t
+                xb_t = -4.0 + 8.0 * (si_t + 1) / n_seg_t
+                xm_t = sh1_x + 0.5 * (xa_t + xb_t)
+                lz_t = ts.surface_y(xm_t, sh1_z + 1.6, mode="max_ground") - ts.anc_y
+                tlx_t, tly_t = zb.w2l_xy(ts, xm_t, sh1_z + 1.6)
+                ab.add_obox(Vector((tlx_t, tly_t, 0.0)), u_s, n_s, xa_t, xb_t, -0.32, 0.32, lz_t - 0.06, lz_t + 0.035, M["TACTILE_W"], uv=1.0)
         add_sign_post(sh1_x + 4.4, sh1_z + 1.1, 0.0, "bus_h", w_s=0.48, h_s=0.48, h_pole=2.75)
         collisions.append(zb.make_obb_record("z4_fea_4bay_bus_shelter", "shelter", sh1_x, sh1_z, 7.0, 1.9, 0.0, lz + ts.anc_y, 2.7))
         stats["shelters"] += 1

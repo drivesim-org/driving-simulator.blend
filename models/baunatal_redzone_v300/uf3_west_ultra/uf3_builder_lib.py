@@ -1840,10 +1840,13 @@ def add_roundabout_chevron_rack(ab, ts, asph, wx, wz, face_yaw_rad, chevron_uv, 
     base = world_to_local(ts, wx, wz, dz=(-0.020 if allow_on_asphalt else -0.12), mode="max_ground")
     u, n = yaw_axes(face_yaw_rad)
     w_pl, h_pl = (0.96, 0.34) if chevron_pointed else (0.86, 0.40)
-    top_h = 0.72 + n_rows * (h_pl + 0.07)
-    # Twin slender galvanized steel posts
+    top_h = max(2.55, 0.88 + n_rows * (h_pl + 0.07) + 0.20)
+    # Twin slender galvanized steel posts (extend 0.16m above top plate and >=2.55m tall so grounded_pole >= 2.0m)
     for px in (-0.30, 0.30):
         ab.add_cylinder(base + u * px, 0.028, 0.026, top_h + 0.16, 8, M["GALV_STEEL"], cap_top=True, smooth=True)
+    # Vertical galvanized web spine welding backing plates/crossbars to both posts and grounded base (zero floating comps)
+    z_pl_bot = 0.88 - 0.5 * h_pl - 0.04
+    ab.add_obox(base, u, n, -0.30, 0.30, 0.030, 0.048, z_pl_bot, top_h + 0.10, M["GALV_STEEL"], uv=0.5, skip_bottom=False)
     for ri in range(n_rows):
         zc = 0.88 + ri * (h_pl + 0.07)
         if chevron_pointed:

@@ -1624,7 +1624,7 @@ def build_lindenhof_rd17_21_block(ab, wings, ts, anc_x, anc_z, anc_y, M, asph):
             )
             # Dark fascia + gutters along NNE & ENE eaves
             ab.add_obox(c_rd, g_lat, g_out, -hw - ov_e, hw + ov_e, hl + ov_n - 0.08, hl + ov_n + 0.04, z_ov - 0.14, z_ov + 0.04, M["ANTHRACITE"], uv=2.0)
-            ab.add_obox(c_rd, u_rd, -g_lat, -hl - ov_n, hl + 0.2, hw + ov_e - 0.08, hw + ov_e + 0.04, z_ov - 0.14, z_ov + 0.04, M["ANTHRACITE"], uv=2.0)
+            ab.add_obox(c_rd, u_rd, g_lat, -hl - ov_n, hl + 0.2, hw + ov_e - 0.08, hw + ov_e + 0.04, z_ov - 0.14, z_ov + 0.04, M["ANTHRACITE"], uv=2.0)
             p_g0 = pt_r(-hl - ov_n, -hw - ov_e, 0.0)
             p_g1 = pt_r(-hl - ov_n, hw + ov_e, 0.0)
             upk.add_gutter_and_downspout(ab.bm, ab.uv, (p_g1.x, p_g1.y), (p_g0.x, p_g0.y), c_rd.z + z_ov - 0.03, c_rd.z - 0.20, M["ALUM_SILL"], downspout_end=1)
@@ -3230,10 +3230,10 @@ def build_nor_street_houses(ab, ts, anc_x, anc_z, anc_y, M, collision_boxes, asp
         ab.add_obox(p_door, w_d, w_d.cross(UP).normalized(), -0.78, 0.78, -0.02, 0.62, 2.32, 2.42, M["FASCIA_DARK"], uv=2.0)
         return c, u, n, gy_lo
 
-    # --- House No.14 (way 202947668): x 478.7..493.3, z -100.0..-88.9 ---
-    c14, u14, n14, gy14 = build_house(478.9, 493.1, -99.9, -89.0, 486.0, 6.55, 10.45, seed=14)
-    # White annex garage on south-west of house 14 (replaces removed cid 429): x 480.5..488.9, z -93.0..-89.7 -> in front of north/south wall
-    g_c = w2l(480.9, -96.8, min(ts.surface_y(px, pz, mode="max_ground") for px in (480.5, 488.5) for pz in (-97.0, -93.2)), anc_x, anc_z, anc_y)
+    # --- House No.14 (way 202947668): FSB/OSM footprint x 476.4..490.0, z -102.0..-92.4 ---
+    c14, u14, n14, gy14 = build_house(476.4, 490.0, -102.0, -92.4, 483.7, 6.55, 10.45, seed=14)
+    # White annex garage on south-east of house 14 (FSB collQ cx=484.96 cz=-91.38, bbox x 480.62..488.76, z -92.86..-89.92)
+    g_c = w2l(484.7, -91.38, min(ts.surface_y(px, pz, mode="max_ground") for px in (480.6, 488.8) for pz in (-92.9, -89.9)), anc_x, anc_z, anc_y)
     ug = Vector((1.0, 0.0, 0.0)); ng = Vector((0.0, -1.0, 0.0))
     ab.add_obox(g_c, ug, ng, -2.5, 2.5, -1.1, 1.1, -2.1, -1.25, M["CONC_WALL"], uv=2.4)
     ab.add_obox(g_c, ug, ng, -4.2, 4.2, -1.9, 1.9, -1.35, 0.45, M["CONC_WALL"], uv=2.4)
@@ -3241,10 +3241,10 @@ def build_nor_street_houses(ab, ts, anc_x, anc_z, anc_y, M, collision_boxes, asp
     ab.add_obox(g_c, ug, ng, -4.35, 4.35, -2.05, 2.05, 2.75, 2.92, M["FASCIA_DARK"], uv=2.2)
     # garage door facing north (+z? door on +z side)
     ab.add_obox(g_c, ug, ng, -2.3, 2.3, 1.87, 1.95, 0.45, 2.45, M["GARAGE_DOOR_ST"], uv=2.0)
-    # --- House No.16 (way 202947716): x 485.4..500.5, z -71.5..-57.6 ---
-    c16, u16, n16, gy16 = build_house(485.5, 500.4, -71.4, -57.7, 493.0, 6.45, 10.35, seed=16)
-    # White garage + carport pavilions at east side of house 16 along street (replaces cid 411/412): x 493.5..500.0, z -86.5..-74.0
-    for gz_c, gx_c in ((-78.0, 496.5), (-83.2, 497.0)):
+    # --- House No.16 (way 202947716): FSB/OSM footprint x 484.3..497.3, z -72.7..-62.2 ---
+    c16, u16, n16, gy16 = build_house(484.3, 497.3, -72.7, -62.2, 490.8, 6.45, 10.35, seed=16)
+    # White garage pavilions south of house 16 (FSB collQ: (490.15,-76.82) & (491.76,-82.41), x 487.3..494.3)
+    for gz_c, gx_c in ((-76.8, 490.4), (-82.4, 491.8)):
         gy_g = min(ts.surface_y(px, pz, mode="max_ground") for px in (gx_c - 3.0, gx_c + 3.2) for pz in (gz_c - 2.2, gz_c + 2.2))
         gc = w2l(gx_c, gz_c, gy_g, anc_x, anc_z, anc_y)
         ug2 = Vector((0.0, 1.0, 0.0)); ng2 = Vector((1.0, 0.0, 0.0))
@@ -3348,13 +3348,13 @@ def build_nor_street_houses(ab, ts, anc_x, anc_z, anc_y, M, collision_boxes, asp
             _apron_skirt(grid_pts[iz][0], grid_pts[iz + 1][0], Vector((-1.0, 0.0, 0.0)))
             _apron_skirt(grid_pts[iz][nx_cells], grid_pts[iz + 1][nx_cells], Vector((1.0, 0.0, 0.0)))
 
-    # A) House #16 white flat-roofed double garages along Nikolaus-Otto-Ring (z -86.2 .. -75.2, doors at x=499.5/500.0)
-    _add_garage_driveway_apron(-86.30, -75.10, 499.00, M["COBBLE"], nx_cells=12, nz_cells=28)
-    # B & C) House #14 east frontage apron from house/garage line x=493.0 to street edge
-    _add_garage_driveway_apron(-99.60, -89.20, 493.00, M["COBBLE"], nx_cells=10, nz_cells=24)
-    # Direct door threshold apron pad at No.14 garage (x 478.4..483.4, z -94.9..-93.1): flush +0.022 m smooth grid
-    pad_xs = np.arange(478.4, 483.41, 0.5)
-    pad_zs = np.arange(-94.9, -93.09, 0.45)
+    # A) House #16 driveway apron from garage doors x=494.0 to Nikolaus-Otto-Ring edge
+    _add_garage_driveway_apron(-85.90, -74.30, 494.00, M["COBBLE"], nx_cells=8, nz_cells=24)
+    # B & C) House #14 east frontage apron from garage line x=489.0 to street edge
+    _add_garage_driveway_apron(-102.00, -89.90, 489.00, M["COBBLE"], nx_cells=8, nz_cells=22)
+    # Direct door threshold apron pad at No.14 garage (x 480.6..488.8, z -92.9..-89.9): flush +0.022 m smooth grid
+    pad_xs = np.arange(480.6, 488.81, 0.5)
+    pad_zs = np.arange(-92.9, -89.89, 0.45)
     pad_y = np.zeros((len(pad_zs), len(pad_xs)), dtype=np.float64)
     for iz_p, zp in enumerate(pad_zs):
         for ix_p, xp in enumerate(pad_xs):
@@ -3398,11 +3398,11 @@ def build_nor_street_houses(ab, ts, anc_x, anc_z, anc_y, M, collision_boxes, asp
             gy_p = ts.surface_y(xp, zp, mode="max_ground")
             cp = w2l(xp, zp, gy_p, anc_x, anc_z, anc_y)
             ab.add_obox(cp, ug, ng, -0.042, 0.042, -0.012, 0.012, y_off, h, M["PICKET_LIGHT"], uv=2.0)
-    # front garden picket fences along Nikolaus-Otto-Ring side (east of houses, x ~ 501.5 & 502.5 following road curve)
-    add_picket_fence(493.9, -100.4, 494.1, -89.0, h=1.06)
-    add_picket_fence(500.95, -70.8, 500.95, -59.2, h=1.06)
-    add_picket_fence(478.4, -100.5, 493.9, -100.5, h=1.02)
-    add_picket_fence(485.2, -57.1, 500.3, -57.1, h=1.02)
+    # front garden picket fences aligned to corrected FSB footprints (no protrusion into street)
+    add_picket_fence(490.15, -102.0, 490.15, -92.9, h=1.06)
+    add_picket_fence(497.45, -72.7, 497.45, -62.2, h=1.06)
+    add_picket_fence(476.4, -102.25, 490.15, -102.25, h=1.02)
+    add_picket_fence(484.3, -61.95, 497.45, -61.95, h=1.02)
 
 
 def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, collision_boxes, field=None):
@@ -3754,7 +3754,7 @@ def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, col
                     gy_h = ts.surface_y(sx_s, zm_s, mode="max_ground")
                     sc_p = w2l(sx_s, zm_s, gy_s - 0.030, anc_x, anc_z, anc_y)
                     top_rel = min(0.052, max(0.026, gy_h - gy_s + 0.018))
-                    ab.add_obox(sc_p, Vector((1, 0, 0)), Vector((0, 1, 0)), -0.11, 0.11, -1.14, 1.14, -0.42, top_rel, M["SLEEPER_CONC"], uv=1.0)
+                    ab.add_obox(sc_p, Vector((1, 0, 0)), Vector((0, -1, 0)), -0.11, 0.11, -1.14, 1.14, -0.42, top_rel, M["SLEEPER_CONC"], uv=1.0)
                     sx_s += 0.85
 
                 dx_r, dz_r = nx_x - cur_x, zm1 - zm0
@@ -3948,8 +3948,8 @@ def build_tram_north_streetscape_glb(data, asph, ts, anc_x, anc_z, anc_y, M, col
             p_ms = w2l(mx_c, mz_s, gy_s, anc_x, anc_z, anc_y)
             # Twin steel H-beam portal masts + cross-portal headbeam spanning both tracks!
             for pm in (p_mn, p_ms):
-                ab.add_obox(pm, Vector((1, 0, 0)), Vector((0, 1, 0)), -0.22, 0.22, -0.22, 0.22, -0.30, 0.32, M["CONC_WALL"], uv=1.0)
-                ab.add_obox(pm, Vector((1, 0, 0)), Vector((0, 1, 0)), -0.13, 0.13, -0.13, 0.13, 0.28, 7.15, M["CATENARY_MAST"], uv=2.0)
+                ab.add_obox(pm, Vector((1, 0, 0)), Vector((0, -1, 0)), -0.22, 0.22, -0.22, 0.22, -0.30, 0.32, M["CONC_WALL"], uv=1.0)
+                ab.add_obox(pm, Vector((1, 0, 0)), Vector((0, -1, 0)), -0.13, 0.13, -0.13, 0.13, 0.28, 7.15, M["CATENARY_MAST"], uv=2.0)
             ab.add_tube_between(p_mn + UP * 6.85, p_ms + UP * 6.85, 0.075, M["CATENARY_MAST"], segs=4)
             ab.add_tube_between(p_mn + UP * 6.15, p_ms + UP * 6.15, 0.045, M["CATENARY_MAST"], segs=4)
             valid_masts.append((mx_c, zm_c, gy_c))

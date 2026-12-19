@@ -83,7 +83,7 @@ ANCHORS = {
 
 
 class AsphaltGuard:
-    """Exact 0.25m live FSB asphalt (mat==0) guard ensuring road_hits == 0."""
+    """Exact 0.25m live FSB asphalt grid PLUS exact FSB road-triangle guard (mats 0,1,10,13)."""
 
     def __init__(self):
         self.grid = np.load(os.path.join(Z4_DIR, "z4_asph_grid.npy")) > 0
@@ -93,19 +93,97 @@ class AsphaltGuard:
         self.gz0 = float(m["gz0"])
         self.res = float(m["res"])
         self.nz, self.nx = self.grid.shape
+        # Exact live FSB road triangles (GM_ASPHALT 0, GM_CONCRETE 1, GM_ASPHALT_OLD 10, GM_CYCLE 13)
+        # in the UF1/Z4 ROI so coarse 0.25m mat0 raster never allows vertex hits on road mats!
+        import redzone_common as rc
+        import baunatal_core_fsb_utils as fsu
+        self.rtris = []
+        self.rgrid = {}
+        rx0, rx1, rz0, rz1 = 975.0, 1225.0, -475.0, -235.0
+        for ix_t, iz_t in TILES:
+            tp = os.path.join(rc.FSB_CACHE, f"{ix_t}_{iz_t}.fsb")
+            if not os.path.exists(tp):
+                continue
+            hdr, payload = fsu._read_fsb(tp)
+            secs = hdr["sections"]
+            tcx, tcz = float(hdr["cx"]), float(hdr["cz"])
+            gp = fsu._decode_section(payload, secs["ground_pos"]).reshape(-1, 3)
+            gwx = tcx + gp[:, 0] * 0.02
+            gwz = tcz + gp[:, 2] * 0.02
+            gidx = fsu._decode_section(payload, secs["ground_idx"]).reshape(-1, 3)
+            ga8 = fsu._decode_section(payload, secs["ground_a8"])
+            gm = ga8[gidx[:, 0]]
+            xs, zs = gwx[gidx], gwz[gidx]
+            keep = (
+                (xs.max(axis=1) >= rx0) & (xs.min(axis=1) <= rx1)
+                & (zs.max(axis=1) >= rz0) & (zs.min(axis=1) <= rz1)
+                & np.isin(gm, [0, 1, 10, 13])
+            )
+            for tri in gidx[keep]:
+                ti = len(self.rtris)
+                t = np.stack([gwx[tri], gwz[tri]], axis=1)
+                self.rtris.append(t)
+                txmin, txmax = float(t[:, 0].min()), float(t[:, 0].max())
+                tzmin, tzmax = float(t[:, 1].min()), float(t[:, 1].max())
+                for gx_i in range(int(math.floor(txmin / 4.0)), int(math.floor(txmax / 4.0)) + 1):
+                    for gz_i in range(int(math.floor(tzmin / 4.0)), int(math.floor(tzmax / 4.0)) + 1):
+                        self.rgrid.setdefault((gx_i, gz_i), []).append(ti)
+        self.rtris = np.array(self.rtris, dtype=np.float64) if self.rtris else np.zeros((0, 3, 2), dtype=np.float64)
 
     def is_asphalt_px(self, ix, iz):
         if 0 <= ix < self.nx and 0 <= iz < self.nz:
             return bool(self.grid[iz, ix])
         return False
 
+    def exact_road_dist(self, wx, wz):
+        if len(self.rtris) == 0:
+            return 99.0
+        best = 99.0
+        px, pz = float(wx), float(wz)
+        for ti in self.rgrid.get((int(math.floor(px / 4.0)), int(math.floor(pz / 4.0))), ()):
+            t = self.rtris[ti]
+            a0, a1 = float(t[0, 0]), float(t[0, 1])
+            b0, b1 = float(t[1, 0]), float(t[1, 1])
+            c0, c1 = float(t[2, 0]), float(t[2, 1])
+            v0x, v0z = b0 - a0, b1 - a1
+            v1x, v1z = c0 - a0, c1 - a1
+            v2x, v2z = px - a0, pz - a1
+            d00 = v0x * v0x + v0z * v0z
+            d01 = v0x * v1x + v0z * v1z
+            d11 = v1x * v1x + v1z * v1z
+            d20 = v2x * v0x + v2z * v0z
+            d21 = v2x * v1x + v2z * v1z
+            den = d00 * d11 - d01 * d01
+            if abs(den) < 1e-12:
+                continue
+            inv = 1.0 / den
+            u = (d11 * d20 - d01 * d21) * inv
+            v = (d00 * d21 - d01 * d20) * inv
+            if u >= -1e-4 and v >= -1e-4 and u + v <= 1.0 + 1e-4:
+                return 0.0
+            for ex0, ez0, ex1, ez1 in ((a0, a1, b0, b1), (b0, b1, c0, c1), (c0, c1, a0, a1)):
+                dx, dz = ex1 - ex0, ez1 - ez0
+                l2 = dx * dx + dz * dz
+                if l2 < 1e-12:
+                    tpar = 0.0
+                else:
+                    tpar = ((px - ex0) * dx + (pz - ez0) * dz) / l2
+                    if tpar < 0.0:
+                        tpar = 0.0
+                    elif tpar > 1.0:
+                        tpar = 1.0
+                dist = math.hypot(px - (ex0 + tpar * dx), pz - (ez0 + tpar * dz))
+                if dist < best:
+                    best = dist
+        return best
+
     def hits_exact(self, wx, wz):
-        """Exact pixel check matching audit_glb (zero extra dilation)."""
+        """Exact pixel + exact FSB road triangle check with 3.5 cm safety margin."""
         ix = int(round((wx - self.gx0) / self.res))
         iz = int(round((wz - self.gz0) / self.res))
-        if 0 <= ix < self.nx and 0 <= iz < self.nz:
-            return bool(self.grid[iz, ix])
-        return False
+        if 0 <= ix < self.nx and 0 <= iz < self.nz and self.grid[iz, ix]:
+            return True
+        return self.exact_road_dist(wx, wz) <= 0.035
 
     def hits_quad_exact(self, corners_xz):
         """Checks all corners + dense edge samples against exact audit_glb grid."""
@@ -143,9 +221,9 @@ class AsphaltGuard:
         iz = int(round((wz - self.gz0) / self.res))
         x0, x1 = max(0, ix - rad), min(self.nx - 1, ix + rad)
         z0, z1 = max(0, iz - rad), min(self.nz - 1, iz + rad)
-        if x0 > x1 or z0 > z1:
-            return False
-        return bool(self.grid[z0 : z1 + 1, x0 : x1 + 1].any())
+        if x0 <= x1 and z0 <= z1 and bool(self.grid[z0 : z1 + 1, x0 : x1 + 1].any()):
+            return True
+        return self.exact_road_dist(wx, wz) <= max(0.0, float(margin_m))
 
     def hits_obb(self, cx, cz, L, W, yaw, margin_m=0.25):
         ca, sa = math.cos(yaw), math.sin(yaw)
@@ -770,6 +848,57 @@ class UF1Builder:
             self.add_obox(c0 + u_f * (0.48 * scale) + n_l * (sy * scale), u_f, n_l,
                           -0.07 * scale, 0.07 * scale, -0.09 * scale, 0.09 * scale,
                           0.86 * scale, 0.97 * scale, tire_mat, uv=0.5, skip_bottom=False)
+        # Visible dark-glass greenhouse overlay (glass loft inside body hull is occluded):
+        sec_top = [
+            (-2.02, 0.88, 0.66), (-1.82, 0.96, 0.72), (-1.15, 1.18, 0.66),
+            (-1.15, 1.18, 0.66), (-0.45, 1.30, 0.60), (0.35, 1.29, 0.60),
+            (1.05, 0.86, 0.70), (1.85, 0.76, 0.70), (2.04, 0.68, 0.64),
+        ]
+
+        def _z_top(x):
+            if x <= sec_top[0][0]:
+                return sec_top[0][1]
+            for k in range(len(sec_top) - 1):
+                x0, z0, _ = sec_top[k]
+                x1, z1, _ = sec_top[k + 1]
+                if x <= x1:
+                    t = (x - x0) / max(1e-6, x1 - x0)
+                    return z0 + (z1 - z0) * t
+            return sec_top[-1][1]
+
+        def _w_top(x):
+            if x <= sec_top[0][0]:
+                return sec_top[0][2]
+            for k in range(len(sec_top) - 1):
+                x0, _, w0 = sec_top[k]
+                x1, _, w1 = sec_top[k + 1]
+                if x <= x1:
+                    t = (x - x0) / max(1e-6, x1 - x0)
+                    return w0 + (w1 - w0) * t
+            return sec_top[-1][2]
+
+        def _ptc(lx, ly, lz):
+            return c0 + u_f * (lx * scale) + n_l * (ly * scale) + UP * (lz * scale)
+
+        for xa, xb, wk in ((0.38, 1.00, 0.86), (-1.75, -0.50, 0.86)):
+            za = _z_top(xa) + 0.055
+            zb = _z_top(xb) + 0.055
+            wa = _w_top(xa) * wk
+            wb = _w_top(xb) * wk
+            self.add_quad(_ptc(xa, -wa, za), _ptc(xb, -wb, zb), _ptc(xb, wb, zb), _ptc(xa, wa, za),
+                          [(0, 0), (1, 0), (1, 1), (0, 1)], glass_mat)
+        for side_s in (-1.0, 1.0):
+            for xa, xb, ztop_s in ((-0.95, -0.25, 1.14), (-0.25, 0.55, 1.10)):
+                y_bot = 0.805 * side_s
+                y_top_s = 0.715 * side_s
+                if side_s > 0:
+                    self.add_quad(_ptc(xa, y_bot, 0.92), _ptc(xa, y_top_s, ztop_s),
+                                  _ptc(xb, y_top_s, ztop_s), _ptc(xb, y_bot, 0.92),
+                                  [(0, 0), (0, 1), (1, 1), (1, 0)], glass_mat)
+                else:
+                    self.add_quad(_ptc(xa, y_bot, 0.92), _ptc(xb, y_bot, 0.92),
+                                  _ptc(xb, y_top_s, ztop_s), _ptc(xa, y_top_s, ztop_s),
+                                  [(0, 0), (1, 0), (1, 1), (0, 1)], glass_mat)
 
     # ------------------------------------------------------------------
     # MODERN GERMAN HATCHBACK / MPV PARKED CAR (Golf / Touran — #73, #72, #84!)

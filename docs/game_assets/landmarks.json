@@ -1251,17 +1251,17 @@
       "id": "rudolf_diesel_strasse_1d",
       "glb": "landmarks/rudolf_diesel_strasse_1d.glb",
       "x": 508.0,
-      "z": -179.0,
+      "z": -184.0,
       "yOffset": -0.05,
       "yawDeg": -84.3,
       "scale": 1.0,
       "radius": 135.0,
       "masks": [
         {
-          "minX": 500.1,
-          "maxX": 515.9,
-          "minZ": -189.9,
-          "maxZ": -168.1
+          "minX": 500.7,
+          "maxX": 515.8,
+          "minZ": -194.8,
+          "maxZ": -173.2
         }
       ]
     },
@@ -1304,18 +1304,18 @@
     {
       "id": "rudolf_diesel_strasse_6",
       "glb": "landmarks/rudolf_diesel_strasse_6.glb",
-      "x": 569.0,
+      "x": 551.0,
       "z": -77.0,
       "yOffset": -0.05,
-      "yawDeg": 95.7,
+      "yawDeg": -84.3,
       "scale": 1.0,
       "radius": 135.0,
       "masks": [
         {
-          "minX": 559.7,
-          "maxX": 567.99,
-          "minZ": -88.5,
-          "maxZ": -65.5
+          "minX": 543.2,
+          "maxX": 561.6,
+          "minZ": -88.3,
+          "maxZ": -65.7
         }
       ]
     },
@@ -1323,17 +1323,17 @@
       "id": "rudolf_diesel_strasse_2",
       "glb": "landmarks/rudolf_diesel_strasse_2.glb",
       "x": 616.0,
-      "z": -268.0,
+      "z": -262.0,
       "yOffset": -0.05,
       "yawDeg": -84.3,
       "scale": 1.0,
       "radius": 135.0,
       "masks": [
         {
-          "minX": 607.4,
-          "maxX": 624.6,
-          "minZ": -282.4,
-          "maxZ": -253.6
+          "minX": 607.5,
+          "maxX": 624.7,
+          "minZ": -275.4,
+          "maxZ": -246.6
         }
       ]
     },
@@ -49847,18 +49847,6 @@
           "maxZ": -94.8
         },
         {
-          "minX": -114.8,
-          "maxX": -104.81,
-          "minZ": -143.5,
-          "maxZ": -133.1
-        },
-        {
-          "minX": -104.81,
-          "maxX": -99.3,
-          "minZ": -143.5,
-          "maxZ": -141.01
-        },
-        {
           "minX": -4.7,
           "maxX": 2.1,
           "minZ": -31.5,
@@ -50165,12 +50153,6 @@
           "maxZ": -16.9
         },
         {
-          "minX": 6.9,
-          "maxX": 22.9,
-          "minZ": -144.7,
-          "maxZ": -128.6
-        },
-        {
           "minX": 141.1,
           "maxX": 149.0,
           "minZ": -78.2,
@@ -50247,6 +50229,18 @@
           "maxX": 7.7,
           "minZ": -0.19,
           "maxZ": 3.3
+        },
+        {
+          "minX": 8.5,
+          "maxX": 22.9,
+          "minZ": -139.8,
+          "maxZ": -128.4
+        },
+        {
+          "minX": -109.2,
+          "maxX": -97.8,
+          "minZ": -144.5,
+          "maxZ": -133.5
         }
       ]
     },
@@ -64780,8 +64774,8 @@
         {
           "minX": 838.85,
           "maxX": 855.65,
-          "minZ": -475.15,
-          "maxZ": -469.35,
+          "minZ": -472.2,
+          "maxZ": -466.4,
           "label": "mz19_gar_n1_doppelgarage"
         },
         {
@@ -64926,14 +64920,14 @@
         },
         {
           "cx": 847.25,
-          "cz": -472.25,
+          "cz": -469.3,
           "length": 16.5,
           "width": 5.5,
           "yawDeg": 0.0,
           "minX": 839.0,
           "maxX": 855.5,
-          "minZ": -475.0,
-          "maxZ": -469.5,
+          "minZ": -472.05,
+          "maxZ": -466.55,
           "minY": 206.25,
           "maxY": 210.85
         },
@@ -66540,32 +66534,6 @@
           "maxZ": -571.75,
           "minY": 203.7,
           "maxY": 207.6
-        },
-        {
-          "cx": 1146.25,
-          "cz": -715.1,
-          "length": 7.7,
-          "width": 0.32,
-          "yawDeg": 90.0,
-          "minX": 1146.09,
-          "maxX": 1146.41,
-          "minZ": -718.95,
-          "maxZ": -711.25,
-          "minY": 212.051,
-          "maxY": 213.651
-        },
-        {
-          "cx": 1122.2,
-          "cz": -650.75,
-          "length": 7.2,
-          "width": 0.32,
-          "yawDeg": 90.0,
-          "minX": 1122.04,
-          "maxX": 1122.36,
-          "minZ": -654.35,
-          "maxZ": -647.15,
-          "minY": 205.849,
-          "maxY": 207.465
         }
       ]
     },
@@ -80466,19 +80434,6 @@
           "maxY": 215.09
         },
         {
-          "cx": 980.09,
-          "cz": -614.14,
-          "length": 5.96,
-          "width": 5.71,
-          "yawDeg": 87.25,
-          "minX": 977.095,
-          "maxX": 983.085,
-          "minZ": -617.254,
-          "maxZ": -611.026,
-          "minY": 206.66,
-          "maxY": 214.66
-        },
-        {
           "cx": 1012.02,
           "cz": -622.82,
           "length": 5.69,
@@ -81105,6 +81060,19 @@
           "maxZ": -152.247,
           "minY": 201.95,
           "maxY": 216.8
+        },
+        {
+          "cx": 998.4,
+          "cz": -195.8,
+          "length": 16.8,
+          "width": 6.8,
+          "yawDeg": 114.5,
+          "minX": 991.823,
+          "maxX": 1004.977,
+          "minZ": -204.854,
+          "maxZ": -186.746,
+          "minY": 202.58,
+          "maxY": 208.68
         },
         {
           "cx": 1032.8,
@@ -83288,7 +83256,7 @@
           "maxZ": -255.58
         },
         {
-          "minX": 1095.58,
+          "minX": 1087.02,
           "maxX": 1099.22,
           "minZ": -276.26,
           "maxZ": -266.12
@@ -83297,7 +83265,7 @@
           "minX": 1083.42,
           "maxX": 1104.16,
           "minZ": -313.7,
-          "maxZ": -291.5
+          "maxZ": -286.86
         },
         {
           "minX": 1145.7,
@@ -83344,17 +83312,17 @@
         {
           "minX": 1140.68,
           "maxX": 1160.42,
-          "minZ": -411.92,
-          "maxZ": -397.94
+          "minZ": -413.94,
+          "maxZ": -390.52
         },
         {
           "minX": 1120.7,
           "maxX": 1140.18,
-          "minZ": -375.92,
+          "minZ": -383.48,
           "maxZ": -361.96
         },
         {
-          "minX": 1162.66,
+          "minX": 1151.4,
           "maxX": 1172.16,
           "minZ": -433.14,
           "maxZ": -407.14
@@ -83366,19 +83334,19 @@
           "maxZ": -312.94
         },
         {
-          "minX": 1106.9,
+          "minX": 1098.68,
           "maxX": 1120.32,
           "minZ": -341.0,
-          "maxZ": -335.36
+          "maxZ": -316.02
         },
         {
-          "minX": 1061.78,
-          "maxX": 1065.46,
+          "minX": 1056.9,
+          "maxX": 1066.4,
           "minZ": -389.06,
           "maxZ": -379.68
         },
         {
-          "minX": 1099.28,
+          "minX": 1099.02,
           "maxX": 1110.02,
           "minZ": -281.64,
           "maxZ": -269.0
@@ -83392,7 +83360,7 @@
           "maxZ": -255.58
         },
         {
-          "minX": 1095.58,
+          "minX": 1087.02,
           "maxX": 1099.22,
           "minZ": -276.26,
           "maxZ": -266.12
@@ -83401,7 +83369,7 @@
           "minX": 1083.42,
           "maxX": 1104.16,
           "minZ": -313.7,
-          "maxZ": -291.5
+          "maxZ": -286.86
         },
         {
           "minX": 1145.7,
@@ -83448,17 +83416,17 @@
         {
           "minX": 1140.68,
           "maxX": 1160.42,
-          "minZ": -411.92,
-          "maxZ": -397.94
+          "minZ": -413.94,
+          "maxZ": -390.52
         },
         {
           "minX": 1120.7,
           "maxX": 1140.18,
-          "minZ": -375.92,
+          "minZ": -383.48,
           "maxZ": -361.96
         },
         {
-          "minX": 1162.66,
+          "minX": 1151.4,
           "maxX": 1172.16,
           "minZ": -433.14,
           "maxZ": -407.14
@@ -83470,19 +83438,19 @@
           "maxZ": -312.94
         },
         {
-          "minX": 1106.9,
+          "minX": 1098.68,
           "maxX": 1120.32,
           "minZ": -341.0,
-          "maxZ": -335.36
+          "maxZ": -316.02
         },
         {
-          "minX": 1061.78,
-          "maxX": 1065.46,
+          "minX": 1056.9,
+          "maxX": 1066.4,
           "minZ": -389.06,
           "maxZ": -379.68
         },
         {
-          "minX": 1099.28,
+          "minX": 1099.02,
           "maxX": 1110.02,
           "minZ": -281.64,
           "maxZ": -269.0
@@ -83720,10 +83688,10 @@
           "maxZ": -356.0
         },
         {
-          "minX": 1063.4,
-          "maxX": 1080.4,
-          "minZ": -349.85,
-          "maxZ": -332.85
+          "minX": 1063.43,
+          "maxX": 1080.37,
+          "minZ": -349.82,
+          "maxZ": -332.88
         }
       ]
     },
@@ -85240,6 +85208,19 @@
           "maxZ": -269.474,
           "minY": 207.0,
           "maxY": 229.1
+        },
+        {
+          "cx": 894.8,
+          "cz": -338.0,
+          "length": 54.0,
+          "width": 13.0,
+          "yawDeg": 3.5,
+          "minX": 867.454,
+          "maxX": 922.146,
+          "minZ": -346.136,
+          "maxZ": -329.864,
+          "minY": 207.26,
+          "maxY": 214.91
         },
         {
           "cx": 873.8,
@@ -260850,6 +260831,71 @@
           "maxZ": -393.791,
           "minY": 226.77,
           "maxY": 236.47
+        },
+        {
+          "cx": -386.4,
+          "cz": -383.8,
+          "length": 39.2,
+          "width": 18.0,
+          "yawDeg": -100.2,
+          "minX": -398.729,
+          "maxX": -374.071,
+          "minZ": -404.684,
+          "maxZ": -362.916,
+          "minY": 225.03,
+          "maxY": 236.8
+        },
+        {
+          "cx": -389.5,
+          "cz": -428.1,
+          "length": 39.2,
+          "width": 15.6,
+          "yawDeg": 79.5,
+          "minX": -400.741,
+          "maxX": -378.259,
+          "minZ": -448.793,
+          "maxZ": -407.407,
+          "minY": 226.77,
+          "maxY": 237.82
+        },
+        {
+          "cx": -396.1,
+          "cz": -452.5,
+          "length": 10.2,
+          "width": 9.8,
+          "yawDeg": -13.8,
+          "minX": -402.222,
+          "maxX": -389.978,
+          "minZ": -458.475,
+          "maxZ": -446.525,
+          "minY": 227.55,
+          "maxY": 237.98
+        },
+        {
+          "cx": -404.0,
+          "cz": -491.2,
+          "length": 8.0,
+          "width": 4.0,
+          "yawDeg": 169.5,
+          "minX": -408.297,
+          "maxX": -399.703,
+          "minZ": -493.895,
+          "maxZ": -488.505,
+          "minY": 227.73,
+          "maxY": 235.03
+        },
+        {
+          "cx": -406.5,
+          "cz": -501.6,
+          "length": 12.8,
+          "width": 4.4,
+          "yawDeg": -100.2,
+          "minX": -409.799,
+          "maxX": -403.201,
+          "minZ": -508.288,
+          "maxZ": -494.912,
+          "minY": 227.84,
+          "maxY": 232.14
         }
       ]
     },
@@ -265445,74 +265491,11 @@
           "label": "mz4248_wagner4r_m2"
         },
         {
-          "minX": 646.05,
-          "maxX": 659.95,
-          "minZ": 240.45,
-          "maxZ": 257.35,
-          "label": "mz4248_beeth_north_apt"
-        },
-        {
-          "minX": 638.55,
-          "maxX": 649.95,
-          "minZ": 149.25,
-          "maxZ": 159.75,
-          "label": "mz4248_mz43_north_duerer_apt_m1"
-        },
-        {
-          "minX": 705.05,
-          "maxX": 718.55,
-          "minZ": 151.55,
-          "maxZ": 159.75,
-          "label": "mz4248_mz43_duerer_house"
-        },
-        {
-          "minX": 633.05,
-          "maxX": 644.45,
-          "minZ": 170.35,
-          "maxZ": 181.45,
-          "label": "mz4248_mz43_kollwitz_corner"
-        },
-        {
-          "minX": 612.55,
-          "maxX": 623.45,
-          "minZ": 182.05,
-          "maxZ": 191.15,
-          "label": "mz4248_mz43_kollwitz_south"
-        },
-        {
           "minX": 722.25,
           "maxX": 735.05,
           "minZ": 346.15,
           "maxZ": 364.15,
           "label": "mz4248_haydn20"
-        },
-        {
-          "minX": 1030.05,
-          "maxX": 1046.45,
-          "minZ": 167.05,
-          "maxZ": 179.95,
-          "label": "mz4248_mozart_corner_house"
-        },
-        {
-          "minX": 1016.05,
-          "maxX": 1026.55,
-          "minZ": 168.25,
-          "maxZ": 179.35,
-          "label": "mz4248_mz47_kirchbaunaer_north"
-        },
-        {
-          "minX": 1004.05,
-          "maxX": 1020.95,
-          "minZ": 244.05,
-          "maxZ": 257.45,
-          "label": "mz4248_mozart7_west_block"
-        },
-        {
-          "minX": 1004.55,
-          "maxX": 1018.45,
-          "minZ": 260.55,
-          "maxZ": 273.45,
-          "label": "mz4248_mozart_south_house"
         },
         {
           "minX": 1136.0,
@@ -265587,74 +265570,11 @@
           "label": "mz4248_wagner4r_m2"
         },
         {
-          "minX": 646.05,
-          "maxX": 659.95,
-          "minZ": 240.45,
-          "maxZ": 257.35,
-          "label": "mz4248_beeth_north_apt"
-        },
-        {
-          "minX": 638.55,
-          "maxX": 649.95,
-          "minZ": 149.25,
-          "maxZ": 159.75,
-          "label": "mz4248_mz43_north_duerer_apt_m1"
-        },
-        {
-          "minX": 705.05,
-          "maxX": 718.55,
-          "minZ": 151.55,
-          "maxZ": 159.75,
-          "label": "mz4248_mz43_duerer_house"
-        },
-        {
-          "minX": 633.05,
-          "maxX": 644.45,
-          "minZ": 170.35,
-          "maxZ": 181.45,
-          "label": "mz4248_mz43_kollwitz_corner"
-        },
-        {
-          "minX": 612.55,
-          "maxX": 623.45,
-          "minZ": 182.05,
-          "maxZ": 191.15,
-          "label": "mz4248_mz43_kollwitz_south"
-        },
-        {
           "minX": 722.25,
           "maxX": 735.05,
           "minZ": 346.15,
           "maxZ": 364.15,
           "label": "mz4248_haydn20"
-        },
-        {
-          "minX": 1030.05,
-          "maxX": 1046.45,
-          "minZ": 167.05,
-          "maxZ": 179.95,
-          "label": "mz4248_mozart_corner_house"
-        },
-        {
-          "minX": 1016.05,
-          "maxX": 1026.55,
-          "minZ": 168.25,
-          "maxZ": 179.35,
-          "label": "mz4248_mz47_kirchbaunaer_north"
-        },
-        {
-          "minX": 1004.05,
-          "maxX": 1020.95,
-          "minZ": 244.05,
-          "maxZ": 257.45,
-          "label": "mz4248_mozart7_west_block"
-        },
-        {
-          "minX": 1004.55,
-          "maxX": 1018.45,
-          "minZ": 260.55,
-          "maxZ": 273.45,
-          "label": "mz4248_mozart_south_house"
         },
         {
           "minX": 1136.0,
@@ -265744,108 +265664,17 @@
           "maxY": 221.156
         },
         {
-          "cx": 653.0,
-          "cz": 248.9,
-          "length": 16.6,
-          "width": 13.6,
-          "yawDeg": 90.0,
-          "minX": 646.2,
-          "maxX": 659.8,
-          "minZ": 240.6,
-          "maxZ": 257.2,
-          "minY": 211.465,
-          "maxY": 228.085
-        },
-        {
-          "cx": 645.1,
-          "cz": 154.5,
-          "length": 10.2,
-          "width": 9.4,
-          "yawDeg": 90.0,
-          "minX": 640.4,
-          "maxX": 649.8,
-          "minZ": 149.4,
-          "maxZ": 159.6,
-          "minY": 208.936,
-          "maxY": 221.906
-        },
-        {
-          "cx": 711.8,
-          "cz": 155.65,
-          "length": 13.2,
-          "width": 7.9,
-          "yawDeg": 0.0,
-          "minX": 705.2,
-          "maxX": 718.4,
-          "minZ": 151.7,
-          "maxZ": 159.6,
-          "minY": 210.652,
-          "maxY": 223.232
-        },
-        {
-          "cx": 638.75,
-          "cz": 175.9,
-          "length": 11.1,
-          "width": 10.8,
-          "yawDeg": 0.0,
-          "minX": 633.2,
-          "maxX": 644.3,
-          "minZ": 170.5,
-          "maxZ": 181.3,
-          "minY": 211.3,
-          "maxY": 224.69
-        },
-        {
-          "cx": 618.0,
-          "cz": 186.6,
-          "length": 10.6,
-          "width": 8.8,
-          "yawDeg": 0.0,
-          "minX": 612.7,
-          "maxX": 623.3,
-          "minZ": 182.2,
-          "maxZ": 191.0,
-          "minY": 212.474,
-          "maxY": 222.404
-        },
-        {
-          "cx": 1021.3,
-          "cz": 173.8,
-          "length": 10.8,
-          "width": 10.2,
-          "yawDeg": 90.0,
-          "minX": 1016.2,
-          "maxX": 1026.4,
-          "minZ": 168.4,
-          "maxZ": 179.2,
-          "minY": 201.724,
-          "maxY": 211.82
-        },
-        {
-          "cx": 1012.5,
-          "cz": 250.75,
-          "length": 16.6,
-          "width": 13.1,
-          "yawDeg": 0.0,
-          "minX": 1004.2,
-          "maxX": 1020.8,
-          "minZ": 244.2,
-          "maxZ": 257.3,
-          "minY": 201.302,
-          "maxY": 214.852
-        },
-        {
-          "cx": 1011.5,
-          "cz": 267.0,
-          "length": 13.6,
-          "width": 12.6,
-          "yawDeg": 0.0,
-          "minX": 1004.7,
-          "maxX": 1018.3,
-          "minZ": 260.7,
-          "maxZ": 273.3,
-          "minY": 201.389,
-          "maxY": 215.089
+          "cx": 728.44,
+          "cz": 355.08,
+          "length": 17.59,
+          "width": 5.05,
+          "yawDeg": 61.1,
+          "minX": 721.979,
+          "maxX": 734.901,
+          "minZ": 346.16,
+          "maxZ": 364.0,
+          "minY": 208.597,
+          "maxY": 220.357
         }
       ]
     },
@@ -265948,152 +265777,15 @@
       "radius": 420.0
     },
     {
-      "id": "mz4248_tree_08_linden",
-      "glb": "tree_linden_lod1.glb",
-      "x": 645.0,
-      "z": 262.6,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        645.0,
-        262.6
-      ],
-      "yawDeg": 210.0,
-      "scale": 0.74,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_09_birch",
-      "glb": "tree_birch_lod1.glb",
-      "x": 661.4,
-      "z": 244.0,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        661.4,
-        244.0
-      ],
-      "yawDeg": 300.0,
-      "scale": 0.7,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_10_oak",
-      "glb": "tree_oak_lod1.glb",
-      "x": 644.4,
-      "z": 237.4,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        644.4,
-        237.4
-      ],
-      "yawDeg": 50.0,
-      "scale": 0.72,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_11_linden",
-      "glb": "tree_linden_lod1.glb",
-      "x": 721.0,
-      "z": 160.8,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        721.0,
-        160.8
-      ],
-      "yawDeg": 150.0,
-      "scale": 0.74,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_12_birch",
-      "glb": "tree_birch_lod1.glb",
-      "x": 631.8,
-      "z": 184.6,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        631.8,
-        184.6
-      ],
-      "yawDeg": 240.0,
-      "scale": 0.7,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_13_linden",
-      "glb": "tree_linden_lod1.glb",
-      "x": 610.6,
-      "z": 194.4,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        610.6,
-        194.4
-      ],
-      "yawDeg": 40.0,
-      "scale": 0.72,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_14_oak",
-      "glb": "tree_oak_lod1.glb",
-      "x": 738.6,
-      "z": 360.2,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        738.6,
-        360.2
-      ],
-      "yawDeg": 130.0,
-      "scale": 0.74,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_15_linden",
-      "glb": "tree_linden_lod1.glb",
-      "x": 1048.6,
-      "z": 168.4,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        1048.6,
-        168.4
-      ],
-      "yawDeg": 220.0,
-      "scale": 0.74,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_16_birch",
-      "glb": "tree_birch_lod1.glb",
-      "x": 1000.5,
-      "z": 259.6,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        1000.5,
-        259.6
-      ],
-      "yawDeg": 310.0,
-      "scale": 0.7,
-      "radius": 420.0
-    },
-    {
-      "id": "mz4248_tree_17_linden",
-      "glb": "tree_linden_lod1.glb",
-      "x": 1000.6,
-      "z": 278.7,
-      "yOffset": -0.06,
-      "groundAnchor": [
-        1000.6,
-        278.7
-      ],
-      "yawDeg": 80.0,
-      "scale": 0.72,
-      "radius": 420.0
-    },
-    {
       "id": "uf2_fea_west_heroes",
       "glb": "landmarks/uf2_fea_west_heroes.glb",
       "x": 280.0,
       "z": -295.0,
       "yOffset": 0.0,
-      "groundAnchor": true,
+      "groundAnchor": [
+        280.0,
+        -295.0
+      ],
       "yawDeg": 0.0,
       "scale": 1.0,
       "radius": 195.0,
@@ -266430,17 +266122,17 @@
           "maxY": 220.52
         },
         {
-          "cx": 320.2,
-          "cz": -292.2,
-          "length": 14.4,
-          "width": 11.6,
+          "cx": 314.75,
+          "cz": -286.45,
+          "length": 17.1,
+          "width": 10.8,
           "yawDeg": 0.25,
-          "minX": 312.975,
-          "maxX": 327.425,
-          "minZ": -298.031,
-          "maxZ": -286.369,
+          "minX": 306.177,
+          "maxX": 323.323,
+          "minZ": -291.887,
+          "maxZ": -281.013,
           "minY": 214.23,
-          "maxY": 223.35
+          "maxY": 223.41
         },
         {
           "cx": 303.6,
@@ -266580,7 +266272,10 @@
       "x": 280.0,
       "z": -230.0,
       "yOffset": 0.0,
-      "groundAnchor": true,
+      "groundAnchor": [
+        280.0,
+        -230.0
+      ],
       "yawDeg": 0.0,
       "scale": 1.0,
       "radius": 225.0,
@@ -267659,7 +267354,10 @@
       "x": 330.0,
       "z": -310.0,
       "yOffset": 0.0,
-      "groundAnchor": true,
+      "groundAnchor": [
+        330.0,
+        -310.0
+      ],
       "yawDeg": 0.0,
       "scale": 1.0,
       "radius": 235.0,
@@ -268118,7 +267816,7 @@
       ],
       "yawDeg": 0.0,
       "scale": 1.0,
-      "radius": 185.0,
+      "radius": 270.0,
       "masks": [
         {
           "minX": 810.85,
@@ -268296,10 +267994,10 @@
           "label": "mz21_e_b_wohnhaus"
         },
         {
-          "minX": 990.35,
-          "maxX": 1002.15,
+          "minX": 994.85,
+          "maxX": 1002.65,
           "minZ": -284.65,
-          "maxZ": -276.35,
+          "maxZ": -277.35,
           "label": "mz21_s_a_wohnhaus"
         },
         {
@@ -268487,10 +268185,10 @@
           "label": "mz21_e_b_wohnhaus"
         },
         {
-          "minX": 990.35,
-          "maxX": 1002.15,
+          "minX": 994.85,
+          "maxX": 1002.65,
           "minZ": -284.65,
-          "maxZ": -276.35,
+          "maxZ": -277.35,
           "label": "mz21_s_a_wohnhaus"
         },
         {
@@ -268802,6 +268500,19 @@
           "maxY": 212.666
         },
         {
+          "cx": 998.75,
+          "cz": -281.0,
+          "length": 7.5,
+          "width": 7.0,
+          "yawDeg": 0.0,
+          "minX": 995.0,
+          "maxX": 1002.5,
+          "minZ": -284.5,
+          "maxZ": -277.5,
+          "minY": 204.03,
+          "maxY": 213.23
+        },
+        {
           "cx": 1009.5,
           "cz": -280.0,
           "length": 11.0,
@@ -268828,7 +268539,7 @@
       ],
       "yawDeg": 25.0,
       "scale": 0.86,
-      "radius": 185.0
+      "radius": 270.0
     },
     {
       "id": "mz19_20_21_tree_02_oak",
@@ -268842,7 +268553,7 @@
       ],
       "yawDeg": 115.0,
       "scale": 0.84,
-      "radius": 185.0
+      "radius": 270.0
     },
     {
       "id": "mz19_20_21_tree_03_birch",
@@ -268856,7 +268567,7 @@
       ],
       "yawDeg": 210.0,
       "scale": 0.84,
-      "radius": 185.0
+      "radius": 270.0
     },
     {
       "id": "mz19_20_21_tree_04_linden",
@@ -268870,7 +268581,7 @@
       ],
       "yawDeg": 310.0,
       "scale": 0.82,
-      "radius": 185.0
+      "radius": 270.0
     },
     {
       "id": "mz19_20_21_tree_05_oak",
@@ -268884,7 +268595,7 @@
       ],
       "yawDeg": 65.0,
       "scale": 0.86,
-      "radius": 185.0
+      "radius": 270.0
     },
     {
       "id": "bz_z2_aquapark_ksv_riegel",
@@ -282138,6 +281849,20 @@
       "yawDeg": 80.0,
       "scale": 0.74,
       "radius": 160.0
+    },
+    {
+      "id": "mz4248_tree_08_oak",
+      "glb": "tree_oak_lod1.glb",
+      "x": 738.6,
+      "z": 360.2,
+      "yOffset": -0.06,
+      "groundAnchor": [
+        738.6,
+        360.2
+      ],
+      "yawDeg": 130.0,
+      "scale": 0.74,
+      "radius": 420.0
     }
   ],
   "decals": [

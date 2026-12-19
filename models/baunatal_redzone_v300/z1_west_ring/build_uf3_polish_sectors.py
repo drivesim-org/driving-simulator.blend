@@ -325,9 +325,14 @@ def _add_sign_post(ab, ts, asph, wx, wz, face_yaw_rad, sign_key, w, h, M, pole_h
     ab.add_sign_plate(sc, u, n, w, h, UF3_SIGN_UVS[sign_key], M["SIGN_ATLAS"], M["GALV_STEEL"])
     # Rear mounting clamp collar
     ab.add_obox(base + UP * (pole_h - 0.5 * h + 0.05), u, n, -0.05, 0.05, -0.05, 0.04, -0.04, 0.04, M["DARK_STEEL"], uv=0.5)
+    # Vertical galvanized mounting spine from collar up to pole top ring (welds collar/plates to grounded pole)
+    z_sp_bot = pole_h - 0.5 * h - 0.04
+    ab.add_obox(base, u, n, -0.05, 0.05, -0.05, 0.06, z_sp_bot, pole_h + 0.09, M["GALV_STEEL"], uv=0.5, skip_bottom=False)
     if sub_sign_key is not None:
         sub_c = sc - UP * (0.5 * h + 0.5 * sub_h + 0.06)
         ab.add_sign_plate(sub_c, u, n, sub_w, sub_h, UF3_SIGN_UVS[sub_sign_key], M["SIGN_ATLAS"], M["GALV_STEEL"])
+        z_sub_top = pole_h - 0.5 * h - 0.06 - 0.5 * sub_h
+        ab.add_obox(base, u, n, -0.05, 0.05, -0.05, 0.06, z_sub_top - 0.02, z_sp_bot + 0.02, M["GALV_STEEL"], uv=0.5, skip_bottom=False)
 
 
 def _add_wood_double_door(ab, face_c, eu, en, du, w_leaf, h_door, M, ground_lz=None, frame_mat=None, depth_out=0.10, embed_bot=0.20):
@@ -1719,6 +1724,74 @@ def build_sector_3a_genohotel_hero(anchor, asph, boxes):
         ab.add_cylinder(bc + UP * 0.48, 0.053, 0.053, 0.20, 8, M["SAFETY_RED"])
         ab.add_cylinder(bc + UP * 0.68, 0.050, 0.050, 0.18, 8, M["WHITE_FASCIA"])
 
+    # F) Missing real FSB GenoHotel wings/annexes suppressed by mask1 (-458..-368, -520..-350):
+    #    - East main wing F24 (-386.4,-383.8) along Schulze-Delitzsch-Str (40m x 18.7m, ~10.2m, 3F)
+    #    - Mid wing F25 (-389.5,-428.1) connecting rotunda/conf. wing (39.5m x 16m, ~9.5m, 3F)
+    #    - Rear connector F23 (-396.1,-452.5) (10.4m x 10.4m, ~8.8m, 2F)
+    #    - Low white annex F21 (-404.0,-491.7) north of rotunda (~5.8m, gable slate roof)
+    #    - Grey utility block F9 (-406.5,-502.2) north of rotunda (~2.75m flat roof)
+    def _add_geno_fsb_wing(cid, cx, cz, L, W, yaw_rad, h_wall, h_parapet, wall_mat, win_floors, n_bays=7, flat_roof=True, roof_mat=None, gable_h=None):
+        u_w, n_w = ub.yaw_axes(yaw_rad)
+        w_ymin, w_ymax = ub.min_corner_y(ts, cx, cz, L, W, yaw_rad)
+        c_w = Vector((cx - anc_x, -(cz - anc_z), 0.0))
+        z_fc = ts.hgt_at(cx, cz) - ts.anc_y
+        z_sk = w_ymin - ts.anc_y - 1.85
+        z_top = z_fc + h_wall
+        ab.add_obox(c_w, u_w, n_w, -0.5 * L, 0.5 * L, -0.5 * W, 0.5 * W, z_sk, z_fc + 0.30, M["CONC_DARK"], uv=3.0)
+        ab.add_obox(c_w, u_w, n_w, -0.5 * L, 0.5 * L, -0.5 * W, 0.5 * W, z_fc + 0.30, z_top, wall_mat, uv=3.8)
+        if flat_roof:
+            ab.add_obox(c_w, u_w, n_w, -0.5 * L - 0.25, 0.5 * L + 0.25, -0.5 * W - 0.25, 0.5 * W + 0.25, z_top, z_top + h_parapet, M["DARK_FASCIA"], uv=3.0, skip_bottom=False)
+            ab.add_obox(c_w, u_w, n_w, -0.5 * L + 0.15, 0.5 * L - 0.15, -0.5 * W + 0.15, 0.5 * W - 0.15, z_top + h_parapet - 0.04, z_top + h_parapet + 0.06, M["ROOF_GRAVEL"], uv=4.0)
+        else:
+            ub.add_pitched_gable_roof_uf3(
+                ab, c_w, u_w, n_w, L, W, z_top, z_top + (gable_h or 1.6), z_fc,
+                roof_mat or M["ROOF_DARK"], wall_mat, M["DARK_STEEL"], M["GALV_STEEL"], ov_l=0.35, ov_w=0.35, add_gutters=True,
+            )
+        # Recessed horizontal window bands on both long facades and both end walls
+        for fi_idx, fn_w in enumerate((n_w, -n_w)):
+            fu_w = u_w if fi_idx == 0 else -u_w
+            orig_w = c_w + fn_w * (0.5 * W + 0.02) + UP * z_fc
+            for fl_i, (wz0, wz1) in enumerate(win_floors):
+                twk.add_tha7_recessed_window(
+                    ab, orig_w, fu_w, -0.5 * L + 1.2, 0.5 * L - 1.2, wz0, wz1,
+                    M["WIN_THA7"], M["DARK_STEEL"], M["DARK_FASCIA"], seed=1201 + int(abs(cx)) % 50 + fi_idx * 17 + fl_i,
+                    kind="office", mode="surface", frame_mat=M["DARK_STEEL"], n_bays_x=n_bays,
+                )
+        for ei_idx, (fn_e, fu_e) in enumerate(((u_w, -n_w), (-u_w, n_w))):
+            orig_e = c_w + fn_e * (0.5 * L + 0.02) + UP * z_fc
+            for fl_i, (wz0, wz1) in enumerate(win_floors[:2]):
+                twk.add_tha7_recessed_window(
+                    ab, orig_e, fu_e, -0.5 * W + 1.0, 0.5 * W - 1.0, wz0, wz1,
+                    M["WIN_THA7"], M["DARK_STEEL"], M["DARK_FASCIA"], seed=1320 + int(abs(cz)) % 50 + ei_idx * 11 + fl_i,
+                    kind="office", mode="surface", frame_mat=M["DARK_STEEL"], n_bays_x=3,
+                )
+        ub.record_collision(boxes, cid, "hotel", cx, cz, L, W, yaw_rad, w_ymin, (z_top - z_fc) + (h_parapet if flat_roof else (gable_h or 1.6)) + 1.0)
+        return z_fc, z_top
+
+    _floors_3 = [(0.85, 2.95), (3.85, 5.95), (6.55, 8.85)]
+    _floors_2 = [(0.85, 3.05), (4.15, 6.65)]
+    # East main wing F24 along Schulze-Delitzsch-Strasse
+    _add_geno_fsb_wing("genohotel_east_wing_f24", -386.4, -383.8, 39.2, 18.0, math.radians(-100.2), 9.85, 0.42, M["STUCCO_WHITE"], _floors_3, n_bays=7)
+    # Mid wing F25 between rotunda and east wing
+    _add_geno_fsb_wing("genohotel_mid_wing_f25", -389.5, -428.1, 39.2, 15.6, math.radians(79.5), 9.15, 0.40, M["STUCCO_WHITE"], _floors_3, n_bays=7)
+    # Rear connector F23 adjacent NE of rotunda
+    _add_geno_fsb_wing("genohotel_rear_conn_f23", -396.1, -452.5, 10.2, 9.8, math.radians(-13.8), 8.55, 0.38, M["STUCCO_WHITE"], _floors_2, n_bays=2)
+    # Low white annex F21 north of rotunda (1-2F, pitched slate roof)
+    _add_geno_fsb_wing("genohotel_low_annex_f21", -404.0, -491.2, 8.0, 4.0, math.radians(169.5), 4.35, 0.0, M["STUCCO_WHITE"], [(0.85, 2.55)], n_bays=2, flat_roof=False, gable_h=1.45)
+    # Grey utility block F9 north of rotunda (kept strictly south of FSB asphalt edge at z~-509.5)
+    _add_geno_fsb_wing("genohotel_utility_f9", -406.5, -501.6, 12.8, 4.4, math.radians(-100.2), 2.55, 0.25, M["PAVILION_PILASTER"], [], n_bays=2)
+    # Simple ribbed garage door on F9 utility block facing west/rotunda
+    _u9, _n9 = ub.yaw_axes(math.radians(-100.2))
+    _c9 = Vector((-406.5 - anc_x, -(-501.6 - anc_z), 0.0))
+    _z9 = ts.hgt_at(-406.5, -501.6) - ts.anc_y
+    _gd_q = [
+        _c9 + _u9 * (-1.8) + _n9 * (-2.22) + UP * (_z9 + 0.12),
+        _c9 + _u9 * (1.6) + _n9 * (-2.22) + UP * (_z9 + 0.12),
+        _c9 + _u9 * (1.6) + _n9 * (-2.22) + UP * (_z9 + 2.25),
+        _c9 + _u9 * (-1.8) + _n9 * (-2.22) + UP * (_z9 + 2.25),
+    ]
+    ab.add_quad(_gd_q[0], _gd_q[1], _gd_q[2], _gd_q[3], [(0, 0), (1, 0), (1, 1), (0, 1)], M["GARAGE_DOOR"])
+
     ub.ground_and_to_object(ab, ts, "bz_z1_genohotel_hero", mats)
     return ub.export_and_validate_sector_glb("bz_z1_genohotel_hero")
 
@@ -2036,11 +2109,12 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
     # HERO Raw Board-Formed Concrete Open Rectangular Portal Monolith at authentic modest GSV scale (1:1 step_21_shot_1.png!)
     pu, pn = ub.yaw_axes(0.32)
     portal_base = ub.world_to_local(ts, r1x - 0.35, r1z - 1.15, dz=1.48, mode="max_ground")
-    ab.add_obox(portal_base, pu, pn, -1.28, -0.76, -0.34, 0.34, 0.0, 2.58, M["CONC_BOARD"], uv=1.8)
-    ab.add_obox(portal_base, pu, pn, 0.76, 1.28, -0.34, 0.34, 0.0, 2.58, M["CONC_BOARD"], uv=1.8)
+    portal_ground = ub.world_to_local(ts, r1x - 0.35, r1z - 1.15, dz=-1.65, mode="max_ground")
+    ab.add_obox(portal_base, pu, pn, -1.28, -0.76, -0.34, 0.34, -3.20, 2.58, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, 0.76, 1.28, -0.34, 0.34, -3.20, 2.58, M["CONC_BOARD"], uv=1.8)
     ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, 2.02, 2.58, M["CONC_BOARD"], uv=1.8, skip_bottom=False)
-    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, 0.0, 0.34, M["CONC_BOARD"], uv=1.8)
-    ab.add_obox(portal_base, pu, pn, -0.78, 0.78, -0.28, 0.28, 1.98, 2.03, M["CONC_DARK"], uv=1.5, skip_bottom=False)
+    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, -3.20, 0.34, M["CONC_BOARD"], uv=1.8)
+    ab.add_obox(portal_base, pu, pn, -1.28, 1.28, -0.34, 0.34, 1.96, 2.04, M["CONC_DARK"], uv=1.5, skip_bottom=False)
     for psx, psz, psr, psh in [(-1.7, -1.4, 0.70, 0.42), (-0.3, 0.1, 0.76, 0.45), (1.1, -1.2, 0.68, 0.40)]:
         ub.add_organic_shrub_cluster(ab, ub.world_to_local(ts, r1x + psx, r1z + psz, dz=1.60, mode="max_ground"), psr, psh, M, seed=321 + int(abs(psx * 10)), n_cards=18, asph=asph, ts=ts)
 
@@ -2418,10 +2492,10 @@ def build_sector_4a_roundabouts_altenritter(sec, anchor, asph, boxes):
             if mid_x < -68.0:
                 continue
             if -12.0 <= mid_x <= 32.0:
-                ab.add_obox(0.5 * (b0 + b1), u_g, n_g, -0.5 * seg_l, 0.5 * seg_l, -0.06, 0.06, 0.0, 1.12, M["BRIDGE_BLUE"], uv=2.0)
+                ab.add_obox(0.5 * (b0 + b1), u_g, n_g, -0.5 * seg_l, 0.5 * seg_l, -0.06, 0.06, -0.95, 1.12, M["BRIDGE_BLUE"], uv=2.0)
                 ab.add_obox(0.5 * (b0 + b1), u_g, n_g, -0.5 * seg_l, 0.5 * seg_l, -0.09, 0.09, 1.08, 1.18, M["BRIDGE_BLUE"], uv=2.0)
             else:
-                ab.add_obox(b0 - UP * 0.12, u_g, n_g, -0.04, 0.04, -0.05, 0.05, 0.0, 0.82, M["GALV_STEEL"], uv=1.0)
+                ab.add_obox(b0 - UP * 0.12, u_g, n_g, -0.04, 0.04, -0.05, 0.05, -0.95, 0.82, M["GALV_STEEL"], uv=1.0)
                 ab.add_quad(b0 + UP * 0.42 + n_g * 0.07, b1 + UP * 0.42 + n_g * 0.07, b1 + UP * 0.74 + n_g * 0.07, b0 + UP * 0.74 + n_g * 0.07, [(0, 0), (seg_l / 2.0, 0), (seg_l / 2.0, 0.4), (0, 0.4)], M["GALV_STEEL"])
                 ab.add_quad(b1 + UP * 0.42 - n_g * 0.07, b0 + UP * 0.42 - n_g * 0.07, b0 + UP * 0.74 - n_g * 0.07, b1 + UP * 0.74 - n_g * 0.07, [(0, 0), (seg_l / 2.0, 0), (seg_l / 2.0, 0.4), (0, 0.4)], M["GALV_STEEL"])
                 ab.add_quad(b0 + UP * 0.74 - n_g * 0.07, b1 + UP * 0.74 - n_g * 0.07, b1 + UP * 0.74 + n_g * 0.07, b0 + UP * 0.74 + n_g * 0.07, [(0, 0), (seg_l / 2.0, 0), (seg_l / 2.0, 0.2), (0, 0.2)], M["GALV_STEEL"])

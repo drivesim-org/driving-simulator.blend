@@ -516,7 +516,7 @@ def wing_hits_road(w, road_arr, gx0, gz0, res=0.5):
                 tot += 1
                 if road_arr[iz, ix]:
                     hits += 1
-    return (hits / max(tot, 1)) > 0.16
+    return (hits / max(tot, 1)) > 0.0
 
 
 def existing_raster_hit_ratio(bbox, occ_info):

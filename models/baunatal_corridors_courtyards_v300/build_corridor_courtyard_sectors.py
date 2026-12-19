@@ -761,9 +761,11 @@ def build_architectural_building(ab, M, b, all_bldgs, ax, az, ay, dense_mode=Fal
             ab.add_oriented_box(c_ent, u_dir, -n_out, ew + 0.65, 1.05, 0.11, M["anthracite"])
             step_bot = min(z_plinth - 0.44, (b["y_min"] - ay) - 0.35)
             step_h = max(0.44, z_plinth - step_bot)
-            c_step = origin + u_dir * ex_c + n_out * 0.35 + Z_UP * (step_h * 0.5 - step_h)
-            c_step = Vector((c_step.x, c_step.y, z_plinth - step_h * 0.5))
-            ab.add_oriented_box(c_step, u_dir, -n_out, ew + 0.55, 0.80, step_h, M["granite_curb"], skip_bottom=True)
+            # Grounded entrance step: extend riser below lowest footprint terrain (no floating steps)
+            z_step_bot = min(z_plinth - step_h, (b["y_min"] - ay) - 0.45)
+            c_step = origin + u_dir * ex_c + n_out * 0.35 + Z_UP * (0.5 * (z_plinth + z_step_bot) - z_plinth)
+            ab.add_oriented_box(c_step, u_dir, -n_out, ew + 0.55, 0.80,
+                                z_plinth - z_step_bot, M["granite_curb"], skip_bottom=True)
 
             # Vertical stairwell shaft above entrance on multi-story blocks (opaque SpandrelPanelDE + THA-7 glass!)
             if n_floors >= 2:

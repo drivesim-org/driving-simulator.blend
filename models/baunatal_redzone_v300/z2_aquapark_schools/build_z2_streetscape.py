@@ -119,9 +119,15 @@ def build_spiral_overpass(ab, mb, ts, guard, coll):
 
     zg_end = ts.surface_y(522.6, -706.5, mode="hgt") - ts.anc_y
     # 3D Catmull-Rom control points: (wx, wz, z_top_local) — screen-projection calibrated 1:1 to west/step_12.png!
+    # North hillside approach ramp descending from (527.2, -760.8) at grade along the rising FSB hillside
+    # to the bridge deck over Altenritter Strasse (eliminates the former 5.8 m mid-air gap at z=-745.2!).
     # Bridge South Pier (528.6, -721.8) -> u=99.5%; Upper Curved Nose (524.0, -712.8, h=4.38) -> u=80.2%, v=42.1%;
     # Lower Ramp elevated cleanly ~0.65 m above rising lawn with dark shadow gap underneath -> Touchdown (522.6, -706.5)!
     ctrl = [
+        (527.2, -760.8, z_ref + 5.72),
+        (527.8, -758.2, z_ref + 5.80),
+        (528.9, -754.0, z_ref + 5.86),
+        (530.2, -749.6, z_ref + 5.88),
         (531.6, -745.2, z_ref + 5.84),
         (530.7, -739.6, z_ref + 5.88),
         (529.6, -731.8, z_ref + 5.92),
@@ -206,11 +212,11 @@ def build_spiral_overpass(ab, mb, ts, guard, coll):
         for p_edge in (pr_t, pl_t):
             ab.add_cyl(p_edge, p_edge + UP * (0.11 + rail_h + 0.02), 0.022, 0.022, 6, M_RAIL)
 
-    # Compact north hillside abutment wall (well north of asphalt)
-    pn_ab = Vector((*lib.w2l_xy(ts, 531.7, -745.4), 0.0))
-    zg_na = ts.surface_y(531.7, -745.4, mode="hgt") - ts.anc_y
-    u_ab, n_ab = lib.yaw_world_to_frame(math.radians(99.0))
-    ab.add_obox(pn_ab, u_ab, n_ab, -1.2, 0.6, -half_w - 0.15, half_w + 0.15, zg_na - 2.2, z_ref + 5.86, M_CONC, uv=3.0)
+    # North hillside abutment wall at the new ramp touchdown (527.2, -760.8) grounded into the hillside
+    pn_ab = Vector((*lib.w2l_xy(ts, 527.1, -760.9), 0.0))
+    zg_na = ts.surface_y(527.2, -760.8, mode="hgt") - ts.anc_y
+    u_ab, n_ab = lib.yaw_world_to_frame(math.radians(104.0))
+    ab.add_obox(pn_ab, u_ab, n_ab, -1.4, 0.6, -half_w - 0.15, half_w + 0.15, zg_na - 1.8, zg_na + 0.10, M_CONC, uv=3.0)
 
     # Slender circular reinforced-concrete support columns ONLY (zero fat central silo, zero wall piers!)
     support_cols = [

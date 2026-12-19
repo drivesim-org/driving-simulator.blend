@@ -569,7 +569,7 @@ def build_europaplatz_cineplex_aral_v2(data, collisions, guard, export_fn, safe_
     p3_x0, p3_x1 = 771.5, 854.0
     def p3_wall_wz(wx):
         t = (wx - p3_x0) / (p3_x1 - p3_x0)
-        return -340.5 + t * (-345.4 - (-340.5))
+        return -340.5 + t * (-344.4 - (-340.5))
 
     # 2a. Vertex-snapped P3 dark-asphalt parking deck & Rathaus West plaza (ZERO green grass in #103!)
     # Smooth slope-limited field removes 0.28m local steps; exact FSB asphalt clamp prevents hover.
@@ -600,7 +600,7 @@ def build_europaplatz_cineplex_aral_v2(data, collisions, guard, export_fn, safe_
     for ix_p in range(len(p3_gx) - 1):
         xa, xb = float(p3_gx[ix_p]), float(p3_gx[ix_p + 1])
         mx_p = 0.5 * (xa + xb)
-        z_lim_n = p3_wall_wz(min(max(mx_p, p3_x0), p3_x1)) - 0.25 if mx_p <= p3_x1 + 2.0 else (-345.4 - (mx_p - p3_x1) * 0.055)
+        z_lim_n = p3_wall_wz(min(max(mx_p, p3_x0), p3_x1)) - 0.25 if mx_p <= p3_x1 + 2.0 else (-344.4 - (mx_p - p3_x1) * 0.055)
         for iz_p in range(len(p3_gz) - 1):
             za, zb_z = float(p3_gz[iz_p]), float(p3_gz[iz_p + 1])
             if za < z_lim_n:
@@ -661,7 +661,7 @@ def build_europaplatz_cineplex_aral_v2(data, collisions, guard, export_fn, safe_
 
     # 2d. Origami low-poly static cars stripped in Round 2 (clean asphalt deck, 0 levitation hits).
     lz_p3_mid = ts.surface_y(815.0, -320.0, mode="max_ground")
-    collisions.append(zb.make_obb_record("z4_b068_p3_wall", "wall", 0.5 * (p3_x0 + p3_x1), -343.2, p3_x1 - p3_x0, 0.6, math.radians(3.4), lz_p3_mid, 1.25))
+    collisions.append(zb.make_obb_record("z4_b068_p3_wall", "wall", 0.5 * (p3_x0 + p3_x1), -342.45, p3_x1 - p3_x0, 0.6, math.radians(2.71), lz_p3_mid, 1.25))
 
     # ==========================================================================
     # 3. STADTHALLE NORTH-WEST GABLE HALLS (extreme right of compare_04 #102/#103!),
@@ -1003,7 +1003,7 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
     #    + LOW MODERNIST CIVIC ENTRANCE PAVILION IN FRONT OF RATHAUS (#102!)
     # ==========================================================================
     pil_wings = [
-        (894.8, -342.2, 54.0, 13.0, math.radians(3.5), True),
+        (894.8, -338.0, 54.0, 13.0, math.radians(3.5), True),
         (873.8, -323.5, 22.0, 13.6, math.radians(91.5), False),
     ]
     for pwi, (pcx, pcz, pL, pW, pyaw, is_fea_wing) in enumerate(pil_wings):
@@ -1290,7 +1290,7 @@ def build_rathaus_shell_kirchbaunaer_v2(data, collisions, guard, export_fn, safe
     # ==========================================================================
     # 4. YELLOW-AND-RED SHELL PETROL STATION (step_109_shot_1_shot1.png)
     # ==========================================================================
-    sh_cx, sh_cz, sh_L, sh_W = 998.4, -195.8, 19.6, 8.8
+    sh_cx, sh_cz, sh_L, sh_W = 998.4, -195.8, 16.8, 6.8
     sh_yaw = math.radians(114.5)
     while sh_W > 5.4 and guard.hits_obb(sh_cx, sh_cz, sh_L, sh_W, sh_yaw, margin_m=0.30):
         sh_W -= 0.4
@@ -1793,15 +1793,9 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     #       - wx = 769.5..828.75: crisp 0.22m flush central granite-sett lane separator
     #       - wx = 828.75..984.0: curbed concrete-block central Mittelstreifen + Z222 sign!
     # --------------------------------------------------------------------------
-    fea_med_nodes = [
-        (769.50, -351.34, -351.16),
-        (810.00, -354.34, -354.16),
-        (815.00, -354.59, -354.41),
-        (820.00, -354.84, -354.66),
-        (825.00, -355.09, -354.91),
-        (828.75, -356.34, -355.66),
-        (832.50, -356.34, -355.91),
-    ]
+    # FEA Mittelstreifen exists ONLY where the FSB grid actually contains a non-asphalt gap (x=915..984);
+    # west of x=915 the carriageway is continuous asphalt, so no median strips are emitted there.
+    fea_med_nodes = []
     for wx_m in range(915, 985, 3):
         ix_m = int(round((wx_m - guard.gx0) / guard.res))
         iz0_m = int((-365.5 - guard.gz0) / guard.res)
@@ -1824,11 +1818,26 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             zn_b -= 0.02
         if not _hits_f32_asph(guard, ax_anc, az_anc, xm_n, zn_a) and not _hits_f32_asph(guard, ax_anc, az_anc, xm_n, zn_b):
             clean_med_nodes.append((xm_n, zn_a, zn_b))
+    # Guard against stretched quads: split any chain gap > 4.0 m (never bridge over continuous asphalt)
+    if clean_med_nodes:
+        _med_split = [[clean_med_nodes[0]]]
+        for _nd in clean_med_nodes[1:]:
+            if (_nd[0] - _med_split[-1][-1][0]) > 4.0:
+                _med_split.append([_nd])
+            else:
+                _med_split[-1].append(_nd)
+        clean_med_nodes = [nd for grp in _med_split for nd in grp]
+        _med_break = set()
+        for grp in _med_split[:-1]:
+            _med_break.add((round(grp[-1][0], 3), round(grp[-1][1], 3)))
 
     s_med = 0.0
     for mi in range(len(clean_med_nodes) - 1):
         x0_m, za0, zb0 = clean_med_nodes[mi]
         x1_m, za1, zb1 = clean_med_nodes[mi + 1]
+        if (x1_m - x0_m) > 4.0:
+            s_med = 0.0
+            continue
         dm = x1_m - x0_m
         u0_m, u1_m = s_med / 1.0, (s_med + dm) / 1.0
         s_med += dm

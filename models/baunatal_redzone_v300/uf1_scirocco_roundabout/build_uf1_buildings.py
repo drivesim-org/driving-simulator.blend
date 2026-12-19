@@ -265,7 +265,7 @@ def build_uf1_buildings():
                 # 1b. 4 Bevelled Circular Porthole Windows (Bullaugen) in 2 distinct pairs (exact step_103.png!)
                 for frac in (-0.34, -0.20, 0.12, 0.27):
                     pc = fc0 + fu * (span * frac) + UP * (z_front + 1.06)
-                    b.add_porthole_window(pc, fu, fn, 0.43, M["ANTHRACITE"], M["DARK_PLINTH"], M["WIN_THA7"], segs=24)
+                    b.add_porthole_window(pc, fu, fn, 0.43, M["STUCCO_WHITE"], M["STUCCO_PUTTY"], M["WIN_THA7"], segs=24)
 
                 # 1c. Iconic Horizontal Royal-Blue Steel Drip Ledge / Rain Hood + vertical brackets under dining windows!
                 win_x0 = -span * 0.5 + 0.95
@@ -365,7 +365,7 @@ def build_uf1_buildings():
 
                 # 1e. ICONIC 3D RED VW SCIROCCO II COUPE ON THE 1F FLAT ROOF! (exact step_103.png!)
                 # Placed right-of-center above bay 2, facing forward-left toward the roundabout camera!
-                car_local_pos = fc0 + fu * (span * 0.14) - fn * 1.95 + UP * (z_top + 0.24)
+                car_local_pos = fc0 + fu * (span * 0.14) - fn * 3.15 + UP * (z_top + 0.24)
                 # Compute yaw so car +X nose points along fn rotated slightly toward -fu (looking toward roundabout!)
                 nose_vec = (fn * 0.94 - fu * 0.34).normalized()
                 car_yaw = math.atan2(nose_vec.y, nose_vec.x)
@@ -1108,9 +1108,9 @@ def build_uf1_buildings():
     #       in Shot 0 #75 ("unseenable in far front")!
     # ==========================================================================
     shrub_runs_81_75 = [
-        # Low clipped leaf-only hedgerow south of FEA south edge approaching Scirocco (>=2.6m off asphalt)
-        ((1034.0, -346.2), (1016.0, -347.2), 0.86, 1.22, M["HEDGE_LEAF_G"], 8111),
-        ((1034.0, -346.2), (1062.0, -339.5), 0.86, 1.20, M["HEDGE_LEAF"],   8112),
+        # Low clipped leaf-only hedgerow south-east of FEA approach (clear of FSB mat10 band!)
+        ((1034.0, -343.0), (1016.0, -343.5), 0.86, 1.22, M["HEDGE_LEAF_G"], 8111),
+        ((1034.0, -343.5), (1055.0, -338.5), 0.86, 1.20, M["HEDGE_LEAF"],   8112),
         # North garden verge set back cleanly NORTH of the FEA mat0 carriageway
         ((1038.5, -357.0), (1018.0, -361.8), 0.86, 1.15, M["HEDGE_LEAF_G"], 8101),
         ((1018.0, -362.8), (1001.0, -366.4), 0.86, 1.18, M["HEDGE_LEAF"],   8102),
