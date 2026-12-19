@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4392,
+    "size_mib": 2.4075,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -447,78 +447,6 @@
       ]
     },
     {
-      "id": "altenbauna_c1_stadthaus",
-      "kind": "building",
-      "landmark_id": "bz_mz24_altenbauna_mid",
-      "cx": 1065.5,
-      "cz": -481.5,
-      "length": 11.0,
-      "width": 9.0,
-      "yawDeg": 0.0,
-      "baseY": 205.08,
-      "height": 6.9,
-      "aabb": [
-        1060.0,
-        1071.0,
-        -486.0,
-        -477.0
-      ],
-      "footprint_xz": [
-        [
-          1060.0,
-          -477.0
-        ],
-        [
-          1071.0,
-          -477.0
-        ],
-        [
-          1071.0,
-          -486.0
-        ],
-        [
-          1060.0,
-          -486.0
-        ]
-      ]
-    },
-    {
-      "id": "altenbauna_c2_reihenhaus",
-      "kind": "building",
-      "landmark_id": "bz_mz24_altenbauna_mid",
-      "cx": 1080.0,
-      "cz": -481.5,
-      "length": 12.0,
-      "width": 9.0,
-      "yawDeg": 0.0,
-      "baseY": 204.722,
-      "height": 9.25,
-      "aabb": [
-        1074.0,
-        1086.0,
-        -486.0,
-        -477.0
-      ],
-      "footprint_xz": [
-        [
-          1074.0,
-          -477.0
-        ],
-        [
-          1086.0,
-          -477.0
-        ],
-        [
-          1086.0,
-          -486.0
-        ],
-        [
-          1074.0,
-          -486.0
-        ]
-      ]
-    },
-    {
       "id": "altenbauna_d1_eckhaus",
       "kind": "building",
       "landmark_id": "bz_mz24_altenbauna_mid",
@@ -622,20 +550,6 @@
       "minZ": -542.15,
       "maxZ": -526.85,
       "label": "altenbauna_b3_bergvilla"
-    },
-    {
-      "minX": 1059.85,
-      "maxX": 1071.15,
-      "minZ": -486.15,
-      "maxZ": -476.85,
-      "label": "altenbauna_c1_stadthaus"
-    },
-    {
-      "minX": 1073.85,
-      "maxX": 1086.15,
-      "minZ": -486.15,
-      "maxZ": -476.85,
-      "label": "altenbauna_c2_reihenhaus"
     },
     {
       "minX": 1055.85,
@@ -972,26 +886,6 @@
         ]
       },
       {
-        "building": "altenbauna_c1_stadthaus",
-        "detail": "recessed_door",
-        "face": "S",
-        "u": 5.5
-      },
-      {
-        "building": "altenbauna_c2_reihenhaus",
-        "detail": "recessed_door",
-        "face": "S",
-        "u": 6.0
-      },
-      {
-        "building": "altenbauna_c2_reihenhaus",
-        "detail": "chimney",
-        "pos": [
-          1080.0,
-          -481.5
-        ]
-      },
-      {
         "building": "altenbauna_d1_eckhaus",
         "detail": "recessed_door",
         "face": "W",
@@ -1249,6 +1143,18 @@
         "min_clearance_m": 0.0199,
         "registered": false,
         "n_pts": 10
+      },
+      {
+        "name": "ParcelC_parking_yard",
+        "max_above_fsb_m": 0.02,
+        "min_clearance_m": 0.0083,
+        "registered": true,
+        "rect": [
+          1060.2,
+          1086.0,
+          -486.0,
+          -477.0
+        ]
       }
     ],
     "lawn_seals": {

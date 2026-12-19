@@ -65150,20 +65150,6 @@
           "label": "altenbauna_b3_bergvilla"
         },
         {
-          "minX": 1059.85,
-          "maxX": 1071.15,
-          "minZ": -486.15,
-          "maxZ": -476.85,
-          "label": "altenbauna_c1_stadthaus"
-        },
-        {
-          "minX": 1073.85,
-          "maxX": 1086.15,
-          "minZ": -486.15,
-          "maxZ": -476.85,
-          "label": "altenbauna_c2_reihenhaus"
-        },
-        {
           "minX": 1055.85,
           "maxX": 1070.15,
           "minZ": -436.15,
@@ -65241,20 +65227,6 @@
           "minZ": -542.15,
           "maxZ": -526.85,
           "label": "altenbauna_b3_bergvilla"
-        },
-        {
-          "minX": 1059.85,
-          "maxX": 1071.15,
-          "minZ": -486.15,
-          "maxZ": -476.85,
-          "label": "altenbauna_c1_stadthaus"
-        },
-        {
-          "minX": 1073.85,
-          "maxX": 1086.15,
-          "minZ": -486.15,
-          "maxZ": -476.85,
-          "label": "altenbauna_c2_reihenhaus"
         },
         {
           "minX": 1055.85,
@@ -65493,32 +65465,6 @@
           "maxZ": -527.0,
           "minY": 201.61,
           "maxY": 213.81
-        },
-        {
-          "cx": 1065.5,
-          "cz": -481.5,
-          "length": 11.0,
-          "width": 9.0,
-          "yawDeg": 0.0,
-          "minX": 1060.0,
-          "maxX": 1071.0,
-          "minZ": -486.0,
-          "maxZ": -477.0,
-          "minY": 204.58,
-          "maxY": 211.98
-        },
-        {
-          "cx": 1080.0,
-          "cz": -481.5,
-          "length": 12.0,
-          "width": 9.0,
-          "yawDeg": 0.0,
-          "minX": 1074.0,
-          "maxX": 1086.0,
-          "minZ": -486.0,
-          "maxZ": -477.0,
-          "minY": 204.222,
-          "maxY": 213.972
         },
         {
           "cx": 1063.0,
@@ -277393,13 +277339,6 @@
           "label": "mz31_ulmen_langhaus"
         },
         {
-          "minX": 1184.15,
-          "maxX": 1189.15,
-          "minZ": -646.75,
-          "maxZ": -634.25,
-          "label": "mz31_ulmen_zeile"
-        },
-        {
           "minX": 1209.65,
           "maxX": 1223.95,
           "minZ": -672.75,
@@ -277456,13 +277395,6 @@
           "minZ": -654.15,
           "maxZ": -645.25,
           "label": "mz31_ulmen_langhaus"
-        },
-        {
-          "minX": 1184.15,
-          "maxX": 1189.15,
-          "minZ": -646.75,
-          "maxZ": -634.25,
-          "label": "mz31_ulmen_zeile"
         },
         {
           "minX": 1209.65,
@@ -277527,19 +277459,6 @@
           "maxZ": -645.4,
           "minY": 204.761,
           "maxY": 213.461
-        },
-        {
-          "cx": 1186.65,
-          "cz": -640.5,
-          "length": 12.2,
-          "width": 4.7,
-          "yawDeg": 90.0,
-          "minX": 1184.3,
-          "maxX": 1189.0,
-          "minZ": -646.6,
-          "maxZ": -634.4,
-          "minY": 204.484,
-          "maxY": 213.034
         },
         {
           "cx": 1216.8,

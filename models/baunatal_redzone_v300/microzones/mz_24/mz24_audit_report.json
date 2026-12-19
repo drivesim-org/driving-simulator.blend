@@ -4,7 +4,7 @@
   "id": "bz_mz24_altenbauna_mid",
   "glb_src": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_24/exports/bz_mz24_altenbauna_mid.glb",
   "glb_dst": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_mz24_altenbauna_mid.glb",
-  "size_mib": 2.4392,
+  "size_mib": 2.4075,
   "within_2_50_mib": true,
   "actual_bbox": [
     965.0,
@@ -15,7 +15,7 @@
   "strict_bbox_clip_ok": true,
   "road_hits": 0,
   "road_hit_samples": [],
-  "mask_count": 13,
+  "mask_count": 11,
   "intra_mask_overlaps": 0,
   "global_mask_overlaps": 0,
   "global_overlap_details": [],
@@ -70,7 +70,7 @@
   "hard_gates_manifest": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4392,
+    "size_mib": 2.4075,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,

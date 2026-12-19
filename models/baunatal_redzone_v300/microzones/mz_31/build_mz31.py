@@ -1541,12 +1541,7 @@ def build_scene():
         door_u=4.6, chim_xy=(1171.2, -650.2), gutter_faces=("N", "S"),
     )
     # 2) Central-west Hessian row house on east side of Ulmenstrasse north segment
-    h_zeile = make_windowed_house(
-        "mz31_ulmen_zeile", 1184.3, 1189.0, -646.6, -634.4,
-        floors=2, floor_h=2.90, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.65, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=5.8, chim_xy=(1186.4, -640.2), gutter_faces=("N", "S"),
-    )
+    h_zeile = None
     # 3) North loop long residential house
     h_nord = make_windowed_house(
         "mz31_nord_wohnhaus", 1209.8, 1223.8, -672.6, -667.2,
@@ -1576,8 +1571,11 @@ def build_scene():
         door_u=2.25, chim_xy=(1239.6, -573.4), gutter_faces=("S", "N"),
     )
 
+    # Ulmenstrasse public parking strip (OSM parking 193822934; no house here)
+    add_flush_corner_apron(scene, "walk_zeile_parking_apron", (1184.2, 1189.2, -646.8, -634.2), mat="cobble_cool_de", grid_step=0.75, lift=0.018, clear_min=0.006, max_allowed=0.022)
+
     # Corner house trim: granite corner pilasters + eave cornice bands
-    for hb in (h_langhaus, h_zeile, h_nord, h_ne_eck, h_ne_reih, h_se_villa):
+    for hb in (h_langhaus, h_nord, h_ne_eck, h_ne_reih, h_se_villa):
         add_house_corner_trim(scene, hb, trim_mat="granite_de")
 
     # Private garages with ribbed GarageDoorSteelDE sectional doors
@@ -1593,8 +1591,6 @@ def build_scene():
     corner_aprons = [
         ("walk_langhaus_E",  (1174.66, 1174.88, -650.65, -649.35), "block_warm_de", 0.28),
         ("walk_langhaus_SE", (1174.40, 1175.15, -646.05, -644.95), "block_warm_de", 0.45),
-        ("walk_zeile_W",     (1181.58, 1183.62, -641.45, -640.15), "block_warm_de", 0.40),
-        ("walk_zeile_S",     (1181.80, 1184.05, -635.20, -633.75), "block_warm_de", 0.45),
         ("walk_ne_eck_SW",   (1218.90, 1221.90, -655.15, -653.60), "block_warm_de", 0.45),
         ("walk_ne_spine_a",  (1218.90, 1219.85, -653.75, -652.60), "block_warm_de", 0.45),
         ("walk_ne_eck_W",    (1219.85, 1221.72, -652.60, -651.20), "block_warm_de", 0.45),
@@ -1649,7 +1645,6 @@ def build_scene():
     add_hedge_checked("hedge_sw_east",     [(1156.4, -576.2), (1156.4, -571.4)], height=1.08, width=0.76, seed=316, spacing=0.65)
     add_hedge_checked("hedge_nord_west",   [(1209.4, -672.4), (1209.4, -667.6)], height=1.10, width=0.76, seed=317, spacing=0.65)
     add_hedge_checked("hedge_nord_east",   [(1224.6, -671.8), (1224.6, -667.8)], height=1.06, width=0.74, seed=319, spacing=0.65)
-    add_hedge_checked("hedge_zeile_s_corner", [(1181.45, -639.0), (1181.45, -636.2)], height=1.08, width=0.76, seed=320, spacing=0.65)
 
     # ------------------------------------------------------------------
     # D) Grounded Timber Garden Fences (corner returns & walkway gates)
@@ -1667,7 +1662,6 @@ def build_scene():
     add_wooden_fence(scene, [(1219.2, -666.5), (1219.2, -667.12)], height=1.12, mat="TimberFenceDE", name="fence_nord_w_ret")
     add_wooden_fence(scene, [(1221.4, -666.5), (1223.8, -666.5)], height=1.12, mat="TimberFenceDE", name="fence_nord_south_e")
     add_wooden_fence(scene, [(1223.8, -666.5), (1223.8, -667.12)], height=1.12, mat="TimberFenceDE", name="fence_nord_e_ret")
-    add_wooden_fence(scene, [(1181.45, -633.6), (1181.45, -633.0), (1189.3, -633.0)], height=1.08, mat="TimberFenceDE", name="fence_zeile_s")
 
     # ------------------------------------------------------------------
     # E) Street Furniture: StVO Signs & Streetlamps

@@ -2253,19 +2253,11 @@ def build_scene():
         garage_face="S", garage_u=9.5,
     )
 
-    # Parcel C row (x=1060..1086, z=-486..-477)
-    make_windowed_house(
-        "altenbauna_c1_stadthaus", 1060.0, 1071.0, -486.0, -477.0,
-        floors=2, floor_h=2.95, roof="flat", roof_mat="roof_clay_de", wall_mat="plaster_grey_de",
-        plinth_h=0.45, front_face="S", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=5.5, chim_xy=None, gutter_faces=("S",),
-        curtain_face="E", door_canopy=True,
-    )
-    make_windowed_house(
-        "altenbauna_c2_reihenhaus", 1074.0, 1086.0, -486.0, -477.0,
-        floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="brick_red_de",
-        plinth_h=0.65, front_face="S", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=6.0, chim_xy=(1080.0, -481.5), gutter_faces=("S", "N"),
+    # Parcel C: public parking yard (OSM parking 198202098; no houses here)
+    add_flush_cobble_apron(scene, (1060.2, 1086.0, -486.0, -477.0), mat="cobble_cool_de", grid_step=1.2, name="ParcelC_parking_yard", register_parking=True)
+    scene.add_parking_bay(
+        [(1060.4, -486.0), (1085.8, -486.0), (1085.8, -477.2), (1060.4, -477.2)],
+        bays=6, angle_deg=90, surface="cobble_cool_de", with_cars=False, depth=8.6,
     )
 
     # Parcel D corner (x=1056..1070, z=-436..-423)
@@ -2330,8 +2322,7 @@ def build_scene():
     _blds = [(968.0, 984.0, -516.0, -508.0), (986.0, 1002.0, -516.0, -508.0),
              (1004.0, 1020.0, -516.0, -508.0), (1022.0, 1036.0, -516.0, -508.0),
              (1088.0, 1107.0, -575.0, -561.0), (1088.0, 1107.0, -559.0, -545.0),
-             (1088.0, 1107.0, -542.0, -527.0), (1060.0, 1071.0, -486.0, -477.0),
-             (1074.0, 1086.0, -486.0, -477.0), (1056.0, 1070.0, -436.0, -423.0)]
+             (1088.0, 1107.0, -542.0, -527.0), (1056.0, 1070.0, -436.0, -423.0)]
     add_mz24_lawn_water_seals(scene, _blds)
 
     return scene

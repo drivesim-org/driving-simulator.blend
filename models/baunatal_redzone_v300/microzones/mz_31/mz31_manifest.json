@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3205,
+    "size_mib": 2.3995,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -65,42 +65,6 @@
         [
           1168.8,
           -654.0
-        ]
-      ]
-    },
-    {
-      "id": "mz31_ulmen_zeile",
-      "kind": "building",
-      "landmark_id": "bz_mz31_altenbauna_fne",
-      "cx": 1186.65,
-      "cz": -640.5,
-      "length": 12.2,
-      "width": 4.7,
-      "yawDeg": 90.0,
-      "baseY": 204.984,
-      "height": 8.05,
-      "aabb": [
-        1184.3,
-        1189.0,
-        -646.6,
-        -634.4
-      ],
-      "footprint_xz": [
-        [
-          1184.3,
-          -634.4
-        ],
-        [
-          1189.0,
-          -634.4
-        ],
-        [
-          1189.0,
-          -646.6
-        ],
-        [
-          1184.3,
-          -646.6
         ]
       ]
     },
@@ -366,13 +330,6 @@
       "label": "mz31_ulmen_langhaus"
     },
     {
-      "minX": 1184.15,
-      "maxX": 1189.15,
-      "minZ": -646.75,
-      "maxZ": -634.25,
-      "label": "mz31_ulmen_zeile"
-    },
-    {
       "minX": 1209.65,
       "maxX": 1223.95,
       "minZ": -672.75,
@@ -577,20 +534,6 @@
         "pos": [
           1171.2,
           -650.2
-        ]
-      },
-      {
-        "building": "mz31_ulmen_zeile",
-        "detail": "recessed_door",
-        "face": "W",
-        "u": 5.8
-      },
-      {
-        "building": "mz31_ulmen_zeile",
-        "detail": "chimney",
-        "pos": [
-          1186.4,
-          -640.2
         ]
       },
       {
@@ -830,24 +773,6 @@
         "card_only": true,
         "cross_blades": true,
         "layers_per_station": 4
-      },
-      {
-        "name": "hedge_zeile_s_corner",
-        "pts": [
-          [
-            1181.45,
-            -639.0
-          ],
-          [
-            1181.45,
-            -636.2
-          ]
-        ],
-        "height": 1.08,
-        "width": 0.76,
-        "card_only": true,
-        "cross_blades": true,
-        "layers_per_station": 4
       }
     ],
     "fences": [
@@ -902,10 +827,6 @@
       {
         "name": "fence_nord_e_ret",
         "length_m": 0.6
-      },
-      {
-        "name": "fence_zeile_s",
-        "length_m": 8.4
       }
     ],
     "signs": [
@@ -973,6 +894,22 @@
     ],
     "parking_aprons": [
       {
+        "name": "walk_zeile_parking_apron",
+        "rect": [
+          1184.2,
+          1189.2,
+          -646.8,
+          -634.2
+        ],
+        "mat": "cobble_cool_de",
+        "grid": [
+          8,
+          18
+        ],
+        "min_clearance_m": 0.0151,
+        "max_above_fsb_m": 0.0195
+      },
+      {
         "name": "walk_langhaus_E",
         "rect": [
           1174.66,
@@ -1003,38 +940,6 @@
         ],
         "min_clearance_m": 0.019,
         "max_above_fsb_m": 0.019
-      },
-      {
-        "name": "walk_zeile_W",
-        "rect": [
-          1181.58,
-          1183.62,
-          -641.45,
-          -640.15
-        ],
-        "mat": "block_warm_de",
-        "grid": [
-          7,
-          5
-        ],
-        "min_clearance_m": 0.019,
-        "max_above_fsb_m": 0.019
-      },
-      {
-        "name": "walk_zeile_S",
-        "rect": [
-          1181.8,
-          1184.05,
-          -635.2,
-          -633.75
-        ],
-        "mat": "block_warm_de",
-        "grid": [
-          6,
-          5
-        ],
-        "min_clearance_m": 0.0178,
-        "max_above_fsb_m": 0.0197
       },
       {
         "name": "walk_ne_eck_SW",
@@ -1232,11 +1137,6 @@
     "corner_trim": [
       {
         "building": "mz31_ulmen_langhaus",
-        "pilasters": 8,
-        "cornice": true
-      },
-      {
-        "building": "mz31_ulmen_zeile",
         "pilasters": 8,
         "cornice": true
       },

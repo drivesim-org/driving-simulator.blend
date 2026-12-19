@@ -1378,22 +1378,10 @@ def build_scene():
     #    each paved from front steps straight to the street sidewalk/cycleway
     # ------------------------------------------------------------------
     _MZ22_PARCELS_G[:] = [
-        ("P1", 1051.2, 1063.4, -232.6, -225.2), ("P2", 976.2, 989.2, -271.0, -264.6),
-        ("P3", 1060.8, 1072.6, -254.2, -247.2), ("P4", 1017.4, 1029.6, -279.7, -273.3),
-        ("P5", 995.9, 1007.6, -235.2, -229.3), ("P6", 971.4, 977.9, -259.2, -252.9),
-        ("P7", 1046.4, 1052.9, -215.2, -209.4), ("P8", 1066.7, 1073.8, -242.3, -236.7),
-        ("P9", 1017.7, 1023.8, -264.8, -258.4), ("P10", 983.4, 989.1, -283.5, -278.0),
     ]
     walkway_specs = [
-        ("W1_p1_entry", [(1057.30, -232.72), (1058.62, -233.88), (1062.12, -233.88), (1064.62, -234.12), (1065.45, -234.95)], "concrete_block_de"),
         ("W2_p2_entry", [(982.70, -264.48), (982.70, -260.55)], "concrete_block_de"),
-        ("W3_p3_entry", [(1072.72, -250.70), (1073.42, -249.38), (1073.42, -245.88), (1072.12, -245.38), (1060.12, -245.38)], "concrete_block_de"),
-        ("W4_p4_entry", [(1017.28, -276.50), (1015.62, -276.38), (1013.88, -276.38), (1012.62, -275.38), (1012.62, -273.38)], "concrete_block_de"),
-        ("W5_p5_entry", [(995.28, -232.25), (994.10, -232.10), (985.45, -232.10)], "concrete_block_de"),
         ("W6_p6_entry", [(974.65, -252.78), (974.65, -251.50), (977.00, -251.50)], "concrete_block_de"),
-        ("W7_p7_entry", [(1046.28, -212.30), (1045.10, -212.30), (1045.10, -217.00), (1034.10, -217.00)], "concrete_block_de"),
-        ("W8_p8_entry", [(1070.25, -242.42), (1068.88, -243.38), (1067.12, -243.38), (1065.38, -242.88), (1061.62, -242.88)], "concrete_block_de"),
-        ("W9_p9_entry", [(1020.75, -257.75), (1021.00, -256.50), (1021.90, -255.30), (1027.55, -255.30)], "concrete_block_de"),
         ("W10_p10_entry", [(986.25, -283.70), (986.25, -283.85), (988.80, -283.85), (990.30, -282.60), (990.30, -280.20), (991.70, -278.95)], "concrete_block_de"),
     ]
     for nm, pts, pm in walkway_specs:
@@ -1403,27 +1391,13 @@ def build_scene():
     # C) Low stone boundary walls (grounded, buried skirt, colliders) and
     #    neat trimmed green hedges along street edges (alphaMode=MASK)
     # ------------------------------------------------------------------
-    add_retaining_wall(scene, [(1050.75, -232.0), (1050.75, -225.8)], thickness=0.32, top_offset=0.26, min_height=0.78, name="wall_p1_west")
     add_retaining_wall(scene, [(989.60, -270.4), (989.60, -265.0)], thickness=0.32, top_offset=0.26, min_height=0.78, name="wall_p2_east")
-    add_retaining_wall(scene, [(1060.45, -253.8), (1060.45, -247.6)], thickness=0.30, top_offset=0.24, min_height=0.72, name="wall_p3_west")
-    add_retaining_wall(scene, [(1018.0, -272.4), (1028.8, -272.4)], thickness=0.32, top_offset=0.24, min_height=0.72, name="wall_p4_south")
     add_retaining_wall(scene, [(971.8, -260.2), (977.5, -260.2)], thickness=0.30, top_offset=0.24, min_height=0.72, name="wall_p6_north")
-    add_retaining_wall(scene, [(1047.0, -215.62), (1052.6, -215.62)], thickness=0.30, top_offset=0.24, min_height=0.72, name="wall_p7_north")
-    add_retaining_wall(scene, [(1067.2, -236.28), (1073.4, -236.28)], thickness=0.30, top_offset=0.24, min_height=0.72, name="wall_p8_south")
     add_retaining_wall(scene, [(983.05, -283.2), (983.05, -278.3)], thickness=0.30, top_offset=0.24, min_height=0.72, name="wall_p10_west")
-    add_retaining_wall(scene, [(1024.25, -264.2), (1024.25, -258.8)], thickness=0.30, top_offset=0.24, min_height=0.70, name="wall_p9_east")
 
-    add_compact_hedge(scene, [(1049.95, -231.5), (1049.95, -226.1)], height=1.05, width=0.60, seed=221, spacing=1.05)
-    add_compact_hedge(scene, [(1059.2, -235.02), (1062.6, -235.12)], height=0.95, width=0.54, seed=231, spacing=1.05)
     add_compact_hedge(scene, [(990.35, -270.2), (990.35, -265.1)], height=1.02, width=0.60, seed=222, spacing=1.05)
-    add_compact_hedge(scene, [(1059.80, -253.3), (1059.80, -247.9)], height=1.02, width=0.60, seed=223, spacing=1.05)
-    add_compact_hedge(scene, [(1019.1, -271.85), (1028.4, -271.85)], height=0.98, width=0.58, seed=224, spacing=1.10)
     add_compact_hedge(scene, [(971.8, -260.95), (977.4, -260.95)], height=0.98, width=0.58, seed=225, spacing=1.05)
-    add_compact_hedge(scene, [(1046.7, -216.20), (1052.5, -216.20)], height=0.96, width=0.58, seed=226, spacing=1.05)
-    add_compact_hedge(scene, [(1067.2, -235.65), (1073.3, -235.65)], height=0.96, width=0.58, seed=227, spacing=1.05)
     add_compact_hedge(scene, [(982.35, -282.9), (982.35, -278.6)], height=0.98, width=0.58, seed=228, spacing=1.05)
-    add_compact_hedge(scene, [(1017.95, -257.55), (1019.9, -257.55)], height=0.86, width=0.52, seed=229, spacing=1.05)
-    add_compact_hedge(scene, [(1021.7, -257.55), (1023.5, -257.55)], height=0.86, width=0.52, seed=230, spacing=1.05)
 
     # ------------------------------------------------------------------
     # D) 10 Detailed Hessian Apartment / Residential Buildings
@@ -1481,16 +1455,7 @@ def build_scene():
             add_chimney(scene, bld, chim_xy[0], chim_xy[1])
         return bld
 
-    # P1: Friedhof Nord house (east of Kirchbaunaer Str, faces W toward road; 2F + attic)
-    make_windowed_house(
-        "mz22_p1_friedhof_nord", 1051.2, 1063.4, -232.6, -225.2,
-        floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.85, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=3.6, chim_xy=(1057.6, -228.6), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(1,), balcony_floors=(1,),
-        garage_face="S",
-    )
-    # P2: Markt West house (west of Kirchbaunaer Str, faces E toward road; light cream stucco, 2F)
+        # P2: Markt West house (west of Kirchbaunaer Str, faces E toward road; light cream stucco, 2F)
     make_windowed_house(
         "mz22_p2_markt_west", 976.2, 989.2, -271.0, -264.6,
         floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
@@ -1499,33 +1464,7 @@ def build_scene():
         balcony_face="E", balcony_bays=(1,), balcony_floors=(1,),
         stair_face="W", stair_u=3.9, stair_top="semicircular_arch",
     )
-    # P3: Friedhof Ost house (east of Kirchbaunaer Str, faces W/SW toward road; 2F warm stucco hip)
-    make_windowed_house(
-        "mz22_p3_friedhof_ost", 1060.8, 1072.6, -254.2, -247.2,
-        floors=2, floor_h=2.95, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.85, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=3.5, chim_xy=(1066.6, -250.8), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(1,), balcony_floors=(1,),
-        garage_face="S",
-    )
-    # P4: Sued Mitte house (west of Kirchbaunaer Str, faces E toward road; 2F cream stucco gable)
-    make_windowed_house(
-        "mz22_p4_sued_mitte", 1017.4, 1029.6, -279.7, -273.3,
-        floors=2, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
-        plinth_h=0.85, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=3,
-        door_u=3.2, chim_xy=(1023.6, -276.4), gutter_faces=("E", "W"),
-        balcony_face="E", balcony_bays=(1,), balcony_floors=(1,),
-        stair_face="W", stair_u=4.4, stair_top="semicircular_arch",
-    )
-    # P5: Park Mitte house (west of Kirchbaunaer Str, faces E; 2F cream gable)
-    make_windowed_house(
-        "mz22_p5_park_mitte", 995.9, 1007.6, -235.2, -229.3,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.85, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=2.95, chim_xy=(1001.8, -232.2), gutter_faces=("E", "W"),
-        balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
-    )
-    # P6: West residential corner house (faces E/NE; 2F warm hip)
+        # P6: West residential corner house (faces E/NE; 2F warm hip)
     make_windowed_house(
         "mz22_p6_west_wohn", 971.4, 977.9, -259.2, -252.9,
         floors=2, floor_h=3.00, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
@@ -1534,33 +1473,7 @@ def build_scene():
         balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
         garage_face="W",
     )
-    # P7: Nord Eck town house (east of Kirchbaunaer Str, faces W; 2F warm gable)
-    make_windowed_house(
-        "mz22_p7_nord_eck", 1046.4, 1052.9, -215.2, -209.4,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.70, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=2.9, chim_xy=(1049.6, -212.3), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
-        door_width=0.95,
-    )
-    # P8: East residential house (faces W toward road; 2F cream gable)
-    make_windowed_house(
-        "mz22_p8_east_wohn", 1066.7, 1073.8, -242.3, -236.7,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.80, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=2.8, chim_xy=(1070.3, -239.5), gutter_faces=("W", "E"),
-        balcony_face="W", balcony_bays=(0,), balcony_floors=(1,),
-        garage_face="S", door_width=0.85,
-    )
-    # P9: Mid residential house (faces E/S; 2F warm hip)
-    make_windowed_house(
-        "mz22_p9_mid_wohn", 1017.7, 1023.8, -264.8, -258.4,
-        floors=2, floor_h=3.00, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.80, front_face="E", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=3.1, chim_xy=(1020.8, -261.6), gutter_faces=("E", "W"),
-        balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
-    )
-    # P10: SW residential house (faces E; 2F cream gable, 4.9 x 5.5 m clear of old lane mat 10)
+        # P10: SW residential house (faces E; 2F cream gable, 4.9 x 5.5 m clear of old lane mat 10)
     make_windowed_house(
         "mz22_p10_sw_wohn", 983.4, 988.3, -283.5, -278.0,
         floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
