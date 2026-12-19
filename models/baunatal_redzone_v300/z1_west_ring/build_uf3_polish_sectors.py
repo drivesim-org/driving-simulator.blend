@@ -807,12 +807,27 @@ def build_sector_1_parkstadion(sec, asph, boxes):
     _dloc_th = th_c - th_n * 19.02 - th_u * 13.5
     _glz_th = ts.surface_y(anc_x + _dloc_th.x, anc_z - _dloc_th.y, mode="max_ground") - ts.anc_y
     _add_wood_double_door(ab, th_c - th_n * 19.02, -th_u, -th_n, 13.5, 0.92, 2.55, M, ground_lz=_glz_th, frame_mat=M["DARK_STEEL"], depth_out=0.10, embed_bot=0.24)
-    an_c = Vector((36.5 - anc_x, -(-648.0 - anc_z), 0.0))
-    an_ymin, an_ymax = ub.min_corner_y(ts, 36.5, -648.0, 14.0, 32.0, th_yaw)
-    ab.add_obox(an_c, th_u, th_n, -7.0, 7.0, -16.0, 16.0, an_ymin - ts.anc_y - 1.85, an_ymax - ts.anc_y + 4.8, M["STUCCO_WHITE"], uv=3.5)
-    ab.add_obox(an_c, th_u, th_n, -7.3, 7.3, -16.3, 16.3, an_ymax - ts.anc_y + 4.8, an_ymax - ts.anc_y + 5.3, M["DARK_RED_FASCIA"], uv=3.0)
+    # SGT tennis annex (FSB/OSM OBB c=(37.37,-649.12) 28.5m N-S x 8.8m E-W, h~3.6m)
+    an_c = Vector((37.37 - anc_x, -(-649.12 - anc_z), 0.0))
+    an_L, an_W = 8.8, 28.5
+    an_ymin, an_ymax = ub.min_corner_y(ts, 37.37, -649.12, an_L, an_W, th_yaw)
+    ab.add_obox(an_c, th_u, th_n, -0.5 * an_L, 0.5 * an_L, -0.5 * an_W, 0.5 * an_W, an_ymin - ts.anc_y - 1.85, an_ymax - ts.anc_y + 3.15, M["STUCCO_WHITE"], uv=3.5)
+    ab.add_obox(an_c, th_u, th_n, -0.5 * an_L - 0.3, 0.5 * an_L + 0.3, -0.5 * an_W - 0.3, 0.5 * an_W + 0.3, an_ymax - ts.anc_y + 3.15, an_ymax - ts.anc_y + 3.65, M["DARK_RED_FASCIA"], uv=3.0)
     ub.record_collision(boxes, "sgt_indoor_tennis_hall", "sports_hall", th_cx, th_cz, th_L, th_W, th_yaw, th_ymin, 12.5)
-    ub.record_collision(boxes, "sgt_tennis_annex", "clubhouse", 36.5, -648.0, 14.0, 32.0, th_yaw, an_ymin, 5.4)
+    ub.record_collision(boxes, "sgt_tennis_annex", "clubhouse", 37.37, -649.12, an_W, an_L, th_yaw + math.pi * 0.5, an_ymin, 3.9)
+
+    # Missing OSM public clubhouse/shed at (70.5,-658.6) 10.4x8.4m yaw -29deg, h~3.9m (0 asphalt hits, inside mask)
+    ms_cx, ms_cz, ms_L, ms_W, ms_yaw = 70.5, -658.6, 10.4, 8.4, math.radians(-29.0)
+    ms_u, ms_n = ub.yaw_axes(ms_yaw)
+    ms_ymin, ms_ymax = ub.min_corner_y(ts, ms_cx, ms_cz, ms_L, ms_W, ms_yaw)
+    ms_c = Vector((ms_cx - anc_x, -(ms_cz - anc_z), 0.0))
+    ms_zg, ms_zsk = ms_ymax - ts.anc_y, ms_ymin - ts.anc_y - 1.85
+    ab.add_obox(ms_c, ms_u, ms_n, -0.5 * ms_L, 0.5 * ms_L, -0.5 * ms_W, 0.5 * ms_W, ms_zsk, ms_zg + 3.35, M["STUCCO_CREAM"], uv=3.2)
+    ab.add_obox(ms_c, ms_u, ms_n, -0.5 * ms_L - 0.25, 0.5 * ms_L + 0.25, -0.5 * ms_W - 0.25, 0.5 * ms_W + 0.25, ms_zg + 3.35, ms_zg + 3.72, M["DARK_FASCIA"], uv=2.8, skip_bottom=False)
+    for f_n, fu_s in ((ms_n, ms_u), (-ms_n, -ms_u)):
+        orig_ms = ms_c + f_n * (0.5 * ms_W + 0.02) + UP * ms_zg
+        twk.add_tha7_recessed_window(ab, orig_ms, fu_s, -3.1, 3.1, 0.85, 2.45, M["WIN_THA7"], M["DARK_STEEL"], M["GALV_STEEL"], seed=786, kind="residential", mode="surface", frame_mat=M["DARK_STEEL"], n_bays_x=3)
+    ub.record_collision(boxes, "sgt_tennis_storehouse", "clubhouse", ms_cx, ms_cz, ms_L, ms_W, ms_yaw, ms_ymin, 4.0)
 
     for ci in range(4):
         ccx, ccz = -18.0 + ci * 20.5, -596.0
@@ -954,6 +969,22 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
                 dp1 = c + n0 * (0.5 * W + 0.03) + u0 * (1.6) + UP * (zg - 0.48)
                 ab.add_quad(dp0, dp1, dp1 + UP * 2.93, dp0 + UP * 2.93, [(0, 0), (1, 0), (1, 1), (0, 1)], M["GARAGE_DOOR"])
         ub.record_collision(boxes, wid, "school_building", cx, cz, L, W, 0.0, ymin, h_tot)
+
+    # 1b. EKS North Wing Annex (real FSB/OSM footprint x -171.4..-128.9, z -283.2..-274.8, ~10.3 m)
+    na_cx, na_cz, na_L, na_W = -150.15, -279.05, 42.5, 8.5
+    na_ymin, na_ymax = ub.min_corner_y(ts, na_cx, na_cz, na_L, na_W, 0.0)
+    na_c = Vector((na_cx - anc_x, -(na_cz - anc_z), 0.0))
+    na_zg, na_zsk = na_ymax - ts.anc_y, na_ymin - ts.anc_y - 1.85
+    ab.add_obox(na_c, u0, n0, -0.5 * na_L - 0.04, 0.5 * na_L + 0.04, -0.5 * na_W - 0.04, 0.5 * na_W + 0.04, na_zsk, na_zg + 0.50, M["CONC_DARK"], uv=3.0)
+    ab.add_obox(na_c, u0, n0, -0.5 * na_L, 0.5 * na_L, -0.5 * na_W, 0.5 * na_W, na_zg + 0.50, na_zg + 4.15, M["CHARCOAL_CLAD"], uv=3.2)
+    ab.add_obox(na_c, u0, n0, -0.5 * na_L - 0.06, 0.5 * na_L + 0.06, -0.5 * na_W - 0.06, 0.5 * na_W + 0.06, na_zg + 4.15, na_zg + 9.60, M["EKS_RED_ORANGE"], uv=3.2)
+    ab.add_obox(na_c, u0, n0, -0.5 * na_L + 0.35, 0.5 * na_L - 0.35, -0.5 * na_W + 0.35, 0.5 * na_W - 0.35, na_zg + 9.45, na_zg + 9.65, M["ROOF_GRAVEL"], uv=5.0)
+    ab.add_obox(na_c, u0, n0, -0.5 * na_L - 0.14, 0.5 * na_L + 0.14, -0.5 * na_W - 0.14, 0.5 * na_W + 0.14, na_zg + 9.60, na_zg + 9.84, M["DARK_STEEL"], uv=3.0)
+    for fu_n, fn_n in [(u0, n0), (-u0, -n0)]:
+        no_orig = na_c + fn_n * (0.5 * na_W + 0.07) + UP * na_zg
+        for fi_n, (wz0_n, wz1_n) in enumerate([(1.05, 3.25), (4.85, 8.85)]):
+            twk.add_tha7_recessed_window(ab, no_orig, fu_n, -18.0, 11.0, wz0_n, wz1_n, M["WIN_THA7"], M["DARK_STEEL"], M["GALV_STEEL"], seed=815 + int(fn_n.y * 11) + fi_n, kind="office", mode="surface", spandrel_mat=M["SPANDREL"], frame_mat=M["DARK_STEEL"], n_bays_x=8)
+    ub.record_collision(boxes, "eks_wing_north_annex", "school_building", na_cx, na_cz, na_L, na_W, 0.0, na_ymin, 9.9)
 
     # Central white glazed atrium skylight on EKS roof (sits flush on wing_ne gravel roof deck instead of floating 0.74 m above)
     wg_ymin, wg_ymax = ub.min_corner_y(ts, -153.5, -252.0, 48.0, 42.0, 0.0)
@@ -1107,46 +1138,50 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
     ab.add_obox(kp_c, u0, n0, -8.5, 8.5, -17.0, 17.0, -1.0, 0.0, M["TURF_PITCH"], uv=8.0)
     _add_picket_fence_3d(ab, ts, [(-112.5, -259.0), (-95.5, -259.0), (-95.5, -225.0), (-112.5, -225.0), (-112.5, -259.0)], 2.2, M["DARK_STEEL"], M["DARK_STEEL"], post_step=3.5, picket_step=0.45)
 
-    # 4. HERO SPORTHALLE (33 Friedrich-Ebert-Allee — true setback & modest height behind grass berm & shade tree: 1:1 step_82.png!)
-    sp_cx, sp_cz = -87.5, -302.5
-    sp_ymin, sp_ymax = ub.min_corner_y(ts, sp_cx, sp_cz, 48.0, 38.0, 0.0)
+    # 4. HERO SPORTHALLE (33 Friedrich-Ebert-Allee — OSM/FSB footprint c=(-85.0,-310.9) 50.4x39.9m, h~9.0m)
+    sp_cx, sp_cz = -85.0, -310.9
+    sp_L, sp_W = 50.4, 39.9
+    sp_hx, sp_hy = 0.5 * sp_L, 0.5 * sp_W
+    sp_ymin, sp_ymax = ub.min_corner_y(ts, sp_cx, sp_cz, sp_L, sp_W, 0.0)
     sp_c = Vector((sp_cx - anc_x, -(sp_cz - anc_z), 0.0))
     sp_zg, sp_zsk = sp_ymax - ts.anc_y, sp_ymin - ts.anc_y - 1.85
     # Low (3.55m) warm medium-grey concrete ground facade with recessed ground-floor clerestory windows & glazed entrance
-    ab.add_obox(sp_c, u0, n0, -24.0, 24.0, -19.0, 19.0, sp_zsk, sp_zg + 3.55, M["CONC_MEDIUM"], uv=3.6)
-    ab.add_obox(sp_c, u0, n0, -24.14, 24.14, -19.14, 19.14, sp_zg + 3.52, sp_zg + 3.68, M["DARK_FASCIA"], uv=3.0)
-    # Modest recessed white upper hall with dark corrugated-metal roof profile, parapet coping & lower clerestory ribbon
-    uh_c = Vector((-85.5 - anc_x, -(-299.5 - anc_z), 0.0))
-    ab.add_obox(uh_c, u0, n0, -20.5, 20.5, -13.5, 13.5, sp_zg + 3.55, sp_zg + 6.35, M["WHITE_CORRUGATED"], uv=3.4)
+    ab.add_obox(sp_c, u0, n0, -sp_hx, sp_hx, -sp_hy, sp_hy, sp_zsk, sp_zg + 3.55, M["CONC_MEDIUM"], uv=3.6)
+    ab.add_obox(sp_c, u0, n0, -sp_hx - 0.14, sp_hx + 0.14, -sp_hy - 0.14, sp_hy + 0.14, sp_zg + 3.52, sp_zg + 3.68, M["DARK_FASCIA"], uv=3.0)
+    # Raised white upper hall (FSB total h ~9.0m) with dark corrugated-metal roof profile, parapet coping & clerestory ribbon
+    uh_cx, uh_cz = sp_cx + 2.0, sp_cz + 3.0
+    uh_c = Vector((uh_cx - anc_x, -(uh_cz - anc_z), 0.0))
+    uh_z_top = sp_zg + 8.15
+    ab.add_obox(uh_c, u0, n0, -21.5, 21.5, -14.5, 14.5, sp_zg + 3.55, uh_z_top, M["WHITE_CORRUGATED"], uv=3.4)
     # Dark corrugated-metal standing-seam roof parapet + overhanging roof cowl (realistic industrial profile)
-    ab.add_obox(uh_c, u0, n0, -20.78, 20.78, -13.78, 13.78, sp_zg + 6.35, sp_zg + 6.58, M["DARK_FASCIA"], uv=2.2, skip_bottom=False)
-    ab.add_obox(uh_c, u0, n0, -20.2, 20.2, -13.2, 13.2, sp_zg + 6.54, sp_zg + 6.68, M["CHARCOAL_CLAD"], uv=2.4)
+    ab.add_obox(uh_c, u0, n0, -21.78, 21.78, -14.78, 14.78, uh_z_top, uh_z_top + 0.23, M["DARK_FASCIA"], uv=2.2, skip_bottom=False)
+    ab.add_obox(uh_c, u0, n0, -21.2, 21.2, -14.2, 14.2, uh_z_top + 0.19, uh_z_top + 0.33, M["CHARCOAL_CLAD"], uv=2.4)
     # Dark corrugated side gable/roof band on west end facade (visible at right side of step_82.png!)
-    ab.add_obox(uh_c, u0, n0, -21.3, -20.45, -13.4, 13.4, sp_zg + 4.9, sp_zg + 6.42, M["CHARCOAL_CLAD"], uv=2.6)
+    ab.add_obox(uh_c, u0, n0, -22.3, -21.45, -14.4, 14.4, sp_zg + 6.4, uh_z_top + 0.17, M["CHARCOAL_CLAD"], uv=2.6)
     # Concrete pilasters framing ground-floor recessed concrete clerestory ribbon windows on north & west facades
-    sp_n_orig = sp_c - n0 * 19.02 + UP * sp_zg
-    for pil_x in (-24.0, -16.5, -8.0, 0.0, 8.0, 16.5, 24.0):
-        ab.add_obox(sp_c, u0, n0, pil_x - 0.28, pil_x + 0.28, -19.32, -18.98, sp_zg + 0.30, sp_zg + 3.50, M["CONC_LIGHT"], uv=2.4, skip_bottom=False)
-    for wx0, wx1 in [(-23.6, -16.8), (-16.2, -8.4), (-7.6, -4.6), (4.6, 7.6), (8.4, 16.2), (16.8, 23.6)]:
+    sp_n_orig = sp_c - n0 * (sp_hy + 0.02) + UP * sp_zg
+    for pil_x in (-sp_hx, -sp_hx * 0.68, -sp_hx * 0.34, 0.0, sp_hx * 0.34, sp_hx * 0.68, sp_hx):
+        ab.add_obox(sp_c, u0, n0, pil_x - 0.28, pil_x + 0.28, -sp_hy - 0.32, -sp_hy + 0.02, sp_zg + 0.30, sp_zg + 3.50, M["CONC_LIGHT"], uv=2.4, skip_bottom=False)
+    for wx0, wx1 in [(-sp_hx + 0.4, -sp_hx * 0.7), (-sp_hx * 0.66, -sp_hx * 0.35), (-sp_hx * 0.31, -4.6), (4.6, sp_hx * 0.31), (sp_hx * 0.35, sp_hx * 0.66), (sp_hx * 0.7, sp_hx - 0.4)]:
         twk.add_tha7_recessed_window(ab, sp_n_orig - n0 * 0.06, -u0, wx0, wx1, 0.40, 2.92, M["WIN_THA7"], M["DARK_STEEL"], M["GALV_STEEL"], seed=860 + int(wx0 * 3), kind="office", mode="surface", spandrel_mat=M["SPANDREL"], frame_mat=M["DARK_STEEL"], n_bays_x=max(2, int(round((wx1 - wx0) / 1.8))))
-    sp_w_orig = sp_c - u0 * 24.02 + UP * sp_zg
-    for pil_y in (-19.0, -12.5, -6.0, 1.0, 8.0, 14.0, 19.0):
-        ab.add_obox(sp_c, u0, n0, -24.32, -23.98, pil_y - 0.28, pil_y + 0.28, sp_zg + 0.30, sp_zg + 3.50, M["CONC_LIGHT"], uv=2.4, skip_bottom=False)
-    for wy0, wy1 in [(-18.6, -12.8), (-12.2, -6.3), (-5.7, 0.7), (1.3, 7.7), (8.3, 13.7), (14.3, 18.6)]:
+    sp_w_orig = sp_c - u0 * (sp_hx + 0.02) + UP * sp_zg
+    for pil_y in (-sp_hy, -sp_hy * 0.66, -sp_hy * 0.33, 0.5, sp_hy * 0.33, sp_hy * 0.66, sp_hy):
+        ab.add_obox(sp_c, u0, n0, -sp_hx - 0.32, -sp_hx + 0.02, pil_y - 0.28, pil_y + 0.28, sp_zg + 0.30, sp_zg + 3.50, M["CONC_LIGHT"], uv=2.4, skip_bottom=False)
+    for wy0, wy1 in [(-sp_hy + 0.4, -sp_hy * 0.67), (-sp_hy * 0.64, -sp_hy * 0.33), (-sp_hy * 0.30, 0.7), (1.3, sp_hy * 0.33), (sp_hy * 0.36, sp_hy * 0.67), (sp_hy * 0.70, sp_hy - 0.4)]:
         twk.add_tha7_recessed_window(ab, sp_w_orig - u0 * 0.06, n0, wy0, wy1, 0.40, 2.92, M["WIN_THA7"], M["DARK_STEEL"], M["GALV_STEEL"], seed=870 + int(wy0 * 2), kind="office", mode="surface", spandrel_mat=M["SPANDREL"], frame_mat=M["DARK_STEEL"], n_bays_x=max(2, int(round((wy1 - wy0) / 1.8))))
     twk.add_tha7_recessed_window(ab, sp_n_orig, -u0, -3.8, 3.8, 0.10, 2.92, M["WIN_THA7"], M["GALV_STEEL"], None, seed=877, kind="office", mode="surface", frame_mat=M["GALV_STEEL"], n_bays_x=4)
-    _dloc_sp = sp_c - n0 * 19.02
+    _dloc_sp = sp_c - n0 * (sp_hy + 0.02)
     _glz_sp = ts.surface_y(anc_x + _dloc_sp.x, anc_z - _dloc_sp.y, mode="max_ground") - ts.anc_y
     _add_wood_double_door(ab, _dloc_sp, -u0, -n0, 0.0, 0.95, 2.48, M, ground_lz=_glz_sp, frame_mat=M["GALV_STEEL"], depth_out=0.13, embed_bot=0.18)
-    ab.add_obox(sp_c, u0, n0, -4.4, 4.4, -20.3, -19.0, sp_zg + 2.94, sp_zg + 3.12, M["GALV_STEEL"], uv=2.0, skip_bottom=False)
+    ab.add_obox(sp_c, u0, n0, -4.4, 4.4, -sp_hy - 1.3, -sp_hy, sp_zg + 2.94, sp_zg + 3.12, M["GALV_STEEL"], uv=2.0, skip_bottom=False)
     # Rear (south) clerestory ribbon on upper white hall
-    s_hall_orig = uh_c + n0 * 13.52 + UP * sp_zg
-    twk.add_tha7_recessed_window(ab, s_hall_orig, u0, -18.5, 18.5, 4.4, 5.8, M["WIN_THA7"], M["DARK_STEEL"], M["GALV_STEEL"], seed=882, kind="office", mode="surface", spandrel_mat=M["SPANDREL"], frame_mat=M["DARK_STEEL"], n_bays_x=12)
-    ub.record_collision(boxes, "eks_sporthalle_33_fea", "sports_hall", sp_cx, sp_cz, 48.0, 38.0, 0.0, sp_ymin, 6.8)
+    s_hall_orig = uh_c + n0 * 14.52 + UP * sp_zg
+    twk.add_tha7_recessed_window(ab, s_hall_orig, u0, -19.5, 19.5, 5.4, 7.1, M["WIN_THA7"], M["DARK_STEEL"], M["GALV_STEEL"], seed=882, kind="office", mode="surface", spandrel_mat=M["SPANDREL"], frame_mat=M["DARK_STEEL"], n_bays_x=12)
+    ub.record_collision(boxes, "eks_sporthalle_33_fea", "sports_hall", sp_cx, sp_cz, sp_L, sp_W, 0.0, sp_ymin, 9.0)
 
     # Lush Sunlit Mowed Grassy Berm rising right from the back edge of the 2.25m FEA grey-paver sidewalk (wz=-349.6 -> -328.0: 1:1 step_82.png!)
     mx_vals = np.linspace(-152.0, -62.0, 20)
-    mz_vals = np.linspace(-349.5, -327.0, 8)
+    mz_vals = np.linspace(-349.5, -332.5, 8)
     m_grid = {}
     for iz_m, wz in enumerate(mz_vals):
         v_t = iz_m / (len(mz_vals) - 1)
@@ -1169,7 +1204,6 @@ def build_sector_2a_eks_sporthalle_hero(anchor, asph, boxes):
     eks_g_xs = np.linspace(-188.0, -112.0, 16)
     _add_terrain_strip(ab, ts, asph, [(x, -349.6) for x in eks_g_xs], [(x, -304.0) for x in eks_g_xs], M["LAWN_GRASS"], dz=0.018, uv_scale=4.2, check_asph=True, pad_m=0.008)
     # Dense continuous shrub & dark-plum bush wall behind berm crest screening right red EKS school wing (1:1 step_82.png!)
-    ub.add_autumn_shrub_cluster(ab, ub.world_to_local(ts, -109.2, -329.0, dz=0.45, mode="max_ground"), radius=2.8, height=3.3, M=M, seed=885, n_cards=46, asph=asph, ts=ts)
     for si, (sx, sz, sr, sh) in enumerate([
         (-116.5, -333.2, 3.2, 2.75), (-121.0, -333.8, 3.5, 3.05), (-125.8, -334.6, 3.6, 3.20),
         (-131.0, -335.5, 3.7, 3.30), (-136.5, -336.5, 3.7, 3.35), (-142.5, -337.6, 3.6, 3.25),
@@ -1643,7 +1677,7 @@ def build_sector_3a_genohotel_hero(anchor, asph, boxes):
     ub.record_collision(boxes, "genohotel_sw_glass_pavilion", "hotel", pv_cx, pv_cz, pv_L, pv_W, pv_yaw, pv_ymin, 9.1)
 
     # D. Western GenoHotel Annex Wings (PBR stucco + PBR dark slate roof + gutters & downspouts!)
-    for ai, (ax, az, aL, aW, ayaw) in enumerate([(-441.5, -439.0, 36.0, 14.0, 0.62), (-447.0, -408.0, 30.0, 13.5, 0.62)]):
+    for ai, (ax, az, aL, aW, ayaw) in enumerate([(-440.0, -438.8, 39.5, 15.3, 0.571), (-456.7, -414.3, 39.5, 15.3, 0.571), (-472.9, -389.1, 39.5, 15.3, 0.571)]):
         au, an = ub.yaw_axes(ayaw)
         aymin, aymax = ub.min_corner_y(ts, ax, az, aL, aW, ayaw)
         ac = Vector((ax - anc_x, -(az - anc_z), 0.0))
@@ -1926,6 +1960,30 @@ def build_sector_houses_subset(sector_id, anchor, bldgs, asph, boxes, seed_base=
     is_glatzer = (sector_id == "bz_z1_glatzer_west_houses")
     if is_glatzer:
         bldgs = _sanitize_glatzer_buildings(bldgs)
+    if sector_id == "bz_z1_north_altenritter_houses":
+        # Missing OSM/FSB Altenbaunaer Strasse row houses 28/29/30/32/34 (footprints already masked by
+        # adjacent mz08/historic entries; built here without duplicate masks to keep 0 cross-entry overlap)
+        _extra_north = [
+            ("north_alt_28", 13.0, -813.2, 9.0, 7.8, math.radians(-57.7), 10.4, 8.2, "31", 71.0),
+            ("north_alt_29", 83.8, -813.74, 10.1, 9.3, math.radians(8.1), 12.2, 9.8, "29", 92.0),
+            ("north_alt_30", 20.57, -808.53, 9.3, 8.5, math.radians(121.8), 10.3, 8.0, "30", 79.0),
+            ("north_alt_32", 31.46, -803.46, 8.5, 8.1, math.radians(21.6), 9.5, 7.0, "32", 69.0),
+            ("north_alt_34", 43.1, -797.0, 11.0, 8.8, math.radians(17.5), 9.1, 7.3, "34", 112.0),
+        ]
+        for bid, cx_n, cz_n, Ln, Wn, yaw_n, ht_n, he_n, hn_n, ar_n in _extra_north:
+            ca_n, sa_n = math.cos(yaw_n), math.sin(yaw_n)
+            hx_n, hz_n = 0.5 * Ln, 0.5 * Wn
+            poly_n = [[round(cx_n - hx_n * ca_n + hz_n * sa_n, 2), round(cz_n - hx_n * sa_n - hz_n * ca_n, 2)],
+                      [round(cx_n + hx_n * ca_n + hz_n * sa_n, 2), round(cz_n + hx_n * sa_n - hz_n * ca_n, 2)],
+                      [round(cx_n + hx_n * ca_n - hz_n * sa_n, 2), round(cz_n + hx_n * sa_n + hz_n * ca_n, 2)],
+                      [round(cx_n - hx_n * ca_n - hz_n * sa_n, 2), round(cz_n - hx_n * sa_n + hz_n * ca_n, 2)]]
+            bldgs.append({
+                "id": bid, "cx": cx_n, "cz": cz_n, "area": ar_n,
+                "street": "Altenbaunaer Strasse", "house_num": hn_n,
+                "style": "north_hessian_house", "poly": poly_n,
+                "wings": [{"cx": cx_n, "cz": cz_n, "L": Ln, "W": Wn, "yaw": yaw_n, "h_tot": ht_n, "h_eave": he_n}],
+                "masks": [],
+            })
 
     def _pt_in_any_bldg(px, pz, pad=0.55):
         for bb in bldgs:
