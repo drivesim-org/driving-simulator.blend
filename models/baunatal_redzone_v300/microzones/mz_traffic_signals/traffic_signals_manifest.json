@@ -9,7 +9,7 @@
  "anchor_y": 213.5804,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_traffic_signals_de.glb",
- "glb_size_mib": 1.6605,
+ "glb_size_mib": 1.6967,
  "counts": {
   "junctions": 19,
   "cantilever_masts": 19,
@@ -17,11 +17,11 @@
   "signal_heads": 57,
   "ped_signal_heads": 42,
   "anforderungstaster": 61,
-  "stvo_signs": 42
+  "stvo_signs": 61
  },
- "vertices": 22244,
- "vertices_unwelded": 67370,
- "triangles": 30322,
+ "vertices": 22632,
+ "vertices_unwelded": 68478,
+ "triangles": 30848,
  "materials": [
   "TS_ConcreteFootingDE",
   "TS_GalvSteelDE",
@@ -30,8 +30,8 @@
   "TS_LensRedLitDE",
   "TS_LensAmberOffDE",
   "TS_LensGreenOffDE",
-  "TS_SignalYellowDE",
   "TS_SignsAtlasDE",
+  "TS_SignalYellowDE",
   "TS_PedAtlasDE",
   "TS_LensRedOffDE",
   "TS_LensGreenLitDE"
@@ -196,7 +196,7 @@
      "z": -642.85,
      "y_ref": 206.3437,
      "y_bot": 205.0198,
-     "yaw_deg": 45.0,
+     "yaw_deg": 105.0,
      "ped_state": "green",
      "pole_top_rel": 3.545
     },
@@ -259,11 +259,11 @@
      "pole_top_rel": 3.545
     },
     {
-     "x": 538.85,
-     "z": -303.8,
-     "y_ref": 213.1605,
-     "y_bot": 211.9765,
-     "yaw_deg": 195.0,
+     "x": 533.85,
+     "z": -297.8,
+     "y_ref": 213.3394,
+     "y_bot": 211.8629,
+     "yaw_deg": 135.0,
      "ped_state": "red",
      "pole_top_rel": 3.545
     }
@@ -299,11 +299,11 @@
    },
    "peds": [
     {
-     "x": 379.467,
-     "z": -311.524,
-     "y_ref": 214.1789,
-     "y_bot": 212.9828,
-     "yaw_deg": 15.0,
+     "x": 380.14,
+     "z": -298.31,
+     "y_ref": 214.4939,
+     "y_bot": 213.0824,
+     "yaw_deg": 60.0,
      "ped_state": "green",
      "pole_top_rel": 3.545
     }
@@ -376,9 +376,9 @@
    ],
    "mast": {
     "x": -337.95,
-    "z": -353.4,
-    "y_ref": 225.4573,
-    "y_bot": 224.1514,
+    "z": -353.65,
+    "y_ref": 225.3837,
+    "y_bot": 224.0778,
     "boom_yaw_deg": 75.0,
     "boom_len": 4.65,
     "head_offsets": [
@@ -393,7 +393,7 @@
     "mast_top_rel": 6.906,
     "max_road_y": 225.4852,
     "overhead_head_bottom_rel": 5.91,
-    "overhead_min_clearance_m": 5.882
+    "overhead_min_clearance_m": 5.809
    },
    "peds": [
     {
@@ -514,9 +514,9 @@
     },
     {
      "x": 987.2,
-     "z": -142.8,
-     "y_ref": 203.1218,
-     "y_bot": 202.0295,
+     "z": -142.0,
+     "y_ref": 203.2006,
+     "y_bot": 201.9273,
      "yaw_deg": 0.0,
      "ped_state": "red",
      "pole_top_rel": 3.545
@@ -562,11 +562,11 @@
      "pole_top_rel": 3.545
     },
     {
-     "x": 1073.3,
+     "x": 1074.1,
      "z": 213.65,
-     "y_ref": 200.7918,
-     "y_bot": 199.7326,
-     "yaw_deg": 345.0,
+     "y_ref": 200.857,
+     "y_bot": 199.5643,
+     "yaw_deg": 0.0,
      "ped_state": "red",
      "pole_top_rel": 3.545
     }
@@ -580,10 +580,10 @@
     -27.8
    ],
    "mast": {
-    "x": 989.5,
+    "x": 989.25,
     "z": -21.3,
-    "y_ref": 203.235,
-    "y_bot": 201.934,
+    "y_ref": 203.1629,
+    "y_bot": 201.8618,
     "boom_yaw_deg": 15.0,
     "boom_len": 4.65,
     "head_offsets": [
@@ -598,7 +598,7 @@
     "mast_top_rel": 6.906,
     "max_road_y": 203.2623,
     "overhead_head_bottom_rel": 5.91,
-    "overhead_min_clearance_m": 5.883
+    "overhead_min_clearance_m": 5.811
    },
    "peds": [
     {
@@ -727,10 +727,10 @@
     177.8
    ],
    "mast": {
-    "x": 703.12,
-    "z": 187.125,
-    "y_ref": 211.5144,
-    "y_bot": 210.31,
+    "x": 703.4,
+    "z": 188.5,
+    "y_ref": 211.4493,
+    "y_bot": 210.2094,
     "boom_yaw_deg": 45.0,
     "boom_len": 4.65,
     "head_offsets": [
@@ -738,31 +738,31 @@
      3.85
     ],
     "face_dir": [
-     -0.70711,
-     0.70711
+     0.70711,
+     -0.70711
     ],
     "main_state": "green",
     "mast_top_rel": 6.906,
     "max_road_y": 211.6398,
     "overhead_head_bottom_rel": 5.91,
-    "overhead_min_clearance_m": 5.785
+    "overhead_min_clearance_m": 5.72
    },
    "peds": [
     {
-     "x": 696.283,
-     "z": 189.074,
-     "y_ref": 211.5483,
-     "y_bot": 210.4293,
-     "yaw_deg": 180.0,
+     "x": 704.5,
+     "z": 193.0,
+     "y_ref": 211.3867,
+     "y_bot": 210.098,
+     "yaw_deg": 0.0,
      "ped_state": "red",
      "pole_top_rel": 3.545
     },
     {
-     "x": 713.054,
-     "z": 185.354,
-     "y_ref": 211.3929,
-     "y_bot": 210.1776,
-     "yaw_deg": 165.0,
+     "x": 711.0,
+     "z": 188.5,
+     "y_ref": 211.4245,
+     "y_bot": 210.1184,
+     "yaw_deg": 105.0,
      "ped_state": "red",
      "pole_top_rel": 3.545
     }
@@ -777,9 +777,9 @@
    ],
    "mast": {
     "x": 659.911,
-    "z": 201.329,
-    "y_ref": 212.4231,
-    "y_bot": 211.3585,
+    "z": 201.45,
+    "y_ref": 212.4241,
+    "y_bot": 211.3595,
     "boom_yaw_deg": 225.0,
     "boom_len": 4.65,
     "head_offsets": [
@@ -787,14 +787,14 @@
      3.85
     ],
     "face_dir": [
-     -0.70711,
-     0.70711
+     0.70711,
+     -0.70711
     ],
     "main_state": "red",
     "mast_top_rel": 6.906,
     "max_road_y": 212.6982,
     "overhead_head_bottom_rel": 5.91,
-    "overhead_min_clearance_m": 5.635
+    "overhead_min_clearance_m": 5.636
    },
    "peds": [
     {
@@ -802,7 +802,7 @@
      "z": 207.72,
      "y_ref": 212.5629,
      "y_bot": 211.2563,
-     "yaw_deg": 0.0,
+     "yaw_deg": 255.0,
      "ped_state": "green",
      "pole_top_rel": 3.545
     }
@@ -933,9 +933,9 @@
    ],
    "mast": {
     "x": 1246.25,
-    "z": -591.6,
-    "y_ref": 204.8192,
-    "y_bot": 203.5141,
+    "z": -591.85,
+    "y_ref": 204.7459,
+    "y_bot": 203.4408,
     "boom_yaw_deg": 75.0,
     "boom_len": 4.65,
     "head_offsets": [
@@ -943,14 +943,14 @@
      3.85
     ],
     "face_dir": [
-     0.96593,
-     -0.25882
+     -0.96593,
+     0.25882
     ],
     "main_state": "green",
     "mast_top_rel": 6.906,
     "max_road_y": 204.8474,
     "overhead_head_bottom_rel": 5.91,
-    "overhead_min_clearance_m": 5.882
+    "overhead_min_clearance_m": 5.809
    },
    "peds": [
     {

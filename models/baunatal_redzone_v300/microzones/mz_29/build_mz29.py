@@ -1182,6 +1182,16 @@ def build_scene():
     ):
         cx, cz, L, W, yaw = HOUSES[key]
         fp = footprint_rotated(cx, cz, L, W, yaw)
+        # Ground envelope across rotated footprint: keep plinth clear of highest local FSB ground
+        gmin_e = float(footprint_min_ground_y(scene.fsb, cx, cz, footprint_r=1.0))
+        gsamp = [(cx, cz)] + list(fp)
+        for _i in range(4):
+            _a, _b = fp[_i], fp[(_i + 1) % 4]
+            gsamp.append((0.5 * (_a[0] + _b[0]), 0.5 * (_a[1] + _b[1])))
+        for px, pz in gsamp:
+            gmin_e = min(gmin_e, float(footprint_min_ground_y(scene.fsb, px, pz, footprint_r=0.8)))
+        gmax_e = max(float(sample_ground_y(scene.fsb, px, pz)) for px, pz in gsamp)
+        plinth_h = max(float(plinth_h), round(gmax_e + 0.12 - gmin_e, 2))
         bld = scene.add_building(
             fp, floors=floors, floor_h=floor_h, roof=roof, roof_mat=roof_mat,
             wall_mat=wall_mat, plinth_h=plinth_h, mask=True, collider=True, name=name,

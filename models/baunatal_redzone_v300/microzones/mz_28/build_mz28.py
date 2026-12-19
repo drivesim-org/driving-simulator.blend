@@ -1356,6 +1356,18 @@ def build_scene():
     # ------------------------------------------------------------------
     # D) 13 Detailed Hessian Homes / Garages
     # ------------------------------------------------------------------
+    def _ground_clear_plinth(x0, x1, z0, z1, base_plinth_h):
+        """Raise plinth_h so the plinth top clears the highest rendered FSB ground
+        across the footprint (prevents slopes burying doors/garage bays)."""
+        cx_g, cz_g = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
+        gmin_e = float(footprint_min_ground_y(scene.fsb, cx_g, cz_g, footprint_r=1.0))
+        gsamp = [(cx_g, cz_g), (x0, z0), (x1, z0), (x1, z1), (x0, z1),
+                 (cx_g, z0), (cx_g, z1), (x0, cz_g), (x1, cz_g)]
+        for px, pz in gsamp:
+            gmin_e = min(gmin_e, float(footprint_min_ground_y(scene.fsb, px, pz, footprint_r=0.8)))
+        gmax_e = max(float(sample_ground_y(scene.fsb, px, pz)) for px, pz in gsamp)
+        return max(float(base_plinth_h), round(gmax_e + 0.12 - gmin_e, 2))
+
     def make_windowed_house(
         name, x0, x1, z0, z1, floors, floor_h, roof, roof_mat, wall_mat, plinth_h,
         front_face, front_bays_upper, front_bays_ground, side_bays,
@@ -1363,6 +1375,7 @@ def build_scene():
         stair_top="semicircular_arch", balcony_face=None, balcony_bays=(1,), balcony_floors=(1,),
         garage_face=None, garage_u=None, curtain_face=None, door_canopy=True,
     ):
+        plinth_h = _ground_clear_plinth(x0, x1, z0, z1, plinth_h)
         fp = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
         bld = scene.add_building(
             fp, floors=floors, floor_h=floor_h, roof=roof, roof_mat=roof_mat,
@@ -1406,6 +1419,7 @@ def build_scene():
     def make_garage(name, x0, x1, z0, z1, floor_h=2.55, plinth_h=0.18,
                     wall_mat="plaster_grey_de", garage_face="S", garage_u=None,
                     win_count=(1, 1, 1)):
+        plinth_h = _ground_clear_plinth(x0, x1, z0, z1, plinth_h)
         fp = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
         bld = scene.add_building(
             fp, floors=1, floor_h=floor_h, roof="flat", roof_mat="roof_clay_de",

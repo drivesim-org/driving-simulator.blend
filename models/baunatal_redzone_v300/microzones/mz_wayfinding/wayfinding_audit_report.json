@@ -27,7 +27,7 @@
  "pole_top_violations": 0,
  "min_standoff_gap_m": 0.068,
  "min_pole_top_margin_m": 0.056,
- "min_furniture_clearance_m": 2.26,
+ "min_furniture_clearance_m": 2.31,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
  "registered_entries": 2530,
@@ -99,13 +99,13 @@
   {
    "id": "wf_st_tha_curve",
    "kind": "street_plaque",
-   "x": 599.65,
-   "z": 208.6,
-   "gap_m": -1.2857,
-   "d_furn": 2.26,
+   "x": 601.5,
+   "z": 206.5,
+   "gap_m": -1.3054,
+   "d_furn": 3.77,
    "standoff_gap_m": 0.068,
-   "pole_top_rel": 2.5941,
-   "plate_top_rel": 2.6501,
+   "pole_top_rel": 2.5943,
+   "plate_top_rel": 2.6503,
    "pole_top_margin_m": 0.056
   },
   {
@@ -460,12 +460,12 @@
    "id": "wf_st_sds_west",
    "kind": "street_plaque",
    "x": -378.5,
-   "z": -454.0,
+   "z": -455.0,
    "gap_m": -0.9465,
-   "d_furn": 44.42,
+   "d_furn": 44.52,
    "standoff_gap_m": 0.068,
-   "pole_top_rel": 2.5938,
-   "plate_top_rel": 2.6498,
+   "pole_top_rel": 2.5944,
+   "plate_top_rel": 2.6504,
    "pole_top_margin_m": 0.056
   },
   {
@@ -711,10 +711,10 @@
   {
    "id": "wf_st_zwehrener",
    "kind": "street_plaque",
-   "x": 1179.65,
+   "x": 1179.0,
    "z": -634.72,
-   "gap_m": -0.9289,
-   "d_furn": 5.45,
+   "gap_m": -1.3209,
+   "d_furn": 5.43,
    "standoff_gap_m": 0.068,
    "pole_top_rel": 2.5941,
    "plate_top_rel": 2.6501,
@@ -831,13 +831,13 @@
   {
    "id": "ww_cb_zob",
    "kind": "wegweiser_tower",
-   "x": 709.6,
-   "z": 45.6,
-   "gap_m": -1.0725,
-   "d_furn": 61.31,
+   "x": 724.0,
+   "z": 42.0,
+   "gap_m": -1.1304,
+   "d_furn": 67.8,
    "standoff_gap_m": 0.068,
-   "pole_top_rel": 3.61,
-   "plate_top_rel": 3.68,
+   "pole_top_rel": 3.6102,
+   "plate_top_rel": 3.6802,
    "pole_top_margin_m": 0.07
   },
   {
@@ -879,13 +879,13 @@
   {
    "id": "ww_markt_zob",
    "kind": "wegweiser_tower",
-   "x": 877.96,
-   "z": -27.94,
-   "gap_m": -0.9433,
-   "d_furn": 87.85,
+   "x": 880.0,
+   "z": -29.15,
+   "gap_m": -1.2979,
+   "d_furn": 89.89,
    "standoff_gap_m": 0.068,
-   "pole_top_rel": 4.0302,
-   "plate_top_rel": 4.1002,
+   "pole_top_rel": 4.0297,
+   "plate_top_rel": 4.0997,
    "pole_top_margin_m": 0.07
   },
   {
@@ -903,13 +903,13 @@
   {
    "id": "pk_parkhaus",
    "kind": "parkleit_board",
-   "x": 715.64,
-   "z": 52.59,
-   "gap_m": -1.1875,
-   "d_furn": 62.95,
+   "x": 720.5,
+   "z": 52.0,
+   "gap_m": -0.991,
+   "d_furn": 67.58,
    "standoff_gap_m": 0.068,
-   "pole_top_rel": 2.5646,
-   "plate_top_rel": 2.6296,
+   "pole_top_rel": 2.5648,
+   "plate_top_rel": 2.6298,
    "pole_top_margin_m": 0.065
   },
   {
@@ -974,5 +974,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 13.2
+ "elapsed_s": 15.7
 }

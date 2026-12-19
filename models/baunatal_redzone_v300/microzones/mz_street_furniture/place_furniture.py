@@ -85,7 +85,7 @@ SEEDS = [
     ("bench", "Stadtpark_Edge1",  "german_park_bench", 640.0, -656.0, (0, 90, 180, -90)),
     ("bench", "Stadtpark_Edge2",  "german_park_bench", 663.0, -654.0, (0, 90, 180, -90)),
     ("bench", "Kirchbaunaer_S",   "german_park_bench", 1002.0, -275.0, (0, 90, 180, -90)),
-    ("bench", "Altenbauna_W",     "german_park_bench", 1002.0, -620.0, (0, 90, 180, -90)),
+    ("bench", "Altenbauna_W",     "german_park_bench", 1004.0, -619.0, (-90,)),
     ("bench", "TheodorHeuss_Mid", "german_park_bench", 856.0, 274.0, (0, 90, 180, -90)),
 
     # --- 5. Hex Concrete Flower Planters (alpha-MASK shrub only) ---
@@ -93,7 +93,7 @@ SEEDS = [
     ("planter", "FEA_E_Plaza",   "hex_concrete_planter", 663.0, -341.0, (0,)),
     ("planter", "Stadtmitte_W1", "hex_concrete_planter", 500.0, 16.0,   (0,)),
     ("planter", "Stadtmitte_W2", "hex_concrete_planter", 508.0, 43.0,   (0,)),
-    ("planter", "Stadtmitte_E1", "hex_concrete_planter", 712.0, 42.0,   (0,)),
+    ("planter", "Stadtmitte_E1", "hex_concrete_planter", 725.0, 39.5,   (0,)),
     ("planter", "Kirchbaunaer1", "hex_concrete_planter", 999.0, -266.0, (0,)),
     ("planter", "Kirchbaunaer2", "hex_concrete_planter", 1002.0, -251.0, (0,)),
     ("planter", "Altenbauna1",   "hex_concrete_planter", 1150.0, -624.0, (0,)),

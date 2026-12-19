@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.9612,
+    "size_mib": 1.9628,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -23,7 +23,7 @@
     "wavy_curb_max_curv": 0.00901,
     "max_parking_above_fsb_m": 0.0,
     "wheel_sink_m": 0.0,
-    "min_lamp_sep_m": 12.43,
+    "min_lamp_sep_m": 14.63,
     "mask_overlaps": 0,
     "alpha_mask_mats": 3,
     "has_tha7": true,
@@ -42,7 +42,7 @@
       "width": 8.4,
       "yawDeg": 0.0,
       "baseY": 211.857,
-      "height": 9.76,
+      "height": 10.15,
       "aabb": [
         1017.5,
         1027.5,
@@ -724,8 +724,8 @@
   ],
   "lamp_positions": [
     [
-      1123.5,
-      -662.0
+      1121.0,
+      -671.0
     ],
     [
       1131.31,
@@ -1090,10 +1090,10 @@
           -676.0,
           -667.6
         ],
-        "plinth_h": 1.24,
+        "plinth_h": 1.63,
         "gmin": 211.857,
-        "plinth_top_y": 213.097,
-        "eave_y": 219.097,
+        "plinth_top_y": 213.487,
+        "eave_y": 219.487,
         "roof_h": 2.52,
         "front_face": "S",
         "door_xz": [

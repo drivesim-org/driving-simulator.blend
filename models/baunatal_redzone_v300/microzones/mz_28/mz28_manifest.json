@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.4735,
+    "size_mib": 2.4767,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -132,7 +132,7 @@
       "width": 4.4,
       "yawDeg": 0.0,
       "baseY": 207.184,
-      "height": 8.35,
+      "height": 8.66,
       "aabb": [
         1158.2,
         1170.2,
@@ -204,7 +204,7 @@
       "width": 2.7,
       "yawDeg": 0.0,
       "baseY": 206.942,
-      "height": 3.35,
+      "height": 3.48,
       "aabb": [
         1191.8,
         1200.6,
@@ -240,7 +240,7 @@
       "width": 2.2,
       "yawDeg": 0.0,
       "baseY": 208.398,
-      "height": 8.1,
+      "height": 9.17,
       "aabb": [
         1157.4,
         1164.8,
@@ -276,7 +276,7 @@
       "width": 4.5,
       "yawDeg": 0.0,
       "baseY": 212.14,
-      "height": 8.3,
+      "height": 8.54,
       "aabb": [
         1081.6,
         1090.0,
@@ -348,7 +348,7 @@
       "width": 4.3,
       "yawDeg": 0.0,
       "baseY": 210.793,
-      "height": 8.12,
+      "height": 8.2,
       "aabb": [
         1103.0,
         1111.2,
@@ -420,7 +420,7 @@
       "width": 6.0,
       "yawDeg": 0.0,
       "baseY": 211.97,
-      "height": 8.45,
+      "height": 8.65,
       "aabb": [
         1084.8,
         1096.5,
@@ -528,7 +528,7 @@
       "width": 1.8,
       "yawDeg": 0.0,
       "baseY": 209.813,
-      "height": 3.05,
+      "height": 3.59,
       "aabb": [
         1122.2,
         1126.2,
@@ -564,7 +564,7 @@
       "width": 4.0,
       "yawDeg": 90.0,
       "baseY": 211.304,
-      "height": 3.29,
+      "height": 3.98,
       "aabb": [
         1134.8,
         1138.8,

@@ -81,6 +81,35 @@ def boxes_overlap(a, b):
     return a[0] < b[1] and a[1] > b[0] and a[2] < b[3] and a[3] > b[2]
 
 
+
+def build_landmark_colliders(man):
+    """Convert manifest collision_boxes into landmarks.json collisionBoxes schema."""
+    out = []
+    for bx in man.get("collision_boxes", []) or []:
+        try:
+            cx = round(float(bx["cx"]), 3)
+            cz = round(float(bx["cz"]), 3)
+            L = round(float(bx["length"]), 3)
+            W = round(float(bx["width"]), 3)
+            yaw = round(float(bx.get("yawDeg", 0.0)), 2)
+            base_y = float(bx.get("baseY", 0.0))
+            h = float(bx.get("height", 0.0))
+        except Exception:
+            continue
+        if L <= 0.0 or W <= 0.0 or h < 0.3:
+            continue
+        rad = math.radians(yaw)
+        ca, sa = abs(math.cos(rad)), abs(math.sin(rad))
+        rx = 0.5 * L * ca + 0.5 * W * sa
+        rz = 0.5 * L * sa + 0.5 * W * ca
+        out.append({
+            "cx": cx, "cz": cz, "length": L, "width": W, "yawDeg": yaw,
+            "minX": round(cx - rx, 3), "maxX": round(cx + rx, 3),
+            "minZ": round(cz - rz, 3), "maxZ": round(cz + rz, 3),
+            "minY": round(base_y - 0.5, 3), "maxY": round(base_y + h, 3),
+        })
+    return out
+
 def main():
     dry_run = "--dry-run" in sys.argv
     errors = []
@@ -271,6 +300,7 @@ def main():
         "radius": float(man.get("radius", 380.0)),
         "masks": new_masks,
         "clearTrees": new_masks,
+        "collisionBoxes": build_landmark_colliders(man),
     }
     own_entries = [main_entry] + tree_entries
 

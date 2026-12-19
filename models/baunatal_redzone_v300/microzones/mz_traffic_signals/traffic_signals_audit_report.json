@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_traffic_signals_de",
  "errors": [],
- "size_mib": 1.6605,
+ "size_mib": 1.6967,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_traffic_signals/exports/bz_redzone_traffic_signals_de.glb",
   "errors": [],
-  "size_mib": 1.661,
+  "size_mib": 1.697,
   "image_count": 11,
   "mesh_count": 1,
   "material_count": 12
@@ -13,22 +13,22 @@
  "material_count": 12,
  "image_count": 11,
  "normal_materials": 3,
- "vertices": 46415,
+ "vertices": 47500,
  "primitives": 12,
  "tha57_vertex_hits": 0,
  "zob_inner_vertex_hits": 0,
  "mask_outside_vertices": 0,
  "road_hits": 0,
  "road_hits_low_lt_5_20m": 0,
- "road_hits_all_heights_overhead": 12574,
+ "road_hits_all_heights_overhead": 12538,
  "road_clearance_pad50_hits_low": 0,
- "min_overhead_clearance_m": 5.5325,
+ "min_overhead_clearance_m": 5.5273,
  "min_overhead_clearance_sample": [
-  658.36,
+  658.15,
   218.33,
-  199.59,
-  212.8,
-  "TS_SignWhiteDE"
+  199.92,
+  212.81,
+  "TS_SignalBlackDE"
  ],
  "max_levitation_gap_m": -1.05,
  "levitation_issues": 0,
@@ -45,7 +45,7 @@
   "signal_heads": 57,
   "ped_signal_heads": 42,
   "anforderungstaster": 61,
-  "stvo_signs": 42
+  "stvo_signs": 61
  },
  "total_junctions": 19,
  "anchor_xz": [
@@ -62,7 +62,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 210.308,
-   "glb_shaft_top_y": 213.883,
+   "glb_shaft_top_y": 214.688,
    "overhead_min_clearance_m": 5.832,
    "overhead_sample": [
     611.53,
@@ -79,7 +79,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 208.84,
-   "glb_shaft_top_y": 212.415,
+   "glb_shaft_top_y": 213.22,
    "overhead_min_clearance_m": 5.835,
    "overhead_sample": [
     881.78,
@@ -96,7 +96,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 206.35,
-   "glb_shaft_top_y": 209.925,
+   "glb_shaft_top_y": 210.73,
    "overhead_min_clearance_m": 5.866,
    "overhead_sample": [
     1092.53,
@@ -113,7 +113,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 211.981,
-   "glb_shaft_top_y": 216.754,
+   "glb_shaft_top_y": 217.559,
    "overhead_min_clearance_m": 5.634,
    "overhead_sample": [
     531.17,
@@ -130,7 +130,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 214.189,
-   "glb_shaft_top_y": 217.764,
+   "glb_shaft_top_y": 218.569,
    "overhead_min_clearance_m": 5.69,
    "overhead_sample": [
     386.12,
@@ -147,7 +147,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 209.875,
-   "glb_shaft_top_y": 213.45,
+   "glb_shaft_top_y": 214.255,
    "overhead_min_clearance_m": 6.031,
    "overhead_sample": [
     825.95,
@@ -160,16 +160,16 @@
   {
    "id": "fea_sds_west",
    "x": -337.95,
-   "z": -353.4,
+   "z": -353.65,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 225.492,
-   "glb_shaft_top_y": 229.067,
-   "overhead_min_clearance_m": 5.902,
+   "glb_bottom_y": 225.419,
+   "glb_shaft_top_y": 229.799,
+   "overhead_min_clearance_m": 5.824,
    "overhead_sample": [
     -337.65,
-    231.37,
-    -351.65,
+    231.29,
+    -351.9,
     225.47
    ],
    "n_peds": 2
@@ -181,7 +181,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 211.812,
-   "glb_shaft_top_y": 215.387,
+   "glb_shaft_top_y": 216.192,
    "overhead_min_clearance_m": 5.814,
    "overhead_sample": [
     708.52,
@@ -198,7 +198,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 203.523,
-   "glb_shaft_top_y": 207.098,
+   "glb_shaft_top_y": 207.903,
    "overhead_min_clearance_m": 6.032,
    "overhead_sample": [
     983.2,
@@ -215,7 +215,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 201.145,
-   "glb_shaft_top_y": 204.72,
+   "glb_shaft_top_y": 205.525,
    "overhead_min_clearance_m": 5.911,
    "overhead_sample": [
     1082.56,
@@ -227,18 +227,18 @@
   },
   {
    "id": "kirchbaunaer_stadtmitte",
-   "x": 989.5,
+   "x": 989.25,
    "z": -21.3,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 203.27,
-   "glb_shaft_top_y": 206.845,
-   "overhead_min_clearance_m": 5.891,
+   "glb_bottom_y": 203.198,
+   "glb_shaft_top_y": 207.578,
+   "overhead_min_clearance_m": 5.816,
    "overhead_sample": [
-    991.24,
-    209.15,
+    990.99,
+    209.07,
     -20.97,
-    203.25
+    203.26
    ],
    "n_peds": 2
   },
@@ -249,7 +249,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 203.765,
-   "glb_shaft_top_y": 207.34,
+   "glb_shaft_top_y": 208.145,
    "overhead_min_clearance_m": 5.792,
    "overhead_sample": [
     1043.95,
@@ -266,7 +266,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 214.377,
-   "glb_shaft_top_y": 217.952,
+   "glb_shaft_top_y": 218.757,
    "overhead_min_clearance_m": 5.95,
    "overhead_sample": [
     563.19,
@@ -278,35 +278,35 @@
   },
   {
    "id": "tha_beethoven_w",
-   "x": 703.12,
-   "z": 187.12,
+   "x": 703.4,
+   "z": 188.5,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 211.549,
-   "glb_shaft_top_y": 215.124,
-   "overhead_min_clearance_m": 5.821,
+   "glb_bottom_y": 211.484,
+   "glb_shaft_top_y": 215.864,
+   "overhead_min_clearance_m": 5.783,
    "overhead_sample": [
-    704.84,
-    217.42,
-    188.66,
-    211.6
+    705.81,
+    217.36,
+    191.14,
+    211.58
    ],
    "n_peds": 2
   },
   {
    "id": "tha_kkw",
    "x": 659.91,
-   "z": 201.33,
+   "z": 201.45,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 211.359,
-   "glb_shaft_top_y": 216.033,
-   "overhead_min_clearance_m": 5.533,
+   "glb_bottom_y": 211.36,
+   "glb_shaft_top_y": 216.839,
+   "overhead_min_clearance_m": 5.527,
    "overhead_sample": [
-    658.36,
+    658.15,
     218.33,
-    199.59,
-    212.8
+    199.92,
+    212.81
    ],
    "n_peds": 1
   },
@@ -317,7 +317,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 213.95,
-   "glb_shaft_top_y": 217.525,
+   "glb_shaft_top_y": 218.33,
    "overhead_min_clearance_m": 6.05,
    "overhead_sample": [
     598.5,
@@ -334,7 +334,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 204.921,
-   "glb_shaft_top_y": 208.496,
+   "glb_shaft_top_y": 209.301,
    "overhead_min_clearance_m": 5.841,
    "overhead_sample": [
     1190.15,
@@ -347,16 +347,16 @@
   {
    "id": "alt_nordhoff_ne",
    "x": 1246.25,
-   "z": -591.6,
+   "z": -591.85,
    "gap_m": -1.05,
    "bury_m": 1.05,
-   "glb_bottom_y": 204.854,
-   "glb_shaft_top_y": 208.429,
-   "overhead_min_clearance_m": 5.883,
+   "glb_bottom_y": 204.781,
+   "glb_shaft_top_y": 209.161,
+   "overhead_min_clearance_m": 5.809,
    "overhead_sample": [
-    1247.19,
-    210.73,
-    -587.58,
+    1247.48,
+    210.66,
+    -587.9,
     204.85
    ],
    "n_peds": 2
@@ -368,7 +368,7 @@
    "gap_m": -1.05,
    "bury_m": 1.05,
    "glb_bottom_y": 213.414,
-   "glb_shaft_top_y": 216.989,
+   "glb_shaft_top_y": 217.794,
    "overhead_min_clearance_m": 6.034,
    "overhead_sample": [
     559.08,
@@ -380,5 +380,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 24.3
+ "elapsed_s": 21.7
 }

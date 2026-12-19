@@ -505,10 +505,12 @@ def main():
             failed.append(j["id"])
             continue
         used = [(mast["x"], mast["z"])]
+        mast["add_stvo"] = j.get("add_stvo", "none")
         peds = pl.find_peds(j, mast, used, g)
         item = {
             "id": j["id"], "name": j["name"], "center": list(j["center"]),
             "priority": j["priority"], "mast": mast, "peds": peds,
+            "add_stvo": j.get("add_stvo", "none"),
         }
         out_juncs.append(item)
         used_all.append((mast["x"], mast["z"]))

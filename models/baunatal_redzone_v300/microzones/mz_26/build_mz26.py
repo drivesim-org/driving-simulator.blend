@@ -1030,7 +1030,12 @@ def build_house(scene, h):
     cx, cz = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
     corners = fp
     gmin = compute_mapkit_gmin(scene.fsb, corners, cx, cz)
-    max_h = max(scene.fsb.hgt_at(float(px), float(pz)) for px, pz in corners)
+    samp_gs = [(cx, cz)]
+    for i in range(4):
+        a, b = fp[i], fp[(i + 1) % 4]
+        samp_gs.append(a)
+        samp_gs.append((0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])))
+    max_h = max(float(sample_ground_y(scene.fsb, float(px), float(pz))) for px, pz in samp_gs)
     plinth_h = max(0.80, round(max_h + 0.12 - gmin, 2))
     bld = scene.add_building(
         fp, floors=int(h["floors"]), floor_h=float(h["floor_h"]), roof=h["roof"],
@@ -1836,9 +1841,9 @@ def build_scene():
     # ------------------------------------------------------------------
     for li, (lx, lz) in enumerate(layout["lamps"]):
         lx, lz = float(lx), float(lz)
-        # Relocate the SE-corner lamp away from legacy Z4 lamps (>= 9.5 m separation)
+        # Relocate the SE-corner lamp away from legacy Z4 lamps (>= 12 m separation)
         if abs(lx - 1128.75) < 0.2 and abs(lz + 669.72) < 0.2:
-            lx, lz = 1123.5, -662.0
+            lx, lz = 1121.0, -671.0
         if is_asphalt(scene.fsb, lx, lz):
             raise RuntimeError(f"Lamp {li} on asphalt ({lx},{lz})")
         scene.add_lamp_row([(lx, lz)], spacing=15.0, style="pilzleuchte",

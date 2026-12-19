@@ -1934,6 +1934,14 @@ def make_windowed_house(
         plinth_h = float(plinth_override)
     else:
         plinth_h = compute_plinth_h(scene.fsb, rect, min_h=plinth_min)
+    # Ensure plinth_top_y clears the highest rendered FSB ground under the footprint
+    # (even when plinth_override is supplied on sloped plots) so doors/garages never sink.
+    _cx_g, _cz_g = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
+    _gmin_e = compute_bld_gmin(scene.fsb, rect)
+    _gsamp = [(_cx_g, _cz_g), (x0, z0), (x1, z0), (x1, z1), (x0, z1),
+              (_cx_g, z0), (_cx_g, z1), (x0, _cz_g), (x1, _cz_g)]
+    _gmax_e = max(float(sample_ground_y(scene.fsb, px, pz)) for px, pz in _gsamp)
+    plinth_h = max(float(plinth_h), round(_gmax_e + 0.12 - _gmin_e, 2))
     bld = scene.add_building(
         fp, floors=floors, floor_h=floor_h, roof=roof, roof_mat=roof_mat,
         wall_mat=wall_mat, plinth_h=plinth_h, mask=mask, collider=collider, name=name,
