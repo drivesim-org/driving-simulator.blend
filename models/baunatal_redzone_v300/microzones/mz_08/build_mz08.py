@@ -1641,33 +1641,6 @@ def build_scene():
         door_canopy=True, frame_mat="WhiteFrameDE",
     )
 
-    # --- Strip roadside residential houses (south of road 172764 / K1) ---
-    # S2: traditional warm stucco gable house x145.2..161.8, z-690.6..-680.6
-    make_house(
-        "mz08_altenritter_strip_haus_02", 145.20, 161.80, -690.60, -680.60,
-        floors=2, floor_h=3.15, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_cream_de",
-        plinth_h=0.39, front_face="N", front_upper=3, front_ground=2, side_bays=2,
-        door_u=8.30, chim_xy=(153.5, -685.8), gutter_faces=("N", "S"),
-        balcony_face="N", balcony_bays=(1,), balcony_floors=(1,),
-    )
-    # S3: red brick townhouse x163.8..179.8, z-692.8..-681.4
-    make_house(
-        "mz08_altenritter_strip_haus_03", 163.80, 179.80, -692.80, -681.40,
-        floors=2, floor_h=3.05, roof="hip", roof_mat="roof_clay_de", wall_mat="brick_red_de",
-        plinth_h=0.40, front_face="N", front_upper=3, front_ground=2, side_bays=2,
-        door_u=8.00, chim_xy=(171.8, -687.1), gutter_faces=("N", "S"),
-        balcony_face="N", balcony_bays=(1,), balcony_floors=(1,),
-    )
-    # S4: modern 3-storey stucco + full-height glazed stairwell x181.8..196.4, z-692.6..-681.2
-    make_house(
-        "mz08_altenritter_strip_haus_04", 181.80, 196.40, -692.60, -681.20,
-        floors=3, floor_h=2.92, roof="flat", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.38, front_face="N", front_upper=3, front_ground=2, side_bays=2,
-        door_u=7.30, chim_xy=None, gutter_faces=(),
-        stair_face="E", stair_u=5.7,
-        door_canopy=True, frame_mat="DarkMetalFrameDE", roof_kiosk=True,
-    )
-
     # ------------------------------------------------------------------
     # C) Entrance walkways, forecourts and garage driveways
     # ------------------------------------------------------------------
@@ -1697,40 +1670,14 @@ def build_scene():
         add_flush_apron(scene, (xd - w_half, xd + w_half, z0, z1),
                         mat=COBBLE_MAT, grid_step=1.2, name=wname, lift=WALK_LIFT)
 
-    # Strip houses (face N at z0 -> north to K1 outer edge)
-    def k1_walk_z0(xc, half_w):
-        xs = np.linspace(xc - half_w, xc + half_w, 7)
-        return min(k1_outer_z(float(x)) for x in xs) - 0.12
-
-    strip_specs = [
-        ("S2", 145.5, 161.5, 153.50, 1.15, -690.60, 150.8, 156.2, -692.60),
-        ("S3", 164.1, 179.5, 171.80, 1.15, -692.80, 169.0, 174.6, -695.03),
-        ("S4", 182.1, 196.1, 189.10, 1.15, -692.60, 186.3, 191.9, -694.83),
-    ]
-    for tag, px0, px1, dxc, hw, z_face, qx0, qx1, pad_z0 in strip_specs:
-        # entrance pad right at house front
-        add_flush_apron(scene, (qx0, qx1, pad_z0, z_face - 0.03),
-                        mat=COBBLE_MAT, grid_step=1.4, name=f"pad_{tag.lower()}", lift=WALK_LIFT)
-        # continuous walkway from sidewalk outer edge to pad north edge (edge-to-edge, no overlap)
-        wz0 = k1_walk_z0(dxc, hw)
-        add_flush_apron(scene, (dxc - hw, dxc + hw, wz0, pad_z0),
-                        mat=COBBLE_MAT, grid_step=1.3, name=f"walk_{tag.lower()}", lift=WALK_LIFT)
-
     # ------------------------------------------------------------------
     # D) Grounded sandstone garden wall (fixed collider yaw)
     # ------------------------------------------------------------------
-    add_retaining_wall(scene, [(144.10, -690.40), (144.10, -678.40)],
-                       thickness=0.32, top_offset=0.24, min_height=0.62,
-                       mat="stone_wall_de", cap_mat="granite_de", name="wall_strip_west")
 
     # ------------------------------------------------------------------
     # E) Pure leaf-card alpha-MASK hedges (ZERO solid cores!)
     # ------------------------------------------------------------------
     hedge_specs = [
-        ("hedge_strip_rear", [(144.60, -678.00), (197.20, -678.00)], 1.22, 0.82, 801),
-        ("hedge_div_s2_s3", [(162.80, -692.20), (162.80, -681.60)], 1.10, 0.74, 802),
-        ("hedge_div_s3_s4", [(180.80, -692.20), (180.80, -681.60)], 1.10, 0.74, 803),
-        ("hedge_strip_west", [(143.20, -690.40), (143.20, -678.60)], 1.08, 0.70, 804),
         ("hedge_b37_w", [(136.20, -793.30), (143.45, -793.30)], 1.10, 0.70, 805),
         ("hedge_b37_e", [(146.85, -793.30), (148.60, -793.30)], 1.10, 0.70, 815),
         ("hedge_b39_w", [(150.60, -792.10), (156.20, -792.10)], 1.06, 0.70, 806),

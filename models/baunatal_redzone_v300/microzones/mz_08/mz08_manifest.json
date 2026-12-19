@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 2.3634,
+    "size_mib": 2.203,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -283,132 +283,6 @@
           -808.85
         ]
       ]
-    },
-    {
-      "id": "mz08_altenritter_strip_haus_02",
-      "kind": "building",
-      "landmark_id": "bz_mz08_altenritter_nw",
-      "cx": 153.5,
-      "cz": -685.6,
-      "length": 16.6,
-      "width": 10.0,
-      "yawDeg": 0.0,
-      "baseY": 215.059,
-      "height": 9.69,
-      "aabb": [
-        145.2,
-        161.8,
-        -690.6,
-        -680.6
-      ],
-      "footprint_xz": [
-        [
-          145.2,
-          -680.6
-        ],
-        [
-          161.8,
-          -680.6
-        ],
-        [
-          161.8,
-          -690.6
-        ],
-        [
-          145.2,
-          -690.6
-        ]
-      ]
-    },
-    {
-      "id": "mz08_altenritter_strip_haus_03",
-      "kind": "building",
-      "landmark_id": "bz_mz08_altenritter_nw",
-      "cx": 171.8,
-      "cz": -687.1,
-      "length": 16.0,
-      "width": 11.4,
-      "yawDeg": 0.0,
-      "baseY": 214.942,
-      "height": 9.692,
-      "aabb": [
-        163.8,
-        179.8,
-        -692.8,
-        -681.4
-      ],
-      "footprint_xz": [
-        [
-          163.8,
-          -681.4
-        ],
-        [
-          179.8,
-          -681.4
-        ],
-        [
-          179.8,
-          -692.8
-        ],
-        [
-          163.8,
-          -692.8
-        ]
-      ]
-    },
-    {
-      "id": "mz08_altenritter_strip_haus_04",
-      "kind": "building",
-      "landmark_id": "bz_mz08_altenritter_nw",
-      "cx": 189.1,
-      "cz": -686.9,
-      "length": 14.6,
-      "width": 11.4,
-      "yawDeg": 0.0,
-      "baseY": 214.937,
-      "height": 9.69,
-      "aabb": [
-        181.8,
-        196.4,
-        -692.6,
-        -681.2
-      ],
-      "footprint_xz": [
-        [
-          181.8,
-          -681.2
-        ],
-        [
-          196.4,
-          -681.2
-        ],
-        [
-          196.4,
-          -692.6
-        ],
-        [
-          181.8,
-          -692.6
-        ]
-      ]
-    },
-    {
-      "id": "bz_mz08_altenritter_nw_wall_strip_west_00",
-      "kind": "wall",
-      "landmark_id": "bz_mz08_altenritter_nw",
-      "cx": 144.1,
-      "cz": -684.4,
-      "length": 12.0,
-      "width": 0.32,
-      "yawDeg": 90.0,
-      "baseY": 215.12,
-      "height": 1.574,
-      "aabb": [
-        143.94,
-        144.26,
-        -690.4,
-        -678.4
-      ]
     }
   ],
   "masks": [
@@ -558,27 +432,6 @@
       "minZ": -809.0,
       "maxZ": -799.45,
       "label": "mz08_alt_str_41a_annex"
-    },
-    {
-      "minX": 145.05,
-      "maxX": 161.95,
-      "minZ": -690.75,
-      "maxZ": -680.45,
-      "label": "mz08_altenritter_strip_haus_02"
-    },
-    {
-      "minX": 163.65,
-      "maxX": 179.95,
-      "minZ": -692.95,
-      "maxZ": -681.25,
-      "label": "mz08_altenritter_strip_haus_03"
-    },
-    {
-      "minX": 181.65,
-      "maxX": 196.55,
-      "minZ": -692.75,
-      "maxZ": -681.05,
-      "label": "mz08_altenritter_strip_haus_04"
     }
   ],
   "tree_instances": [
@@ -822,40 +675,6 @@
         "detail": "entry_portal",
         "face": "S",
         "u": 2.15
-      },
-      {
-        "building": "mz08_altenritter_strip_haus_02",
-        "detail": "entry_portal",
-        "face": "N",
-        "u": 8.3
-      },
-      {
-        "building": "mz08_altenritter_strip_haus_02",
-        "detail": "chimney",
-        "pos": [
-          153.5,
-          -685.8
-        ]
-      },
-      {
-        "building": "mz08_altenritter_strip_haus_03",
-        "detail": "entry_portal",
-        "face": "N",
-        "u": 8.0
-      },
-      {
-        "building": "mz08_altenritter_strip_haus_03",
-        "detail": "chimney",
-        "pos": [
-          171.8,
-          -687.1
-        ]
-      },
-      {
-        "building": "mz08_altenritter_strip_haus_04",
-        "detail": "entry_portal",
-        "face": "N",
-        "u": 7.3
       }
     ],
     "walkways": [
@@ -935,107 +754,11 @@
         ],
         "mat": "cobble_cool_de",
         "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "pad_s2",
-        "rect": [
-          150.8,
-          156.2,
-          -692.6,
-          -690.63
-        ],
-        "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "walk_s2",
-        "rect": [
-          152.35,
-          154.65,
-          -692.97,
-          -692.6
-        ],
-        "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "pad_s3",
-        "rect": [
-          169.0,
-          174.6,
-          -695.03,
-          -692.83
-        ],
-        "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "walk_s3",
-        "rect": [
-          170.65,
-          172.95,
-          -697.17,
-          -695.03
-        ],
-        "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "pad_s4",
-        "rect": [
-          186.3,
-          191.9,
-          -694.83,
-          -692.63
-        ],
-        "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.022
-      },
-      {
-        "name": "walk_s4",
-        "rect": [
-          187.95,
-          190.25,
-          -701.11,
-          -694.83
-        ],
-        "mat": "cobble_cool_de",
-        "max_above_fsb_m": 0.022
       }
     ],
     "gullies": [],
-    "walls": [
-      {
-        "name": "wall_strip_west",
-        "len": 12.0,
-        "h": 1.57
-      }
-    ],
+    "walls": [],
     "hedges": [
-      {
-        "name": "hedge_strip_rear",
-        "n_stations": 59,
-        "n_cards": 140,
-        "length_m": 53.4
-      },
-      {
-        "name": "hedge_div_s2_s3",
-        "n_stations": 13,
-        "n_cards": 33,
-        "length_m": 11.0
-      },
-      {
-        "name": "hedge_div_s3_s4",
-        "n_stations": 13,
-        "n_cards": 33,
-        "length_m": 11.0
-      },
-      {
-        "name": "hedge_strip_west",
-        "n_stations": 14,
-        "n_cards": 35,
-        "length_m": 12.0
-      },
       {
         "name": "hedge_b37_w",
         "n_stations": 9,

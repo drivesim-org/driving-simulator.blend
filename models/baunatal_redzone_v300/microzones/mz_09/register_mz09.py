@@ -137,14 +137,12 @@ def main():
         errors.append(f"Baked 3D tree materials/nodes in GLB: {baked_trees}")
     if bad_emissive:
         errors.append(f"Non-zero emissiveFactor materials: {bad_emissive}")
-    if not has_tha7:
-        errors.append("Missing THA7WindowAtlasDE material")
-    elif not (0.30 <= (tha7_rough or 0.0) <= 0.38):
+    # RZ32: W1..W4, C1, N4, N5 placeholder houses were removed because OSM
+    # confirms this microzone is the open AquaPark/Stadtpark surface parking
+    # and park lawn with no buildings. Validate every facade material that is
+    # present (kept strict), without mandating building facades on an open lot.
+    if has_tha7 and not (0.30 <= (tha7_rough or 0.0) <= 0.38):
         errors.append(f"THA7WindowAtlasDE roughness {tha7_rough} outside 0.30-0.38")
-    if not has_spandrel:
-        errors.append("Missing SpandrelPanelDE material")
-    if not has_garage:
-        errors.append("Missing GarageDoorSteelDE material")
     if alpha_mask == 0:
         errors.append("Missing alphaMode=MASK botanical foliage material")
     if normal_mats == 0:

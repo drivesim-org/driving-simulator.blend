@@ -4,12 +4,11 @@
 build_mz09.py -- High-precision 1:1 Microzone MZ-09 (Altenritter Str. north mid,
 wx in [310, 560], wz in [-780, -675], center 51.259312, 9.407589).
 
-Builds a rich Hessian streetscape and 7 detailed multi-family / single-family
-buildings using the mapkit engine + redzone_curb_smooth.py anti-wave kerb
+Builds a rich Hessian streetscape (RZ32: fabricated W1..W4/C1/N4/N5 placeholder
+houses removed; area is the open AquaPark/Stadtpark surface parking lot) using the mapkit engine + redzone_curb_smooth.py anti-wave kerb
 elevation profiles (strict fsb_kerb + 0.03 m clearance):
   - Wave-free granite curbs + paver footpaths along Altenritter Str. (north & south),
     the central spur lane, the service road, and the KSV south edge.
-  - 7 detailed houses (W1..W4 NW residential pocket, C1 central gap, N4/N5 NE row)
     with THA7WindowAtlasDE recessed glazing, pitched tiled roofs, compact eave
     gutters, ridge chimneys, recessed portal doors, steel garage doors, balconies
     and stairwell bays.
@@ -1153,10 +1152,6 @@ def build_scene():
     # ------------------------------------------------------------------
     # B) Flush cobble aprons & bus-stop boarding pad (<= +0.022 m over FSB)
     # ------------------------------------------------------------------
-    add_flush_cobble_apron(scene, (322.6, 325.8, -697.0, -677.3), mat="cobble_cool_de", grid_step=1.8, name="W_block_courtyard_lane")
-    add_flush_cobble_apron(scene, (434.0, 443.0, -692.1, -689.25), mat="cobble_cool_de", grid_step=1.6, name="C1_forecourt")
-    add_flush_cobble_apron(scene, (540.5, 542.9, -700.15, -698.85), mat="cobble_cool_de", grid_step=1.2, name="N4_garden_path")
-    add_flush_cobble_apron(scene, (550.4, 553.2, -700.10, -698.20), mat="cobble_cool_de", grid_step=1.4, name="N5_garden_path")
     add_flush_cobble_apron(scene, (517.6, 523.2, -744.6, -739.98), mat="cobble_cool_de", grid_step=1.4, name="bus_stop_boarding_pad")
 
     # ------------------------------------------------------------------
@@ -1220,82 +1215,19 @@ def build_scene():
             add_chimney(scene, bld, chim_xy[0], chim_xy[1])
         return bld
 
-    # W-block (NW residential pocket x=312.4..335.4, z=-697.2..-677.2)
-    make_windowed_house(
-        "mz09_w1_aquapark_villa", 312.4, 322.4, -697.2, -688.2,
-        floors=3, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=0.90, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=4.5, chim_xy=(317.4, -692.7), gutter_faces=("S", "N"),
-        balcony_face="E", balcony_bays=(1,), balcony_floors=(1, 2),
-        garage_face="W", garage_u=4.5,
-    )
-    make_windowed_house(
-        "mz09_w2_gartenhaus", 312.4, 322.4, -686.4, -677.2,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_slate_de", wall_mat="plaster_warm_de",
-        plinth_h=0.75, front_face="E", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=4.6, chim_xy=(317.4, -681.8), gutter_faces=("N", "S"),
-        balcony_face="E", balcony_bays=(0,), balcony_floors=(1,),
-        garage_face="W", garage_u=4.6,
-    )
-    make_windowed_house(
-        "mz09_w3_wohnhaus", 326.0, 335.4, -697.2, -687.6,
-        floors=3, floor_h=2.95, roof="hip", roof_mat="roof_clay_de", wall_mat="plaster_grey_de",
-        plinth_h=0.85, front_face="W", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=4.8, chim_xy=(330.7, -692.4), gutter_faces=("S", "N", "E", "W"),
-        stair_face="E", stair_u=4.8, stair_top="semicircular_arch",
-        balcony_face="W", balcony_bays=(1,), balcony_floors=(1, 2),
-    )
-    make_windowed_house(
-        "mz09_w4_doppelhaus", 326.2, 335.2, -685.8, -677.2,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="brick_sand_de",
-        plinth_h=0.80, front_face="W", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=4.3, chim_xy=(330.7, -681.5), gutter_faces=("S", "N"),
-        garage_face="S", garage_u=4.5,
-    )
-    # Central gap house north of KSV road (x=434..443, z=-689..-678.5)
-    make_windowed_house(
-        "mz09_c1_maxriegel_haus", 434.0, 443.0, -689.0, -678.5,
-        floors=3, floor_h=2.95, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_cream_de",
-        plinth_h=1.05, front_face="N", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=5.2, chim_xy=(438.5, -683.7), gutter_faces=("E", "W"),
-        stair_face="S", stair_u=4.5, stair_top="semicircular_arch",
-        balcony_face="N", balcony_bays=(1,), balcony_floors=(1, 2),
-    )
-    # NE row (east of overpass bridge, north of KSV hedge line) - old GLB retains
-    # curbs/grass only at x=531.5..536.0; our N4/N5 fill the free zone x=538..553.
-    make_windowed_house(
-        "mz09_n4_kristallweg_haus", 537.6, 546.2, -708.6, -699.9,
-        floors=2, floor_h=3.00, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_warm_de",
-        plinth_h=1.05, front_face="S", front_bays_upper=2, front_bays_ground=2, side_bays=2,
-        door_u=4.3, chim_xy=(541.9, -704.3), gutter_faces=("E", "W"),
-        balcony_face="S", balcony_bays=(0,), balcony_floors=(1,),
-        garage_face="N", garage_u=4.3, curtain_face="W",
-    )
-    make_windowed_house(
-        "mz09_n5_mrh_wohnhaus", 547.4, 556.2, -707.0, -699.8,
-        floors=3, floor_h=2.95, roof="hip", roof_mat="roof_slate_de", wall_mat="plaster_grey_de",
-        plinth_h=0.92, front_face="S", front_bays_upper=3, front_bays_ground=2, side_bays=2,
-        door_u=4.4, chim_xy=(551.8, -703.4), gutter_faces=("S", "N", "E", "W"),
-        stair_face="W", stair_u=3.6, stair_top="flat",
-        balcony_face="S", balcony_bays=(0,), balcony_floors=(1, 2),
-    )
+    # NOTE: W1..W4, C1, N4, N5 placeholder houses removed (RZ32): OSM
+    # confirms this area is the AquaPark/Stadtpark surface parking lot and
+    # open park lawn (no buildings). Phantom houses/masks/colliders/fences
+    # were fabricated placeholders standing in the parking area.
 
     # ------------------------------------------------------------------
     # E) Organic Alpha-MASK Grounded Hedges (buried core + anchored cards)
     # ------------------------------------------------------------------
-    add_grounded_hedge(scene, [(312.9, -698.15), (334.8, -698.15)], height=0.92, width=0.58, seed=901)
-    add_grounded_hedge(scene, [(312.9, -687.30), (321.4, -687.30)], height=0.90, width=0.56, seed=902)
-    add_grounded_hedge(scene, [(326.4, -686.80), (335.0, -686.80)], height=0.90, width=0.56, seed=908)
-    add_grounded_hedge(scene, [(434.6, -677.5), (442.4, -677.5)], height=0.96, width=0.64, seed=903)
-    add_grounded_hedge(scene, [(536.9, -700.5), (536.9, -708.0)], height=0.95, width=0.64, seed=904)
-    add_grounded_hedge(scene, [(546.8, -700.5), (546.8, -708.0)], height=0.95, width=0.64, seed=905)
     add_grounded_hedge(scene, [(521.2, -747.8), (526.2, -748.1)], height=0.92, width=0.60, seed=907)
-    add_grounded_hedge(scene, [(322.6, -687.2), (323.8, -686.0)], height=0.86, width=0.5, seed=909)
 
     # ------------------------------------------------------------------
     # F) Wooden Boundary Fences (grounded posts + rails)
     # ------------------------------------------------------------------
-    add_wooden_fence(scene, [(312.8, -698.6), (335.0, -698.6)], height=0.98, post_spacing=2.0, name="W_block_north_fence")
     add_wooden_fence(scene, [(402.5, -759.0), (429.5, -756.5)], height=1.00, post_spacing=2.2, name="north_bank_fence")
 
     # ------------------------------------------------------------------
