@@ -1,11 +1,11 @@
 {
-  "collision_boxes": 344,
+  "collision_boxes": 343,
   "collision_path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/collision_boxes/z1_collisions.json",
   "reports": {
     "bz_z1_parkstadion_tennis": {
       "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z1_parkstadion_tennis.glb",
       "errors": [],
-      "size_mib": 3.214,
+      "size_mib": 3.195,
       "image_count": 42,
       "mesh_count": 1,
       "material_count": 41
