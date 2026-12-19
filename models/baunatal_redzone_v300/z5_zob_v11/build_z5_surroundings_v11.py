@@ -154,10 +154,18 @@ from zob_v6_archkit import (
 
 
 def add_3d_pitched_hero_building(ab, ts, *args, **kwargs):
-    """Wrapper extending house plinth skirts & downspouts well below sloped terrain."""
+    """Wrapper extending house plinth skirts & downspouts below sloped terrain and anchoring
+    open balconies to building-local terrain offset (fixes sunken/high balcony flowerboxes)."""
     kwargs["z_skirt"] = min(float(kwargs.get("z_skirt", -2.8)), -6.5)
     z_sk_val = float(kwargs["z_skirt"])
-    res = _orig_add_3d_pitched_hero_building(ab, ts, *args, **kwargs)
+    _orig_balc = archkit.add_3d_open_balcony
+    def _balc_on_slope(ab_i, cow, ud, w_b, d_b, zf, *a, **kw):
+        return _orig_balc(ab_i, cow, ud, w_b, d_b, float(zf) + float(cow.z), *a, **kw)
+    archkit.add_3d_open_balcony = _balc_on_slope
+    try:
+        res = _orig_add_3d_pitched_hero_building(ab, ts, *args, **kwargs)
+    finally:
+        archkit.add_3d_open_balcony = _orig_balc
     if len(args) >= 9:
         wx, wz, length, depth, yaw_deg = args[0], args[1], args[2], args[3], args[6]
         c = ts.to_local(wx, wz)
@@ -185,7 +193,14 @@ def add_modern_streetlamp(ab, ts, wx, wz, lamp_led_mat, height=6.4, twin=False, 
 def add_3d_flat_hero_tower(ab, ts, *args, **kwargs):
     """Wrapper extending flat-tower plinth skirts and grounding entrance door thresholds and steps."""
     kwargs["z_skirt"] = min(float(kwargs.get("z_skirt", -2.8)), -6.5)
-    res = _orig_add_3d_flat_hero_tower(ab, ts, *args, **kwargs)
+    _orig_balc = archkit.add_3d_open_balcony
+    def _balc_on_slope(ab_i, cow, ud, w_b, d_b, zf, *a, **kw):
+        return _orig_balc(ab_i, cow, ud, w_b, d_b, float(zf) + float(cow.z), *a, **kw)
+    archkit.add_3d_open_balcony = _balc_on_slope
+    try:
+        res = _orig_add_3d_flat_hero_tower(ab, ts, *args, **kwargs)
+    finally:
+        archkit.add_3d_open_balcony = _orig_balc
     if kwargs.get("add_entrance_canopy", True) and len(args) >= 6:
         wx, wz, depth, yaw_deg = args[0], args[1], args[3], args[5]
         c = ts.to_local(wx, wz)
@@ -1185,12 +1200,15 @@ def build_carl_bantzer_south_v11(T):
                         [(xa_v / 2.4, zb_v / 2.4), (xb_v / 2.4, zb_v / 2.4),
                          (xb_v / 2.4, za_v / 2.4), (xa_v / 2.4, za_v / 2.4)], M["GardenGrass"])
 
-    # Rear courtyard paving strictly behind houses (wz >= 22.5)
-    add_terrain_surface_patch(ab, ts, 704.0, 22.5, 736.5, 34.5, M["EntryPaver"], uv_tile=2.2, step=3.5, z_lift=0.032, skirt=-0.50, border_kerb_mat=None)
-    add_terrain_surface_patch(ab, ts, 732.0, 35.0, 761.0, 56.0, M["EntryPaver"], uv_tile=2.2, step=3.5, z_lift=0.035, skirt=-0.60, border_kerb_mat=MAT_CONCRETE)
+    # Rear courtyard paving strictly behind houses (wz >= 22.5); use 1.0 m step so sloped
+    # landscape transitions (z=49..56, x=704..708) never produce >4 cm paver steps.
+    add_terrain_surface_patch(ab, ts, 704.0, 22.5, 736.5, 34.5, M["EntryPaver"], uv_tile=2.2, step=1.0, z_lift=0.032, skirt=-0.50, border_kerb_mat=None)
+    add_terrain_surface_patch(ab, ts, 732.0, 35.0, 761.0, 56.0, M["EntryPaver"], uv_tile=2.2, step=1.0, z_lift=0.035, skirt=-0.60, border_kerb_mat=MAT_CONCRETE)
 
     # Real .fsb-conforming dark-asphalt Carl-Bantzer-Strasse carriageway & footpath (wz = 0.92 .. 8.05, +4.8 cm above .fsb!)
-    cb_xs = [float(x) for x in range(642, 777, 2)]
+    # Dense 0.5 m sampling across x=759..771 (FAHRBAHN drops 0.88 m over 10 m grade into Fitness apron) prevents
+    # curb ribbon step artifacts; the rest stays 2 m.
+    cb_xs = [float(x) for x in range(642, 759)] + [759.0 + 0.5 * k for k in range(0, 25)] + [float(x) for x in range(772, 777, 2)]
     z_rd_edge = 0.92
     z_curb_n = 6.35
     z_curb_s = 6.52
@@ -1220,13 +1238,20 @@ def build_carl_bantzer_south_v11(T):
         jc_n = _fsb_local(jx_cb, z_curb_n, 0.114)
         jc_s = _fsb_local(jx_cb, z_curb_s, 0.117)
         jc_b = _fsb_local(jx_cb, z_curb_n - 0.004, 0.044)
+        # Clamp vertical joint cap to the actual nearby ribbon surface (fsb hgt already sampled at wx)
+        # so horizontal joint bars never bridge across sloped curb transitions at x=759..771.
+        y_top_n = _fsb_local(jx_cb, z_curb_n, 0.112).z
+        y_top_s = _fsb_local(jx_cb, z_curb_s, 0.115).z
+        jc_n.z = min(jc_n.z, y_top_n + 0.003)
+        jc_s.z = min(jc_s.z, y_top_s + 0.003)
+        jc_b.z = min(jc_b.z, y_top_n - 0.06)
         ab.add_quad(jc_s - Vector((0.009, 0, 0)), jc_s + Vector((0.009, 0, 0)),
                     jc_n + Vector((0.009, 0, 0)), jc_n - Vector((0.009, 0, 0)),
                     [(0, 0), (1, 0), (1, 1), (0, 1)], M["CBCurbJoint"])
         ab.add_quad(jc_n - Vector((0.009, 0, 0)), jc_n + Vector((0.009, 0, 0)),
                     jc_b + Vector((0.009, 0, 0)), jc_b - Vector((0.009, 0, 0)),
                     [(0, 0), (1, 0), (1, 1), (0, 1)], M["CBCurbJoint"])
-        ab.add_box((jc_s.x - 0.010, min(jc_s.y, jc_b.y) - 0.02, min(jc_s.z, jc_b.z) - 0.36),
+        ab.add_box((jc_s.x - 0.010, min(jc_s.y, jc_b.y) - 0.02, min(y_top_s, y_top_n) - 0.38),
                    (jc_s.x + 0.010, max(jc_n.y, jc_b.y) + 0.02, min(jc_s.z, jc_n.z) - 0.002), M["CBCurbJoint"])
         jx_cb += 1.00
 

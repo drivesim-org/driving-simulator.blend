@@ -104,10 +104,18 @@ from zob_v6_archkit import (
 
 
 def add_3d_pitched_hero_building(ab, ts, *args, **kwargs):
-    """Pitched hero building with extended plinth skirt and deep buried corner downspout rods."""
+    """Pitched hero building with extended plinth skirt, deep buried downspout rods, and
+    building-local c.z anchor on open balconies/flowerboxes (consistent on sloped terrain)."""
     kwargs["z_skirt"] = min(float(kwargs.get("z_skirt", -2.8)), -6.5)
     z_sk_val = float(kwargs["z_skirt"])
-    res = _orig_archkit_pitched(ab, ts, *args, **kwargs)
+    _orig_balc = archkit.add_3d_open_balcony
+    def _balc_slope(ab_i, cow, ud, w_b, d_b, zf, *a, **kw):
+        return _orig_balc(ab_i, cow, ud, w_b, d_b, float(zf) + float(cow.z), *a, **kw)
+    archkit.add_3d_open_balcony = _balc_slope
+    try:
+        res = _orig_archkit_pitched(ab, ts, *args, **kwargs)
+    finally:
+        archkit.add_3d_open_balcony = _orig_balc
     if len(args) >= 9:
         wx, wz, length, depth, yaw_deg = args[0], args[1], args[2], args[3], args[6]
         c = ts.to_local(wx, wz)
@@ -152,9 +160,18 @@ ks.add_v7_terraced_rowhouses = _grounded_v7_terraced_rowhouses_2
 
 
 def add_3d_flat_hero_tower(ab, ts, *args, **kwargs):
-    """Flat hero tower with extended plinth skirt and grounded entrance door/step support."""
+    """Flat hero tower with extended plinth skirt and grounded entrance door/step support.
+    Anchors open-balcony z_floor to building-local terrain offset (c.z) so balconies and
+    flowerboxes never detach/float on sloped terrain (fixes +17.9 m ET11_FlowerMix on 1023,-63)."""
     kwargs["z_skirt"] = min(float(kwargs.get("z_skirt", -2.8)), -6.5)
-    res = add_3d_flat_hero_tower_orig(ab, ts, *args, **kwargs)
+    _orig_balc = archkit.add_3d_open_balcony
+    def _balc_slope(ab_i, cow, ud, w_b, d_b, zf, *a, **kw):
+        return _orig_balc(ab_i, cow, ud, w_b, d_b, float(zf) + float(cow.z), *a, **kw)
+    archkit.add_3d_open_balcony = _balc_slope
+    try:
+        res = add_3d_flat_hero_tower_orig(ab, ts, *args, **kwargs)
+    finally:
+        archkit.add_3d_open_balcony = _orig_balc
     if kwargs.get("add_entrance_canopy", True) and len(args) >= 6:
         wx, wz, depth, yaw_deg = args[0], args[1], args[3], args[5]
         c = ts.to_local(wx, wz)
@@ -391,7 +408,7 @@ def add_3d_pitched_hero_building_clean_balconies(
                 for ci in range(0, nc_s, balcony_every):
                     bx_u = (ci + 0.5) * (w_s / nc_s)
                     archkit.add_3d_open_balcony(
-                        ab, orig_s + ud_s * bx_u, ud_s, min(3.1, (w_s / nc_s) * 0.86), 1.25, zb,
+                        ab, orig_s + ud_s * bx_u, ud_s, min(3.1, (w_s / nc_s) * 0.86), 1.25, zb + c.z,
                         MAT_CONCRETE, balc_parapet_mat, MAT_GALV, side_wall_mat=balc_parapet_mat,
                         add_flowerbox=(balc_flower_mat is not None and (bfi + ci) % 2 == 0),
                         flower_mat=balc_flower_mat,

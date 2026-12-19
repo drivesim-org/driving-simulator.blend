@@ -2223,7 +2223,8 @@ def add_north_loop_sidewalk_v16(
             # Crisp dark transverse curb expansion joint every ~2.7 m on regular pavement
             if (not in_gap) and (not _is_in_gap(xs[i - 1])) and i < len(xs) - 1 and abs(xs[i + 1] - xq) < 2.3:
                 if abs((round(s_acc / 2.7) * 2.7) - s_acc) < 0.35:
-                    yj = prev[2].z + 0.004
+                    # prev[2] is a local Blender vector (z = wy - anc_y); w2b needs world wy
+                    yj = prev[2].z + anc_y + 0.004
                     j0 = v7.w2b(xq - 0.012, yj, zi, anc_x, anc_y, anc_z)
                     j1 = v7.w2b(xq + 0.012, yj, zi, anc_x, anc_y, anc_z)
                     j2 = v7.w2b(xq + 0.012, yj, zc - 0.030, anc_x, anc_y, anc_z)
@@ -2270,6 +2271,16 @@ def _fsb_asphalt_y_at(fsb, wx, wz):
 def _clamp_fsb_road(fsb, wx, wz, y, margin=0.022):
     fy = _fsb_asphalt_y_at(fsb, wx, wz)
     return min(y, fy + margin) if fy is not None else y
+
+
+def _ground_above_fsb(fsb, rsurf, x, z, h_off=0.035, r_off=0.045, cap_above_h=0.12):
+    """True FSB terrain + offset where no live asphalt exists; cap IDW road_y overshoot
+    (up to +0.7 m over lawn/forecourt outside mat0/2) so decks never levitate."""
+    yh = rsurf.hgt_y(x, z)
+    fa = _fsb_asphalt_y_at(fsb, x, z)
+    if fa is not None:
+        return max(yh + h_off, fa + r_off)
+    return min(max(yh + h_off, rsurf.road_y(x, z) + r_off), yh + cap_above_h)
 
 
 def add_gutter_gully_grates(ab, xs_gully, z_curb_fn, y_road_fn, anc_x, anc_y, anc_z, M):
@@ -3072,7 +3083,7 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         ab, [685.2, 689.8, 694.0, 700.0, 706.0, 712.0, 718.0, 722.0],
         z_north_fn=lambda x: -62.2,
         z_south_fn=lambda x: -49.0 if x < 689.6 else -35.2,
-        y_fn=lambda x, z, t: max(rsurf.hgt_y(x, z) + 0.025, rsurf.road_y(x, z) + 0.045),
+        y_fn=lambda x, z, t: _ground_above_fsb(fsb, rsurf, x, z, h_off=0.035, r_off=0.045, cap_above_h=0.10),
         anc_x=anc_x, anc_y=anc_y, anc_z=anc_z, mat_idx=M["GRASS_VERGE"], uv_scale=0.35, nz_sub=5,
     )
 
@@ -3207,8 +3218,8 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         anc_x=anc_x, anc_y=anc_y, anc_z=anc_z, mat_idx=M["GRASS_VERGE"], uv_scale=0.55, nz_sub=2,
     )
 
-    # 3 slim dark luminaire poles strictly along the western #18 bus apron (ZERO poles east of 650!)
-    for lx_si in (602.5, 625.0, 647.5):
+    # 2 slim dark luminaire poles strictly along the western #18 bus apron (removed 647.5 duplicate 3.4 m from catenary mast at 647.64,-17.99)
+    for lx_si in (602.5, 625.0):
         lz_si = lay.z_south_bus_curb(lx_si) + 1.35
         ly_si = rsurf.road_y(lx_si, lay.z_south_bus_curb(lx_si)) + 0.122
         pl_si = v7.w2b(lx_si, ly_si, lz_si, anc_x, anc_y, anc_z)
@@ -3499,8 +3510,8 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         return -9.40 * (1.0 - t_c) + (_kiosk_forecourt_zn(596.2) + 0.25) * t_c
 
     def _kiosk_forecourt_y(xq, zq, _t=0.0):
-        # Exact 3.5 cm below Kiosk_ConcreteApron (210.510 m) so Kiosk sits flush on pavers with 0 z-fighting!
-        return max(rsurf.hgt_y(xq, zq) + 0.042, rsurf.road_y(xq, zq) + 0.092)
+        # Flush on capped FSB terrain; stays ~3.5 cm below Kiosk_ConcreteApron near anchor (210.49 m).
+        return _ground_above_fsb(fsb, rsurf, xq, zq, h_off=0.042, r_off=0.092, cap_above_h=0.12)
 
     xs_kiosk_fc = [572.8, 575.0, 577.5, 580.0, 581.5, 583.5, 586.5, 589.5, 592.8, 596.2]
     _add_safe_z_strip(
@@ -3530,12 +3541,13 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
     # Dark-green 3D ornamental shrub beds framing Kiosk Am ZOB + Image 5 2.4 m veil shrub cluster on Friedens lawn!
     uv_lay_g = ab.bm.loops.layers.uv.verify()
     def _add_world_shrub_run(wx0, wz0, wx1, wz1, w_sh, h_sh, seed_sh, card_sz=0.68):
-        p0_b = v7.w2b(wx0, max(rsurf.hgt_y(wx0, wz0), rsurf.road_y(wx0, wz0)) + 0.06, wz0, anc_x, anc_y, anc_z)
-        p1_b = v7.w2b(wx1, max(rsurf.hgt_y(wx1, wz1), rsurf.road_y(wx1, wz1)) + 0.06, wz1, anc_x, anc_y, anc_z)
+        # Anchor shrubs to capped local deck/terrain height so cores bury cleanly (never float on IDW road_y).
+        p0_b = v7.w2b(wx0, _ground_above_fsb(fsb, rsurf, wx0, wz0, h_off=0.045, r_off=0.07, cap_above_h=0.12), wz0, anc_x, anc_y, anc_z)
+        p1_b = v7.w2b(wx1, _ground_above_fsb(fsb, rsurf, wx1, wz1, h_off=0.045, r_off=0.07, cap_above_h=0.12), wz1, anc_x, anc_y, anc_z)
         def _z_sh_fn(bx, by):
             wx_q = anc_x + bx
             wz_q = anc_z - by
-            return v7.w2b(wx_q, max(rsurf.hgt_y(wx_q, wz_q) + 0.04, rsurf.road_y(wx_q, wz_q) + 0.07), wz_q, anc_x, anc_y, anc_z).z
+            return v7.w2b(wx_q, _ground_above_fsb(fsb, rsurf, wx_q, wz_q, h_off=0.045, r_off=0.07, cap_above_h=0.12), wz_q, anc_x, anc_y, anc_z).z
         z5h.add_organic_trimmed_hedge_full(
             ab.bm, uv_lay_g, (p0_b.x, p0_b.y), (p1_b.x, p1_b.y), _z_sh_fn,
             width=w_sh, height=h_sh, core_mat_idx=M["HEDGE_CORE"], leaf_mat_idx=M["HEDGE_LEAF"],
@@ -3646,6 +3658,11 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         _, wy_e, _, _, _, _, _ = _sample_rail_ext(xq)
         return max(terr.height_at(xq, zq) + 0.055, wy_e - 0.02)
 
+    def _ec_ground_y(xq, zq):
+        # Outer lawn/moss/hedge sits on real local FSB terrain (cap rail-height overshoot up to +0.24 m)
+        yh = terr.height_at(xq, zq)
+        return min(max(yh + 0.040, _ec_y(xq, zq) - 0.02), yh + 0.095)
+
     # North trackside grass embankment ribbon (strictly south of Maximilian-Kolbe-Strasse FSB asphalt!)
     _add_safe_z_strip(
         xs_east_corr,
@@ -3682,17 +3699,17 @@ def build_zob_plaza_ground_v11(spline, terr, fsb, rsurf):
         xs_east_corr,
         z_n_fn=lambda x: _ec_z(x, 5.92),
         z_s_fn=lambda x: _ec_z(x, 8.80),
-        y_fn_s=lambda x, z, t: _ec_y(x, z) + 0.02 + 0.08 * t,
+        y_fn_s=lambda x, z, t: _ec_ground_y(x, z) + 0.010 * t,
         mat_idx=M["MOSS_VERGE"], uv_sc=0.65, nz_sub=1,
     )
     for hx0, hx1, h_seed in [(773.0, 798.0, 7731), (798.5, 826.0, 7982), (826.5, 856.0, 8263)]:
         hz0, hz1 = _ec_z(hx0, 6.75), _ec_z(hx1, 6.75)
         if not _hits_live_fsb_asphalt(hx0, hz0) and not _hits_live_fsb_asphalt(hx1, hz1):
-            p0_eh = v7.w2b(hx0, _ec_y(hx0, hz0) + 0.02, hz0, anc_x, anc_y, anc_z)
-            p1_eh = v7.w2b(hx1, _ec_y(hx1, hz1) + 0.02, hz1, anc_x, anc_y, anc_z)
+            p0_eh = v7.w2b(hx0, _ec_ground_y(hx0, hz0) + 0.01, hz0, anc_x, anc_y, anc_z)
+            p1_eh = v7.w2b(hx1, _ec_ground_y(hx1, hz1) + 0.01, hz1, anc_x, anc_y, anc_z)
             def _z_eh_fn(bx, by):
                 wx_q, wz_q = anc_x + bx, anc_z - by
-                return v7.w2b(wx_q, _ec_y(wx_q, wz_q) + 0.02, wz_q, anc_x, anc_y, anc_z).z
+                return v7.w2b(wx_q, _ec_ground_y(wx_q, wz_q) + 0.01, wz_q, anc_x, anc_y, anc_z).z
             z5h.add_organic_trimmed_hedge_full(
                 ab.bm, uv_lay_g, (p0_eh.x, p0_eh.y), (p1_eh.x, p1_eh.y), _z_eh_fn,
                 width=0.95, height=1.45, core_mat_idx=M["HEDGE_CORE"], leaf_mat_idx=M["HEDGE_LEAF"],
