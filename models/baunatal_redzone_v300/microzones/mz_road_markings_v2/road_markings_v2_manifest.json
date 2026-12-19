@@ -9,7 +9,7 @@
  "anchor_y": 208.82352,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_road_markings_v2.glb",
- "glb_size_mib": 2.3652,
+ "glb_size_mib": 2.239,
  "counts": {
   "stop_lines": 23,
   "shark_teeth": 54,
@@ -19,8 +19,8 @@
   "tar_seams": 21
  },
  "total_items": 339,
- "vertices": 22184,
- "triangles": 31460,
+ "vertices": 19216,
+ "triangles": 25248,
  "materials": [
   "RM_WhiteThermoPaintMarking",
   "RM_GullyCastIron",

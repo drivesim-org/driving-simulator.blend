@@ -22,10 +22,10 @@
  "road_clearance_pad50_hits": 0,
  "mask_outside_vertices": 0,
  "bldg_overlap_vertices": 0,
- "max_levitation_gap_raw_m": -0.7505,
+ "max_levitation_gap_raw_m": -0.8036,
  "max_levitation_m": 0.0,
  "levitation_issues": 0,
- "min_context_glb_clearance_m": 0.71,
+ "min_context_glb_clearance_m": 0.619,
  "global_mask_overlaps": 0,
  "own_mask_overlaps": 0,
  "registered_entries": 2530,
@@ -52,9 +52,9 @@
    "kind": "cart_shelter",
    "x": 876.0,
    "z": -207.0,
-   "bottom_y": 206.434,
+   "bottom_y": 206.506,
    "fsb_min": 207.454,
-   "levitation_gap_m": -1.02,
+   "levitation_gap_m": -0.9483,
    "d_ctx_glb_m": 3.65
   },
   {
@@ -62,79 +62,79 @@
    "kind": "cart_shelter",
    "x": 876.0,
    "z": -190.0,
-   "bottom_y": 206.338,
+   "bottom_y": 206.415,
    "fsb_min": 207.364,
-   "levitation_gap_m": -1.0257,
+   "levitation_gap_m": -0.949,
    "d_ctx_glb_m": 1.83
   },
   {
    "id": "sw_ecenter_south_1",
    "kind": "cart_shelter",
-   "x": 950.0,
-   "z": -47.0,
-   "bottom_y": 202.552,
-   "fsb_min": 203.316,
-   "levitation_gap_m": -0.7648,
-   "d_ctx_glb_m": 0.75
+   "x": 952.0,
+   "z": -36.5,
+   "bottom_y": 202.889,
+   "fsb_min": 203.867,
+   "levitation_gap_m": -0.9778,
+   "d_ctx_glb_m": 6.39
   },
   {
    "id": "sw_ecenter_south_2",
    "kind": "cart_shelter",
-   "x": 953.0,
-   "z": -47.3,
-   "bottom_y": 202.552,
-   "fsb_min": 203.384,
-   "levitation_gap_m": -0.832,
-   "d_ctx_glb_m": 0.86
+   "x": 955.5,
+   "z": -37.0,
+   "bottom_y": 202.889,
+   "fsb_min": 203.838,
+   "levitation_gap_m": -0.9496,
+   "d_ctx_glb_m": 7.32
   },
   {
    "id": "py_ecenter_lane",
    "kind": "pylon",
    "x": 875.5,
    "z": -220.0,
-   "bottom_y": 206.39,
+   "bottom_y": 206.46,
    "fsb_min": 207.409,
-   "levitation_gap_m": -1.019,
+   "levitation_gap_m": -0.9489,
    "d_ctx_glb_m": 6.28
   },
   {
    "id": "py_ecenter_south",
    "kind": "pylon",
-   "x": 961.0,
-   "z": -48.8,
-   "bottom_y": 202.482,
-   "fsb_min": 203.379,
-   "levitation_gap_m": -0.8965,
-   "d_ctx_glb_m": 2.01
+   "x": 963.0,
+   "z": -48.5,
+   "bottom_y": 202.832,
+   "fsb_min": 203.782,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 1.31
   },
   {
    "id": "py_marktplatz_west",
    "kind": "pylon",
    "x": 614.0,
    "z": -174.0,
-   "bottom_y": 208.818,
+   "bottom_y": 208.921,
    "fsb_min": 209.859,
-   "levitation_gap_m": -1.0411,
+   "levitation_gap_m": -0.9381,
    "d_ctx_glb_m": 99.0
   },
   {
    "id": "py_marktplatz_zob_n",
    "kind": "pylon",
-   "x": 728.0,
-   "z": 32.0,
-   "bottom_y": 208.074,
-   "fsb_min": 209.024,
-   "levitation_gap_m": -0.9501,
-   "d_ctx_glb_m": 1.49
+   "x": 722.0,
+   "z": 38.5,
+   "bottom_y": 208.265,
+   "fsb_min": 209.215,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 3.78
   },
   {
    "id": "py_marktplatz_zob_e",
    "kind": "pylon",
    "x": 667.0,
    "z": 77.0,
-   "bottom_y": 210.003,
+   "bottom_y": 210.031,
    "fsb_min": 210.945,
-   "levitation_gap_m": -0.942,
+   "levitation_gap_m": -0.914,
    "d_ctx_glb_m": 2.72
   },
   {
@@ -142,29 +142,29 @@
    "kind": "flagpole",
    "x": 865.5,
    "z": -168.0,
-   "bottom_y": 204.354,
+   "bottom_y": 204.451,
    "fsb_min": 205.35,
-   "levitation_gap_m": -0.996,
+   "levitation_gap_m": -0.899,
    "d_ctx_glb_m": 4.09
   },
   {
    "id": "ev_ecenter_south",
    "kind": "ev_station",
-   "x": 964.5,
-   "z": -49.0,
-   "bottom_y": 202.454,
-   "fsb_min": 203.205,
-   "levitation_gap_m": -0.7505,
-   "d_ctx_glb_m": 0.87
+   "x": 961.0,
+   "z": -48.0,
+   "bottom_y": 202.832,
+   "fsb_min": 203.677,
+   "levitation_gap_m": -0.8453,
+   "d_ctx_glb_m": 0.71
   },
   {
    "id": "lc_ecenter_lane_1",
    "kind": "light_column",
    "x": 875.5,
    "z": -198.0,
-   "bottom_y": 206.378,
+   "bottom_y": 206.458,
    "fsb_min": 207.407,
-   "levitation_gap_m": -1.0292,
+   "levitation_gap_m": -0.9494,
    "d_ctx_glb_m": 4.87
   },
   {
@@ -172,9 +172,9 @@
    "kind": "light_column",
    "x": 875.5,
    "z": -183.0,
-   "bottom_y": 206.354,
+   "bottom_y": 206.424,
    "fsb_min": 207.373,
-   "levitation_gap_m": -1.0188,
+   "levitation_gap_m": -0.9491,
    "d_ctx_glb_m": 6.23
   },
   {
@@ -182,9 +182,9 @@
    "kind": "light_column",
    "x": 639.0,
    "z": -174.0,
-   "bottom_y": 207.97,
+   "bottom_y": 208.004,
    "fsb_min": 208.953,
-   "levitation_gap_m": -0.9832,
+   "levitation_gap_m": -0.9488,
    "d_ctx_glb_m": 4.39
   },
   {
@@ -192,9 +192,9 @@
    "kind": "parasol",
    "x": 865.5,
    "z": -160.0,
-   "bottom_y": 202.49,
+   "bottom_y": 202.602,
    "fsb_min": 203.543,
-   "levitation_gap_m": -1.0527,
+   "levitation_gap_m": -0.9402,
    "d_ctx_glb_m": 6.29
   },
   {
@@ -202,49 +202,49 @@
    "kind": "parasol",
    "x": 865.5,
    "z": -157.2,
-   "bottom_y": 202.49,
+   "bottom_y": 202.556,
    "fsb_min": 203.505,
-   "levitation_gap_m": -1.0152,
+   "levitation_gap_m": -0.9494,
    "d_ctx_glb_m": 5.99
   },
   {
    "id": "pl_markt_lane",
    "kind": "planter",
    "x": 875.5,
-   "z": -176.0,
-   "bottom_y": 206.366,
-   "fsb_min": 207.308,
-   "levitation_gap_m": -0.942,
-   "d_ctx_glb_m": 7.02
+   "z": -177.0,
+   "bottom_y": 206.406,
+   "fsb_min": 207.355,
+   "levitation_gap_m": -0.9495,
+   "d_ctx_glb_m": 6.61
   },
   {
    "id": "ps_markt_west_1",
    "kind": "parasol",
-   "x": 626.5,
-   "z": -174.0,
-   "bottom_y": 208.674,
-   "fsb_min": 209.631,
-   "levitation_gap_m": -0.9568,
-   "d_ctx_glb_m": 7.53
+   "x": 627.5,
+   "z": -173.25,
+   "bottom_y": 208.714,
+   "fsb_min": 209.664,
+   "levitation_gap_m": -0.9492,
+   "d_ctx_glb_m": 6.36
   },
   {
    "id": "ps_markt_west_2",
    "kind": "parasol",
-   "x": 630.0,
-   "z": -174.0,
-   "bottom_y": 208.674,
-   "fsb_min": 209.633,
-   "levitation_gap_m": -0.9589,
-   "d_ctx_glb_m": 4.42
+   "x": 629.0,
+   "z": -173.25,
+   "bottom_y": 208.714,
+   "fsb_min": 209.663,
+   "levitation_gap_m": -0.9481,
+   "d_ctx_glb_m": 5.03
   },
   {
    "id": "pl_markt_west_1",
    "kind": "planter",
    "x": 621.0,
    "z": -174.0,
-   "bottom_y": 208.682,
+   "bottom_y": 208.726,
    "fsb_min": 209.675,
-   "levitation_gap_m": -0.9926,
+   "levitation_gap_m": -0.9485,
    "d_ctx_glb_m": 99.0
   },
   {
@@ -252,139 +252,139 @@
    "kind": "planter",
    "x": 634.0,
    "z": -174.0,
-   "bottom_y": 208.674,
+   "bottom_y": 208.651,
    "fsb_min": 209.599,
-   "levitation_gap_m": -0.9248,
+   "levitation_gap_m": -0.9476,
    "d_ctx_glb_m": 2.4
   },
   {
    "id": "fl_europa_w1",
    "kind": "flagpole",
-   "x": 922.0,
-   "z": -355.0,
-   "bottom_y": 206.194,
-   "fsb_min": 207.519,
-   "levitation_gap_m": -1.3251,
-   "d_ctx_glb_m": 2.72
+   "x": 922.5,
+   "z": -354.0,
+   "bottom_y": 206.564,
+   "fsb_min": 207.514,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 0.79
   },
   {
    "id": "fl_europa_w2",
    "kind": "flagpole",
-   "x": 924.5,
-   "z": -355.0,
-   "bottom_y": 206.174,
-   "fsb_min": 207.49,
-   "levitation_gap_m": -1.3157,
-   "d_ctx_glb_m": 2.51
+   "x": 924.75,
+   "z": -354.25,
+   "bottom_y": 206.537,
+   "fsb_min": 207.487,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 0.76
   },
   {
    "id": "fl_europa_w3",
    "kind": "flagpole",
    "x": 927.0,
-   "z": -355.0,
-   "bottom_y": 206.154,
-   "fsb_min": 207.46,
-   "levitation_gap_m": -1.3062,
-   "d_ctx_glb_m": 2.36
+   "z": -354.5,
+   "bottom_y": 206.511,
+   "fsb_min": 207.461,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 0.68
   },
   {
    "id": "fl_europa_w4",
    "kind": "flagpole",
-   "x": 929.5,
-   "z": -355.0,
-   "bottom_y": 206.134,
-   "fsb_min": 207.432,
-   "levitation_gap_m": -1.2976,
-   "d_ctx_glb_m": 2.16
+   "x": 929.25,
+   "z": -354.5,
+   "bottom_y": 206.485,
+   "fsb_min": 207.435,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 0.77
   },
   {
    "id": "fl_europa_e1",
    "kind": "flagpole",
-   "x": 989.5,
-   "z": -352.5,
-   "bottom_y": 205.418,
-   "fsb_min": 206.363,
-   "levitation_gap_m": -0.9452,
-   "d_ctx_glb_m": 4.96
+   "x": 995.0,
+   "z": -348.2,
+   "bottom_y": 205.347,
+   "fsb_min": 206.296,
+   "levitation_gap_m": -0.9495,
+   "d_ctx_glb_m": 1.47
   },
   {
    "id": "fl_europa_e2",
    "kind": "flagpole",
-   "x": 992.0,
-   "z": -352.5,
-   "bottom_y": 205.378,
-   "fsb_min": 206.323,
-   "levitation_gap_m": -0.9452,
-   "d_ctx_glb_m": 5.16
+   "x": 997.5,
+   "z": -348.2,
+   "bottom_y": 205.304,
+   "fsb_min": 206.253,
+   "levitation_gap_m": -0.9495,
+   "d_ctx_glb_m": 1.27
   },
   {
    "id": "fl_europa_e3",
    "kind": "flagpole",
-   "x": 994.5,
-   "z": -352.5,
-   "bottom_y": 205.338,
-   "fsb_min": 206.283,
-   "levitation_gap_m": -0.9452,
-   "d_ctx_glb_m": 4.96
+   "x": 1000.0,
+   "z": -348.2,
+   "bottom_y": 205.249,
+   "fsb_min": 206.198,
+   "levitation_gap_m": -0.9487,
+   "d_ctx_glb_m": 1.82
   },
   {
    "id": "py_europaplatz_w",
    "kind": "pylon",
-   "x": 933.5,
-   "z": -354.2,
-   "bottom_y": 206.074,
-   "fsb_min": 207.381,
-   "levitation_gap_m": -1.3071,
-   "d_ctx_glb_m": 1.13
+   "x": 932.5,
+   "z": -355.0,
+   "bottom_y": 206.443,
+   "fsb_min": 207.393,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 0.63
   },
   {
    "id": "py_cineplex_e",
    "kind": "pylon",
-   "x": 998.0,
-   "z": -352.5,
-   "bottom_y": 205.058,
-   "fsb_min": 206.008,
-   "levitation_gap_m": -0.95,
-   "d_ctx_glb_m": 5.83
+   "x": 1002.5,
+   "z": -348.2,
+   "bottom_y": 205.171,
+   "fsb_min": 206.116,
+   "levitation_gap_m": -0.9448,
+   "d_ctx_glb_m": 1.89
   },
   {
    "id": "py_rathaus_e",
    "kind": "pylon",
    "x": 991.0,
    "z": -349.0,
-   "bottom_y": 205.386,
+   "bottom_y": 205.428,
    "fsb_min": 206.377,
-   "levitation_gap_m": -0.9913,
-   "d_ctx_glb_m": 1.79
+   "levitation_gap_m": -0.9496,
+   "d_ctx_glb_m": 2.29
   },
   {
    "id": "lc_europa_w",
    "kind": "light_column",
-   "x": 918.0,
-   "z": -355.0,
-   "bottom_y": 206.258,
-   "fsb_min": 207.578,
-   "levitation_gap_m": -1.3201,
-   "d_ctx_glb_m": 3.09
+   "x": 919.5,
+   "z": -354.0,
+   "bottom_y": 206.606,
+   "fsb_min": 207.556,
+   "levitation_gap_m": -0.9499,
+   "d_ctx_glb_m": 0.62
   },
   {
    "id": "lc_europa_e",
    "kind": "light_column",
-   "x": 986.5,
-   "z": -354.5,
-   "bottom_y": 205.49,
-   "fsb_min": 206.433,
-   "levitation_gap_m": -0.9428,
-   "d_ctx_glb_m": 2.28
+   "x": 982.5,
+   "z": -348.5,
+   "bottom_y": 205.583,
+   "fsb_min": 206.532,
+   "levitation_gap_m": -0.9498,
+   "d_ctx_glb_m": 0.79
   },
   {
    "id": "ev_europa_east",
    "kind": "ev_station",
    "x": 983.0,
    "z": -340.0,
-   "bottom_y": 205.562,
+   "bottom_y": 205.614,
    "fsb_min": 206.557,
-   "levitation_gap_m": -0.9949,
+   "levitation_gap_m": -0.9426,
    "d_ctx_glb_m": 0.89
   },
   {
@@ -392,39 +392,39 @@
    "kind": "pylon",
    "x": 629.0,
    "z": -701.8,
-   "bottom_y": 208.736,
+   "bottom_y": 208.735,
    "fsb_min": 209.652,
-   "levitation_gap_m": -0.9165,
-   "d_ctx_glb_m": 12.42
+   "levitation_gap_m": -0.9173,
+   "d_ctx_glb_m": 8.22
   },
   {
    "id": "py_aquapark_2",
    "kind": "pylon",
    "x": 635.5,
    "z": -700.6,
-   "bottom_y": 208.708,
+   "bottom_y": 208.709,
    "fsb_min": 209.626,
-   "levitation_gap_m": -0.9178,
+   "levitation_gap_m": -0.9173,
    "d_ctx_glb_m": 7.82
   },
   {
    "id": "ev_aquapark",
    "kind": "ev_station",
-   "x": 620.2,
-   "z": -694.5,
-   "bottom_y": 209.008,
-   "fsb_min": 209.776,
-   "levitation_gap_m": -0.7675,
-   "d_ctx_glb_m": 11.12
+   "x": 621.5,
+   "z": -687.0,
+   "bottom_y": 209.406,
+   "fsb_min": 210.21,
+   "levitation_gap_m": -0.8036,
+   "d_ctx_glb_m": 10.21
   },
   {
    "id": "lc_aquapark_1",
    "kind": "light_column",
    "x": 612.0,
    "z": -691.0,
-   "bottom_y": 209.05,
+   "bottom_y": 209.428,
    "fsb_min": 210.378,
-   "levitation_gap_m": -1.328,
+   "levitation_gap_m": -0.95,
    "d_ctx_glb_m": 8.57
   },
   {
@@ -432,9 +432,9 @@
    "kind": "light_column",
    "x": 614.0,
    "z": -685.0,
-   "bottom_y": 209.05,
+   "bottom_y": 209.407,
    "fsb_min": 210.357,
-   "levitation_gap_m": -1.3067,
+   "levitation_gap_m": -0.9497,
    "d_ctx_glb_m": 7.82
   },
   {
@@ -442,9 +442,9 @@
    "kind": "cart_shelter",
    "x": 972.0,
    "z": -276.0,
-   "bottom_y": 204.018,
+   "bottom_y": 204.013,
    "fsb_min": 204.949,
-   "levitation_gap_m": -0.9305,
+   "levitation_gap_m": -0.9361,
    "d_ctx_glb_m": 1.02
   },
   {
@@ -452,52 +452,52 @@
    "kind": "cart_shelter",
    "x": 981.0,
    "z": -276.0,
-   "bottom_y": 203.81,
+   "bottom_y": 203.837,
    "fsb_min": 204.782,
-   "levitation_gap_m": -0.972,
+   "levitation_gap_m": -0.9447,
    "d_ctx_glb_m": 1.19
   },
   {
    "id": "py_kirch_1",
    "kind": "pylon",
-   "x": 992.5,
-   "z": -286.25,
-   "bottom_y": 203.95,
-   "fsb_min": 204.888,
-   "levitation_gap_m": -0.9384,
-   "d_ctx_glb_m": 0.84
+   "x": 997.0,
+   "z": -278.0,
+   "bottom_y": 203.743,
+   "fsb_min": 204.692,
+   "levitation_gap_m": -0.9495,
+   "d_ctx_glb_m": 0.9
   },
   {
    "id": "py_kirch_2",
    "kind": "pylon",
    "x": 1002.5,
-   "z": -274.0,
-   "bottom_y": 203.432,
-   "fsb_min": 204.473,
-   "levitation_gap_m": -1.0414,
-   "d_ctx_glb_m": 1.89
+   "z": -273.5,
+   "bottom_y": 203.487,
+   "fsb_min": 204.456,
+   "levitation_gap_m": -0.9687,
+   "d_ctx_glb_m": 2.39
   },
   {
    "id": "ev_kirch",
    "kind": "ev_station",
    "x": 1004.0,
-   "z": -274.75,
-   "bottom_y": 203.432,
-   "fsb_min": 204.435,
-   "levitation_gap_m": -1.0031,
-   "d_ctx_glb_m": 0.71
+   "z": -274.5,
+   "bottom_y": 203.487,
+   "fsb_min": 204.429,
+   "levitation_gap_m": -0.942,
+   "d_ctx_glb_m": 0.96
   },
   {
    "id": "lc_kirch_1",
    "kind": "light_column",
    "x": 966.0,
    "z": -276.0,
-   "bottom_y": 203.914,
+   "bottom_y": 203.93,
    "fsb_min": 204.87,
-   "levitation_gap_m": -0.9556,
+   "levitation_gap_m": -0.9391,
    "d_ctx_glb_m": 1.89
   }
  ],
  "ok": true,
- "elapsed_s": 26.5
+ "elapsed_s": 17.2
 }

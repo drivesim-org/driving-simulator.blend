@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_road_markings_v2",
  "errors": [],
- "size_mib": 2.3652,
+ "size_mib": 2.239,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_road_markings_v2/exports/bz_redzone_road_markings_v2.glb",
   "errors": [],
-  "size_mib": 2.365,
+  "size_mib": 2.239,
   "image_count": 12,
   "mesh_count": 1,
   "material_count": 4
@@ -20,7 +20,7 @@
  ],
  "tha57_vertex_hits": 0,
  "road_hits": 0,
- "surface_decal_asphalt_hits": 22184,
+ "surface_decal_asphalt_hits": 19216,
  "off_asphalt_or_bad_offset_decal_verts": 0,
  "hover_samples": [],
  "decal_hover_min_m": -0.0151,
@@ -46,5 +46,5 @@
  "anchor_y": 208.82352,
  "radius": 2500.0,
  "ok": true,
- "elapsed_s": 8.9
+ "elapsed_s": 5.8
 }

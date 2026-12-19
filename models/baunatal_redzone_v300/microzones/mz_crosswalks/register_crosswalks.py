@@ -183,8 +183,10 @@ def main():
     if tha_hits > 0:
         errors.append(f"Vertices inside sacred THA 5-7 bbox: {tha_hits}")
 
-    # Road hits: every vertex must be strictly clear of GM_ASPHALT (mat 0)
-    # and its 2 cm pad must also be clear (>= 2 cm outside GM_ASPHALT).
+    # Road hits: every vertex must be strictly clear of ALL road materials
+    # (GM_ASPHALT=0, GM_CONCRETE=1, GM_ASPHALT_OLD=10, GM_CYCLE=13) and its
+    # 2 cm pad must also be clear (>= 2 cm outside road materials).
+    ROAD_MATS = {0, 1, 10, 13}
     road_hits = 0
     pad_hits = 0
     road_samples = []
@@ -192,14 +194,17 @@ def main():
     # Deduplicate XZ pairs for speed
     xz = np.round(np.column_stack([all_wx, all_wz]), 3)
     uniq, inv = np.unique(xz, axis=0, return_inverse=True)
-    print(f"[CW] auditing {len(uniq)} unique vertex XZ against exact GM_ASPHALT...")
+    print(f"[CW] auditing {len(uniq)} unique vertex XZ against exact road mats {sorted(ROAD_MATS)}...")
     u_asph = np.zeros(len(uniq), dtype=bool)
     u_pad = np.zeros(len(uniq), dtype=bool)
+    _d = 0.020 * 0.70710678
+    _offs = ((0.020, 0.0), (-0.020, 0.0), (0.0, 0.020), (0.0, -0.020),
+             (_d, _d), (-_d, _d), (_d, -_d), (-_d, -_d))
     for i, (qx, qz) in enumerate(uniq):
         qx, qz = float(qx), float(qz)
-        if idx.has_asphalt(qx, qz):
+        if idx.mats_at(qx, qz) & ROAD_MATS:
             u_asph[i] = True
-        if idx.has_asphalt_pad(qx, qz, pad=0.020):
+        if any(idx.mats_at(qx + ox, qz + oz) & ROAD_MATS for ox, oz in _offs):
             u_pad[i] = True
     v_asph = u_asph[inv]
     v_pad = u_pad[inv]

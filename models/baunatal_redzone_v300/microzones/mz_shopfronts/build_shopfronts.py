@@ -71,54 +71,54 @@ ITEMS = [
     # --- Herkules E-Center / Marktplatz Civic ---
     {"id": "sw_ecenter_lane_1",  "kind": "cart_shelter", "x": 876.0,  "z": -207.0,  "yaw": 90, "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/Marktplatz"},
     {"id": "sw_ecenter_lane_2",  "kind": "cart_shelter", "x": 876.0,  "z": -190.0,  "yaw": 90, "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/Marktplatz"},
-    {"id": "sw_ecenter_south_1", "kind": "cart_shelter", "x": 950.0,  "z": -47.0,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "red",       "zone": "ECenter/South"},
-    {"id": "sw_ecenter_south_2", "kind": "cart_shelter", "x": 953.0,  "z": -47.3,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/South"},
+    {"id": "sw_ecenter_south_1", "kind": "cart_shelter", "x": 952.0,  "z": -36.5,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "red",       "zone": "ECenter/South"},
+    {"id": "sw_ecenter_south_2", "kind": "cart_shelter", "x": 955.5,  "z": -37.0,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/South"},
     {"id": "py_ecenter_lane",    "kind": "pylon",        "x": 875.5,  "z": -220.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "ECENTER",    "H": 4.15, "zone": "ECenter/Marktplatz"},
-    {"id": "py_ecenter_south",   "kind": "pylon",        "x": 961.0,  "z": -48.8,   "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "PARKEN",     "H": 3.85, "zone": "ECenter/South"},
+    {"id": "py_ecenter_south",   "kind": "pylon",        "x": 963.0,  "z": -48.5,   "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "PARKEN",     "H": 3.85, "zone": "ECenter/South"},
     {"id": "py_marktplatz_west", "kind": "pylon",        "x": 614.0,  "z": -174.0,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "MARKTPLATZ", "H": 4.05, "zone": "Marktplatz/West"},
-    {"id": "py_marktplatz_zob_n","kind": "pylon",        "x": 728.0,  "z": 32.0,    "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 4.10, "zone": "Marktplatz/ZOB-Outer"},
+    {"id": "py_marktplatz_zob_n","kind": "pylon",        "x": 722.0,  "z": 38.5,    "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 4.10, "zone": "Marktplatz/ZOB-Outer"},
     {"id": "py_marktplatz_zob_e","kind": "pylon",        "x": 667.0,  "z": 77.0,    "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "ZOB",        "H": 3.95, "zone": "Marktplatz/ZOB-Outer"},
     {"id": "fl_markt_lane_1",    "kind": "flagpole",     "x": 865.5,  "z": -168.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "ECENTER",   "banner_dir": [1.0, 0.0], "H": 7.6, "zone": "ECenter/Marktplatz"},
-    {"id": "ev_ecenter_south",   "kind": "ev_station",   "x": 964.5,  "z": -49.0,   "yaw": 0,  "L": 1.5,  "W": 1.5,  "zone": "ECenter/South"},
+    {"id": "ev_ecenter_south",   "kind": "ev_station",   "x": 961.0,  "z": -48.0,   "yaw": 0,  "L": 1.5,  "W": 1.5,  "zone": "ECenter/South"},
     {"id": "lc_ecenter_lane_1",  "kind": "light_column", "x": 875.5,  "z": -198.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.7,  "zone": "ECenter/Marktplatz"},
     {"id": "lc_ecenter_lane_2",  "kind": "light_column", "x": 875.5,  "z": -183.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.7,  "zone": "ECenter/Marktplatz"},
     {"id": "lc_markt_west_1",    "kind": "light_column", "x": 639.0,  "z": -174.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.7,  "zone": "Marktplatz/West"},
     {"id": "ps_ecenter_lane_1",  "kind": "parasol",      "x": 865.5,  "z": -160.0,  "yaw": 0,  "L": 0.85, "W": 0.85, "zone": "ECenter/Marktplatz"},
     {"id": "ps_ecenter_lane_2",  "kind": "parasol",      "x": 865.5,  "z": -157.2,  "yaw": 15, "L": 0.85, "W": 0.85, "zone": "ECenter/Marktplatz"},
-    {"id": "pl_markt_lane",      "kind": "planter",      "x": 875.5,  "z": -176.0,  "yaw": 90, "L": 1.4,  "W": 0.6,  "zone": "ECenter/Marktplatz"},
-    {"id": "ps_markt_west_1",    "kind": "parasol",      "x": 626.5,  "z": -174.0,  "yaw": 0,  "L": 0.85, "W": 0.85, "zone": "Marktplatz/West"},
-    {"id": "ps_markt_west_2",    "kind": "parasol",      "x": 630.0,  "z": -174.0,  "yaw": 22, "L": 0.85, "W": 0.85, "zone": "Marktplatz/West"},
+    {"id": "pl_markt_lane",      "kind": "planter",      "x": 875.5,  "z": -177.0,  "yaw": 90, "L": 1.4,  "W": 0.6,  "zone": "ECenter/Marktplatz"},
+    {"id": "ps_markt_west_1",    "kind": "parasol",      "x": 627.5,  "z": -173.25, "yaw": 0,  "L": 0.85, "W": 0.85, "zone": "Marktplatz/West"},
+    {"id": "ps_markt_west_2",    "kind": "parasol",      "x": 629.0,  "z": -173.25, "yaw": 22, "L": 0.85, "W": 0.85, "zone": "Marktplatz/West"},
     {"id": "pl_markt_west_1",    "kind": "planter",      "x": 621.0,  "z": -174.0,  "yaw": 0,  "L": 1.4,  "W": 0.6,  "zone": "Marktplatz/West"},
     {"id": "pl_markt_west_2",    "kind": "planter",      "x": 634.0,  "z": -174.0,  "yaw": 0,  "L": 1.4,  "W": 0.6,  "zone": "Marktplatz/West"},
 
     # --- Europaplatz / Cineplex / Rathaus ---
-    {"id": "fl_europa_w1",       "kind": "flagpole",     "x": 922.0,  "z": -355.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "EUROPA",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "fl_europa_w2",       "kind": "flagpole",     "x": 924.5,  "z": -355.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "BAUNATAL",  "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "fl_europa_w3",       "kind": "flagpole",     "x": 927.0,  "z": -355.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "HESSEN",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "fl_europa_w4",       "kind": "flagpole",     "x": 929.5,  "z": -355.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "EUROPA",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "fl_europa_e1",       "kind": "flagpole",     "x": 989.5,  "z": -352.5,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "EUROPA",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "fl_europa_e2",       "kind": "flagpole",     "x": 992.0,  "z": -352.5,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "BAUNATAL",  "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "fl_europa_e3",       "kind": "flagpole",     "x": 994.5,  "z": -352.5,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "HESSEN",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
-    {"id": "py_europaplatz_w",   "kind": "pylon",        "x": 933.5,  "z": -354.2,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "EUROPA",     "H": 4.25, "zone": "Europaplatz/Rathaus"},
-    {"id": "py_cineplex_e",      "kind": "pylon",        "x": 998.0,  "z": -352.5,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "CINEPLEX",   "H": 4.25, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_w1",       "kind": "flagpole",     "x": 922.5,  "z": -354.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "EUROPA",    "banner_dir": [0.0, -1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_w2",       "kind": "flagpole",     "x": 924.75, "z": -354.25, "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "BAUNATAL",  "banner_dir": [0.0, -1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_w3",       "kind": "flagpole",     "x": 927.0,  "z": -354.5,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "HESSEN",    "banner_dir": [0.0, -1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_w4",       "kind": "flagpole",     "x": 929.25, "z": -354.5,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "EUROPA",    "banner_dir": [0.0, -1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_e1",       "kind": "flagpole",     "x": 995.0,  "z": -348.2,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "EUROPA",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_e2",       "kind": "flagpole",     "x": 997.5,  "z": -348.2,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "BAUNATAL",  "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "fl_europa_e3",       "kind": "flagpole",     "x": 1000.0, "z": -348.2,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "HESSEN",    "banner_dir": [0.0, 1.0], "H": 7.6, "zone": "Europaplatz/Rathaus"},
+    {"id": "py_europaplatz_w",   "kind": "pylon",        "x": 932.5,  "z": -355.0,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "EUROPA",     "H": 4.25, "zone": "Europaplatz/Rathaus"},
+    {"id": "py_cineplex_e",      "kind": "pylon",        "x": 1002.5, "z": -348.2,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "CINEPLEX",   "H": 4.25, "zone": "Europaplatz/Rathaus"},
     {"id": "py_rathaus_e",       "kind": "pylon",        "x": 991.0,  "z": -349.0,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "RATHAUS",    "H": 4.15, "zone": "Europaplatz/Rathaus"},
-    {"id": "lc_europa_w",        "kind": "light_column", "x": 918.0,  "z": -355.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.8,  "zone": "Europaplatz/Rathaus"},
-    {"id": "lc_europa_e",        "kind": "light_column", "x": 986.5,  "z": -354.5,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.8,  "zone": "Europaplatz/Rathaus"},
+    {"id": "lc_europa_w",        "kind": "light_column", "x": 919.5,  "z": -354.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.8,  "zone": "Europaplatz/Rathaus"},
+    {"id": "lc_europa_e",        "kind": "light_column", "x": 982.5,  "z": -348.5,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.8,  "zone": "Europaplatz/Rathaus"},
     {"id": "ev_europa_east",     "kind": "ev_station",   "x": 983.0,  "z": -340.0,  "yaw": 90, "L": 1.6,  "W": 1.3,  "zone": "Europaplatz/Rathaus"},
 
     # --- AquaPark Entrance Forecourt ---
     {"id": "py_aquapark_1",      "kind": "pylon",        "x": 629.0,  "z": -701.8,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "AQUAPARK",   "H": 4.10, "zone": "AquaPark"},
     {"id": "py_aquapark_2",      "kind": "pylon",        "x": 635.5,  "z": -700.6,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "KSV",        "H": 3.85, "zone": "AquaPark"},
-    {"id": "ev_aquapark",        "kind": "ev_station",   "x": 620.2,  "z": -694.5,  "yaw": 90, "L": 1.1,  "W": 1.2,  "zone": "AquaPark"},
+    {"id": "ev_aquapark",        "kind": "ev_station",   "x": 621.5,  "z": -687.0,  "yaw": 90, "L": 1.1,  "W": 1.2,  "zone": "AquaPark"},
     {"id": "lc_aquapark_1",      "kind": "light_column", "x": 612.0,  "z": -691.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.6,  "zone": "AquaPark"},
     {"id": "lc_aquapark_2",      "kind": "light_column", "x": 614.0,  "z": -685.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.6,  "zone": "AquaPark"},
 
     # --- Kirchbaunaer Str Commercial Strip ---
     {"id": "sw_kirch_1",         "kind": "cart_shelter", "x": 972.0,  "z": -276.0,  "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",       "zone": "Kirchbaunaer"},
     {"id": "sw_kirch_2",         "kind": "cart_shelter", "x": 981.0,  "z": -276.0,  "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",       "zone": "Kirchbaunaer"},
-    {"id": "py_kirch_1",         "kind": "pylon",        "x": 992.5,  "z": -286.25, "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "KIRCHBAUNAER","H": 3.95, "zone": "Kirchbaunaer"},
-    {"id": "py_kirch_2",         "kind": "pylon",        "x": 1002.5, "z": -274.0,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 3.95, "zone": "Kirchbaunaer"},
-    {"id": "ev_kirch",           "kind": "ev_station",   "x": 1004.0, "z": -274.75, "yaw": 0,  "L": 1.2,  "W": 1.3,  "zone": "Kirchbaunaer"},
+    {"id": "py_kirch_1",         "kind": "pylon",        "x": 997.0,  "z": -278.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "KIRCHBAUNAER","H": 3.95, "zone": "Kirchbaunaer"},
+    {"id": "py_kirch_2",         "kind": "pylon",        "x": 1002.5, "z": -273.5,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 3.95, "zone": "Kirchbaunaer"},
+    {"id": "ev_kirch",           "kind": "ev_station",   "x": 1004.0, "z": -274.5,  "yaw": 0,  "L": 1.2,  "W": 1.3,  "zone": "Kirchbaunaer"},
     {"id": "lc_kirch_1",         "kind": "light_column", "x": 966.0,  "z": -276.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.6,  "zone": "Kirchbaunaer"},
 ]
 
@@ -1165,31 +1165,65 @@ def run_pre_audit(mb, idx, mask, rc_bldg):
     zob_hits = int(np.sum((wx >= 545.0) & (wx <= 705.0) & (wz >= -75.0) & (wz <= 75.0)))
     xz = np.round(np.column_stack([wx, wz]), 3)
     uniq, inv = np.unique(xz, axis=0, return_inverse=True)
+    ROAD_MATS = (0, 1, 10, 13)  # GM_ASPHALT, GM_CONCRETE, GM_ASPHALT_OLD, GM_CYCLE
+
+    def _hits(qx, qz):
+        return [m for m, _y, _t in idx.hits_at(qx, qz, eps=1e-4)]
+
     u_asph = np.zeros(len(uniq), dtype=bool)
     u_pad50 = np.zeros(len(uniq), dtype=bool)
+    u_empty = np.zeros(len(uniq), dtype=bool)
     for i, (qx, qz) in enumerate(uniq):
         qx, qz = float(qx), float(qz)
-        if idx.has_asphalt(qx, qz):
+        ms = _hits(qx, qz)
+        if not ms:
+            u_empty[i] = True
+        if any(m in ROAD_MATS for m in ms):
             u_asph[i] = True
-        if idx.has_asphalt_pad(qx, qz, pad=0.50):
-            u_pad50[i] = True
+        pad = 0.50
+        d = pad * 0.70710678
+        for ox, oz in (
+            (0.0, 0.0), (pad, 0.0), (-pad, 0.0), (0.0, pad), (0.0, -pad),
+            (d, d), (-d, d), (d, -d), (-d, -d),
+        ):
+            if any(m in ROAD_MATS for m in _hits(qx + ox, qz + oz)):
+                u_pad50[i] = True
+                break
     road_hits = int(np.sum(u_asph[inv]))
     pad50_hits = int(np.sum(u_pad50[inv]))
+    # Only ground-contact vertices (<= 0.45 m above local terrain) cannot sit over an FSB void;
+    # elevated canopies/flags may legitimately overhang a void.
+    v_empty = u_empty[inv]
+    empty_hits = 0
+    for k in range(n):
+        if v_empty[k]:
+            g_floor = max(float(idx.hgt_at(float(wx[k]), float(wz[k]))),
+                          float(idx.max_ground_y(float(wx[k]), float(wz[k]))))
+            if float(wy[k]) <= g_floor + 0.45:
+                empty_hits += 1
     # FSB bldg check
     bldg_hits = 0
     for k in range(len(uniq)):
         if rc_bldg(float(uniq[k, 0]), float(uniq[k, 1])):
             bldg_hits += 1
-    print(f"[pre-audit] verts={n} out_mask={out_mask} zob={zob_hits} tha57={tha57} road_hits={road_hits} pad50={pad50_hits} bldg_cells={bldg_hits}", flush=True)
-    if out_mask or zob_hits or tha57 or road_hits or pad50_hits or bldg_hits:
+    print(f"[pre-audit] verts={n} out_mask={out_mask} zob={zob_hits} tha57={tha57} road_hits={road_hits} pad50={pad50_hits} empty={empty_hits} bldg_cells={bldg_hits}", flush=True)
+    if out_mask or zob_hits or tha57 or road_hits or pad50_hits or empty_hits or bldg_hits:
         for k in range(n):
-            if road_hits and idx.has_asphalt(wx[k], wz[k]):
-                print(f"  road hit v: ({wx[k]:.2f},{wz[k]:.2f}) y={wy[k]:.2f} mat={mb.face_mats[k % len(mb.face_mats)]}", flush=True)
+            if road_hits and any(m in ROAD_MATS for m in _hits(float(wx[k]), float(wz[k]))):
+                print(f"  road hit v: ({wx[k]:.2f},{wz[k]:.2f}) y={wy[k]:.2f} mat={_hits(float(wx[k]), float(wz[k]))} {mb.face_mats[k % len(mb.face_mats)]}", flush=True)
                 break
         for k in range(n):
-            if idx.has_asphalt_pad(wx[k], wz[k], pad=0.50):
-                print(f"  pad50 hit v: ({wx[k]:.2f},{wz[k]:.2f}) y={wy[k]:.2f}", flush=True)
+            if empty_hits and not _hits(float(wx[k]), float(wz[k])):
+                print(f"  empty FSB void v: ({wx[k]:.2f},{wz[k]:.2f}) y={wy[k]:.2f}", flush=True)
                 break
+        for k in range(n):
+            if pad50_hits:
+                qx, qz = float(wx[k]), float(wz[k])
+                pad = 0.50
+                d = pad * 0.70710678
+                if any(any(m in ROAD_MATS for m in _hits(qx + ox, qz + oz)) for ox, oz in ((pad, 0), (-pad, 0), (0, pad), (0, -pad), (d, d), (-d, d), (d, -d), (-d, -d))):
+                    print(f"  pad50 hit v: ({wx[k]:.2f},{wz[k]:.2f}) y={wy[k]:.2f}", flush=True)
+                    break
         return False
     return True
 
@@ -1348,12 +1382,25 @@ def main():
     for it in ITEMS:
         cx, cz = float(it["x"]), float(it["z"])
         ky, gy, _ = idx.kerb_verge_y(cx, cz)
-        gvals = [idx.max_ground_y(cx, cz), ky, idx.hgt_at(cx, cz)]
-        for ox, oz in ((0.2, 0), (-0.2, 0), (0, 0.2), (0, -0.2)):
-            gvals.append(idx.max_ground_y(cx + ox, cz + oz))
-        gmin = min(gvals)
-        y_ref = float(min(gmin, ky))
-        y_bot = y_ref - 0.95
+        # Grounding must follow the actual rendered FSB ground mesh (max_ground_y), NOT the
+        # coarse 5 m terrain grid hgt_at (which sits 0.30..0.43 m below raised sidewalk/verge
+        # triangles and previously buried bases, plinths, light columns and flagpole collars).
+        rad = math.radians(float(it.get("yaw", 0.0)))
+        ux, uz = math.cos(rad), math.sin(rad)
+        vx, vz = -uz, ux
+        hl, hw = float(it["L"]) * 0.5, float(it["W"]) * 0.5
+        surf_vals = [idx.max_ground_y(cx, cz)]
+        for su in (-1.0, -0.5, 0.0, 0.5, 1.0):
+            for sv in (-0.5, 0.0, 0.5):
+                if su == 0.0 and sv == 0.0:
+                    continue
+                qx = cx + ux * su * hl + vx * sv * hw
+                qz = cz + uz * su * hl + vz * sv * hw
+                surf_vals.append(idx.max_ground_y(qx, qz))
+        gmax_surf = max(surf_vals)
+        gmin_surf = min(surf_vals)
+        y_ref = float(gmin_surf)
+        y_bot = float(gmin_surf) - 0.95
 
         kind = it["kind"]
         if kind == "cart_shelter":

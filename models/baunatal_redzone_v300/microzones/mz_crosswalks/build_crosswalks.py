@@ -622,6 +622,8 @@ def compact_glb_baseline(raw_glb, out_glb, max_mb=2.2, max_opaque_side=512, max_
 # ==============================================================================
 
 def audit_plan(items, idx):
+    # RZ29: flag all road materials (GM_ASPHALT=0, GM_CONCRETE=1, GM_ASPHALT_OLD=10, GM_CYCLE=13)
+    ROAD_MATS = (0, 1, 10, 13)
     road_hits = []
     tha_hits = []
     lev_issues = []
@@ -630,7 +632,7 @@ def audit_plan(items, idx):
         px, pz = float(it["x"]), float(it["z"])
         if fx.in_tha57(px, pz, pad=2.0):
             tha_hits.append(it)
-        if idx.has_asphalt(px, pz):
+        if idx.mats_at(px, pz) & set(ROAD_MATS):
             road_hits.append(it)
         # footprint samples
         tx, tz = float(it["tx"]), float(it["tz"])
@@ -641,7 +643,13 @@ def audit_plan(items, idx):
             for sv in (-1, 0, 1):
                 qx = px + tx * su * hal + nx * sv * hw
                 qz = pz + tz * su * hal + nz * sv * hw
-                if idx.has_asphalt_pad(qx, qz, pad=0.02):
+                if idx.mats_at(qx, qz) & set(ROAD_MATS):
+                    road_hits.append(it)
+                    break
+                d = 0.02 * 0.70710678
+                if any(idx.mats_at(qx + ox, qz + oz) & set(ROAD_MATS)
+                       for ox, oz in ((0.02, 0.0), (-0.02, 0.0), (0.0, 0.02), (0.0, -0.02),
+                                      (d, d), (-d, d), (d, -d), (-d, -d))):
                     road_hits.append(it)
                     break
     return road_hits, tha_hits

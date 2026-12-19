@@ -59,6 +59,46 @@ def in_clip_box(cx, cz):
     return False
 
 
+# RZ29: FSB tile ground mesh already contains baked white road-marking triangles
+# (material marks20 = GM_MARK). RM white paint sitting exactly on top of those
+# baked triangles causes z-fighting/double thickness (all 23 stop lines, several
+# arrows and shark teeth). Skip any RM_WhiteThermoPaintMarking triangle whose
+# centroid falls inside a baked FSB marks20 triangle.
+class _FsbMarks20Index:
+    def __init__(self, cache_npz, cell=4.0):
+        z = np.load(cache_npz)
+        t = z["marks20"].astype(np.float64)  # (N,3,3)
+        self.t = t
+        self.cell = cell
+        self.grid = {}
+        for i in range(len(t)):
+            x0 = float(min(t[i, 0, 0], t[i, 1, 0], t[i, 2, 0]))
+            x1 = float(max(t[i, 0, 0], t[i, 1, 0], t[i, 2, 0]))
+            z0 = float(min(t[i, 0, 2], t[i, 1, 2], t[i, 2, 2]))
+            z1 = float(max(t[i, 0, 2], t[i, 1, 2], t[i, 2, 2]))
+            for gx in range(int(np.floor(x0 / cell)), int(np.floor(x1 / cell)) + 1):
+                for gz in range(int(np.floor(z0 / cell)), int(np.floor(z1 / cell)) + 1):
+                    self.grid.setdefault((gx, gz), []).append(i)
+
+    def inside(self, qx, qz):
+        key = (int(np.floor(qx / self.cell)), int(np.floor(qz / self.cell)))
+        ids = self.grid.get(key)
+        if not ids:
+            return False
+        t = self.t[ids]
+        x0, z0 = t[:, 0, 0], t[:, 0, 2]
+        x1, z1 = t[:, 1, 0], t[:, 1, 2]
+        x2, z2 = t[:, 2, 0], t[:, 2, 2]
+        den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+        ok = np.abs(den) > 1e-12
+        w0 = np.zeros_like(den)
+        w1 = np.zeros_like(den)
+        w0[ok] = ((z1[ok] - z2[ok]) * (qx - x2[ok]) + (x2[ok] - x1[ok]) * (qz - z2[ok])) / den[ok]
+        w1[ok] = ((z2[ok] - z0[ok]) * (qx - x2[ok]) + (x0[ok] - x2[ok]) * (qz - z2[ok])) / den[ok]
+        w2 = 1.0 - w0 - w1
+        return bool(np.any(ok & (w0 >= -0.01) & (w1 >= -0.01) & (w2 >= -0.01)))
+
+
 def make_pbr_mat(name, tex_stem, roughness=0.64, metallic=0.0, normal_strength=1.0, spec=0.40):
     import bpy
     if name in bpy.data.materials:
@@ -226,6 +266,8 @@ def main():
 
     uniq_mats = []
     mat_to_idx = {}
+    marks_idx = _FsbMarks20Index(os.path.join(BASE_DIR, "fsb12_cache.npz"))
+    dup_white_skipped = 0
     for mname in ("RM_WhiteThermoPaintMarking", "RM_GullyCastIron", "RM_ManholeCastIron", "RM_TarSeamMarking"):
         g = plan["geoms"].get(mname)
         if not g or not g["tris"]:
@@ -241,6 +283,9 @@ def main():
                 if 915.0 <= cx_m <= 935.0 and 168.0 <= cz_m <= 180.0:
                     continue
             if in_clip_box(cx_m, cz_m):
+                continue
+            if mname == "RM_WhiteThermoPaintMarking" and marks_idx.inside(cx_m, cz_m):
+                dup_white_skipped += 1
                 continue
             vids = []
             for p, (u, v) in zip(tri, tuv):
@@ -263,7 +308,7 @@ def main():
             face_mats.append(mat_to_idx[mname])
             face_uvs.append(tuv)
 
-    print(f"[build] mesh: verts={len(verts)} tris={len(faces)} mats={uniq_mats}")
+    print(f"[build] mesh: verts={len(verts)} tris={len(faces)} mats={uniq_mats} dup_white_on_fsb_skipped={dup_white_skipped}")
 
     mesh = bpy.data.meshes.new(LID + "_Mesh")
     mesh.from_pydata(verts, [], faces)

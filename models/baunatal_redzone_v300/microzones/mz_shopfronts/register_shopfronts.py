@@ -202,17 +202,30 @@ def main():
     if zob_hits > 0:
         errors.append(f"Vertices inside ZOB inner platform: {zob_hits}")
 
-    # 5. Exact GM_ASPHALT check (road_hits == 0 and >= 0.50 m outside GM_ASPHALT)
+    # 5. Exact ROAD_MATS check ({GM_ASPHALT, GM_CONCRETE, GM_ASPHALT_OLD, GM_CYCLE} = 0/1/10/13)
+    #    road_hits == 0 and >= 0.50 m outside any road-material triangle.
+    ROAD_MATS = (0, 1, 10, 13)
+
+    def _road_at(qx, qz):
+        return any(m in ROAD_MATS for m, _y, _t in idx.hits_at(qx, qz, eps=1e-4))
+
     xz = np.round(np.column_stack([all_wx, all_wz]), 3)
     uniq, inv = np.unique(xz, axis=0, return_inverse=True)
     u_asph = np.zeros(len(uniq), dtype=bool)
     u_pad50 = np.zeros(len(uniq), dtype=bool)
     for i, (qx, qz) in enumerate(uniq):
         qx, qz = float(qx), float(qz)
-        if idx.has_asphalt(qx, qz):
+        if _road_at(qx, qz):
             u_asph[i] = True
-        if idx.has_asphalt_pad(qx, qz, pad=0.50):
-            u_pad50[i] = True
+        pad = 0.50
+        d = pad * 0.70710678
+        for ox, oz in (
+            (0.0, 0.0), (pad, 0.0), (-pad, 0.0), (0.0, pad), (0.0, -pad),
+            (d, d), (-d, d), (d, -d), (-d, -d),
+        ):
+            if _road_at(qx + ox, qz + oz):
+                u_pad50[i] = True
+                break
     v_asph = u_asph[inv]
     v_pad50 = u_pad50[inv]
     road_hits = int(np.sum(v_asph))
@@ -221,10 +234,10 @@ def main():
     audit["road_clearance_pad50_hits"] = pad50_hits
     if road_hits > 0:
         k = int(np.where(v_asph)[0][0])
-        errors.append(f"road_hits={road_hits} on GM_ASPHALT, sample=({all_wx[k]:.2f},{all_wz[k]:.2f},{vert_mats[k]})")
+        errors.append(f"road_hits={road_hits} on road mats 0/1/10/13, sample=({all_wx[k]:.2f},{all_wz[k]:.2f},{vert_mats[k]})")
     if pad50_hits > 0:
         k = int(np.where(v_pad50)[0][0])
-        errors.append(f"Vertices < 0.50m from GM_ASPHALT: {pad50_hits}, sample=({all_wx[k]:.2f},{all_wz[k]:.2f},{vert_mats[k]})")
+        errors.append(f"Vertices < 0.50m from road mats 0/1/10/13: {pad50_hits}, sample=({all_wx[k]:.2f},{all_wz[k]:.2f},{vert_mats[k]})")
     print(f"[SF] road_hits={road_hits} pad50_hits={pad50_hits} tha57_hits={tha_hits} zob_hits={zob_hits}", flush=True)
 
     # 6. RedZoneMask containment & FSB bldg overlap on all vertices
