@@ -486,6 +486,91 @@ def add_3d_pitched_hero_building_clean_balconies(
             ab.add_oriented_box(ch_c + up * 0.80, Vector((0.86, 0.86, 0.10)), (0.0, 0.0, ya), MAT_ANTHRACITE)
 
 
+
+def add_parking_garage_east(ab, ts, wx, wz, length, depth, yaw_deg, M):
+    """Multi-storey open-deck public car park (OSM 202271618 building=parking multi-storey)
+    replacing the generic 2-storey residential tower at (956.0, -70.5): split-level concrete
+    decks, recessed dark parking aisles, perimeter columns & spandrel parapets, rooftop gravel
+    deck, glazed corner stair core and blue 'P' entrance portal band."""
+    c = ts.to_local(wx, wz)
+    ya = math.radians(yaw_deg)
+    u = Vector((math.cos(ya), math.sin(ya), 0.0))
+    v = Vector((-math.sin(ya), math.cos(ya), 0.0))
+    up = Vector((0.0, 0.0, 1.0))
+    L, D = float(length), float(depth)
+    hl, hd = 0.5 * L, 0.5 * D
+    conc = M["LightGrey"]
+    dark = M["RevealAO"]
+    grav = M["FlatGravel"]
+    z_bot = -6.5
+    deck_h = 3.05
+    n_decks = 2
+    h_top = n_decks * deck_h + 0.35
+
+    def box(cen, sx, sz_along_u, sz_along_v, y0, y1, mat):
+        ab.add_oriented_box(cen + up * (0.5 * (y0 + y1)),
+                            Vector((sz_along_u, sz_along_v, y1 - y0)), (0.0, 0.0, ya), mat)
+
+    # Foundation plinth + recessed dark ground-floor parking hall core
+    box(c, 0, L + 0.22, D + 0.22, z_bot, 0.30, conc)
+    box(c, 0, L - 2.6, D - 2.6, 0.30, deck_h - 0.30, dark)
+    # Upper deck recessed dark parking aisle core
+    box(c, 0, L - 2.9, D - 2.9, deck_h + 0.25, h_top - 0.35, dark)
+
+    # Deck slabs (cantilevered 0.42m past column line) + perimeter parapet spandrel bands
+    for k in range(1, n_decks + 1):
+        zs = k * deck_h
+        box(c, 0, L + 0.84, D + 0.84, zs - 0.42, zs, conc)
+        for sgn in (-1.0, 1.0):
+            box(c + u * (sgn * (hl + 0.21)), 0, 0.42, D + 0.84, zs, zs + 1.02, conc)
+            box(c + v * (sgn * (hd + 0.21)), 0, L + 0.84, 0.42, zs, zs + 1.02, conc)
+            box(c + u * (sgn * (hl + 0.21)) + up * 0.0, 0, 0.50, D + 0.92, zs + 1.02, zs + 1.12, MAT_ANTHRACITE)
+            box(c + v * (sgn * (hd + 0.21)), 0, L + 0.92, 0.50, zs + 1.02, zs + 1.12, MAT_ANTHRACITE)
+    # Rooftop gravel deck surface
+    box(c, 0, L - 0.5, D - 0.5, h_top + 0.10, h_top + 0.18, grav)
+
+    # Concrete column grid along both long sides (8 bays) + short ends
+    n_bay = 7
+    bay = L / float(n_bay)
+    for i in range(n_bay + 1):
+        xu = -hl + i * bay
+        for sgn in (-1.0, 1.0):
+            cv = c + u * xu + v * (sgn * (hd - 0.18))
+            box(cv, 0, 0.46, 0.46, z_bot, h_top + 0.08, conc)
+    for sgn in (-1.0, 1.0):
+        cv = c + u * (sgn * (hl - 0.18))
+        for j in (-1, 0, 1):
+            box(cv + v * (j * (hd - 0.9)), 0, 0.46, 0.46, z_bot, h_top + 0.08, conc)
+
+    # Glazed corner stair/office core (SE corner) + entrance portal & blue P sign band
+    sc = c + u * (hl - 2.5) + v * (-hd + 2.2)
+    box(sc, 0, 4.6, 4.1, z_bot, 7.30, M["WhiteStucco"])
+    box(sc, 0, 4.9, 4.4, 7.30, 7.52, MAT_ANTHRACITE)
+    box(sc + v * (-2.06), 0, 2.1, 0.10, 2.2, 6.1, M["BlueGlass"])
+    box(sc + v * (-2.12), 0, 4.2, 0.08, 1.15, 1.30, MAT_ANTHRACITE)
+    # Ground-floor entrance opening frame facing west (-v side)
+    ec = c + u * (hl - 2.5) + v * (-hd - 0.12)
+    box(ec, 0, 5.6, 0.22, 2.35, 2.95, MAT_ANTHRACITE)
+    box(ec, 0, 5.6, 0.22, 0.0, 0.18, MAT_ANTHRACITE)
+    # Blue public parking sign bands along west long facade parapet (both decks)
+    for k in (0, 1):
+        zs = k * deck_h + 0.52
+        pv = c + v * (-hd - 0.44)
+        for u0, uw, mat_b in ((-hl + 1.2, 10.5, M["BrightBlue"]), (-hl + 13.0, 10.5, MAT_WHITE), (-hl + 27.0, 7.0, M["BrightBlue"])):
+            box(pv + u * (u0 + 0.5 * uw), 0, uw, 0.08, zs - 0.36, zs + 0.36, mat_b)
+    # Roof-top HVAC / stair bulkhead
+    box(c + u * (-hl + 6.0) + v * (hd - 4.0), 0, 6.5, 4.2, h_top + 0.18, h_top + 2.25, conc)
+    box(c + u * (-hl + 6.0) + v * (hd - 4.0), 0, 6.9, 4.6, h_top + 2.25, h_top + 2.45, MAT_ANTHRACITE)
+    # Galvanized corner downpipes
+    for sgn_u in (-1.0, 1.0):
+        for sgn_v in (-1.0, 1.0):
+            dp = c + u * (sgn_u * (hl + 0.46)) + v * (sgn_v * (hd + 0.46))
+            ab.add_cyl(dp + up * z_bot, dp + up * (n_decks * deck_h + 1.14), 0.065, 0.065, 6, MAT_GALV)
+    # Sprinkler / ventilation galvanized roof louvres
+    for iu in (-hl + 14.0, -hl + 22.0, -hl + 30.0):
+        box(c + u * iu + v * (-hd + 4.2), 0, 2.6, 2.2, h_top + 0.18, h_top + 1.15, MAT_GALV)
+
+
 def build_east_towers_v11(T):
     src_path = os.path.join(V300_DIR, "build_zob_v7_kirche_surroundings.py")
     lines = open(src_path, "r", encoding="utf-8").readlines()
@@ -494,7 +579,16 @@ def build_east_towers_v11(T):
     fn_lines = lines[s_idx:e_idx]
 
     out_lines = []
+    skip_tower_956 = False
     for ln in fn_lines:
+        if skip_tower_956:
+            skip_tower_956 = False
+            if "seed=9216" in ln:
+                continue
+        if "add_3d_flat_hero_tower(ab, ts, 956.0, -70.5," in ln:
+            out_lines.append('    add_parking_garage_east(ab, ts, 956.0, -70.5, 36.0, 16.8, 88.0, M)\n')
+            skip_tower_956 = True
+            continue
         if ln.startswith("def build_v7_east_towers(T):"):
             out_lines.append("def build_east_towers_v11_exec(T):\n")
             continue
@@ -536,6 +630,7 @@ def build_east_towers_v11(T):
     ns["archkit"] = archkit
     ns["add_3d_pitched_hero_building"] = add_3d_pitched_hero_building_clean_balconies
     ns["add_3d_flat_hero_tower"] = add_3d_flat_hero_tower
+    ns["add_parking_garage_east"] = add_parking_garage_east
     ns["add_3d_shopfront_colonnade"] = s11.add_3d_shopfront_colonnade
     ns["_make_ultra_sector_mats"] = s11._make_ultra_sector_mats
     ns["activate_ultra_3d_window_style"] = s11.activate_ultra_3d_window_style

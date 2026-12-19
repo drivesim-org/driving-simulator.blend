@@ -216,7 +216,7 @@ def build_z5_collision_boxes():
     boxes.append(make_box("z5_kirchbaunaer_tower_13", "residential_tower", 910.0, -82.0, 44.0, 15.2, 92.0, gy(910.0, -82.0), 21.0, "zob_sector_east_towers"))
     boxes.append(make_box("z5_kirchbaunaer_tower_14", "residential_tower", 922.0, -61.0, 34.0, 14.8, 4.0, gy(922.0, -61.0), 17.0, "zob_sector_east_towers"))
     boxes.append(make_box("z5_kirchbaunaer_office_west", "commercial", 874.0, -129.5, 31.0, 18.5, -12.0, gy(874.0, -129.5), 13.0, "zob_sector_east_towers"))
-    boxes.append(make_box("z5_kirchbaunaer_office_east", "commercial", 956.0, -70.5, 36.0, 16.8, 88.0, gy(956.0, -70.5), 8.0, "zob_sector_east_towers"))
+    boxes.append(make_box("z5_kirchbaunaer_office_east", "parking_garage", 956.0, -70.5, 36.84, 17.64, 88.0, gy(956.0, -70.5), 9.0, "zob_sector_east_towers"))
     boxes.append(make_aabb_box("z5_shell_station_shop", "commercial", 972.0, 992.0, -196.5, -181.5, gy(982.0, -189.0), 5.2, "zob_sector_east_towers"))
     boxes.append(make_aabb_box("z5_shell_station_canopy", "canopy", 970.0, 990.0, -180.5, -172.5, gy(980.0, -176.5), 5.3, "zob_sector_east_towers"))
     boxes.append(make_box("z5_duerer_block_north", "residential", 798.0, 16.5, 48.0, 13.4, 0.0, gy(798.0, 16.5), 18.2, "zob_sector_east_towers"))

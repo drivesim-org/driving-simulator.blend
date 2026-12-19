@@ -10,7 +10,7 @@
   "hard_gates": {
     "ok": true,
     "errors": [],
-    "size_mib": 1.9796,
+    "size_mib": 1.902,
     "max_mib": 2.5,
     "sof2_count": 0,
     "webp_count": 0,
@@ -258,7 +258,7 @@
       "width": 5.05,
       "yawDeg": -61.1,
       "baseY": 209.097,
-      "height": 11.26,
+      "height": 3.65,
       "aabb": [
         721.98,
         734.9,
@@ -654,50 +654,39 @@
       },
       {
         "building": "mz4248_haydn20",
-        "detail": "stair_haustuer",
-        "face": "E",
-        "u": 4.2,
-        "number": null
-      },
-      {
-        "detail": "house_plaque",
-        "text": "20"
-      },
-      {
-        "building": "mz4248_haydn20",
-        "detail": "entry_door",
+        "detail": "garage_door",
         "face": "W",
-        "u": 10.14
-      },
-      {
-        "detail": "house_plaque",
-        "text": "20"
-      },
-      {
-        "building": "mz4248_haydn20",
-        "detail": "entry_door",
-        "face": "E",
-        "u": 7.2
+        "u": 1.65
       },
       {
         "building": "mz4248_haydn20",
         "detail": "garage_door",
-        "face": "N",
-        "u": 2.6
+        "face": "W",
+        "u": 4.45
       },
       {
         "building": "mz4248_haydn20",
-        "detail": "chimney",
-        "pos": [
-          728.5,
-          355.0
-        ]
+        "detail": "garage_door",
+        "face": "W",
+        "u": 7.25
       },
       {
         "building": "mz4248_haydn20",
-        "detail": "dormer",
-        "face": "E",
-        "u": 7.2
+        "detail": "garage_door",
+        "face": "W",
+        "u": 10.05
+      },
+      {
+        "building": "mz4248_haydn20",
+        "detail": "garage_door",
+        "face": "W",
+        "u": 12.85
+      },
+      {
+        "building": "mz4248_haydn20",
+        "detail": "garage_door",
+        "face": "W",
+        "u": 15.65
       }
     ],
     "parking_aprons": [

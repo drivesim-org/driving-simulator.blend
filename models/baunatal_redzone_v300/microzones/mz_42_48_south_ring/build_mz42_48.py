@@ -2018,24 +2018,20 @@ def build_scene():
         gutters=("S", "N"),
     )
 
-    # ===== MZ-44: Haydnstrasse 20 =====
+    # ===== MZ-44: Haydnstrasse 20 -- OSM way 641917760 is a single-storey garage row (building=garages, FSB ~4.2 m), NOT a 3F house! =====
     BLDS["mz4248_haydn20"] = add_german_building(
         scene, "mz4248_haydn20",
         BPOLYS["haydn20"],
-        floors=3, floor_h=2.92, roof="gable", roof_mat="roof_clay_de", wall_mat="plaster_ochre_de", plinth_h=0.90,
-        windows_cfg=[
-            ("S", [0, 1, 2], 3, "casement_de", 0.10, "WhiteFrameDE"),
-            ("E", [0, 1, 2], 5, "casement_de", 0.10, "WhiteFrameDE"),
-            ("N", [1, 2], 3, "casement_de", 0.10, "WhiteFrameDE"),
-            ("W", [0, 1, 2], 5, "casement_de", 0.10, "WhiteFrameDE"),
+        floors=1, floor_h=2.78, roof="flat", roof_mat="roof_slate_de", wall_mat="plaster_ochre_de", plinth_h=0.32,
+        windows_cfg=[],
+        door_spec=[],
+        garages=[
+            ("W", 1.65, 2.30), ("W", 4.45, 2.30), ("W", 7.25, 2.30),
+            ("W", 10.05, 2.30), ("W", 12.85, 2.30), ("W", 15.65, 2.30),
         ],
-        door_spec=[("W", 10.14, 1.05, True, "20"), ("E", 7.2, 1.05, True, "20")],
-        stairwell={"face": "E", "u": 4.2, "width": 2.35, "top": "flat", "grid": (3, 8)},
-        balconies=[{"face": "E", "bays": [2], "floors": [1, 2], "depth": 1.15, "style": "metal_railing", "flowers": "lush"}],
-        garages=[("N", 2.6, 2.10)],
-        chimneys=[(728.5, 355.0, "brick_red_de")],
-        dormers=[("E", 7.2, 1.25, 0.95)],
-        gutters=("E", "W"),
+        chimneys=(),
+        dormers=(),
+        gutters=(),
     )
 
     # ===== MZ-47: Mozartstrasse corner & Kirchbaunaer north houses =====
