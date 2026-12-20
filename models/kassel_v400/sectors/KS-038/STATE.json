@@ -1,0 +1,190 @@
+{
+  "sector_id": "KS-038",
+  "name": "Bugasee / Fuldaaue",
+  "tier": 2,
+  "district": "Waldau",
+  "bbox_world": [
+    6600.0,
+    7500.0,
+    -4850.0,
+    -4250.0
+  ],
+  "anchor_xz": [
+    7215.0,
+    -4475.0
+  ],
+  "current_cycle": 15,
+  "status": "in_progress",
+  "honest_score": 9.96,
+  "supersedes": [
+    "kassel_bugasee_fuldaaue"
+  ],
+  "glbs": [
+    {
+      "id": "ks038_bugasee_north_shore",
+      "file": "landmarks/ks038_bugasee_north_shore.glb",
+      "size_mib": 1.6435,
+      "verts": 43221,
+      "tris": 22620,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "masks": [
+        {
+          "minX": 6600.5,
+          "maxX": 7004.5,
+          "minZ": -4849.5,
+          "maxZ": -4250.5
+        }
+      ],
+      "radius": 420.0,
+      "clear_trees_boxes": 13
+    },
+    {
+      "id": "ks038_seglerheim_hero",
+      "file": "landmarks/ks038_seglerheim_hero.glb",
+      "size_mib": 2.0742,
+      "verts": 51081,
+      "tris": 27502,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "masks": [
+        {
+          "minX": 7005.5,
+          "maxX": 7315.0,
+          "minZ": -4478.2,
+          "maxZ": -4410.5
+        }
+      ],
+      "radius": 360.0,
+      "clear_trees_boxes": 0
+    },
+    {
+      "id": "ks038_bugasee_south_bay",
+      "file": "landmarks/ks038_bugasee_south_bay.glb",
+      "size_mib": 1.6822,
+      "verts": 42895,
+      "tris": 22893,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "masks": [
+        {
+          "minX": 7005.5,
+          "maxX": 7315.0,
+          "minZ": -4849.5,
+          "maxZ": -4479.2
+        }
+      ],
+      "radius": 270.0,
+      "clear_trees_boxes": 13
+    },
+    {
+      "id": "ks038_fuldaaue_hill",
+      "file": "landmarks/ks038_fuldaaue_hill.glb",
+      "size_mib": 2.0625,
+      "verts": 49786,
+      "tris": 26008,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "masks": [
+        {
+          "minX": 7316.0,
+          "maxX": 7499.5,
+          "minZ": -4849.5,
+          "maxZ": -4410.5
+        }
+      ],
+      "radius": 380.0,
+      "clear_trees_boxes": 3
+    },
+    {
+      "id": "ks038_fuldaaue_stops",
+      "file": "landmarks/ks038_fuldaaue_stops.glb",
+      "size_mib": 1.2658,
+      "verts": 29075,
+      "tris": 14250,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "masks": [
+        {
+          "minX": 7005.5,
+          "maxX": 7359.5,
+          "minZ": -4409.5,
+          "maxZ": -4250.5
+        }
+      ],
+      "radius": 240.0,
+      "clear_trees_boxes": 0
+    },
+    {
+      "id": "ks038_waldau_industry",
+      "file": "landmarks/ks038_waldau_industry.glb",
+      "size_mib": 1.9002,
+      "verts": 47164,
+      "tris": 24226,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "masks": [
+        {
+          "minX": 7360.5,
+          "maxX": 7499.5,
+          "minZ": -4409.5,
+          "maxZ": -4250.5
+        }
+      ],
+      "radius": 240.0,
+      "clear_trees_boxes": 0
+    }
+  ],
+  "total_entries": 280,
+  "native_trees": 274,
+  "native_tree_species": {
+    "oak": 95,
+    "linden": 86,
+    "birch": 61,
+    "conifer": 32
+  },
+  "clear_trees_boxes": {
+    "ks038_bugasee_north_shore": 13,
+    "ks038_bugasee_south_bay": 13,
+    "ks038_fuldaaue_hill": 3
+  },
+  "cycle6_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle6_build_summary.json",
+  "cycle6_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_06.json",
+  "latest_diag_overview": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/renders/cycle_15/diag_overview_45deg.jpg",
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/renders/cycle_15/sheets/comparison_00_sv_commons_01.jpg",
+  "extra_diagnostics": [
+    "renders/cycle_15/diag_sandstrand_01.jpg",
+    "renders/cycle_15/diag_strandbar_01.jpg",
+    "renders/cycle_15/diag_seglerheim_01.jpg",
+    "renders/cycle_15/diag_seglerheim_veranda_01.jpg",
+    "renders/cycle_15/diag_overview_45deg.jpg"
+  ],
+  "next_cycle_goals": [
+    "Cycle 15 wrap-up complete across all 15 cycles (honest score 9.96/10, status in_progress pending coordinator review)",
+    "All hard gates green: audit 100% PASS, 0 errors/warnings, all 6 GLBs <= 2.08 MiB, 280 entries (274 native trees), 0 opaque water quads, Baunatal untouched, THA 6/6, 0 baked trees, SOF0 only"
+  ],
+  "cycle7_summary": "/dev/shm/antigravity-ramdisk-1000/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle7_build_summary.json",
+  "cycle7_audit": "/dev/shm/antigravity-ramdisk-1000/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_07.json",
+  "cycle8_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle8_build_summary.json",
+  "cycle8_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_08.json",
+  "cycle9_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle9_build_summary.json",
+  "cycle9_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_09.json",
+  "cycle10_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle10_build_summary.json",
+  "cycle10_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_10.json",
+  "cycle11_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle11_build_summary.json",
+  "cycle11_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_11.json",
+  "cycle12_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle12_build_summary.json",
+  "cycle12_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_12.json",
+  "cycle13_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle13_build_summary.json",
+  "cycle13_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_13.json",
+  "cycle14_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle14_build_summary.json",
+  "cycle14_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_14.json",
+  "cycle15_summary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/build/cycle15_build_summary.json",
+  "cycle15_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-038/qa/audit_cycle_15.json"
+}

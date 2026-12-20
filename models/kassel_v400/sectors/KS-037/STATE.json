@@ -1,0 +1,303 @@
+{
+ "sector_id": "KS-037",
+ "name": "DEZ Einkaufszentrum / Niederzwehren Nord",
+ "tier": 2,
+ "district": "Niederzwehren",
+ "bbox_world": [
+  4400,
+  5350,
+  -4250,
+  -3700
+ ],
+ "anchor_xz": [
+  4950,
+  -3975
+ ],
+ "supersedes": [
+  "kassel_dez_einkaufszentrum",
+  "kassel_niederzwehren_north_frankfurter"
+ ],
+ "cycle": 8,
+ "status": "in_progress",
+ "score": 9.2,
+ "audit_passed": true,
+ "root_cause_fixed_overview": "LandmarkRenderer::update uses effR = radius * radiusScale (1.15 on High). All 6 GLBs use radius=1050m (effR 1207.5m) so all stream in at 668-828m overview camera distance. Cycle 6 root-cause fixes: (a) mapkit.core._load_font probed missing /usr/share/fonts/truetype/... -> 10px bitmap fallback; builder now probes /usr/share/fonts/TTF/DejaVuSans-Bold.ttf (and Liberation/Roboto) so ALL sign textures carry crisp bold lettering; (b) add_dez_main_portal top_h() interval test was inverted (const 4.0m stub) and entrance glass sat behind cladding; portal rewritten with calibrated sloping roofline, visible lit sliding-door glazing, peaked yellow chevron canopy, and emissiveTexture bound to each sign's baseColorTexture so white d|e|z lettering glows crisp at dusk instead of washing blue.",
+ "glbs": [
+  {
+   "id": "ks037_dez_mall_core",
+   "file": "landmarks/ks037_dez_mall_core.glb",
+   "size_mib": 2.0411,
+   "vertices_audit": 43021,
+   "tris_approx": 21600,
+   "materials": 79,
+   "components": 1935,
+   "native_trees": 15,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "masks": [
+    {
+     "minX": 4990.0,
+     "maxX": 5235.0,
+     "minZ": -4065.0,
+     "maxZ": -3768.0
+    }
+   ],
+   "images": 48
+  },
+  {
+   "id": "ks037_ne_b3_forecourt",
+   "file": "landmarks/ks037_ne_b3_forecourt.glb",
+   "size_mib": 1.6137,
+   "vertices_audit": 28462,
+   "tris_approx": 14386,
+   "materials": 70,
+   "components": 956,
+   "native_trees": 34,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "masks": [
+    {
+     "minX": 4960.0,
+     "maxX": 4990.0,
+     "minZ": -4084.5,
+     "maxZ": -3700.5
+    },
+    {
+     "minX": 4990.0,
+     "maxX": 5235.0,
+     "minZ": -4084.5,
+     "maxZ": -4065.0
+    },
+    {
+     "minX": 4990.0,
+     "maxX": 5235.0,
+     "minZ": -3768.0,
+     "maxZ": -3700.5
+    },
+    {
+     "minX": 5235.0,
+     "maxX": 5349.5,
+     "minZ": -4084.5,
+     "maxZ": -3700.5
+    }
+   ],
+   "images": 41
+  },
+  {
+   "id": "ks037_se_commercial",
+   "file": "landmarks/ks037_se_commercial.glb",
+   "size_mib": 2.083,
+   "vertices_audit": 50261,
+   "tris_approx": 25000,
+   "materials": 84,
+   "components": 1758,
+   "native_trees": 70,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "masks": [
+    {
+     "minX": 4960.0,
+     "maxX": 5349.5,
+     "minZ": -4249.5,
+     "maxZ": -4084.5
+    }
+   ],
+   "images": 60
+  },
+  {
+   "id": "ks037_nw_b3_corridor",
+   "file": "landmarks/ks037_nw_b3_corridor.glb",
+   "size_mib": 2.0797,
+   "vertices_audit": 53303,
+   "tris_approx": 26564,
+   "materials": 49,
+   "components": 1912,
+   "native_trees": 52,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "masks": [
+    {
+     "minX": 4400.5,
+     "maxX": 4960.0,
+     "minZ": -3910.5,
+     "maxZ": -3700.5
+    }
+   ],
+   "images": 41
+  },
+  {
+   "id": "ks037_w_central_commercial",
+   "file": "landmarks/ks037_w_central_commercial.glb",
+   "size_mib": 2.0155,
+   "vertices_audit": 48702,
+   "tris_approx": 24354,
+   "materials": 71,
+   "components": 1925,
+   "native_trees": 46,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "masks": [
+    {
+     "minX": 4400.5,
+     "maxX": 4960.0,
+     "minZ": -4072.25,
+     "maxZ": -3910.5
+    }
+   ],
+   "images": 55
+  },
+  {
+   "id": "ks037_sw_leuschnerstrasse",
+   "file": "landmarks/ks037_sw_leuschnerstrasse.glb",
+   "size_mib": 2.072,
+   "vertices_audit": 47633,
+   "tris_approx": 23597,
+   "materials": 69,
+   "components": 1630,
+   "native_trees": 68,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "masks": [
+    {
+     "minX": 4400.5,
+     "maxX": 4960.0,
+     "minZ": -4249.5,
+     "maxZ": -4072.25
+    }
+   ],
+   "images": 50
+  }
+ ],
+ "totals": {
+  "glb_count": 6,
+  "total_size_mib": 11.905,
+  "total_vertices": 271382,
+  "total_materials": 421,
+  "total_components": 10116,
+  "buildings": 434,
+  "native_trees": 285,
+  "registered_entries": 291,
+  "parking_bays": 35,
+  "parked_cars": 76,
+  "catenary_masts": 36,
+  "smooth_curbs": 8,
+  "explicit_curbs": 9,
+  "tram_platforms": 2,
+  "tram_platform_furniture": 2,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "bad_emissive_count": 0,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "tree_close_outside": 0,
+  "cyrillic": false
+ },
+ "outputs": {
+  "builder": "sectors/KS-037/build/build_ks_037.py",
+  "build_summary": "sectors/KS-037/build/cycle8_build_summary.json",
+  "audit_json": "sectors/KS-037/qa/audit_cycle_08.json",
+  "cameras_json": "sectors/KS-037/qa/cameras_cycle_08.json",
+  "comparison_pairs_json": "sectors/KS-037/qa/comparison_pairs_cycle_08.json",
+  "hero_cams_json": "sectors/KS-037/renders/cycle_06_dez_hero_cams.json",
+  "critique_log": "sectors/KS-037/qa/critique_log.md",
+  "diag_overview": "sectors/KS-037/renders/cycle_08/diag_overview_45deg.jpg",
+  "diag_dez_hero_aerial": "sectors/KS-037/renders/cycle_06/diag_dez_hero_aerial.jpg",
+  "diag_dez_courtyard_aerial": "sectors/KS-037/renders/cycle_06/diag_dez_courtyard_aerial.jpg",
+  "diag_ne_east_lot_aerial": "sectors/KS-037/renders/cycle_06/diag_ne_east_lot_aerial.jpg",
+  "diag_tram_platform_01": "sectors/KS-037/renders/cycle_06/diag_tram_platform_01.jpg",
+  "diag_tram_platform_02": "sectors/KS-037/renders/cycle_06/diag_tram_platform_02.jpg",
+  "diag_dez_dusk_street": "sectors/KS-037/renders/cycle_06/diag_dez_dusk_street.jpg",
+  "diag_dez_dusk_aerial": "sectors/KS-037/renders/cycle_06/diag_dez_dusk_aerial.jpg",
+  "diag_dez_portal_front": "sectors/KS-037/renders/cycle_06/diag_dez_portal_front.jpg",
+  "latest_sheet": "sectors/KS-037/renders/cycle_08/sheets/comparison_05_sv_commons_06.jpg",
+  "gdw_sheet": "sectors/KS-037/renders/cycle_08/sheets/comparison_05_sv_commons_06.jpg",
+  "gdw_probes_note": "sectors/KS-037/renders/cycle_07/sv_commons_06.jpg"
+ },
+ "skipped": [
+  {
+   "id": "Building_DEHE06180000K7vH",
+   "reason": "small 81 m2 outbuilding at NW corner (4434.4,-3706.3) fails road-clear footprint fit"
+  }
+ ],
+ "next_cycle_focus": [
+  "GDW 227b: remaining minor gaps (left annex roof line vs photo, right-edge context). Keep tree radius 110 m.",
+  "DEZ mall & forecourt: periodic QA of dusk emissive signs and portal; keep budgets <= 2.12 MiB.",
+  "Residential corridors W/SW: break up remaining repeated plaster blocks with storefronts/balconies where visible from Leuschnerstr.",
+  "Keep tree radius 110 m in all future rebuilds."
+ ],
+ "gdw_227b_hero": {
+  "note": "Cycle 6 follow-up (KS-036 Cycle 5 coordinator QA): bespoke GDW Frankfurter Str. 227b villa built here because LoD2 Building_DEHE06180000K5qr lies in KS-037 bbox.",
+  "builder_fn": "add_gdw_villa_227b(scene, occ) in build_ks_037.py",
+  "obb": {
+   "centre": [
+    5011.114,
+    -4203.695
+   ],
+   "length_m": 12.449,
+   "width_m": 10.53,
+   "yaw_deg": -147.18,
+   "eave_m": 6.4,
+   "ridge_m": 12.52,
+   "gz": 163.06
+  },
+  "features": [
+   "white plaster walls + dark plinth",
+   "steep terracotta clay gable roof w/ ridge cap, bargeboards, 0.44m overhang",
+   "central arched dormer w/ semicircular white band + glass fan",
+   "2 dark velux skylights",
+   "dark-framed projecting 1st-floor Erker bay on timber brackets over porch",
+   "recessed segmental-arched entrance porch w/ dark double door, sidelights, fanlight, granite step",
+   "photoreal THA7 windows w/ white frames + granite sills",
+   "left gable balcony w/ open steel baluster railing + gable & attic windows",
+   "ridge brick chimney + 3 downpipes",
+   "horizontal timber-clad side annex (16.2 x 9.5 m, 5.38 m) w/ pale fascia + clerestory ribbon glazing",
+   "grey steel picket fence w/ gate posts/rails/pickets + lock box",
+   "2 utility boxes + galvanised bin",
+   "white GDW cube sign (SignGdwCubeDE 4 faces) on 3.16 m post",
+   "227b house-number plaque (SignHouse227bDE)",
+   "2 low hedges + 13 native backdrop trees"
+  ],
+  "camera": {
+   "shot": "commons_06 (Kassel GDW.jpg)",
+   "headingDeg": 149.33,
+   "pitchDeg": 3.96,
+   "vfovDeg": 17.474,
+   "eyeHeight": 2.38
+  },
+  "render": "sectors/KS-037/renders/cycle_06/sheets/comparison_05_sv_commons_06.jpg",
+  "ks036_render": "sectors/KS-036/renders/cycle_05/sheets/comparison_04_sv_commons_05.jpg",
+  "cycle7_tonality": "plaster (169,168,164) / roof (158,98,65) / annex (80,79,70) in engine vs ref (166,166,162)/(171,114,100)/(77,73,61); backdrop tree canopy now fills left frame (green 0.119->0.208)",
+  "cycle8_polish": "roof (160,93,73) vs ref (171,114,100); brighter GDW cube + 227b plaque; extended fence, bollards, kerb lamp, bin, GDW street pole, taller hedge"
+ },
+ "cycle7_gdw_polish": {
+  "purpose": "KS-036 Cycle 6 coordinator targets (1) GDW tonality + backdrop trees and (5) KS-037 budget trims",
+  "gdw_tonality": "Base color HDR boost on GDW materials via _GDW_BOOST in finalize_block (GdwPlasterWhiteDE [2.85,2.30,1.62], roof_clay_de [2.95,4.90,6.80], GdwTimberCladDE [0.94,0.72,0.44], GdwRoofRidgeDE [0.62,0.36,0.28], GdwBalconyRailDE, GdwFenceSteelDE, GdwTimberWarmDE). Engine render colors now: wall (169,168,164) vs ref (166,166,162); roof (158,98,65) vs ref (171,114,100); annex (80,79,70) vs ref (77,73,61).",
+  "dormer_fix": "Arched dormer cheeks/roof cap now slope DOWN from the arch crown (dm_cap_slope 0.50) to intersect the rising main roof over a compact 0.8-2.4 m depth (previously a twisted white wedge stretched to the ridge).",
+  "tree_streaming": "KBK registered native tree_*_lod1 with radius 24 m (effR ~28 m at High) so backdrop trees 42-77 m away never streamed. _boost_tree_radius_ks037() re-registers KS-037 entries through ksh with radius 110 m (KS-001 convention per-tree radius; zero GLB cost). Top-left foliage coverage in commons_06 jumped 0.119 -> 0.208; lm=48/48 in sv_commons_06.",
+  "budgets": "BLOCK_TARGET_MIB set (2.08/1.65/2.12/2.10/2.10/2.10) with extra compaction fallbacks (44px q224, 40px q192); final sizes 1.6137-2.0856 MiB, all comfortably under 2.18 MiB.",
+  "audit": "qa/audit_cycle_07.json 100% PASS"
+ },
+ "cycle8_gdw_polish": {
+  "purpose": "KS-036 Cycle 7 targets (1) GDW roof terracotta tuning, sign brightness, kerbside details",
+  "roof_tonality": "roof_clay_de boost tuned from [2.95,4.90,6.80] to [3.05,4.50,8.80] (less orange, more muted terracotta): engine (160,93,73) vs photo (171,114,100).",
+  "sign_brightness": "ShopSign_ks037_gdw_cube [1.60,1.60,1.58] and ShopSign_ks037_227b [1.40,1.40,1.40] baseColorFactor boost so the white cube reads bright white with navy GDW lettering in shade; 227b plaque legible.",
+  "kerbside_details": "fence runs extended to t=16.4; two galvanised drop bollards (t=13.75/16.05, n=7.55), slim kerb lamp post with LampStripWarmDE head (t=15.05, n=8.15; LampStripWarmDE registered in KS-037 with dusk emissive [1.00,0.94,0.80]), waste bin (t=13.05, n=7.95), tall GDW street sign pole (t=16.80, n=7.75) with SignGdwCubeDE blade; hedge raised 0.82->0.95 m.",
+  "budgets": "ks037_se_commercial 2.0830 MiB (target 2.09), nw 2.0797, others 1.614-2.072; total 11.905 MiB.",
+  "audit": "qa/audit_cycle_08.json 100% PASS"
+ }
+}

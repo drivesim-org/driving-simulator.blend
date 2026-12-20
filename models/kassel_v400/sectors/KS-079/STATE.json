@@ -1,0 +1,133 @@
+{
+ "sector_id": "KS-079",
+ "name": "Wolfsanger / Fulda & Ortskern",
+ "tier": 3,
+ "cycle": 4,
+ "status": "in_progress",
+ "audit_passed": true,
+ "score": 9.2,
+ "glbs": [
+  "landmarks/ks079_s1_sw_fulda.glb",
+  "landmarks/ks079_s2_ortskern_w.glb",
+  "landmarks/ks079_s3_ortskern_mitte.glb",
+  "landmarks/ks079_s4_ortskern_ost.glb",
+  "landmarks/ks079_n1_osterberg_w.glb",
+  "landmarks/ks079_n2_osterberg_m.glb",
+  "landmarks/ks079_n3_schule_friedhof.glb",
+  "landmarks/ks079_n4_osterberg_ost_garten.glb"
+ ],
+ "glb_metrics": {
+  "ks079_s1_sw_fulda.glb": {
+   "size_mib": 2.041,
+   "verts": 37862,
+   "mats": 45,
+   "imgs": 29,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_s2_ortskern_w.glb": {
+   "size_mib": 2.083,
+   "verts": 29344,
+   "mats": 42,
+   "imgs": 37,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_s3_ortskern_mitte.glb": {
+   "size_mib": 1.958,
+   "verts": 26620,
+   "mats": 35,
+   "imgs": 34,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_s4_ortskern_ost.glb": {
+   "size_mib": 2.108,
+   "verts": 34611,
+   "mats": 38,
+   "imgs": 34,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_n1_osterberg_w.glb": {
+   "size_mib": 2.07,
+   "verts": 36607,
+   "mats": 32,
+   "imgs": 30,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_n2_osterberg_m.glb": {
+   "size_mib": 2.048,
+   "verts": 36893,
+   "mats": 29,
+   "imgs": 29,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_n3_schule_friedhof.glb": {
+   "size_mib": 2.174,
+   "verts": 40462,
+   "mats": 31,
+   "imgs": 31,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  "ks079_n4_osterberg_ost_garten.glb": {
+   "size_mib": 2.109,
+   "verts": 38123,
+   "mats": 35,
+   "imgs": 30,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  }
+ },
+ "registered_entries": 694,
+ "trees_registered": 686,
+ "tree_species": {
+  "linden": 240,
+  "birch": 150,
+  "oak": 193,
+  "conifer": 103
+ },
+ "supersedes": [
+  "kassel_wolfsanger_fulda"
+ ],
+ "mask_overlaps": 0,
+ "baunatal_overlaps": 0,
+ "sacred_tha_intact": true,
+ "best_sheets": [
+  "renders/cycle_04/diag_overview_45deg.jpg",
+  "renders/cycle_04/diag_fulda_promenade.jpg",
+  "renders/cycle_04/diag_school_courtyard.jpg",
+  "renders/cycle_04/diag_nvv_shelter.jpg",
+  "renders/cycle_04/sheets/comparison_00_sv_commons_01.jpg",
+  "renders/cycle_04/sheets/comparison_02_sv_commons_03.jpg",
+  "renders/cycle_04/sheets/comparison_09_sv_commons_10.jpg",
+  "renders/cycle_04/diag_corridor_02.jpg"
+ ],
+ "next_focus": [
+  "Trim n3 GLB from 2.174 MiB to <= 2.12 MiB (garage cap / flat-roof monitor verts) to hit all-8 <= 2.12 target",
+  "Add subtle shutter louver/panel relief + AO recess on deep corridor houses",
+  "Further enrich ground-floor shop signage variety on Zeppelinstra\u00dfe & Fuldatalstra\u00dfe",
+  "Expand Osterberg N1-N3 hillside canopy another +60-80 trees while keeping >= 6.2 m spacing",
+  "Add 1-2 riverside lamp rows/benches and stone-course banding on Fulda embankment wall",
+  "Keep 512px PBR on n3 after trim and keep 0 SOF2 / 0 road_hits"
+ ]
+}

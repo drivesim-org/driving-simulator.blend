@@ -1,0 +1,96 @@
+{
+  "sectorId": "KS-010",
+  "name": "Orangerie / Karlsaue East",
+  "tier": 1,
+  "district": "S\u00fcdstadt",
+  "cycle": 16,
+  "status": "in_progress",
+  "audit_passed": true,
+  "visual_score": 8.2,
+  "glbs": [
+    {
+      "file": "ks010_orangerie_palace.glb",
+      "size_mib": 3.3799,
+      "tris": 43856,
+      "verts": 90388,
+      "mats": 28,
+      "imgs": 15
+    },
+    {
+      "file": "ks010_karlswiese_park.glb",
+      "size_mib": 3.0198,
+      "tris": 40944,
+      "verts": 82737,
+      "mats": 28,
+      "imgs": 16
+    },
+    {
+      "file": "ks010_fulda_east.glb",
+      "size_mib": 3.4485,
+      "tris": 44604,
+      "verts": 93768,
+      "mats": 90,
+      "imgs": 38
+    },
+    {
+      "file": "ks010_auedamm_blocks.glb",
+      "size_mib": 3.2582,
+      "tris": 33588,
+      "verts": 69882,
+      "mats": 69,
+      "imgs": 41
+    }
+  ],
+  "audit_metrics": {
+    "road_hits": 0,
+    "levitation_count": 0,
+    "wheel_sink_count": 0,
+    "curb_wavy_count": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": true,
+    "tree_close_outside": 0,
+    "registered_entries": 151,
+    "native_trees": 147,
+    "trees_linden": 85,
+    "trees_oak": 62,
+    "min_intra_tree_spacing_m": 7.07,
+    "flat_water_sheets": 0,
+    "baked_trees": 0,
+    "clear_trees_boxes": 7,
+    "audit_errors": 0,
+    "audit_warnings": 0
+  },
+  "best_sheets": [
+    "renders/cycle_11/diag_overview_45deg.jpg",
+    "renders/cycle_11/sheets/comparison_00_sv_commons_01.jpg",
+    "renders/cycle_11/sheets/comparison_04_sv_commons_05.jpg",
+    "renders/cycle_11/sheets/comparison_07_sv_commons_08.jpg",
+    "renders/cycle_11/hero_auedamm_tee_sign_c11.jpg",
+    "renders/cycle_11/hero_urban_block_c_skyline_c10.jpg",
+    "renders/cycle_11/hero_auedamm_direct_signs_c10.jpg",
+    "renders/cycle_11/hero_spitzhacke_drips_c10.jpg",
+    "renders/cycle_11/hero_urban_block_c_dormers_c9.jpg",
+    "renders/cycle_11/hero_auedamm_wider_signs_c9.jpg",
+    "renders/cycle_11/hero_auedamm_dormers_signs_c8.jpg",
+    "renders/cycle_11/hero_auedamm_slabs_cars.jpg",
+    "renders/cycle_11/hero_auedamm_slabs_cars_2.jpg",
+    "renders/cycle_11/hero_ahoi_wall_lamps_c8.jpg",
+    "renders/cycle_11/hero_ahoi_boathouse_facade_c7.jpg",
+    "renders/cycle_11/hero_orangerie_swag_detail_c7.jpg",
+    "renders/cycle_11/hero_orangerie_mittelpavillon_close.jpg",
+    "renders/cycle_11/hero_orangerie_terrace_tubs.jpg",
+    "renders/cycle_11/hero_spitzhacke_rust_wide.jpg",
+    "renders/cycle_11/hero_karlswiese_parterre_drone.jpg"
+  ],
+  "next_cycle_priorities": [
+    "Cycle 15 FINAL SIGN-OFF PASS: 4 GLBs SHA-256 identical to Cycles 11-14 (orangerie 3.380 / karlswiese 3.018 / fulda_east 3.243 / auedamm 3.038 MiB), 151 entries / 147 native trees, 0 errors/warnings, 0 flat water sheets, sacred THA 6/6, Baunatal untouched.",
+    "Flagship Tier-1 sector KS-010 completed all 15 target cycles; final state locked."
+  ],
+  "updated_at": "2026-12-20T11:35:00+00:00",
+  "next_cycle_17_priorities": [
+    "Coordinator reopened KS-010 for honest visual critique: urban LoD2 residential blocks (Blocks C/D) remain essentially stretched box shells; Cycle 16 replaced plain dark window squares with custom multi-pane sash windows (cream casing + THA7 glass + central mullion/transom + projecting sill + sandstone lintel hood/keystone + floor stringcourses + corner pilaster strips on hero faces) and added side elevation trim; audit 100% PASS (0 errors/warnings).",
+    "Next Cycle 17 targets: deepen street-level bespoke character on Auedamm/eastern slabs (recessed ground-floor arcades, exposed brick/plaster corner quoins, protruding bay windows/balconettes, entrance porticos/stoops, varied roofline parapets/mansard gables, shop window displays/awnings), while holding GLB <= 3.45 MiB and all hard gates.",
+    "Orangerie palace/terrace/Mittelpavillon swags, Spitzhacke rust streaks, Ahoi boathouse, and Karlswiese parterre remain bespoke hero-grade."
+  ]
+}

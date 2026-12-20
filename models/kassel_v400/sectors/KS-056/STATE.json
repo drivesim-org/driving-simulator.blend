@@ -1,0 +1,185 @@
+{
+  "sector_id": "KS-056",
+  "name": "Rothenditmold / Henschel & St. Joseph",
+  "tier": 2,
+  "cycle": 14,
+  "status": "in_progress",
+  "score": 9.7,
+  "glbs": [
+    {
+      "id": "ks056_ne_henschel",
+      "file": "landmarks/ks056_ne_henschel.glb",
+      "size_mib": 1.296,
+      "verts": 25137
+    },
+    {
+      "id": "ks056_se_mid",
+      "file": "landmarks/ks056_se_mid.glb",
+      "size_mib": 1.291,
+      "verts": 25708
+    },
+    {
+      "id": "ks056_se_south",
+      "file": "landmarks/ks056_se_south.glb",
+      "size_mib": 1.529,
+      "verts": 32333
+    },
+    {
+      "id": "ks056_sw_joseph",
+      "file": "landmarks/ks056_sw_joseph.glb",
+      "size_mib": 1.066,
+      "verts": 18124
+    },
+    {
+      "id": "ks056_w_mid",
+      "file": "landmarks/ks056_w_mid.glb",
+      "size_mib": 1.653,
+      "verts": 38046
+    },
+    {
+      "id": "ks056_nw",
+      "file": "landmarks/ks056_nw.glb",
+      "size_mib": 2.093,
+      "verts": 52705
+    }
+  ],
+  "tree_entries": 212,
+  "standard_buildings": 398,
+  "bespoke_complexes": [
+    "R10 (corrugated sawtooth, chimney, portal, stepped parapet gable, TECH MUSEUM KASSEL wall sign)",
+    "uLig",
+    "R11 (stepped gable)",
+    "R09/R13/R15/R17/R18",
+    "R05 rows (2 clear strips, mullioned windows, HENSCHEL sign)",
+    "R21 (mullioned windows, MUSEUM sign)",
+    "St. Joseph Kirche",
+    "Marienkrankenhaus wings (varied roofline, cornices, stair cores, roof plant, entrance canopies) + linking corridors/skybridge + KLINIKUM entrance",
+    "Bunker cells",
+    "way/252955978 apartments",
+    "MVZ",
+    "Baptistengemeinde",
+    "civic hall",
+    "school cells",
+    "Kiosk-Haus",
+    "Joker",
+    "Am Heilhaus 4 L-shaped Altbau (3 fitted wings)",
+    "Smooth sloped sidewalks (Wolfhager/Brandau) + 16 street lamps + 9 street trees",
+    "NVV boarding slabs",
+    "Doellbach channel + grass verges + widened timber footbridge + park path"
+  ],
+  "audit": {
+    "sector_local_pass": true,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps_ks056": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": 6,
+    "registered_entries": 218
+  },
+  "renders_cycle_02": {
+    "overview": "renders/cycle_02/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_02/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_02/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_02/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_02/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_02/sheets/"
+  },
+  "renders_cycle_03": {
+    "overview": "renders/cycle_03/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_03/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_03/diag_corridor_03.jpg",
+    "diag_corridor_03": "renders/cycle_03/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_03/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_03/sheets/"
+  },
+  "renders_cycle_04": {
+    "overview": "renders/cycle_04/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_04/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_04/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_04/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_04/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_04/sheets/"
+  },
+  "renders_cycle_05": {
+    "overview": "renders/cycle_05/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_05/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_05/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_05/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_05/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_05/sheets/"
+  },
+  "renders_cycle_06": {
+    "overview": "renders/cycle_06/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_06/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_06/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_06/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_06/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_06/sheets/"
+  },
+  "renders_cycle_07": {
+    "overview": "renders/cycle_07/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_07/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_07/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_07/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_07/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_07/sheets/"
+  },
+  "renders_cycle_08": {
+    "overview": "renders/cycle_08/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_08/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_08/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_08/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_08/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_08/sheets/"
+  },
+  "renders_cycle_09": {
+    "overview": "renders/cycle_09/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_09/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_09/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_09/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_09/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_09/sheets/"
+  },
+  "renders_cycle_10": {
+    "overview": "renders/cycle_10/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_10/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_10/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_10/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_10/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_10/sheets/"
+  },
+  "renders_cycle_11": {
+    "overview": "renders/cycle_11/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_11/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_11/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_11/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_11/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_11/sheets/"
+  },
+  "renders_cycle_12": {
+    "overview": "renders/cycle_12/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_12/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_12/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_12/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_12/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_12/sheets/"
+  },
+  "renders_cycle_13": {
+    "overview": "renders/cycle_13/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_13/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_13/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_13/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_13/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_13/sheets/"
+  },
+  "renders_cycle_14": {
+    "overview": "renders/cycle_14/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_14/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_14/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_14/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_14/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_14/sheets/"
+  }
+}

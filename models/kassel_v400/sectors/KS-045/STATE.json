@@ -1,0 +1,162 @@
+{
+  "sector": "KS-045",
+  "sector_id": "KS-045",
+  "name": "Unterneustadt Ost / Fuldainsel",
+  "tier": 2,
+  "district": "Unterneustadt",
+  "cycle": 9,
+  "status": "in_progress",
+  "score": 9.8,
+  "audit_passed": true,
+  "audit_cycle_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/qa/audit_cycle_09.json",
+  "bbox_world": [
+    7250.0,
+    7850.0,
+    -6700.0,
+    -6100.0
+  ],
+  "anchor_xz": [
+    7550.0,
+    -6400.0
+  ],
+  "glbs": [
+    {
+      "id": "ks045_w1_sw_herderschule",
+      "file": "landmarks/ks045_w1_sw_herderschule.glb",
+      "size_mib": 1.6553,
+      "triangles": 21632,
+      "buildings": 46,
+      "trees": 11,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "vertices": 43264
+    },
+    {
+      "id": "ks045_w2_sw_west",
+      "file": "landmarks/ks045_w2_sw_west.glb",
+      "size_mib": 1.9727,
+      "triangles": 26888,
+      "buildings": 50,
+      "trees": 16,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "vertices": 52248
+    },
+    {
+      "id": "ks045_w3_nw_central",
+      "file": "landmarks/ks045_w3_nw_central.glb",
+      "size_mib": 1.952,
+      "triangles": 26141,
+      "buildings": 47,
+      "trees": 20,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "vertices": 52514
+    },
+    {
+      "id": "ks045_e1_eastbank_river",
+      "file": "landmarks/ks045_e1_eastbank_river.glb",
+      "size_mib": 1.9018,
+      "triangles": 25300,
+      "buildings": 31,
+      "trees": 30,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "vertices": 50353
+    },
+    {
+      "id": "ks045_e2_hub_tram_plaza",
+      "file": "landmarks/ks045_e2_hub_tram_plaza.glb",
+      "size_mib": 1.9159,
+      "triangles": 23732,
+      "buildings": 20,
+      "trees": 21,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "vertices": 46219
+    },
+    {
+      "id": "ks045_e3_ne_fuldainsel",
+      "file": "landmarks/ks045_e3_ne_fuldainsel.glb",
+      "size_mib": 2.0147,
+      "triangles": 27113,
+      "buildings": 33,
+      "trees": 95,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "vertices": 53027
+    }
+  ],
+  "totals": {
+    "buildings_built": 227,
+    "buildings_ground_truth": 227,
+    "trees_native": 193,
+    "tree_species_mix": {
+      "linden": 71,
+      "oak": 45,
+      "birch": 41,
+      "broadleaf": 36
+    },
+    "registered_entries": 199,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "weeping_willows": 22,
+    "willows_e1": 7,
+    "willows_e3": 15,
+    "bank_shrub_cards_e1": 102,
+    "bank_shrub_cards_e3": 315,
+    "kvg_journey_poles": 7,
+    "kvg_map_lightboxes": 3,
+    "ad_lightboxes": 3,
+    "kerb_bollards": 12,
+    "arch_portals": {
+      "w1": 9,
+      "w2": 14,
+      "w3": 14,
+      "e1": 5,
+      "e2": 7
+    },
+    "willow_bark_variants": 3,
+    "forced_arch_bays": {
+      "w2_grandstand": 2,
+      "w2_csc": 1,
+      "w2_7398": 1,
+      "w3_kleist": 2,
+      "e2_7548": 1
+    },
+    "w2_trim_gain_kib": 48.4
+  },
+  "supersedes": [
+    "kassel_eastbank_unterneustadt_fulda"
+  ],
+  "critique_log": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/qa/critique_log.md",
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/sheets/comparison_08_sv_commons_09.jpg",
+  "best_sheets": [
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/sheets/comparison_08_sv_commons_09.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/sheets/comparison_01_sv_commons_02.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/sheets/comparison_04_sv_commons_05.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/sheets/comparison_05_sv_commons_06.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/sheets/comparison_03_sv_commons_04.jpg"
+  ],
+  "diagnostics": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-045/renders/cycle_09/diag_overview_45deg.jpg",
+  "next_cycle_priorities": [
+    "W2 now 1.9727 MiB (-48 KB) and E3 2.0147 MiB; E3 remains the largest GLB \u2014 keep E3 additions lean or trim E3 bank shrub/leaf cards if adding detail.",
+    "Mid-distance sandstone arched bays placed on W2 grandstand block (2), CSC 03 Kassel, (7398,-6466), W3 Kleiststrasse (2) and E2 (7548,-6525) are visible but only ~5-20 px at 250-290 m; next cycle could add a larger corner entrance bay on a ~120-150 m Leipziger/W3 frontage if one exists, or widen surrounds.",
+    "3 KVG map lightboxes (1.85x2.35 m) now stand correctly oriented & readable in sv_commons_02/09; mid-platform board on Platform 0 is mostly behind the camera in c09 \u2014 could add one on Platform 1 facing c09 forecourt if desired.",
+    "E3 hall 2721 camera-facing e9 ground storefront/boost sits behind foreground roofs below y~425 in diag_corridor_01; next cycle could add taller upper gable/parapet ribbon band (fl 2-3) so the boost clears the foreground eaves.",
+    "Willows now have 26 overlapping frond cards/willow and 3 bark tints; still bespoke static geometry (22 clusters) rather than native tree_*_lod1.glb \u2014 keep 0 baked trees & live water uncovered."
+  ]
+}

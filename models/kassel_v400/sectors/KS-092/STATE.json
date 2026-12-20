@@ -1,0 +1,110 @@
+{
+  "sector_id": "KS-092",
+  "name": "Daspel / Ahnatal Forest Edge",
+  "tier": 3,
+  "district": "Harleshausen",
+  "cycle": 16,
+  "status": "in_progress",
+  "audit_passed": true,
+  "score": 8.9,
+  "bbox_world": [
+    -820.0,
+    1500.0,
+    -10700.0,
+    -9350.0
+  ],
+  "anchor_xz": [
+    340.0,
+    -10025.0
+  ],
+  "glbs": [
+    {
+      "id": "ks092_w1_daspel_forest",
+      "file": "landmarks/ks092_w1_daspel_forest.glb",
+      "size_mib": 1.8899,
+      "verts": 39680,
+      "buildings": 12,
+      "trees": 239,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks092_w2_geilebach_bridge",
+      "file": "landmarks/ks092_w2_geilebach_bridge.glb",
+      "size_mib": 2.0215,
+      "verts": 33853,
+      "buildings": 6,
+      "trees": 78,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks092_c1_buchenweg",
+      "file": "landmarks/ks092_c1_buchenweg.glb",
+      "size_mib": 2.1472,
+      "verts": 37730,
+      "buildings": 72,
+      "trees": 44,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks092_c2_rasenallee",
+      "file": "landmarks/ks092_c2_rasenallee.glb",
+      "size_mib": 2.0188,
+      "verts": 44092,
+      "buildings": 75,
+      "trees": 44,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks092_e1_ahnatal_pflege",
+      "file": "landmarks/ks092_e1_ahnatal_pflege.glb",
+      "size_mib": 2.1192,
+      "verts": 48213,
+      "buildings": 77,
+      "trees": 58,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks092_e2_south_forest",
+      "file": "landmarks/ks092_e2_south_forest.glb",
+      "size_mib": 2.148,
+      "verts": 49717,
+      "buildings": 79,
+      "trees": 104,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "registered_entries": 573,
+  "registered_trees": 567,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6",
+  "render_dir": "renders/cycle_16",
+  "latest_sheet": "renders/cycle_16/sheets/comparison_01_sv_commons_02.jpg",
+  "diag_overview": "renders/cycle_16/diag_overview_45deg.jpg",
+  "notes": "Cycle 16 REOPENED PASS (100%, 0 errors, 0 warnings): 6 disjoint GLBs 1.890-2.148 MiB (all <=2.15 MiB), 573 entries (6 GLBs + 567 native LoD1 trees, 0 baked, tree_close_outside=0), 0 road_hits/levitation/wheel_sink/curb_wavy/overlaps, 0 Baunatal overlaps, sacred THA 6/6, 0 SOF2/WebP/Draco/Cyrillic. Upgrades: Roter Pfahl rebuilt as bespoke stepped-plinth sandstone obelisk with red band, ROTER PFAHL plaque and pyramidal cap; Daspel/Habichtswald native tree layout expanded 418 -> 567 (+149: w1 239, w2 78, e2 104); multi-storey house side/rear facades now multi-bay window rows; e1/e2 trimmed for headroom. Honest score re-evaluated 9.3 -> 8.9: 108/324 matched LoD2 parts share OSM polygons creating nested duplicate shells in c1/c2/e1/e2, registered tree species fall back to linden, Pflegeheim windows/portal still shallow/small, Grimm view unchanged/obscured, c1/e2 within 2-3 KiB of cap.",
+  "top_c16_fixes": [
+    "Deduplicate 108 nested shared-OSM-polygon LoD2 shells (use primary + own hulls) to remove z-fighting bloat and free 300-500 KiB in c1/c2/e1",
+    "Propagate explicit tree species (conifer/oak/birch/linden) into landmarks.json instead of linden fallback",
+    "Deepen Pflegeheim hero facade windows/portal and add paved forecourt walkway",
+    "Maintain Grimm-Huette sightline clearing and enrich approach/terrace/signage",
+    "Rebuild c1/e2 headroom (>60 KiB) and improve gravel-road/creek contrast on commons_05/06"
+  ]
+}

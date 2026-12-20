@@ -1,0 +1,142 @@
+{
+  "sector_id": "KS-039",
+  "name": "Damaschkestraße / A49 Corridor",
+  "tier": 2,
+  "district": "Südstadt",
+  "cycle": 7,
+  "status": "in_progress",
+  "score": 9.5,
+  "audit_passed": true,
+  "sierra_water_fix": {
+    "fulda_water_de_occurrences_in_glbs": 0,
+    "flat_water_overlay_quads": 0,
+    "basins_open_for_native_sierra_water": [
+      "Fulda river",
+      "Auespeisung canal",
+      "Aueteich east basin"
+    ]
+  },
+  "glbs": [
+    {
+      "id": "ks039_w_north",
+      "file": "landmarks/ks039_w_north.glb",
+      "size_mib": 2.11,
+      "verts": 47243,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks039_w_mid_west",
+      "file": "landmarks/ks039_w_mid_west.glb",
+      "size_mib": 1.9154,
+      "verts": 43956,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks039_w_mid_east",
+      "file": "landmarks/ks039_w_mid_east.glb",
+      "size_mib": 1.8731,
+      "verts": 34357,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks039_w_south",
+      "file": "landmarks/ks039_w_south.glb",
+      "size_mib": 1.6313,
+      "verts": 19144,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks039_e_bridge",
+      "file": "landmarks/ks039_e_bridge.glb",
+      "size_mib": 1.7684,
+      "verts": 38651,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks039_e_aue",
+      "file": "landmarks/ks039_e_aue.glb",
+      "size_mib": 2.1041,
+      "verts": 36354,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "total_entries": 191,
+  "native_trees": 185,
+  "unique_lod2_buildings": 83,
+  "bespoke_heroes": [
+    "Parkwaechterhaus Auedamm 58 (brick hipped manor, shuttered mullioned windows, sandstone arched portico, aligned slate roof, chimneys/dormers, exact-footprint observation tower/spire + granite gate pillars, 12-point wrought-iron perimeter fence & garden bench)",
+    "Cafe Siebenbergen Pavilion (warm plaster + conical slate roof + crown lantern; east-face shopfront, paved terrace, 3 bistro tables/6 chairs, 2 cream parasols R 1.18/1.20, A-frame menu board, CAFE blade exact-placed at 6084.5,-4717.5 clear of parasol-2 + KASSE blade at 6076.0,-4700.5, 2 planters)",
+    "Kasse Insel Siebenbergen (clay hipped kiosk)",
+    "Bootshaus Ruderverein Cassel 2010 / TRV (cream gable boathouse, river-facing 22.2 m shopfront + roof-fascia RUDERVEREIN CASSEL 2010 signboard, tiered stone quay, slip ramp w/ timber handrails, granite water stairs, balustrade, timber jetty on pilings, bollards, moored scull, shore scull rack)",
+    "Gartnerplatzbruecke authentic hybrid white steel-tube spatial V-truss + thin UHPC deck footbridge (OSM way/19841625, 147.4 m, 4.6 m deck; dark GranitCapDarkDE pier caps + twin cutwaters, both-face 1.40x0.32 m auto-fit pier plaques, NE-abutment 2.56x2.08 m granite name stele at heading 200 deg with crisp upright 3-line plaque GÄRTNERPLATZBRÜCKE / FUSSRAD- UND GEHBRÜCKE / ERBAUT 2007 · STADT KASSEL)",
+    "Damaschkebruecke engineered viaduct (deck profile, portal lanterns with emissive LampLensWarmDE lenses, expansion joints, wing walls, piers) + junction refuge islands (paved fill, raised GranitCapDarkDE kerb ring, white border and clipped hatch bars) + subdivided approach warning bars",
+    "Ruderverein Friedrichsgymnasium riverside boat dock (gangway, timber ramp, 3.2 m walkway + T-head on 12 pilings, 2 moored sculling shells, 2-tier shore rack, lifebuoy post)",
+    "Far-east tRtv bespoke sports/retail hall (Damaschkestr. 51) + vent stack oCRN; Cycle 6/7 zero-duplicate facades + rear roller-shutter loading doors with company header boards (FORD/TIMBERJACKS/TUEV/PARKHAUS LA STRADA/GEVERBEHOF etc.), painted loading-bay outlines (336 white conforming segments), vents, downpipes, rooftop plant; Cycle 7 EU-detailed parked cars"
+  ],
+  "audit_cycle_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/qa/audit_cycle_07.json",
+  "critique_log": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/qa/critique_log.md",
+  "best_sheets": [
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/sheets/comparison_00_sv_commons_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/sheets/comparison_05_sv_commons_06.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/sheets/comparison_06_sv_commons_07.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_overview_45deg.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_gartner_plaque_close_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_gartner_plaque_02.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_gartner_pier_02.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_gartner_pier_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_west_service_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_west_service_bay_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_reeds_close_02.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_cars_close_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_dusk_portal_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_dusk_portal_03.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_siebenbergen_terrace_04.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_junction_refuge_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_water_aueteich_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-039/renders/cycle_07/diag_water_fulda_01.jpg"
+  ],
+  "builder_max_mib": 2.15,
+  "cycle_06_targets_status": {
+    "darker_kerb_cap": "done GranitCapDarkDE refuge kerb ring top+skirts",
+    "slender_reed_mask_texture": "done 256x256 RGBA PNG MASK 54 culms/plumes, 68% tall cards, road_hit guard",
+    "darker_pier_cap_cutwater_signage": "done dark granite caps, twin cutwaters all mid-river piers, central SE plaque, NE abutment stele",
+    "west_rear_service_details": "done roller doors, vents, downpipes, roof units (w_north 6/12/30, w_mid_west 4/6/16, w_mid_east 2/6/24, w_south 4/6/14)",
+    "cafe_parasol_blade_fix": "done parasols R 1.18/1.20, CAFE lands 6081.5,-4714.0, KASSE lands 6076.0,-4700.5",
+    "closer_dusk_portal_shot": "done diag_dusk_portal_01/02/03 @ hour 20.65 + emissive LampLensWarmDE; portal_02 readable, 01/03 still dark",
+    "reclaim_budget_headroom": "done w_mid_east 2.150->1.785 MiB, e_aue 2.059->1.994 MiB via 4x bh.faces duplicate fix"
+  },
+  "next_cycle_focus": [
+    "Boat/bank-level 4-6 m camera for central pier plaque (currently tiny at 23 m); or enlarge pier lettering further",
+    "Bespoke sculpted car mesh (wheel-arch recesses, curved shoulders) replacing boxy kit bodies",
+    "Densify near-margin reed/sedge clumps (7.5 m wedge shows only 3-4) and brighten plumes; wider plume silhouettes at distance",
+    "Earlier dusk (~19.5-19.7) or manual exposure test to show more facade detail behind lamp heads; ground lamp pools impossible without FSB lamp TileObjects",
+    "Rear facade window frames/mullions on plain service walls; shutter corrugation / livery beyond headers",
+    "Re-frame diag_siebenbergen_terrace_04 between pavilion and lawn; restore roof textures where headroom allows (w_north 2.11 near 2.15 gate)"
+  ],
+  "cycle_07_targets_status": {
+    "dusk_01_03_readable": "done hour moved 20.65->19.88 (sun -2.35 deg), portal_01/03 re-aimed at NW lanterns; mean RGB ~31/27/34; glowing twin lamp heads against warm horizon",
+    "tighter_plaque_cam_larger_lettering": "done fixed UV-swizzle + stele tangent + aspect ratios; auto-fit PIL 512x192 3-line plaque; 3.2 m camera diag_gartner_plaque_close_01 reads crisp; pier plaque 1.40x0.32 both faces",
+    "reed_sedge_quality": "done 384x384 reed + 256x256 sedge MASK textures (alphaMode MASK), tall 1.68-2.28m + sedge 0.92-1.46m, diag_reeds_close_02",
+    "cafe_parasol_clearance": "done CAFE blade exact at 6084.5,-4717.5 (7.6 m from parasol-2), clear in terrace_01-04",
+    "service_door_company_bay_paint": "done 11 auto-fit company headers + access plates + 336 RM_ZebraWhite conforming bay-outline/hatch segments",
+    "improve_cars": "done _dress_car_c7 plates/trim/handles/sill/antenna + 2 extra e_aue cars + diag_cars_close_01"
+  }
+}

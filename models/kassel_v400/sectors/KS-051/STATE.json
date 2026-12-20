@@ -1,0 +1,251 @@
+{
+  "sector_id": "KS-051",
+  "name": "Mattenberg / Kronenacker",
+  "district": "Oberzwehren",
+  "tier": 2,
+  "cycle": 19,
+  "status": "in_progress",
+  "score": 8.7,
+  "audit_passed": true,
+  "metrics": {
+    "glbs": [
+      {
+        "id": "ks051_west_s",
+        "size_mib": 1.9518,
+        "verts": 42696,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      },
+      {
+        "id": "ks051_west_n",
+        "size_mib": 2.0899,
+        "verts": 47077,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      },
+      {
+        "id": "ks051_nw_riedweg",
+        "size_mib": 2.1755,
+        "verts": 52793,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      },
+      {
+        "id": "ks051_tram_hub",
+        "size_mib": 2.4606,
+        "verts": 66600,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      },
+      {
+        "id": "ks051_tram_ost",
+        "size_mib": 2.2193,
+        "verts": 52616,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      },
+      {
+        "id": "ks051_kron_w",
+        "size_mib": 2.0959,
+        "verts": 46794,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      },
+      {
+        "id": "ks051_kron_e",
+        "size_mib": 1.8718,
+        "verts": 40588,
+        "road_hits": 0,
+        "levitation": 0,
+        "wheel_sink": 0,
+        "curb_wavy": 0
+      }
+    ],
+    "total_buildings_placed": 442,
+    "total_candidate_buildings": 444,
+    "bespoke_churches": 2,
+    "effective_coverage": "444/444",
+    "total_trees": 367,
+    "tree_species": {
+      "oak": 114,
+      "linden": 122,
+      "birch": 72,
+      "broadleaf": 31,
+      "conifer": 28
+    },
+    "baumscheiben_placed": 176,
+    "roadside_ribbons": {
+      "west_s": 42,
+      "west_n": 44,
+      "nw_riedweg": 36,
+      "tram_ost": 24,
+      "kron_w": 46,
+      "kron_e": 44
+    },
+    "hub_wire_segments": 231,
+    "hub_boundary_anchor_poles": 6,
+    "poster_lettering_atlas": "1020x384 PIL baseline-SOF0 (6 headlines), shared in west_s/west_n/kron_w/kron_e",
+    "poster_kiosks": 4,
+    "parcel_locker_banks": 2,
+    "locker_header_poster_strip_cells": 3,
+    "wheel_sides": 12,
+    "parked_cars": 8,
+    "sign_atlases": 6,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": "6/6",
+    "registration_entries": 374,
+    "global_entries": 42014,
+    "global_masks": 20619,
+    "texture_cap_px": {
+      "tram_hub": 128,
+      "nw_riedweg": 256,
+      "tram_ost": 256,
+      "default": 288
+    },
+    "cycle14_verge_furniture": {
+      "west_s": {
+        "benches": 5,
+        "bins": 3,
+        "racks": 4,
+        "planters": 2
+      },
+      "kron_w": {
+        "benches": 5,
+        "bins": 6,
+        "racks": 3,
+        "planters": 2
+      },
+      "total": 30
+    },
+    "wheel_hub_material": "KS051CarHubDE (0.95,0.91,0.82) rough 0.20 metal 0.42 spec 0.78; r_rim 0.192 m",
+    "stvo_atlas_pinned": "build/local_tex/ks051_stvo_atlas_512x256.png (7,986 B RGBA PNG, 4x2 256px cells)",
+    "cycle15_verge_details": {
+      "west_s": {
+        "extra_lamps": 2,
+        "extra_recycle_banks": 1
+      },
+      "kron_w": {
+        "extra_lamps": 1,
+        "extra_recycle_banks": 1
+      },
+      "lamps_total": {
+        "west_s": 6,
+        "kron_w": 5
+      }
+    },
+    "cycle16_changes": {
+      "bespoke_churches": [
+        "St. Nikolaus string courses, aisle mullions/sills, belfry louvres, downspouts, porch stone cross",
+        "Stephanuskirche string courses, 6 buttresses, SE portal double doors + steps + cross, lantern louvres"
+      ],
+      "tram3": "proud side window bands + mullions, 2-leaf doors, yellow thresholds, LED destination strip, dark headlight housings",
+      "roofs": "stair/lift penthouses on tall flat slabs; gabled roof-window dormers"
+    },
+    "cycle17_changes": {
+      "tram3": "6-station tapered cab, dark mask, recessed KS051GlassDark windscreen, amber LED display, coupler, continuous side glazing + mullions, 2-leaf doors, yellow thresholds, HVAC louvres",
+      "platform": "mid-dark KS051PlatformDeck + granite kerb edging + 4 paving joints + 0.20 m white safety strip",
+      "st_nikolaus": "12-sided clock faces on all 4 tower faces, slate standing-seam ribs + course battens, 5-sided east apse with lancets & apex cross, spire ribs/collars",
+      "stephanuskirche": "slate ribs/collars, gablets, clocks on alternating faces, SW corner stair turret with spire",
+      "hero_slabs": "8 hero_slab IDs: steel-railed stacked loggias all long facades, colored parapet bands, twin roof bulkheads, parapet coping",
+      "commercial_roofs": "HVAC clusters, head-house, skylight rows on REWE/Thomas Philipps/Schule/KulturHaus/Scholl/Rossmann/Alka",
+      "mosque": "3-step entrance stair, gold frieze, dark doors, twin lanterns, perimeter pilasters/string courses/framed window bays/gold keystones"
+    },
+    "cycle18_changes": {
+      "tactile_strip": "narrowed 0.48->0.30 m, material desaturated (0.62,0.53,0.20)",
+      "tram_cab": "3-stage rounded roof bevel, dark eave trim, crown quad, rounded visor, underfloor box, A-pillar trims",
+      "slabs": "loggias on ALL apartments in west_s/west_n/kron_w/kron_e; hero slabs string courses + stairwell glazing + TV antenna",
+      "diag_cameras": [
+        "diag_nikolaus_apse_01",
+        "diag_nikolaus_south_01",
+        "diag_stephanus_portal_01",
+        "diag_stephanus_turret_01",
+        "diag_roof_rewe_01",
+        "diag_roof_tp_01",
+        "diag_mosque_south_01"
+      ]
+    },
+    "cycle19_changes": {
+      "diag_cameras_reaimed": {
+        "diag_nikolaus_apse_01": [
+          2800.0,
+          -2319.8,
+          285.0,
+          8.0,
+          3.0
+        ],
+        "diag_stephanus_portal_01": [
+          2505.0,
+          -1886.5,
+          105.1,
+          10.0,
+          3.0
+        ],
+        "diag_roof_rewe_01": [
+          2758.0,
+          -2384.0,
+          75.5,
+          -16.0,
+          26.0
+        ]
+      },
+      "nikolaus_lancets": "0.74x3.25 m Gothic lancets with stone surrounds, pointed stone gablet hoods, projecting sills, slim stone mullions + transoms",
+      "tram_destination": "256x48 SOF0 amber LED matrix \"3  MATTENBERG\" texture on both cab ends (ShopSign_TramDest_*)",
+      "rewe_storefront_depth": "shelf bands + centred brand poster inside commercial rewe/commercial_hall display bays"
+    }
+  },
+  "superseded_legacy_ids": [
+    "kassel_mattenberg_kronenacker",
+    "kassel_mattenberg_tram3"
+  ],
+  "artifacts": {
+    "builder": "sectors/KS-051/build/build_ks_051.py",
+    "notes": "sectors/KS-051/ARCHITECTURE_NOTES.md",
+    "critique_log": "sectors/KS-051/qa/critique_log.md",
+    "audit_json": "sectors/KS-051/qa/audit_cycle_19.json",
+    "render_dir": "sectors/KS-051/renders/cycle_19",
+    "latest_sheet": "sectors/KS-051/renders/cycle_19/sheets/comparison_08_sv_commons_04.jpg"
+  },
+  "cycles": [
+    {
+      "cycle": 16,
+      "status": "in_progress",
+      "score": 7.4,
+      "audit_passed": true,
+      "summary": "REOPENED bespoke landmark polish (St. Nikolaus, Stephanuskirche, Tram 3 windows/doors, stair penthouses & roof dormers); honest re-critique 7.4/10."
+    },
+    {
+      "cycle": 17,
+      "status": "in_progress",
+      "score": 8.1,
+      "audit_passed": true,
+      "summary": "Sculpted 6-station KVG Tram 3 cab + dark mask + coupler; darker platform deck + granite kerb edging + paving joints; St. Nikolaus clock/slate ribs/apse; Stephanuskirche ribs/clock/gablets/SW turret; 8 hero_slab buildings with steel-railed loggias; commercial roof plant; mosque facade articulation & portal stairs. 7 GLBs <=2.429 MiB PASS, 374 entries, 367 trees."
+    },
+    {
+      "cycle": 18,
+      "status": "in_progress",
+      "score": 8.4,
+      "audit_passed": true,
+      "summary": "Narrowed/muted tactile strip; 3-stage rounded cab roof bevel + underfloor box + A-pillars; all-block apartment loggias; hero slab string courses, stairwell glazing, TV antennas; 7 new diagnostic cameras (31 renders) for churches/roofs/mosque. 7 GLBs <=2.451 MiB PASS."
+    },
+    {
+      "cycle": 19,
+      "status": "in_progress",
+      "score": 8.7,
+      "audit_passed": true,
+      "summary": "Re-aimed 3 diagnostic cameras (nikolaus_apse/stephanus_portal/roof_rewe now clean); St. Nikolaus Gothic lancet aisle windows with pointed stone hoods; Tram 3 amber LED matrix destination \"3 MATTENBERG\"; REWE storefront shelf bands + poster depth. 7 GLBs <=2.461 MiB PASS."
+    }
+  ]
+}

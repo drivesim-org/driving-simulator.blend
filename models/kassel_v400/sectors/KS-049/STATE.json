@@ -1,0 +1,31 @@
+{
+  "sector_id": "KS-049",
+  "name": "Oberzwehren West / Zentrum & Tram Hub",
+  "district": "Oberzwehren",
+  "tier": 2,
+  "cycle": 5,
+  "score": 9.3,
+  "audit_passed": true,
+  "status": "in_progress",
+  "glbs": [
+    {"id": "ks049_tram_hub_thomaskirche", "file": "landmarks/ks049_tram_hub_thomaskirche.glb", "size_mib": 2.1648, "triangles": 23215, "buildings": 65, "trees": 30, "road_hits": 0, "levitation": 0, "subblock": [3220.0, 3550.0, -2850.0, -2650.0]},
+    {"id": "ks049_altenbaunaer_ost_s", "file": "landmarks/ks049_altenbaunaer_ost_s.glb", "size_mib": 2.1435, "triangles": 20842, "buildings": 71, "cars": 4, "trees": 16, "road_hits": 0, "levitation": 0, "subblock": [3220.0, 3550.0, -2650.0, -2450.0]},
+    {"id": "ks049_altenbaunaer_ost_n", "file": "landmarks/ks049_altenbaunaer_ost_n.glb", "size_mib": 1.9576, "triangles": 20158, "buildings": 56, "cars": 10, "trees": 18, "road_hits": 0, "levitation": 0, "subblock": [3220.0, 3550.0, -2450.0, -2280.0]},
+    {"id": "ks049_altenbaunaer_west_s", "file": "landmarks/ks049_altenbaunaer_west_s.glb", "size_mib": 1.1963, "triangles": 10940, "buildings": 56, "trees": 32, "road_hits": 0, "levitation": 0, "subblock": [2950.0, 3220.0, -2850.0, -2560.0]},
+    {"id": "ks049_altenbaunaer_west_n", "file": "landmarks/ks049_altenbaunaer_west_n.glb", "size_mib": 2.1748, "triangles": 22180, "buildings": 67, "cars": 5, "trees": 23, "road_hits": 0, "levitation": 0, "subblock": [2950.0, 3220.0, -2560.0, -2280.0]},
+    {"id": "ks049_huegelweg_nw", "file": "landmarks/ks049_huegelweg_nw.glb", "size_mib": 1.8930, "triangles": 18926, "buildings": 77, "trees": 23, "road_hits": 0, "levitation": 0, "subblock": [2950.0, 3220.0, -2280.0, -1650.0]},
+    {"id": "ks049_rengershaeuser_ne_s", "file": "landmarks/ks049_rengershaeuser_ne_s.glb", "size_mib": 1.9137, "triangles": 19104, "buildings": 91, "cars": 1, "trees": 20, "road_hits": 0, "levitation": 0, "subblock": [3220.0, 3550.0, -2280.0, -2050.0]},
+    {"id": "ks049_rengershaeuser_ne_n", "file": "landmarks/ks049_rengershaeuser_ne_n.glb", "size_mib": 1.2033, "triangles": 9944, "buildings": 38, "trees": 17, "road_hits": 0, "levitation": 0, "subblock": [3220.0, 3550.0, -1850.0, -1650.0]},
+    {"id": "ks049_rengershaeuser_ne_n_s", "file": "landmarks/ks049_rengershaeuser_ne_n_s.glb", "size_mib": 1.6992, "triangles": 15744, "buildings": 79, "cars": 2, "trees": 17, "road_hits": 0, "levitation": 0, "subblock": [3220.0, 3550.0, -2050.0, -1850.0]}
+  ],
+  "buildings_placed": 600,
+  "parked_cars": 22,
+  "trees_registered": 196,
+  "total_entries": 205,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "latest_render_dir": "renders/cycle_05",
+  "latest_sheet": "renders/cycle_05/sheets/comparison_04_sv_panoramax_82df0fac-0a18-4f46-b124-e28769ffa946.jpg",
+  "critique_log": "qa/critique_log.md",
+  "audit_json": "qa/audit_cycle_05.json"
+}

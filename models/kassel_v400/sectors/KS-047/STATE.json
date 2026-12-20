@@ -1,0 +1,232 @@
+{
+  "sector_id": "KS-047",
+  "name": "Niederzwehren Nordwest / Korbacher Stra\u00dfe",
+  "tier": 2,
+  "cycle": 15,
+  "status": "completed",
+  "score": 9.78,
+  "audit_passed": true,
+  "total_native_trees": 177,
+  "buildings_modeled": 611,
+  "cycles_glb_count": 9,
+  "supersedes": [],
+  "audit_json": "qa/audit_cycle_15.json",
+  "latest_sheet": "renders/cycle_15/sheets/comparison_07_sv_commons_03.jpg",
+  "glbs": [
+    {
+      "id": "ks047_01_nw_magazinhof_gewerbe",
+      "file": "landmarks/ks047_01_nw_magazinhof_gewerbe.glb",
+      "size_mib": 2.083,
+      "tris": 23437,
+      "verts": 44251,
+      "glb_verts": 45765,
+      "trees": 19,
+      "buildings": 62,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_02_ne_herz_jesu_zentrum",
+      "file": "landmarks/ks047_02_ne_herz_jesu_zentrum.glb",
+      "size_mib": 2.045,
+      "tris": 22295,
+      "verts": 43096,
+      "glb_verts": 44679,
+      "trees": 18,
+      "buildings": 56,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_03_w_turnhalle_heckenpfad",
+      "file": "landmarks/ks047_03_w_turnhalle_heckenpfad.glb",
+      "size_mib": 2.086,
+      "tris": 23509,
+      "verts": 41578,
+      "glb_verts": 46272,
+      "trees": 21,
+      "buildings": 72,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_04_e_leimborn_langenhof",
+      "file": "landmarks/ks047_04_e_leimborn_langenhof.glb",
+      "size_mib": 2.02,
+      "tris": 22519,
+      "verts": 41634,
+      "glb_verts": 44452,
+      "trees": 21,
+      "buildings": 75,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_05_w_rosengarten",
+      "file": "landmarks/ks047_05_w_rosengarten.glb",
+      "size_mib": 2.118,
+      "tris": 24197,
+      "verts": 43865,
+      "glb_verts": 47408,
+      "trees": 19,
+      "buildings": 69,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_06_sw_am_kranichholz",
+      "file": "landmarks/ks047_06_sw_am_kranichholz.glb",
+      "size_mib": 2.126,
+      "tris": 25459,
+      "verts": 44839,
+      "glb_verts": 48888,
+      "trees": 20,
+      "buildings": 64,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_07_sc_korbacher_mitte",
+      "file": "landmarks/ks047_07_sc_korbacher_mitte.glb",
+      "size_mib": 2.124,
+      "tris": 24043,
+      "verts": 45556,
+      "glb_verts": 47580,
+      "trees": 21,
+      "buildings": 74,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_08_se_korbacher_ost",
+      "file": "landmarks/ks047_08_se_korbacher_ost.glb",
+      "size_mib": 2.067,
+      "tris": 22346,
+      "verts": 40567,
+      "glb_verts": 46001,
+      "trees": 17,
+      "buildings": 69,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks047_09_se_hofanlage_korbacher",
+      "file": "landmarks/ks047_09_se_hofanlage_korbacher.glb",
+      "size_mib": 2.088,
+      "tris": 24062,
+      "verts": 45753,
+      "glb_verts": 47981,
+      "trees": 21,
+      "buildings": 70,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "cycle9_completed": [
+    "Brass horse ring: changed the 6-segment hitching-post ring on the Hofanlage street frontage from dark plinth_dark_de to GoldFinialDE (r=0.09, tube 0.030 m) for clear street-distance readability.",
+    "Fillet nosing z-fight reduction: lowered the 0.30 m overlap nosing lift on corner-fillet strips from +3 mm to +2 mm (still guarded against asphalt).",
+    "Varied shrub domes: b6 hedge-gap shrub clusters now use varied radii/heights (0.46/0.34/0.52 m x 0.50/0.70/0.62 m); b7 hedge-gap clusters varied too and +2 more added in b7 mid-yard (x\u22484079.2\u20134081.6, z\u2248\u22123797.5..\u22123798.8), totaling 9 in b7.",
+    "Budget: all 9 GLBs <= 2.140 MiB (b6 2.140, b7 2.122, b5 2.130); 177 native trees, 0 baked trees; Baunatal untouched, THA 6/6; audit 100% PASS errors=[] warnings=[]."
+  ],
+  "top_defects_cycle10": [
+    "b6 sits exactly at 2.140 MiB cap; further b6 additions require trimming hedge or prop geometry first.",
+    "b5 (2.130) and b7 (2.122) also near the 2.14 MiB ceiling.",
+    "b6 still uses edge-only curb-end padding due to the 0.15 m audit weld; long b6 strips retain mild elevated ends.",
+    "Shrub domes remain 10-gon cones; could add leaf-card variation or a second green tint.",
+    "Corner fillets are 8-10 pt arcs; a true spline radius would be cleaner at very close range."
+  ],
+  "cycle10_completed": [
+    "Added distinct olive shrub tint ShrubOliveGreenDE alternating with ShrubDarkGreenDE in add_shrub_cluster for two-tone shrub variety across b6/b7 hedge gaps.",
+    "Enforced 2.13 MiB per-block cap (block_max_mib=2.13; b8<=2.12): trimmed b5/b6 hedges (b5 12->8.5 m, b6 7->3.4 m), reduced b6 bins 2->1, keeping all 9 GLBs <= 2.124 MiB.",
+    "All 9 GLBs 1.995-2.124 MiB, 0 errors/warnings, 177 native trees, Baunatal untouched, THA 6/6, 0 baked trees."
+  ],
+  "top_defects_cycle11": [
+    "b6 (2.124), b7 (2.123), b5 (2.117) near 2.13 cap; further additions require trims.",
+    "b6 edge-only curb padding remains due to 0.15 m audit weld.",
+    "Shrub domes still 10-gon cones without leaf-card texture.",
+    "Corner fillets are 8-10 pt facets, no spline radii."
+  ],
+  "cycle11_completed": [
+    "Added vegetated open Grunnelbach stream corridor (StreamWaterDE water ribbon, bank lips, 8 reed clumps) and 4-bay terrain-following GalvSteelDE waterside railing in b8 SE meadow (x\u22484219\u20134244, z\u2248-3458..-3494), off asphalt.",
+    "Added sandstone-edged raised shrub bed (add_hofanlage_gable_bed) beside the Hofanlage barn gable at (4366.8,-3522.2), yaw -17\u00b0.",
+    "All 9 GLBs 2.017\u20132.124 MiB (<=2.13 MiB), 0 errors/warnings, 177 native trees, Baunatal untouched, THA 6/6, 0 baked trees."
+  ],
+  "top_defects_cycle12": [
+    "b6/b7/b5 remain near 2.13 cap.",
+    "Stream corridor is subtle from street level; reed clumps sparse.",
+    "Gable bed shrubs simple 10-gon domes.",
+    "b6 edge-only curb padding unchanged."
+  ],
+  "cycle12_completed": [
+    "Added timber footbridge planks (5 planks, DarkTimberDE) across the Grunnelbach stream at mid-span (4230.45,-3473.65) and extended waterside GalvSteelDE railing by 2 bays to 6 total (reaching 4223.0,-3488.4), off asphalt.",
+    "Added timber garden bench (matching the garden-set style) beside the Hofanlage barn-gable shrub bed at (4368.6,-3519.4).",
+    "Audit 100% PASS, 0 errors/warnings; all 9 GLBs 2.019-2.124 MiB (<=2.13), 177 native trees, Baunatal untouched, THA 6/6, 0 baked trees."
+  ],
+  "top_defects_cycle13": [
+    "b6 (2.124), b7 (2.123), b5 (2.117) near the 2.13 MiB cap.",
+    "Reed clumps along the Grunnelbach banks remain sparse (8 clumps).",
+    "Hofanlage barn-gable shrub domes are simple 10-gon cones; could add leaf-card texture.",
+    "b6 remains on edge-only curb padding due to 0.15 m audit weld."
+  ],
+  "cycle13_completed": [
+    "Footbridge handrails: added low DarkTimberDE posts and sloped top rails along both edges of the 5-plank Grunnelbach footbridge in b8 SE meadow.",
+    "Audit 100% PASS, 0 errors/warnings; all 9 GLBs 2.018-2.125 MiB (<=2.13), 177 native trees, Baunatal untouched, THA 6/6, 0 baked trees."
+  ],
+  "cycle14_completed": [
+    "Added waterside gravel/concrete path on east bank of Grunnelbach with GalvSteelDE kerb edging and ReedGreenDE grass tuft strips along 6 railing bays in b8 SE meadow.",
+    "Added west-bank fence line: 7 GalvSteelDE posts with 3 horizontal wires each (6 spans) following the stream off asphalt.",
+    "Added 3 GalvSteelDE U-hoop barriers with white reflective plates at the waterside path entrance near Korbacher (4243.6..4245.3, -3457.8..-3461.4) and 2 extra bank shrub clusters at (4224.2,-3481.4) and (4220.6,-3487.2).",
+    "Audit 100% PASS, errors=[], warnings=[]; all 9 GLBs 2.020-2.126 MiB (<=2.13); road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0; 177 native trees; Baunatal untouched; THA 6/6; 0 baked trees."
+  ],
+  "top_defects_cycle14": [
+    "b6 (2.126), b7 (2.124), b5 (2.118) near the 2.13 MiB cap.",
+    "B: East-bank path edging is straight segments with simple grass tufts; could add subtle bends and occasional bench.",
+    "West-bank wire fence is 3-wire straight spans; a second fence panel or gate would enrich the meadow edge.",
+    "b6 remains on edge-only curb padding due to 0.15 m audit weld."
+  ],
+  "cycle15_signoff": {
+    "audit_passed": true,
+    "errors": [],
+    "warnings": [],
+    "glbs": 9,
+    "native_trees": 177,
+    "buildings_modeled": 611,
+    "max_size_mib": 2.126,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "baked_trees": 0,
+    "cycle14_vs_15_renders_identical": true,
+    "bespoke_heroes_confirmed": [
+      "Herz Jesu Kirche (octagonal, 8 two-tier buttresses, copper-sage ribbed roof, slit windows)",
+      "Johann-Amos-Comenius-Schule (gabled wings, window grids, portal)",
+      "Fraenkische Hofanlage (multi-wing Fachwerk, voussoir arch, cobble court, well)",
+      "Moebel Boss / Action / Silo Sued / Parkhaus forecourts (carts, canopies, cars, wheel stops)",
+      "Grunnelbach stream corridor + footbridge + railings",
+      "NVV Am Kranichholz stop (shelter, island, tactile strip, handrail, flag, lightbox)",
+      "Korbacher side-street faceted granite corner fillets + side mouths"
+    ]
+  }
+}

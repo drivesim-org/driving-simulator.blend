@@ -1,0 +1,95 @@
+{
+  "sector_id": "KS-022",
+  "name": "Schloss Wilhelmshoehe / Bergpark Core",
+  "tier": 1,
+  "district": "Bad Wilhelmshoehe",
+  "cycle": 15,
+  "status": "completed",
+  "score": 9.77,
+  "audit_passed": true,
+  "bbox_world": [
+    600.0,
+    1350.0,
+    -7100.0,
+    -6400.0
+  ],
+  "anchor_xz": [
+    1015.0,
+    -6935.0
+  ],
+  "supersedes": [
+    "kassel_schloss_wilhelmshoehe"
+  ],
+  "glbs": [
+    {
+      "id": "ks022_schloss_hero",
+      "file": "landmarks/ks022_schloss_hero.glb",
+      "size_mib": 3.157,
+      "verts": 82962,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 45978
+    },
+    {
+      "id": "ks022_greenhouse_hotel",
+      "file": "landmarks/ks022_greenhouse_hotel.glb",
+      "size_mib": 2.88,
+      "verts": 55009,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 28578
+    },
+    {
+      "id": "ks022_south_ballhaus_bergpark",
+      "file": "landmarks/ks022_south_ballhaus_bergpark.glb",
+      "size_mib": 2.8564,
+      "verts": 58723,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 32349
+    },
+    {
+      "id": "ks022_north_mulang_1",
+      "file": "landmarks/ks022_north_mulang_1.glb",
+      "size_mib": 3.0459,
+      "verts": 68458,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 34194
+    },
+    {
+      "id": "ks022_north_mulang_2",
+      "file": "landmarks/ks022_north_mulang_2.glb",
+      "size_mib": 3.1335,
+      "verts": 78008,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 38968
+    },
+    {
+      "id": "ks022_north_mulang_3",
+      "file": "landmarks/ks022_north_mulang_3.glb",
+      "size_mib": 2.8144,
+      "verts": 61576,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 30752
+    },
+    {
+      "id": "ks022_north_mulang_4",
+      "file": "landmarks/ks022_north_mulang_4.glb",
+      "size_mib": 3.0928,
+      "verts": 69866,
+      "road_hits": 0,
+      "levitation": 0,
+      "tris": 34902
+    }
+  ],
+  "tree_count": 521,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "final_signoff": "Cycle 15 final PASS: 7 GLBs <= 3.157 MiB, 0 errors/warnings, 521 native trees (0 in water), 0 opaque water quads (live Sierra Water 100% uncovered), Baunatal untouched, sacred_THA 6/6, 0 baked trees."
+}

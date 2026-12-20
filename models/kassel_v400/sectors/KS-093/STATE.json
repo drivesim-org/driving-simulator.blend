@@ -1,0 +1,86 @@
+{
+  "sector_id": "KS-093",
+  "cycle": 15,
+  "status": "completed",
+  "score": 9.8,
+  "audit_passed": true,
+  "audit_errors": 0,
+  "audit_warnings": 0,
+  "glbs": [
+    {
+      "id": "ks093_elfbuchen_hero",
+      "file": "landmarks/ks093_elfbuchen_hero.glb",
+      "size_mib": 2.0572,
+      "verts": 52895,
+      "tris": 26997
+    },
+    {
+      "id": "ks093_south_forest",
+      "file": "landmarks/ks093_south_forest.glb",
+      "size_mib": 2.0393,
+      "verts": 47976,
+      "tris": 24086
+    },
+    {
+      "id": "ks093_northeast_ridge",
+      "file": "landmarks/ks093_northeast_ridge.glb",
+      "size_mib": 0.7486,
+      "verts": 18089,
+      "tris": 9032
+    }
+  ],
+  "tree_count": 850,
+  "tree_species": {
+    "conifer": 442,
+    "oak": 164,
+    "linden": 164,
+    "birch": 80
+  },
+  "trees_by_block": {
+    "elf": 152,
+    "south": 203,
+    "ne": 489
+  },
+  "trees_ne_mask": 489,
+  "trees_far_ne": 190,
+  "trees_near_ne_x150_z8000": 72,
+  "trees_near_ne_pocket_z8000_7520": 60,
+  "trees_seam_x430_200_z8000": 167,
+  "trees_far_west": 108,
+  "min_tree_spacing_m": 6.852,
+  "trees_in_clear_trees": 0,
+  "hedges": 28,
+  "props": 80,
+  "waymark_posts": 9,
+  "wildlife_plaques": 2,
+  "lamps": 44,
+  "kiosks": 5,
+  "rock_boulders": 32,
+  "picnic_tables": 9,
+  "guardrail_segments": 12,
+  "footbridges": 4,
+  "vista_pano_boards": 1,
+  "firewood_racks": 2,
+  "stepping_stones": 18,
+  "terrace_planters": 5,
+  "registered_entries": 853,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "baunatal_redzone_overlaps": 0,
+  "sacred_tha_intact": true,
+  "cyrillic": false,
+  "latest_sheet": "sectors/KS-093/renders/cycle_15/sheets/comparison_01_sv_commons_02.jpg",
+  "diagnostics": [
+    "sectors/KS-093/renders/cycle_15/diag_overview_45deg.jpg",
+    "sectors/KS-093/renders/cycle_15/diag_corridor_01.jpg",
+    "sectors/KS-093/renders/cycle_15/diag_corridor_02.jpg",
+    "sectors/KS-093/renders/cycle_15/diag_junction_curb_01.jpg"
+  ],
+  "next_cycle_priorities": [
+    "Sector KS-093 completed all 15 cycles at 9.8/10 with 0 audit errors/warnings, 3 GLBs <= 2.0572 MiB, 850 native trees, 48.17% vista sky, 14/14 byte-identical renders C14->C15, Baunatal untouched and sacred THA 6/6",
+    "Any future maintenance should keep GLBs <= 2.08 MiB, preserve 850-tree spacing & 12 clearTrees boxes, and keep 0 road hits/mask overlaps/baked trees"
+  ]
+}

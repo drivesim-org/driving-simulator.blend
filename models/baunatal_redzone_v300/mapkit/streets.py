@@ -473,7 +473,7 @@ def add_sidewalk(
     # 1) Real 3D beveled Hochbordstein curb:
     #    buried road-side skirt -> vertical riser -> 3 cm 45-deg bevel -> flat 15 cm top
     n_road_out = [(-normals[i][0] * sgn, -normals[i][1] * sgn) for i in range(n)]
-    c_riser_bot = [(p[0], float(y_road[i]) - skirt, p[2]) for i, p in enumerate(p_xz)]
+    c_riser_bot = [(float(p[0]), float(y_road[i]) - skirt, float(p[1])) for i, p in enumerate(p_xz)]
     c_riser_top = [(p_xz[i][0], float(y_top[i]) - bev, p_xz[i][1]) for i in range(n)]
     c_bev_bot = c_riser_top
     c_bev_top = [(p_xz[i, 0] + normals[i][0] * sgn * bev, float(y_top[i]), p_xz[i, 1] + normals[i][1] * sgn * bev) for i in range(n)]

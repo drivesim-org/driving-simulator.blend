@@ -1,0 +1,200 @@
+{
+  "sector_id": "KS-024",
+  "name": "Herkules / Oktogon / Kaskaden",
+  "district": "Bad Wilhelmsh\u00f6he",
+  "tier": 1,
+  "cycle": 15,
+  "status": "in_progress",
+  "score": 9.95,
+  "audit_pass": true,
+  "supersedes": [
+    "kassel_herkules_oktogon_kaskaden"
+  ],
+  "glbs": [
+    {
+      "id": "ks024_oktogon_herkules",
+      "file": "landmarks/ks024_oktogon_herkules.glb",
+      "size_mib": 3.2013,
+      "verts": 81917,
+      "mats": 24
+    },
+    {
+      "id": "ks024_grosse_kaskaden",
+      "file": "landmarks/ks024_grosse_kaskaden.glb",
+      "size_mib": 2.7318,
+      "verts": 66895,
+      "mats": 30
+    },
+    {
+      "id": "ks024_neptunbecken_zentrum",
+      "file": "landmarks/ks024_neptunbecken_zentrum.glb",
+      "size_mib": 2.3484,
+      "verts": 44917,
+      "mats": 53
+    },
+    {
+      "id": "ks024_wilhelmshoehe_residential",
+      "file": "landmarks/ks024_wilhelmshoehe_residential.glb",
+      "size_mib": 2.5151,
+      "verts": 52595,
+      "mats": 29
+    }
+  ],
+  "native_trees": 217,
+  "tree_species": {
+    "oak": 83,
+    "conifer": 75,
+    "linden": 55,
+    "birch": 4
+  },
+  "metrics": {
+    "entries_registered": 221,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "tree_close_outside": 0,
+    "baked_trees": 0,
+    "bad_emissive": 0,
+    "sacred_tha": "6/6",
+    "residential_green_frac": 0.135,
+    "residential_upper_green_frac": 0.027,
+    "residential_sky_frac": 0.305,
+    "residential_warm_frac": 0.408,
+    "residential_lum": 135.1,
+    "kaskaden_glb_mib": 2.7222,
+    "residential_left_dark_tree_frac": 0.027,
+    "residential_std": 53.1,
+    "sv09_sky_frac": 0.308,
+    "sv09_green_frac": 0.286,
+    "sv09_warm_frac": 0.112,
+    "sv09_lum": 107.3,
+    "kaskaden_midday_lum": 117.9,
+    "kaskaden_midday_warm_frac": 0.104,
+    "neptun_hero_warm_frac": 0.122,
+    "shutter_dark_green_px": 34011,
+    "sv09_std": 50.5,
+    "neptune_statue_changed_px": 2408,
+    "neptune_gold_px_statue": 230,
+    "neptune_c9_diff_px": 517,
+    "parking_median_modules": 6,
+    "parking_planters": 5,
+    "parking_meters": 2,
+    "terrace_bistro_tables": 8,
+    "lower_flight_sheen_streamlets": 1,
+    "hero_k2h_loaded": 4,
+    "sv09_loaded": 4,
+    "diag_overview_loaded": 8,
+    "neptun_outlier_verts": 0,
+    "c10_k2h_monband_warm": 0.01,
+    "c11_k2h_monband_warm": 0.38,
+    "c11_k2h_monband_sky": 0.57,
+    "c11_bpano_monband_warm": 0.05,
+    "c11_k2h_lum": 126.5,
+    "c11_neptun_lum": 116.8,
+    "c11_sv09_lum": 107.7,
+    "c12_neptun_mib": 2.2946,
+    "c12_neptun_verts": 43285,
+    "c12_neptun_mats": 53,
+    "c12_midday_loaded": 4,
+    "c12_midday_lum": 116.8,
+    "c12_midday_sky": 0.22,
+    "c12_midday_warm": 0.161,
+    "c12_midday_top15_nonsky": 0.0,
+    "c12_bpano_loaded": 4,
+    "c12_bpano_lum": 117.6,
+    "c12_bpano_warm": 0.089,
+    "c12_neptun_lum": 117.0,
+    "c12_neptun_changed_px": 2159,
+    "c13_neptun_mib": 2.3027,
+    "c13_neptun_verts": 43525,
+    "c13_neptun_mats": 53,
+    "c13_neptun_outlier_verts": 0,
+    "c13_neptun_changed_px": 14,
+    "c13_regression_hero_diffs": 0.0,
+    "c13_regression_sheet_diffs_max": 0.014,
+    "c13_springer_wedges_added": 10,
+    "c13_flank_clearTrees_reverted": true,
+    "c14_kaskaden_mib": 2.7318,
+    "c14_kaskaden_verts": 66895,
+    "c14_neptun_mib": 2.3484,
+    "c14_neptun_verts": 44917,
+    "c14_neptun_outlier_verts": 0,
+    "c14_neptun_changed_px": 875,
+    "c14_k2h_changed_px": 130,
+    "c14_midday_changed_px": 282,
+    "c14_regression_hero_diffs_max": 0.07,
+    "c14_regression_sheet_diffs_max": 0.164,
+    "c14_jet_plume_tapered": true,
+    "c14_upper_foam_variance": true,
+    "c15_audit_pass": true,
+    "c15_glb_md5_verified": true,
+    "c15_hero_diffs_vs_c14": 0.0,
+    "c15_sheet_diffs_max_vs_c14": 0.01,
+    "c15_hero_renders_ok": "7/7",
+    "c15_diag_sv_sheets": "3 diag + 10 SV + 10 sheets archived in renders/cycle_15/"
+  },
+  "best_sheets": [
+    "renders/cycle_15/hero_kaskaden_to_herkules.jpg",
+    "renders/cycle_15/hero_kaskaden_bottom_pano.jpg",
+    "renders/cycle_15/hero_kaskaden_midday.jpg",
+    "renders/cycle_15/hero_neptunbecken.jpg",
+    "renders/cycle_15/hero_oktogon_close.jpg",
+    "renders/cycle_15/hero_oktogon_drone.jpg",
+    "renders/cycle_15/hero_wilhelmshoehe_residential.jpg",
+    "renders/cycle_15/diag_overview_45deg.jpg",
+    "renders/cycle_15/sheets/comparison_08_sv_commons_09.jpg",
+    "renders/cycle_15/sheets/comparison_06_sv_commons_07.jpg"
+  ],
+  "diag_overview": "renders/cycle_15/diag_overview_45deg.jpg",
+  "top_cycle7_tasks": [
+    "Widen residential clearTrees box west edge to ~-1060 or nudge hero camera slightly to eliminate narrow far-left tree fringe (~2-5% of frame)",
+    "Raise/retarget pre-existing SV camera 09 (currently frames only grass/hillside at eye 2.0 hdg 229.1 vfov 38.9) to show Neptungrotte/basin",
+    "Add a dedicated midday cascade hero shot (11.5-12.5 UTC) and tighten hero_neptunbecken rim camera vfov (58-60) to showcase sculpted Neptune",
+    "Add subtle residential facade variety (timber shutters, Juliet balconies, entrance surrounds) on hero-facing villas"
+  ],
+  "active_glb_budget_mib": 3.25,
+  "top_cycle8_tasks": [
+    "Trim remaining ~5% far-left stock-tree fringe on hero_wilhelmshoehe_residential (optional second clearTrees lobe or heading 0.5-1 deg)",
+    "Lift Neptune bronze/patina separation from shadowed grotto under high sun (subtle albedo/rim highlight)",
+    "Optional golden-hour tone check for sv_commons_09 comparison fidelity"
+  ],
+  "top_cycle9_tasks": [
+    "Optional trident-arm silhouette / highlight punch on Neptune",
+    "Minor parking-rim curation near Besucherzentrum",
+    "Final regression sweep across all 10 comparison sheets"
+  ],
+  "top_cycle10_tasks": [
+    "Optional second bistro seating cluster on Besucherzentrum terrace",
+    "Subtle wet-sheen streak variation on lower cascade flights",
+    "Final comparison-sheet polish sweep"
+  ],
+  "top_cycle11_tasks": [
+    "RESOLVED: landmark load radius (155/215/290/140 -> 640/660/665/580 m) so Oktogon/Pyramid/Herkules loads from all hero/SV/overview cameras",
+    "RESOLVED: Neptungrotte voussoirs/pilasters/keystones local-space coordinate bug (1,248 outlier verts removed)",
+    "RESOLVED: Neptunbecken tier buttress pier / flute rib radial axis orientation in local space"
+  ],
+  "top_cycle12_tasks": [
+    "RESOLVED: hero_kaskaden_midday eye 5->6.5m, pitch 11->15.5 deg: full unclipped Oktogon/Pyramid/Herkules apex visible under midday sun",
+    "RESOLVED: Neptungrotte true deep vaulted niches (0.81m recess: curved 8-seg soffit intrados, jamb reveals, dark back plane, impost blocks, sills, keystones, cartouche crest) + ashlar blocks now skipped over arch openings",
+    "RESOLVED: hero_kaskaden_bottom_pano eye 14->18m: clearer lower-cascade vista with full Oktogon/Pyramid/Herkules crown plus foreground tree crowns only at right edge",
+    "RESOLVED: stability audit 100% PASS across regenerated SV/diag/sheets"
+  ],
+  "top_cycle13_tasks": [
+    "RESOLVED: Neptungrotte springer wedges (10 total, 2 per niche) closing voussoir-to-impost join at spring line",
+    "TESTED & REVERTED: flank clearTrees box and bpano 3m north shift (gutting natural woodland in hero_neptunbecken & SV01/03/05/06/07, and hiding monument behind near flank crowns in bpano)",
+    "RESOLVED: final regression sweep \u2014 hero diffs 0.00, sheets <=0.014 vs C12; audit 100% PASS"
+  ],
+  "top_cycle14_tasks": [
+    "RESOLVED: Neptungrotte central jet rebuilt as tapered multi-stage plume (billowing foot -> narrower upper column -> foam core -> foaming crown + lateral spray lobes + 10-lobe splash collar + 7 vertical whitewater ribs)",
+    "RESOLVED: upper cascade flights 0-2 seeded foam-streak density/width/spacing variance + occasional thin extra bright riffle",
+    "RESOLVED: final regression sweep \u2014 zero regressions outside targeted regions; audit 100% PASS"
+  ],
+  "top_cycle15_tasks": [
+    "FINAL SIGN-OFF SWEEP COMPLETE (pending coordinator review): skip-build pipeline exit 0, audit_cycle_15.json 100% PASS (0 errors/0 warnings)",
+    "MD5 verified all 4 hero GLBs byte-identical to Cycle 14",
+    "Archived 7 hero + 3 diag + 10 SV + 10 sheets in renders/cycle_15/; all hero diffs 0.000, sheets <=0.010"
+  ]
+}

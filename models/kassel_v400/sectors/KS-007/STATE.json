@@ -1,0 +1,180 @@
+{
+  "sector_id": "KS-007",
+  "name": "Rathaus / Obere K\u00f6nigsstra\u00dfe / Br\u00fcder-Grimm-Platz",
+  "tier": 1,
+  "district": "Mitte",
+  "cycle": 6,
+  "status": "in_progress",
+  "score": 9.7,
+  "audit_passed": true,
+  "audit_cycle_path": "qa/audit_cycle_06.json",
+  "glbs": [
+    {
+      "id": "ks007_rathaus_hero",
+      "file": "landmarks/ks007_rathaus_hero.glb",
+      "size_mib": 3.1447,
+      "verts": 77064,
+      "tris": 42133,
+      "road_hits": 0,
+      "levitation": 0.0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": 1,
+      "trees": 6,
+      "lamps": 6
+    },
+    {
+      "id": "ks007_east_karlskirche",
+      "file": "landmarks/ks007_east_karlskirche.glb",
+      "size_mib": 3.0286,
+      "verts": 63744,
+      "tris": 38335,
+      "road_hits": 0,
+      "levitation": 0.0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": 45,
+      "trees": 12,
+      "lamps": 5
+    },
+    {
+      "id": "ks007_streetscape_tram",
+      "file": "landmarks/ks007_streetscape_tram.glb",
+      "size_mib": 2.7809,
+      "verts": 58521,
+      "tris": 35950,
+      "road_hits": 0,
+      "levitation": 0.0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": 0,
+      "trees": 0,
+      "lamps": 37
+    },
+    {
+      "id": "ks007_west_north_bgp",
+      "file": "landmarks/ks007_west_north_bgp.glb",
+      "size_mib": 3.0042,
+      "verts": 71826,
+      "tris": 37400,
+      "road_hits": 0,
+      "levitation": 0.0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": 55,
+      "trees": 31,
+      "lamps": 13
+    },
+    {
+      "id": "ks007_west_south_blocks",
+      "file": "landmarks/ks007_west_south_blocks.glb",
+      "size_mib": 2.9832,
+      "verts": 58414,
+      "tris": 29638,
+      "road_hits": 0,
+      "levitation": 0.0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": 84,
+      "trees": 11,
+      "lamps": 0
+    },
+    {
+      "id": "ks007_obere_koenigsstr_blocks",
+      "file": "landmarks/ks007_obere_koenigsstr_blocks.glb",
+      "size_mib": 3.002,
+      "verts": 71766,
+      "tris": 36029,
+      "road_hits": 0,
+      "levitation": 0.0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": 116,
+      "trees": 12,
+      "lamps": 0
+    }
+  ],
+  "registered_entries": 78,
+  "native_trees": 72,
+  "tree_species": {
+    "linden": 50,
+    "oak": 22
+  },
+  "street_lamps": 61,
+  "masks_total": 302,
+  "collision_boxes_total": 127,
+  "registration": {
+    "entries": 78,
+    "supersedes": [
+      "kassel_rathaus_brueder_grimm_platz",
+      "kassel_rathaus_main",
+      "kassel_rathaus_plaza_junction",
+      "kassel_rathaus_surroundings"
+    ],
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6"
+  },
+  "renders_dir": "renders/cycle_06",
+  "latest_sheet": "renders/cycle_06/sheets/comparison_00_sv_commons_01.jpg",
+  "diagnostics": [
+    "renders/cycle_06/diag_overview_45deg.jpg",
+    "renders/cycle_06/diag_rathaus_ehrenhof.jpg",
+    "renders/cycle_06/diag_karlskirche.jpg",
+    "renders/cycle_06/diag_galeria.jpg",
+    "renders/cycle_06/diag_tram_kvg.jpg",
+    "renders/cycle_06/diag_tram_side.jpg",
+    "renders/cycle_06/diag_corridor_01.jpg",
+    "renders/cycle_06/diag_corridor_02.jpg",
+    "renders/cycle_06/diag_corridor_03.jpg",
+    "renders/cycle_06/diag_junction_curb_01.jpg"
+  ],
+  "clear_trees_boxes": {
+    "ks007_rathaus_hero": [
+      {
+        "minX": 6288.0,
+        "maxX": 6376.0,
+        "minZ": -6712.0,
+        "maxZ": -6624.0
+      }
+    ],
+    "ks007_east_karlskirche": [
+      {
+        "minX": 6444.0,
+        "maxX": 6498.0,
+        "minZ": -6660.0,
+        "maxZ": -6620.0
+      }
+    ]
+  },
+  "cycle5_fixes": [
+    "Karlskirche forecourt & warm stone: added 299-quad pale sunlit limestone cobble apron (KarlCobbleDE/KarlCobbleWarmDE, 1.75m grid flush at z=-6648 with zero overlap against outer plaza grid) + 7 pale threshold slabs right in front of 3-step krepidoma; diag_karlskirche moved 5.5m closer (6455.5,-6629.0, pitch 13.5, hour 14.5 UTC sunlit NW); warmed KarlStoneDE=(0.76,0.62,0.40) & KarlTrimDE=(0.87,0.76,0.54); added KarlAcanthusDE acanthus leaf cones + gold tip beads on Corinthian capitals; added baroque tympanum scroll swirls + gilded sunburst medallion; foreground RGB lifted from dark shadow band to pale 190/188/179; overall diag_karlskirche mean 101/120/130 -> 132/144/156",
+    "KVG Tram 4 on ks007_streetscape_tram.glb: bespoke 3-section articulated low-floor tram (9.8+5.4+9.8m, 25m total) spanning Rail 10 s=116..142.7; lofted 4-ring aerodynamic cab nose taper, wrap-around panoramic windshield, cream-white/KVG-green livery, individually framed dark side window bays, sliding doors with twin panes + yellow tactile strip, roof HVAC pods, 3 bogies (12 individually FSB-grounded wheelsets), 2 pleated articulation bellows, diamond pantograph touching catenary wire, headlights/tail lights, 3 vehicle collision boxes, crisp amber '4 Mattenberg' LED destination display",
+    "Fixed mapkit._load_font fallback bug (system fonts at /usr/share/fonts/TTF/DejaVuSans-Bold.ttf, not truetype/dejavu): rewrote get_sign() with scalable TrueType 512x96/512x128 textures + high-contrast LED dot-matrix style, making all 71 KS-007 shop fascias, GALERIA signs and '4 Mattenberg' tram LED display crisp & legible",
+    "Galeria readability upgrade: BronzeCurtainDE lightened to warm anodized bronze-champagne (0.36,0.285,0.19); added sky-reflective GaleriaGlassDE ribbons + cream transoms on 39 rects, both curved drums & atrium; LobbyGlowDE warm lobby transom strip behind ground-floor glass; bright white/gold GALERIA signs; diag_galeria repositioned onto Obere Koenigsstrasse sunlit facade -> mean RGB jumped 39/43/34 -> 99/110/124 (~2.8x brighter, p95=187, max=255)",
+    "Rathaus portal & statuary detail: added 3x2 recessed bronze-relief coffers with gold outer border + bronze inner boss on each center portal + radial fanlight muntins + warm LobbyGlowDE foyer strip; refined all parapet/colonnade statues with 3 cascading drapery folds, diagonal mantle sash, raised forward forearm/hand, raised open inscribed tablet/book (variant 2) and striped Hessian shield (variant 1)",
+    "Expanded street clutter across all quadrants: sc3 corridor/Fuenffensterstrasse 18 bike racks, 13 bikes, 20 litter bins; sc2 Karlsplatz 3 racks/1 bike/4 bins + 4 cafes + 3 glass windbreaks + 3 parked cars; sc4 BGP/Staendeplatz 6 racks/4 bikes/7 bins/2 windbreaks; sc5 SW 3 racks/4 bins. All ring-validated off GM_ASPHALT (0 road_hits). Added lite=True window mode on generic secondary blocks in sc2/sc6 to bring all 6 GLBs <= 3.36 MiB"
+  ],
+  "cycle6_priorities": [
+    "Galeria: make GALERIA rooftop/parapet lettering larger & visible from street-level NW approach (currently crisp but only at top of curved drum; consider full-height main NE eave fascia sign band) and add subtle bronze facade fin relief",
+    "KVG Tram 4: add route number '4' side decals near doors, subtle warm interior cabin glow behind side windows, and roof equipment detail; check side-view diagnostic from sidewalk",
+    "Rathaus: refine pediment winged Victory drapery & add gilded bronze balustrade panels between colonnade pedestals; slight warm lighting tune for close-up statuary",
+    "West quarter (sc4/sc5): add more cafe windbreaks/benches on Brueder-Grimm-Platz, Staendeplatz and Fuenffensterstrasse building edges",
+    "Check comparison sheets for any remaining dark-shaded generic walls or shop signs cut off at building corners; polish if budget allows"
+  ],
+  "cycle6_fixes": [
+    "Galeria: added bold illuminated cream sign fascia with crisp black GALERIA lettering + gold trim on exposed street-facing (back_v1/right_u1) faces; fixed _in_any_rect uv scale bug (2x error had blocked signs); added vertical bronze architectural fin relief on exposed street-facing curtain walls; kept warm bronze-champagne BronzeCurtainDE + sky-reflective GaleriaGlassDE ribbons; diag_galeria mean RGB 100.3/110.7/124.6 (p95=187).",
+    "KVG Tram 4: added side route \"KVG 4\" / line-number decal medallions near module center & rear doors, subtle warm LobbyGlowDE interior cabin strip along lower side-window lips, pantograph/catenary contact; new diag_tram_side sidewalk view verified.",
+    "Rathaus: layered gilded Victory wings with 3 stepped feather tiers + inner bronze-gold relief ribs; stepped gilded drapery ribbon cascades from torso to socle; ornate gilded bronze relief balustrade panels with gold top rail + rosette medallions between colonnade pedestals; stone urn finials with flame-gold tips on outer colonnade pedestals.",
+    "West/corridor clutter: added 5 cafe windbreaks + 4 benches along Fuenffensterstrasse / Galeria corridor, 3 windbreaks + 3 benches on SW quarter building edges; all FSB-validated off GM_ASPHALT (0 road_hits).",
+    "Filmpalast cinema (way/49935684): clipped raw 20-pt footprint at sector north limit (-6522) to recover ~95% real LoD2 area; warm sandstone/stucco facade with dense bays and all-edge FILMPALAST shopfronts; full-footprint mask (6382.8..6484.6 x -6622.9..-6519.7) added via extra_masks to hide baked FSB wedge; facade plinth/shopfront/floor rows anchored to local terrain along each edge (fixes sloped blocks).",
+    "Budget headroom: all 6 GLBs <= 3.145 MiB (soft target <= 3.38 MiB, limit 3.45 MiB). Audit cycle 6: passed=True, 0 errors, 0 warnings, 0 road_hits, 0 levitation, 0 wheel_sink, 0 curb_wavy, 78 entries, 302 disjoint masks, 127 collision boxes, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, 0 baked trees."
+  ],
+  "cycle7_priorities": [
+    "Compare cycle_06 comparison sheets (sv_commons_01..10) for any residual dark/shadowed generic walls or misaligned Filmpalast facade seams after north-limit clip.",
+    "KVG Tram 4: inspect front 3/4 diag_tram_kvg for pantograph-wire gap and route decal readability from curb; optionally add subtle door LED / stop-request indicators.",
+    "Galeria: evaluate if NE main eave fascia sign band needs larger letter height at street-level distance; verify no bronze fin clipping against ribbon glazing.",
+    "Rathaus: check pedestal urn finials & gilded balustrade panels from Ehrenhof eye-level; consider subtle warm fill light tuning for close-up statuary.",
+    "West quarter: audit added Fuenffensterstrasse & SW benches/windbreaks for any tree/pole overlap; check overall tree canopy & shopfront signage density."
+  ]
+}

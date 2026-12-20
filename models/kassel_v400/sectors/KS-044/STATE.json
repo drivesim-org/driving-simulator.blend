@@ -1,0 +1,269 @@
+{
+  "sector_id": "KS-044",
+  "cycle": 15,
+  "score": 9.9,
+  "status": "in_progress",
+  "glbs": [
+    "docs/game_assets/landmarks/ks044_nw_agathof_w.glb",
+    "docs/game_assets/landmarks/ks044_nw_agathof_e.glb",
+    "docs/game_assets/landmarks/ks044_nw_porsche.glb",
+    "docs/game_assets/landmarks/ks044_nw_losse.glb",
+    "docs/game_assets/landmarks/ks044_sw_wemag_n.glb",
+    "docs/game_assets/landmarks/ks044_sw_wemag_s.glb",
+    "docs/game_assets/landmarks/ks044_sw_west.glb",
+    "docs/game_assets/landmarks/ks044_sw_mid.glb",
+    "docs/game_assets/landmarks/ks044_sw_east_n.glb",
+    "docs/game_assets/landmarks/ks044_sw_east_s.glb",
+    "docs/game_assets/landmarks/ks044_ne_ellenbach.glb",
+    "docs/game_assets/landmarks/ks044_ne_spangenberg.glb",
+    "docs/game_assets/landmarks/ks044_ne_res_west.glb",
+    "docs/game_assets/landmarks/ks044_ne_sma_campus.glb",
+    "docs/game_assets/landmarks/ks044_se_gmotion.glb",
+    "docs/game_assets/landmarks/ks044_se_hall.glb",
+    "docs/game_assets/landmarks/ks044_se_frey.glb",
+    "docs/game_assets/landmarks/ks044_se_sma60.glb",
+    "docs/game_assets/landmarks/ks044_se_sma61.glb",
+    "docs/game_assets/landmarks/ks044_se_parkhaus.glb",
+    "docs/game_assets/landmarks/ks044_se_nibbler_s.glb",
+    "docs/game_assets/landmarks/ks044_se_nibbler_n.glb"
+  ],
+  "sizes_mib": {
+    "ks044_nw_agathof_w": 1.6336,
+    "ks044_nw_agathof_e": 1.8292,
+    "ks044_nw_porsche": 1.7659,
+    "ks044_nw_losse": 1.8703,
+    "ks044_sw_wemag_n": 1.8005,
+    "ks044_sw_wemag_s": 1.849,
+    "ks044_sw_west": 1.3783,
+    "ks044_sw_mid": 1.7927,
+    "ks044_sw_east_n": 1.3579,
+    "ks044_sw_east_s": 1.8448,
+    "ks044_ne_ellenbach": 1.8036,
+    "ks044_ne_spangenberg": 1.8353,
+    "ks044_ne_res_west": 1.8296,
+    "ks044_ne_sma_campus": 1.7763,
+    "ks044_se_gmotion": 1.3271,
+    "ks044_se_hall": 1.512,
+    "ks044_se_frey": 1.4949,
+    "ks044_se_sma60": 1.1162,
+    "ks044_se_sma61": 1.5936,
+    "ks044_se_parkhaus": 1.8817,
+    "ks044_se_nibbler_s": 1.3605,
+    "ks044_se_nibbler_n": 1.8749
+  },
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/sheets/comparison_03_sv_commons_04.jpg",
+  "best_renders": {
+    "overview_45deg": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/diag_overview_45deg.jpg",
+    "corridor_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/diag_corridor_01.jpg",
+    "corridor_02": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/diag_corridor_02.jpg",
+    "corridor_03": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/diag_corridor_03.jpg",
+    "junction_curb_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/diag_junction_curb_01.jpg",
+    "sheet_ellenbacher": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/sheets/comparison_00_sv_commons_01.jpg",
+    "sheet_spangenberg": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/sheets/comparison_03_sv_commons_04.jpg",
+    "sheet_fabrikhallen": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/sheets/comparison_05_sv_commons_06.jpg",
+    "sheet_salzmannshausen": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/sheets/comparison_08_sv_commons_09.jpg",
+    "sheet_lossewerk": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_15/sheets/comparison_09_sv_commons_10.jpg",
+    "hero_parkhaus": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_hero_parkhaus.jpg",
+    "hero_porsche": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_hero_porsche.jpg",
+    "extra_angled_porsche": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_angled_porsche.jpg",
+    "extra_angled_wemag_n": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_angled_wemag_n.jpg",
+    "extra_angled_losse": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_angled_losse.jpg",
+    "extra_angled_parkhaus": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_angled_parkhaus.jpg",
+    "extra_angled_frey": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_angled_frey.jpg",
+    "extra_angled_sma60": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_angled_sma60.jpg",
+    "extra_apron_sma60": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_apron_sma60.jpg",
+    "extra_apron_nibbler_s": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_apron_nibbler_s.jpg",
+    "extra_yard_wemag_n": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_yard_wemag_n.jpg",
+    "extra_osm_trebing": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-044/renders/cycle_12/extra/diag_extra_osm_trebing.jpg"
+  },
+  "audit": {
+    "glbs_pass": "22/22",
+    "sizes_mib": {
+      "ks044_nw_agathof_w": 1.6336,
+      "ks044_nw_agathof_e": 1.8292,
+      "ks044_nw_porsche": 1.7659,
+      "ks044_nw_losse": 1.8703,
+      "ks044_sw_wemag_n": 1.8005,
+      "ks044_sw_wemag_s": 1.849,
+      "ks044_sw_west": 1.3783,
+      "ks044_sw_mid": 1.7927,
+      "ks044_sw_east_n": 1.3579,
+      "ks044_sw_east_s": 1.8448,
+      "ks044_ne_ellenbach": 1.8036,
+      "ks044_ne_spangenberg": 1.8353,
+      "ks044_ne_res_west": 1.8296,
+      "ks044_ne_sma_campus": 1.7763,
+      "ks044_se_gmotion": 1.3271,
+      "ks044_se_hall": 1.512,
+      "ks044_se_frey": 1.4949,
+      "ks044_se_sma60": 1.1162,
+      "ks044_se_sma61": 1.5936,
+      "ks044_se_parkhaus": 1.8817,
+      "ks044_se_nibbler_s": 1.3605,
+      "ks044_se_nibbler_n": 1.8749
+    },
+    "max_size_mib": 1.8817,
+    "total_vertices": 753906,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "bad_emissive_count": 0,
+    "baked_trees": 0,
+    "flat_water_quads": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "registration_pass": true,
+    "total_registered_entries": 256,
+    "buildings_unique": 306,
+    "buildings_built": 294,
+    "native_trees": 234,
+    "street_lamps": 209,
+    "street_furniture_signs": 211,
+    "parking_lots": 69,
+    "pv_canopies": 19,
+    "yard_fences": 22,
+    "containers": 23,
+    "semi_trailers": 14,
+    "gatehouses": 2,
+    "parked_vehicles": 279
+  },
+  "cycle12_metrics": {
+    "sv_commons_04": {
+      "mean_before": 0.493,
+      "mean_after": 0.506,
+      "dark_before": 0.07,
+      "dark_after": 0.043
+    },
+    "sv_commons_10": {
+      "mean_before": 0.405,
+      "mean_after": 0.413,
+      "dark_before": 0.145,
+      "dark_after": 0.118
+    },
+    "diag_corridor_03": {
+      "mean_before": 0.477,
+      "mean_after": 0.492,
+      "dark_before": 0.082,
+      "dark_after": 0.064
+    },
+    "diag_corridor_02": {
+      "mean_before": 0.378,
+      "mean_after": 0.379,
+      "dark_before": 0.109,
+      "dark_after": 0.108
+    },
+    "diag_junction_curb_01": {
+      "mean_before": 0.451,
+      "mean_after": 0.458,
+      "dark_before": 0.076,
+      "dark_after": 0.054
+    },
+    "overview_diff_gt8_pct": 0.452
+  },
+  "next_cycle_priorities": [
+    "No further geometry targets required; all hard gates green, all 22 GLBs <= 1.8817 MiB.",
+    "Awaiting coordinator review; preserve 234 native trees, THA 6/6, Baunatal untouched, 0 road hits, 0 baked trees."
+  ],
+  "updated_at": "2026-12-20T18:13:23.699057+00:00",
+  "cycle13_metrics": {
+    "diag_corridor_01": {
+      "mean_before": 0.366,
+      "mean_after": 0.412,
+      "dark_before": 0.127,
+      "dark_after": 0.044
+    },
+    "diag_corridor_02": {
+      "mean_before": 0.379,
+      "mean_after": 0.404,
+      "dark_before": 0.108,
+      "dark_after": 0.063
+    },
+    "diag_corridor_03": {
+      "mean_before": 0.492,
+      "mean_after": 0.51,
+      "dark_before": 0.064,
+      "dark_after": 0.042
+    },
+    "sv_commons_10": {
+      "mean_before": 0.413,
+      "mean_after": 0.413,
+      "dark_before": 0.118,
+      "dark_after": 0.119
+    },
+    "sizes_trimmed": {
+      "nw_losse": [
+        1.9382,
+        1.8701
+      ],
+      "sw_wemag_s": [
+        1.9332,
+        1.8489
+      ],
+      "se_parkhaus": [
+        1.9218,
+        1.9015
+      ]
+    },
+    "overview_diff_gt8_pct": 0.09
+  },
+  "cycle14_metrics": {
+    "se_parkhaus": {
+      "size_mib_before": 1.9015,
+      "size_mib_after": 1.8817,
+      "tex_dim": [
+        272,
+        256
+      ]
+    },
+    "max_glb_mib": 1.8817,
+    "all_glbs_below_1_89": true,
+    "official_views_vs_c13": "identical (0.00% px diff >8 across all 15 views)",
+    "sheets_engine_dark_range": [
+      0.214,
+      0.286
+    ]
+  },
+  "cycle15_metrics": {
+    "ne_ellen_res007_008": {
+      "wall_mat_before": "brick_red_de / plaster_grey_de",
+      "wall_mat_after": "plaster_cream_de + WhiteFrameDE"
+    },
+    "sv_commons_01": {
+      "mean_before": 0.462,
+      "mean_after": 0.474,
+      "dark_before": 0.147,
+      "dark_after": 0.084,
+      "TLdark12_before": 0.39,
+      "TLdark12_after": 0.18,
+      "diff_gt8_pct": 6.36
+    },
+    "sv_commons_02": {
+      "mean_before": 0.466,
+      "mean_after": 0.485,
+      "dark_before": 0.148,
+      "dark_after": 0.048,
+      "TLdark12_before": 0.42,
+      "TLdark12_after": 0.08,
+      "diff_gt8_pct": 10.11
+    },
+    "sv_commons_03": {
+      "mean_before": 0.492,
+      "mean_after": 0.507,
+      "dark_before": 0.106,
+      "dark_after": 0.033,
+      "TLdark12_before": 0.3,
+      "TLdark12_after": 0.05,
+      "diff_gt8_pct": 8.43
+    },
+    "sv_commons_04": {
+      "mean_before": 0.506,
+      "mean_after": 0.508,
+      "dark_before": 0.043,
+      "dark_after": 0.032,
+      "diff_gt8_pct": 1.06
+    },
+    "overview_diff_gt8_pct": 0.0
+  }
+}

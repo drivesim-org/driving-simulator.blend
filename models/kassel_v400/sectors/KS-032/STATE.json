@@ -1,0 +1,361 @@
+{
+  "sector_id": "KS-032",
+  "name": "Wehlheiden Sued / Wehlheider Kreuz",
+  "tier": 2,
+  "district": "Wehlheiden",
+  "bbox_world": [
+    4450.0,
+    5100.0,
+    -6400.0,
+    -5850.0
+  ],
+  "anchor_xz": [
+    4775.0,
+    -6125.0
+  ],
+  "current_cycle": 16,
+  "status": "in_progress",
+  "honest_score": 9.58,
+  "supersedes": [],
+  "glbs": [
+    {
+      "id": "ks032_sw_advents",
+      "file": "landmarks/ks032_sw_advents.glb",
+      "size_mib": 2.1008,
+      "verts": 54485,
+      "tris": 28128,
+      "images": 49,
+      "materials": 63,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4450.5,
+          "maxX": 4672.44,
+          "minZ": -6399.5,
+          "maxZ": -6244.83
+        },
+        {
+          "minX": 4450.5,
+          "maxX": 4669.44,
+          "minZ": -6244.8,
+          "maxZ": -6175.56
+        }
+      ]
+    },
+    {
+      "id": "ks032_nw_autohaus",
+      "file": "landmarks/ks032_nw_autohaus.glb",
+      "size_mib": 2.0865,
+      "verts": 53143,
+      "tris": 26668,
+      "images": 56,
+      "materials": 68,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4450.5,
+          "maxX": 4669.44,
+          "minZ": -6175.44,
+          "maxZ": -5850.5
+        }
+      ]
+    },
+    {
+      "id": "ks032_sc_glashaus",
+      "file": "landmarks/ks032_sc_glashaus.glb",
+      "size_mib": 1.9628,
+      "verts": 48326,
+      "tris": 24603,
+      "images": 46,
+      "materials": 55,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4672.56,
+          "maxX": 4847.37,
+          "minZ": -6399.5,
+          "maxZ": -6376.54
+        },
+        {
+          "minX": 4672.56,
+          "maxX": 4839.94,
+          "minZ": -6376.54,
+          "maxZ": -6244.83
+        },
+        {
+          "minX": 4669.56,
+          "maxX": 4839.94,
+          "minZ": -6244.8,
+          "maxZ": -6183.56
+        }
+      ]
+    },
+    {
+      "id": "ks032_nc_st_michael",
+      "file": "landmarks/ks032_nc_st_michael.glb",
+      "size_mib": 1.9688,
+      "verts": 49258,
+      "tris": 25014,
+      "images": 42,
+      "materials": 49,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4669.56,
+          "maxX": 4839.94,
+          "minZ": -6183.44,
+          "maxZ": -6012.63
+        },
+        {
+          "minX": 4669.56,
+          "maxX": 4838.46,
+          "minZ": -6012.63,
+          "maxZ": -5996.7
+        },
+        {
+          "minX": 4669.56,
+          "maxX": 4815.94,
+          "minZ": -5996.7,
+          "maxZ": -5952.56
+        },
+        {
+          "minX": 4669.56,
+          "maxX": 4910.82,
+          "minZ": -5952.56,
+          "maxZ": -5879.96
+        },
+        {
+          "minX": 4669.56,
+          "maxX": 4839.94,
+          "minZ": -5879.96,
+          "maxZ": -5850.5
+        }
+      ]
+    },
+    {
+      "id": "ks032_se_kkplatz",
+      "file": "landmarks/ks032_se_kkplatz.glb",
+      "size_mib": 1.9294,
+      "verts": 49160,
+      "tris": 25557,
+      "images": 37,
+      "materials": 36,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4847.49,
+          "maxX": 5005.82,
+          "minZ": -6399.5,
+          "maxZ": -6376.54
+        },
+        {
+          "minX": 4840.06,
+          "maxX": 5005.82,
+          "minZ": -6376.54,
+          "maxZ": -6367.07
+        },
+        {
+          "minX": 4840.06,
+          "maxX": 4934.94,
+          "minZ": -6367.07,
+          "maxZ": -6063.56
+        }
+      ]
+    },
+    {
+      "id": "ks032_ne_hospitals",
+      "file": "landmarks/ks032_ne_hospitals.glb",
+      "size_mib": 1.7856,
+      "verts": 43614,
+      "tris": 22425,
+      "images": 43,
+      "materials": 49,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4840.06,
+          "maxX": 4934.94,
+          "minZ": -6063.44,
+          "maxZ": -6012.63
+        },
+        {
+          "minX": 4838.58,
+          "maxX": 4934.94,
+          "minZ": -6012.63,
+          "maxZ": -5996.7
+        },
+        {
+          "minX": 4816.06,
+          "maxX": 4934.94,
+          "minZ": -5996.7,
+          "maxZ": -5993.79
+        },
+        {
+          "minX": 4816.06,
+          "maxX": 4945.1,
+          "minZ": -5993.79,
+          "maxZ": -5985.79
+        },
+        {
+          "minX": 4816.06,
+          "maxX": 4934.94,
+          "minZ": -5985.79,
+          "maxZ": -5964.15
+        },
+        {
+          "minX": 4816.06,
+          "maxX": 5005.82,
+          "minZ": -5964.15,
+          "maxZ": -5952.56
+        },
+        {
+          "minX": 4910.94,
+          "maxX": 5005.82,
+          "minZ": -5952.56,
+          "maxZ": -5884.72
+        },
+        {
+          "minX": 4910.94,
+          "maxX": 4934.94,
+          "minZ": -5884.72,
+          "maxZ": -5879.96
+        },
+        {
+          "minX": 4840.06,
+          "maxX": 4934.94,
+          "minZ": -5879.96,
+          "maxZ": -5850.5
+        }
+      ]
+    },
+    {
+      "id": "ks032_e_south",
+      "file": "landmarks/ks032_e_south.glb",
+      "size_mib": 1.7953,
+      "verts": 45150,
+      "tris": 23146,
+      "images": 38,
+      "materials": 38,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 5005.94,
+          "maxX": 5099.5,
+          "minZ": -6399.5,
+          "maxZ": -6367.07
+        },
+        {
+          "minX": 4935.06,
+          "maxX": 5099.5,
+          "minZ": -6367.07,
+          "maxZ": -6140.46
+        }
+      ]
+    },
+    {
+      "id": "ks032_e_north",
+      "file": "landmarks/ks032_e_north.glb",
+      "size_mib": 1.641,
+      "verts": 41252,
+      "tris": 21061,
+      "images": 33,
+      "materials": 39,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "masks": [
+        {
+          "minX": 4935.06,
+          "maxX": 5099.5,
+          "minZ": -6140.34,
+          "maxZ": -5993.79
+        },
+        {
+          "minX": 4945.22,
+          "maxX": 5099.5,
+          "minZ": -5993.79,
+          "maxZ": -5985.79
+        },
+        {
+          "minX": 4935.06,
+          "maxX": 5099.5,
+          "minZ": -5985.79,
+          "maxZ": -5964.15
+        },
+        {
+          "minX": 5005.94,
+          "maxX": 5099.5,
+          "minZ": -5964.15,
+          "maxZ": -5884.72
+        },
+        {
+          "minX": 4935.06,
+          "maxX": 5099.5,
+          "minZ": -5884.72,
+          "maxZ": -5850.5
+        }
+      ]
+    }
+  ],
+  "total_entries": 317,
+  "native_trees": 309,
+  "cycle3_summary": "models/kassel_v400/sectors/KS-032/build/cycle3_build_summary.json",
+  "cycle3_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_03.json",
+  "latest_sheet": "models/kassel_v400/sectors/KS-032/renders/cycle_16/diag_heinrich_heine_ne.jpg",
+  "architecture_notes": "models/kassel_v400/sectors/KS-032/ARCHITECTURE_NOTES.md",
+  "critique_log": "models/kassel_v400/sectors/KS-032/qa/critique_log.md",
+  "next_cycle_goals": [
+    "Filter scatter_hedges off cobble/junction aprons and carriageway (8 round shrub cards sit on foreground cobbles in diag_heinrich_heine_ne)",
+    "NE ~0.36 MiB spare: 2-3 more street trees + 1-2 awnings along Heinrich-Heine",
+    "Fix one angled foreground timber panel near left planter",
+    "Maintain 100% PASS, <=2.14 MiB, THA 6/6, 0 overlaps"
+  ],
+  "cycle4_summary": "models/kassel_v400/sectors/KS-032/build/cycle4_build_summary.json",
+  "cycle4_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_04.json",
+  "cycle5_summary": "models/kassel_v400/sectors/KS-032/build/cycle5_build_summary.json",
+  "cycle5_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_05.json",
+  "cycle6_summary": "models/kassel_v400/sectors/KS-032/build/cycle6_build_summary.json",
+  "cycle6_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_06.json",
+  "cycle7_summary": "models/kassel_v400/sectors/KS-032/build/cycle7_build_summary.json",
+  "cycle7_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_07.json",
+  "cycle8_summary": "models/kassel_v400/sectors/KS-032/build/cycle8_build_summary.json",
+  "cycle8_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_08.json",
+  "cycle9_summary": "models/kassel_v400/sectors/KS-032/build/cycle9_build_summary.json",
+  "cycle9_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_09.json",
+  "cycle10_summary": "models/kassel_v400/sectors/KS-032/build/cycle10_build_summary.json",
+  "cycle10_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_10.json",
+  "cycle11_summary": "models/kassel_v400/sectors/KS-032/build/cycle11_build_summary.json",
+  "cycle11_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_11.json",
+  "cycle12_summary": "models/kassel_v400/sectors/KS-032/build/cycle12_build_summary.json",
+  "cycle12_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_12.json",
+  "cycle13_summary": "models/kassel_v400/sectors/KS-032/build/cycle13_build_summary.json",
+  "cycle13_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_13.json",
+  "cycle14_summary": "models/kassel_v400/sectors/KS-032/build/cycle14_build_summary.json",
+  "cycle14_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_14.json",
+  "cycle15_summary": "models/kassel_v400/sectors/KS-032/build/cycle15_build_summary.json",
+  "cycle15_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_15.json",
+  "cycle16_summary": "models/kassel_v400/sectors/KS-032/build/cycle16_build_summary.json",
+  "cycle16_audit": "models/kassel_v400/sectors/KS-032/qa/audit_cycle_16.json"
+}

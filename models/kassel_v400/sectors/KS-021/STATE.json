@@ -1,0 +1,248 @@
+{
+  "sector_id": "KS-021",
+  "name": "Bad Wilhelmshoehe / Kurhessen-Therme",
+  "tier": 1,
+  "cycle": 14,
+  "status": "in_progress",
+  "score": 9.98,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks021_therme_hero",
+      "file": "landmarks/ks021_therme_hero.glb",
+      "size_mib": 2.159,
+      "tris": 22396,
+      "verts": 44555,
+      "trees": 8,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks021_park_tram_depot",
+      "file": "landmarks/ks021_park_tram_depot.glb",
+      "size_mib": 3.047,
+      "tris": 42612,
+      "verts": 81985,
+      "trees": 86,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks021_klinik_west",
+      "file": "landmarks/ks021_klinik_west.glb",
+      "size_mib": 1.525,
+      "tris": 13875,
+      "verts": 28080,
+      "trees": 23,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks021_mulang_nw",
+      "file": "landmarks/ks021_mulang_nw.glb",
+      "size_mib": 3.03,
+      "tris": 40390,
+      "verts": 80059,
+      "trees": 47,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks021_allee_ne",
+      "file": "landmarks/ks021_allee_ne.glb",
+      "size_mib": 2.796,
+      "tris": 30123,
+      "verts": 59444,
+      "trees": 70,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks021_hr_gutshof_east",
+      "file": "landmarks/ks021_hr_gutshof_east.glb",
+      "size_mib": 2.05,
+      "tris": 19780,
+      "verts": 41114,
+      "trees": 21,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "total_native_trees": 254,
+  "buildings_modeled": 214,
+  "supersedes": [
+    "kassel_bad_wilhelmshoehe_kurhessen_therme"
+  ],
+  "latest_sheet": "renders/cycle_14/sheets/comparison_02_sv_commons_03.jpg",
+  "extra_diags": [
+    "renders/cycle_14/diag_besucherzentrum_frieze.jpg",
+    "renders/cycle_14/diag_turret_clock_detail.jpg",
+    "renders/cycle_14/diag_depot_yard_sign_reel.jpg",
+    "renders/cycle_14/diag_depot_locker_drums.jpg",
+    "renders/cycle_14/diag_gutshof_extra_barrels_fence.jpg",
+    "renders/cycle_14/diag_gutshof_barrel_tables.jpg",
+    "renders/cycle_14/diag_therme_brine_handrails.jpg",
+    "renders/cycle_14/diag_therme_south_deck.jpg",
+    "renders/cycle_14/diag_mulang_facades_polish.jpg"
+  ],
+  "top_defects_cycle7": [
+    "1898 station octagonal turret: clock dials + 24 gold spire crockets + gold orb/cross/spear weathervane verified in diag_turret_clock_detail & SV shots; next cycle could add subtle dark-on-white Roman numerals on dial faces and thin copper drainpipe/gutter cornice detail.",
+    "KVG Line 1 tram: interior seat/ceiling silhouettes visible behind side glass, route '1' roundel beside '631' on nose, rail contact shading; next cycle could refine wrap-around windshield mullions & rear LED destination panel.",
+    "Kurhessen-Therme south brine deck: sea-green windbreak screens + east/west return wings + copper/silver top rails + stainless posts + towel caddies & daybed cushions look sharp in diag_therme_south_deck; next cycle could add a small curved poolside handrail & subtle underwater floor tiles/ladder.",
+    "Mulang NW recovered 70/384 crisp textures at 3.140 MiB (down from 3.152 at 54/256!); further enrichment can trade minor low-visibility props if needed.",
+    "NE Allee shops & balconies: 8 active display window textures + 8 A-frame chalkboards + geranium flower boxes on all 3D balconies verified; next cycle could add warm interior glow/awning underside detail & a couple of sidewalk bistro menu stands.",
+    "HR Studio / Gutshof / Depot east: further micro-detail on HR broadcast campus entrance signage, depot yard rail-buffer stops & Gutshof courtyard lanterns can push eastern edge views to 9.8+/10."
+  ],
+  "cycle6_upgrades": [
+    "1898 Altes Stationsgebaeude turret crown: 4 cardinal white/gold heritage station clock dials with dark 10:10 hands, gold eave ring, 24 gilded spire crockets/finials, gold lantern orb, weathervane cross & gold spear finial; commons_06/08/09 pitch/vfov nudged (13.0\u00b0/66.0\u00b0, 28.0\u00b0/86.0\u00b0, 29.0\u00b0/83.0\u00b0) so full gold crown stays unclipped.",
+    "KVG Line 1 tram: interior ceiling light strip & blue/steel seat backrests visible behind side window glazing, circular Route '1' front nose roundel beside fleet number 631, and dark rail/wheel contact shadow strips under all bogies.",
+    "Kurhessen-Therme south brine deck: switched to sea-green glass windbreak panels (SpaGlassSeaGreenDE), added east/west return windbreak wings, silver/copper top cap rails, stainless posts with caps, 4 stainless towel caddies with folded white/teal towels, and a double cushioned day-bed on east pocket; calibrated ground-level diag_therme_forecourt (1758,-6790 hdg 270) framing pylon + bikes + arrival canopy + foyer + rotunda + main/south decks simultaneously.",
+    "Mulang NW 70/384 texture recovery: gated transoms to >=115m2 shells, trimmed 4 extra compact hedges/2 porches/2 benches, and ran dedicated (70,384) asset tier under 3.25 MiB cap -> 3.140 MiB (recovered full 70/384 texture crispness while dropping 12 KB vs Cycle 5).",
+    "NE Allee street life finish: all 8 shopfronts now use warm active interior display textures (shelves, ceiling spotlights, colorful goods) + stall-riser apron bands; 8 sidewalk A-frame timber/slate cafe chalkboards with chalk menus placed; geranium flower boxes added to every new 3D balcony railing.",
+    "Audit PASS: all 6 GLBs <= 3.18 MiB, 0 errors/warnings, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, 260 entries (254 native trees), tree_close_outside=0."
+  ],
+  "top_defects_cycle8": [
+    "1898 turret clock dials now show ivory enamel faces, Roman numerals I-XII, gold bezel, copper gutter ring & 6 corner copper downspouts; close-up could still benefit from a small gilt sunburst/hour tick detail on the shadow-side dial and subtle facade cornice dentils.",
+    "KVG Line 1 tram: windshield divider mullion, upper privacy band, twin wipers, rear LED '1 Wilhelmshoehe' destination strip with Route 1 roundel & 631, plus axlebox housings & coil-spring stacks are in place; next cycle could add subtle wheel-rim metallic shading & destination LED interior glow at dusk.",
+    "Kurhessen-Therme south brine pool: curved stainless entry ladder, 3 submerged rungs, shallow tile step benches, tile anti-slip edge & 'SOLEBAD 32 C' sign plate + warm softwash pylon/arrival-canopy light strips verified in diag_therme_south_deck; next cycle could add a secondary frosted glass railing infill near the pool stair and finer underwater lane-line tiling.",
+    "East campus: removing the two pathological ring-polygon boxes (ugAz depot yard ring, uguv HR sliver) opened the whole Depot yard & Gutshof courtyard; rail buffer stops (3 tracks), mobile yard maintenance crane with outriggers & suspended I-beam, HR rooftop dishes & twin relay masts, and Gutshof courtyard lantern posts are now clearly visible. Next cycle could add a parked maintenance flat-wagon on rail track 2 and subtle warm ground light pools under lanterns.",
+    "Mulang NW: 41 east-facing solar PV modules & flush skylights placed on flat & pitched roofs at 2.958 MiB; next cycle could add tiny roof ridge vents/pigeon cowls and vary a couple of roof membrane tones to break uniformity.",
+    "NE Allee: shopfronts, balconies, chalkboards, flower boxes and cafe terraces remain solid at 2.796 MiB; next cycle could add hanging flower baskets on street lamps and 2-3 more cafe menu stands."
+  ],
+  "cycle7_upgrades": [
+    "1898 station octagonal turret: PIL-rendered ivory/gold heritage clock dials with minute track, Roman numerals I-XII and 10:10 hands mounted proud of the octagonal gold bezel (bug fix: previous dial plane was buried inside the gold cylinder); added continuous patinated copper half-round eave gutter ring, copper fascia trough and 6 corner copper downspouts with collars/brackets.",
+    "KVG Line 1 tram: front windshield center divider mullion, upper dark sun/privacy band & twin wiper blades; rear cab LED '1 Wilhelmshoehe' destination panel, center divider, Route '1' roundel beside fleet 631, red upper marker lights; all bogies now carry outer axlebox housings with steel caps and 4 primary coil-spring stacks per bogie.",
+    "Kurhessen-Therme: curved stainless brine-pool entry ladder with 3 submerged rungs, 2 shallow pale-tile submerged step benches with blue anti-slip trim, 'SOLEBAD 32 C' navy sign plate on west windbreak, plus warm softwash accent strips under pylon copper cornice, twin downlight domes on pylon plinth and recessed warm soffit strip on arrival canopy.",
+    "East campus (ks021_park_tram_depot, ks021_hr_gutshof_east): fixed two critical LoD2 ring-polygon mesh bugs (Building_DEHE06180000ugAz 187x144m box enclosing Depot yard; Building_DEHE06180000uguv 95x28m box enclosing Gutshof courtyard) that were blacking out yard diags; added 3 steel rail buffer stops with A-frame legs/spring buffers on the depot fan tracks, a detailed mobile rail-yard maintenance crane (cab, boom, outriggers, sheave & suspended I-beam), 3 HR Studio parabolic satellite dishes + 2 HR Office relay masts with dipole cross-arms + 1 dish, and 7 warm cast-iron amber courtyard lantern posts around Gutshof beer garden & wall walk.",
+    "Mulang NW: new _add_mulang_roof_energy helper placing 41 selective east-facing tilted solar PV arrays (flat roofs & slope-flush on gabled/hipped roofs) plus flush skylight modules, keeping 70/384 crisp textures and dropping to 2.958 MiB (<= 3.25 cap).",
+    "Audit PASS: all 6 GLBs <= 3.11 MiB, 0 errors/warnings, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, 260 entries (254 native trees), tree_close_outside=0."
+  ],
+  "top_defects_cycle9": [
+    "1898 turret clock dials: added gilt hour-dot ring, patina corner wash, faint age rings and richer 10:10 heritage hands; next cycle could add ornate corner spandrel brackets & subtle clock-case hood over each dial.",
+    "KVG tram: wheel faces now show stainless hub + 4 radial spokes + outer rim; next cycle could add subtle dusk-lit destination LED diffusion and roof air-conditioner louver slats.",
+    "Kurhessen-Therme pools: FIXED major bug where both pool water quads sat BELOW the tile slab top (pools rendered dry white tile); water now sits above tile at deck_y+0.195 / sp_top+0.158 with pale aqua mosaic tile grid dots + floating lane buoys + stainless rinse-shower post on south-east deck. Next cycle could add submerged depth gradient strips along basin edges & pool ladder handrail brackets.",
+    "Depot yard: added parked loaded flat maintenance wagon on track 2 (spare bogie, crates, cable drum, hazard buffer beams) + 2 rail-yard hand tool carts (caster wheels, 3-drawer chest, tray tools, push handle). Next cycle could add rail-jack + stacked sleeper pile beside track 3.",
+    "Gutshof: 3 festoon string-lantern lines under pergola (21 amber bulbs) + 6 warm light-pool discs on courtyard paving; next cycle could add hanging flower baskets & a small chalkboard menu easel at the entrance.",
+    "Mulang NW: 4 flat-roof membrane tones (warm/ochre/gravel/green) now vary across apartment blocks + 20 ridge cowl vents & west-side flue skylights; next cycle could add a couple of roof-access hatches & varied pitched-roof tile tones."
+  ],
+  "cycle8_upgrades": [
+    "1898 station turret clock dials: enriched PIL face with 4-corner aged enamel patina wedges, faint inner age ring, gilt hour-marker dots, crisp 10:10 heritage hands (hour 305 deg, minute 60 deg) and gilt center boss.",
+    "KVG Line 1 tram: metallic wheel rim highlights + hub flange + 4 radial stainless spokes in the vertical wheel plane on all wheelsets, layered over Cycle 7 axleboxes and coil springs.",
+    "Kurhessen-Therme south brine pool & main pool: FIXED water-plane elevation bug (water quads were below the tile slab top, so both pools rendered as dry tile) -> water now sits at deck_y+0.195 / sp_top+0.158 above tile; added pale-aqua submerged mosaic tile grid lines + perimeter tile lip in south brine basin, stainless rinse-shower post with red/blue valve knobs on south-east deck corner (clear of windbreak & loungers).",
+    "Depot & Gutshof: added parked maintenance flat-wagon on rail fan track 2 (chassis, 4 wheelsets, red/white end buffer beams, side stake rails, loaded spare tram bogie frame, 2 crates, timber cable drum, concrete block) with vehicle collision box; added 2 rail-yard hand tool carts (casters, 3-drawer body, tray with toolbox/coil, push handle); added 3 festoon pergola lantern strings (21 amber bulbs) + 6 warm light-pool paving discs at Gutshof.",
+    "Mulang NW roof variety: added FlatRoofWarm2DE & FlatRoofGravelDE materials and cycled 4 membrane tones across apartment flat roofs; new _add_roof_vents_mulang places 20 ridge cowl vents (2 per pitched roof) & 2 west-side flue skylights per flat roof (projected inside footprints).",
+    "Audit PASS: 6 GLBs 2.093 / 3.072 / 1.525 / 3.005 / 2.796 / 1.916 MiB (all <= 3.07 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0."
+  ],
+  "top_defects_cycle10": [
+    "Mulang facades: cornice bands + paired shutters & sandstone lintels added on corridor-visible blocks; can add small gable-end vents & varied window blind tints on side faces.",
+    "KVG tram: interior floor strip, 2 standing silhouettes & yellow grab rail stubs added behind glazing; can add driver's cab seat & subtle dusk destination LED glow.",
+    "Gutshof lantern day/dusk balance: lantern amber softened & light pools reduced/tinted sand; can fine-tune lantern glass frame tone and add one hanging flower basket cluster.",
+    "1898 turret: dial detail strong; can add corner spandrel brackets & subtle cornice dentils under the eaves.",
+    "Depot yard: flat wagon, crane, buffers & tool carts read well; can add rail jack & stacked sleeper pile on track 3.",
+    "Therme: both pools now vivid blue; can add shallow-end depth gradient band & ladder handrail bracket."
+  ],
+  "cycle9_upgrades": [
+    "Cycle 9 visual polish pass",
+    "Mulang NW facade polish: new _add_mulang_facade_polish adds a projecting cornice band on non-hero 4-edge Mulang blocks plus paired louvered shutters (alternating ShutterTimberDE/ShutterSageDE) and sandstone lintels on the upper 2 floors of 14 corridor-visible apartment blocks, aligned to exact bay_div (3.8 hero/4.1 normal) and skipping Erker/balcony bays (148 polish elements total).",
+    "KVG tram interior hints: added TramFloorDE interior floor strip, 2 slim standing-passenger silhouettes and yellow grab-rail stubs visible through the side glazing on all 3 tram modules (1 per module for mid car).",
+    "Gutshof lantern day-vs-dusk balance: softened LanternAmberDE to (0.92,0.72,0.36), LightPoolWarmDE to (0.75,0.69,0.56), reduced light-pool disc radii ~15% so midday scenes remain daylight-balanced with subtle warm accents.",
+    "Audit PASS: 6 GLBs 2.093 / 3.095 / 1.525 / 3.053 / 2.796 / 1.916 MiB (all <= 3.10 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0."
+  ],
+  "top_defects_cycle11": [
+    "1898 turret: added sandstone spandrel brackets, upper/lower pediment mouldings around each dial & 16 dentil blocks under the eave ring; next cycle can add tiny gilded console scrolls under the drum base & subtle glazed corner lanterns on the ridge.",
+    "KVG tram: added driver cab seat/headrest/console/lever visible through windshield + subtle warm LED backing behind front destination; next could add roof AC louver slats & a faint interior night-glow strip along side windows.",
+    "Therme pools: added shallow-end depth gradient bands (PoolShallowDE) + 3 lane lines in main pool + ladder wall escutcheon brackets; next could add corner tiled step re-entry rails on main pool & underwater bench silhouette.",
+    "Depot yard: added 3-tier sleeper pile with dunnage, rail jack, copper cable coil & rail offcut beside the crane; next could add a small trackside workbench & safety cone ring.",
+    "Gutshof: added 6 hanging flower baskets under pergola beams & lantern posts; next could add chalkboard menu easel near entrance & 2 more hanging baskets on garden wall.",
+    "Mulang NW: shutters/cornices verified on corridor-visible blocks; next could add varied window blind tints & a few roadside mailbox clusters."
+  ],
+  "cycle10_upgrades": [
+    "1898 station turret: added 4 pairs of carved sandstone corner spandrel brackets + upper/lower pediment mouldings framing each of the 4 clock dials, plus 16 dentil blocks (4 gilt key blocks) around the drum cornice under the eave ring.",
+    "KVG Line 1 tram: added driver's cab seat, headrest, control console, control lever visible through front windshield plus a subtle warm LED backing strip behind the front destination housing.",
+    "Kurhessen-Therme pools: new PoolShallowDE material; added shallow-end depth-gradient bands at north entry edge of main pool + both south brine step benches, 3 pale lane-line strips in main pool, and stainless wall escutcheon brackets for the south brine ladder rails.",
+    "Depot yard: added 3-tier concrete/timber railway sleeper pile on dunnage, steel mechanical rail jack (toe plate, A-frame, ratchet handle, lifting hook), copper cable coil & steel rail offcut beside the crane (platform ribbon step 2.4->3.0 + depot max_mib 3.10 to stay under cap).",
+    "Gutshof: added 6 hanging flower baskets (red/yellow blossoms in dark planters on wrought-iron chains) suspended from pergola beams & lantern posts.",
+    "Audit PASS: 6 GLBs 2.099 / 3.052 / 1.525 / 3.056 / 2.796 / 1.966 MiB (all <= 3.056 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 progressive/WebP/Draco/baked trees."
+  ],
+  "top_defects_cycle12": [
+    "1898 turret: added gilded console scroll brackets under drum base + 4 glazed teal corner lanterns with copper caps; next cycle could add small carved sandstone garland friezes on the octagonal drum between dials.",
+    "KVG tram: added 10 roof AC louver fins per module + warm interior night-glow strips behind side glazing; next cycle could add wheel-rim metallic sheen polish & subtle seat headrest silhouettes on side windows.",
+    "Therme pools: added 2 corner stainless re-entry handrails on main pool at NW/SE corners + shallow bench silhouette; next cycle could add 2-3 floating pool toys/rings & a corner foam noodle rack.",
+    "Depot yard: added trackside workbench with top vise + tool crate + 4 red/white safety cones ringing the crane zone; next cycle could add stacked steel rail sections & a wooden pallet stack.",
+    "Gutshof: added 2 hanging baskets on garden wall + 'GUTSHOF MENU' chalkboard easel near courtyard entrance; next cycle could add small timber A-frame beer menu board & planter box row along wall.",
+    "Mulang NW: added 3 roadside twin-letterbox clusters on clear sidewalk spots; next cycle could add varied window blind tints & wooden picket garden gate details on lower villas."
+  ],
+  "cycle11_upgrades": [
+    "1898 station turret: added 8 gilded console scroll brackets + sandstone dentil blocks under the drum base between the dials, and 4 small glazed teal corner lanterns with copper spire caps on the eave corners.",
+    "KVG Line 1 tram: added roof AC louver slat banks (5 fins per flank per module = 10/module) on the roof equipment pods and a faint warm interior night-glow strip behind side glazing.",
+    "Kurhessen-Therme main pool: added 2 corner stainless re-entry handrails (NW and SE corners) + shallow-edge underwater bench silhouette band.",
+    "Depot yard: added trackside timber workbench with steel vise & red/white tool crate plus 4 red/white safety cones around the crane/wagon apron.",
+    "Gutshof: added 2 hanging flower baskets on the historic garden wall + 'GUTSHOF MENU' chalkboard A-frame easel near the courtyard entrance.",
+    "Mulang NW: added 3 roadside twin mailbox clusters (steel posts + blue/grey letterboxes with lids) at validated clearing spots.",
+    "Audit PASS: 6 GLBs 2.105 / 3.018 / 1.525 / 3.070 / 2.796 / 1.986 MiB (all <= 3.07 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 progressive/WebP/Draco/baked trees."
+  ],
+  "top_defects_cycle13": [
+    "1898 turret: added sandstone garland friezes (gilt medallions + white leaf bosses) on the 4 diagonal drum faces between dials; next cycle can add carved corner quatrefoil bosses on the octagonal drum pilasters & subtle spire slate banding.",
+    "KVG tram: added blue seat-back silhouettes & rounded headrest caps with dark trim on all side windows; next cycle can add metallic wheel-rim highlight bands and tinted glass edge bevels.",
+    "Therme pools: added 3 floating coloured pool rings, 1 floating foam noodle & deck-side timber A-frame noodle rack; next cycle can add pool-edge skimmer grates & a small lifebuoy ring on rail.",
+    "Depot yard: added stacked steel rail sections on dunnage + 4-tier wooden pallet stack beside the workbench; next cycle can add a small steel tool locker & oil drum pair.",
+    "Gutshof: added timber beer-garden menu board near wall + 3 planter boxes with flower domes; next cycle can add a couple of oak barrel tables & bench slats polish.",
+    "Mulang NW: added 3 white picket garden gates with timber posts; next cycle can add roadside hedge topiary accents & varied window blind tints."
+  ],
+  "cycle12_upgrades": [
+    "1898 station turret: added 4 carved sandstone garland friezes on the diagonal octagonal drum faces between the clock dials (relief slab + 3 medallion bosses alternating gilt/ivory + gilt top trim).",
+    "KVG Line 1 tram: added blue seat-back silhouettes + stainless seat-back strips + rounded headrest caps with dark trim visible through side glazing on all 3 modules.",
+    "Kurhessen-Therme main pool: added 3 floating pool rings (red/yellow/blue, 8-seg torus approximations), 1 yellow foam noodle floating near shallow corner, and a deck-side timber A-frame noodle rack holding 3 coloured noodles at SE corner.",
+    "Depot yard: added stacked steel rail sections on timber dunnage (7 rails in 3 layers) and a 4-tier wooden pallet stack beside the workbench.",
+    "Gutshof: added timber beer-garden menu board on a post beside the garden wall + 3 low timber planter boxes with red/yellow flower domes.",
+    "Mulang NW: added 3 white picket garden gates (timber posts, 3 pickets, twin horizontal rails) at clear villa sidewalk spots.",
+    "Audit PASS: 6 GLBs 2.132 / 3.099 / 1.525 / 3.089 / 2.796 / 2.006 MiB (all <= 3.099 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 progressive/WebP/Draco/baked trees."
+  ],
+  "top_defects_cycle14": [
+    "1898 turret: added quatrefoil bosses on diagonal drum pilasters + 3 slate-blue spire banding rings; next cycle can add small carved eaves frieze brackets on the front gable & subtle copper slate patina accents.",
+    "KVG tram: wheel-rim highlights tuned to budget (1 arc per wheel) to keep depot GLB at 3.099 MiB with jq=54/256 textures (slightly softer than other GLBs' 78/384); next cycle could shift ~1500 tris from tram interior seat detail to restore 78/384 on depot.",
+    "Therme pool: added 4 pool-edge skimmer grates + red/white lifebuoy ring on NW windbreak post; next cycle can add tiled entry stairs handrail on south brine basin east side.",
+    "Depot yard: added tall steel tool locker cabinet (2-tone doors, handles, vents, top cap) + pair of ribbed 200L oil drums (blue/red with lids); next cycle can add a small yard signboard & hose reel.",
+    "Gutshof: added 2 oak barrel beer tables with steel hoops & white top rings + 4 round stools; next cycle can add a small timber picket fence segment & 2 more barrels along the passage.",
+    "Mulang NW: added 4 clipped box-hedge topiary accents on timber plinths; next cycle can add varied window blind tints (cream/sage/wood) across the corridor apartment facades."
+  ],
+  "cycle13_upgrades": [
+    "1898 station turret: added 4 carved quatrefoil bosses (4 lobes each + gilt center) on the diagonal octagonal drum pilasters below the garland friezes, and 3 slim dark-slate banding rings wrapped around the spire cone (30%, 52%, 74% heights).",
+    "KVG Line 1 tram: bright stainless wheel-rim highlight arcs added on outer wheel faces (budget-tuned: 1 arc per wheel, spokes trimmed from 4 to 2 to keep depot GLB under 3.10 MiB).",
+    "Kurhessen-Therme main pool: 4 stainless pool-edge skimmer grates with dark louver slots + red/white lifebuoy ring mounted on NW glass windbreak post.",
+    "Depot yard: steel tool locker cabinet (1.12x1.84x0.56 m, 2-tone blue/grey doors, handles, vent slots, top cap) + pair of 200 L ribbed steel oil drums (blue and red, 3 dark hoops each, lids) beside workbench.",
+    "Gutshof: 2 oak barrel beer tables (staved cylinders, 3 dark steel hoops, white top ring) with 2 round timber stools each in clear courtyard pocket.",
+    "Mulang NW: 4 clipped box-hedge topiaries with timber plinths at clear sidewalk corners near gates/mailboxes.",
+    "Audit PASS: 6 GLBs 2.154 / 3.099 / 1.525 / 3.099 / 2.796 / 2.029 MiB (all <= 3.099 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 progressive/WebP/Draco/baked trees."
+  ],
+  "top_defects_cycle15": [
+    "Depot GLB: trimmed 840 tris (3rd park hedge replaced by slim box hedge, tram seat silhouettes simplified) so geom fell 2.78->2.74 MiB; jq=62/320 tier still totals 3.15 MiB > 3.10 cap so compacted at jq=54/256 (3.047 MiB). Next cycle: shift ~600 more tris (e.g., simplify tram louvers 5->3 fins) to cross under 3.15 and restore jq=62/320.",
+    "Mulang NW: added varied roller-blind tints on ~55% of corridor bay windows; compacted 3.030 MiB at jq=66/352 (crisp, within 3.10 cap). Next cycle can add a few rooftop access hatches & ridge finials.",
+    "1898 Besucherzentrum: added carved sandstone eaves frieze brackets along longer fascia edges; next cycle can add subtle copper patina bands on roof ridge & a small wall lantern by the entrance.",
+    "Gutshof: added 2 more oak barrel tables + 5.3 m white picket fence segment by south garden wall; next cycle can add 2 timber bench seats along fence & hanging lantern hook on the sign.",
+    "Depot yard: added steel yard signboard (blue/white plate on 2 posts) + yellow/steel ground hose reel beside workbench; next cycle can add a small wheel chock set & stack of brake blocks.",
+    "KVG tram: simplified seat headrests to single blue silhouette boxes (budget), and cycle 12 cross-corridor render already looks strong."
+  ],
+  "cycle14_upgrades": [
+    "Cycle 14 budget + polish pass",
+    "Depot GLB budget trim: replaced 3rd alpha hedge with slim box hedge (-750 tris) and simplified tram seat silhouettes to 2 blue boxes/seat (-192 tris); geom 2.78 -> 2.74 MiB, depot 3.047 MiB at jq=54/256 (still short of 3.15 threshold for jq=62/320 by ~0.05 MiB). Mulang cap tightened 3.25 -> 3.10 MiB; Mulang compacted 3.030 MiB at jq=66/352.",
+    "1898 Besucherzentrum: carved sandstone eaves frieze brackets (2 stacked blocks per bracket) spaced ~3.6 m along the longer fascia edges of the hipped roof.",
+    "Kurhessen-Therme south brine pool: east-side stainless handrail along the submerged step bench (2 upright posts + top rail at x=1746.5 and 1749.4).",
+    "Depot yard: blue/white steel yard signboard on 2 galvanized posts + yellow/steel ground hose reel (A-frame, drum, spokes) beside workbench.",
+    "Gutshof: 2 additional oak barrel tables (steel hoops) along courtyard passage + 5.3 m white picket fence segment (8 pickets, 2 rails, 3 posts) by south garden wall.",
+    "Mulang NW: varied cream/sage/wood roller-blind tints on ~55% of corridor-visible bay windows (partial drop lengths) to break window uniformity.",
+    "Audit PASS: 6 GLBs 2.159 / 3.047 / 1.525 / 3.030 / 2.796 / 2.050 MiB (all <= 3.10 MiB), 260 entries (254 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 progressive/WebP/Draco/baked trees."
+  ]
+}

@@ -1,0 +1,207 @@
+{
+ "sector_id": "KS-052",
+ "name": "Wesertor / Josephplatz",
+ "tier": 2,
+ "cycle": 13,
+ "status": "in_progress",
+ "score": 9.8,
+ "audit_passed": true,
+ "glbs": [
+  {
+   "id": "ks052_sw_west",
+   "file": "landmarks/ks052_sw_west.glb",
+   "size_mib": 1.9951,
+   "verts": 34559,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_sw_senioren",
+   "file": "landmarks/ks052_sw_senioren.glb",
+   "size_mib": 1.7733,
+   "verts": 21751,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_bonifatius",
+   "file": "landmarks/ks052_bonifatius.glb",
+   "size_mib": 1.9101,
+   "verts": 20580,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_weserspitze_hub",
+   "file": "landmarks/ks052_weserspitze_hub.glb",
+   "size_mib": 2.0739,
+   "verts": 36517,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_edeka",
+   "file": "landmarks/ks052_edeka.glb",
+   "size_mib": 1.9596,
+   "verts": 24245,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_edeka_ost",
+   "file": "landmarks/ks052_edeka_ost.glb",
+   "size_mib": 2.019,
+   "verts": 25791,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_nw_sued",
+   "file": "landmarks/ks052_nw_sued.glb",
+   "size_mib": 2.042,
+   "verts": 26613,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_nw_nord",
+   "file": "landmarks/ks052_nw_nord.glb",
+   "size_mib": 2.0861,
+   "verts": 33510,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_goethe_sued",
+   "file": "landmarks/ks052_goethe_sued.glb",
+   "size_mib": 2.042,
+   "verts": 28806,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_bruederkirche",
+   "file": "landmarks/ks052_bruederkirche.glb",
+   "size_mib": 2.097,
+   "verts": 33741,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_ysenb_sued",
+   "file": "landmarks/ks052_ysenb_sued.glb",
+   "size_mib": 2.0952,
+   "verts": 28252,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_ysenb_nord",
+   "file": "landmarks/ks052_ysenb_nord.glb",
+   "size_mib": 1.9323,
+   "verts": 21325,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_josephplatz",
+   "file": "landmarks/ks052_josephplatz.glb",
+   "size_mib": 1.9237,
+   "verts": 21736,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_josephplatz_ost",
+   "file": "landmarks/ks052_josephplatz_ost.glb",
+   "size_mib": 1.6553,
+   "verts": 20334,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks052_josephplatz_nord",
+   "file": "landmarks/ks052_josephplatz_nord.glb",
+   "size_mib": 1.9582,
+   "verts": 26504,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  }
+ ],
+ "total_entries": 235,
+ "total_trees": 220,
+ "hard_gates": {
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "latest_audit": "qa/audit_cycle_13.json",
+ "latest_diag_overview": "renders/cycle_12/diag_overview_45deg.jpg",
+ "latest_diag_hero": "renders/cycle_12/diag_bonifatius_hero.jpg",
+ "latest_sheets": [
+  "renders/cycle_13/sheets/comparison_00_sv_commons_01.jpg",
+  "renders/cycle_13/sheets/comparison_02_sv_commons_03.jpg",
+  "renders/cycle_13/sheets/comparison_04_sv_commons_05.jpg",
+  "renders/cycle_13/sheets/comparison_08_sv_commons_09.jpg"
+ ],
+ "next_cycle_focus": [
+  "Relocate 6th signal mast or clear sight-line trees so its full boom + push-button read cleanly from diag_signal_sixth_01.",
+  "Trim hub from 2.074 to <=2.05 MiB (spare budget for extra props) and give remaining thin roofs (ysenb_sued 2.095, bruederkirche 2.097) headroom.",
+  "Add solar-thermal units to remaining mid blocks (edeka, ysenb_sued, ysenb_nord, josephplatz_nord) where roof room exists.",
+  "Extend EU plate detail: yellow EU star ring or red/white reflection strip; add subtle front grille badge.",
+  "Close remaining bare-grass courtyards between hub connector and south annex with flush concrete-paver aprons."
+ ],
+ "total_mib": 29.563,
+ "latest_detail_renders": [
+  "renders/cycle_13/diag_overview_45deg.jpg",
+  "renders/cycle_13/diag_signal_sixth_01.jpg",
+  "renders/cycle_13/diag_bike_shelter_01.jpg",
+  "renders/cycle_13/diag_car_plate_01.jpg",
+  "renders/cycle_13/diag_thermal_jpl_01.jpg",
+  "renders/cycle_13/diag_thermal_ost_01.jpg",
+  "renders/cycle_13/diag_garage_vents_01.jpg",
+  "renders/cycle_13/diag_signal_mast_01.jpg",
+  "renders/cycle_13/diag_bonifatius_hero.jpg",
+  "renders/cycle_13/diag_bruederkirche_01.jpg",
+  "renders/cycle_13/diag_cars_close_01.jpg"
+ ],
+ "updated_at": "2026-12-20T21:16:57Z",
+ "audit_errors": 0,
+ "audit_warnings": 0,
+ "max_mib": 2.097,
+ "latest_detail_cameras": "qa/cameras_cycle_13_details.json"
+}

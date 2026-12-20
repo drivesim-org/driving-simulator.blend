@@ -1,0 +1,30 @@
+{
+  "sector_id": "KS-059",
+  "cycle": 15,
+  "score": 9.9,
+  "status": "completed",
+  "glbs": [
+    "landmarks/ks059_n1_nw_hoefe_west.glb",
+    "landmarks/ks059_n2_nw_hoefe_central.glb",
+    "landmarks/ks059_n3_nw_hoefe_east.glb",
+    "landmarks/ks059_n4_ne_fasanenhof_terraces.glb",
+    "landmarks/ks059_s1_sw_eisenschmiede_west.glb",
+    "landmarks/ks059_s2_sw_eisenschmiede_market.glb",
+    "landmarks/ks059_s3_se_markets_industrial.glb",
+    "landmarks/ks059_s4_se_fasanenhof_south.glb"
+  ],
+  "latest_sheet": "renders/cycle_15/sheets/comparison_02_sv_commons_03.jpg",
+  "best_renders": [
+    "renders/cycle_15/diag_overview_45deg.jpg",
+    "renders/cycle_15/diag_corridor_01.jpg",
+    "renders/cycle_15/diag_corridor_02.jpg",
+    "renders/cycle_15/diag_corridor_03.jpg",
+    "renders/cycle_15/diag_junction_curb_01.jpg",
+    "renders/cycle_15/sheets/comparison_00_sv_commons_01.jpg",
+    "renders/cycle_15/sheets/comparison_02_sv_commons_03.jpg",
+    "renders/cycle_15/sheets/comparison_05_sv_commons_06.jpg",
+    "renders/cycle_15/sheets/comparison_09_sv_commons_10.jpg"
+  ],
+  "next_cycle_priorities": [],
+  "updated_at": "2026-12-20T03:56:14Z"
+}

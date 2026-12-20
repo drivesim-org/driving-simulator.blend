@@ -1,0 +1,221 @@
+{
+ "sector_id": "KS-023",
+ "name": "L\u00f6wenburg & Bergpark West",
+ "tier": 1,
+ "cycle": 9,
+ "status": "in_progress",
+ "audit_passed": true,
+ "visual_score": 9.83,
+ "supersedes": [
+  "kassel_loewenburg_bergpark"
+ ],
+ "glbs": [
+  {
+   "id": "ks023_loewenburg_hero",
+   "file": "docs/game_assets/landmarks/ks023_loewenburg_hero.glb",
+   "size_mib": 2.4115,
+   "verts": 42671,
+   "tris": 21260,
+   "anchor": [
+    490.0,
+    -6536.0
+   ],
+   "radius": 145.0,
+   "mask": [
+    392.0,
+    544.0,
+    -6588.0,
+    -6484.0
+   ]
+  },
+  {
+   "id": "ks023_aqueduct_waterfall",
+   "file": "docs/game_assets/landmarks/ks023_aqueduct_waterfall.glb",
+   "size_mib": 2.5404,
+   "verts": 43041,
+   "tris": 20877,
+   "anchor": [
+    375.0,
+    -6960.0
+   ],
+   "radius": 255.0,
+   "mask": [
+    209.0,
+    599.0,
+    -7099.0,
+    -6786.0
+   ]
+  },
+  {
+   "id": "ks023_bergpark_west",
+   "file": "docs/game_assets/landmarks/ks023_bergpark_west.glb",
+   "size_mib": 2.0384,
+   "verts": 48832,
+   "tris": 23902,
+   "anchor": [
+    105.0,
+    -6760.0
+   ],
+   "radius": 152.0,
+   "mask": [
+    0.0,
+    208.0,
+    -7100.0,
+    -6400.0
+   ]
+  },
+  {
+   "id": "ks023_apolloberg_midpark",
+   "file": "docs/game_assets/landmarks/ks023_apolloberg_midpark.glb",
+   "size_mib": 1.6085,
+   "verts": 28897,
+   "tris": 14986,
+   "anchor": [
+    400.0,
+    -6675.0
+   ],
+   "radius": 132.0,
+   "mask": [
+    212.0,
+    558.0,
+    -6784.0,
+    -6592.0
+   ]
+  }
+ ],
+ "trees_registered": 273,
+ "total_entries": 277,
+ "audit_metrics": {
+  "road_hits": 0,
+  "levitation_count": 0,
+  "wheel_sink_count": 0,
+  "curb_wavy_count": 0,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6",
+  "cyrillic": false,
+  "progressive_jpeg_count": 0,
+  "webp_count": 0,
+  "draco_count": 0,
+  "tree_close_outside": 0,
+  "baked_tree_count": 0
+ },
+ "latest_render_dir": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-023/renders/cycle_09",
+ "cycle4_fixes_verified": [
+  "Steinhoefel Wasserfall geology & water fully rebuilt with multi-faceted cool-grey/mossy sculpted basalt formations and smooth curved multi-segment cascading water chutes into concentric rippled stone-rimmed plunge pool (zero box boulders, zero vertical mist quads)",
+  "hero_teufelsbruecke_gorge camera moved to clear downstream gorge (285,-6952) looking up at unobstructed Devii's Bridge arch, intrados, sculpted crags & stream",
+  "hero_aqueduct_oblique & hero_aqueduct_waterfall cameras repositioned & radius raised to 255m to frame all 10 Roman masonry arches, warm intrados soffits, keystones & spillway cascade cleanly",
+  "Loewenburg Habichtswald tuff lifted to light warm-grey/buff (RGB ~0.68,0.65,0.59 sRGB), stark white SW wall replaced by curved weathered grey-tuff retaining wall, stray right-slope stock struct slabs suppressed via clearStruct",
+  "Plutogrotte vault interiors lifted (dark<25 lum dropped 28.5% -> 8.0%, p5 0 -> 23) with projecting travertine arch rings/keystones & sculpted basalt pillars"
+ ],
+ "top_defects_cycle5": [
+  "Enclosed gorge cameras (hero_teufelsbruecke_gorge, hero_waterfall_cascade) still carry 15-19% canopy shadow pixels under dense overhanging forest trees",
+  "Add finer multi-step wet basalt ledges inside Wasserfall chutes for even stronger step contrast from 35m",
+  "Enrich Apollotempel & Sokrates Eremitage surrounding path curbs / small classical column ruins"
+ ],
+ "cycle5_fixes_verified": [
+  "CRITICAL Loewenburg visibility FIXED: radius 95->145m (effR 166.75m > 116.8m dist from sv_commons_06); photo-fitted cameras commons_06 (103.0/8.25/41.9) & commons_10 (87.5/10.75/37.2) match real keep-spire silhouettes (c06 spire top x0.44 y0.24 vs ref x0.40 y0.23; c10 spire x0.53 y0.17 vs ref x0.53 y0.14). All 10 SV cameras use truth headings/pitch with aspect-matched vfov.",
+  "Stock FSB tree blockers suppressed via clearTrees boxes (2 hero, 6 aqueduct); hero trees load radii = dist(c06)+16m; 19 framing trees left/right + 2 tall native conifers at Eremitage c01 viewpoint; other native trees compact 24m radius (active slots <=16/72).",
+  "sv_commons_06 foreground rebuilt: curved low weathered Habichtswald tuff retaining wall (wall_h 0.52m) + clipped beech hedge (y 0.65-0.72), curved gravel path across bottom (y 0.82-0.88), clipped hedge belt below south curtain wall, red clay-tile-roofed KarPlasterDE Kavalierhaus lodge + gate piers + low garden wall.",
+  "Aquaedukt masonry recoloured to weathered grey-buff basalt-tuff ashlar (AqueductStoneDE/MidDE, measured stone RGB ~143,141,134) with alternating bay/pier block tonal variation; flat dark plinth cubes replaced by stepped chamfered rusticated stone footings (mossy AqueductMossDE waterline course, mid ashlar course, chamfer corner quoins, sculpted moss-basalt boulder skirts); Teufelsbruecke abutments got mossy waterline base.",
+  "Steinhoefel Wasserfall & gorge shadows FIXED: hero_teufelsbruecke_gorge dark<25 lum 19.8%->4.0% (mean 76.4->96.8); hero_waterfall_cascade 19.0%->2.6% (mean 90.6->130.4). Added 2 stepped wet-basalt splash shelves per cascade chute (14 new ledges), 4 extra sunlit gorge crag terraces, lifted RockGorgeDE/Light/RockBasaltDark tints.",
+  "Apollotempel enriched with 7 weathered travertine ruin column stubs + 12 kerb stones on SW approach; Sokrates Eremitage enriched with 6 broken peristyle column stubs on plinths, 2 fallen drums & 10 approach kerb stones.",
+  "Audit PASS exit 0: 4 GLBs <=3.45 MiB (2.43/2.45/2.06/1.49 MiB), 41007 tris total; road_hits 0, levitation 0, wheel_sink 0, curb_wavy 0, mask_overlaps 0, baunatal_overlaps 0, sacred THA 6/6, 0 Cyrillic/SOF2/WebP/Draco."
+ ],
+ "top_defects_cycle6": [
+  "sv_commons_06: Loewenburg still reads slightly narrower/cooler grey than real warm-buff tuff photo & right side shows green deciduous trees where ref has olive/brown foliage wall along road strip; could add warm buff tint + denser mixed tree framing at right.",
+  "sv_commons_04 (telephoto bridge): target bridge stone fills frame but render exposure is very dark (mean lum 43, dark<25 6.5%) - brighten intrados/parapet bounce or shift camera slightly.",
+  "sv_commons_10: right-hand conifer/deciduous tree wall is fairly dark green (x>0.78); could lighten foliage or shift right tree cluster slightly outward to reveal sky/warden house.",
+  "hero_loewenburg_oblique: left/lower foreground tree shadows still give 15.3% dark<25 pixels; could lift nearby tree canopy or sun elevation.",
+  "Aqueduct & waterfall close-up water materials could add stronger specular streak/highlight animation cues at 30m."
+ ],
+ "tree_species_breakdown": {
+  "linden": 98,
+  "oak": 113,
+  "conifer": 49,
+  "autumn_beech": 10,
+  "cool_beech": 3,
+  "total": 273
+ },
+ "sector_owned_tree_glb": {
+  "file": "docs/game_assets/landmarks/ks023_tree_autumn_beech_lod1.glb",
+  "size_mib": 0.4183,
+  "note": "Cycle 7: brighter sunlit golden-ochre ramp (R 242+13t, G 174+56t, B 72+66t), alphaCutoff 0.56 (lighter crown density), pre-baked spherical crown normals (0.35 authored + 0.65 outward radial, +0.35 up) matching native tree renderer; PBR skinmat path kept (roughness 0.88); passes check_glb_format_and_content (0 baked tree tokens, 0 progressive/WebP/Draco)."
+ },
+ "cycle6_fixes_verified": [
+  "Target 1 - Loewenburg masonry warmed to subtle buff/taupe limestone-tuff (LoewTuffWallDE 1.07/1.02/0.93, Mid 1.08/1.03/0.94, Trim 1.14/1.09/0.99, Vault 0.98/0.91/0.82, ParkWallTuff 1.06/1.01/0.93; AqueductStone 1.07/1.05/1.01, Mid 0.90/0.89/0.87): measured wall pixels c10 keep R-B +14 -> +42 (RGB 143,125,101), c06 keep +9 -> +34 (113,98,79), hero oblique tower R-B +43; ref c06 castle R-B +9..+12 (Cycle 6 avoids over-orange).",
+  "Target 1 - Right deciduous tree wall in sv_commons_06 recoloured to golden/olive-ochre autumn beech: built sector-owned 0.464 MiB GLB landmarks/ks023_tree_autumn_beech_lod1.glb (recoloured foliage atlas R>G>B + warm vertex tint, alpha MASK preserved, neutral AutumnCanopyDE/AutumnTrunkDE names, 0 baked-tree audit tokens); 13 autumn_beech instances placed along east ridge + tall native 2.0x conifer at (471,-6505); removed old 3-tower right wall at (444,-6527),(450,-6521),(462,-6518). c06 right band x>0.75: green 26% -> 3%, olive/ochre 8% -> 41% (ref 33%), R-B +28 on tree pixels, meanL 97.6 (ref 94.0).",
+  "Target 1 - sv_commons_06 frame widened: vfov 41.9 -> 39.5 deg (castle ~6% larger; keep spire top x0.43 y0.23 vs ref x0.40 y0.23); hedge/wall/gravel path foreground preserved (path y 0.86-0.88, hedge top y 0.66-0.72).",
+  "Target 2 - sv_commons_04 dark telephoto exposure lifted: hour 11.5 -> 7.5 (low morning sun from east); mean lum 43.8 -> 95.9 (target >=65), dark<25 lum 7.5% -> 5.1%; c05 hour 7.5 mean 76.8 -> 98.7, dark<25 10.9% -> 1.9% (c02/c03/c07 also lifted to 0.2-0.6% dark).",
+  "Target 3 - sv_commons_10 right-hand tree wall opened: removed (444,-6527),(450,-6521),(462,-6518) and added 4 hero clearTrees boxes suppressing stock FSB trees (414.4,-6533.4), (469.5,-6510.9), (503.9,-6504.6), (539.7,-6485.8), (516.6,-6474.2), (535.0,-6461.8), (536.3,-6462.4); c10 right band x>0.78: sky 1% -> 25%, green 65% -> 0%, dark<25 25% -> 7%, meanL 54.0 -> 123.2 (ref 153.9). c10 left gate towers unobstructed (left half green 0%, dark<25 2%).",
+  "Target 4 - hero_loewenburg_oblique & c05 foreground tree shadows cleared: hero oblique camera moved to (432.0,-6572.0) eye 20m hdg 110.0 pitch 2.0 vfov 56.0 at hour 15.5 (late-day sun from west): dark<25 14.2% -> 4.3%, mean lum 109.1 -> 132.1; c05 dark<25 1.9% (target <8%); c06 overall dark<25 8.9% -> 7.5%; hero_loewenburg_south dark<25 6.0% -> 5.6%.",
+  "Species mapping bug fixed: manifest trees (glb filename tree_conifer/oak/linden) were all registering as linden; now registered 95 linden + 112 oak + 49 conifer + 13 autumn_beech = 269 tree entries (+4 GLBs = 273 entries).",
+  "Target 5 - Strict audit PASS exit 0: 4 main GLBs 2.403/2.426/2.038/1.466 MiB (all <=3.45, tris 21260/19861/23902/14818); road_hits 0, levitation 0, wheel_sink 0, curb_wavy 0, mask_overlaps 0, baunatal_overlaps 0, sacred THA 6/6, tree_close_outside 0, 0 Cyrillic/SOF2/WebP/Draco, 0 baked trees."
+ ],
+ "top_defects_cycle7": [
+  "sv_commons_06 beech canopies remain self-shadowed in mid-crown (tree pixels median lum ~34, dark<25 ~31% vs ref sunlit trees) and right-band sky is 12% vs ref 31-43%; next cycle: raise beech albedo / add sunlit crown highlights or slightly lower canopy density so sky shows between crowns.",
+  "sv_commons_10 right band x>0.78 still has 25% sky vs ref 48% (meanL 123 vs 154): far-right autumn beech at (460,-6496) scale 2.0 and Palas east wing occupy x 0.90-1.00; consider slight scale reduction or shifting the tree cluster east to open more sky on the right.",
+  "sv_commons_04 telephoto (Duivelsbruecke ref) exposure is fixed (mean 95.9) but framing still shows mostly shaded rock/foliage with the bridge arch small/low; consider a slightly further/lower camera along the bridge axis for Cycle 7.",
+  "sv_commons_01 Eremitage valley still dark (mean 99.2, dark<25 25.2%, p25=25) - possible hour 7.5/8.5 or understory clearing target.",
+  "hero_loewenburg_oblique sunlit tower wall reaches medL 173 (very bright at hour 15.5); slightly trim hour to 14.5 or reduce Trim tint if overexposed next cycle."
+ ],
+ "cycle7_fixes_verified": [
+  "Target 1 - sv_commons_06 golden autumn-beech crown self-shadowing fixed: raised foliage albedo ramp (r 242+13t, g 174+56t, b 72+66t), thinned alphaCutoff 0.45->0.56 and pre-baked spherical crown normals in sector-owned ks023_tree_autumn_beech_lod1.glb (0.4183 MiB); set sv_commons_06/10 hour 11.5->15.0 (warm afternoon sun). Measured c06 right band x>0.75: meanL 97.6->117.3, veg RGB (66,59,29)->(103,94,54), R-B 49 (ref 51), G-R -8 (ref -18), veg median L 44->82, dark<25 18%->4%, sky 45% (ref 43%).",
+  "Target 2 - sv_commons_10 far-right beech trimmed/shifted: (460,-6496 s2.00)->(465,-6492 s1.85); top-right corner x>0.92 y<0.25 sky 91% (ref 89%); c10 right band x>0.78 sky 59% (ref 56%), overall meanL 130.2->142.5, dark<25 3.1%->1.7%, right band meanL 123.2->136.1.",
+  "Target 3 - sv_commons_04 bridge camera moved further/lower along bridge axis: (291.66,-6954.28) eye2.0 p12 -> (298.0,-6965.0) eye1.4 hdg222.0 p10.0 vfov11.5; cleared SE foreground crags from downstream corridor (crag3 moved to +-17.5m along bridge axis, crags lowered below deck skyline, NW wall terraces lowered). Final c04: meanL 95.9->130.3, p25 60->106, dark<25 5.1%->2.6%; full Teufelsbruecke arch + rusticated stone now fill the frame (c02 mean 119.9 d25 0.5%, c03 128.1/0.6%, c05 126.6/0.7%, c07 118.2/0.6%, hero_teufelsbruecke_gorge 100.3->110.0 d25 4.6%).",
+  "Target 4 - sv_commons_01 Eremitage valley exposure lifted: removed foreground oak (382,-6790), relocated framing conifer (389.19,-6785.04)->(388,-6782), and added c01 corridor exclusion clearing 4 foreground apolloberg oaks/lindens at (399-405,-6773..-6780); kept hour 7.5. Final c01: meanL 99.2->148.0 (p25 25->80), dark<25 25.2%->2.9%; open sunlit valley view with framing conifers.",
+  "Target 5 - hero_loewenburg_oblique hour 15.5->14.5: meanL 130.3, dark<25 4.4%, castle-band meanL 133.2 (sunlit tower no longer overexposed); hero_loewenburg_south d25 5.4%.",
+  "Hard gates: audit 100% PASS (exit 0), 4 main GLBs 2.403/2.426/2.038/1.466 MiB (<=3.45), road/levitation/wheel_sink/curb_wavy/mask_overlaps/Baunatal/tree_close/baked_trees all 0, sacred THA 6/6, 0 Cyrillic/SOF2/WebP/Draco; 268 total entries (4 GLBs + 264 native/sector trees); autumn GLB 0.4183 MiB passes check_glb_format_and_content."
+ ],
+ "top_defects_cycle8": [
+  "sv_commons_04: four flat black horizontal crag ledges under the arch crown read as dark blocky slabs at close range; taper/lower the under-arch wet basalt ledges and brighten RockWetDarkDE slightly for more natural arch soffit detail.",
+  "sv_commons_06: beech wall is now bright golden-ochre (median L 82, d25 4%) but slightly greener/less amber than ref (G-R -8 vs ref -18) and right-band sky between crowns could open a touch more (45% vs 43% is good, ref lower tree wall denser ochre).",
+  "sv_commons_10: right-band tree wall reads warm golden (RGB 120,106,80) vs ref cool grey-green trees (62,67,75); consider placing 1-2 cool native oak/conifer crowns beside the far-right beech cluster and keeping beech mostly at c06-facing wall.",
+  "hero_teufelsbruecke_gorge: arch spandrel area still shows some dark gaps/rock shadow (d25 4.6%) and bridge is framed slightly distant/small; could raise eye or move 2m closer along gorge.",
+  "hero_loewenburg_south / hero_aqueduct_oblique still moderate dark<25 (5.4% / 3.5%) from canyon/roof shadow; optional minor bounce/trim polish."
+ ],
+ "sector_owned_tree_glbs": [
+  {
+   "file": "docs/game_assets/landmarks/ks023_tree_autumn_beech_lod1.glb",
+   "size_mib": 0.4123,
+   "instances": 10,
+   "note": "Cycle 9 amber push (r 244+11t, g 157+52t, b 64+58t), spherical crown normals, alphaCutoff 0.56, roughness 0.88; passes check_glb_format_and_content (0 baked tokens)."
+  },
+  {
+   "file": "docs/game_assets/landmarks/ks023_tree_cool_beech_lod1.glb",
+   "size_mib": 0.4114,
+   "instances": 3,
+   "note": "Cycle 9b cool grey-green/blue-grey beech variant (r 138+34t, g 162+40t, b 166+42t, vertex colours 0.86/0.98/1.00, CoolBeechCanopyDE/TrunkDE); passes check_glb_format_and_content (0 baked tokens)."
+  }
+ ],
+ "cycle8_fixes_verified": [
+  "Target 1 - c04 under-arch wet ledges: removed the 5 large under-arch RockWetDark/RockBasaltDark blocks (now only 3 low tapered splash shelves at stream level, g_gy+0.9..1.05), shrank riverbed ledge (21x5.4 -> 14.5x4.2), lifted RockWetDarkDE (0.27/0.285/0.305), RockBasaltDarkDE (1.24/1.34/1.46), TeufelIntradosDE (0.88/0.84/0.76). Final c04: meanL 130.3->135.9, p25 106->112, dark<25 2.6%->1.8%; sv_commons_02/03 dark<25 0.4%/0.5%, arched opening reads open and sunlit.",
+  "Target 2 - c06 amber push: autumn beech ramp r 244+11t, g 164+54t, b 68+62t. c06 right band x>0.75: veg RGB (103,90,51) vs ref (104,86,52), R-B +52 (ref +51), G-R -13 (was -8; ref -18), sky 45% (ref 43%), dark<25 4%.",
+  "Target 3 - c10 right wall cool grey-green mix: built sector-owned ks023_tree_cool_beech_lod1.glb (0.4162 MiB, cool grey-green palette, spherical crown normals, PBR) and placed 3 instances on c10-visible right ridge at (502,-6490 s1.85), (518,-6496 s1.75), (498,-6495 s1.60). c10 right band x>0.78: veg RGB (120,106,80)->(110,103,85), R-B +40->+26, G-R -14->-7; sky 59% (ref 56%), overall meanL 142.9, dark<25 1.7%.",
+  "Target 4 - hero_teufelsbruecke_gorge closer eye: tested closer position (281,-6948.5) which darkened the frame (meanL 92.2, d25 4.1%); kept (285.0,-6952.0) and raised eye 3.8->4.2 m (camY 348.66). Final hero gorge: meanL 110.8, dark<25 4.6%->2.3% (target), arch framing slightly higher & clearer; c02/03/05/07 dark<25 0.2-0.7%.",
+  "Target 5 - hero_loewenburg_south & hero_aqueduct_oblique dark polish: lifted LoewRoofSlateDE tint 0.30->0.42 and LoewSlateDarkDE 0.030->0.058, RockGorgeDE tint (1.52,1.64,1.78), AqueductIntradosDE & rock lifts; added Cycle 8 clearTrees box [545..565,-7074..-7046] removing 4 stock FSB trees overlapping left third of hero_aqueduct_oblique. Final: aqueduct oblique meanL 108.6->130.8, p25 73->105, dark<25 3.5%->1.0%; hero south meanL 114.7->115.1, dark<25 5.4%->4.6%; hero oblique 131.5/3.6%; hero waterfall cascade 135.7/1.5%; hero apollotempel 6.1%; hero plutogrotte d25 5.4->3.5%.",
+  "Hard gates: strict audit 100% PASS (exit 0): 4 main GLBs 2.412/2.445/2.038/1.466 MiB (<=3.45), road/lev/sink/curb_wavy/mask overlaps/Baunatal/tree_close/baked_trees all 0, THA 6/6, 0 SOF0-violations/WebP/Draco/Cyrillic, 268 entries (4 GLBs + 264 trees). Both sector-owned tree GLBs pass check_glb_format_and_content."
+ ],
+ "top_defects_cycle9": [
+  "hero_waterfall_cascade & hero_waterfall_commons09 / sv_commons_09: foreground basalt boulders read overly large, flat-sided/cuboid and dark-grey; break them into smaller, tapered multi-tier crags and lighten so waterfall reads natural not monolithic blocks.",
+  "sv_commons_10 right-edge cool mix: 3 cool_beech instances at (502,-6490),(518,-6496),(498,-6495) are partly hidden behind the tall 2.0x ridge conifer (471,-6505) and Palas east wing; shift conifer slightly left/smaller or add 2 cool crowns at clear x .84-.95 c10 slots so cool grey-green reads clearly.",
+  "sv_commons_06 amber still marginally greener than ref (G-R -13 vs -18); can nudge green -6 in autumn ramp without losing brightness.",
+  "hero_teufelsbruecke_gorge arch soffit/underside still reads as dark band at distance (meanL 110.8); could brighten TeufelIntradosDE slightly further or raise gorge fill light.",
+  "sv_commons_08 / hero_waterfall_commons09 gray block boulders in foreground pond (wf_side rocks) could use more organic silhouettes; sv_commons_01 remains pale flat distant valley (city skyline/haze absent)."
+ ],
+ "cycle9_fixes_verified": [
+  "Target (a) - Wasserfall/c09 foreground boulders: reworked wf_side cascade into a wide, low overlapping riffle of 5 irregular wet basalt ledges per station (x ~303.4..309.2, tops only 0.05-0.25 m proud of FSB slope, lightened RockGorgeLightDE/mossy tones) hugging the terrain stair from z -6967.4 gy 343.4 down to the pond, with two narrow white-water braids slipping between stones; sv_commons_09 hour 11.5->7.5; c09 meanL 116.3->133.3, p25 75->105, d25 0.23%; hero_waterfall_commons09 meanL 126.1->136.1, d25 0.40%.",
+  "Target (b) - c10 right cool beech crowns: relocated tall conifer (471,-6505 s2.0)->(480,-6493 s1.80); restored 3 cool_beech crowns at (502,-6490 s1.95),(518,-6496 s1.85),(498,-6495 s1.70) among 10 autumn_beech; brightened cool ramp to r 138+34t, g 162+40t, b 166+42t. c10 right band x>0.78: sky 51.3% (ref 56%), meanL 139, dark<25 1.3% (was 17% on first dark ramp), RGB (122.5,129.8,92.8), R-B +29.7 (was +40 in C8), G-R +7.4.",
+  "Target (c) - c06 amber push: autumn beech ramp r 244+11t, g 157+52t, b 64+58t. c06 right band x>0.75: RGB (100.8,85.0,45.9) vs ref (103.9,86.7,51.2); R-B +54.9 (ref +52.8); G-R -15.8 (was -13.0; ref -17.2); sky 45.7% (ref 48.7%); dark<25 3.7%; overall c06 meanL 128.6, d25 4.13%.",
+  "Target (d) - gorge soffit lift: brightened TeufelIntradosDE (1.04,0.99,0.90), RockGorgeDE (1.63,1.75,1.89), RockBasaltDarkDE (1.37,1.47,1.58); hero_teufelsbruecke_gorge dark<25 4.6%->1.33% (meanL 111.8, p25 97.3); c02/c03/c04/c05/c07 dark<25 0.1-1.2%.",
+  "Target (e) - c01 distant valley detail: added 3 small pale-plaster red-roofed valley farmhouses (ValleyPlasterDE, KarClayRoofDE, ~3.8x3.0x4.6 m, collision boxes registered) plus 9 registered linden/oak valley trees on the visible ridge crests x 462..516, z -6755..-6716 in ks023_apolloberg_midpark; c01 meanL 148.0, d25 3.01% (p25 80), valley houses/trees visible in frame.",
+  "Hard gates: strict audit 100% PASS (exit 0, errors [], warnings []): 4 main GLBs 2.412/2.540/2.038/1.609 MiB (<=3.45), verts 42671/43041/48832/28897, tris 21260/20877/23902/14986; road/lev/sink/curb_wavy/mask_overlaps/Baunatal/tree_close_outside/baked_trees all 0; THA 6/6; 0 SOF2/WebP/Draco/Cyrillic; 277 entries (4 GLBs + 273 trees). Both sector-owned beech GLBs pass check_glb_format_and_content (0 baked tokens). All 25 renders + 10 comparison sheets regenerated fresh in renders/cycle_09."
+ ],
+ "top_defects_cycle10": [
+  "c10 right band still shows few explicit cool-grey crowns (sky 51% vs ref 56%, non-sky RGB still green-warm +7 G-R vs ref cool -5 G-R because dense autumn/shrub cover dominates right band); consider 2 more cool_beech crowns at c10 x .85-.98 or slightly cooler vertex tint on cool GLB.",
+  "sv_commons_09 riffle cascade is now low, bright and readable, but wet basalt blocks still read somewhat geometric/blocky at close range; add smaller shard/pebble scatter and more froth-foam accents at step toes next cycle.",
+  "hero_teufelsbruecke_gorge right-edge near dark basalt crag still frames the right 18% of the image in deep shadow (overall d25 1.33% but local crag dark); lighten/trim nearest SE crag edge.",
+  "sv_commons_01 valley houses (red-roofed) are crisp but a touch saturated/large relative to the ref hazy distant city; desaturate slightly and add 2-3 hazy pale facades behind ridge next cycle.",
+  "hero_grabmal_vergil (4.76% dark) and hero_apollotempel (6.10% dark) remain the two darkest hero views; lift monument-side fill or trim surrounding canopy shadow."
+ ]
+}

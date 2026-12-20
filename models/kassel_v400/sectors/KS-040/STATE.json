@@ -1,0 +1,160 @@
+{
+  "sector_id": "KS-040",
+  "name": "Messe Kassel / Hallen & Haupteingang",
+  "tier": 2,
+  "district": "Waldau",
+  "cycle": 6,
+  "status": "in_progress",
+  "score": 7.7,
+  "audit_passed": true,
+  "audit_errors": 0,
+  "audit_warnings": 0,
+  "glbs": [
+    {
+      "id": "ks040_halls_west_north",
+      "file": "landmarks/ks040_halls_west_north.glb",
+      "size_mib": 1.917,
+      "verts": 35852,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_halls_west_south",
+      "file": "landmarks/ks040_halls_west_south.glb",
+      "size_mib": 1.932,
+      "verts": 31940,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_halls_rothenbach",
+      "file": "landmarks/ks040_halls_rothenbach.glb",
+      "size_mib": 1.073,
+      "verts": 23698,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_halls_east_north",
+      "file": "landmarks/ks040_halls_east_north.glb",
+      "size_mib": 1.469,
+      "verts": 18716,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_park_giesewiesen",
+      "file": "landmarks/ks040_park_giesewiesen.glb",
+      "size_mib": 1.945,
+      "verts": 49696,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_park_sued_busstop",
+      "file": "landmarks/ks040_park_sued_busstop.glb",
+      "size_mib": 1.9,
+      "verts": 37359,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_park_east_viaduct",
+      "file": "landmarks/ks040_park_east_viaduct.glb",
+      "size_mib": 0.496,
+      "verts": 10100,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_clubs_west",
+      "file": "landmarks/ks040_clubs_west.glb",
+      "size_mib": 1.802,
+      "verts": 24173,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_clubs_east",
+      "file": "landmarks/ks040_clubs_east.glb",
+      "size_mib": 2.123,
+      "verts": 36970,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_south_edu",
+      "file": "landmarks/ks040_south_edu.glb",
+      "size_mib": 1.75,
+      "verts": 40112,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks040_south_tower",
+      "file": "landmarks/ks040_south_tower.glb",
+      "size_mib": 0.836,
+      "verts": 14588,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "total_registered_entries": 356,
+  "native_trees": 345,
+  "tree_species_counts": {
+    "linden": 151,
+    "oak": 94,
+    "birch": 64,
+    "conifer": 36
+  },
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6",
+  "supersedes": [
+    "kassel_messe_hall12",
+    "kassel_messe_halls_east",
+    "kassel_messe_haupteingang",
+    "kassel_messe_north_fuldaaue",
+    "kassel_messe_parkplatz_verge",
+    "kassel_messe_railway_viaduct",
+    "kassel_messe_road_junction",
+    "kassel_messe_west_corridor"
+  ],
+  "cycle_6_upgrades": [
+    "Rothenbach-Halle: brightened MesseCladWhiteDE (0.90,0.92,0.95) & MesseCrimsonDE (0.62,0.030,0.038), brightened BetonpflasterWarm and standing-seam roof textures; enlarged deep-blue two-line 'Rothenbach- / Halle' + MESSE KASSEL lettering (512x384 texture) filling the sign wing quad (s 63.40..71.58, h 4.15..10.95); forecourt paving extended to 66 m depth with 4x4 + second-level 2x2 sub-cell fill along the lane asphalt (green teeth almost eliminated); sv_commons_08 hour set to 16.2 h so the white facade and forecourt read sunlit; hero_rothenbach_halle camera moved to (6700,-4110), hdg 170.0, pitch 3.5, eye 3.5, vfov 50, hour 16.2 showing full facade + pale gable roof slope + sunlit forecourt",
+    "Giesewiesen: two-tone warm arable meadow (ShopSign_MeadowArableWarm brightened golden-ochre + new ShopSign_MeadowOliveWarm olive-gold, 10 m cells with alternating swaths, field widened to x 5772..6044, z -3746..-3552); 30 extra native horizon trees in a double staggered belt at z -3538..-3602 plus 23 extra Grunnelbach riparian trees; hot afternoon hour 13.5 (sv_commons_05) ; ochre/brown pixel share up from 1.8% to ~9.8%",
+    "Grunnelbach corridor: 6 extra channel boulders (20/20) + 10 downstream channel reeds (22/22) + 2 low light-hedge ribbons along north/south banks, plus the 23 riparian trees above -> denser wooded brook corridor in commons_01..04",
+    "Budget: removed 3rd Giesewiesen parked car (park_giesewiesen 2.169 -> 1.945 MiB, under 2.15 target) and relocated it to a clear maintenance apron at (6520,-3905) in park_east_viaduct (0.496 MiB); halls_rothenbach 1.073 MiB; all 11 GLBs <= 2.123 MiB",
+    "Audit 100% PASS (0 errors/0 warnings); road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, bad_emissive=0, baked_trees=0 on all 11 GLBs; mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6; zero flat water quads"
+  ],
+  "top_defects_next_cycle": [
+    "Rothenbach sv_commons_08: the blue wing lettering is still tiny/unreadable at 70 m perspective and the fascia/roof slope hides behind the eave; the rendered sky is flat blue vs photoreal clouds; the annex west corner still shows a small glazed end-cap mismatch",
+    "A few tiny green triangles still peek along the asphalt edge at the far right of the forecourt (sub-cell teeth); widen the 2x2 edge fill to 3x3 or clip the lane edge precisely",
+    "Giesewiesen sv_commons_05: horizon tree belt still reads low/thin and the pale sky dominates 46% of the frame; the Fernwaermekraftwerk is out of sector and not visible; add a few more foreground field texture swaths/mown strips and warmer low-sun lighting",
+    "Grunnelbach commons_01..04: bluish sky/horizon still peeks through the canopy; add 15-20 more mixed trees + taller reeds along the channel sides for full enclosure",
+    "park_east_viaduct moved car could get a small painted maintenance bay + bollards for context"
+  ],
+  "updated_at": "2026-12-20T17:45:52Z"
+}

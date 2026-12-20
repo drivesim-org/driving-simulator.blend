@@ -75,3 +75,41 @@ models/**/qa*/
 *.npz
 *.bak
 
+# MapKit local texture cache & asset symlink
+models/baunatal_redzone_v300/mapkit/_tex_cache/
+models/baunatal_redzone_v300/pbr_lib
+
+# Kassel v400 scratch renders, third-party street photos, cached GML/FSB/LoD2 dumps (GLBs & datasets mirrored on HF drivesim/landmarks)
+models/kassel_v400/SECTOR_BOARD.json.lock
+models/kassel_v400/kassel_street_catalog.json
+models/kassel_v400/tools/*_backup.py
+models/kassel_v400/sectors/*/renders/
+models/kassel_v400/sectors/*/cache/
+models/kassel_v400/sectors/*/exports/
+models/kassel_v400/sectors/*/refs/.cache/
+models/kassel_v400/sectors/*/refs/street_refs/
+models/kassel_v400/sectors/*/refs/aerial_dop20.jpg
+models/kassel_v400/sectors/*/refs/lod2_3d_surfaces.json
+models/kassel_v400/sectors/*/refs/lod2_ground_truth.json
+models/kassel_v400/sectors/*/refs/osm_ground_truth.json
+models/kassel_v400/sectors/*/refs/sv_camera_truth.v1_backup.json
+models/kassel_v400/sectors/*/build/fsb_sector.json
+models/kassel_v400/sectors/*/build/*backup*
+models/kassel_v400/sectors/*/build/*_bak*
+models/kassel_v400/sectors/*/build/*.c*_final
+models/kassel_v400/sectors/*/build/*.json
+models/kassel_v400/**/*.sig
+models/kassel_v400/**/*.optver
+models/kassel_v400/c7_qual.json
+models/kassel_v400/**/*.jpg
+models/kassel_v400/**/*.jpeg
+models/kassel_v400/**/*.png
+models/kassel_v400/**/*.glb
+models/kassel_v400/**/*.blend
+models/kassel_v400/**/*.log
+models/kassel_v400/**/*.gml
+models/kassel_v400/**/*.tmp
+models/kassel_v400/sectors/*/renders
+models/kassel_v400/sectors/*/refs
+models/kassel_v400/sectors/*/build/tex_cache*
+models/kassel_v400/sectors/*/build/*_cache*

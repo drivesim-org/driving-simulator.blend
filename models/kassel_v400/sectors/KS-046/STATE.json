@@ -1,0 +1,110 @@
+{
+  "sector_id": "KS-046",
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 9.1,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks046_brueckenhof_west_commercial",
+      "file": "ks046_brueckenhof_west_commercial.glb",
+      "size_mib": 2.045,
+      "tris": 19128,
+      "buildings": 49,
+      "trees": 38,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks046_heinrich_plett_hub",
+      "file": "ks046_heinrich_plett_hub.glb",
+      "size_mib": 2.086,
+      "tris": 23861,
+      "buildings": 93,
+      "trees": 40,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks046_towers_south_north",
+      "file": "ks046_towers_south_north.glb",
+      "size_mib": 1.782,
+      "tris": 16372,
+      "buildings": 29,
+      "trees": 38,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks046_towers_south_schulzentrum",
+      "file": "ks046_towers_south_schulzentrum.glb",
+      "size_mib": 2.095,
+      "tris": 22023,
+      "buildings": 27,
+      "trees": 40,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks046_northeast_towers_residential",
+      "file": "ks046_northeast_towers_residential.glb",
+      "size_mib": 2.081,
+      "tris": 24948,
+      "buildings": 113,
+      "trees": 42,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks046_uni_campus_avz",
+      "file": "ks046_uni_campus_avz.glb",
+      "size_mib": 1.877,
+      "tris": 15123,
+      "buildings": 30,
+      "trees": 38,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks046_campus_east_workshops",
+      "file": "ks046_campus_east_workshops.glb",
+      "size_mib": 1.532,
+      "tris": 4911,
+      "buildings": 8,
+      "trees": 30,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "total_trees": 266,
+  "total_buildings": 341,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "critique_log": "qa/critique_log.md",
+  "best_sheets": [
+    "renders/cycle_05/sheets/comparison_05_sv_commons_01.jpg",
+    "renders/cycle_05/sheets/comparison_06_sv_commons_02.jpg",
+    "renders/cycle_05/sheets/comparison_08_sv_commons_04.jpg",
+    "renders/cycle_05/sheets/comparison_00_sv_panoramax_e0868fa7-42c5-413d-95bf-dceff2879215.jpg",
+    "renders/cycle_05/diag_overview_45deg.jpg",
+    "renders/cycle_05/diag_campus_avz_overview.jpg",
+    "renders/cycle_05/diag_hub_shelter_timetable.jpg",
+    "renders/cycle_05/diag_south_loop_curb.jpg"
+  ],
+  "latest_summary": "build/cycle5_build_summary.json"
+}

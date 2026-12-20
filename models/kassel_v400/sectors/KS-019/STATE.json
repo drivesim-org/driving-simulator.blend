@@ -1,0 +1,36 @@
+{
+  "sector_id": "KS-019",
+  "name": "ICE-Bahnhof Wilhelmshöhe",
+  "cycle": 4,
+  "status": "completed",
+  "score_cycle1": 6.0,
+  "score_cycle2": 7.8,
+  "score_cycle3": 8.6,
+  "score_cycle4": 9.2,
+  "audit_passed": true,
+  "glbs": [
+    {"id": "ks019_ice_bahnhof_hero", "file": "ks019_ice_bahnhof_hero.glb", "size_mib": 3.229, "verts": 78761, "tris": 40258},
+    {"id": "ks019_parkdeck_east", "file": "ks019_parkdeck_east.glb", "size_mib": 2.960, "verts": 51580, "tris": 25853},
+    {"id": "ks019_west_south_a", "file": "ks019_west_south_a.glb", "size_mib": 3.339, "verts": 63797, "tris": 32020},
+    {"id": "ks019_west_south_b", "file": "ks019_west_south_b.glb", "size_mib": 2.667, "verts": 44091, "tris": 22100},
+    {"id": "ks019_west_north", "file": "ks019_west_north.glb", "size_mib": 3.397, "verts": 65920, "tris": 32982}
+  ],
+  "audit_metrics": {
+    "road_hits": 0,
+    "max_levitation_m": 0.0,
+    "wheel_sink_m": 0.0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "tree_close_outside": 0,
+    "registered_entries": 101,
+    "native_tree_entries": 96
+  },
+  "top_defects_cycle4_future": [
+    "Optional dusk/night lighting pass on forecourt lamps & tram hub shelters",
+    "Optional café parasols / bicycle racks along Willy-Brandt-Platz sidewalk",
+    "All 5 Cycle 4 coordinator priorities completed and verified"
+  ],
+  "latest_renders": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-019/renders/cycle_04"
+}

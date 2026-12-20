@@ -1,0 +1,125 @@
+{
+  "sector_id": "KS-030",
+  "name": "Wehlheiden Nord / Kirchweg",
+  "cycle": 13,
+  "status": "in_progress",
+  "score": 9.8,
+  "audit_passed": true,
+  "glbs": [
+    "ks030_s0_west_rotes_kreuz",
+    "ks030_s1_herzzentrum_allee",
+    "ks030_s2_berlepsch_allee",
+    "ks030_s3_hupfeldschule",
+    "ks030_s4_astrid_kindergarten",
+    "ks030_s5_mutterhaus_kolbe"
+  ],
+  "glb_sizes_mib": {
+    "ks030_s0_west_rotes_kreuz.glb": 2.056,
+    "ks030_s1_herzzentrum_allee.glb": 2.034,
+    "ks030_s2_berlepsch_allee.glb": 2.0787,
+    "ks030_s3_hupfeldschule.glb": 2.0457,
+    "ks030_s4_astrid_kindergarten.glb": 1.8544,
+    "ks030_s5_mutterhaus_kolbe.glb": 1.9701
+  },
+  "glb_verts": {
+    "ks030_s0_west_rotes_kreuz.glb": 41457,
+    "ks030_s1_herzzentrum_allee.glb": 41320,
+    "ks030_s2_berlepsch_allee.glb": 41450,
+    "ks030_s3_hupfeldschule.glb": 40296,
+    "ks030_s4_astrid_kindergarten.glb": 35364,
+    "ks030_s5_mutterhaus_kolbe.glb": 35822
+  },
+  "metrics": {
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": 6,
+    "registration_entries": 210,
+    "native_trees": 204,
+    "buildings_covered": 371,
+    "building_rect_wings": 476,
+    "strips": 6,
+    "texture_tier_all_strips": "78q/512px (opaque) + 256px leaf PNG",
+    "forecourt_apron_cells": "12/12",
+    "forecourt_west_cells": "24/24",
+    "parked_cars": 22,
+    "side_street_fallback_shops": 58,
+    "underplanting_shrubs": 96,
+    "campanile_height_m": "tg+24.0 + finial",
+    "global_entries": 41989,
+    "global_masks": 20620,
+    "parked_cars_audited": 22,
+    "gateway_piers": 2,
+    "info_steles": 1
+  },
+  "builder": "models/kassel_v400/sectors/KS-030/build/build_ks_030.py",
+  "build_summary": "models/kassel_v400/sectors/KS-030/build/cycle13_build_summary.json",
+  "audit_json": "models/kassel_v400/sectors/KS-030/qa/audit_cycle_13.json",
+  "latest_sheet": "models/kassel_v400/sectors/KS-030/renders/cycle_13/sheets/comparison_03_sv_commons_04.jpg",
+  "closeups_dir": "/home/user/.gemini/antigravity/brain/d847de5a-ba14-4b95-a7d8-ff68b1700294/c13_closeups",
+  "next_cycle_focus": [
+    "All 6 GLBs 1.8544-2.0787 MiB at 78q/512px (s2 41 KiB headroom, s5 1.9701 MiB ~150 KiB room)",
+    "Can add lit bollard/route marker along Kirchweg approach or small wayside cross/plaque on east apron",
+    "West-walk handrail now has corrected horizontal top rail + SW corner return; consider stair nosings if budget allows",
+    "s5 Allee stele placed at 4204,-6717.2; could add second timetable pylon near platform 1 at Rotes Kreuz in s0 (2.056 MiB)",
+    "All hard gates stable; next cycles likely final polish / comparison checks"
+  ],
+  "cycle5_changes": {
+    "foliage": "Sector leaf mask ks030_leaf_mask_summer.png 256px RGBA (mean RGB 54,70,32; p90 67,85,40); BotanicalLeafMaskDE/DarkDE custom CLIP/MASK materials; FoliageDenseDE 0.055,0.092,0.045; 14 KiB PNG embedded",
+    "catenary_trim": "span horizontal ribbon removed; messenger single vertical ribbon; 4-baluster balconies; single-quad trim bands; dropped brick/clay/granite roughness maps; lite glass shelter drops block_warm_de texture",
+    "side_street_shops": "s0 10/10 (11 total), s1 10/10 (19), s2 10/10 (20), s3 10/10 (17), s4 10/10 (15), s5 0 eligible (3 total)",
+    "parked_cars": "22 grounded sculpted cars (sedan/wagon/van) on Virchowstrasse, Freiherr-vom-Stein-Strasse, Pettenkoferstrasse, Goethestrasse, Heubnerstrasse, Herkulesstrasse, Huttenstrasse, Hupfeldstrasse",
+    "church": "forecourt south apron 12/12 cells (v 10.2..19.2) + west walk 24/24 cells (v -9..16.2); campanile two-stage copper spire tg+24.0 m, 8 ribs, mid collar, orb finial, compact cap, collision height 24.8"
+  },
+  "cycle6_changes": {
+    "s5_retail": "side_streets extended (Pfeifferstrasse 3 segments, Goethestrasse, Franz-Treller-Strasse, Herkulesstrasse to 4255), best_sd<19; s5 8/8 fallback + 3 OSM = 11 shops (was 3)",
+    "cars": "beveled front/rear chamfer collar caps, 4-seg dark fender trim wheel arches, alloy fan + 5-seg dark hub cap + GalvSteel center stud, folded 2-quad mirrors, grille/valance/diffuser/license plate",
+    "underplanting": "up to 16 native tree bases per strip get FoliageDenseDE 2-tier mound + 3 crossed BotanicalLeafDarkDE cards (96 strip instances)",
+    "sw_landing": "bench (grid-exact slab top), 2 precast planter urns with dark hedges, 3 steel bollards with reflect bands on SW landing u -13.9..-10.6 v 13.2..16.2",
+    "campanile": "0.34 m deep recessed louver box with dark jamb returns, 10 staggered slats/face, concrete sill+lintel bands, 2-step mid patina collar, 4 copper gablets on skirt"
+  },
+  "cycle7_changes": {
+    "underplanting": "organic mound variation (r 0.30-0.44, h 0.38-0.58, offset 0.08 m) + tilted 0.62x0.50 dark leaf skirt card; 16 per strip",
+    "s5_retail": "strip 5 accepts compact tier-2 corner blocks (area>=80, h>=8.5) -> 9/9 fallback + 3 OSM = 12 shops in s5",
+    "cars": "twin GalvSteel chrome grille slats + dark plinth_dark_de lower rocker skirts both sides"
+  },
+  "cycle8_changes": {
+    "s2_headroom": "secondary-facade eave trim tier-4 only; single tier-4 stringcourse -> s2 2.1046->2.0796 MiB (-25 KiB), other strips 5-10 KiB lighter",
+    "s5_retail": "min_area 60 m2, sd_lim 22.5 on strip 5 -> 10/10 fallback + 3 OSM = 13 shops",
+    "cars": "dark dashboard slab + 2 front-seat headrest quads inside cabin behind glass",
+    "church": "2nd bench on east apron facing S portal; low granite parapet (coping, inner/outer faces, end returns, h 0.46 m) along SW landing west edge v 13.2..16.2"
+  },
+  "cycle9_changes": {
+    "parapet": "west walk granite parapet extended from SW landing to full west walk v -9.0..16.2 (12 cells), still ForecourtGraniteDE",
+    "s5_retail": "min_area 45 m2, sd_lim 25.5, house cap 12 on strip 5 -> 12/12 fallback + 3 OSM = 15 shops",
+    "cars": "clearcoat-like gloss paint (rough 0.18, metal 0.52, spec 0.55); bright CarChromeTrimDE beltline strip under both side windows",
+    "catenary": "double porcelain insulator bells + GalvSteel turnbuckle rod + clevis sleeve at both mast ends; mid-span dropper insulator + steel weight stack"
+  },
+  "cycle10_changes": {
+    "s2_headroom": "back-face courtyard windows tier>=3 only, roof skylights tier-4 only, 1 chimney pot on tier>=3 first chimney, shopfront mullion cap 4, single underplanting mound -> s2 2.0979->2.0809 MiB (-17 KiB); all strips <=2.081 MiB",
+    "west_walk_handrail": "GalvSteelDE top rail + mid-rail ribbon + end post along west-walk parapet cells v -9..13.2, 0.92 m above parapet top, 0.02 m offset from inner face",
+    "cars": "dark inner wheel-arch liner crescent (CarTireDE 4-quad fan) behind rim, rear-window wiper arm quad, twin-sided roof shark-fin antenna stub quads",
+    "catenary_feeder": "high-level feeder wire at gy+7.78 with 0.14 m mid-span sag linking consecutive placed masts (2 ribbon quads/pair) + steel feeder cross-arm on first pair"
+  },
+  "cycle11_changes": {
+    "west_walk_handrail": "Extended GalvSteelDE handrail across SW landing cells (v 13.2..16.2), full v -9..16.2; added taller newel posts with ForecourtGraniteDE caps at v=-9.0 and v=16.2",
+    "kirchweg_signage": "Diakonissenhaus south wing (r3) entrance: terrain-hugging granite landing pad, glazed twin-leaf portal with side lights + transom, post-and-tie-rod steel canopy with recessed soffit lights + DIAKONISSENHAUS fascia sign; freestanding 2-panel wayfinding totem (MUTTERHAUSKIRCHE / KIRCHWEG) at SE forecourt corner; bench, bin and 2 bike racks near totem",
+    "catenary": "Twin parallel feeder circuits (gy+7.78 top wire + gy+7.36 side-bracket wire offset 0.42 m with sag 0.10 m) per span, plus deduped per-mast top cross-arm, side cross-arm and PorcelainInsulatorDE pin insulator",
+    "cars": "Fixed convex outward bevelled bumper collars + normals (front/rear), relocated lamps/grille/slats/license plate on chamfered end faces, 6-quad boxed side mirrors + stalk, chrome fuel-filler cap"
+  },
+  "cycle12_changes": {
+    "s2_headroom": "Courtyard back-face rows capped at 2 on tier-3; tier-3 pilasters only on even idx with first-bay lintel on odd idx; s2 2.1012 -> 2.0760 MiB (-25.9 KiB); s0 2.0668->2.0534, s1 2.0545->2.0313, s3 2.0635->2.0421",
+    "handrail": "Full-height step posts at every terrace drop + intermediate mid posts on long cells (>=3 m) along full west-walk handrail v -9..16.2",
+    "cars": "Chrome exhaust tip + dark bore at rear bumper corner; high-mount third brake-light strip across top of rear window",
+    "totem": "Brass corner stiles + copper accent band + light stone base panels wrapping both narrow side edges of Kirchweg wayfinding totem"
+  },
+  "cycle13_changes": {
+    "handrail": "Fixed top-rail bar orientation bug (dx=cell length, dz=0.055 width, dy=0.055 thick) so top rail is truly horizontal; step posts span full drop; cell-top newel heights; SW landing corner return rail along landing edge with end post + granite cap",
+    "kirchweg_gate_piers": "Twin ChurchSandstoneDE gate piers at south forecourt edge (u -1.8 / +1.8, v 19.05) with plinth, shaft, recessed StoneCorniceLightDE side panels, stringcourse, cap slab, pyramidal cap, brass orb + cross finial, MUTTERHAUSKIRCHE plaques facing street and forecourt",
+    "allee_info_stele": "Illuminated tram-stop information stele on s5 north Allee sidewalk at (4204.0,-6717.2): granite footing, DarkMetalFrameDE body, WILHELMSHOEHER ALLEE header + LINIEN 1 3 4 7 | KVG sign, lower NoticeBoardDE network plate, GalvSteel separator, LampLightDE top strip, brass cap",
+    "cars": "Dark rear license-plate recess frame (4 strips), chrome trunk badge above plate, front chrome emblem"
+  }
+}

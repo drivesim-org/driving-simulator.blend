@@ -72,12 +72,16 @@ def _load_font(size, bold=True):
     paths = (
         [
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf",
         ]
         if bold
         else [
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/TTF/DejaVuSans.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf",
         ]
     )
     for p in paths:
@@ -1506,6 +1510,7 @@ class MapScene:
             raise ValueError(f"Unsupported tree species: {species}")
         entry = {
             "id": str(tree_id),
+            "species": str(species),
             "glb": glb_map[species],
             "x": round(float(wx), 2),
             "z": round(float(wz), 2),

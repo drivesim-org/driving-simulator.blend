@@ -1,0 +1,132 @@
+{
+ "sector_id": "KS-091",
+ "name": "Harleshausen West / Daspel",
+ "district": "Harleshausen",
+ "tier": 3,
+ "cycle": 4,
+ "status": "in_progress",
+ "score": 8.9,
+ "audit_passed": true,
+ "glbs": [
+  {
+   "id": "ks091_habichtswald_school",
+   "size_mib": 1.999,
+   "verts": 44655,
+   "comps": 2212,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_west_sonnenhang",
+   "size_mib": 2.086,
+   "verts": 31982,
+   "comps": 2191,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_central_north_awo",
+   "size_mib": 2.166,
+   "verts": 50479,
+   "comps": 3752,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_central_south_daspel",
+   "size_mib": 2.102,
+   "verts": 37588,
+   "comps": 2675,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_east_sonnenhang_mid",
+   "size_mib": 2.184,
+   "verts": 43326,
+   "comps": 3400,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_east_clinic_harleshausen",
+   "size_mib": 2.067,
+   "verts": 48181,
+   "comps": 3497,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_east_harleshausen_mid",
+   "size_mib": 2.169,
+   "verts": 34771,
+   "comps": 2723,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks091_east_sonnenhang_south",
+   "size_mib": 2.02,
+   "verts": 32656,
+   "comps": 2448,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  }
+ ],
+ "total_native_trees": 527,
+ "buildings_modeled": 449,
+ "entries_registered": 535,
+ "metrics": {
+  "total_mib": 16.793,
+  "max_mib": 2.184,
+  "glb_count": 8,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": 6,
+  "cyrillic": false
+ },
+ "best_sheets": "renders/cycle_04/sheets/comparison_00_sv_commons_01.jpg",
+ "diag_overview": "renders/cycle_04/diag_overview_45deg.jpg",
+ "hero_diagnostics": {
+  "lookout_tower": "renders/cycle_04/diag_lookout_tower.jpg",
+  "lookout_tower_portal": "renders/cycle_04/diag_lookout_tower_portal.jpg",
+  "clinic_hero": "renders/cycle_04/diag_clinic_hero.jpg",
+  "wilhelm_retail": "renders/cycle_04/diag_wilhelm_retail.jpg",
+  "awo_furniture": "renders/cycle_04/diag_awo_furniture.jpg",
+  "hillside_stairs": "renders/cycle_04/diag_hillside_stairs.jpg"
+ },
+ "top_defects_cycle4": [
+  "Z3 central_north_awo forced into compact=True (side bays 1, primary floors<=2, 1 hedge) to fit 65 blds + AWO under 2.0 MiB; rebalance border buildings toward Z6a (0.30 MiB headroom) to restore full bays/erkers across Wilhelm-Fuehrer-Strasse.",
+  "Regular residential pitched roofs lack eaves gutters/downspouts; hip roofs need more dormers and regular blocks need balcony flower boxes for close-up realism.",
+  "East Sonnenhang mid/south (Z5/Z7) steep slopes still lack hillside entry stairs/aprons, and Daspel centre (Z4/Z5) lacks lightweight campus furniture (recycling bay, bike rack, extra benches/postbox).",
+  "Sidewalk/curb continuity gaps remain along several Rasenallee, Seebergstrasse and Sonnenhang frontage stretches where houses meet road embankment directly.",
+  "Retail frontage polish: add striped fabric awning shading accents, projecting blade signs, and recessed shop entry doors where facade width allows; GT has no real shop_name so trade names remain plausible placeholders."
+ ],
+ "top_defects_cycle5": [
+  "Regular pitched roofs still need wide-eave zinc gutters/downspouts and more hip-roof dormers on dense blocks.",
+  "Balcony flower boxes limited to hero mansard block; extend to regular blocks without exceeding 2.20 MiB.",
+  "Z3 (central_north_awo) at 2.166 MiB leaves little headroom for additional facade detail after compact=False restoration.",
+  "Steepest Sonnenhang stretches need retaining-wall/curb polish and tighter earth-to-curb transitions.",
+  "Retail storefronts could gain deeper recessed entry doors where facade width allows."
+ ]
+}

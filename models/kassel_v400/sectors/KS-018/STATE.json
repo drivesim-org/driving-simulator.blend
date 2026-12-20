@@ -1,0 +1,70 @@
+{
+ "sector_id": "KS-018",
+ "cycle": 5,
+ "score": 9.1,
+ "status": "in_progress",
+ "glbs": [
+  "docs/game_assets/landmarks/ks018_hero_palais.glb",
+  "docs/game_assets/landmarks/ks018_north_wehlheiden.glb",
+  "docs/game_assets/landmarks/ks018_north_east_blocks.glb",
+  "docs/game_assets/landmarks/ks018_west_rathaus.glb",
+  "docs/game_assets/landmarks/ks018_south_rosenkranz.glb"
+ ],
+ "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/sheets/comparison_00_sv_commons_01.jpg",
+ "best_renders": {
+  "overview_45deg": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/diag_overview_45deg.jpg",
+  "palais_hotel_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/sheets/comparison_00_sv_commons_01.jpg",
+  "tram_stop_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/sheets/comparison_02_sv_commons_03.jpg",
+  "garden_fountain_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/sheets/comparison_03_sv_commons_04.jpg",
+  "fountain_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/sheets/comparison_04_sv_commons_05.jpg",
+  "fes171_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/sheets/comparison_05_sv_commons_06.jpg",
+  "corridor_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/diag_corridor_01.jpg",
+  "corridor_02": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/diag_corridor_02.jpg",
+  "corridor_03": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/diag_corridor_03.jpg",
+  "junction_curb_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-018/renders/cycle_05/diag_junction_curb_01.jpg"
+ },
+ "audit": {
+  "glbs_pass": "5/5",
+  "errors": 0,
+  "warnings": 0,
+  "sizes_mib": {
+   "ks018_hero_palais": 3.2233,
+   "ks018_north_wehlheiden": 2.9499,
+   "ks018_north_east_blocks": 3.1718,
+   "ks018_west_rathaus": 3.0464,
+   "ks018_south_rosenkranz": 2.9085
+  },
+  "size_bytes": {
+   "ks018_hero_palais": 3379912,
+   "ks018_north_wehlheiden": 3093148,
+   "ks018_north_east_blocks": 3325856,
+   "ks018_west_rathaus": 3194392,
+   "ks018_south_rosenkranz": 3049784
+  },
+  "verts": {
+   "ks018_hero_palais": 81571,
+   "ks018_north_wehlheiden": 61748,
+   "ks018_north_east_blocks": 68279,
+   "ks018_west_rathaus": 61692,
+   "ks018_south_rosenkranz": 60759
+  },
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "native_trees": 274,
+  "sector_entries": 279,
+  "ks018_mask_overlaps": 0,
+  "baunatal_redzone_overlaps": 0,
+  "sacred_tha_present": "6/6",
+  "tree_close_outside": 0
+ },
+ "next_cycle_priorities": [
+  "Sunday Hotel / sv_commons_01: lift deep shadow under canopy (subtle light cove/brighter trim or wider bay) and add ground-level lobby detail; keep signs gold-crisp",
+  "Palais inner courtyard shaded walls: add pier rustication/balcony/ivy shadow relief so sv_commons_04 left wall reads richer",
+  "SW garden canopy: increase scale/density of corner tree clumps (while >=6.6m spacing) and verify overview canopy silhouette",
+  "Parkhaus: enlarge outer W fascia sign and add more interior deck contrast; consider portal opening toward FES",
+  "FES 171 roof crest: maintain strong silhouette from corridor; add subtle attic relief & check perimeter roof palette diversity in overview"
+ ],
+ "updated_at": "2026-12-20T16:47:37.056318+00:00"
+}

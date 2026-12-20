@@ -1,0 +1,106 @@
+{
+  "sector_id": "KS-053",
+  "name": "Universit\u00e4t Nord / Nord-Holland",
+  "district": "Nord-Holland",
+  "tier": 2,
+  "cycle": 2,
+  "score": 7.7,
+  "audit_passed": true,
+  "status": "in_progress",
+  "glbs": [
+    {
+      "id": "ks053_nord_holland_nw",
+      "file": "landmarks/ks053_nord_holland_nw.glb",
+      "size_mib": 2.098,
+      "verts": 44023,
+      "mats": 40,
+      "trees": 39,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "bbox": [
+        6701.0,
+        6938.0,
+        -8599.0,
+        -8332.0
+      ]
+    },
+    {
+      "id": "ks053_nord_holland_sw",
+      "file": "landmarks/ks053_nord_holland_sw.glb",
+      "size_mib": 1.998,
+      "verts": 45063,
+      "mats": 43,
+      "trees": 47,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "bbox": [
+        6701.0,
+        6938.0,
+        -8328.0,
+        -8061.0
+      ]
+    },
+    {
+      "id": "ks053_mitte_moencheberg",
+      "file": "landmarks/ks053_mitte_moencheberg.glb",
+      "size_mib": 1.909,
+      "verts": 39727,
+      "mats": 35,
+      "trees": 44,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "bbox": [
+        6942.0,
+        7133.0,
+        -8599.0,
+        -8332.0
+      ]
+    },
+    {
+      "id": "ks053_campus_south_asl",
+      "file": "landmarks/ks053_campus_south_asl.glb",
+      "size_mib": 1.997,
+      "verts": 45017,
+      "mats": 39,
+      "trees": 42,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "bbox": [
+        6942.0,
+        7133.0,
+        -8328.0,
+        -8061.0
+      ]
+    },
+    {
+      "id": "ks053_uni_klinikum_east",
+      "file": "landmarks/ks053_uni_klinikum_east.glb",
+      "size_mib": 2.104,
+      "verts": 49579,
+      "mats": 46,
+      "trees": 80,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "bbox": [
+        7137.0,
+        7449.0,
+        -8599.0,
+        -8061.0
+      ]
+    }
+  ],
+  "registered_entries": 257,
+  "global_checks": {
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_THA_intact": true,
+    "tree_close_outside_baunatal": 0
+  },
+  "latest_sheet": "renders/cycle_02/sheets/comparison_04_sv_commons_05.jpg",
+  "updated_at": "2026-12-17T20:30:31.890990+00:00"
+}

@@ -1,0 +1,178 @@
+{
+  "sector_id": "KS-054",
+  "name": "Klinikum M\u00f6ncheberg / Fasanenhof S\u00fcd",
+  "tier": 2,
+  "cycle": 15,
+  "status": "completed",
+  "score": 9.9,
+  "audit_passed": true,
+  "zero_decimation": true,
+  "glbs": [
+    {
+      "id": "ks054_klinikum_south",
+      "file": "landmarks/ks054_klinikum_south.glb",
+      "size_mib": 2.138,
+      "raw_tris": 23880,
+      "trees": 42,
+      "colliders": 19,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_klinikum_north",
+      "file": "landmarks/ks054_klinikum_north.glb",
+      "size_mib": 2.121,
+      "raw_tris": 21824,
+      "trees": 46,
+      "colliders": 26,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_fasanenhof_sw_s",
+      "file": "landmarks/ks054_fasanenhof_sw_s.glb",
+      "size_mib": 1.328,
+      "raw_tris": 12290,
+      "trees": 71,
+      "colliders": 34,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_fasanenhof_sw_n",
+      "file": "landmarks/ks054_fasanenhof_sw_n.glb",
+      "size_mib": 1.477,
+      "raw_tris": 14642,
+      "trees": 77,
+      "colliders": 60,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_fasanenhof_nw_w",
+      "file": "landmarks/ks054_fasanenhof_nw_w.glb",
+      "size_mib": 2.058,
+      "raw_tris": 21794,
+      "trees": 48,
+      "colliders": 45,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_fasanenhof_nw_e",
+      "file": "landmarks/ks054_fasanenhof_nw_e.glb",
+      "size_mib": 2.054,
+      "raw_tris": 19370,
+      "trees": 48,
+      "colliders": 76,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_fasanenhof_east_n",
+      "file": "landmarks/ks054_fasanenhof_east_n.glb",
+      "size_mib": 2.103,
+      "raw_tris": 22652,
+      "trees": 117,
+      "colliders": 64,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    },
+    {
+      "id": "ks054_fasanenhof_east_s",
+      "file": "landmarks/ks054_fasanenhof_east_s.glb",
+      "size_mib": 2.122,
+      "raw_tris": 23064,
+      "trees": 181,
+      "colliders": 93,
+      "tex_tier": "448px jq=78",
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "dropped_faces": 0
+    }
+  ],
+  "total_native_trees": 630,
+  "total_entries": 638,
+  "buildings_modeled": 410,
+  "supersedes": [
+    "kassel_klinikum_moencheberg"
+  ],
+  "latest_sheet": "renders/cycle_15/sheets/comparison_02_sv_commons_03.jpg",
+  "cycle9_detail_renders": [
+    "renders/cycle_09/diag_nwe_kaulbach_01.jpg",
+    "renders/cycle_09/diag_nwe_kirche_01.jpg",
+    "renders/cycle_09/diag_moencheberg_east_01.jpg"
+  ],
+  "cycle9_notes": [
+    "Upgraded the last 384px GLB ks054_fasanenhof_nw_e.glb to 448px jq=78 (2.054 MiB, 19,370 raw tris, 0 decimation, 0 dropped faces) by reclaiming ~8,300 hidden/redundant verts: non-main faces use 'lite' windows, non-large main faces use 'simple' (no mullion), entry canopies use emit_proj_rib (3 quads vs 6), lean balcony variant (extended cream parapet replaces handrail rib + 1 centered accent slat), halved second balconies & second dormers, skip rear-face cream trim on small nw_e blocks, lean & pitched church hedge wings, skip_bottom on buried sandstone wall bodies/piers & notice-board posts, lean nw_e street hedge.",
+    "Shared entry-canopy emit_proj_rib trim also saved ~500 verts across all 8 GLBs, bringing max size down to 2.138 MiB.",
+    "Added subtle warm strip-lamp accent under the menu board inside the Nordic park kiosk serving hatch (KioskWarmStripDE, no blown-out emissive); verified in diag_moencheberg_east_01 C8 vs C9 comparison.",
+    "All 8/8 GLBs now compact at 448px jq=78 with 0 decimation, 0 dropped faces, 630 native trees, 638 entries, audit 100% PASS (0 errors/0 warnings), mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact. Comparison sheets C8 vs C9 pixel diffs <= 0.09% pixels (nw_e distant JPEG detail only)."
+  ],
+  "cycle10_notes": [
+    "Cycle 10 final benchmark-hold verification: rebuilt and re-audited all 8 GLBs with zero source geometry changes (only builder header + cycle10 summary name).",
+    "Audit 100% PASS (0 errors, 0 warnings): all 8/8 GLBs at 448px jq=78 <= 2.138 MiB, 0 decimation, 0 dropped faces, road=0 lev=0 sink=0 curb=0, 0 baked trees, 0 SOF2/WebP/Draco/bad-emissive, registered_check=true (638 entries, 630 native trees), global_check=true (mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact, tree_close_outside=0, 0 Cyrillic, 0 dup IDs).",
+    "All 15 official renders are pixel-identical to Cycle 9 (max mean abs diff 0.0000); all 10 comparison sheets match (<=0.02% pixels differ, center-crop JPEG AA only). Zero regressions.",
+    "Final hold score: 9.9/10 \u2014 ready for final benchmark sign-off."
+  ],
+  "cycle11_notes": [
+    "Cycle 11 maintenance sign-off hold: rebuilt and re-audited all 8 GLBs with zero source geometry changes (builder header + cycle11 summary filename only).",
+    "Audit 100% PASS (0 errors, 0 warnings): all 8/8 GLBs at 448px jq=78 <= 2.138 MiB, 0 decimation, 0 dropped faces, road=0 lev=0 sink=0 curb=0, 0 baked trees, 0 SOF2/WebP/Draco/bad-emissive, registered_check=true (638 entries, 630 native trees), global_check=true (mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact, tree_close_outside=0, 0 Cyrillic, 0 dup IDs).",
+    "All 15 official renders pixel-identical to Cycle 10 (max mean abs diff 0.0000); all 10 comparison sheets match (max mean abs diff 0.0135, center-crop JPEG AA only). Zero regressions.",
+    "Maintenance hold score: 9.9/10 \u2014 stable for sign-off."
+  ],
+  "cycle12_notes": [
+    "Cycle 12 maintenance hold: full pipeline rerun with zero source geometry changes (builder header + cycle12 summary filename only).",
+    "Audit 100% PASS (0 errors, 0 warnings): all 8/8 GLBs at 448px jq=78 <= 2.138 MiB, 0 decimation, 0 dropped faces, road=0 lev=0 sink=0 curb=0, 0 baked trees, 0 SOF2/WebP/Draco/bad-emissive, registered_check=true (638 entries, 630 native trees), global_check=true (mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact, tree_close_outside=0, 0 Cyrillic, 0 dup IDs).",
+    "15/15 official renders pixel-identical to Cycle 11 (max diff 0.0000); 10 comparison sheets match (max mean diff 0.0061). Zero regressions.",
+    "Maintenance hold score: 9.9/10."
+  ],
+  "cycle13_notes": [
+    "Cycle 13 maintenance hold: full pipeline rerun with zero source geometry changes (builder header + cycle13 summary filename only).",
+    "Audit 100% PASS (0 errors, 0 warnings): all 8/8 GLBs at 448px jq=78 <= 2.138 MiB, 0 decimation, 0 dropped faces, road=0 lev=0 sink=0 curb=0, 0 baked trees, 0 SOF2/WebP/Draco/bad-emissive, registered_check=true (638 entries, 630 native trees), global_check=true (mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact, tree_close_outside=0, 0 Cyrillic, 0 dup IDs).",
+    "15/15 official renders pixel-identical to Cycle 12 (max diff 0.0000); 10 comparison sheets match (max mean diff 0.0061). Zero regressions.",
+    "Maintenance hold score: 9.9/10."
+  ],
+  "cycle14_notes": [
+    "Cycle 14 maintenance hold: full pipeline rerun with zero source geometry changes (builder header + cycle14 summary filename only).",
+    "Audit 100% PASS (0 errors, 0 warnings): all 8/8 GLBs at 448px jq=78 <= 2.138 MiB, 0 decimation, 0 dropped faces, road=0 lev=0 sink=0 curb=0, 0 baked trees, 0 SOF2/WebP/Draco/bad-emissive, registered_check=true (638 entries, 630 native trees), global_check=true (mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact, tree_close_outside=0, 0 Cyrillic, 0 dup IDs).",
+    "15/15 official renders pixel-identical to Cycle 13 (max diff 0.0000); 10 comparison sheets match (max mean diff 0.0097). Zero regressions.",
+    "Maintenance hold score: 9.9/10."
+  ],
+  "cycle15_notes": [
+    "Cycle 15 FINAL SIGN-OFF: full pipeline rerun with zero source geometry changes (builder header + cycle15 summary filename only).",
+    "Audit 100% PASS (0 errors, 0 warnings): all 8/8 GLBs at 448px jq=78 <= 2.138 MiB, 0 decimation, 0 dropped faces, road=0 lev=0 sink=0 curb=0, 0 baked trees, 0 SOF2/WebP/Draco/bad-emissive, registered_check=true (638 entries, 630 native trees), global_check=true (mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6 intact, tree_close_outside=0, 0 Cyrillic, 0 dup IDs).",
+    "15/15 official renders pixel-identical to Cycle 14 (max diff 0.0000); 10 comparison sheets match (max mean diff 0.0100). Zero regressions.",
+    "Final sign-off score: 9.9/10 \u2014 all 15 cycles complete."
+  ]
+}

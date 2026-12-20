@@ -1,0 +1,69 @@
+{
+  "sector_id": "KS-081",
+  "name": "Nordstadt West / Wolfhager Strasse Sued",
+  "tier": 3,
+  "district": "Nord-Holland",
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 8.9,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks081_west_kraftzentrale",
+      "file": "landmarks/ks081_west_kraftzentrale.glb",
+      "size_mib": 2.1875,
+      "verts": 41554,
+      "tris": 20436,
+      "buildings": 12,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks081_west_heilhaus_works",
+      "file": "landmarks/ks081_west_heilhaus_works.glb",
+      "size_mib": 2.1322,
+      "verts": 51700,
+      "tris": 25571,
+      "buildings": 24,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks081_north_henschel_halls",
+      "file": "landmarks/ks081_north_henschel_halls.glb",
+      "size_mib": 1.8866,
+      "verts": 44610,
+      "tris": 22012,
+      "buildings": 16,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks081_mid_rothenditmold",
+      "file": "landmarks/ks081_mid_rothenditmold.glb",
+      "size_mib": 2.176,
+      "verts": 52934,
+      "tris": 26337,
+      "buildings": 24,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks081_east_iee_diakom",
+      "file": "landmarks/ks081_east_iee_diakom.glb",
+      "size_mib": 2.1816,
+      "verts": 37013,
+      "tris": 18098,
+      "buildings": 13,
+      "road_hits": 0,
+      "levitation": 0
+    }
+  ],
+  "registered_entries": 145,
+  "native_trees": 140,
+  "latest_sheet": "models/kassel_v400/sectors/KS-081/renders/cycle_05/sheets/comparison_02_sv_commons_03.jpg",
+  "builder": "models/kassel_v400/sectors/KS-081/build/build_ks_081.py",
+  "cycle5_notes": "Cycle 5: 12 rooftop industrial boiler/exhaust stacks (stepped brick pedestals + tapered steel flues + bracing rings + rain crowns) on uLl7_N x2, uLl7_S, uLih x2, xneZ x2, 019LiU, xnf0, xnfO x2, xnfw; larger multi-face rooftop steel-frame signs (HENSCHEL WERK x3 faces, KRAFTZENTRALE x2, HENSCHEL x3, ROTHENDITMOLD x2 up to 4.3 m, WERK SUED x2); fire escapes thickened ~35-50% (rails/rungs/landings/beams) and expanded to ~14 incl. uLl7_N face2, uLl7_S face0, xneZ face4, xng3 face3 (cages, thick handrails); pipe-bridge piers upgraded with tall light-concrete plinths, yellow/black hazard stripe bands, galvanized leg sleeves and lighter steel truss; Zone D Henschel loading yard concrete pad with 5th box truck, 2 transformer cabinets, 6 dock bollards, 4 Z101 signs, 2 stacked ISO containers, sculpted orange counterbalance forklift, 2 extra parked vans (all with colliders), plus 4 new Zone A sidewalk strips (8 total). 5 disjoint GLBs 1.887-2.188 MiB; 0 road_hits/levitation/wheel_sink/curb_wavy; 0 errors; 145 entries; sacred THA 6/6. Visual score 8.9/10.",
+  "audit_json": "models/kassel_v400/sectors/KS-081/qa/audit_cycle_05.json",
+  "cycle4_score": 8.6
+}

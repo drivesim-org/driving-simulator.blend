@@ -1,0 +1,115 @@
+{
+  "sectorId": "KS-029",
+  "name": "Park Sch\u00f6nfeld Nord / Teichwiesen",
+  "tier": 2,
+  "district": "Vorderer Westen",
+  "cycle": 8,
+  "status": "in_progress",
+  "audit_passed": true,
+  "visual_score": 9.6,
+  "glbs": [
+    {
+      "file": "ks029_b1_sw_kreuzkirche.glb",
+      "size_mib": 2.1361,
+      "tris": 21143,
+      "verts": 41779,
+      "images": 32,
+      "materials": 69,
+      "texture_quality": "84/512"
+    },
+    {
+      "file": "ks029_b2_sw_uni_campus.glb",
+      "size_mib": 1.9622,
+      "tris": 23056,
+      "verts": 44297,
+      "images": 27,
+      "materials": 53,
+      "texture_quality": "84/512"
+    },
+    {
+      "file": "ks029_b3_s_luisen.glb",
+      "size_mib": 2.1619,
+      "tris": 24750,
+      "verts": 48509,
+      "images": 26,
+      "materials": 56,
+      "texture_quality": "84/512"
+    },
+    {
+      "file": "ks029_b4_n_koenigstor.glb",
+      "size_mib": 1.9221,
+      "tris": 21199,
+      "verts": 42440,
+      "images": 22,
+      "materials": 53,
+      "texture_quality": "84/512"
+    },
+    {
+      "file": "ks029_b5_n_sporthalle.glb",
+      "size_mib": 1.9736,
+      "tris": 22066,
+      "verts": 43853,
+      "images": 22,
+      "materials": 58,
+      "texture_quality": "84/512"
+    },
+    {
+      "file": "ks029_b6_s_wissenzentrum.glb",
+      "size_mib": 2.0777,
+      "tris": 23330,
+      "verts": 45775,
+      "images": 26,
+      "materials": 65,
+      "texture_quality": "84/512"
+    },
+    {
+      "file": "ks029_b7_e_awo_schools.glb",
+      "size_mib": 2.187,
+      "tris": 24951,
+      "verts": 49269,
+      "images": 26,
+      "materials": 56,
+      "texture_quality": "84/512"
+    }
+  ],
+  "audit_metrics": {
+    "road_hits": 0,
+    "levitation_count": 0,
+    "wheel_sink_count": 0,
+    "curb_wavy_count": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": true,
+    "registered_entries": 277,
+    "native_trees": 270,
+    "buildings_built": 226,
+    "buildings_total": 235,
+    "total_tris": 160495,
+    "total_verts": 315922,
+    "total_mib": 14.4206,
+    "bad_emissive_count": 0,
+    "progressive_jpeg_count": 0,
+    "webp_count": 0,
+    "draco_count": 0,
+    "baked_trees": 0
+  },
+  "best_sheets": [
+    "renders/cycle_08/diag_koenigstor_delivery.jpg",
+    "renders/cycle_08/diag_kreuzkirche_tower_spire.jpg",
+    "renders/cycle_08/diag_park_schoenfeld_spur.jpg",
+    "renders/cycle_08/diag_park_schoenfeld_pond.jpg",
+    "renders/cycle_08/diag_storefront_luisen.jpg",
+    "renders/cycle_08/diag_luisenstrasse_street.jpg",
+    "renders/cycle_08/sheets/comparison_04_sv_commons_05.jpg",
+    "renders/cycle_08/sheets/comparison_05_sv_commons_06.jpg"
+  ],
+  "next_cycle_priorities": [
+    "Soften hard-edged grass lawn overlay seams visible in Park Schoenfeld (diag_park_schoenfeld_spur) and smooth angular spur-path corner.",
+    "Trim B7 (2.187 MiB) and B3 (2.162 MiB) headroom by compacting minor props/trim so all GLBs stay comfortably <=2.18 MiB at 84/512.",
+    "Extend B4/B5/B6 Luisenstrasse cast-iron tree grates to remaining street trees and add subtle curb-side planter boxes.",
+    "Add a low timber boardwalk detail on pond north inlet and 1-2 additional waterfront informational signs near the spur.",
+    "Refine diag_koenigstor_delivery framing/lighting if any van proportions read boxy and add second delivery van visibility in B6.",
+    "Add subtle shopfront interior curtain/blind variation to remaining B3/B4 storefront bays."
+  ],
+  "updated_at": "2026-12-20T16:05:00Z"
+}

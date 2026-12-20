@@ -1,0 +1,61 @@
+{
+  "sector_id": "KS-017",
+  "name": "Wilhelmshöher Allee Mid-West",
+  "tier": 1,
+  "district": "Vorderer Westen",
+  "cycles_completed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "latest_cycle": 5,
+  "score": 9.0,
+  "status": "in_progress",
+  "audit_passed": true,
+  "bbox_world": [
+    4250,
+    4950,
+    -6950,
+    -6480
+  ],
+  "anchor_xz": [
+    4540,
+    -6660
+  ],
+  "glbs": [
+    "landmarks/ks017_wehlheider_platz_nw.glb",
+    "landmarks/ks017_rudolphsplatz_sw.glb",
+    "landmarks/ks017_allee_mitte_ne.glb",
+    "landmarks/ks017_gesundheitszentrum_ne.glb",
+    "landmarks/ks017_adventskirche_sw_se.glb",
+    "landmarks/ks017_fachgericht_se.glb"
+  ],
+  "metrics": {
+    "subblock_glbs": 6,
+    "max_glb_mib": 3.373,
+    "native_trees": 228,
+    "registered_entries": 234,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": true,
+    "full_512px_pbr": true
+  },
+  "superseded": [
+    "kassel_wilhelmshoeher_allee_mid_west"
+  ],
+  "builder": "build/build_ks_017.py",
+  "latest_sheet": "renders/cycle_05/sheets/comparison_00_sv_commons_01.jpg",
+  "next_cycle_focus": [
+    "Push near-field street camera realism: ground-floor reveal depth, door/window frames and shopfront interior detail on close-range blocks",
+    "Upgrade Fachgericht roof_box units with louvre panels/AC grilles and add standing-seam/parapet seam lines",
+    "Evaluate 1024 px sign atlas or larger hero fascias with budget raised/compacted differently so long names read from 40 m",
+    "Churchyard perimeter wall/pillar articulation & improved west rose-window framing",
+    "Refine compact parked car wheel/glass detail if budget allows (SW 3.373 MiB has ~77 KiB headroom)"
+  ]
+}

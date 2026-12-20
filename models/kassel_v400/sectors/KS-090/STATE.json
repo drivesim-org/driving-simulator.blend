@@ -1,0 +1,182 @@
+{
+ "sector_id": "KS-090",
+ "name": "Habichtswald Ost / Dörnberg Foothills",
+ "tier": 3,
+ "cycle": 6,
+ "score": 9.7,
+ "status": "in_progress",
+ "audit_passed": true,
+ "glbs": [
+  {
+   "id": "ks090_marstall_palace",
+   "file": "ks090_marstall_palace.glb",
+   "size_mib": 2.148,
+   "verts": 54720,
+   "tris": null,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "trees": 14,
+   "materials": 31
+  },
+  {
+   "id": "ks090_gewaechshaus_anzucht",
+   "file": "ks090_gewaechshaus_anzucht.glb",
+   "size_mib": 1.372,
+   "verts": 35017,
+   "tris": null,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "trees": 8,
+   "materials": 19
+  },
+  {
+   "id": "ks090_hotel_ensemble",
+   "file": "ks090_hotel_ensemble.glb",
+   "size_mib": 2.13,
+   "verts": 47435,
+   "tris": null,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "trees": 60,
+   "materials": 32
+  },
+  {
+   "id": "ks090_daspel_west",
+   "file": "ks090_daspel_west.glb",
+   "size_mib": 2.056,
+   "verts": 48171,
+   "tris": null,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "trees": 55,
+   "materials": 37
+  },
+  {
+   "id": "ks090_daspel_east",
+   "file": "ks090_daspel_east.glb",
+   "size_mib": 1.854,
+   "verts": 42749,
+   "tris": null,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "trees": 55,
+   "materials": 35
+  },
+  {
+   "id": "ks090_habichtswald_foothills",
+   "file": "ks090_habichtswald_foothills.glb",
+   "size_mib": 1.519,
+   "verts": 32709,
+   "tris": null,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0,
+   "trees": 400,
+   "materials": 20
+  }
+ ],
+ "total_entries": 598,
+ "tree_species_breakdown": {
+  "oak": 174,
+  "linden": 162,
+  "conifer": 134,
+  "birch": 122
+ },
+ "mask_overlaps": 0,
+ "baunatal_overlaps": 0,
+ "sacred_tha": "6/6",
+ "clear_trees_boxes": {
+  "ks090_marstall_palace": 2,
+  "ks090_gewaechshaus_anzucht": 3,
+  "ks090_hotel_ensemble": 3,
+  "ks090_daspel_west": 1,
+  "ks090_daspel_east": 1,
+  "ks090_habichtswald_foothills": 2
+ },
+ "hero_cameras_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/qa/cameras_hero_cycle_06.json",
+ "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/renders/cycle_06/sheets/comparison_09_sv_commons_10.jpg",
+ "render_dir": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/renders/cycle_06",
+ "audit_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/qa/audit_cycle_06.json",
+ "critique_log": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/qa/critique_log.md",
+ "architecture_notes": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/ARCHITECTURE_NOTES.md",
+ "next_priorities": [
+  "Daspel residential facades: add window surrounds/shutters & finer historic plaster detail on hero-visible houses near Hermann-Schafft-Weg",
+  "Grosses Gewaechshaus: optional ornamental white ridge statuary/cresting finials on central pavilion silhouette",
+  "Aquaedukt: trim final ~25% bottom-left edge grass in hero_aquaedukt_front via tighter framing if desired",
+  "Marstall: matching architrave treatment on east wing courtyard portal for symmetry",
+  "Verify 10 comparison sheets & overview after any future geometry edits; keep all 6 GLBs <=2.15 MiB zero decimation"
+ ],
+ "uncovered_stock_building_tris": 0,
+ "total_masks": 138,
+ "diag_cameras_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-090/qa/cameras_diag_c6.json",
+ "cycle5_highlights": [
+  "Marstall stock grey-rubble walls 100% masked (0 uncovered stock bldg tris), warm MarstallSandstoneDE plaster, lathe-turned urns & water shimmer",
+  "Grosses Gewaechshaus luminous ConservatoryGlassDE glazing + botanical silhouettes, front-grounded plinths, steps, gravel forecourt, clipped boxwood borders; duplicate generic box removed",
+  "Aquaedukt rebuilt along true ESE LoD2 chain: 8-bay arcade + detached tower ruin, 29 fallen blocks, widened glade & elevated hero cameras",
+  "Schlosshotel portico sandstone steps, cheek walls, balustrades, urn finials; sun hour 13.0 fixes dark right edge; clearTrees extended",
+  "New hero_daspel_gate_sign with bespoke legible StreetNameSignDE enamel sign + W1 gate; all 6 GLBs <= 2.15 MiB zero decimation"
+ ],
+ "glbs_info": {
+  "ks090_marstall_palace.glb": {
+   "size_mib": 2.1031,
+   "verts": 55638,
+   "tris": 27419,
+   "imgs": 25,
+   "mats": 29
+  },
+  "ks090_gewaechshaus_anzucht.glb": {
+   "size_mib": 1.3175,
+   "verts": 35017,
+   "tris": 17470,
+   "imgs": 13,
+   "mats": 19
+  },
+  "ks090_hotel_ensemble.glb": {
+   "size_mib": 2.0476,
+   "verts": 47435,
+   "tris": 23950,
+   "imgs": 37,
+   "mats": 32
+  },
+  "ks090_daspel_west.glb": {
+   "size_mib": 2.0586,
+   "verts": 50307,
+   "tris": 25211,
+   "imgs": 36,
+   "mats": 37
+  },
+  "ks090_daspel_east.glb": {
+   "size_mib": 1.7851,
+   "verts": 42749,
+   "tris": 21437,
+   "imgs": 34,
+   "mats": 35
+  },
+  "ks090_habichtswald_foothills.glb": {
+   "size_mib": 1.4493,
+   "verts": 33029,
+   "tris": 16597,
+   "imgs": 25,
+   "mats": 20
+  }
+ },
+ "cycle6_highlights": [
+  "Marstall: relocated ks090_tree_002 from (918,-7246) to lawn (926,-7188.5) eliminating top-left foreground overhang (TL lum 70.9->135.8); subtle warm bounce emissive [0.068,0.056,0.040] lifts shaded wings (mean 112->117.5); carved architrave, 9 dentils, raking cornice, sunburst rosette, 3 acroteria urns, portal jambs/lintels/consoles",
+  "GG: new ConservatoryGlassDE_c6 with 5 tall palm crowns/fronds & luminous sky; explicit vertical UV mapping via _quad_pts_uv/_tri_pts_uv fixes rotated tiling; central gable fills with palm crowns; wing eave projection/depth reduced (0.10/0.36) & base bounce lift (wing bases 136.5/139.7->139.7/140.4)",
+  "Aquaedukt: +16 fallen sandstone blocks (total 45) at tower foot/arcade east end verified off-asphalt; reframed front (BL 37.1->25.4%, BR 34.7->17.7%) & oblique (BL 27.4->11.4%, BR 19.0->1.0%)",
+  "Daspel W1: two clipped private hedge runs flank the Hermann-Schafft-Weg gate (safe_pt verified off 8m grid)",
+  "Merkur: closer E-SE hero camera (419.3,-7227.7, hdg -60, pitch 13.5, vfov 56) frames temple centered with clear right-side sky (0% tree overlap)",
+  "Budget: lightweight concrete_conc/granite_de/plaster_*_m/roof_metal_de variants + slate swap; all 6 GLBs <=2.103 MiB, zero decimation, 0 err/0 warn"
+ ]
+}

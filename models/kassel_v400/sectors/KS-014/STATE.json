@@ -1,0 +1,425 @@
+{
+  "sector_id": "KS-014",
+  "name": "Bebelplatz / Vorderer Westen",
+  "tier": 1,
+  "cycle": 6,
+  "status": "in_progress",
+  "score": 9.42,
+  "audit_passed": true,
+  "audit_json": "qa/audit_cycle_06.json",
+  "glbs": [
+    {
+      "id": "ks014_bebelplatz_hero",
+      "file": "landmarks/ks014_bebelplatz_hero.glb",
+      "size_mib": 3.4245,
+      "tris": 43684,
+      "verts": 86384,
+      "buildings": 54,
+      "trees": 25,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "images": 53,
+      "materials": 57
+    },
+    {
+      "id": "ks014_friedenskirche_hero",
+      "file": "landmarks/ks014_friedenskirche_hero.glb",
+      "size_mib": 3.3162,
+      "tris": 41226,
+      "verts": 82767,
+      "buildings": 50,
+      "trees": 26,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "images": 52,
+      "materials": 54
+    },
+    {
+      "id": "ks014_north_corridor",
+      "file": "landmarks/ks014_north_corridor.glb",
+      "size_mib": 2.828,
+      "tris": 26462,
+      "verts": 53088,
+      "buildings": 68,
+      "trees": 18,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "images": 40,
+      "materials": 35
+    },
+    {
+      "id": "ks014_elfbuchen_west",
+      "file": "landmarks/ks014_elfbuchen_west.glb",
+      "size_mib": 3.3727,
+      "tris": 34894,
+      "verts": 69848,
+      "buildings": 74,
+      "trees": 21,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "images": 35,
+      "materials": 31
+    },
+    {
+      "id": "ks014_elfbuchen_east",
+      "file": "landmarks/ks014_elfbuchen_east.glb",
+      "size_mib": 3.3167,
+      "tris": 33810,
+      "verts": 67922,
+      "buildings": 105,
+      "trees": 11,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "images": 37,
+      "materials": 34
+    },
+    {
+      "id": "ks014_east_beckett",
+      "file": "landmarks/ks014_east_beckett.glb",
+      "size_mib": 3.0848,
+      "tris": 38992,
+      "verts": 78332,
+      "buildings": 57,
+      "trees": 35,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "images": 45,
+      "materials": 42
+    }
+  ],
+  "total_native_trees": 136,
+  "buildings_modeled": 408,
+  "c4_features": {
+    "multiwings": {
+      "buildings": 17,
+      "wing_rects": 44,
+      "courtyard_infills": 7,
+      "ids": [
+        "way/38047668",
+        "way/37827090",
+        "way/67740643",
+        "way/50302508",
+        "way/38539298",
+        "way/37826319",
+        "way/37827086",
+        "way/67739640",
+        "Building_DEHE06180000tlbx",
+        "way/289211349",
+        "way/49068790",
+        "way/37246436",
+        "way/39973962",
+        "Building_DEHE06180000tld6",
+        "Building_DEHE06180000tl1E",
+        "way/36826784",
+        "Building_DEHE061800018NQU"
+      ],
+      "per_wing_colliders": true,
+      "party_self_id_isolated": true,
+      "primary_wing_ornate_secondary_lite": true
+    },
+    "corner_turrets_oriels": 13,
+    "grWenderzeit_courtyard_arches": [
+      {
+        "building": "way/37827088",
+        "face_center": [
+          4472.01,
+          -7062.53
+        ],
+        "plinth": 180.98
+      },
+      {
+        "building": "way/38047669",
+        "face_center": [
+          4479.28,
+          -7096.97
+        ],
+        "plinth": 181.58
+      },
+      {
+        "building": "way/42302824",
+        "face_center": [
+          4392.58,
+          -7134.18
+        ],
+        "plinth": 183.0
+      },
+      {
+        "building": "way/50301693",
+        "face_center": [
+          4363.47,
+          -7121.53
+        ],
+        "plinth": 183.63
+      }
+    ],
+    "hillside_aware_plinth": true,
+    "shopfronts": {
+      "Brotgarten": {
+        "bld": "way/37827086",
+        "face": "south",
+        "plinth": 182.11,
+        "sign_embedded": true,
+        "awning": "AwningCreamDE"
+      },
+      "Baecker Becker": {
+        "bld": "Building_DEHE06180000tlmN",
+        "face": "north-west",
+        "plinth": 189.32,
+        "sign_embedded": true,
+        "awning": "AwningRedDE"
+      },
+      "Presse Heinz": {
+        "bld": "way/39352650",
+        "face": "north",
+        "plinth": 188.75,
+        "sign_embedded": true,
+        "awning": "AwningRedDE"
+      },
+      "Getraenke Weber": {
+        "bld": "way/45727561",
+        "face": "north",
+        "plinth": 193.72,
+        "sign_embedded": true,
+        "awning": "AwningGreenDE",
+        "tiny_bypass": true
+      }
+    },
+    "bebelplatz_enrichment": {
+      "market_stalls": 5,
+      "extra_cafe_tables": 4,
+      "extra_parasols": 2,
+      "extra_planters": 2,
+      "stall_row_x": [
+        4384.6,
+        4390.2,
+        4395.8,
+        4401.4,
+        4406.9
+      ]
+    },
+    "d_elfw_gap_crossings": {
+      "RM_materials": [
+        "RM_AbsenkungDE",
+        "RM_TactilePadDE"
+      ],
+      "flush_aprons": [
+        "gap0",
+        "gap1",
+        "gap3",
+        "gap2_crossstreet"
+      ],
+      "tactile_pads": [
+        "gap0_x2",
+        "gap1_x2",
+        "gap2_x2",
+        "gap3_x2"
+      ],
+      "gap2_connector_ribbons": [
+        "elfGap2A_0 (s=0..9.15)",
+        "elfGap2B_0 (s=15.4..27.2)"
+      ],
+      "road_hits": 0,
+      "curb_wavy": 0
+    }
+  },
+  "hero_renders": [
+    "renders/cycle_06/hero_bebelplatz_market.jpg",
+    "renders/cycle_06/hero_bebelplatz_cafe.jpg",
+    "renders/cycle_06/hero_bebelplatz_kiosk_north.jpg",
+    "renders/cycle_06/hero_shop_brotgarten.jpg",
+    "renders/cycle_06/hero_shop_baecker_becker.jpg",
+    "renders/cycle_06/hero_shop_presse_heinz.jpg",
+    "renders/cycle_06/hero_shop_rossmann.jpg",
+    "renders/cycle_06/hero_shop_getraenke_weber.jpg",
+    "renders/cycle_06/hero_shop_buchhandlung.jpg",
+    "renders/cycle_06/hero_nonhero_shop_bay.jpg",
+    "renders/cycle_06/hero_shop_bay_c6.jpg",
+    "renders/cycle_06/hero_archway_bebel_south.jpg",
+    "renders/cycle_06/hero_archway_courtyard.jpg",
+    "renders/cycle_06/hero_archway_east_304.jpg",
+    "renders/cycle_06/hero_archway_east_362.jpg",
+    "renders/cycle_06/hero_turret_bebel_503.jpg",
+    "renders/cycle_06/hero_turret_bebel_378.jpg",
+    "renders/cycle_06/hero_wings_bebelplatz.jpg",
+    "renders/cycle_06/hero_wings_c6.jpg",
+    "renders/cycle_06/hero_stairs_hillside.jpg",
+    "renders/cycle_06/hero_d_elfw_gap0.jpg",
+    "renders/cycle_06/hero_d_elfw_gap2.jpg",
+    "renders/cycle_06/hero_friedenskirche_triple_dome.jpg",
+    "renders/cycle_06/hero_friedenskirche_clocks.jpg",
+    "renders/cycle_06/hero_friedenskirche_portal.jpg"
+  ],
+  "hero_cameras_json": "qa/hero_cameras_cycle_06.json",
+  "latest_sheet": "renders/cycle_06/sheets/comparison_02_sv_commons_03.jpg",
+  "top_defects_cycle5": [
+    "Brotgarten close-up (hero_shop_brotgarten.jpg) is heavily shadowed: south-facing shopfront sits on steep north-facing hillside wall with deep overhang/tree shadow, sign text barely legible; needs front-fill/emissive sign backing or camera from oblique SE angle and canopy lighting.",
+    "13 corner turrets visible on A/B/C/D corners but a few (way/50302508 w0/w2) overlap wing roof eaves slightly; refine corbel base heights on flat-roof blocks and add gutters/downspouts.",
+    "Courtyard Torbogen arches on way/38047669 & way/37827088 read well; way/42302824 & way/50301693 south-facing arches are partially in shade (60.7 mean) and their facade windows behind still show faintly through outer rings -> deepen recess and add stone step.",
+    "Bebelplatz market stalls read crisply in hero_bebelplatz_market but only 5 stalls/2 new umbrellas; south-east terrace still has flat empty paving edges -> add 2 more stalls, hanging festoon/string lights, litter bins.",
+    "Steep hillside buildings in E/F still use oriented rects for the ~10 largest buildings with >3m fall (e.g. Building_DEHE061800010Tc4 range 8.1m) -> true stepped plinth bases needed; native tree LOD entries still reference tree_*_lod1 only.",
+    "Ground-floor shopfront windows on non-named buildings remain mostly quad overlays; could add recessed 3D frames on the 20 most street-visible blocks."
+  ],
+  "c5_features": {
+    "unique_buildings_modeled": 357,
+    "duplicate_polygon_entries_skipped": 51,
+    "multiwings": {
+      "buildings": 30,
+      "c4_wing_rects": 44,
+      "c5_new_wing_blocks": 13,
+      "courtyard_infills": 7
+    },
+    "corner_turrets_oriels": 13,
+    "torbogen_arches": 6,
+    "steep_hillside_stepped_plinths": 36,
+    "nonhero_recessed_shopfront_bays": 25,
+    "bebelplatz_market": {
+      "stalls": 8,
+      "cafe_tables_on_stone_pads": 8,
+      "festoon_poles": 7,
+      "festoon_spans": 7,
+      "litter_bins": 4,
+      "new_trees_c5": 4,
+      "kiosk_pos": [
+        4376.5,
+        -7093.0
+      ]
+    },
+    "brotgarten": {
+      "hero_hour": 17.5,
+      "sign_bg": [
+        246,
+        230,
+        198
+      ],
+      "sign_fg": [
+        96,
+        48,
+        20
+      ],
+      "tree_013_relocated": "4505,-7090 -> 4496,-7086"
+    },
+    "c5_arch_face_spec": {
+      "way/42302824": [
+        4392.75,
+        -7114.73
+      ],
+      "way/50301693": [
+        4372.3,
+        -7114.56
+      ],
+      "way/38047669": [
+        4487.62,
+        -7090.42
+      ],
+      "way/37827088": [
+        4478.24,
+        -7052.03
+      ],
+      "way/304365269": [
+        4738.74,
+        -7169.75
+      ],
+      "way/36257888": [
+        4753.43,
+        -7258.79
+      ]
+    },
+    "audit_global": {
+      "entries": 36979,
+      "masks": 20446,
+      "mask_overlaps": 0,
+      "baunatal_overlaps": 0,
+      "sacred_THA": "6/6"
+    }
+  },
+  "top_defects_cycle6": [
+    "Bebelplatz tram rails (FSB) cross between café row z=-7076.5 and stalls; rail 710 at z=-7078.2 passes ~1m behind café pads and dominates foreground of hero_bebelplatz_market; add low planter/rail buffer or shift terrace north/west.",
+    "Relocated kiosk (4376.5,-7093) sits outside market hero frame; north-side Torbogen blocks way/42302824 & way/50301693 partly screened by linden canopies from plaza camera.",
+    "hero_archway_courtyard (67,71,60) and hero_turret_bebel_378 (52,56,59) are still dim (sun-facing away); switch to late-afternoon hour 17-18 or add warm stone highlight trim.",
+    "~55 remaining complex polygons (rect-fill<0.85) still oriented rectangles; 36 stepped-plinth hillside blocks lack visible street-side stair flights/railings.",
+    "All 136 native tree entries still reference tree_*_lod1.glb; unnamed ground floors mostly remain quad window overlays (25 recessed bays added); Baecker Becker/Presse Heinz/Rossmann hero cameras still shaded north walls.",
+    "Torbogen passage is 0.36m deep backed by dark wall, not a walk-through vaulted tunnel."
+  ],
+  "c6_features": {
+    "cafe_row_shift_z": -7075.8,
+    "cafe_track_buffer": "low granite kerb 0.24m high at z=-7077.55 x=4385.6..4408.4 + 6 dark-iron posts + 3-segment handrail y+0.84..0.89",
+    "multiwings_total_buildings": 42,
+    "c6_new_wings": 12,
+    "c6_hillside_entry_stairs": 10,
+    "c6_new_nonhero_recessed_bays": 12,
+    "nonhero_bays_configured": 40,
+    "new_hero_cameras": [
+      "hero_bebelplatz_kiosk_north",
+      "hero_shop_bay_c6",
+      "hero_wings_c6",
+      "hero_stairs_hillside"
+    ],
+    "brightened_cameras": {
+      "archway_courtyard": [
+        66.9,
+        70.6,
+        59.9,
+        116.1,
+        114.6,
+        93.3
+      ],
+      "turret_bebel_378": [
+        51.8,
+        56.3,
+        58.8,
+        75.5,
+        83.8,
+        97.8
+      ],
+      "shop_baecker_becker": [
+        58.3,
+        57.0,
+        48.9,
+        86.4,
+        89.5,
+        84.4
+      ],
+      "shop_presse_heinz": [
+        59.9,
+        65.9,
+        48.5,
+        66.4,
+        78.5,
+        70.5
+      ],
+      "shop_rossmann": [
+        62.6,
+        66.2,
+        43.3,
+        63.5,
+        76.3,
+        72.8
+      ]
+    },
+    "audit_global_entries": 38704,
+    "audit_masks": 20560,
+    "mask_overlaps": 0,
+    "sacred_THA": "6/6"
+  },
+  "top_defects_cycle7": [
+    "Brotgarten hero (hero_shop_brotgarten.jpg mean [72.7,69.4,73.2]): lower-left ~25% blocked by dark awning/canopy foreground + steep sidewalk low oblique; retry camera further out into street at hour 17.5-17.8 or trim awning depth.",
+    "hero_wings_c6.jpg: right edge partly screened by a street tree and bottom includes parked-car row; reframe the 4-wing way/49068614 block from a slightly higher side lane / offset crown.",
+    "Hillside stair flights narrow (~2.2m) and foreshortened; widen treads to 2.6m, lighter granite nosing contrast, add mid-landing for >1.8m drops (tliE, tln0).",
+    "Torbogen passage still 0.36m shallow relief backed by dark wall; add 2.5-3.5m vaulted walk-through tunnel with courtyard glimpse on 1-2 hero arches.",
+    "~40+ remaining complex polygons (rect-fill<0.85) still oriented rects; all 136 native trees still reference tree_*_lod1.glb only.",
+    "Recessed shopfront bays on ~37 of ~250 unnamed ground floors; rest still quad overlays. hero_shop_presse_heinz still modest (66,78,70) on shaded north wall.",
+    "Standard SV-truth sheets sv_commons_02/04/05/06/08/09/10 remain dark/hillside-green from fixed cameras (mean std 20-40); geometry fine but lighting angle/hour 11.5 gives dark reads."
+  ]
+}
