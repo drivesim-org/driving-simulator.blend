@@ -34,24 +34,24 @@
       "id": "bz_z4_altenbauna_streetscape",
       "glb": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
       "blend": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/z4_altenritter_ne/exports/bz_z4_altenbauna_streetscape.blend",
-      "size_mib": 2.894,
-      "verts": 57873,
-      "polys": 15662,
+      "size_mib": 2.536,
+      "verts": 48115,
+      "polys": 12897,
       "materials": 48,
       "hard_gates": {
         "path": "/home/user/Documents/driving-simulator.blend/docs/game_assets/landmarks/bz_z4_altenbauna_streetscape.glb",
         "errors": [],
-        "size_mib": 2.894,
-        "image_count": 23,
+        "size_mib": 2.536,
+        "image_count": 22,
         "mesh_count": 1,
-        "material_count": 38
+        "material_count": 33
       },
       "curb_slices": 779,
       "hedges": 18,
       "lamps": 8,
       "signals": 2,
       "signs": 3,
-      "hero_structures": 9,
+      "hero_structures": 3,
       "clear_trees": [
         {
           "minX": 960.0,
@@ -860,72 +860,6 @@
       "yawDeg": 91.36,
       "baseY": 203.32,
       "height": 3.35
-    },
-    {
-      "id": "z4_ne_kirch15_stepped_0",
-      "kind": "building",
-      "cx": 937.5,
-      "cz": -69.5,
-      "length": 23.0,
-      "width": 14.2,
-      "yawDeg": 88.8,
-      "baseY": 203.94,
-      "height": 16.35
-    },
-    {
-      "id": "z4_ne_kirch15_stepped_1",
-      "kind": "building",
-      "cx": 916.5,
-      "cz": -78.0,
-      "length": 30.0,
-      "width": 17.5,
-      "yawDeg": 88.8,
-      "baseY": 203.86,
-      "height": 20.65
-    },
-    {
-      "id": "z4_ne_kirch15_tower11f",
-      "kind": "building",
-      "cx": 946.0,
-      "cz": 20.5,
-      "length": 21.0,
-      "width": 16.2,
-      "yawDeg": 78.0,
-      "baseY": 204.04,
-      "height": 35.7
-    },
-    {
-      "id": "z4_ne_kirch15_flank_0",
-      "kind": "building",
-      "cx": 962.0,
-      "cz": 82.0,
-      "length": 24.0,
-      "width": 15.2,
-      "yawDeg": 78.0,
-      "baseY": 203.58,
-      "height": 18.18
-    },
-    {
-      "id": "z4_ne_kirch15_flank_1",
-      "kind": "building",
-      "cx": 955.0,
-      "cz": 56.0,
-      "length": 24.0,
-      "width": 15.5,
-      "yawDeg": 78.0,
-      "baseY": 203.62,
-      "height": 21.06
-    },
-    {
-      "id": "z4_ne_kirch15_flank_2",
-      "kind": "building",
-      "cx": 949.5,
-      "cz": 36.5,
-      "length": 19.5,
-      "width": 15.0,
-      "yawDeg": 78.0,
-      "baseY": 203.78,
-      "height": 23.94
     },
     {
       "id": "z4_ne_wiesental_park_edge_pavilion",

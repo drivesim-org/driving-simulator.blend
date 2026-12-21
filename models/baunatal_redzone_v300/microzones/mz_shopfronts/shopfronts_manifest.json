@@ -9,19 +9,19 @@
  "anchor_y": 213.5804,
  "radius": 2500.0,
  "glb": "landmarks/bz_redzone_shopfronts_plazas.glb",
- "glb_size_mib": 1.1609,
+ "glb_size_mib": 1.0163,
  "counts": {
-  "total_items": 45,
-  "cart_shelters": 6,
-  "pylons": 12,
+  "total_items": 39,
+  "cart_shelters": 4,
+  "pylons": 9,
   "flagpoles": 8,
   "light_columns": 8,
   "parasols": 4,
   "planters": 3,
-  "ev_stations": 4
+  "ev_stations": 3
  },
- "vertices": 26020,
- "triangles": 12514,
+ "vertices": 21692,
+ "triangles": 10398,
  "materials": [
   "SF_GalvSteelDE",
   "SF_ConcreteDE",
@@ -32,14 +32,14 @@
   "SF_PylonAtlasDE",
   "SF_BrassDE",
   "SF_FlagAtlasDE",
-  "SF_EvBayDE",
-  "SF_EVGreenPaintDE",
-  "SF_EvPanelDE",
   "SF_LightLensDE",
   "SF_ParasolFabricDE",
   "SF_TimberDE",
   "SF_SoilDE",
-  "SF_PlanterGreensMaskDE"
+  "SF_PlanterGreensMaskDE",
+  "SF_EvBayDE",
+  "SF_EVGreenPaintDE",
+  "SF_EvPanelDE"
  ],
  "items": [
   {
@@ -67,30 +67,6 @@
    "W": 1.35
   },
   {
-   "id": "sw_ecenter_south_1",
-   "kind": "cart_shelter",
-   "zone": "ECenter/South",
-   "x": 952.0,
-   "z": -36.5,
-   "yaw": 0,
-   "y_ref": 203.876,
-   "y_bot": 202.926,
-   "L": 2.5,
-   "W": 1.35
-  },
-  {
-   "id": "sw_ecenter_south_2",
-   "kind": "cart_shelter",
-   "zone": "ECenter/South",
-   "x": 955.5,
-   "z": -37.0,
-   "yaw": 0,
-   "y_ref": 203.839,
-   "y_bot": 202.889,
-   "L": 2.5,
-   "W": 1.35
-  },
-  {
    "id": "py_ecenter_lane",
    "kind": "pylon",
    "zone": "ECenter/Marktplatz",
@@ -99,18 +75,6 @@
    "yaw": 90,
    "y_ref": 207.41,
    "y_bot": 206.46,
-   "L": 1.0,
-   "W": 0.45
-  },
-  {
-   "id": "py_ecenter_south",
-   "kind": "pylon",
-   "zone": "ECenter/South",
-   "x": 963.0,
-   "z": -48.5,
-   "yaw": 0,
-   "y_ref": 203.782,
-   "y_bot": 202.832,
    "L": 1.0,
    "W": 0.45
   },
@@ -127,30 +91,6 @@
    "W": 0.45
   },
   {
-   "id": "py_marktplatz_zob_n",
-   "kind": "pylon",
-   "zone": "Marktplatz/ZOB-Outer",
-   "x": 722.0,
-   "z": 38.5,
-   "yaw": 0,
-   "y_ref": 209.215,
-   "y_bot": 208.265,
-   "L": 1.0,
-   "W": 0.45
-  },
-  {
-   "id": "py_marktplatz_zob_e",
-   "kind": "pylon",
-   "zone": "Marktplatz/ZOB-Outer",
-   "x": 667.0,
-   "z": 77.0,
-   "yaw": 0,
-   "y_ref": 210.981,
-   "y_bot": 210.031,
-   "L": 1.0,
-   "W": 0.45
-  },
-  {
    "id": "fl_markt_lane_1",
    "kind": "flagpole",
    "zone": "ECenter/Marktplatz",
@@ -161,18 +101,6 @@
    "y_bot": 204.451,
    "L": 0.6,
    "W": 0.6
-  },
-  {
-   "id": "ev_ecenter_south",
-   "kind": "ev_station",
-   "zone": "ECenter/South",
-   "x": 961.0,
-   "z": -48.0,
-   "yaw": 0,
-   "y_ref": 203.791,
-   "y_bot": 202.841,
-   "L": 1.5,
-   "W": 1.5
   },
   {
    "id": "lc_ecenter_lane_1",

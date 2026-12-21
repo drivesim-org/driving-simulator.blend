@@ -580,14 +580,79 @@ def build_east_towers_v11(T):
 
     out_lines = []
     skip_tower_956 = False
+    skip_until_seed = None
     for ln in fn_lines:
+        if skip_until_seed is not None:
+            if skip_until_seed in ln:
+                skip_until_seed = None
+            continue
         if skip_tower_956:
             skip_tower_956 = False
             if "seed=9216" in ln:
                 continue
+        # Remove road-overlapping rectangular parking patch & stripes over curved FSB Maximilian-Kolbe Parking loop
+        if ("add_terrain_surface_patch(ab, ts, 806.0, -66.0, 864.0, -44.0" in ln
+                or "add_parking_stripes_world(ab, ts, 810.0, -63.0," in ln
+                or "add_parking_stripes_world(ab, ts, 810.0, -52.0," in ln
+                or "add_terrain_surface_patch(ab, ts, 868.0, -108.0, 898.0, -56.0" in ln
+                or "add_parking_stripes_world(ab, ts, 871.0, -104.0," in ln):
+            continue
+        # Trim northern courtyard paving & southern parking patches off live FSB access roads
+        if "add_terrain_surface_patch(ab, ts, 896.0, -138.0, 948.0, -50.0" in ln:
+            ln = ln.replace("896.0, -138.0, 948.0, -50.0", "896.0, -112.0, 946.0, -52.0")
+        if "add_terrain_surface_patch(ab, ts, 846.0, 44.0, 932.0, 114.0" in ln:
+            continue
+        if "add_parking_stripes_world(ab, ts, 854.0, 48.0," in ln or "add_parking_stripes_world(ab, ts, 854.0, 58.0," in ln:
+            continue
+        if "add_terrain_surface_patch(ab, ts, 842.0, 14.0, 944.0, 24.0" in ln:
+            continue
+        # Move tower_916_-124 off north access road onto real OSM north & NE wings of U-block (0% asphalt!)
+        if "add_3d_flat_hero_tower(ab, ts, 916.0, -124.0," in ln:
+            out_lines.append('    add_3d_flat_hero_tower(ab, ts, 921.5, -104.5, 34.0, 12.2, 16.8, 0.0, M["WhiteStucco"], M["RevealAO"], M["FlatGravel"], M["TealBalc"], MAT_CONCRETE,\n')
+            out_lines.append('                           frame_mat=MAT_WHITE, glass_mat=MAT_DARKGLASS, n_floors=5, balcony_mat=M["TealBalc"], balcony_sides=("+v", "-v"),\n')
+            out_lines.append('                           balcony_flower_mat=M["FlowerMix"], balcony_every=2, add_penthouse=True, add_entrance_canopy=True, seed=9210)\n')
+            out_lines.append('    add_3d_flat_hero_tower(ab, ts, 939.0, -123.5, 24.0, 10.2, 16.8, 90.0, M["WhiteStucco"], M["RevealAO"], M["FlatGravel"], M["TealBalc"], MAT_CONCRETE,\n')
+            out_lines.append('                           frame_mat=MAT_WHITE, glass_mat=MAT_DARKGLASS, n_floors=5, balcony_mat=M["TealBalc"], balcony_sides=("+v", "-v"),\n')
+            out_lines.append('                           balcony_flower_mat=M["FlowerMix"], balcony_every=2, add_penthouse=False, add_entrance_canopy=False, seed=9213)\n')
+            skip_until_seed = "seed=9210"
+            continue
         if "add_3d_flat_hero_tower(ab, ts, 956.0, -70.5," in ln:
             out_lines.append('    add_parking_garage_east(ab, ts, 956.0, -70.5, 36.0, 16.8, 88.0, M)\n')
             skip_tower_956 = True
+            continue
+        # Align Shell shop onto OSM cx=976.3 away from Kirchbaunaer carriageway
+        if "c10 = ts.to_local(982.0, -189.0)" in ln:
+            ln = ln.replace("982.0, -189.0", "977.0, -189.0")
+        # Trim duerer_816_38 and garages off live FSB road asphalt (fix flipped garage yaws to match OSM!)
+        if "add_3d_pitched_hero_building(ab, ts, 816.5, 38.0, 42.0, 13.4," in ln:
+            ln = ln.replace("816.5, 38.0, 42.0, 13.4,", "815.5, 37.5, 38.0, 12.4,")
+        if "add_garage_row_world(ab, ts, 782.5, 47.5, 25.0, 6.4," in ln:
+            ln = ln.replace("782.5, 47.5, 25.0, 6.4,", "782.2, 47.5, 24.5, 5.6,")
+        if "add_garage_row_world(ab, ts, 885.5, 73.0, 21.0, 6.8, -12.0," in ln:
+            ln = ln.replace("885.5, 73.0, 21.0, 6.8, -12.0,", "885.5, 73.2, 20.0, 6.0, 14.0,")
+        if "add_garage_row_world(ab, ts, 890.0, 86.5, 18.0, 6.8, -18.0," in ln:
+            ln = ln.replace("890.0, 86.5, 18.0, 6.8, -18.0,", "890.0, 86.4, 17.5, 6.0, 18.7,")
+        if "add_garage_row_world(ab, ts, 846.5, 91.5, 17.0, 6.2," in ln:
+            ln = ln.replace("846.5, 91.5, 17.0, 6.2,", "846.7, 91.5, 16.5, 5.6,")
+        if "add_garage_row_world(ab, ts, 862.0, 109.5, 18.0, 6.4,  6.0," in ln:
+            ln = ln.replace("862.0, 109.5, 18.0, 6.4,  6.0,", "861.5, 109.7, 17.5, 5.8, -8.4,")
+        if "add_garage_row_world(ab, ts, 1020.0, -89.0, 26.0, 6.8," in ln:
+            ln = ln.replace("1020.0, -89.0, 26.0, 6.8,", "1020.0, -89.5, 25.0, 6.0,")
+        # Fix east_1034_1 off Kirchbaunaer road onto exact OSM L-building wings (0% road hit!)
+        if "add_3d_pitched_hero_building(ab, ts, 1034.0, 1.0, 38.0, 14.5," in ln:
+            out_lines.append('    add_3d_pitched_hero_building(ab, ts, 1040.0, 2.0, 32.0, 13.5, 9.6, 13.4, 13.5, M["SoftOchre"], M["RevealAO"], M["TerraRoof"], MAT_CONCRETE,\n')
+            out_lines.append('                                 n_floors=3, add_balconies=True, balc_parapet_mat=MAT_WHITE, add_chimneys=True, seed=9244)\n')
+            out_lines.append('    add_3d_pitched_hero_building(ab, ts, 1028.0, 2.0, 34.0, 12.5, 9.6, 13.4, 103.5, M["SoftOchre"], M["RevealAO"], M["TerraRoof"], MAT_CONCRETE,\n')
+            out_lines.append('                                 n_floors=3, add_balconies=False, add_chimneys=True, seed=9245)\n')
+            skip_until_seed = "seed=9244"
+            continue
+        # Trim road-crossing hedges off live asphalt
+        if "add_sculpted_3d_hedge(ab, ts, 806.0, -43.2, 864.0, -43.2," in ln:
+            out_lines.append('    add_organic_formhecke_world(ab, ts, 806.0, -43.2, 840.0, -43.2, M["HedgeDark"], M["HedgeLit"], h=1.20, w=0.78, seed=9251, card_sz=1.10)\n')
+            continue
+        if "add_sculpted_3d_hedge(ab, ts, 848.0, 14.0, 938.0, 14.0," in ln:
+            out_lines.append('    add_organic_formhecke_world(ab, ts, 848.0, 14.0, 868.0, 14.0, M["HedgeDark"], M["HedgeLit"], h=1.15, w=0.75, seed=9252, card_sz=1.10)\n')
+            out_lines.append('    add_organic_formhecke_world(ab, ts, 918.0, 14.0, 938.0, 14.0, M["HedgeDark"], M["HedgeLit"], h=1.15, w=0.75, seed=9254, card_sz=1.10)\n')
             continue
         if ln.startswith("def build_v7_east_towers(T):"):
             out_lines.append("def build_east_towers_v11_exec(T):\n")

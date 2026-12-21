@@ -65,21 +65,17 @@ OUT_DIR = os.path.join(BASE_DIR, "exports")
 OUT_GLB = os.path.join(OUT_DIR, f"{LID}.glb")
 OUT_MANIFEST = os.path.join(BASE_DIR, "shopfronts_manifest.json")
 
-# Exact 45 verified item placements (zero errors against RedZoneMask, GM_ASPHALT,
+# Verified item placements (zero errors against RedZoneMask, GM_ASPHALT,
 # FSB buildings, existing GLB footprints, furniture, THA 5-7, ZOB inner).
+# Note: phantom Maximilian-Kolbe-Strasse cart shelters, P-ARENA pylon, EV bay,
+# and misplaced residential Carl-Bantzer pylons removed after Z5 reality audit.
 ITEMS = [
     # --- Herkules E-Center / Marktplatz Civic ---
     {"id": "sw_ecenter_lane_1",  "kind": "cart_shelter", "x": 876.0,  "z": -207.0,  "yaw": 90, "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/Marktplatz"},
     {"id": "sw_ecenter_lane_2",  "kind": "cart_shelter", "x": 876.0,  "z": -190.0,  "yaw": 90, "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/Marktplatz"},
-    {"id": "sw_ecenter_south_1", "kind": "cart_shelter", "x": 952.0,  "z": -36.5,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "red",       "zone": "ECenter/South"},
-    {"id": "sw_ecenter_south_2", "kind": "cart_shelter", "x": 955.5,  "z": -37.0,   "yaw": 0,  "L": 2.5,  "W": 1.35, "style": "blue",      "zone": "ECenter/South"},
     {"id": "py_ecenter_lane",    "kind": "pylon",        "x": 875.5,  "z": -220.0,  "yaw": 90, "L": 1.0,  "W": 0.45, "panel": "ECENTER",    "H": 4.15, "zone": "ECenter/Marktplatz"},
-    {"id": "py_ecenter_south",   "kind": "pylon",        "x": 963.0,  "z": -48.5,   "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "PARKEN",     "H": 3.85, "zone": "ECenter/South"},
     {"id": "py_marktplatz_west", "kind": "pylon",        "x": 614.0,  "z": -174.0,  "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "MARKTPLATZ", "H": 4.05, "zone": "Marktplatz/West"},
-    {"id": "py_marktplatz_zob_n","kind": "pylon",        "x": 722.0,  "z": 38.5,    "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "STADTMITTE", "H": 4.10, "zone": "Marktplatz/ZOB-Outer"},
-    {"id": "py_marktplatz_zob_e","kind": "pylon",        "x": 667.0,  "z": 77.0,    "yaw": 0,  "L": 1.0,  "W": 0.45, "panel": "ZOB",        "H": 3.95, "zone": "Marktplatz/ZOB-Outer"},
     {"id": "fl_markt_lane_1",    "kind": "flagpole",     "x": 865.5,  "z": -168.0,  "yaw": 0,  "L": 0.6,  "W": 0.6,  "banner": "ECENTER",   "banner_dir": [1.0, 0.0], "H": 7.6, "zone": "ECenter/Marktplatz"},
-    {"id": "ev_ecenter_south",   "kind": "ev_station",   "x": 961.0,  "z": -48.0,   "yaw": 0,  "L": 1.5,  "W": 1.5,  "zone": "ECenter/South"},
     {"id": "lc_ecenter_lane_1",  "kind": "light_column", "x": 875.5,  "z": -198.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.7,  "zone": "ECenter/Marktplatz"},
     {"id": "lc_ecenter_lane_2",  "kind": "light_column", "x": 875.5,  "z": -183.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.7,  "zone": "ECenter/Marktplatz"},
     {"id": "lc_markt_west_1",    "kind": "light_column", "x": 639.0,  "z": -174.0,  "yaw": 0,  "L": 0.45, "W": 0.45, "H": 4.7,  "zone": "Marktplatz/West"},

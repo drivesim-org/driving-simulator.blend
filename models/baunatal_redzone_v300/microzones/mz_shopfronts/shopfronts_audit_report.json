@@ -1,11 +1,11 @@
 {
  "id": "bz_redzone_shopfronts_plazas",
  "errors": [],
- "size_mib": 1.1609,
+ "size_mib": 1.0163,
  "glb_report": {
   "path": "/home/user/Documents/driving-simulator.blend/models/baunatal_redzone_v300/microzones/mz_shopfronts/exports/bz_redzone_shopfronts_plazas.glb",
   "errors": [],
-  "size_mib": 1.161,
+  "size_mib": 1.016,
   "image_count": 18,
   "mesh_count": 1,
   "material_count": 17
@@ -14,7 +14,7 @@
  "image_count": 18,
  "normal_materials": 4,
  "polycarb_blend_doublesided": true,
- "vertices": 26020,
+ "vertices": 21692,
  "primitives": 17,
  "tha57_vertex_hits": 0,
  "zob_inner_vertex_hits": 0,
@@ -30,16 +30,16 @@
  "own_mask_overlaps": 0,
  "registered_entries": 2521,
  "counts": {
-  "total_items": 45,
-  "cart_shelters": 6,
-  "pylons": 12,
+  "total_items": 39,
+  "cart_shelters": 4,
+  "pylons": 9,
   "flagpoles": 8,
   "light_columns": 8,
   "parasols": 4,
   "planters": 3,
-  "ev_stations": 4
+  "ev_stations": 3
  },
- "total_items": 45,
+ "total_items": 39,
  "anchor_xz": [
   389.25,
   -222.55
@@ -68,26 +68,6 @@
    "d_ctx_glb_m": 1.83
   },
   {
-   "id": "sw_ecenter_south_1",
-   "kind": "cart_shelter",
-   "x": 952.0,
-   "z": -36.5,
-   "bottom_y": 202.889,
-   "fsb_min": 203.867,
-   "levitation_gap_m": -0.9778,
-   "d_ctx_glb_m": 6.39
-  },
-  {
-   "id": "sw_ecenter_south_2",
-   "kind": "cart_shelter",
-   "x": 955.5,
-   "z": -37.0,
-   "bottom_y": 202.889,
-   "fsb_min": 203.838,
-   "levitation_gap_m": -0.9496,
-   "d_ctx_glb_m": 7.32
-  },
-  {
    "id": "py_ecenter_lane",
    "kind": "pylon",
    "x": 875.5,
@@ -96,16 +76,6 @@
    "fsb_min": 207.409,
    "levitation_gap_m": -0.9489,
    "d_ctx_glb_m": 6.28
-  },
-  {
-   "id": "py_ecenter_south",
-   "kind": "pylon",
-   "x": 963.0,
-   "z": -48.5,
-   "bottom_y": 202.832,
-   "fsb_min": 203.782,
-   "levitation_gap_m": -0.9499,
-   "d_ctx_glb_m": 1.31
   },
   {
    "id": "py_marktplatz_west",
@@ -118,26 +88,6 @@
    "d_ctx_glb_m": 99.0
   },
   {
-   "id": "py_marktplatz_zob_n",
-   "kind": "pylon",
-   "x": 722.0,
-   "z": 38.5,
-   "bottom_y": 208.265,
-   "fsb_min": 209.215,
-   "levitation_gap_m": -0.9499,
-   "d_ctx_glb_m": 3.78
-  },
-  {
-   "id": "py_marktplatz_zob_e",
-   "kind": "pylon",
-   "x": 667.0,
-   "z": 77.0,
-   "bottom_y": 210.031,
-   "fsb_min": 210.945,
-   "levitation_gap_m": -0.914,
-   "d_ctx_glb_m": 2.72
-  },
-  {
    "id": "fl_markt_lane_1",
    "kind": "flagpole",
    "x": 865.5,
@@ -146,16 +96,6 @@
    "fsb_min": 205.35,
    "levitation_gap_m": -0.899,
    "d_ctx_glb_m": 4.09
-  },
-  {
-   "id": "ev_ecenter_south",
-   "kind": "ev_station",
-   "x": 961.0,
-   "z": -48.0,
-   "bottom_y": 202.832,
-   "fsb_min": 203.677,
-   "levitation_gap_m": -0.8453,
-   "d_ctx_glb_m": 0.71
   },
   {
    "id": "lc_ecenter_lane_1",
@@ -499,5 +439,5 @@
   }
  ],
  "ok": true,
- "elapsed_s": 75.7
+ "elapsed_s": 8.5
 }

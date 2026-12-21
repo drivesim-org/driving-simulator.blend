@@ -2862,15 +2862,7 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
     add_organic_hedge_world(1001.2, -106.5, 1000.4, -84.0, width=1.95, height=2.38, seed=12109)
     add_organic_hedge_world(997.6,  -88.5, 997.1, -66.0, width=1.10, height=1.22, seed=12108)
 
-    # Crisp white 3-story flat-roofed narrow gable corner peeking cleanly behind the birch & first streetlamp on LEFT (leaving #111 open sky above bushes!)
-    el121_cx, el121_cz, el121_L, el121_W, el121_yaw = 1011.5, -51.5, 8.8, 8.6, math.radians(88.0)
-    if not guard.hits_obb(el121_cx, el121_cz, el121_L + 0.8, el121_W + 0.8, el121_yaw, margin_m=0.40):
-        uel, nel = zb.wing_basis(el121_yaw)
-        z_min_el, _, z_mid_el = zb.sample_wing_z(ts, el121_cx, el121_cz, el121_L, el121_W, el121_yaw)
-        ellx, elly = zb.w2l_xy(ts, el121_cx, el121_cz)
-        cel = Vector((ellx, elly, 0.0))
-        ab.add_obox(cel, uel, nel, -el121_L * 0.5, el121_L * 0.5, -el121_W * 0.5, el121_W * 0.5, z_min_el - SKIRT_DEPTH, z_mid_el + 8.6, M["TOWER_WHITE"], uv=3.0)
-        zb.add_flat_roof_parapet(ab, cel, uel, nel, el121_L * 0.5 + 0.08, el121_W * 0.5 + 0.08, z_mid_el + 8.6, M["PH_DARK_CURB"], M["ANTHRACITE"], ph=0.22)
+    # Note: el121_cx=(1011.5,-51.5) omitted — empty lawn (0% OSM) inside Z5 East Towers sector.
 
     # Continuous dense opaque dark-green clipped hedge on RIGHT of step_121_shot_1 (west side of Kirchbaunaer Str, ~1.34 m! #110!)
     add_organic_hedge_world(976.5, -104.5, 975.2, -76.0, width=1.26, height=1.34, seed=12103)
@@ -2949,149 +2941,13 @@ def build_w6a_streetscape_and_kirch15(data, collisions, guard):
             car_c = c_cp + u_cp * s_m + UP * (lz_b + 0.06)
         pass  # baked procedural car removed per strict zero-baked-car rule
 
-    # Utility garage pavilion with GarageDoorSteelDE beside carport courtyard (x=961.2, z=-58.5)!
-    ug_wx, ug_wz = 961.2, -58.5
-    if not guard.hits_obb(ug_wx, ug_wz, 4.8, 4.0, cp_yaw, margin_m=0.30):
-        ug_lx, ug_ly = zb.w2l_xy(ts, ug_wx, ug_wz)
-        ug_lz = ts.surface_y(ug_wx, ug_wz, mode="max_ground") - ts.anc_y
-        ug_c = Vector((ug_lx, ug_ly, 0.0))
-        ab.add_obox(ug_c, u_cp, n_cp, -2.4, 2.4, -2.0, 2.0, ug_lz - 2.0, ug_lz + 2.75, M["TOWER_GREY"], uv=2.4)
-        ab.add_obox(ug_c - n_cp * 2.02 + UP * (ug_lz + 1.22), u_cp, -n_cp, -1.30, 1.30, 0.0, 0.06, -2.30, 1.08, M["GARAGE_DOOR"], uv=2.4, skip_bottom=False)
-
+    # Note: utility garage at (961.2,-58.5), duplicate k15_blocks at (937.5,-69.5)/(916.5,-78.0),
+    # and misplaced skyline tower/flanks at X=937..962, Z=-46..+82 removed: those footprints
+    # belong to zob_sector_east_towers (multi-storey car park + U-block towers + chevron tower)
+    # and previously overlapped roads/buildings in Z5.
     collisions.append(zb.make_obb_record("z4_ne_kirch15_carport", "canopy", cp_cx, cp_cz, cp_L, cp_W, cp_yaw, cp_lz + ts.anc_y, 3.35))
     clear_trees.append({"minX": 960.0, "maxX": 1002.0, "minZ": -125.0, "maxZ": -44.0})
     stats["hero_structures"] += 1
-
-    # 1C. 15 KIRCHBAUNAER STRASSE STEPPED 4-TO-5F CRISP WHITE MODERNIST ENSEMBLE (#109 right!)
-    #     Placed at true setback (x=937.5, z=-69.5) so open sky appears over the left & center of the wave carport
-    #     while the 4F white stepped apartment block rises at the exact right-edge horizon of step_121_shot_1!
-    k15_blocks = [
-        (937.5, -69.5, 23.0, 14.2, 88.8, 4, True, False),
-        (916.5, -78.0, 30.0, 17.5, 88.8, 5, True, True),
-    ]
-    for sw_i, (scx, scz, sL, sW, syaw_d, s_fl, s_pent, s_teal) in enumerate(k15_blocks):
-        syaw = math.radians(syaw_d)
-        if guard.hits_obb(scx, scz, sL + 0.8, sW + 0.8, syaw, margin_m=0.35):
-            continue
-        u_sw, n_sw = zb.wing_basis(syaw)
-        hl_s, hw_s = sL * 0.5, sW * 0.5
-        z_min_s, _, z_mid_s = zb.sample_wing_z(ts, scx, scz, sL, sW, syaw)
-        slx, sly = zb.w2l_xy(ts, scx, scz)
-        cs = Vector((slx, sly, 0.0))
-        fh_s = 2.95
-        h_body_s = 0.70 + s_fl * fh_s + (1.25 if sw_i == 0 else 2.60)
-        ab.add_obox(cs, u_sw, n_sw, -hl_s, hl_s, -hw_s, hw_s, z_min_s - SKIRT_DEPTH, z_mid_s + 0.70, M["TOWER_GREY"], uv=2.8)
-        ab.add_obox(cs, u_sw, n_sw, -hl_s, hl_s, -hw_s, hw_s, z_mid_s + 0.70, z_mid_s + h_body_s, M["TOWER_WHITE"], uv=3.2)
-        zb.add_flat_roof_parapet(ab, cs, u_sw, n_sw, hl_s, hw_s, z_mid_s + h_body_s, M["PH_DARK_CURB"], M["ANTHRACITE"], ph=0.32)
-        if s_pent:
-            # Stepped upper recessed penthouse story (exact step_121_shot_1 top-right!)
-            ab.add_obox(cs + u_sw * (hl_s * 0.16), u_sw, n_sw, -hl_s * 0.54, hl_s * 0.54, -hw_s * 0.76, hw_s * 0.76, z_mid_s + h_body_s, z_mid_s + h_body_s + 2.65, M["TOWER_WHITE"], uv=2.8)
-            zb.add_flat_roof_parapet(ab, cs + u_sw * (hl_s * 0.16), u_sw, n_sw, hl_s * 0.54, hw_s * 0.76, z_mid_s + h_body_s + 2.65, M["PH_DARK_CURB"], M["ANTHRACITE"], ph=0.24)
-        if s_teal:
-            e_side = _pick_road_side(u_sw, n_sw, scx, scz, 990.0, scz)
-            tfc, tfu, tfn, _ = _face_frame(cs, u_sw, n_sw, hl_s, hw_s, e_side)
-            tc = tfc - tfu * 6.0
-            ab.add_obox(tc, tfu, tfn, -2.2, 2.2, -0.3, 1.45, z_min_s - SKIRT_DEPTH, z_mid_s + h_body_s + 2.4, M["SAGE_TEAL"], uv=2.6)
-        add_deep_facade_windows(
-            ab, cs, u_sw, n_sw, hl_s, hw_s, z_mid_s + 0.70, s_fl, (h_body_s - 0.70) / s_fl,
-            M["WIN_THA7"], M["NAVY_FRAME"], M["GALV_STEEL"], shutter_mat=None,
-            seed=550 + sw_i, bay_step=4.20, win_w=1.72, win_h=1.28,
-            sides=("-u", "+n", "-n"), spandrel_mat=None,
-            tie_z=z_min_s - SKIRT_DEPTH - 0.5, tie_all=True,
-        )
-        collisions.append(zb.make_obb_record(f"z4_ne_kirch15_stepped_{sw_i}", "building", scx, scz, sL, sW, syaw, z_mid_s + ts.anc_y, h_body_s + 2.6))
-        stats["hero_structures"] += 1
-
-    # 1D. TRUE .FSB SKYLINE AT 13/17 KIRCHBAUNAER STR. (z=+15..+102, #109 skyline!)
-    #     - 11-Story (34.8 m) Crisp White & Cool-Grey High-Rise Tower on true .fsb 37m footprint
-    #       (x=932.5, z=+26.0) with narrow muted slate-teal central stairwell projection & 4 telecom masts!
-    #     - Flanking 7-to-8 Story Cool-Grey & Crisp-White Stepped Apartment Blocks (z=+44..+98),
-    #       enclosing legacy vivid-red balcony blocks with authentic dark-anthracite balcony/spandrel bands!
-    tw_cx, tw_cz = 946.0, 20.5
-    tw_L, tw_W = 21.0, 16.2
-    tw_yaw = math.radians(78.0)
-    if not guard.hits_obb(tw_cx, tw_cz, tw_L + 1.0, tw_W + 1.0, tw_yaw, margin_m=0.40):
-        u_tw, n_tw = zb.wing_basis(tw_yaw)
-        hl_tw, hw_tw = tw_L * 0.5, tw_W * 0.5
-        z_min_tw, _, z_mid_tw = zb.sample_wing_z(ts, tw_cx, tw_cz, tw_L, tw_W, tw_yaw)
-        tlx, tly = zb.w2l_xy(ts, tw_cx, tw_cz)
-        ctw = Vector((tlx, tly, 0.0))
-        fh_tw = 2.95
-        n_fl_tw = 11
-        h_tw = 0.85 + n_fl_tw * fh_tw
-
-        ab.add_obox(ctw, u_tw, n_tw, -hl_tw, hl_tw, -hw_tw, hw_tw, z_min_tw - SKIRT_DEPTH, z_mid_tw + 0.85, M["ANTHRACITE"], uv=2.8)
-        # Crisp bright white visible north (-u) & east (+n) walls, cool light-grey side return (NOT dark charcoal!)
-        ab.add_obox(
-            ctw, u_tw, n_tw, -hl_tw, hl_tw, -hw_tw, hw_tw, z_mid_tw + 0.85, z_mid_tw + h_tw, M["TOWER_WHITE"], uv=3.4,
-            face_mats={"+u": M["TOWER_GREY"], "-n": M["TOWER_WHITE"]},
-        )
-        zb.add_flat_roof_parapet(ab, ctw, u_tw, n_tw, hl_tw, hw_tw, z_mid_tw + h_tw, M["PH_DARK_CURB"], M["ANTHRACITE"], ph=0.38)
-
-        n_face_tw = _pick_road_side(u_tw, n_tw, tw_cx, tw_cz, 990.5, -108.0)
-        nfc_tw, nfu_tw, nfn_tw, nspan_tw = _face_frame(ctw, u_tw, n_tw, hl_tw, hw_tw, n_face_tw)
-        # Narrow, realistic muted slate-teal stairwell projection (NOT wide neon cartoon cyan!)
-        sp_c = nfc_tw + nfu_tw * (nspan_tw * 0.14)
-        ab.add_obox(sp_c, nfu_tw, nfn_tw, -1.25, 1.25, -0.6, 0.85, z_min_tw - SKIRT_DEPTH, z_mid_tw + h_tw + 2.25, M["SLATE_SPINE"], uv=2.8)
-        ab.add_obox(ctw, u_tw, n_tw, -3.2, 3.2, -2.5, 2.5, z_mid_tw + h_tw, z_mid_tw + h_tw + 1.85, M["TOWER_GREY"], uv=2.4)
-        for fl_i in range(n_fl_tw):
-            zf_i = z_mid_tw + 0.85 + (fl_i + 0.52) * fh_tw
-            add_deep_window_20cm(
-                ab, sp_c + nfn_tw * 0.85 + UP * zf_i, nfu_tw, nfn_tw,
-                0.98, 1.55, M["WIN_THA7"], M["ANTHRACITE"], M["GALV_STEEL"],
-                variant="win_stairwell", depth=0.18,
-                tie_z=z_min_tw - SKIRT_DEPTH - 0.5,
-            )
-        for ax_o, ay_o, ah_m in ((-3.2, -1.5, 4.8), (-0.8, 1.4, 5.4), (1.8, -1.2, 4.5), (3.5, 1.1, 4.0)):
-            p_ant_bot = ctw + u_tw * ax_o + n_tw * ay_o + UP * (z_min_tw - SKIRT_DEPTH - 0.5)
-            p_ant_top = ctw + u_tw * ax_o + n_tw * ay_o + UP * (z_mid_tw + h_tw + 1.80 + ah_m)
-            ab.add_cyl(p_ant_bot, p_ant_top, 0.055, 0.032, 6, M["GALV_STEEL"])
-
-        add_skyline_facade_windows(
-            ab, ctw, u_tw, n_tw, hl_tw, hw_tw, z_mid_tw + 0.85, n_fl_tw, fh_tw,
-            M["WIN_THA7"], M["GALV_STEEL"],
-            seed=12199, bay_step=3.85, win_w=1.48, win_h=1.34,
-            sides=("-u", "+n", "-n"), spandrel_mat=None,
-            tie_z=z_min_tw - SKIRT_DEPTH - 0.5,
-        )
-        collisions.append(zb.make_obb_record("z4_ne_kirch15_tower11f", "building", tw_cx, tw_cz, tw_L, tw_W, tw_yaw, z_mid_tw + ts.anc_y, h_tw + 2.4))
-        stats["hero_structures"] += 1
-
-    # Connected continuous urban ribbon of 6-to-8F light precast-concrete & crisp-white apartment slabs directly behind carport (#109! Zero dark-black cubes, zero wide lawn gaps!)
-    for fk_i, (fcx, fcz, fL, fW, f_fl) in enumerate([
-        (962.0, 82.0, 24.0, 15.2, 6),
-        (955.0, 56.0, 24.0, 15.5, 7),
-        (949.5, 36.5, 19.5, 15.0, 8),
-        (941.5,  1.5, 22.5, 15.2, 7),
-        (938.5, -24.0, 24.0, 15.0, 6),
-        (937.5, -46.5, 21.0, 14.5, 5),
-    ]):
-        u_fk, n_fk = zb.wing_basis(tw_yaw)
-        if guard.hits_obb(fcx, fcz, fL + 0.8, fW + 0.8, tw_yaw, margin_m=0.35):
-            continue
-        z_min_f, _, z_mid_f = zb.sample_wing_z(ts, fcx, fcz, fL, fW, tw_yaw)
-        flx, fly = zb.w2l_xy(ts, fcx, fcz)
-        cf = Vector((flx, fly, 0.0))
-        hl_f, hw_f = fL * 0.5, fW * 0.5
-        hf_tot = 0.9 + f_fl * 2.88
-        w_main = M["SKYLINE_LGREY"] if fk_i % 2 == 0 else M["TOWER_WHITE"]
-        w_side = M["TOWER_WHITE"] if fk_i % 2 == 0 else M["SKYLINE_LGREY"]
-        ab.add_obox(cf, u_fk, n_fk, -hl_f, hl_f, -hw_f, hw_f, z_min_f - SKIRT_DEPTH, z_mid_f + 0.80, M["TOWER_GREY"], uv=2.6)
-        ab.add_obox(
-            cf, u_fk, n_fk, -hl_f, hl_f, -hw_f, hw_f, z_mid_f + 0.80, z_mid_f + hf_tot,
-            w_main, uv=3.2,
-            face_mats={"-u": w_main, "+n": w_side, "-n": w_main},
-        )
-        zb.add_flat_roof_parapet(ab, cf, u_fk, n_fk, hl_f, hw_f, z_mid_f + hf_tot, M["PH_DARK_CURB"], M["TOWER_GREY"], ph=0.32)
-        add_skyline_facade_windows(
-            ab, cf, u_fk, n_fk, hl_f, hw_f, z_mid_f + 0.80, f_fl, (hf_tot - 0.80) / f_fl,
-            M["WIN_THA7"], M["GALV_STEEL"],
-            seed=12220 + fk_i, bay_step=3.90, win_w=1.52, win_h=1.30,
-            sides=("-u", "+n"), spandrel_mat=None,
-            tie_z=z_min_f - SKIRT_DEPTH - 0.5,
-        )
-        collisions.append(zb.make_obb_record(f"z4_ne_kirch15_flank_{fk_i}", "building", fcx, fcz, fL, fW, tw_yaw, z_mid_f + ts.anc_y, hf_tot))
-        stats["hero_structures"] += 1
 
     # ==========================================================================
     # SECTION 2: 1 IM WIESENTAL PARK, FLUSH CURBS & SKYLINE (step_115_shot_1..3!)
