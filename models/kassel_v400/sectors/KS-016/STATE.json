@@ -1,0 +1,148 @@
+{
+  "sector_id": "KS-016",
+  "name": "Wilhelmshoeher Allee Mid-East",
+  "tier": 1,
+  "cycle": 8,
+  "status": "in_progress",
+  "score": 9.0,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks016_nw_praesidium",
+      "file": "landmarks/ks016_nw_praesidium.glb",
+      "size_mib": 3.3365,
+      "verts": 87542,
+      "tris": 8024,
+      "images": 40,
+      "materials": 54,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks016_ne_sefe_werke",
+      "file": "landmarks/ks016_ne_sefe_werke.glb",
+      "size_mib": 3.3299,
+      "verts": 62098,
+      "tris": 6844,
+      "images": 45,
+      "materials": 54,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks016_cw_allee_west",
+      "file": "landmarks/ks016_cw_allee_west.glb",
+      "size_mib": 3.2681,
+      "verts": 58991,
+      "tris": 5125,
+      "images": 51,
+      "materials": 75,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks016_ce_allee_ost",
+      "file": "landmarks/ks016_ce_allee_ost.glb",
+      "size_mib": 2.9242,
+      "verts": 49175,
+      "tris": 3950,
+      "images": 49,
+      "materials": 70,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks016_s_ruhl_marien",
+      "file": "landmarks/ks016_s_ruhl_marien.glb",
+      "size_mib": 1.8985,
+      "verts": 23142,
+      "tris": 1843,
+      "images": 40,
+      "materials": 45,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "total_native_trees": 228,
+  "native_tree_species": {
+    "linden": 203,
+    "oak": 19,
+    "birch": 6
+  },
+  "buildings_modeled": 217,
+  "masks_overlap": 0,
+  "baunatal_overlaps": 0,
+  "supersedes": [
+    "kassel_wilhelmshoeher_allee_mid_east"
+  ],
+  "latest_sheet": "renders/cycle_08/sheets/comparison_00_sv_commons_01.jpg",
+  "top_defects_cycle3": [
+    "Inner median linden count is 60 (total 180); rearrange benches/planters/masts to fit continuous double linden rows west of x=5950.",
+    "Secondary/secondary-street windows remain flat glass quads due to Tier-1 3.45 MiB budget; reclaim verts for true recessed reveals and full gabled dormers.",
+    "Add faceted/chamfered Erker bays and arched ground-floor bays on Königstor 12/14/16/18 and Ruhlstraße 2 corners.",
+    "Expand named shop fascia coverage beyond 8/GLB (currently some OSM shops only get colored fascia bands).",
+    "Enrich Polizeipräsidium with corner turret/flagpole accent and courtyard arcade arches."
+  ],
+  "median_trees": 78,
+  "registered_entries": 233,
+  "top_defects_cycle4": [
+    "Secondary/rear facades of generic blocks remain flat plaster quads with plain sills; add compact framed surrounds on street-corner returns and courtyard faces within MiB budget.",
+    "Shop sign coverage on CW (2) and CE (3) still low; map OSM addresses/frontage nodes per face and relax shopface min length to 5.6 m to catch narrow corner shops.",
+    "Polizei flags are thin single-plane bands; give them 2-sided thickness and a more sculpted wave.",
+    "Outer-sidewalk furniture lacks parking meters/bike racks (OSM lists several Parkscheinautomaten); add lean variants.",
+    "Distant inner-courtyard buildings behind Allee frontages lack greenery/site detail; add compact courtyard trees and hedges."
+  ],
+  "trees": {
+    "linden": 203,
+    "oak": 19,
+    "birch": 6,
+    "total": 228,
+    "median": 78,
+    "outer": 102,
+    "block_green": 48
+  },
+  "cycle4_summary": "Camera truth fixed for all 10 commons_01..10 SV views (Koenigstor 18 camera moved out of footprint onto north sidewalk at 5926.8,-6729.0 hdg 1.2). Koenigstor 18 rebuilt/verified 1:1 ochre Klinker + white sandstone quoins/belts/lintels + 3-bay arched ground portico + 2nd-floor balustrade balcony + 4 slate dormers + front hedges + blue P sign + parked cars. Polizei 3 flags upgraded to double-sided gently rippled 3D cloth (0.020 m thickness). Generic secondary/rear window dressing added (lean mullion/sill, weighted to stay under 3.45 MiB). Shared PIL baseline-SOF0 shop atlases per block (CW 9 atlas signs, CE 3, NE 2 atlas + P314, NW 2, S 1). Added 12 Stolpersteine (NW Karth 5a 4, NE K12 4, S Ruhlstr 2 4), 13 Parkscheinautomaten, bike racks, 10 new parked cars, 30 new courtyard trees + hedges (220 native trees total). Audit 100% PASS 0 errors 0 warnings.",
+  "top_defects_cycle5": [
+    "comparison_00_sv_commons_01: K18 Klinker reads saturated orange-red [142,87,42] vs reference pale golden-ochre [179,142,100]; retint klinker_ochre_de lighter/yellower and reposition camera slightly (eye ~2.2 m, pitch ~13, shift east/north) to reduce engine base .fsb ambient parked vehicles blocking bottom 40% of frame.",
+    "Bright green terrain lawn strips behind/along Koenigstor 18/16/14/12, Ruhlstrasse 2 and Karthaeuserstrasse 5a sidewalks in sv_01/02/04/05/06/08/09/10: add gray concrete-slab sidewalk/apron ribbons with guard_asphalt=True (road_hits=0) around landmark fronts and Stolperstein sites.",
+    "CE shop signage still only 3 atlas ShopSign_* mats (target 8+); CW reached 9. Map per-address frontage and relax shopface min length to 5.6 m for CE/NE/S and add corner-store fascia.",
+    "Dark modern glass/charcoal facades dominate sv_03 Koenigstor 12 (46.5% dark px), sv_04 Ruhlstr 2 neighbor (60.6% dark), sv_08 Ruhlstr 2 (41.2% dark), sv_07 K14 right neighbor (24.9% dark) and diag_corridor_03 (46.3% dark): lighten/warm neighboring charcoal boxes, detail dark ribbon spandrels with pilasters/sills, vary K14 repeating blue awnings.",
+    "sv_05/06 and sv_08/09/10 Stolperstein views: steep downward pitch puts dark uniform ground/ledge in top 35% and the brass plaques small; lower pitch abs to ~17-20 deg, step back 0.6 m, ensure plaque sits in lower-center third against gray paving."
+  ],
+  "cycle5_summary": "Retinted klinker_ochre_de to paler golden-ochre (tex mean RGB 216,167,122; render K18 median 171,135,97 vs ref 179,142,100) and nudged commons_01 camera to (5928,-6729) hdg 0.6 pitch 13.5 eye 2.3. Laid gray concrete ApronPaveDE paving aprons (asphalt-guarded, 0 road_hits) at Karthaeuserstr 5a plaques, Koenigstor 12-18 frontage and Ruhlstrasse 2 plaques -> green lawn fraction collapsed from 59.5/59.3/26.2/19.4/13.5% to 0.9/1.9/0.0/1.1/1.0% in sv05/06/09/10/08. Raised Stolpersteine +0.020 m and eased plaque cameras to -20/-22 deg. Converted Koenigstor 12 from dark concrete ribbon wall to pale historic plaster_pale_de + WhiteSandstone trim (sv03 dark 46.5->24.2%, lum 92.5->123.7). K14 switched to dark slate gable roof + cream bespoke shopfront awning; added named shopfronts CAFE KOENIGSTOR and BISTRO RUHLSTRASSE prioritized in shared atlases. Audit 100% PASS 0 errors/warnings.",
+  "top_defects_cycle6": [
+    "comparison_03_sv_commons_04 still 60.6% dark px / lum 76.7: right half filled by dark charcoal neighbor xcT3 (Ruhlstrasse 25) and xcT6; retint/warm-detail those neighbors with windows/balconies or reframe camera so Ruhlstrasse 2 fills center.",
+    "diag_corridor_03 still 46.3% dark (NW / north Koenigstor modern blocks with SpandrelPanelDE/concrete_conc); lighten modern spandrel/frame palette and add balcony/rail/shop articulation.",
+    "ApronPaveDE tex mean RGB [109,95,79] is dark/warm; retint lighter cool gray concrete (~[140,142,145]) so sv05/06/08/09/10 read as bright Kassel sidewalk instead of dark shadow ground (lum 58-90).",
+    "sv_commons_01 bottom retains base-engine ambient parked cars (beige hatchback foreground right, red sedan); nudge camera further east/up or remove our overlapping K18 parked car.",
+    "Stolperstein plaques still small (brass 263-543 px in sv05/06/08/09/10); lower pitch abs to 14-16 deg and step closer ~0.4 m so plaque centers in lower third with clear readable brass square.",
+    "CE still uses only 3 ShopSign materials (one 10-row atlas + 2 singles) despite 12 boxes; add 2-3 distinct named fascia materials and enrich NW/NE/S shopfronts; K14 could get cornice/corner balcony relief matching reference."
+  ],
+  "cycle6_summary": "Camera truth refined for commons_01 (q1: 5927.5,-6734.5 hdg 359 pitch 17 vfov 68 eye 2.2) and commons_04 (w1: 5749.6,-6555.4 hdg 216 pitch 15 vfov 64 eye 2.1): sv04 dark 60.4->21.2%, lum 77.4->97.6, sky 9.7->22.6%; sv01 lum 120.1->126.0, dark 24.2->21.2%, K18 ochre median RGB [179,138,101] vs REF [160,127,92]. K18 gained alternating projecting corner quoin blocks (0.52/0.34 m x 0.56 m, 0.125 m proud) on all 4 faces and stone-trimmed dormer pediments/hoods/sills on the 4 slate mansard dormers, plus existing 3-bay arched portico, balustrade balcony, belt courses. Brightened brick_red_de/brick_sand_de/plaster_cream_de/plaster_warm_de/plaster_pale_de tints and PlasterOchre/Rose/Sage/Sand solid palette: diag_corridor_03 dark 46.2->29.5%, sv02 dark 13.9->11.6%, sv07 dark 20.1->16.4%, corridor_01/02/junction dark 27.8->26.2 / 31.6->28.4 / 22.5->19.2%. ApronPaveDE retinted to lighter cool gray (1.40,1.62,2.02): paving rgb ~186; downward-view lum sv05 57.8->98.9, sv06 63.1->102.8, sv08 85.9->95.0, sv09 83.0->94.7, sv10 90.1->99.8 (green lawn 0.0-1.9%). Shared PIL signage atlas expanded to 16 rows (512x1024 baseline SOF0) on CW/CE: CE 3->5 ShopSign materials / 13 sign boxes (16-row atlas + 4 single names), CW 9 materials / 23 boxes, NE 3 mats / 11 boxes, NW 2 mats / 8 boxes, S 1 atlas / 6 boxes (61 sign boxes total). Polizei 3 black-red-gold flags: 2.50 m, 6 spans, 0.21 m wave, 0.020 m hem thickness, double-sided (FlagBlack 150 / FlagRed 198 / FlagGold 150 tris); verified in renders/cycle_06/pol_flags_3d_closeup.jpg. Stolpersteine: fixed burial under aprons by sampling max(live ground, apron) across +-0.15 m footprint and seating 1.2 cm above; enlarged to 0.186 m golden brass plate + 0.210 m bronze rim + 4 engraved lines, brighter brass (0.95,0.72,0.18, metallic 0.35, rough 0.42, spec 0.45). Pass E renders show crisp bright golden squares and dark engraved lines (gold px sv05 2141, sv06 2187, sv08 766, sv09 3066, sv10 1824). Fixed apron corner tuple order (wx,wy,wz) in _add_paving_apron. Added 2 Parkscheinautomaten (NW 5679.7,-6762.2; S 5762.8,-6605.0 -> 12 active) and 1 grounded parked sedan (S 5716.0,-6592.5) -> 12 active cars; +8 real courtyard native trees placed (NW 4: 5684,-6789 linden / 5702,-6800 oak / 5794,-6806 linden / 5670,-6772 birch; NE 2: 5932,-6808 linden / 5872,-6730 linden; S 2: 5790,-6534 birch / 5880,-6532 linden) -> 228 native trees. Audit 100% PASS 0 errors/warnings.",
+  "top_defects_cycle7": [
+    "sv_commons_05/06/08/09/10 upper 40-45% still dark (dark 30-47%, navy 9-27%) from steep downward pitch (-18..-22 deg) framing shaded ground-floor walls / dark THA7 window glass; consider easing pitch slightly or adding warm sandstone plinth + shopfront base along Karthaeuserstr 5a and Ruhlstr 2.",
+    "comparison_00_sv_commons_01 bottom strip still shows base-engine ambient parked vehicles (beige hatchback, red sedan); shift camera eye/pitch or clear overlapping K18 parked car (5920.5,-6746.2 / 5932.0,-6746.0).",
+    "CE/NW/NE/S shop signage still relies on 1 atlas per block (5/2/3/1 ShopSign materials); add 2-3 distinct single-name fascia Sign materials per block and verify legibility in diag_corridor_01/02.",
+    "Generic far/courtyard rear facades of the 217 modeled blocks remain plain plaster quads; add LOD2 corner-return window frames / cornice bands within the 3.35 MiB budget.",
+    "Koenigstor 16 and 12 roofs lack chimneys/dormers (only K18 and K14 have detailed roofs); add compact chimney stacks + roof vents on K12/K16/Ruhlstr 2/Allee 23.",
+    "diag_corridor_03 still 29.5% dark (NW modern narrow-street blocks); lighten SpandrelDarkDE / balcony fronts and add roof parapet detail."
+  ],
+  "cycle7_summary": "100% PASS 0 errors/warnings. GLBs NW 3.329 / NE 3.307 / CW 3.249 / CE 2.821 / S 1.824 MiB (all <=3.35); 233 entries; 228 native trees; all physics 0. Plaque views fixed: eased pitch on sv05/06 (to -24 deg, vfov 62, eye 1.6), sv08 (vfov 66, eye 1.75), sv09 (-27), sv10 (-26); added warm rusticated sandstone ground band, corner piers and cornice on Karthaeuserstr 5a (way/189537287, new karth_5a bespoke) and tall SandstoneLight stallriser + stone piers/transom on bespoke shopfronts (Ruhlstr 2, K14); lightened plinth_dark_de (0.88,0.85,0.80), concrete_conc (1.06,1.04,1.00), DarkMetalFrameDE (0.26,0.27,0.30), SpandrelDarkDE (0.42,0.42,0.40). Results: sv05 lum 98.9->130.7 dark 47.3->24.5% navy 26.7->4.0%; sv06 lum 102.8->131.7 dark 45.0->23.4%; sv08 lum 95.0->101.3 dark 30.6->22.5%; sv09 lum 94.7->118.1 dark 41.5->17.0% navy 9.1->1.3%; sv10 lum 99.8->117.5 dark 30.1->14.0%; gold px sv05 2932, sv06 2928, sv08 800, sv09 3545, sv10 2082. K18: moved two forecourt cars to 5945/5956.5,-6745.8 -> sv01 dark 21.2->18.5%, lum 126.0->128.0, bottom-20% lum 147.3->154.2, ochre median [179,138,101]. Roofs: added twin chimney stacks/caps/vents on Ruhlstr 2, K16, K14, Allee 23, Karth 5a; K12 flat slate roof gained stepped parapet rim + central slate attic box + 2 chimneys; bespoke dormers got WhiteSandstone pediments. Signage: first 3 non-bespoke shopfronts per block (nw/ne/s/ce) now get distinct single-name ShopSign materials -> signMats NW 2->5, NE 3->6, CE 5->6, S 1->4, CW 9; 61 boxes total.",
+  "top_defects_cycle8": [
+    "diag_corridor_01/03 dark% (26.2/29.1) is dominated by dark tree canopy foliage (r<85,g<85,b<100) and shaded facades, not blank walls; no further wall retint needed.",
+    "sv_commons_08 pulled back well (gold 1020 px, full Ruhlstr 2 facade); minor green lawn strip (2.8%) visible at right edge near annex.",
+    "Generic rear/courtyard facades still minimally detailed; could add roof dormers/vents on more generic gable blocks within remaining S (1.90) and CE (2.92) MiB headroom.",
+    "Near-geometry cap on NW (3.337) and NE (3.330): any further geometry must trade against existing hero vertex detail."
+  ],
+  "cycle8_summary": "100% PASS 0 errors/warnings. GLBs NW 3.337 / NE 3.330 / CW 3.268 / CE 2.924 / S 1.899 MiB (all <=3.35); 233 entries; 228 native trees; all physics 0; 0 overlaps; THA 6/6. Pulled back commons_08 camera to (5749.0,-6547.0) hdg 220 pitch -21 vfov 62 eye 1.75 -> sv08 lum 101.3->105.6, gold px 800->1020, full Ruhlstr 2 facade + street context framed. Lightened roof_slate_de (1.05,1.06,1.10) and roof_clay_de (1.00,0.84,0.74) textures; fixed generic dormers to use each building's actual roof material (was hard-coded slate on clay roofs). Expanded distinct single-name shop fascia materials to 5 per block on NW/NE/CE/S -> signMats NW 5->6, NE 6->8, CE 6->8, S 4->6, CW 9->10 (61 boxes). Added full secondary-frame window sills/transoms and street-face sandstone lintels on CE and S blocks (CE verts 46,775->49,175; S 21,606->23,142); warm/ochre pixel metrics rose on sv03 (4754->5895), sv04 (1787->3207), sv07 (3452->3855), corridor_02 (4738->6063), overview (32530->41230). diag_corridor_01/03 dark unchanged (26.2% / 29.1%) because residual dark pixels are shadowed facades plus tree-canopy foliage (lum<72, g<100) rather than navy walls."
+}

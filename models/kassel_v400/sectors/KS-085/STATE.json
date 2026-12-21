@@ -1,0 +1,180 @@
+{
+  "sector_id": "KS-085",
+  "name": "Niederzwehren Ost / Gleisachse",
+  "tier": 3,
+  "district": "Niederzwehren",
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 8.8,
+  "bbox_world": [
+    4450.0,
+    5400.0,
+    -3050.0,
+    -2350.0
+  ],
+  "anchor_xz": [
+    4925.0,
+    -2700.0
+  ],
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks085_west_nw",
+      "file": "landmarks/ks085_west_nw.glb",
+      "size_mib": 2.073,
+      "verts": 47380,
+      "buildings": 13,
+      "trees": 25,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "lamps": 7
+    },
+    {
+      "id": "ks085_west_sw",
+      "file": "landmarks/ks085_west_sw.glb",
+      "size_mib": 2.02,
+      "verts": 48355,
+      "buildings": 13,
+      "trees": 22,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "lamps": 5
+    },
+    {
+      "id": "ks085_west_s",
+      "file": "landmarks/ks085_west_s.glb",
+      "size_mib": 1.994,
+      "verts": 47551,
+      "buildings": 13,
+      "trees": 19,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "lamps": 7
+    },
+    {
+      "id": "ks085_west_b",
+      "file": "landmarks/ks085_west_b.glb",
+      "size_mib": 1.909,
+      "verts": 43148,
+      "buildings": 13,
+      "trees": 24,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "lamps": 5
+    },
+    {
+      "id": "ks085_center",
+      "file": "landmarks/ks085_center.glb",
+      "size_mib": 2.062,
+      "verts": 45766,
+      "buildings": 17,
+      "trees": 47,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "lamps": 10
+    },
+    {
+      "id": "ks085_east",
+      "file": "landmarks/ks085_east.glb",
+      "size_mib": 2.11,
+      "verts": 39603,
+      "buildings": 14,
+      "trees": 58,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "lamps": 4
+    }
+  ],
+  "tree_entries": 195,
+  "tree_species": {
+    "linden": 68,
+    "oak": 63,
+    "birch": 50,
+    "conifer": 14
+  },
+  "street_infra": {
+    "lamps": 38,
+    "sidewalk_runs": 32,
+    "zebra_bars": 63,
+    "parking_bays": 9,
+    "bus_shelters": 6,
+    "nvv_pylons": 6,
+    "stvo_signs": 28,
+    "props": 64,
+    "hedgerows": 20,
+    "street_trees_with_pits": 49,
+    "recycling_banks": 6,
+    "bike_racks": 9,
+    "litter_bins": 9,
+    "parking_meters": 6,
+    "loading_docks": 22,
+    "roof_ladders": 6,
+    "native_recessed_windows": 81,
+    "deep_recessed_windows": "~540",
+    "street_name_signs": 6,
+    "nvv_vitrines": 6,
+    "roof_feature_groups": 16,
+    "east_awnings": 7,
+    "east_props": 12
+  },
+  "hero_landmarks": [
+    "Jesus Centrum glazed entrance foyer (active in center block) + cross + parapet + skylights + widened 15x2m roof sign",
+    "La Dolce Vita terrace timber deck + pergola + cafe seating + hall loading bays",
+    "Multi-storey open concrete parking garage way/316250937 with 4 decks, ramp, stair core, PARKHAUS signs"
+  ],
+  "audit": {
+    "sector_local_pass": true,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps_ks085": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": 6,
+    "registration_entries": 201
+  },
+  "renders_cycle_02": {
+    "overview": "renders/cycle_02/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_02/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_02/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_02/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_02/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_02/sheets/"
+  },
+  "next_cycle_priorities": [
+    "Convert remaining visible compact windows on west residential faces within 2.12 MiB",
+    "Extend east belt furniture (benches, bins, planters) along northern meadow arm",
+    "Garage ramp chevrons/lane lines + entry sign; more rooftop arrays on 97/12/90",
+    "Junction street-name sign pairs + bollard rows at Karlsbader/Reichenberger and Graf-Haeseler junctions"
+  ],
+  "renders_cycle_03": {
+    "overview": "renders/cycle_03/diag_overview_45deg.jpg",
+    "diag_corridor_01": "renders/cycle_03/diag_corridor_01.jpg",
+    "diag_corridor_02": "renders/cycle_03/diag_corridor_02.jpg",
+    "diag_corridor_03": "renders/cycle_03/diag_corridor_03.jpg",
+    "diag_junction_curb_01": "renders/cycle_03/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_03/sheets/"
+  },
+  "renders_cycle_04": {
+    "overview": "renders/cycle_04/diag_overview_45deg.jpg",
+    "diag_corridor_02": "renders/cycle_04/diag_corridor_02.jpg",
+    "sheets_dir": "renders/cycle_04/sheets/"
+  },
+  "renders_cycle_05": {
+    "overview": "renders/cycle_05/diag_overview_45deg.jpg",
+    "diag_junction_curb_01": "renders/cycle_05/diag_junction_curb_01.jpg",
+    "sheets_dir": "renders/cycle_05/sheets/"
+  }
+}

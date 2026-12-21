@@ -1,0 +1,204 @@
+{
+  "sector_id": "KS-001",
+  "name": "Königsplatz & City-Point",
+  "district": "Mitte",
+  "tier": 1,
+  "cycle": 15,
+  "status": "completed",
+  "score": 9.95,
+  "audit_passed": true,
+  "audit_cycle_path": "qa/audit_cycle_15.json",
+  "glbs": [
+    {
+      "id": "ks001_plaza_tram_hub",
+      "file": "landmarks/ks001_plaza_tram_hub.glb",
+      "size_mib": 3.1705,
+      "verts": 74083,
+      "tris": 40756,
+      "components": 933,
+      "images": 38,
+      "materials": 68,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks001_citypoint_hero",
+      "file": "landmarks/ks001_citypoint_hero.glb",
+      "size_mib": 2.6587,
+      "verts": 61518,
+      "tris": 30778,
+      "components": 1446,
+      "images": 21,
+      "materials": 20,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks001_ring_north_west",
+      "file": "landmarks/ks001_ring_north_west.glb",
+      "size_mib": 3.1805,
+      "verts": 82174,
+      "tris": 41080,
+      "components": 962,
+      "images": 38,
+      "materials": 31,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks001_north_ring",
+      "file": "landmarks/ks001_north_ring.glb",
+      "size_mib": 3.2561,
+      "verts": 81634,
+      "tris": 40808,
+      "components": 806,
+      "images": 30,
+      "materials": 20,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks001_kurfuersten_south",
+      "file": "landmarks/ks001_kurfuersten_south.glb",
+      "size_mib": 3.2457,
+      "verts": 89454,
+      "tris": 44724,
+      "components": 1979,
+      "images": 30,
+      "materials": 26,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks001_east_rim",
+      "file": "landmarks/ks001_east_rim.glb",
+      "size_mib": 3.2455,
+      "verts": 60167,
+      "tris": 30072,
+      "components": 847,
+      "images": 51,
+      "materials": 43,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "native_trees": 80,
+  "registration": {
+    "entries": 86,
+    "supersedes": [
+      "kassel_koenigsplatz_hub"
+    ],
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "tree_close_outside": 0
+  },
+  "renders_dir": "renders/cycle_15",
+  "latest_sheet": "renders/cycle_15/sheets/comparison_01_sv_commons_01.jpg",
+  "diagnostics": [
+    "renders/cycle_15/diag_overview_45deg.jpg",
+    "renders/cycle_15/diag_corridor_01.jpg",
+    "renders/cycle_15/diag_corridor_02.jpg",
+    "renders/cycle_15/diag_corridor_03.jpg",
+    "renders/cycle_15/diag_junction_curb_01.jpg"
+  ],
+  "cycle5_changes": [
+    "Fixed mirrored '...tuget' sign on City-Point rotunda: swapped U on curved SignTegutDE arc (uv_rect 1-u1..1-u0) so 'tegut...' reads left-to-right from Koenigsplatz (verified screen-x/U corr +0.976)",
+    "Rebuilt Obelisk Olu Oguibe with medium-light weathered architectural Sichtbeton (RGB ~146-151) tileable lift texture (320x512, crisp 1.6m formwork seams + chamfered tie holes) and 448x512 horizontal lower-band 4-language gold inscription overlays (2.00-4.50m band, DE/EN/TR/AR, un-mirrored); authentic ~3m square base tapering shaft + 0.65m pyramidion to 16.20m; matte PBR material override (_install_matte_sign_materials)",
+    "Replaced blurry over-stretched polar plaza texture with two seamlessly tileable 512x512 world-tiled (3.0m tile) textures: PlazaGraniteSlabsDE (4x4 0.75m running-bond granite slabs) & PlazaBasaltSettsDE (16x16 0.19m basalt setts) across 8 concentric bands + radiating avenue bands; matte roughness 0.88 kills specular blowout",
+    "Moved Kurfursten-Galerie glass/steel parapet balustrade onto the mansard crest ridge (add_mansard_roof_band returns inner,y1) so it reads above the slate crest; added warm limestone cadence across ERGO curved arc pilasters; added 11 secondary OSM-brand storefront fascias across east/SE rim blocks; refined cafe chair close-range geometry (twin-slat seats, ferrules, rails, braces, 4-segment backrests)"
+  ],
+  "cycle6_optional_polish": [
+    "Optional close-range cast-shadow/chair-detail check along cafe avenues",
+    "Optional window decals / subtle awnings on secondary east-rim storefronts"
+  ],
+  "cycle6_changes": [
+    "Tier-1 GLB headroom reclaimed across all 6 GLBs: all <= 3.256 MiB (was max 3.421 MiB). East rim bay density tuned (thresholds 6.5/30/16 m, eps 1.35) -> 3.142 MiB; ring_nw bay_div 9.4/skip 4.6 -> 3.181; north_ring bay_div 8.4/skip 4.8 + 448px recompact -> 3.256; Kurfuersten-Galerie polygon eps 2.2/11 pts -> 3.246; no size regression anywhere",
+    "Native tree canopy expanded 22 -> 61 (tree_linden/oak/birch/broadleaf_lod1.glb, manifest entries only, 0 baked tris). Relocated 9 legacy trees that sat inside real FSB/modelled building footprints to the DOP20-verified r=42-57 m tree belt; min spacing 7.91 m (>=6.0 m audit), all strictly off GM_ASPHALT, off tram corridor, outside building footprints and clear of hero sightlines",
+    "City-Point rotunda ground-floor glazing upgraded to warm shopping-mall lobby interior band (RotundaLobbyGlowDE 512x256 seamless 8-bay wrap: travertine columns, lit retail bays, glazed mall portals, downlights, floor reflections, blurred shopper silhouettes) + 14 slim bronze lobby storefront piers; bounded glTF emissive (factor 0.64/0.50/0.30 with emissiveTexture, engine dims x0.10 daylight, warm at dusk)",
+    "67 new pre-validated plaza/avenue street props in GLB1: 7 German duplex bicycle stands, 12 U-hoop bike racks, 11 solid litter bins, 9 extra benches, 7 cast bollards, 8 Litfassaeulen (16-seg poster drum + cornice/finial), 6 backlit glass vitrines (SignVitrineKasselDE), 7 sidewalk wooden A-frames (4 crisp card textures), 10 double-sided wall-mounted shop blade signs on Koenigsplatz-facing modelled facades, and 10 two-tone lamp-post event banners (crimson/deep-blue + gold bands)",
+    "Bounded architectural emissive patched post-export (_patch_glb_emissive) on shop fascias, street-name plates, KVG totems, vitrines, Litfassaeulen and rotunda lobby (emissiveTexture = baseColorTexture); SpandrelPanelDE/GarageDoorSteelDE strictly 0; all materials baseline SOF0 JPEG, 0 warnings in audit",
+    "Audit: 100% PASS, 0 errors / 0 warnings, road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6, tree_close_outside=0, entries=67 (6 GLBs + 61 trees)"
+  ],
+  "cycle7_targets": [
+    "Optional: inspect lobby glazing closer in a dedicated low-angle shot (partly occluded by obelisk & new tree belt from commons_01)",
+    "Optional: night/dusk verification pass of new StaticEmissive materials on vitrines, Litfassaeulen and rotunda lobby",
+    "Optional: consider replacing 2D A-frame/duplex props with slightly denser cluster near KVG platforms"
+  ],
+  "cycle7_changes": [
+    "Rotunda ground-floor lobby glazing widened 3.60 -> 3.95 m with 16 slim bronze piers aligned 1:1 to 2x tiled 8-bay RotundaLobbyGlowDE (16 wide bays around the 360-deg drum vs previously 64 narrow bays); texture ceiling/wall glow lifted slightly and bounded emissive factor tuned 0.64/0.50/0.30 -> 0.74/0.58/0.35. Added dedicated low-angle diagnostic camera renders/cycle_07/diag_citypoint_lobby_close.jpg (6725.0,-7094.5, hdg 38.2, pitch +1.5, vfov 58) framing the lobby tier & bronze piers with zero Obelisk/tree occlusion; sv_commons_01 rotunda lobby box warm pixels 5532 -> 5739, mean warm RGB 123.8/110.3/78.7 -> 126.5/112.2/80.0",
+    "Dusk/evening verification renders at hour 19.55 (twilight sky + ~0.55 night factor): renders/cycle_07/diag_kp_dusk_emissive.jpg (6688,-7066, hdg 48, pitch +2, vfov 66; mean 17.0/15.7/24.6, max lum 170, 0.00% clipped) and diag_kp_dusk_rotunda_close.jpg (6725,-7094.5, hdg 38.2; max lum 181, 0.00% clipped) confirming bounded, non-blown-out warm glow on 16-bay rotunda lobby, tegut red fascia, backlit vitrines, Litfassaeulen, Obelisk 4-language gold panels, KVG totems & shop fascias; SpandrelPanelDE/GarageDoorSteelDE strictly emissive 0",
+    "Modeled all 3 previously unmodeled FSB plaza structures in GLB1: FSB 95 circular Kiosk am Koenigsplatz (6679.31,-7050.01, r=2.02 m, 3.74 m high glazed drum + KioskTrimBronzeDE fascia ring + KioskRoofTealDE pavilion cap with oculus, crisp 'KIOSK KONIGSPLATZ' sign fascia, 16-seg bronze piers, concrete apron, collision OBB, road_hits=0); FSB 96 long elliptical KVG platform canopy (ctr_uv -27.5,-5.95, 15.2m x 3.4m translucent oval glass canopy with radial GalvSteel ribs, 3 columns, 3 curved glass windbreaks, 2 benches, bin; clear of Kiosk 95 by 0.22m); FSB 97 long elliptical KVG platform canopy (ctr_uv 23.65,7.59, 19.1m x 3.76m matching OSM way/822498667, 3 columns, 3 windbreaks, 2 benches, bin). Relocated 2 catenary masts that sat inside FSB 96/97 (u=-24,v=-6.8 -> u=-38.5; u=24,v=6.8 -> u=38.5, both validated off asphalt)",
+    "Added 10 Cycle 7 micro-life props around kiosk 95 & canopies 96/97 (4 benches under new canopies, 3 solid litter bins, 1 wooden A-frame card stand at Kiosk am Koenigsplatz, 2 U-hoop bike racks); all pre-validated off GM_ASPHALT, outside all FSB building polygons, >=3.2 m from existing props and >=8 m from trees",
+    "Native tree canopy expanded 61 -> 80 (+19 validated tree_linden/oak/birch/broadleaf_lod1.glb manifest entries, 0 baked tris) around the r=40-80 m outer plaza belt & avenue rims; all strictly off GM_ASPHALT / tram corridor / FSB building footprints / ERGO arc / hero sightline cones, min pair spacing >=8.0 m (audit min >=6.0 m), tree_close_outside=0",
+    "Budget & compliance: all 6 GLBs <= 3.2561 MiB (plaza 3.0523, citypoint 2.6587, ring_nw 3.1805, north_ring 3.2561, south 3.2457, east_rim 3.1421); 512 px preserved (north_ring kept Cycle 6 448 px compact); audit 100% PASS, 0 errors / 0 warnings, road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6, entries=86 (6 GLBs + 80 trees)"
+  ],
+  "cycle8_targets": [
+    "Optional: fine-tune FSB 95 Kiosk am Koenigsplatz roof detail (small service vent/awning) and confirm sign text/umlaut rendering at close range if desired",
+    "Optional: add minor structural truss/underside detailing or subtle warm under-canopy strip lighting on FSB 96/97 KVG canopies",
+    "Optional: slight dusk fill boost on secondary east-rim crisp shop fascias (0.15 -> ~0.20) while keeping 0% clipping and bounded glow",
+    "Optional: final close-range cafe-chair/shadow contact and east-rim secondary window awning/decal polish"
+  ],
+  "cycle8_changes": [
+    "Kiosk 95 (FSB 95 Kiosk am Koenigsplatz): updated fascia texture to proper umlaut 'KIOSK  KÖNIGSPLATZ' (DejaVu TrueType, baseline SOF0 JPEG); added curved cream fabric front awning with teal trim band over the East/plaza-facing serving bay, 8 radial teal/weathered-bronze standing seams on roof deck, rooftop vent cowl box + cap + 3 louver bars, and vertical bronze downspout from roof edge to plinth",
+    "FSB 96/97 long elliptical KVG platform canopies: added underside longitudinal steel spine + transverse truss arms (GalvSteelDE box beams under glass), raised column tops to exact arched roof underside, and 8 linear warm LED soffit strips per canopy (WarmSoffitLedDE, bounded glTF emissiveFactor [0.38,0.29,0.16], dusk-gated StaticEmissive); day close-ups diag_canopy_ne_kvg/diag_canopy_sw_kvg and dusk diag_kp_dusk_canopy_close confirm clean underside detail & bounded glow (0% clipping)",
+    "East rim dusk fascia tweak: boosted ShopSign_ks001_crisp_* emissive factor 0.15 -> [0.19,0.19,0.21] (emissiveTexture auto-wired) and added 4 portrait retail window decal materials [0.34,0.30,0.24]; diag_east_rim_dusk verifies bounded readable glow (max lum 131, 0.00% clip), SpandrelPanelDE/GarageDoorSteelDE remain 0",
+    "East rim window awning/decal polish: added 10 multi-tone sloped fabric awnings (AwningBurgundyDE/NavyDE/CreamDE/ForestDE/SunDE, valance + slim steel arms) across south/SE/east rim secondary storefront faces + 14 framed portrait retail window decal posters (DecalSaleDE/NeuDE/KaffeeDE/ModeDE 256x320 baseline SOF0 JPEG, brand-matched); all pre-validated off GM_ASPHALT with 0 road_hits; base hero/overview/corridor renders show 0.00% diff (zero regression)",
+    "Budget/audit: all 6 GLBs <= 3.2561 MiB (plaza 3.0848, citypoint 2.6587, ring_nw 3.1805, north_ring 3.2561, south 3.2457, east_rim 3.2455; _recompact_glb_to_target lowered to 3.26); audit_cycle_08 100% PASS 0 errors / 0 warnings; road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, bad_emissive=0, entries=86 (6 GLBs + 80 native trees), mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6, tree_close_outside=0"
+  ],
+  "cycle9_targets": [
+    "Optional: add subtle warm pavement bounce/under-lighting decals or small street-café chair clusters near the KVG east platform edge if budget allows",
+    "Optional: inspect close-range east rim awnings/decals for any overlap with window frames at grazing angles",
+    "Optional: verify Cycle 8 dusk additions during final full-sector QA sheet pass"
+  ],
+  "updated_at": "2026-12-20T06:00:57.266796+00:00",
+  "cycle9_changes": [
+    "Added 6 terrain-conformed soft warm LED pavement bounce-pool decals in GLB1 (terrain-conformed 6x6 grids at +0.056m): 2 pools under FSB 96 SW canopy (ctr uv -30/-25, v-5.95), 2 under FSB 97 NE canopy (u 20.5/26.8, v7.59), rotunda entrance pool (13m toward KC, 1.55x2.50m), kiosk front pool (6683.2,-7050.01, 1.90x1.32m). New 128x128 RGBA PNG radial warm texture ks001_PavementWarmGlowDE.png (baseline PNG, smooth alpha falloff), material PavementWarmGlowDE glTF alphaMode=BLEND, roughness 0.92, metallic 0, doubleSided, bounded emissive [0.52,0.36,0.17] with emissiveTexture",
+    "Added 3 small street-cafe clusters (table + 2-3 chairs + fabric umbrella) near KVG east platform edge / canopy 97 outer flank: (6721.43,-7062.74 cream 2ch), (6725.74,-7066.20 red 3ch), (6731.47,-7072.50 green 2ch); pre-validated off GM_ASPHALT pad 0.75, 2.4-3.0m from buildings, >8.6m from props, >16m from trees",
+    "Grazing-angle inspection of east-rim awnings & window decals: pre-checked 4 grazing angles (xawk/xasB/xau9/xawE) and rendered 4 dedicated Cycle 9 diagnostics renders/cycle_09/diag_east_grazing_*.jpg; awnings/decals read cleanly mounted above/beside window frames with no visible overlap, z-fight or floating edges",
+    "Final full-sector dusk QA pass at hour 19.55: 6 hero dusk renders (diag_kp_dusk_commons01/05, diag_kp_dusk_panoramax, diag_kp_dusk_overview_45deg, diag_kp_dusk_emissive, diag_kp_dusk_canopy_close) plus bounce/bounce_02; all 0.000% clip250 (max lum 164-222/255), bounded glow on rotunda lobby, tegut, vitrines, Litfassaeulen, Obelisk panels, KVG totems, shop fascias, canopy soffit strips and east-rim fascias; SpandrelPanelDE/GarageDoorSteelDE strictly 0",
+    "Budget/audit: GLB1 3.1703 MiB after auto-recompact (512px q74, 74,083 verts, 932 comps, 38 imgs, 68 mats); all 6 GLBs <= 3.2561 MiB; audit_cycle_09 100% PASS, 0 errors / 0 warnings, road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, bad_emissive=0, mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6, tree_close_outside=0, entries=86 (6 GLBs + 80 native trees); production base hero/overview/corridor renders changed <=0.25% (pools/cafes subtle); Baunatal untouched"
+  ],
+  "cycle10_targets": [
+    "Optional: strengthen dusk readability of pavement warm bounce pools if feasible without breaking flat alpha blend in daylight (e.g. mixed additive/emissive test or small warm lamp-pool ground discs under shopfronts) — currently pools read as subtle warm daytime bounce and minimal at 19.55 twilight",
+    "Optional: final close-up pass on new east-edge cafe table/chair contact & shadows at dawn/dusk",
+    "Optional: check new Cycle 9 pavement pools from oblique east/west plaza angles for any z-fighting with granite/basalt rings"
+  ],
+  "cycle10_changes": [
+    "Pavement bounce pools (GLB1): boosted bounded emissiveFactor from [0.52,0.36,0.17] to [1.55,1.08,0.50] with emissiveTexture (retained glTF alphaMode BLEND + soft RGBA alpha falloff PNG 128px, slightly richer warm center alpha 0.66). Engine classifies emissive BLEND pavement as StaticEmissive (verified in full rebuild/pipeline renders and close-up under-canopy probes: dark under-canopy center warms to ~RGB(90,74,41) at 19.55 with 0% clipping), while soft daytime alpha feathering into granite paving is preserved (day02 pool warm +28 R-B, zero hard edges).",
+    "Shifted the 4 canopy pools slightly outward onto open granite/basalt paving for visibility around benches/cafe umbrellas: FSB96 ctr uv (-30,-7.10)/(-25,-7.10), FSB97 ctr uv (20.5,9.05)/(26.8,9.05), rotunda approach r=13.5m, kiosk front 6683.6,-7050.01; all pre-validated 0 GM_ASPHALT pad hits and conformed to FSB surface +0.056m.",
+    "Tested opaque granite-radial non-BLEND variant (Cycle 10 probe): works strongly at dusk (RGB ~168 at 19.55) but yields a visible hard rectangular tile seam in all-day street/day renders and larger day diff; rejected in favor of BLEND feathered pools with boosted bounded emissive (zero rectangular edges, seamless daytime blend).",
+    "Rebuild + audit: GLB1 3.1711 MiB (74,083 verts, 932 comps, 38 imgs, 68 mats; all 6 GLBs <=3.2561 MiB). audit_cycle_10 100% PASS (0 errors / 0 warnings), road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, bad_emissive=0, mask_overlaps=0, baunatal=0, sacred_THA 6/6, entries 86 KS-001 (6 GLBs + 80 native trees), 0 baked trees. Base hero renders vs Cycle 9: sv_panoramax 0.000% diff, sv_commons_01..05 stable (<0.2%), corridor 0.03-0.07%, overview 0.59 avg (GLB1 rebuilt same geometry). Dusk hero 19.55: commons01 0.000% clip250, commons05 0.010% clip250 (only the streetlamp head fixture), panoramax 0.000%, overview45 0.000%; under-canopy & kiosk/plaza close-ups bounded 0% clip."
+  ],
+  "cycle11_targets": [
+    "Optional final polish only: monitor dusk pavement glow readability at far 3/4 angles (subtle at 19.55 in commons01; close-up under-canopy reads clearly).",
+    "Optional minor: add 1-2 more small café/planter pockets on east platform flank if desired."
+  ],
+  "cycle11_changes": [
+    "Softened pavement bounce-pool RGBA alpha cap 0.66 -> 0.52 (alpha = min(0.46*fall, 0.52)) to reduce daytime circular patch contrast on the open granite plaza while keeping bounded dusk bounce; rebuilt GLB1 3.1705 MiB and re-audited 100% PASS."
+  ],
+  "cycle12_changes": [
+    "Maintenance verification pass only (--skip-build): zero geometry/material edits; re-ran full audit + 15 QA renders + 10 comparison sheets on final Cycle 11 assets to confirm stability and final sign-off."
+  ],
+  "cycle13_changes": [
+    "Maintenance verification sign-off (--skip-build): zero geometry/material edits; re-ran full audit + 15 QA renders + 10 comparison sheets on final Cycle 11/12 assets; all hard gates clean, renders 0-diff vs Cycle 12."
+  ],
+  "cycle14_changes": [
+    "Maintenance hold verification (--skip-build): zero geometry/material edits; full audit + 15 QA renders + 10 comparison sheets on final assets; all hard gates clean, renders 0-diff vs Cycle 13."
+  ],
+  "cycle15_changes": [
+    "Final sign-off verification (--skip-build): zero geometry/texture edits; full audit + 15 QA renders + 10 comparison sheets on final assets; all hard gates clean, renders 0-diff vs Cycle 14."
+  ]
+}

@@ -1,0 +1,579 @@
+{
+ "sector_id": "KS-003",
+ "cycle": 13,
+ "score": 9.0,
+ "status": "in_progress",
+ "glbs": [
+  "landmarks/ks003_kulturbahnhof_hero.glb",
+  "landmarks/ks003_bahnhofsplatz_tram.glb",
+  "landmarks/ks003_rail_platforms.glb",
+  "landmarks/ks003_blocks_west.glb",
+  "landmarks/ks003_blocks_east.glb",
+  "landmarks/ks003_blocks_east_south.glb"
+ ],
+ "latest_sheet": "renders/cycle_13/sheets/comparison_06_sv_commons_07.jpg",
+ "best_renders": [
+  "renders/cycle_13/diag_overview_45deg.jpg",
+  "renders/cycle_13/sheets/comparison_06_sv_commons_07.jpg",
+  "renders/cycle_13/sheets/comparison_01_sv_commons_02.jpg",
+  "renders/cycle_13/sheets/comparison_03_sv_commons_04.jpg",
+  "renders/cycle_13/diag_br642_01.jpg",
+  "renders/cycle_13/sheets/comparison_02_sv_commons_03.jpg",
+  "renders/cycle_13/sheets/comparison_07_sv_commons_08.jpg",
+  "renders/cycle_13/diag_bahnhofsplatz_hero.jpg"
+ ],
+ "next_cycle_priorities": [
+  "c02 74.3 vs ref 94.4: +4.9 gained from brighter red livery, glossier smoked glazing and wider west-portal skylights bays 0-2; remaining darkness is vaulted timber portal + shadowed train side. Consider lighter platform-waiting/portal soffit bounce or brighter lower skirt trim without pushing c09/c05",
+  "c04 90.4 vs ref 96.4 and c07 95.1 vs ref 104.7: near targets; c05/06 133.9 sits at c06 ref 135.1 but above c05 ref 107.4; avoid adding even-bay skylights near bay 10",
+  "New single-arm silver pantograph with ceramic insulators, double contact strips and wire stub now clearly reads on BR642 roofs in c07/c01/diag_br642_side; rail GLB at 3.221 MiB (89,874 verts) near 3.26 builder cap, so trim elsewhere before adding rail detail",
+  "Final hero/gable check passed: diag_bahnhofsplatz_hero 102.4 stable, corridor gable louvres/windows visible in diag_corridor_01/02; signs (NVV REGIOTRAM, 7A/9A, DFI, RB4 Korbach Hbf) intact",
+  "Keep all 6 GLBs <=3.45 MiB, 0 errors/warnings, 0 bad emissives, Baunatal 0, THA 6/6, 0 baked trees"
+ ],
+ "updated_at": "2026-12-20T20:24:14Z",
+ "audit_cycle_04": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 38862,
+  "global_masks": 20556,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_04": {
+  "hero": {
+   "mib": 1.807,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.332,
+   "verts": 46125
+  },
+  "rail": {
+   "mib": 3.115,
+   "verts": 78317
+  },
+  "west": {
+   "mib": 3.062,
+   "verts": 53276
+  },
+  "east": {
+   "mib": 2.72,
+   "verts": 66047
+  },
+  "east_south": {
+   "mib": 3.02,
+   "verts": 51448
+  }
+ },
+ "audit_cycle_05": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41281,
+  "global_masks": 20453,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_05": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.377,
+   "verts": 47429
+  },
+  "rail": {
+   "mib": 2.953,
+   "verts": 81333
+  },
+  "west": {
+   "mib": 3.095,
+   "verts": 56796
+  },
+  "east": {
+   "mib": 2.943,
+   "verts": 71607
+  },
+  "east_south": {
+   "mib": 3.027,
+   "verts": 53584
+  }
+ },
+ "metrics_cycle_05": {
+  "c01": 85.1,
+  "c02": 55.0,
+  "c03": 89.5,
+  "c04": 60.4,
+  "c05_06": 90.0,
+  "c07": 57.4,
+  "c08": 77.9,
+  "c09": 101.5,
+  "diag_vault": 101.6,
+  "diag_br642": 89.0,
+  "diag_hero": 103.4,
+  "overview": 130.3
+ },
+ "audit_cycle_06": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41449,
+  "global_masks": 20543,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_06": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.05,
+   "verts": 84003
+  },
+  "west": {
+   "mib": 3.135,
+   "verts": 56892
+  },
+  "east": {
+   "mib": 2.957,
+   "verts": 71671
+  },
+  "east_south": {
+   "mib": 3.079,
+   "verts": 53712
+  }
+ },
+ "metrics_cycle_06": {
+  "c01": 95.5,
+  "c02": 55.6,
+  "c03": 101.2,
+  "c04": 71.4,
+  "c05_06": 101.2,
+  "c07": 62.1,
+  "c08": 111.5,
+  "c09": 116.1,
+  "diag_vault": 109.9,
+  "diag_br642": 107.6,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_07": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41780,
+  "global_masks": 20577,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_07": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.41,
+   "verts": 86390
+  },
+  "west": {
+   "mib": 3.302,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.255,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_07": {
+  "c01": 96.0,
+  "c02": 52.6,
+  "c03": 101.1,
+  "c04": 80.9,
+  "c05_06": 102.1,
+  "c07": 83.3,
+  "c08": 88.2,
+  "c09": 103.9,
+  "diag_vault": 108.9,
+  "diag_br642": 110.7,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_08": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41787,
+  "global_masks": 20577,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_08": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.078,
+   "verts": 85544
+  },
+  "west": {
+   "mib": 3.136,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.083,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_08": {
+  "c01": 96.7,
+  "c02": 53.0,
+  "c03": 110.7,
+  "c04": 80.7,
+  "c05_06": 130.2,
+  "c07": 87.0,
+  "c08": 89.1,
+  "c09": 104.4,
+  "diag_vault": 109.5,
+  "diag_br642": 110.5,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_09": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41789,
+  "global_masks": 20577,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_09": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.06,
+   "verts": 85000
+  },
+  "west": {
+   "mib": 3.136,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.083,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_09": {
+  "c01": 96.5,
+  "c02": 59.6,
+  "c03": 110.7,
+  "c04": 79.2,
+  "c05_06": 130.3,
+  "c07": 84.3,
+  "c08": 89.5,
+  "c09": 104.7,
+  "diag_vault": 109.5,
+  "diag_br642": 110.0,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_10": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41839,
+  "global_masks": 20589,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_10": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.059,
+   "verts": 84960
+  },
+  "west": {
+   "mib": 3.136,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.083,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_10": {
+  "c01": 96.6,
+  "c02": 66.4,
+  "c03": 111.3,
+  "c04": 87.5,
+  "c05_06": 132.4,
+  "c07": 87.2,
+  "c08": 90.1,
+  "c09": 106.4,
+  "diag_vault": 106.7,
+  "diag_br642": 109.8,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_11": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41918,
+  "global_masks": 20620,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_11": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.105,
+   "verts": 86376
+  },
+  "west": {
+   "mib": 3.136,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.083,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_11": {
+  "c01": 96.7,
+  "c02": 67.5,
+  "c03": 111.7,
+  "c04": 88.9,
+  "c05_06": 133.6,
+  "c07": 95.0,
+  "c08": 91.2,
+  "c09": 107.0,
+  "diag_vault": 105.5,
+  "diag_br642": 109.6,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_12": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 41930,
+  "global_masks": 20620,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_12": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.174,
+   "verts": 88456
+  },
+  "west": {
+   "mib": 3.136,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.083,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_12": {
+  "c01": 96.2,
+  "c02": 69.4,
+  "c03": 111.3,
+  "c04": 89.6,
+  "c05_06": 133.6,
+  "c07": 94.8,
+  "c08": 91.3,
+  "c09": 107.1,
+  "diag_vault": 104.4,
+  "diag_br642": 109.1,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ },
+ "audit_cycle_13": {
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "road_hits": 0,
+  "levitation": 0,
+  "wheel_sink": 0,
+  "curb_wavy": 0,
+  "mask_overlaps": 0,
+  "registered_entries": 38,
+  "trees": 32,
+  "global_entries": 42018,
+  "global_masks": 20619,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6"
+ },
+ "glbs_cycle_13": {
+  "hero": {
+   "mib": 1.813,
+   "verts": 35021
+  },
+  "plaza": {
+   "mib": 2.475,
+   "verts": 50373
+  },
+  "rail": {
+   "mib": 3.221,
+   "verts": 89874
+  },
+  "west": {
+   "mib": 3.136,
+   "verts": 56940
+  },
+  "east": {
+   "mib": 2.958,
+   "verts": 71687
+  },
+  "east_south": {
+   "mib": 3.083,
+   "verts": 53824
+  }
+ },
+ "metrics_cycle_13": {
+  "c01": 96.5,
+  "c02": 74.3,
+  "c03": 111.5,
+  "c04": 90.4,
+  "c05_06": 133.9,
+  "c07": 95.1,
+  "c08": 93.9,
+  "c09": 108.4,
+  "diag_vault": 104.7,
+  "diag_br642": 109.7,
+  "diag_hero": 102.4,
+  "overview": 134.3
+ }
+}

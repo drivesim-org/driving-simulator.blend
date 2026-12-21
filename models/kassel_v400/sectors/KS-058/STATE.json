@@ -1,0 +1,156 @@
+{
+  "sector_id": "KS-058",
+  "name": "Nord-Holland Nord / Holl\u00e4ndische Stra\u00dfe",
+  "tier": 2,
+  "district": "Nord-Holland",
+  "cycle": 9,
+  "status": "in_progress",
+  "score": 9.2,
+  "audit_passed": true,
+  "audit_errors": 0,
+  "audit_warnings": 0,
+  "glbs": [
+    {
+      "id": "ks058_sw_rgm_struthbach",
+      "file": "landmarks/ks058_sw_rgm_struthbach.glb",
+      "size_mib": 2.131,
+      "verts": 37197,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_nw_m22_hegelsberg",
+      "file": "landmarks/ks058_nw_m22_hegelsberg.glb",
+      "size_mib": 2.133,
+      "verts": 36406,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_nw_bkk_kita",
+      "file": "landmarks/ks058_nw_bkk_kita.glb",
+      "size_mib": 1.997,
+      "verts": 28767,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_nc_west_tram",
+      "file": "landmarks/ks058_nc_west_tram.glb",
+      "size_mib": 2.098,
+      "verts": 36956,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_nc_east_penny",
+      "file": "landmarks/ks058_nc_east_penny.glb",
+      "size_mib": 2.075,
+      "verts": 39683,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_ne_aral_cansu",
+      "file": "landmarks/ks058_ne_aral_cansu.glb",
+      "size_mib": 2.093,
+      "verts": 37177,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_ne_east_service",
+      "file": "landmarks/ks058_ne_east_service.glb",
+      "size_mib": 2.059,
+      "verts": 35811,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_mid_west_struth",
+      "file": "landmarks/ks058_mid_west_struth.glb",
+      "size_mib": 2.088,
+      "verts": 36536,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_mid_east_hollaendische",
+      "file": "landmarks/ks058_mid_east_hollaendische.glb",
+      "size_mib": 2.044,
+      "verts": 35000,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_se_north_grebenstein",
+      "file": "landmarks/ks058_se_north_grebenstein.glb",
+      "size_mib": 2.073,
+      "verts": 36637,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks058_se_south_karolinen",
+      "file": "landmarks/ks058_se_south_karolinen.glb",
+      "size_mib": 2.073,
+      "verts": 36995,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "native_trees": 335,
+  "total_entries": 346,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "supersedes": [
+    "kassel_nord_hollaendische_vellmar"
+  ],
+  "buildings_selected": 471,
+  "buildings_lod2": 169,
+  "buildings_osm_extra": 302,
+  "buildings_placed": 458,
+  "footprints": {
+    "exact": 410,
+    "shrunk": 28,
+    "rect_pitched": 14,
+    "split_2box": 1,
+    "poly_clip": 1,
+    "hull_override": 1,
+    "override": 1,
+    "penny_rect": 1,
+    "rect_fallback": 1,
+    "skipped": 0
+  },
+  "latest_sheet": "renders/cycle_09/sheets/comparison_00_sv_commons_01.jpg",
+  "notes": "Cycle 9 PASS: 11 GLBs (1.997-2.133 MiB), ALL 11 crisp textures (0.70-0.99 MiB), 346 entries (11 GLB + 335 native trees), 458/458 buildings, 0 road_hits/levitation/wheel_sink/curb_wavy/mask_overlaps, sacred THA 6/6, Baunatal untouched. Visual score 9.2/10 (from 9.1): east industrial/warehouse facades get granite pilasters, dark eave parapet band, steel roller loading doors + louver vent panels; generic shop fascia atlas upgraded with 2 high-contrast layouts (accent side panel + emblem vs full-width crown band); glazed curb skylights added on flat retail/commercial roofs; fixed floating dormer artifact in diag_corridor_03 (dormer front gable wall now carried down to eave line and seated lower on slope). Cycle 10 targets: fascia/sign legibility on key heroes, evening/aerial polish, minor facade texture seams, refine courtyard/yard props.",
+  "cycle9_features": [
+    "East warehouse/industrial facade relief: non-hero industrial/warehouse/commercial >=210 m2 get 4 granite vertical pilasters, dark eave parapet band, 1-2 steel roller loading doors (frame+GarageDoorSteelDE+signal strip) on non-shop faces, and 2 louver vent panels (ne_w limited to 2 faces to keep ne_aral crisp)",
+    "High-contrast shop fascia atlas: 2 deterministic layouts (bold side accent panel + emblem disc + twin rules vs full-width accent crown + lower strip + dashed blocks) across 16 generic shop templates and 6 west corner-shop blocks",
+    "Flat-retail roof skylights: 2-3 glazed curb skylights (GalvSteelDE curb + THA7WindowAtlasDE glass) on flat retail/commercial/supermarket/industrial/warehouse/office/school roofs >=210 m2, polygon-checked, skipped on lean_roof blocks",
+    "Dormer seating fix: all pitched-roof dormers moved lower on the slope (d_front 0.26*span) with front gable wall extended to y_bot=min(eave_y-0.22, y_front-0.55), eliminating detached slab look from street level (diag_corridor_03 clean)"
+  ]
+}

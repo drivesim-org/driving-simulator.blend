@@ -1,0 +1,117 @@
+{
+  "sector_id": "KS-025",
+  "name": "Universit\u00e4t Kassel / Holl\u00e4ndischer Platz",
+  "tier": 1,
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 9.2,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks025_nw_hauptpost",
+      "file": "landmarks/ks025_nw_hauptpost.glb",
+      "size_mib": 3.1107,
+      "verts": 66405,
+      "mats": 52,
+      "imgs": 40,
+      "trees": 22,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks025_nw_tram_hub",
+      "file": "landmarks/ks025_nw_tram_hub.glb",
+      "size_mib": 2.8464,
+      "verts": 54435,
+      "mats": 68,
+      "imgs": 52,
+      "trees": 30,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks025_sw_west_retail",
+      "file": "landmarks/ks025_sw_west_retail.glb",
+      "size_mib": 2.6912,
+      "verts": 54310,
+      "mats": 48,
+      "imgs": 39,
+      "trees": 19,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks025_sw_hollstrasse",
+      "file": "landmarks/ks025_sw_hollstrasse.glb",
+      "size_mib": 3.1957,
+      "verts": 68950,
+      "mats": 55,
+      "imgs": 42,
+      "trees": 29,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks025_central_campus_north",
+      "file": "landmarks/ks025_central_campus_north.glb",
+      "size_mib": 3.1286,
+      "verts": 66583,
+      "mats": 58,
+      "imgs": 43,
+      "trees": 38,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks025_central_campus_south",
+      "file": "landmarks/ks025_central_campus_south.glb",
+      "size_mib": 3.1673,
+      "verts": 67985,
+      "mats": 57,
+      "imgs": 42,
+      "trees": 42,
+      "road_hits": 0,
+      "levitation": 0
+    },
+    {
+      "id": "ks025_east_henschel_giesshaus",
+      "file": "landmarks/ks025_east_henschel_giesshaus.glb",
+      "size_mib": 2.9853,
+      "verts": 62697,
+      "mats": 54,
+      "imgs": 40,
+      "trees": 39,
+      "road_hits": 0,
+      "levitation": 0
+    }
+  ],
+  "total_native_trees": 219,
+  "buildings_modeled": 324,
+  "supersedes": [
+    "kassel_uni_hollaendischer_platz"
+  ],
+  "latest_sheet": "renders/cycle_05/sheets/comparison_02_sv_commons_03.jpg",
+  "top_defects_cycle3": [
+    "Tram hub platform island 1 skipped (FSB polygon 1 south tip on live asphalt, ok=False); trim to p1[:8]+p1[10:14] (verified 0 bad edges, 102 m2) and add granite deck, tactile strip, 2 KVG totems.",
+    "No continuous sidewalk/curb ribbons: all scene.add_sidewalk calls removed because steep 141-161 m terrain produced curb_wavy=1 (max_step 0.0406-0.1131 m); add zero-step flush stone kerbs or short terrain-following segments plus terrace retaining walls around Campus Center forecourt/Moenchebergstrasse.",
+    "Hauptpost wings are simple 5-band ribbon boxes joined by 3 plain glazed bridge bars with spandrel beams; add stepped cornice, roof plant/chimneys, articulated bridge bays and monumental entrance portal.",
+    "Universitaetsbibliothek reading-room pavilion is a plain 22 x 6.5 x 8 m glazed box and 3 roof monitors are simple sloped prisms; add brick pilaster rhythm, recessed arcade/portal, roofline detail.",
+    "280+ background blocks remain 4-sided rect shells with flat quad windows; mapkit awning color hard-coded red; expand named OSM shopfront fascias, balconies, and add rooftop HVAC/chimneys + Giesshaus portal/cornice, Henschel chimney crown."
+  ],
+  "top_defects_cycle4": [
+    "Two diagnostic close-up cameras (diag_tram_platform, diag_hauptpost_bridge) sit too close/inside dark DFI panel and skybridge glass so the close-up frames read almost black; reposition ~10-12 m back in Cycle 5.",
+    "~230 background blocks still lack sills/cornices (91 street-facing rich facades + 41 shop hosts improved); remaining blocks are plain quad-window rect shells.",
+    "Hauptpost skybridge glazing still reads as flat dark-blue panels at distance; no interior warm floor slabs/lit glazing breaks; corridor gap still open at oblique angles.",
+    "Native trees dropped 166 -> 159 during 7-way sub-block split; restore 12-18 trees in open pockets and add median/promenade planting strips.",
+    "No parked cars / parking bays modeled along Lutherstrasse/Moenchebergstrasse (deferred for wheel_sink safety); retaining walls cover CC forecourt, Max Kade, Moenchebergstrasse and east campus but gaps remain on slopes.",
+    "7-way sub-block boundary seams at x=6945 (1A|1B) and x=6900 (2A|2B) need ground-level check for sidewalk/paving discontinuities; Block 2A (2.286 MiB) and Block 5 (2.756 MiB) have headroom for extra enrichment."
+  ],
+  "top_defects_cycle5": [
+    "diag_hauptpost_bridge camera moved to west corridor mouth but is only bright overcast grey-blue sky (skybridge gallery still reads somewhat flat at distance from 45m); needs sunlit angle or nearer oblique view from SE corner.",
+    "219 native trees now, but park/verge areas still sparse in blocks 1A/2A; planted strips (8 strips ~250m) look good on campus promenade but only cover main axis; extend more strips and median planting along Moenchebergstrasse/Lutherstrasse.",
+    "210 standard background blocks remain plain 4-sided rect shells (121 rich street facades + 40 shop hosts total); complex non-rect footprints still simplified.",
+    "Parking bays (8 bays / 16 cars) added in open pockets inside blocks, not on-street along Lutherstrasse/Moenchebergstrasse; could add on-street parallel bays with cars in Cycle 6.",
+    "Block 4 (3.167), Block 5 (2.985), Block 3 (3.129), Block 2B (3.196) are within ~0.25 MiB of 3.45 ceiling; need texture/detail trimming before adding more geometry.",
+    "Hauptpost corridor gap still visually open at oblique angles (continuous 3-bay gallery spans at y=160.35-169.1, but low-level gap persists); terrace walls cover 28+ segments with stairs but still gaps on steep east slopes."
+  ]
+}

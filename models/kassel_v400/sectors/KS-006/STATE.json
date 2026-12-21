@@ -1,0 +1,57 @@
+{
+  "sector_id": "KS-006",
+  "name": "Friedrichsplatz / Fridericianum / Staatstheater",
+  "tier": 1,
+  "district": "Mitte",
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 8.6,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks006_friedrichsplatz_promenade",
+      "file": "landmarks/ks006_friedrichsplatz_promenade.glb",
+      "size_mib": 1.6498,
+      "tris": 10062
+    },
+    {
+      "id": "ks006_fridericianum_zwehrenturm",
+      "file": "landmarks/ks006_fridericianum_zwehrenturm.glb",
+      "size_mib": 3.4163,
+      "tris": 39897
+    },
+    {
+      "id": "ks006_staatstheater_documentahalle",
+      "file": "landmarks/ks006_staatstheater_documentahalle.glb",
+      "size_mib": 3.3702,
+      "tris": 40665
+    },
+    {
+      "id": "ks006_ottoneum_south_east",
+      "file": "landmarks/ks006_ottoneum_south_east.glb",
+      "size_mib": 3.2549,
+      "tris": 33017
+    },
+    {
+      "id": "ks006_obere_koenigsstr_nord",
+      "file": "landmarks/ks006_obere_koenigsstr_nord.glb",
+      "size_mib": 2.744,
+      "tris": 29097
+    }
+  ],
+  "native_trees": 24,
+  "supersedes": [
+    "kassel_friedrichsplatz_fridericianum",
+    "kassel_staatstheater_documentahalle"
+  ],
+  "metrics": {
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_THA": "6/6"
+  },
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-006/renders/cycle_05/sheets/comparison_13_hero_aok_05.jpg",
+  "updated": "2026-12-19T23:36:28.743999Z"
+}

@@ -1,0 +1,74 @@
+{
+  "sector_id": "KS-026",
+  "name": "Karlsaue Fuchsbau / Fuldaufer",
+  "tier": 2,
+  "district": "Mitte",
+  "cycle_completed": 10,
+  "status": "in_progress",
+  "audit_passed": true,
+  "visual_score": 9.6,
+  "glbs": [
+    {
+      "id": "ks026_a_fuchsbau_ufer",
+      "file": "ks026_a_fuchsbau_ufer.glb",
+      "size_mib": 1.871,
+      "verts": 30408,
+      "trees": 42
+    },
+    {
+      "id": "ks026_b_fulda_schlagd",
+      "file": "ks026_b_fulda_schlagd.glb",
+      "size_mib": 1.385,
+      "verts": 17223,
+      "trees": 12
+    },
+    {
+      "id": "ks026_c1_draht_kulturzelt",
+      "file": "ks026_c1_draht_kulturzelt.glb",
+      "size_mib": 2.136,
+      "verts": 46884,
+      "trees": 23
+    },
+    {
+      "id": "ks026_c2_karlsaue_south",
+      "file": "ks026_c2_karlsaue_south.glb",
+      "size_mib": 0.824,
+      "verts": 17123,
+      "trees": 30
+    },
+    {
+      "id": "ks026_d_sternstr_karlsaue",
+      "file": "ks026_d_sternstr_karlsaue.glb",
+      "size_mib": 2.013,
+      "verts": 50788,
+      "trees": 24
+    }
+  ],
+  "audit_metrics": {
+    "road_hits": 0,
+    "levitation_count": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": true,
+    "tree_close_outside": 0,
+    "registered_entries": 136,
+    "trees_registered": 131,
+    "wet_trees": 0,
+    "baked_trees": 0,
+    "progressive_jpeg": 0,
+    "webp": 0,
+    "draco": 0
+  },
+  "cycle_10_fixes": [
+    "Kulturzelt warm glowing interior backing behind glazing/doors: added KS026DoorGlowGlass (0.96,0.66,0.08; rough 0.14, metal 0.18, spec 0.55) with warm emissiveFactor (1.52,1.02,0.14) injected via WARM_EMISSIVE_FACTORS; replaced cool blue-grey KS026CanopyGlass on both double-door leaves and added warm yellow KS026TentYellow interior vestibule backing panel behind door leaves alongside existing KS026TentWarm backing. Portal now reads as warm golden illuminated glazing matching sunlit yellow walls.",
+    "Drahtbruecke stone/cables sharp within C1 <= 2.20 MiB budget: preserved Cycle 9 warm brown-sandstone ashlar/arch towers and 4-strand suspension cables (n_c=32, n_h=24, thicker strands & 0.072 m hangers); C1 2.136 MiB (46,884 v, 50 mats), 0.064 MiB under 2.20 MiB cap.",
+    "Block D rear facade polish retained & verified: Cycle 9 Juliet balconies, flanking secondary rear door surrounds, 2nd/3rd/4th floor stringcourses, extra chimneys & flat-roof penthouses all present at 2.013 MiB (50,788 v, 1,276 comps, 24 trees) with 0 road hits, 0 levitation, 0 warnings."
+  ],
+  "cycle_10_defects_remaining": [
+    "Engine midday exposure remains cooler/darker than bright midday reference photos (engine lighting, not geometry).",
+    "C1 GLB at 2.136/2.20 MiB \u2014 0.064 MiB headroom remains under self-cap.",
+    "Night-time emissive on sandstone ashlar (>1.0) and Kulturzelt gold may appear bright if night QA is performed; acceptable in daylight QA."
+  ]
+}

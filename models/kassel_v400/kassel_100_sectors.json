@@ -1,0 +1,7392 @@
+{
+  "version": "4.0.0",
+  "city": "Kassel",
+  "region": "Nordhessen – Kassel und Umgebung",
+  "coordinate_system": {
+    "units": "meters",
+    "utm_zone": "32N",
+    "origin_easting": 528000,
+    "origin_northing": 5678000,
+    "formula": "wx = UTM32N_E - 528000; wz = 5678000 - UTM32N_N",
+    "tile_size_m": 500,
+    "tile_index_formula": "ix = floor(wx/500)+400; iz = floor(wz/500)+400",
+    "north_direction": "more negative wz (e.g. Warteberg wz=-10450 is north of Königsplatz wz=-7058)"
+  },
+  "exclusions": {
+    "municipality": "Baunatal",
+    "redzone_bbox": [
+      -460.0,
+      1260.0,
+      -820.0,
+      345.0
+    ],
+    "redzone_tiles": {
+      "ix": [
+        399,
+        402
+      ],
+      "iz": [
+        398,
+        400
+      ],
+      "bbox_world": [
+        -500.0,
+        1500.0,
+        -1000.0,
+        500.0
+      ]
+    },
+    "baunatal_northernmost_mask_edge_z": -1558.2,
+    "kassel_southern_boundary_z": {
+      "x_1800_4500": -1650.0,
+      "x_4500_6600": -1650.0,
+      "x_6600_9300": -2200.0,
+      "x_9300_11100": -3650.0,
+      "x_400_1800": -2500.0
+    },
+    "excluded_outlier_landmark": "kassel_calden_airport_ksf (x=-540, z=-18280, Calden municipal area)"
+  },
+  "summary": {
+    "total_sectors": 100,
+    "tier_counts": {
+      "1": 25,
+      "2": 40,
+      "3": 35
+    },
+    "districts_covered": 23,
+    "total_area_km2": 86.786,
+    "existing_kassel_landmarks_anchored": 91,
+    "kassel_city_landmarks_within_box": 92,
+    "kassel_city_landmarks_uncovered": [
+      "kassel_fuldatalbruecke_a44"
+    ],
+    "pairwise_overlaps": 0,
+    "baunatal_redzone_overlaps": 0,
+    "baunatal_tile_overlaps": 0,
+    "baunatal_landmark_mask_overlaps": 0,
+    "neighbor_town_mask_overlaps": 0
+  },
+  "sectors": [
+    {
+      "id": "KS-001",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Königsplatz & City-Point",
+      "bbox_world": [
+        6500,
+        6900,
+        -7280,
+        -6910
+      ],
+      "bbox_latlon": [
+        51.314424,
+        51.317775,
+        9.495021,
+        9.500796
+      ],
+      "anchor_xz": [
+        6700,
+        -7058
+      ],
+      "tiles": [
+        [
+          413,
+          385
+        ],
+        [
+          413,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_koenigsplatz_hub"
+      ],
+      "existing_model_dirs": [
+        "kassel_city_center_v300"
+      ],
+      "neighbors": [
+        "KS-002",
+        "KS-004",
+        "KS-005",
+        "KS-006"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 10,
+      "key_features": [
+        "Königsplatz (148m circular plaza)",
+        "City-Point",
+        "KVG Tram Hub",
+        "Obere Königsstraße",
+        "Kurfürstenstraße"
+      ]
+    },
+    {
+      "id": "KS-002",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Scheidemannplatz / Treppenstraße / Lutherplatz",
+      "bbox_world": [
+        6180,
+        6500,
+        -7280,
+        -6910
+      ],
+      "bbox_latlon": [
+        51.314448,
+        51.317794,
+        9.490429,
+        9.495057
+      ],
+      "anchor_xz": [
+        6312,
+        -7118
+      ],
+      "tiles": [
+        [
+          412,
+          385
+        ],
+        [
+          412,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_lutherplatz_staendeplatz",
+        "kassel_scheidemannplatz_hub",
+        "kassel_treppenstrasse"
+      ],
+      "existing_model_dirs": [
+        "kassel_center_gaps_v300",
+        "kassel_inner_ring_v300"
+      ],
+      "neighbors": [
+        "KS-001",
+        "KS-003",
+        "KS-004",
+        "KS-007"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 2,
+      "key_features": [
+        "Scheidemannplatz",
+        "Treppenstraße",
+        "Lutherplatz",
+        "Ständeplatz",
+        "Kasseler Bank"
+      ]
+    },
+    {
+      "id": "KS-003",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Kulturbahnhof / Hauptbahnhof",
+      "bbox_world": [
+        5600,
+        6340,
+        -7480,
+        -7280
+      ],
+      "bbox_latlon": [
+        51.317785,
+        51.319627,
+        9.482143,
+        9.49278
+      ],
+      "anchor_xz": [
+        6100,
+        -7330
+      ],
+      "tiles": [
+        [
+          411,
+          385
+        ],
+        [
+          412,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_kulturbahnhof_treppenstrasse"
+      ],
+      "existing_model_dirs": [
+        "kassel_inner_ring_v300",
+        "kassel_kulturbahnhof_v2"
+      ],
+      "neighbors": [
+        "KS-002",
+        "KS-004",
+        "KS-015",
+        "KS-027",
+        "KS-055",
+        "KS-081"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 12,
+      "key_features": [
+        "Kassel Hauptbahnhof",
+        "Kulturbahnhof",
+        "Bahnhofsplatz",
+        "Grüner Weg",
+        "ICE/IC Rail Corridor"
+      ]
+    },
+    {
+      "id": "KS-004",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Am Stern & Druselturm",
+      "bbox_world": [
+        6340,
+        7300,
+        -7480,
+        -7280
+      ],
+      "bbox_latlon": [
+        51.317726,
+        51.319583,
+        9.492761,
+        9.506555
+      ],
+      "anchor_xz": [
+        6868,
+        -7316
+      ],
+      "tiles": [
+        [
+          412,
+          385
+        ],
+        [
+          413,
+          385
+        ],
+        [
+          414,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_am_stern_tram_hub"
+      ],
+      "existing_model_dirs": [
+        "kassel_center_gaps_v300"
+      ],
+      "neighbors": [
+        "KS-001",
+        "KS-002",
+        "KS-003",
+        "KS-005",
+        "KS-025",
+        "KS-055"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 11,
+      "key_features": [
+        "Am Stern Tram Hub",
+        "Druselturm",
+        "Hoffmann-von-Fallersleben-Str.",
+        "Kurt-Wolters-Straße"
+      ]
+    },
+    {
+      "id": "KS-005",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Altmarkt / Brüderkirche / Martinskirche",
+      "bbox_world": [
+        6900,
+        7300,
+        -7280,
+        -6910
+      ],
+      "bbox_latlon": [
+        51.314399,
+        51.317751,
+        9.50076,
+        9.506536
+      ],
+      "anchor_xz": [
+        7160,
+        -7030
+      ],
+      "tiles": [
+        [
+          413,
+          385
+        ],
+        [
+          413,
+          386
+        ],
+        [
+          414,
+          385
+        ],
+        [
+          414,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_markthalle_bruederkirche",
+        "kassel_martinskirche_druselturm"
+      ],
+      "existing_model_dirs": [
+        "kassel_inner_ring_v300"
+      ],
+      "neighbors": [
+        "KS-001",
+        "KS-004",
+        "KS-011",
+        "KS-026"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 4,
+      "key_features": [
+        "Altmarkt",
+        "Brüderkirche",
+        "Martinskirche",
+        "Markthalle",
+        "Fuldabrücke",
+        "Rondell"
+      ]
+    },
+    {
+      "id": "KS-006",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Friedrichsplatz / Fridericianum / Staatstheater",
+      "bbox_world": [
+        6500,
+        6900,
+        -6910,
+        -6520
+      ],
+      "bbox_latlon": [
+        51.310917,
+        51.314448,
+        9.494983,
+        9.50076
+      ],
+      "anchor_xz": [
+        6610,
+        -6800
+      ],
+      "tiles": [
+        [
+          413,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_friedrichsplatz_fridericianum",
+        "kassel_staatstheater_documentahalle"
+      ],
+      "existing_model_dirs": [
+        "kassel_city_center_v300"
+      ],
+      "neighbors": [
+        "KS-001",
+        "KS-007",
+        "KS-009",
+        "KS-010",
+        "KS-026"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 3,
+      "key_features": [
+        "Friedrichsplatz",
+        "Fridericianum",
+        "Documenta-Halle",
+        "Staatstheater",
+        "Du-Ry-Straße",
+        "Ottoneum"
+      ]
+    },
+    {
+      "id": "KS-007",
+      "tier": 1,
+      "district": "Mitte",
+      "name": "Rathaus / Obere Königsstraße / Brüder-Grimm-Platz",
+      "bbox_world": [
+        6080,
+        6500,
+        -6910,
+        -6520
+      ],
+      "bbox_latlon": [
+        51.310941,
+        51.314474,
+        9.488957,
+        9.495021
+      ],
+      "anchor_xz": [
+        6338,
+        -6659
+      ],
+      "tiles": [
+        [
+          412,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_rathaus_brueder_grimm_platz",
+        "kassel_rathaus_main",
+        "kassel_rathaus_plaza_junction",
+        "kassel_rathaus_surroundings"
+      ],
+      "existing_model_dirs": [
+        "kassel_center_gaps_v300",
+        "kassel_inner_ring_v300",
+        "kassel_rathaus_v300"
+      ],
+      "neighbors": [
+        "KS-002",
+        "KS-006",
+        "KS-008",
+        "KS-009",
+        "KS-016",
+        "KS-027"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 1,
+      "key_features": [
+        "Kassel Rathaus",
+        "Obere Königsstraße",
+        "Brüder-Grimm-Platz",
+        "Friedrichsstraße",
+        "Kassel City Hall"
+      ]
+    },
+    {
+      "id": "KS-008",
+      "tier": 1,
+      "district": "Südstadt",
+      "name": "Weinberg / Grimmwelt / Sepulkralmuseum",
+      "bbox_world": [
+        5760,
+        6350,
+        -6520,
+        -6100
+      ],
+      "bbox_latlon": [
+        51.307174,
+        51.310986,
+        9.484327,
+        9.492831
+      ],
+      "anchor_xz": [
+        6110,
+        -6312
+      ],
+      "tiles": [
+        [
+          411,
+          386
+        ],
+        [
+          411,
+          387
+        ],
+        [
+          412,
+          386
+        ],
+        [
+          412,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_grimmwelt_weinberg",
+        "kassel_suedstadt_weinberg_sepulkral"
+      ],
+      "existing_model_dirs": [
+        "kassel_center_gaps_v300",
+        "kassel_wave49_v300"
+      ],
+      "neighbors": [
+        "KS-007",
+        "KS-009",
+        "KS-016",
+        "KS-028"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 6,
+      "key_features": [
+        "Grimmwelt Kassel",
+        "Weinberg",
+        "Museum für Sepulkralkultur",
+        "Weinbergstraße",
+        "Töpfenhof"
+      ]
+    },
+    {
+      "id": "KS-009",
+      "tier": 1,
+      "district": "Südstadt",
+      "name": "Karlsaue West & Hessenkampfbahn",
+      "bbox_world": [
+        6350,
+        6800,
+        -6520,
+        -6100
+      ],
+      "bbox_latlon": [
+        51.307147,
+        51.310951,
+        9.492791,
+        9.499287
+      ],
+      "anchor_xz": [
+        6575,
+        -6310
+      ],
+      "tiles": [
+        [
+          412,
+          386
+        ],
+        [
+          412,
+          387
+        ],
+        [
+          413,
+          386
+        ],
+        [
+          413,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-006",
+        "KS-007",
+        "KS-008",
+        "KS-010"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 25,
+      "key_features": [
+        "Karlsaue Park West",
+        "Hessenkampfbahn",
+        "Kaskadenwirtschaft",
+        "Auedamm",
+        "Fulda Riverbank"
+      ]
+    },
+    {
+      "id": "KS-010",
+      "tier": 1,
+      "district": "Südstadt",
+      "name": "Orangerie / Karlsaue East",
+      "bbox_world": [
+        6800,
+        7250,
+        -6520,
+        -6100
+      ],
+      "bbox_latlon": [
+        51.307119,
+        51.310923,
+        9.499246,
+        9.505743
+      ],
+      "anchor_xz": [
+        6906,
+        -6448
+      ],
+      "tiles": [
+        [
+          413,
+          386
+        ],
+        [
+          413,
+          387
+        ],
+        [
+          414,
+          386
+        ],
+        [
+          414,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_orangerie_karlsaue"
+      ],
+      "existing_model_dirs": [
+        "kassel_auestadion_karlsaue_v300"
+      ],
+      "neighbors": [
+        "KS-006",
+        "KS-009",
+        "KS-026",
+        "KS-045"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 14,
+      "key_features": [
+        "Orangerie Kassel",
+        "Karlsaue",
+        "Marmorbad",
+        "Gärtnerhaus",
+        "Schwaneninsel"
+      ]
+    },
+    {
+      "id": "KS-011",
+      "tier": 1,
+      "district": "Unterneustadt",
+      "name": "Unterneustadt / Schillstraße & Fulda Riverfront",
+      "bbox_world": [
+        7300,
+        7850,
+        -7150,
+        -6700
+      ],
+      "bbox_latlon": [
+        51.312476,
+        51.316557,
+        9.506478,
+        9.514414
+      ],
+      "anchor_xz": [
+        7445,
+        -6850
+      ],
+      "tiles": [
+        [
+          414,
+          385
+        ],
+        [
+          414,
+          386
+        ],
+        [
+          415,
+          385
+        ],
+        [
+          415,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_fulda_riverfront_unterneustadt",
+        "kassel_unterneustadt_schillstrasse"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave47_v300"
+      ],
+      "neighbors": [
+        "KS-005",
+        "KS-013",
+        "KS-045"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 5,
+      "key_features": [
+        "Schillstraße",
+        "Unterneustadt",
+        "Fulda Riverfront",
+        "Weserstraße",
+        "MVZ MS Fulda barge"
+      ]
+    },
+    {
+      "id": "KS-012",
+      "tier": 1,
+      "district": "Wesertor",
+      "name": "Wesertor Hafen & Fulda Quay",
+      "bbox_world": [
+        7850,
+        8350,
+        -7480,
+        -7150
+      ],
+      "bbox_latlon": [
+        51.316491,
+        51.31949,
+        9.514414,
+        9.521622
+      ],
+      "anchor_xz": [
+        7960,
+        -7310
+      ],
+      "tiles": [
+        [
+          415,
+          385
+        ],
+        [
+          416,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_barge_ms_fulda",
+        "kassel_wesertor_hafen"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave15_v300"
+      ],
+      "neighbors": [
+        "KS-013",
+        "KS-052"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 7,
+      "key_features": [
+        "Wesertor Hafen",
+        "Fulda Quay",
+        "Hafenbrücke",
+        "Erlenstraße",
+        "Barge MS Fulda"
+      ]
+    },
+    {
+      "id": "KS-013",
+      "tier": 1,
+      "district": "Bettenhausen",
+      "name": "Altmarkt Leipziger Gateway / Platz der Einheit",
+      "bbox_world": [
+        7850,
+        8500,
+        -7150,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.309738,
+        51.316523,
+        9.514339,
+        9.523741
+      ],
+      "anchor_xz": [
+        7860,
+        -6520
+      ],
+      "tiles": [
+        [
+          415,
+          385
+        ],
+        [
+          415,
+          386
+        ],
+        [
+          415,
+          387
+        ],
+        [
+          416,
+          385
+        ],
+        [
+          416,
+          386
+        ],
+        [
+          416,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_altmarkt_leipziger_gateway",
+        "kassel_platz_einheit_salzmann"
+      ],
+      "existing_model_dirs": [
+        "kassel_dez_schoenfeld_v300"
+      ],
+      "neighbors": [
+        "KS-011",
+        "KS-012",
+        "KS-043",
+        "KS-044",
+        "KS-045"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 9,
+      "key_features": [
+        "Leipziger Straße Gateway",
+        "Platz der Einheit",
+        "Salzmannshausen",
+        "Unterneustadt East",
+        "Klosterweg"
+      ]
+    },
+    {
+      "id": "KS-014",
+      "tier": 1,
+      "district": "Vorderer Westen",
+      "name": "Bebelplatz / Vorderer Westen",
+      "bbox_world": [
+        4300,
+        4950,
+        -7380,
+        -6950
+      ],
+      "bbox_latlon": [
+        51.3149,
+        51.318803,
+        9.463459,
+        9.472825
+      ],
+      "anchor_xz": [
+        4655,
+        -7065
+      ],
+      "tiles": [
+        [
+          408,
+          385
+        ],
+        [
+          408,
+          386
+        ],
+        [
+          409,
+          385
+        ],
+        [
+          409,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_vorderer_westen_bebelplatz"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300"
+      ],
+      "neighbors": [
+        "KS-015",
+        "KS-017",
+        "KS-018"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 16,
+      "key_features": [
+        "Bebelplatz",
+        "Vorderer Westen",
+        "Friedrich-Ebert-Straße",
+        "Königsstraße West",
+        "Bebelstraße"
+      ]
+    },
+    {
+      "id": "KS-015",
+      "tier": 1,
+      "district": "Vorderer Westen",
+      "name": "Friedrich-Ebert / Vorderer Westen & Goethestern",
+      "bbox_world": [
+        4950,
+        5600,
+        -7480,
+        -6840
+      ],
+      "bbox_latlon": [
+        51.313873,
+        51.319665,
+        9.472775,
+        9.482161
+      ],
+      "anchor_xz": [
+        5530,
+        -6975
+      ],
+      "tiles": [
+        [
+          409,
+          385
+        ],
+        [
+          409,
+          386
+        ],
+        [
+          410,
+          385
+        ],
+        [
+          410,
+          386
+        ],
+        [
+          411,
+          385
+        ],
+        [
+          411,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_friedrich_ebert_vorderer_westen",
+        "kassel_wehlheiden_goethestern"
+      ],
+      "existing_model_dirs": [
+        "kassel_autobahn_wave12_v300",
+        "kassel_inner_courtyards_v300",
+        "kassel_suedstadt_auefeld_v300",
+        "kassel_vorderer_westen_v300",
+        "kassel_wehlheiden_v300"
+      ],
+      "neighbors": [
+        "KS-003",
+        "KS-014",
+        "KS-017",
+        "KS-027",
+        "KS-029",
+        "KS-081"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 8,
+      "key_features": [
+        "Friedrich-Ebert-Straße",
+        "Goethestern",
+        "Gewerkschaftshaus",
+        "Kurfürstenstraße West"
+      ]
+    },
+    {
+      "id": "KS-016",
+      "tier": 1,
+      "district": "Vorderer Westen",
+      "name": "Wilhelmshöher Allee Mid-East",
+      "bbox_world": [
+        5600,
+        6080,
+        -6840,
+        -6520
+      ],
+      "bbox_latlon": [
+        51.310967,
+        51.313873,
+        9.482071,
+        9.488988
+      ],
+      "anchor_xz": [
+        5810,
+        -6620
+      ],
+      "tiles": [
+        [
+          411,
+          386
+        ],
+        [
+          412,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_wilhelmshoeher_allee_mid_east"
+      ],
+      "existing_model_dirs": [
+        "kassel_inner_courtyards_v300",
+        "kassel_suedstadt_auefeld_v300",
+        "kassel_wehlheiden_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-007",
+        "KS-008",
+        "KS-027",
+        "KS-029"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 15,
+      "key_features": [
+        "Wilhelmshöher Allee",
+        "Motzberg",
+        "Wildparkstraße",
+        "Kasseler Allee Corridor"
+      ]
+    },
+    {
+      "id": "KS-017",
+      "tier": 1,
+      "district": "Vorderer Westen",
+      "name": "Wilhelmshöher Allee Mid-West",
+      "bbox_world": [
+        4250,
+        4950,
+        -6950,
+        -6480
+      ],
+      "bbox_latlon": [
+        51.310674,
+        51.31494,
+        9.462699,
+        9.472785
+      ],
+      "anchor_xz": [
+        4540,
+        -6660
+      ],
+      "tiles": [
+        [
+          408,
+          386
+        ],
+        [
+          408,
+          387
+        ],
+        [
+          409,
+          386
+        ],
+        [
+          409,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_wilhelmshoeher_allee_mid_west"
+      ],
+      "existing_model_dirs": [
+        "kassel_inner_courtyards_v300",
+        "kassel_suedstadt_auefeld_v300",
+        "kassel_wehlheiden_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-014",
+        "KS-015",
+        "KS-018",
+        "KS-029",
+        "KS-030"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 17,
+      "key_features": [
+        "Wilhelmshöher Allee Mid-West",
+        "Kaiserplatz",
+        "Freiherr-vom-Stein-Straße",
+        "Klinikum Kassel"
+      ]
+    },
+    {
+      "id": "KS-018",
+      "tier": 1,
+      "district": "Wehlheiden",
+      "name": "Kongress Palais / Wehlheiden Nord",
+      "bbox_world": [
+        3850,
+        4300,
+        -7380,
+        -6950
+      ],
+      "bbox_latlon": [
+        51.314937,
+        51.318829,
+        9.457002,
+        9.463498
+      ],
+      "anchor_xz": [
+        4145,
+        -7080
+      ],
+      "tiles": [
+        [
+          407,
+          385
+        ],
+        [
+          407,
+          386
+        ],
+        [
+          408,
+          385
+        ],
+        [
+          408,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_kongress_palais_wehlheiden"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300",
+        "kassel_wehlheiden_v300"
+      ],
+      "neighbors": [
+        "KS-014",
+        "KS-017",
+        "KS-030",
+        "KS-064"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 18,
+      "key_features": [
+        "Kongress Palais Kassel",
+        "Heinrich-Plett-Straße",
+        "Wehlheiden Nord",
+        "Bismarckstraße"
+      ]
+    },
+    {
+      "id": "KS-019",
+      "tier": 1,
+      "district": "Bad Wilhelmshöhe",
+      "name": "ICE-Bahnhof Wilhelmshöhe",
+      "bbox_world": [
+        2750,
+        3350,
+        -7100,
+        -6480
+      ],
+      "bbox_latlon": [
+        51.310764,
+        51.316372,
+        9.441179,
+        9.449841
+      ],
+      "anchor_xz": [
+        3140,
+        -6720
+      ],
+      "tiles": [
+        [
+          405,
+          385
+        ],
+        [
+          405,
+          386
+        ],
+        [
+          405,
+          387
+        ],
+        [
+          406,
+          385
+        ],
+        [
+          406,
+          386
+        ],
+        [
+          406,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_bahnhof_wilhelmshoehe"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-020",
+        "KS-062",
+        "KS-063",
+        "KS-064"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 19,
+      "key_features": [
+        "Kassel-Wilhelmshöhe ICE Bahnhof",
+        "Tram 1/3/4/5/7 Hub",
+        "Wilhelmshöher Allee East",
+        "ICE Platforms"
+      ]
+    },
+    {
+      "id": "KS-020",
+      "tier": 1,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Wilhelmshöher Allee West / Wahlershausen",
+      "bbox_world": [
+        1900,
+        2750,
+        -7100,
+        -6480
+      ],
+      "bbox_latlon": [
+        51.310797,
+        51.316417,
+        9.428984,
+        9.441232
+      ],
+      "anchor_xz": [
+        2390,
+        -6830
+      ],
+      "tiles": [
+        [
+          403,
+          385
+        ],
+        [
+          403,
+          386
+        ],
+        [
+          403,
+          387
+        ],
+        [
+          404,
+          385
+        ],
+        [
+          404,
+          386
+        ],
+        [
+          404,
+          387
+        ],
+        [
+          405,
+          385
+        ],
+        [
+          405,
+          386
+        ],
+        [
+          405,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_wilhelmshoeher_allee_west"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-019",
+        "KS-021",
+        "KS-062",
+        "KS-063",
+        "KS-065"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 20,
+      "key_features": [
+        "Wilhelmshöher Allee West",
+        "Wahlershausen",
+        "Lange Straße",
+        "Herkulesallee South"
+      ]
+    },
+    {
+      "id": "KS-021",
+      "tier": 1,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Bad Wilhelmshöhe / Kurhessen-Therme",
+      "bbox_world": [
+        1350,
+        1900,
+        -7100,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.310123,
+        51.316446,
+        9.421087,
+        9.429036
+      ],
+      "anchor_xz": [
+        1745,
+        -6785
+      ],
+      "tiles": [
+        [
+          402,
+          385
+        ],
+        [
+          402,
+          386
+        ],
+        [
+          402,
+          387
+        ],
+        [
+          403,
+          385
+        ],
+        [
+          403,
+          386
+        ],
+        [
+          403,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_bad_wilhelmshoehe_kurhessen_therme"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave47_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-020",
+        "KS-022",
+        "KS-062",
+        "KS-065",
+        "KS-066",
+        "KS-090"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 21,
+      "key_features": [
+        "Kurhessen-Therme",
+        "Bad Wilhelmshöhe Center",
+        "Schlosspark South",
+        "Heinrich-Schütz-Allee West"
+      ]
+    },
+    {
+      "id": "KS-022",
+      "tier": 1,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Schloss Wilhelmshöhe / Bergpark Core",
+      "bbox_world": [
+        600,
+        1350,
+        -7100,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.310151,
+        51.316484,
+        9.410327,
+        9.421144
+      ],
+      "anchor_xz": [
+        1015,
+        -6935
+      ],
+      "tiles": [
+        [
+          401,
+          385
+        ],
+        [
+          401,
+          386
+        ],
+        [
+          401,
+          387
+        ],
+        [
+          402,
+          385
+        ],
+        [
+          402,
+          386
+        ],
+        [
+          402,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_schloss_wilhelmshoehe"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-021",
+        "KS-023",
+        "KS-066",
+        "KS-090"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 22,
+      "key_features": [
+        "Schloss Wilhelmshöhe",
+        "Bergpark Core",
+        "Eco-Path",
+        "Fuchslöcher",
+        "Gewächshaus"
+      ]
+    },
+    {
+      "id": "KS-023",
+      "tier": 1,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Löwenburg & Bergpark West",
+      "bbox_world": [
+        0,
+        600,
+        -7100,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.31019,
+        51.316514,
+        9.401719,
+        9.410383
+      ],
+      "anchor_xz": [
+        488,
+        -6540
+      ],
+      "tiles": [
+        [
+          400,
+          385
+        ],
+        [
+          400,
+          386
+        ],
+        [
+          400,
+          387
+        ],
+        [
+          401,
+          385
+        ],
+        [
+          401,
+          386
+        ],
+        [
+          401,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_loewenburg_bergpark"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300"
+      ],
+      "neighbors": [
+        "KS-022",
+        "KS-024",
+        "KS-066",
+        "KS-067",
+        "KS-090"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 23,
+      "key_features": [
+        "Löwenburg",
+        "Bergpark West",
+        "Aquädukt",
+        "Steinhöfer Wasserfall",
+        "Apolloberg"
+      ]
+    },
+    {
+      "id": "KS-024",
+      "tier": 1,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Herkules / Oktogon / Kaskaden",
+      "bbox_world": [
+        -820,
+        0,
+        -7350,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.310219,
+        51.318801,
+        9.389954,
+        9.401793
+      ],
+      "anchor_xz": [
+        -597.5,
+        -7050
+      ],
+      "tiles": [
+        [
+          398,
+          385
+        ],
+        [
+          398,
+          386
+        ],
+        [
+          398,
+          387
+        ],
+        [
+          399,
+          385
+        ],
+        [
+          399,
+          386
+        ],
+        [
+          399,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_herkules_oktogon_kaskaden"
+      ],
+      "existing_model_dirs": [
+        "kassel_vorderer_westen_v300",
+        "kassel_wilhelmshoehe_v300"
+      ],
+      "neighbors": [
+        "KS-023",
+        "KS-067",
+        "KS-093"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 24,
+      "key_features": [
+        "Herkules Monument",
+        "Oktogon",
+        "Große Kaskaden",
+        "Neptunbecken",
+        "Neuholland"
+      ]
+    },
+    {
+      "id": "KS-025",
+      "tier": 1,
+      "district": "Nord-Holland",
+      "name": "Universität Kassel / Holländischer Platz",
+      "bbox_world": [
+        6700,
+        7450,
+        -8060,
+        -7480
+      ],
+      "bbox_latlon": [
+        51.319515,
+        51.324776,
+        9.497946,
+        9.508766
+      ],
+      "anchor_xz": [
+        7130,
+        -7750
+      ],
+      "tiles": [
+        [
+          413,
+          383
+        ],
+        [
+          413,
+          384
+        ],
+        [
+          413,
+          385
+        ],
+        [
+          414,
+          383
+        ],
+        [
+          414,
+          384
+        ],
+        [
+          414,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_uni_hollaendischer_platz"
+      ],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-004",
+        "KS-052",
+        "KS-053",
+        "KS-055"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 13,
+      "key_features": [
+        "Universität Kassel Holländischer Platz",
+        "Mönchebergstraße",
+        "Lutherstraße",
+        "Uni Campus North"
+      ]
+    },
+    {
+      "id": "KS-026",
+      "tier": 2,
+      "district": "Mitte",
+      "name": "Karlsaue Fuchsbau / Fuldaufer",
+      "bbox_world": [
+        6900,
+        7250,
+        -6910,
+        -6520
+      ],
+      "bbox_latlon": [
+        51.310895,
+        51.314424,
+        9.500722,
+        9.505782
+      ],
+      "anchor_xz": [
+        7100,
+        -6700
+      ],
+      "tiles": [
+        [
+          413,
+          386
+        ],
+        [
+          414,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-005",
+        "KS-006",
+        "KS-010",
+        "KS-045"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 52,
+      "key_features": [
+        "Fulda Riverbank North",
+        "Fuchsbau",
+        "Du-Ry-Straße South",
+        "Karlsaue North Entrance"
+      ]
+    },
+    {
+      "id": "KS-027",
+      "tier": 2,
+      "district": "Vorderer Westen",
+      "name": "Schillerviertel / Kurt-Schumacher-Straße",
+      "bbox_world": [
+        5600,
+        6080,
+        -7280,
+        -6840
+      ],
+      "bbox_latlon": [
+        51.313844,
+        51.317829,
+        9.482101,
+        9.48903
+      ],
+      "anchor_xz": [
+        5840,
+        -7060
+      ],
+      "tiles": [
+        [
+          411,
+          385
+        ],
+        [
+          411,
+          386
+        ],
+        [
+          412,
+          385
+        ],
+        [
+          412,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-003",
+        "KS-007",
+        "KS-015",
+        "KS-016"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 53,
+      "key_features": [
+        "Schillerviertel",
+        "Kurt-Schumacher-Straße",
+        "Kölnische Straße",
+        "Kulturbahnhof East"
+      ]
+    },
+    {
+      "id": "KS-028",
+      "tier": 2,
+      "district": "Südstadt",
+      "name": "Südstadt Nord / Weinbergstraße",
+      "bbox_world": [
+        5100,
+        5760,
+        -6480,
+        -6000
+      ],
+      "bbox_latlon": [
+        51.30631,
+        51.310665,
+        9.474849,
+        9.484363
+      ],
+      "anchor_xz": [
+        5430,
+        -6240
+      ],
+      "tiles": [
+        [
+          410,
+          387
+        ],
+        [
+          411,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-008",
+        "KS-029",
+        "KS-032",
+        "KS-033"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 57,
+      "key_features": [
+        "Südstadt Nord",
+        "Weinbergstraße",
+        "Menzelstraße",
+        "Schönfelder Straße East"
+      ]
+    },
+    {
+      "id": "KS-029",
+      "tier": 2,
+      "district": "Vorderer Westen",
+      "name": "Park Schönfeld Nord / Teichwiesen",
+      "bbox_world": [
+        4950,
+        5600,
+        -6840,
+        -6480
+      ],
+      "bbox_latlon": [
+        51.310636,
+        51.313911,
+        9.472742,
+        9.482101
+      ],
+      "anchor_xz": [
+        5275,
+        -6660
+      ],
+      "tiles": [
+        [
+          409,
+          386
+        ],
+        [
+          409,
+          387
+        ],
+        [
+          410,
+          386
+        ],
+        [
+          410,
+          387
+        ],
+        [
+          411,
+          386
+        ],
+        [
+          411,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-015",
+        "KS-016",
+        "KS-017",
+        "KS-028"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 56,
+      "key_features": [
+        "Park Schönfeld North",
+        "Vorderer Westen Süd",
+        "Kronprinzenstraße",
+        "Hohenzollernstraße"
+      ]
+    },
+    {
+      "id": "KS-030",
+      "tier": 2,
+      "district": "Wehlheiden",
+      "name": "Wehlheiden Nord / Kirchweg",
+      "bbox_world": [
+        3500,
+        4250,
+        -6950,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.309994,
+        51.314982,
+        9.451932,
+        9.462742
+      ],
+      "anchor_xz": [
+        3875,
+        -6675
+      ],
+      "tiles": [
+        [
+          407,
+          386
+        ],
+        [
+          407,
+          387
+        ],
+        [
+          408,
+          386
+        ],
+        [
+          408,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-017",
+        "KS-018",
+        "KS-031",
+        "KS-064"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 60,
+      "key_features": [
+        "Wehlheiden Nord",
+        "Kirchweg",
+        "Frankfurter Straße North",
+        "Schönfelder Straße"
+      ]
+    },
+    {
+      "id": "KS-031",
+      "tier": 2,
+      "district": "Wehlheiden",
+      "name": "Wehlheiden Zentrum / Schönfelder Straße",
+      "bbox_world": [
+        3500,
+        4450,
+        -6400,
+        -5850
+      ],
+      "bbox_latlon": [
+        51.305038,
+        51.310036,
+        9.451883,
+        9.465561
+      ],
+      "anchor_xz": [
+        3975,
+        -6125
+      ],
+      "tiles": [
+        [
+          407,
+          387
+        ],
+        [
+          407,
+          388
+        ],
+        [
+          408,
+          387
+        ],
+        [
+          408,
+          388
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-030",
+        "KS-032"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 61,
+      "key_features": [
+        "Wehlheiden Center",
+        "Schönfelder Straße",
+        "Wehlheider Kirche",
+        "Kurfürstenstraße South"
+      ]
+    },
+    {
+      "id": "KS-032",
+      "tier": 2,
+      "district": "Wehlheiden",
+      "name": "Wehlheiden Süd / Wehlheider Kreuz",
+      "bbox_world": [
+        4450,
+        5100,
+        -6400,
+        -5850
+      ],
+      "bbox_latlon": [
+        51.305,
+        51.309983,
+        9.465511,
+        9.474886
+      ],
+      "anchor_xz": [
+        4775,
+        -6125
+      ],
+      "tiles": [
+        [
+          408,
+          387
+        ],
+        [
+          408,
+          388
+        ],
+        [
+          409,
+          387
+        ],
+        [
+          409,
+          388
+        ],
+        [
+          410,
+          387
+        ],
+        [
+          410,
+          388
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-028",
+        "KS-031",
+        "KS-033"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 58,
+      "key_features": [
+        "Wehlheider Kreuz",
+        "Wehlheiden South",
+        "Bockenstraße",
+        "Ludwig-Mond-Straße"
+      ]
+    },
+    {
+      "id": "KS-033",
+      "tier": 2,
+      "district": "Südstadt",
+      "name": "Frankfurter Straße Nord",
+      "bbox_world": [
+        5100,
+        5800,
+        -6000,
+        -5450
+      ],
+      "bbox_latlon": [
+        51.301362,
+        51.306349,
+        9.474798,
+        9.484891
+      ],
+      "anchor_xz": [
+        5450,
+        -5725
+      ],
+      "tiles": [
+        [
+          410,
+          388
+        ],
+        [
+          410,
+          389
+        ],
+        [
+          411,
+          388
+        ],
+        [
+          411,
+          389
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_frankfurter_str_suedstadt"
+      ],
+      "existing_model_dirs": [
+        "kassel_inner_courtyards_v300",
+        "kassel_suedstadt_auefeld_v300",
+        "kassel_wehlheiden_v300"
+      ],
+      "neighbors": [
+        "KS-028",
+        "KS-032",
+        "KS-034",
+        "KS-035"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 38,
+      "key_features": [
+        "Frankfurter Straße B3",
+        "Südstadt Commercial Corridor",
+        "Tischbeinstraße",
+        "Körnerstraße"
+      ]
+    },
+    {
+      "id": "KS-034",
+      "tier": 2,
+      "district": "Südstadt",
+      "name": "Auestadion / Eissporthalle / Damaschke",
+      "bbox_world": [
+        5300,
+        6000,
+        -5450,
+        -4850
+      ],
+      "bbox_latlon": [
+        51.295955,
+        51.301392,
+        9.477611,
+        9.487708
+      ],
+      "anchor_xz": [
+        5650,
+        -5150
+      ],
+      "tiles": [
+        [
+          410,
+          389
+        ],
+        [
+          410,
+          390
+        ],
+        [
+          411,
+          389
+        ],
+        [
+          411,
+          390
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_auestadion_tram_hub",
+        "kassel_eissporthalle_damaschke"
+      ],
+      "existing_model_dirs": [
+        "kassel_auestadion_karlsaue_v300"
+      ],
+      "neighbors": [
+        "KS-033",
+        "KS-035",
+        "KS-036",
+        "KS-039"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 29,
+      "key_features": [
+        "Auestadion",
+        "Eissporthalle Kassel",
+        "Damaschkestraße",
+        "Auestadion Tram Hub",
+        "Hessenkampfbahn South"
+      ]
+    },
+    {
+      "id": "KS-035",
+      "tier": 2,
+      "district": "Wehlheiden",
+      "name": "Schloss Schönfeld / Botanischer Garten",
+      "bbox_world": [
+        4650,
+        5300,
+        -5450,
+        -4850
+      ],
+      "bbox_latlon": [
+        51.295997,
+        51.301429,
+        9.468289,
+        9.477667
+      ],
+      "anchor_xz": [
+        5135,
+        -5010
+      ],
+      "tiles": [
+        [
+          409,
+          389
+        ],
+        [
+          409,
+          390
+        ],
+        [
+          410,
+          389
+        ],
+        [
+          410,
+          390
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_schloss_schoenfeld_botanischer"
+      ],
+      "existing_model_dirs": [
+        "kassel_dez_schoenfeld_v300"
+      ],
+      "neighbors": [
+        "KS-033",
+        "KS-034",
+        "KS-036"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 45,
+      "key_features": [
+        "Schloss Schönfeld",
+        "Botanischer Garten",
+        "Auefeld",
+        "Schönfeldpark"
+      ]
+    },
+    {
+      "id": "KS-036",
+      "tier": 2,
+      "district": "Südstadt",
+      "name": "TÜV Hessen / Auefeld",
+      "bbox_world": [
+        4700,
+        5400,
+        -4850,
+        -4250
+      ],
+      "bbox_latlon": [
+        51.290596,
+        51.296032,
+        9.468951,
+        9.479045
+      ],
+      "anchor_xz": [
+        5050,
+        -4550
+      ],
+      "tiles": [
+        [
+          409,
+          390
+        ],
+        [
+          409,
+          391
+        ],
+        [
+          410,
+          390
+        ],
+        [
+          410,
+          391
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_tuev_hessen_pruefstelle"
+      ],
+      "existing_model_dirs": [
+        "kassel_tuev_v300"
+      ],
+      "neighbors": [
+        "KS-034",
+        "KS-035",
+        "KS-037",
+        "KS-039"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 46,
+      "key_features": [
+        "TÜV Hessen Prüfstelle",
+        "Auefeld",
+        "Leuschnerstraße",
+        "Heinrich-Schütz-Allee East"
+      ]
+    },
+    {
+      "id": "KS-037",
+      "tier": 2,
+      "district": "Niederzwehren",
+      "name": "DEZ Einkaufszentrum / Niederzwehren Nord",
+      "bbox_world": [
+        4400,
+        5350,
+        -4250,
+        -3700
+      ],
+      "bbox_latlon": [
+        51.285653,
+        51.290654,
+        9.464599,
+        9.478272
+      ],
+      "anchor_xz": [
+        4950,
+        -3975
+      ],
+      "tiles": [
+        [
+          408,
+          391
+        ],
+        [
+          408,
+          392
+        ],
+        [
+          409,
+          391
+        ],
+        [
+          409,
+          392
+        ],
+        [
+          410,
+          391
+        ],
+        [
+          410,
+          392
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_dez_einkaufszentrum",
+        "kassel_niederzwehren_north_frankfurter"
+      ],
+      "existing_model_dirs": [
+        "kassel_dez_schoenfeld_v300",
+        "kassel_niederzwehren_v300"
+      ],
+      "neighbors": [
+        "KS-036",
+        "KS-047",
+        "KS-048"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 32,
+      "key_features": [
+        "DEZ Einkaufszentrum",
+        "Leuschnerstraße",
+        "Frankfurter Straße B3",
+        "Niederzwehren North"
+      ]
+    },
+    {
+      "id": "KS-038",
+      "tier": 2,
+      "district": "Waldau",
+      "name": "Bugasee / Fuldaaue",
+      "bbox_world": [
+        6600,
+        7500,
+        -4850,
+        -4250
+      ],
+      "bbox_latlon": [
+        51.290469,
+        51.295919,
+        9.496198,
+        9.509164
+      ],
+      "anchor_xz": [
+        7215,
+        -4475
+      ],
+      "tiles": [
+        [
+          413,
+          390
+        ],
+        [
+          413,
+          391
+        ],
+        [
+          414,
+          390
+        ],
+        [
+          414,
+          391
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_bugasee_fuldaaue"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave43_v300"
+      ],
+      "neighbors": [
+        "KS-039",
+        "KS-040",
+        "KS-041"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 44,
+      "key_features": [
+        "Bugasee",
+        "Fuldaaue",
+        "Sandershäuser Straße West",
+        "Fuldaseen"
+      ]
+    },
+    {
+      "id": "KS-039",
+      "tier": 2,
+      "district": "Südstadt",
+      "name": "Damaschkestraße / A49 Corridor",
+      "bbox_world": [
+        5400,
+        6600,
+        -4850,
+        -4250
+      ],
+      "bbox_latlon": [
+        51.290524,
+        51.295991,
+        9.478989,
+        9.496256
+      ],
+      "anchor_xz": [
+        6000,
+        -4550
+      ],
+      "tiles": [
+        [
+          410,
+          390
+        ],
+        [
+          410,
+          391
+        ],
+        [
+          411,
+          390
+        ],
+        [
+          411,
+          391
+        ],
+        [
+          412,
+          390
+        ],
+        [
+          412,
+          391
+        ],
+        [
+          413,
+          390
+        ],
+        [
+          413,
+          391
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-034",
+        "KS-036",
+        "KS-038",
+        "KS-040"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 59,
+      "key_features": [
+        "Damaschkestraße",
+        "Damaschkebrücke",
+        "A49 Feeder",
+        "Giesewiesen"
+      ]
+    },
+    {
+      "id": "KS-040",
+      "tier": 2,
+      "district": "Waldau",
+      "name": "Messe Kassel / Hallen & Haupteingang",
+      "bbox_world": [
+        5400,
+        6800,
+        -4250,
+        -3500
+      ],
+      "bbox_latlon": [
+        51.283768,
+        51.290596,
+        9.478919,
+        9.499066
+      ],
+      "anchor_xz": [
+        6430,
+        -3960
+      ],
+      "tiles": [
+        [
+          410,
+          391
+        ],
+        [
+          410,
+          392
+        ],
+        [
+          411,
+          391
+        ],
+        [
+          411,
+          392
+        ],
+        [
+          412,
+          391
+        ],
+        [
+          412,
+          392
+        ],
+        [
+          413,
+          391
+        ],
+        [
+          413,
+          392
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_messe_hall12",
+        "kassel_messe_halls_east",
+        "kassel_messe_haupteingang",
+        "kassel_messe_north_fuldaaue",
+        "kassel_messe_parkplatz_verge",
+        "kassel_messe_railway_viaduct",
+        "kassel_messe_road_junction",
+        "kassel_messe_west_corridor"
+      ],
+      "existing_model_dirs": [
+        "kassel_messe_v300"
+      ],
+      "neighbors": [
+        "KS-038",
+        "KS-039",
+        "KS-041",
+        "KS-048",
+        "KS-083"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 26,
+      "key_features": [
+        "Messe Kassel Hall 12",
+        "Messe Haupteingang",
+        "Messehallen Ost",
+        "Parkplatz Verge",
+        "Railway Viaduct"
+      ]
+    },
+    {
+      "id": "KS-041",
+      "tier": 2,
+      "district": "Waldau",
+      "name": "Damaschkestraße / Messe Südost",
+      "bbox_world": [
+        6800,
+        7600,
+        -4250,
+        -3500
+      ],
+      "bbox_latlon": [
+        51.283719,
+        51.290512,
+        9.498993,
+        9.510538
+      ],
+      "anchor_xz": [
+        6920,
+        -3840
+      ],
+      "tiles": [
+        [
+          413,
+          391
+        ],
+        [
+          413,
+          392
+        ],
+        [
+          414,
+          391
+        ],
+        [
+          414,
+          392
+        ],
+        [
+          415,
+          391
+        ],
+        [
+          415,
+          392
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_damaschkestr_messe_surroundings"
+      ],
+      "existing_model_dirs": [
+        "kassel_inner_courtyards_v300",
+        "kassel_messe_v300",
+        "kassel_suedstadt_auefeld_v300",
+        "kassel_wehlheiden_v300"
+      ],
+      "neighbors": [
+        "KS-038",
+        "KS-040",
+        "KS-042",
+        "KS-084"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 47,
+      "key_features": [
+        "Damaschkestraße Messe Surroundings",
+        "Messe Südost",
+        "Waldauer Weg",
+        "Falderbaumstraße"
+      ]
+    },
+    {
+      "id": "KS-042",
+      "tier": 2,
+      "district": "Waldau",
+      "name": "Waldau Dorf / Wahlebach",
+      "bbox_world": [
+        7600,
+        9100,
+        -4550,
+        -3600
+      ],
+      "bbox_latlon": [
+        51.284522,
+        51.29316,
+        9.510473,
+        9.53208
+      ],
+      "anchor_xz": [
+        8100,
+        -4080
+      ],
+      "tiles": [
+        [
+          415,
+          390
+        ],
+        [
+          415,
+          391
+        ],
+        [
+          415,
+          392
+        ],
+        [
+          416,
+          390
+        ],
+        [
+          416,
+          391
+        ],
+        [
+          416,
+          392
+        ],
+        [
+          417,
+          390
+        ],
+        [
+          417,
+          391
+        ],
+        [
+          417,
+          392
+        ],
+        [
+          418,
+          390
+        ],
+        [
+          418,
+          391
+        ],
+        [
+          418,
+          392
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_eastbank_waldau_village_park",
+        "kassel_waldau_historic_village"
+      ],
+      "existing_model_dirs": [
+        "kassel_eastbank_bettenhausen_v300",
+        "kassel_wave14_v300"
+      ],
+      "neighbors": [
+        "KS-041",
+        "KS-082",
+        "KS-089"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 31,
+      "key_features": [
+        "Waldau Historic Village",
+        "Eastbank Waldau Village Park",
+        "Breslauer Straße",
+        "Liegnitzer Straße"
+      ]
+    },
+    {
+      "id": "KS-043",
+      "tier": 2,
+      "district": "Bettenhausen",
+      "name": "Bettenhausen / Leipziger Straße",
+      "bbox_world": [
+        7950,
+        9200,
+        -6400,
+        -5450
+      ],
+      "bbox_latlon": [
+        51.30115,
+        51.309773,
+        9.515678,
+        9.533707
+      ],
+      "anchor_xz": [
+        8600,
+        -5925
+      ],
+      "tiles": [
+        [
+          415,
+          387
+        ],
+        [
+          415,
+          388
+        ],
+        [
+          415,
+          389
+        ],
+        [
+          416,
+          387
+        ],
+        [
+          416,
+          388
+        ],
+        [
+          416,
+          389
+        ],
+        [
+          417,
+          387
+        ],
+        [
+          417,
+          388
+        ],
+        [
+          417,
+          389
+        ],
+        [
+          418,
+          387
+        ],
+        [
+          418,
+          388
+        ],
+        [
+          418,
+          389
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_bettenhausen_leipziger_tram4",
+        "kassel_eastbank_bettenhausen_leipziger"
+      ],
+      "existing_model_dirs": [
+        "kassel_eastbank_bettenhausen_v300",
+        "kassel_wave40_v300"
+      ],
+      "neighbors": [
+        "KS-013",
+        "KS-044"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 30,
+      "key_features": [
+        "Leipziger Straße Tram 4",
+        "Eastbank Bettenhausen",
+        "Bettenhausen Center",
+        "Wahlebach"
+      ]
+    },
+    {
+      "id": "KS-044",
+      "tier": 2,
+      "district": "Bettenhausen",
+      "name": "Bettenhausen Nord / Sandershausen Corridor",
+      "bbox_world": [
+        8500,
+        9600,
+        -7150,
+        -6400
+      ],
+      "bbox_latlon": [
+        51.309666,
+        51.316481,
+        9.523664,
+        9.539524
+      ],
+      "anchor_xz": [
+        9000,
+        -6750
+      ],
+      "tiles": [
+        [
+          417,
+          385
+        ],
+        [
+          417,
+          386
+        ],
+        [
+          417,
+          387
+        ],
+        [
+          418,
+          385
+        ],
+        [
+          418,
+          386
+        ],
+        [
+          418,
+          387
+        ],
+        [
+          419,
+          385
+        ],
+        [
+          419,
+          386
+        ],
+        [
+          419,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_eastbank_sandershausen_corridor"
+      ],
+      "existing_model_dirs": [
+        "kassel_eastbank_bettenhausen_v300"
+      ],
+      "neighbors": [
+        "KS-013",
+        "KS-043",
+        "KS-088",
+        "KS-099"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 43,
+      "key_features": [
+        "Eastbank Sandershausen Corridor",
+        "Bettenhausen North",
+        "Gobietstraße",
+        "Rastebergweg"
+      ]
+    },
+    {
+      "id": "KS-045",
+      "tier": 2,
+      "district": "Unterneustadt",
+      "name": "Unterneustadt Ost / Fuldainsel",
+      "bbox_world": [
+        7250,
+        7850,
+        -6700,
+        -6100
+      ],
+      "bbox_latlon": [
+        51.307082,
+        51.312514,
+        9.505702,
+        9.514369
+      ],
+      "anchor_xz": [
+        7550,
+        -6400
+      ],
+      "tiles": [
+        [
+          414,
+          386
+        ],
+        [
+          414,
+          387
+        ],
+        [
+          415,
+          386
+        ],
+        [
+          415,
+          387
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_eastbank_unterneustadt_fulda"
+      ],
+      "existing_model_dirs": [
+        "kassel_eastbank_bettenhausen_v300"
+      ],
+      "neighbors": [
+        "KS-010",
+        "KS-011",
+        "KS-013",
+        "KS-026"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 35,
+      "key_features": [
+        "Eastbank Unterneustadt Fulda",
+        "Fuldainsel",
+        "Weserufer",
+        "Klosterweg"
+      ]
+    },
+    {
+      "id": "KS-046",
+      "tier": 2,
+      "district": "Niederzwehren",
+      "name": "Brückenhof / Heinrich-Plett-Straße",
+      "bbox_world": [
+        2600,
+        3600,
+        -3450,
+        -2850
+      ],
+      "bbox_latlon": [
+        51.27811,
+        51.28356,
+        9.438716,
+        9.453105
+      ],
+      "anchor_xz": [
+        3100,
+        -3150
+      ],
+      "tiles": [
+        [
+          405,
+          393
+        ],
+        [
+          405,
+          394
+        ],
+        [
+          406,
+          393
+        ],
+        [
+          406,
+          394
+        ],
+        [
+          407,
+          393
+        ],
+        [
+          407,
+          394
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_brueckenhof_crossing",
+        "kassel_brueckenhof_surroundings"
+      ],
+      "existing_model_dirs": [
+        "kassel_niederzwehren_v300"
+      ],
+      "neighbors": [
+        "KS-049",
+        "KS-050",
+        "KS-070"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 33,
+      "key_features": [
+        "Brückenhof Crossing",
+        "Brückenhof Surroundings",
+        "Heinrich-Plett-Straße",
+        "Hallenbad Süd"
+      ]
+    },
+    {
+      "id": "KS-047",
+      "tier": 2,
+      "district": "Niederzwehren",
+      "name": "Niederzwehren Nordwest / Korbacher Straße",
+      "bbox_world": [
+        3600,
+        4400,
+        -4300,
+        -3450
+      ],
+      "bbox_latlon": [
+        51.28346,
+        51.291148,
+        9.453105,
+        9.464653
+      ],
+      "anchor_xz": [
+        4100,
+        -3875
+      ],
+      "tiles": [
+        [
+          407,
+          391
+        ],
+        [
+          407,
+          392
+        ],
+        [
+          407,
+          393
+        ],
+        [
+          408,
+          391
+        ],
+        [
+          408,
+          392
+        ],
+        [
+          408,
+          393
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-037",
+        "KS-048"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 63,
+      "key_features": [
+        "Korbacher Straße Universität",
+        "Am Kranichholz",
+        "Am Rosengarten",
+        "Westliche Ernteweg"
+      ]
+    },
+    {
+      "id": "KS-048",
+      "tier": 2,
+      "district": "Niederzwehren",
+      "name": "Niederzwehren Zentrum / Märchenviertel",
+      "bbox_world": [
+        4400,
+        5400,
+        -3700,
+        -3050
+      ],
+      "bbox_latlon": [
+        51.279806,
+        51.285708,
+        9.46454,
+        9.478938
+      ],
+      "anchor_xz": [
+        4760,
+        -3380
+      ],
+      "tiles": [
+        [
+          408,
+          392
+        ],
+        [
+          408,
+          393
+        ],
+        [
+          409,
+          392
+        ],
+        [
+          409,
+          393
+        ],
+        [
+          410,
+          392
+        ],
+        [
+          410,
+          393
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_niederzwehren_center",
+        "kassel_niederzwehren_dennhaeuser",
+        "kassel_niederzwehren_south_b3"
+      ],
+      "existing_model_dirs": [
+        "kassel_niederzwehren_v300"
+      ],
+      "neighbors": [
+        "KS-037",
+        "KS-040",
+        "KS-047",
+        "KS-083",
+        "KS-085"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 27,
+      "key_features": [
+        "Niederzwehren Center",
+        "Niederzwehren South B3",
+        "Dennhäuser Straße",
+        "Märchenviertel",
+        "Brüder-Grimm-Straße"
+      ]
+    },
+    {
+      "id": "KS-049",
+      "tier": 2,
+      "district": "Oberzwehren",
+      "name": "Oberzwehren West / Zentrum & Tram Hub",
+      "bbox_world": [
+        2950,
+        3550,
+        -2850,
+        -1650
+      ],
+      "bbox_latlon": [
+        51.267323,
+        51.278146,
+        9.44363,
+        9.452335
+      ],
+      "anchor_xz": [
+        3270,
+        -2350
+      ],
+      "tiles": [
+        [
+          405,
+          394
+        ],
+        [
+          405,
+          395
+        ],
+        [
+          405,
+          396
+        ],
+        [
+          406,
+          394
+        ],
+        [
+          406,
+          395
+        ],
+        [
+          406,
+          396
+        ],
+        [
+          407,
+          394
+        ],
+        [
+          407,
+          395
+        ],
+        [
+          407,
+          396
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_oberzwehren_tram_hub"
+      ],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-046",
+        "KS-050",
+        "KS-051",
+        "KS-086"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 51,
+      "key_features": [
+        "Oberzwehren Tram Hub",
+        "Oberzwehren Mitte",
+        "Altenbaunaer Straße",
+        "Thomaskirche",
+        "Hügelweg"
+      ]
+    },
+    {
+      "id": "KS-050",
+      "tier": 2,
+      "district": "Oberzwehren",
+      "name": "Oberzwehren Ost / Keilsberg",
+      "bbox_world": [
+        3550,
+        4450,
+        -2850,
+        -2150
+      ],
+      "bbox_latlon": [
+        51.271768,
+        51.278113,
+        9.452274,
+        9.465238
+      ],
+      "anchor_xz": [
+        3920,
+        -2650
+      ],
+      "tiles": [
+        [
+          407,
+          394
+        ],
+        [
+          407,
+          395
+        ],
+        [
+          408,
+          394
+        ],
+        [
+          408,
+          395
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_oberzwehren_east_keilsberg"
+      ],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-046",
+        "KS-049",
+        "KS-085",
+        "KS-086",
+        "KS-087"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 50,
+      "key_features": [
+        "Oberzwehren East Keilsberg",
+        "Bahnhof Oberzwehren",
+        "Simmedenweg",
+        "An den Rehäckern",
+        "Bereitschaftspolizei"
+      ]
+    },
+    {
+      "id": "KS-051",
+      "tier": 2,
+      "district": "Oberzwehren",
+      "name": "Mattenberg / Kronenacker",
+      "bbox_world": [
+        1800,
+        2950,
+        -2500,
+        -1650
+      ],
+      "bbox_latlon": [
+        51.267356,
+        51.27506,
+        9.427146,
+        9.443703
+      ],
+      "anchor_xz": [
+        2500,
+        -2150
+      ],
+      "tiles": [
+        [
+          403,
+          395
+        ],
+        [
+          403,
+          396
+        ],
+        [
+          404,
+          395
+        ],
+        [
+          404,
+          396
+        ],
+        [
+          405,
+          395
+        ],
+        [
+          405,
+          396
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_mattenberg_kronenacker",
+        "kassel_mattenberg_tram3"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave22_v300"
+      ],
+      "neighbors": [
+        "KS-049",
+        "KS-070"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 34,
+      "key_features": [
+        "Mattenberg Tram 3",
+        "Kronenacker",
+        "Mattenberg Siedlung",
+        "Waldmannstraße",
+        "Unter dem Riedweg"
+      ]
+    },
+    {
+      "id": "KS-052",
+      "tier": 2,
+      "district": "Wesertor",
+      "name": "Wesertor / Josephplatz",
+      "bbox_world": [
+        7450,
+        7900,
+        -8060,
+        -7480
+      ],
+      "bbox_latlon": [
+        51.319487,
+        51.32473,
+        9.508708,
+        9.515224
+      ],
+      "anchor_xz": [
+        7600,
+        -7815
+      ],
+      "tiles": [
+        [
+          414,
+          383
+        ],
+        [
+          414,
+          384
+        ],
+        [
+          414,
+          385
+        ],
+        [
+          415,
+          383
+        ],
+        [
+          415,
+          384
+        ],
+        [
+          415,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-012",
+        "KS-025",
+        "KS-054"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 55,
+      "key_features": [
+        "Wesertor",
+        "Josephplatz",
+        "Schillerstraße",
+        "Fuldatalstraße"
+      ]
+    },
+    {
+      "id": "KS-053",
+      "tier": 2,
+      "district": "Nord-Holland",
+      "name": "Universität Nord / Nord-Holland",
+      "bbox_world": [
+        6700,
+        7450,
+        -8600,
+        -8060
+      ],
+      "bbox_latlon": [
+        51.32473,
+        51.329632,
+        9.498002,
+        9.508819
+      ],
+      "anchor_xz": [
+        7075,
+        -8330
+      ],
+      "tiles": [
+        [
+          413,
+          382
+        ],
+        [
+          413,
+          383
+        ],
+        [
+          414,
+          382
+        ],
+        [
+          414,
+          383
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_north_uni_hollaendischer_platz"
+      ],
+      "existing_model_dirs": [
+        "kassel_north_vellmar_v300"
+      ],
+      "neighbors": [
+        "KS-025",
+        "KS-054",
+        "KS-055",
+        "KS-058",
+        "KS-059"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 36,
+      "key_features": [
+        "North Uni Holländischer Platz",
+        "Möncheberg",
+        "Universität Nord Campus"
+      ]
+    },
+    {
+      "id": "KS-054",
+      "tier": 2,
+      "district": "Fasanenhof",
+      "name": "Klinikum Möncheberg / Fasanenhof Süd",
+      "bbox_world": [
+        7450,
+        8350,
+        -8600,
+        -8060
+      ],
+      "bbox_latlon": [
+        51.324673,
+        51.329586,
+        9.508766,
+        9.521737
+      ],
+      "anchor_xz": [
+        7750,
+        -8330
+      ],
+      "tiles": [
+        [
+          414,
+          382
+        ],
+        [
+          414,
+          383
+        ],
+        [
+          415,
+          382
+        ],
+        [
+          415,
+          383
+        ],
+        [
+          416,
+          382
+        ],
+        [
+          416,
+          383
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_klinikum_moencheberg"
+      ],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-052",
+        "KS-053",
+        "KS-059",
+        "KS-060",
+        "KS-079"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 37,
+      "key_features": [
+        "Klinikum Kassel Möncheberg",
+        "Fasanenhof South",
+        "Mönchebergstraße East"
+      ]
+    },
+    {
+      "id": "KS-055",
+      "tier": 2,
+      "district": "Nord-Holland",
+      "name": "Nord-Holland / Schillerstraße",
+      "bbox_world": [
+        6000,
+        6700,
+        -8400,
+        -7480
+      ],
+      "bbox_latlon": [
+        51.319561,
+        51.327876,
+        9.487901,
+        9.498035
+      ],
+      "anchor_xz": [
+        6350,
+        -7940
+      ],
+      "tiles": [
+        [
+          412,
+          383
+        ],
+        [
+          412,
+          384
+        ],
+        [
+          412,
+          385
+        ],
+        [
+          413,
+          383
+        ],
+        [
+          413,
+          384
+        ],
+        [
+          413,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-003",
+        "KS-004",
+        "KS-025",
+        "KS-053",
+        "KS-058",
+        "KS-081"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 54,
+      "key_features": [
+        "Nord-Holland Center",
+        "Schillerstraße",
+        "Holländische Straße",
+        "Schillerviertel North"
+      ]
+    },
+    {
+      "id": "KS-056",
+      "tier": 2,
+      "district": "Rothenditmold",
+      "name": "Rothenditmold / Henschel & St. Joseph",
+      "bbox_world": [
+        5200,
+        5800,
+        -8700,
+        -7900
+      ],
+      "bbox_latlon": [
+        51.323392,
+        51.330621,
+        9.476461,
+        9.485147
+      ],
+      "anchor_xz": [
+        5500,
+        -8300
+      ],
+      "tiles": [
+        [
+          410,
+          382
+        ],
+        [
+          410,
+          383
+        ],
+        [
+          410,
+          384
+        ],
+        [
+          411,
+          382
+        ],
+        [
+          411,
+          383
+        ],
+        [
+          411,
+          384
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_rothenditmold_henschel",
+        "kassel_rothenditmold_st_joseph"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave13_v300",
+        "kassel_wave49_v300"
+      ],
+      "neighbors": [
+        "KS-057",
+        "KS-058",
+        "KS-073",
+        "KS-081"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 28,
+      "key_features": [
+        "Rothenditmold Henschel",
+        "St. Joseph Kirche",
+        "Henschelstraße",
+        "Wolfhager Straße East"
+      ]
+    },
+    {
+      "id": "KS-057",
+      "tier": 2,
+      "district": "Rothenditmold",
+      "name": "Rothenditmold West / Wolfhager Straße",
+      "bbox_world": [
+        4400,
+        5200,
+        -8600,
+        -7900
+      ],
+      "bbox_latlon": [
+        51.323427,
+        51.329768,
+        9.46498,
+        9.476526
+      ],
+      "anchor_xz": [
+        4805,
+        -8210
+      ],
+      "tiles": [
+        [
+          408,
+          382
+        ],
+        [
+          408,
+          383
+        ],
+        [
+          408,
+          384
+        ],
+        [
+          409,
+          382
+        ],
+        [
+          409,
+          383
+        ],
+        [
+          409,
+          384
+        ],
+        [
+          410,
+          382
+        ],
+        [
+          410,
+          383
+        ],
+        [
+          410,
+          384
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_north_rothenditmold_wolfhager"
+      ],
+      "existing_model_dirs": [
+        "kassel_north_vellmar_v300"
+      ],
+      "neighbors": [
+        "KS-056",
+        "KS-073",
+        "KS-081"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 41,
+      "key_features": [
+        "North Rothenditmold Wolfhager",
+        "Wolfhager Straße",
+        "Rothenditmold West"
+      ]
+    },
+    {
+      "id": "KS-058",
+      "tier": 2,
+      "district": "Nord-Holland",
+      "name": "Nord-Holland Nord / Holländische Straße",
+      "bbox_world": [
+        5800,
+        6700,
+        -9400,
+        -8400
+      ],
+      "bbox_latlon": [
+        51.327834,
+        51.33688,
+        9.485119,
+        9.498133
+      ],
+      "anchor_xz": [
+        6250,
+        -8900
+      ],
+      "tiles": [
+        [
+          411,
+          381
+        ],
+        [
+          411,
+          382
+        ],
+        [
+          411,
+          383
+        ],
+        [
+          412,
+          381
+        ],
+        [
+          412,
+          382
+        ],
+        [
+          412,
+          383
+        ],
+        [
+          413,
+          381
+        ],
+        [
+          413,
+          382
+        ],
+        [
+          413,
+          383
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_nord_hollaendische_vellmar"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave13_v300"
+      ],
+      "neighbors": [
+        "KS-053",
+        "KS-055",
+        "KS-056",
+        "KS-059",
+        "KS-076"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 39,
+      "key_features": [
+        "Nord-Holländische Vellmar",
+        "Holländische Straße",
+        "Nord-Holland North"
+      ]
+    },
+    {
+      "id": "KS-059",
+      "tier": 2,
+      "district": "Nord-Holland",
+      "name": "Nordstadt / Nordstadt-Höfe",
+      "bbox_world": [
+        6700,
+        7500,
+        -9350,
+        -8600
+      ],
+      "bbox_latlon": [
+        51.329583,
+        51.336376,
+        9.498055,
+        9.509612
+      ],
+      "anchor_xz": [
+        7050,
+        -8975
+      ],
+      "tiles": [
+        [
+          413,
+          381
+        ],
+        [
+          413,
+          382
+        ],
+        [
+          414,
+          381
+        ],
+        [
+          414,
+          382
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_north_nordstadt_hoefe"
+      ],
+      "existing_model_dirs": [
+        "kassel_north_vellmar_v300"
+      ],
+      "neighbors": [
+        "KS-053",
+        "KS-054",
+        "KS-058",
+        "KS-060",
+        "KS-078"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 40,
+      "key_features": [
+        "North Nordstadt Höfe",
+        "Nordstadt",
+        "Holländische Straße South"
+      ]
+    },
+    {
+      "id": "KS-060",
+      "tier": 2,
+      "district": "Fasanenhof",
+      "name": "Fasanenhof / Erlöserkirche",
+      "bbox_world": [
+        7500,
+        8350,
+        -9350,
+        -8600
+      ],
+      "bbox_latlon": [
+        51.329529,
+        51.336326,
+        9.509537,
+        9.521813
+      ],
+      "anchor_xz": [
+        7800,
+        -8955
+      ],
+      "tiles": [
+        [
+          415,
+          381
+        ],
+        [
+          415,
+          382
+        ],
+        [
+          416,
+          381
+        ],
+        [
+          416,
+          382
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_fasanenhof_erloeserkirche"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave49_v300"
+      ],
+      "neighbors": [
+        "KS-054",
+        "KS-059",
+        "KS-078",
+        "KS-079",
+        "KS-080"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 42,
+      "key_features": [
+        "Fasanenhof Erlöserkirche",
+        "Fasanenhof Center",
+        "Bossental"
+      ]
+    },
+    {
+      "id": "KS-061",
+      "tier": 2,
+      "district": "Süsterfeld-Helleböhn",
+      "name": "Süsterfeld / documenta urbana",
+      "bbox_world": [
+        2200,
+        3600,
+        -5650,
+        -4300
+      ],
+      "bbox_latlon": [
+        51.291148,
+        51.303363,
+        9.433104,
+        9.4533
+      ],
+      "anchor_xz": [
+        3000,
+        -4900
+      ],
+      "tiles": [
+        [
+          404,
+          388
+        ],
+        [
+          404,
+          389
+        ],
+        [
+          404,
+          390
+        ],
+        [
+          404,
+          391
+        ],
+        [
+          405,
+          388
+        ],
+        [
+          405,
+          389
+        ],
+        [
+          405,
+          390
+        ],
+        [
+          405,
+          391
+        ],
+        [
+          406,
+          388
+        ],
+        [
+          406,
+          389
+        ],
+        [
+          406,
+          390
+        ],
+        [
+          406,
+          391
+        ],
+        [
+          407,
+          388
+        ],
+        [
+          407,
+          389
+        ],
+        [
+          407,
+          390
+        ],
+        [
+          407,
+          391
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_suesterfeld_hellboehn"
+      ],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-062",
+        "KS-068",
+        "KS-069"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 49,
+      "key_features": [
+        "Süsterfeld-Helleböhn",
+        "documenta urbana",
+        "Heiligenbergstraße",
+        "Helleböhn"
+      ]
+    },
+    {
+      "id": "KS-062",
+      "tier": 2,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Wahlershausen / Bad Wilhelmshöhe Süd",
+      "bbox_world": [
+        1900,
+        3350,
+        -6480,
+        -5650
+      ],
+      "bbox_latlon": [
+        51.303301,
+        51.310842,
+        9.428914,
+        9.449787
+      ],
+      "anchor_xz": [
+        2600,
+        -6060
+      ],
+      "tiles": [
+        [
+          403,
+          387
+        ],
+        [
+          403,
+          388
+        ],
+        [
+          404,
+          387
+        ],
+        [
+          404,
+          388
+        ],
+        [
+          405,
+          387
+        ],
+        [
+          405,
+          388
+        ],
+        [
+          406,
+          387
+        ],
+        [
+          406,
+          388
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-019",
+        "KS-020",
+        "KS-021",
+        "KS-061",
+        "KS-066",
+        "KS-068"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 64,
+      "key_features": [
+        "Wahlershausen",
+        "Bad Wilhelmshöhe South",
+        "Marbachshöhe",
+        "Flüsseviertel"
+      ]
+    },
+    {
+      "id": "KS-063",
+      "tier": 2,
+      "district": "Kirchditmold",
+      "name": "Kirchditmold / Tram 4 & Zentrum",
+      "bbox_world": [
+        2400,
+        3350,
+        -8250,
+        -7100
+      ],
+      "bbox_latlon": [
+        51.316339,
+        51.326731,
+        9.43621,
+        9.449943
+      ],
+      "anchor_xz": [
+        2950,
+        -7750
+      ],
+      "tiles": [
+        [
+          404,
+          383
+        ],
+        [
+          404,
+          384
+        ],
+        [
+          404,
+          385
+        ],
+        [
+          405,
+          383
+        ],
+        [
+          405,
+          384
+        ],
+        [
+          405,
+          385
+        ],
+        [
+          406,
+          383
+        ],
+        [
+          406,
+          384
+        ],
+        [
+          406,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_kirchditmold_tram4"
+      ],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-019",
+        "KS-020",
+        "KS-064",
+        "KS-065",
+        "KS-071"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 48,
+      "key_features": [
+        "Kirchditmold Tram 4",
+        "Kirchditmold Center",
+        "Wahlershäuser Straße"
+      ]
+    },
+    {
+      "id": "KS-064",
+      "tier": 2,
+      "district": "Kirchditmold",
+      "name": "Kirchditmold Ost / Rothenditmold Süd",
+      "bbox_world": [
+        3350,
+        3850,
+        -8250,
+        -6950
+      ],
+      "bbox_latlon": [
+        51.314962,
+        51.326679,
+        9.449828,
+        9.457119
+      ],
+      "anchor_xz": [
+        3600,
+        -7600
+      ],
+      "tiles": [
+        [
+          406,
+          383
+        ],
+        [
+          406,
+          384
+        ],
+        [
+          406,
+          385
+        ],
+        [
+          406,
+          386
+        ],
+        [
+          407,
+          383
+        ],
+        [
+          407,
+          384
+        ],
+        [
+          407,
+          385
+        ],
+        [
+          407,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-018",
+        "KS-019",
+        "KS-030",
+        "KS-063",
+        "KS-071"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 62,
+      "key_features": [
+        "Kirchditmold East",
+        "Rothenditmold South",
+        "Daspel Border"
+      ]
+    },
+    {
+      "id": "KS-065",
+      "tier": 2,
+      "district": "Kirchditmold",
+      "name": "Kirchditmold West / Wahlershausen Nord",
+      "bbox_world": [
+        1500,
+        2400,
+        -8250,
+        -7100
+      ],
+      "bbox_latlon": [
+        51.316391,
+        51.326778,
+        9.423297,
+        9.436308
+      ],
+      "anchor_xz": [
+        1950,
+        -7675
+      ],
+      "tiles": [
+        [
+          403,
+          383
+        ],
+        [
+          403,
+          384
+        ],
+        [
+          403,
+          385
+        ],
+        [
+          404,
+          383
+        ],
+        [
+          404,
+          384
+        ],
+        [
+          404,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-020",
+        "KS-021",
+        "KS-063",
+        "KS-071",
+        "KS-090"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 65,
+      "key_features": [
+        "Kirchditmold West",
+        "Wahlershausen North",
+        "Kaffeemühle Direction"
+      ]
+    },
+    {
+      "id": "KS-066",
+      "tier": 3,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Mulang / Druseltal Nord",
+      "bbox_world": [
+        400,
+        1900,
+        -6400,
+        -5650
+      ],
+      "bbox_latlon": [
+        51.303379,
+        51.3102,
+        9.407398,
+        9.428977
+      ],
+      "anchor_xz": [
+        1150,
+        -6025
+      ],
+      "tiles": [
+        [
+          400,
+          387
+        ],
+        [
+          400,
+          388
+        ],
+        [
+          401,
+          387
+        ],
+        [
+          401,
+          388
+        ],
+        [
+          402,
+          387
+        ],
+        [
+          402,
+          388
+        ],
+        [
+          403,
+          387
+        ],
+        [
+          403,
+          388
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-021",
+        "KS-022",
+        "KS-023",
+        "KS-062",
+        "KS-067",
+        "KS-068"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 94,
+      "key_features": [
+        "Mulang",
+        "Dorf Mulang",
+        "Druseltal North",
+        "Bad Wilhelmshöhe South Edge"
+      ]
+    },
+    {
+      "id": "KS-067",
+      "tier": 3,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Habichtswald / Dörnberg Foothills",
+      "bbox_world": [
+        -820,
+        400,
+        -6400,
+        -4300
+      ],
+      "bbox_latlon": [
+        51.291317,
+        51.310259,
+        9.389794,
+        9.407457
+      ],
+      "anchor_xz": [
+        -210,
+        -5350
+      ],
+      "tiles": [
+        [
+          398,
+          387
+        ],
+        [
+          398,
+          388
+        ],
+        [
+          398,
+          389
+        ],
+        [
+          398,
+          390
+        ],
+        [
+          398,
+          391
+        ],
+        [
+          399,
+          387
+        ],
+        [
+          399,
+          388
+        ],
+        [
+          399,
+          389
+        ],
+        [
+          399,
+          390
+        ],
+        [
+          399,
+          391
+        ],
+        [
+          400,
+          387
+        ],
+        [
+          400,
+          388
+        ],
+        [
+          400,
+          389
+        ],
+        [
+          400,
+          390
+        ],
+        [
+          400,
+          391
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-023",
+        "KS-024",
+        "KS-066",
+        "KS-068",
+        "KS-069"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 99,
+      "key_features": [
+        "Habichtswald Forest Edge",
+        "Apolloberg",
+        "Dörnberg Direction",
+        "Bergpark South Forest"
+      ]
+    },
+    {
+      "id": "KS-068",
+      "tier": 3,
+      "district": "Brasselsberg",
+      "name": "Brasselsberg Druseltal",
+      "bbox_world": [
+        400,
+        2200,
+        -5650,
+        -4350
+      ],
+      "bbox_latlon": [
+        51.291674,
+        51.303456,
+        9.407294,
+        9.433218
+      ],
+      "anchor_xz": [
+        1200,
+        -5000
+      ],
+      "tiles": [
+        [
+          400,
+          388
+        ],
+        [
+          400,
+          389
+        ],
+        [
+          400,
+          390
+        ],
+        [
+          400,
+          391
+        ],
+        [
+          401,
+          388
+        ],
+        [
+          401,
+          389
+        ],
+        [
+          401,
+          390
+        ],
+        [
+          401,
+          391
+        ],
+        [
+          402,
+          388
+        ],
+        [
+          402,
+          389
+        ],
+        [
+          402,
+          390
+        ],
+        [
+          402,
+          391
+        ],
+        [
+          403,
+          388
+        ],
+        [
+          403,
+          389
+        ],
+        [
+          403,
+          390
+        ],
+        [
+          403,
+          391
+        ],
+        [
+          404,
+          388
+        ],
+        [
+          404,
+          389
+        ],
+        [
+          404,
+          390
+        ],
+        [
+          404,
+          391
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_brasselsberg_druseltal"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave15_v300"
+      ],
+      "neighbors": [
+        "KS-061",
+        "KS-062",
+        "KS-066",
+        "KS-067",
+        "KS-069"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 74,
+      "key_features": [
+        "Brasselsberg Druseltal",
+        "Alte Drusel",
+        "Neue Drusel",
+        "Druselbach Valley"
+      ]
+    },
+    {
+      "id": "KS-069",
+      "tier": 3,
+      "district": "Brasselsberg",
+      "name": "Brasselsberg Dorf & Emmauskirche",
+      "bbox_world": [
+        400,
+        2200,
+        -4350,
+        -3500
+      ],
+      "bbox_latlon": [
+        51.284031,
+        51.291766,
+        9.407227,
+        9.433108
+      ],
+      "anchor_xz": [
+        1300,
+        -3925
+      ],
+      "tiles": [
+        [
+          400,
+          391
+        ],
+        [
+          400,
+          392
+        ],
+        [
+          401,
+          391
+        ],
+        [
+          401,
+          392
+        ],
+        [
+          402,
+          391
+        ],
+        [
+          402,
+          392
+        ],
+        [
+          403,
+          391
+        ],
+        [
+          403,
+          392
+        ],
+        [
+          404,
+          391
+        ],
+        [
+          404,
+          392
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_brasselsberg_emmauskirche"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave15_v300"
+      ],
+      "neighbors": [
+        "KS-061",
+        "KS-067",
+        "KS-068",
+        "KS-070"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 75,
+      "key_features": [
+        "Brasselsberg",
+        "Emmauskirche",
+        "Bilsteiner Born",
+        "Sandbuschweg",
+        "Kaffeemühle"
+      ]
+    },
+    {
+      "id": "KS-070",
+      "tier": 3,
+      "district": "Nordshausen",
+      "name": "Nordshausen / Klosterkirche",
+      "bbox_world": [
+        400,
+        2600,
+        -3500,
+        -2500
+      ],
+      "bbox_latlon": [
+        51.275018,
+        51.284123,
+        9.407147,
+        9.438771
+      ],
+      "anchor_xz": [
+        1500,
+        -3000
+      ],
+      "tiles": [
+        [
+          400,
+          393
+        ],
+        [
+          400,
+          394
+        ],
+        [
+          401,
+          393
+        ],
+        [
+          401,
+          394
+        ],
+        [
+          402,
+          393
+        ],
+        [
+          402,
+          394
+        ],
+        [
+          403,
+          393
+        ],
+        [
+          403,
+          394
+        ],
+        [
+          404,
+          393
+        ],
+        [
+          404,
+          394
+        ],
+        [
+          405,
+          393
+        ],
+        [
+          405,
+          394
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_nordshausen_klosterkirche"
+      ],
+      "existing_model_dirs": [
+        "kassel_nordshausen_v300",
+        "kassel_wave43_v300"
+      ],
+      "neighbors": [
+        "KS-046",
+        "KS-051",
+        "KS-069"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 76,
+      "key_features": [
+        "Nordshausen Klosterkirche",
+        "Nordshausen",
+        "Nordshausen Linde",
+        "Bühlchenweg"
+      ]
+    },
+    {
+      "id": "KS-071",
+      "tier": 3,
+      "district": "Harleshausen",
+      "name": "Harleshausen / Erlöserkirche",
+      "bbox_world": [
+        1500,
+        3600,
+        -9050,
+        -8250
+      ],
+      "bbox_latlon": [
+        51.326666,
+        51.333972,
+        9.423392,
+        9.453602
+      ],
+      "anchor_xz": [
+        2550,
+        -8650
+      ],
+      "tiles": [
+        [
+          403,
+          381
+        ],
+        [
+          403,
+          382
+        ],
+        [
+          403,
+          383
+        ],
+        [
+          404,
+          381
+        ],
+        [
+          404,
+          382
+        ],
+        [
+          404,
+          383
+        ],
+        [
+          405,
+          381
+        ],
+        [
+          405,
+          382
+        ],
+        [
+          405,
+          383
+        ],
+        [
+          406,
+          381
+        ],
+        [
+          406,
+          382
+        ],
+        [
+          406,
+          383
+        ],
+        [
+          407,
+          381
+        ],
+        [
+          407,
+          382
+        ],
+        [
+          407,
+          383
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_harleshausen_erloeserkirche"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave14_v300"
+      ],
+      "neighbors": [
+        "KS-063",
+        "KS-064",
+        "KS-065",
+        "KS-072",
+        "KS-073",
+        "KS-091"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 72,
+      "key_features": [
+        "Harleshausen Erlöserkirche",
+        "Harleshausen Center",
+        "Zentgrafenstraße"
+      ]
+    },
+    {
+      "id": "KS-072",
+      "tier": 3,
+      "district": "Harleshausen",
+      "name": "Harleshausen Nord / Höfe & Jungfernkopf West",
+      "bbox_world": [
+        1500,
+        3600,
+        -9550,
+        -9050
+      ],
+      "bbox_latlon": [
+        51.333859,
+        51.338468,
+        9.423458,
+        9.453646
+      ],
+      "anchor_xz": [
+        2550,
+        -9300
+      ],
+      "tiles": [
+        [
+          403,
+          380
+        ],
+        [
+          403,
+          381
+        ],
+        [
+          404,
+          380
+        ],
+        [
+          404,
+          381
+        ],
+        [
+          405,
+          380
+        ],
+        [
+          405,
+          381
+        ],
+        [
+          406,
+          380
+        ],
+        [
+          406,
+          381
+        ],
+        [
+          407,
+          380
+        ],
+        [
+          407,
+          381
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_harleshausen_west_jungfernkopf",
+        "kassel_north_harleshausen_hoefe"
+      ],
+      "existing_model_dirs": [
+        "kassel_north_vellmar_v300",
+        "kassel_wave38_v300"
+      ],
+      "neighbors": [
+        "KS-071",
+        "KS-073",
+        "KS-091",
+        "KS-092",
+        "KS-094"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 67,
+      "key_features": [
+        "North Harleshausen Höfe",
+        "Harleshausen West Jungfernkopf",
+        "Rhönstraße",
+        "Dörnbergstraße"
+      ]
+    },
+    {
+      "id": "KS-073",
+      "tier": 3,
+      "district": "Jungfernkopf",
+      "name": "Jungfernkopf / Zentrum & Rothenberg",
+      "bbox_world": [
+        3600,
+        5200,
+        -10100,
+        -8600
+      ],
+      "bbox_latlon": [
+        51.329722,
+        51.3433,
+        9.453562,
+        9.476666
+      ],
+      "anchor_xz": [
+        4100,
+        -9550
+      ],
+      "tiles": [
+        [
+          407,
+          379
+        ],
+        [
+          407,
+          380
+        ],
+        [
+          407,
+          381
+        ],
+        [
+          407,
+          382
+        ],
+        [
+          408,
+          379
+        ],
+        [
+          408,
+          380
+        ],
+        [
+          408,
+          381
+        ],
+        [
+          408,
+          382
+        ],
+        [
+          409,
+          379
+        ],
+        [
+          409,
+          380
+        ],
+        [
+          409,
+          381
+        ],
+        [
+          409,
+          382
+        ],
+        [
+          410,
+          379
+        ],
+        [
+          410,
+          380
+        ],
+        [
+          410,
+          381
+        ],
+        [
+          410,
+          382
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_philippinenhof_jungfernkopf"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave22_v300"
+      ],
+      "neighbors": [
+        "KS-056",
+        "KS-057",
+        "KS-071",
+        "KS-072",
+        "KS-074",
+        "KS-075",
+        "KS-077"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 71,
+      "key_features": [
+        "Jungfernkopf Center",
+        "Philippinenhof-Jungfernkopf",
+        "Rothenberg",
+        "Drei Brücken"
+      ]
+    },
+    {
+      "id": "KS-074",
+      "tier": 3,
+      "district": "Jungfernkopf",
+      "name": "Jungfernkopf Nord / Am Kirschrain",
+      "bbox_world": [
+        2600,
+        4200,
+        -10700,
+        -10100
+      ],
+      "bbox_latlon": [
+        51.343267,
+        51.34875,
+        9.439338,
+        9.462363
+      ],
+      "anchor_xz": [
+        3400,
+        -10400
+      ],
+      "tiles": [
+        [
+          405,
+          378
+        ],
+        [
+          405,
+          379
+        ],
+        [
+          406,
+          378
+        ],
+        [
+          406,
+          379
+        ],
+        [
+          407,
+          378
+        ],
+        [
+          407,
+          379
+        ],
+        [
+          408,
+          378
+        ],
+        [
+          408,
+          379
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-073",
+        "KS-075",
+        "KS-094"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 88,
+      "key_features": [
+        "Am Kirschrain",
+        "Goldsternweg",
+        "Fingerhutweg",
+        "Erlenloch"
+      ]
+    },
+    {
+      "id": "KS-075",
+      "tier": 3,
+      "district": "Philippinenhof-Warteberg",
+      "name": "Philippinenhof West / Berliner Straße",
+      "bbox_world": [
+        4200,
+        5700,
+        -10700,
+        -10100
+      ],
+      "bbox_latlon": [
+        51.34318,
+        51.348662,
+        9.462309,
+        9.483901
+      ],
+      "anchor_xz": [
+        4950,
+        -10400
+      ],
+      "tiles": [
+        [
+          408,
+          378
+        ],
+        [
+          408,
+          379
+        ],
+        [
+          409,
+          378
+        ],
+        [
+          409,
+          379
+        ],
+        [
+          410,
+          378
+        ],
+        [
+          410,
+          379
+        ],
+        [
+          411,
+          378
+        ],
+        [
+          411,
+          379
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-073",
+        "KS-074",
+        "KS-077"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 82,
+      "key_features": [
+        "Berliner Straße",
+        "Staufenbergstraße",
+        "Philippinenhof West"
+      ]
+    },
+    {
+      "id": "KS-076",
+      "tier": 3,
+      "district": "Philippinenhof-Warteberg",
+      "name": "Philippinenhof-Warteberg / Warteberg",
+      "bbox_world": [
+        5800,
+        7400,
+        -10850,
+        -9400
+      ],
+      "bbox_latlon": [
+        51.336782,
+        51.349917,
+        9.485213,
+        9.508325
+      ],
+      "anchor_xz": [
+        6550,
+        -10125
+      ],
+      "tiles": [
+        [
+          411,
+          378
+        ],
+        [
+          411,
+          379
+        ],
+        [
+          411,
+          380
+        ],
+        [
+          411,
+          381
+        ],
+        [
+          412,
+          378
+        ],
+        [
+          412,
+          379
+        ],
+        [
+          412,
+          380
+        ],
+        [
+          412,
+          381
+        ],
+        [
+          413,
+          378
+        ],
+        [
+          413,
+          379
+        ],
+        [
+          413,
+          380
+        ],
+        [
+          413,
+          381
+        ],
+        [
+          414,
+          378
+        ],
+        [
+          414,
+          379
+        ],
+        [
+          414,
+          380
+        ],
+        [
+          414,
+          381
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_philippinenhof_warteberg"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave22_v300"
+      ],
+      "neighbors": [
+        "KS-058",
+        "KS-077",
+        "KS-078",
+        "KS-095",
+        "KS-096"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 70,
+      "key_features": [
+        "Philippinenhof-Warteberg",
+        "Warteberg",
+        "Alt Philippinenhof",
+        "Udenhäuser Straße",
+        "Schwedenweg"
+      ]
+    },
+    {
+      "id": "KS-077",
+      "tier": 3,
+      "district": "Jungfernkopf",
+      "name": "Jungfernkopf Ost / Rothenberg South",
+      "bbox_world": [
+        5200,
+        5800,
+        -10100,
+        -9400
+      ],
+      "bbox_latlon": [
+        51.33688,
+        51.343209,
+        9.476601,
+        9.48528
+      ],
+      "anchor_xz": [
+        5500,
+        -9750
+      ],
+      "tiles": [
+        [
+          410,
+          379
+        ],
+        [
+          410,
+          380
+        ],
+        [
+          410,
+          381
+        ],
+        [
+          411,
+          379
+        ],
+        [
+          411,
+          380
+        ],
+        [
+          411,
+          381
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-073",
+        "KS-075",
+        "KS-076"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 78,
+      "key_features": [
+        "Rothenberg South",
+        "Jungfernkopf East",
+        "Steinäcker"
+      ]
+    },
+    {
+      "id": "KS-078",
+      "tier": 3,
+      "district": "Fasanenhof",
+      "name": "Fasanenhof Nord / Ihringshausen Edge",
+      "bbox_world": [
+        7400,
+        8350,
+        -10050,
+        -9350
+      ],
+      "bbox_latlon": [
+        51.336273,
+        51.342627,
+        9.508176,
+        9.521885
+      ],
+      "anchor_xz": [
+        7900,
+        -9700
+      ],
+      "tiles": [
+        [
+          414,
+          379
+        ],
+        [
+          414,
+          380
+        ],
+        [
+          414,
+          381
+        ],
+        [
+          415,
+          379
+        ],
+        [
+          415,
+          380
+        ],
+        [
+          415,
+          381
+        ],
+        [
+          416,
+          379
+        ],
+        [
+          416,
+          380
+        ],
+        [
+          416,
+          381
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_fasanenhof_ihringshausen"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave17_v300"
+      ],
+      "neighbors": [
+        "KS-059",
+        "KS-060",
+        "KS-076",
+        "KS-080",
+        "KS-096"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 68,
+      "key_features": [
+        "Fasanenhof Ihringshausen",
+        "Ihringshausen Edge",
+        "Fasanenhof North"
+      ]
+    },
+    {
+      "id": "KS-079",
+      "tier": 3,
+      "district": "Wolfsanger-Hasenhecke",
+      "name": "Wolfsanger / Fulda & Ortskern",
+      "bbox_world": [
+        8350,
+        10400,
+        -9100,
+        -8000
+      ],
+      "bbox_latlon": [
+        51.323999,
+        51.334025,
+        9.521675,
+        9.551213
+      ],
+      "anchor_xz": [
+        9375,
+        -8550
+      ],
+      "tiles": [
+        [
+          416,
+          381
+        ],
+        [
+          416,
+          382
+        ],
+        [
+          416,
+          383
+        ],
+        [
+          417,
+          381
+        ],
+        [
+          417,
+          382
+        ],
+        [
+          417,
+          383
+        ],
+        [
+          418,
+          381
+        ],
+        [
+          418,
+          382
+        ],
+        [
+          418,
+          383
+        ],
+        [
+          419,
+          381
+        ],
+        [
+          419,
+          382
+        ],
+        [
+          419,
+          383
+        ],
+        [
+          420,
+          381
+        ],
+        [
+          420,
+          382
+        ],
+        [
+          420,
+          383
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_wolfsanger_fulda"
+      ],
+      "existing_model_dirs": [
+        "kassel_wave15_v300"
+      ],
+      "neighbors": [
+        "KS-054",
+        "KS-060",
+        "KS-080",
+        "KS-097",
+        "KS-098"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 69,
+      "key_features": [
+        "Wolfsanger Fulda",
+        "Wolfsanger Center",
+        "Fuldatalstraße South"
+      ]
+    },
+    {
+      "id": "KS-080",
+      "tier": 3,
+      "district": "Wolfsanger-Hasenhecke",
+      "name": "Wolfsanger-Hasenhecke / Hasenhecke",
+      "bbox_world": [
+        8350,
+        10400,
+        -10200,
+        -9100
+      ],
+      "bbox_latlon": [
+        51.33389,
+        51.343915,
+        9.521788,
+        9.551332
+      ],
+      "anchor_xz": [
+        9375,
+        -9650
+      ],
+      "tiles": [
+        [
+          416,
+          379
+        ],
+        [
+          416,
+          380
+        ],
+        [
+          416,
+          381
+        ],
+        [
+          417,
+          379
+        ],
+        [
+          417,
+          380
+        ],
+        [
+          417,
+          381
+        ],
+        [
+          418,
+          379
+        ],
+        [
+          418,
+          380
+        ],
+        [
+          418,
+          381
+        ],
+        [
+          419,
+          379
+        ],
+        [
+          419,
+          380
+        ],
+        [
+          419,
+          381
+        ],
+        [
+          420,
+          379
+        ],
+        [
+          420,
+          380
+        ],
+        [
+          420,
+          381
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-060",
+        "KS-078",
+        "KS-079",
+        "KS-096",
+        "KS-097"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 81,
+      "key_features": [
+        "Wolfsanger-Hasenhecke",
+        "Hasenhecke",
+        "Wolfsanger North"
+      ]
+    },
+    {
+      "id": "KS-081",
+      "tier": 3,
+      "district": "Nord-Holland",
+      "name": "Nordstadt West / Wolfhager Straße Süd",
+      "bbox_world": [
+        5100,
+        6000,
+        -7900,
+        -7480
+      ],
+      "bbox_latlon": [
+        51.319604,
+        51.323433,
+        9.474987,
+        9.487941
+      ],
+      "anchor_xz": [
+        5550,
+        -7690
+      ],
+      "tiles": [
+        [
+          410,
+          384
+        ],
+        [
+          410,
+          385
+        ],
+        [
+          411,
+          384
+        ],
+        [
+          411,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-003",
+        "KS-015",
+        "KS-055",
+        "KS-056",
+        "KS-057"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 77,
+      "key_features": [
+        "Wolfhager Straße South",
+        "Nordstadt West",
+        "Ysenburgstraße"
+      ]
+    },
+    {
+      "id": "KS-082",
+      "tier": 3,
+      "district": "Waldau",
+      "name": "Waldau Gewerbe / GVZ & IKEA",
+      "bbox_world": [
+        7800,
+        9100,
+        -3600,
+        -2200
+      ],
+      "bbox_latlon": [
+        51.271934,
+        51.284605,
+        9.513201,
+        9.531981
+      ],
+      "anchor_xz": [
+        8450,
+        -2900
+      ],
+      "tiles": [
+        [
+          415,
+          392
+        ],
+        [
+          415,
+          393
+        ],
+        [
+          415,
+          394
+        ],
+        [
+          415,
+          395
+        ],
+        [
+          416,
+          392
+        ],
+        [
+          416,
+          393
+        ],
+        [
+          416,
+          394
+        ],
+        [
+          416,
+          395
+        ],
+        [
+          417,
+          392
+        ],
+        [
+          417,
+          393
+        ],
+        [
+          417,
+          394
+        ],
+        [
+          417,
+          395
+        ],
+        [
+          418,
+          392
+        ],
+        [
+          418,
+          393
+        ],
+        [
+          418,
+          394
+        ],
+        [
+          418,
+          395
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_lohfeldener_ruessel_a7"
+      ],
+      "existing_model_dirs": [
+        "kassel_autobahn_wave12_v300"
+      ],
+      "neighbors": [
+        "KS-042",
+        "KS-084",
+        "KS-100"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 73,
+      "key_features": [
+        "GVZ Kassel",
+        "IKEA Kassel",
+        "Dieselstraße",
+        "Heinrich-Hertz-Straße",
+        "Auf dem Kampe"
+      ]
+    },
+    {
+      "id": "KS-083",
+      "tier": 3,
+      "district": "Niederzwehren",
+      "name": "Industriepark West / Kraftwerk & Neue Mühle",
+      "bbox_world": [
+        5400,
+        6800,
+        -3500,
+        -2350
+      ],
+      "bbox_latlon": [
+        51.273428,
+        51.283852,
+        9.478811,
+        9.498993
+      ],
+      "anchor_xz": [
+        6150,
+        -3025
+      ],
+      "tiles": [
+        [
+          410,
+          393
+        ],
+        [
+          410,
+          394
+        ],
+        [
+          410,
+          395
+        ],
+        [
+          411,
+          393
+        ],
+        [
+          411,
+          394
+        ],
+        [
+          411,
+          395
+        ],
+        [
+          412,
+          393
+        ],
+        [
+          412,
+          394
+        ],
+        [
+          412,
+          395
+        ],
+        [
+          413,
+          393
+        ],
+        [
+          413,
+          394
+        ],
+        [
+          413,
+          395
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-040",
+        "KS-048",
+        "KS-084",
+        "KS-085",
+        "KS-087"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 85,
+      "key_features": [
+        "Kraftwerk Kassel",
+        "Neue Mühle",
+        "Werner-Heisenberg-Straße",
+        "Bildungszentrum",
+        "Udet-Haus"
+      ]
+    },
+    {
+      "id": "KS-084",
+      "tier": 3,
+      "district": "Niederzwehren",
+      "name": "Industriepark Ost / Linde & Briefpostzentrum",
+      "bbox_world": [
+        6800,
+        7800,
+        -3500,
+        -2400
+      ],
+      "bbox_latlon": [
+        51.273815,
+        51.283768,
+        9.498885,
+        9.513331
+      ],
+      "anchor_xz": [
+        7350,
+        -2975
+      ],
+      "tiles": [
+        [
+          413,
+          393
+        ],
+        [
+          413,
+          394
+        ],
+        [
+          413,
+          395
+        ],
+        [
+          414,
+          393
+        ],
+        [
+          414,
+          394
+        ],
+        [
+          414,
+          395
+        ],
+        [
+          415,
+          393
+        ],
+        [
+          415,
+          394
+        ],
+        [
+          415,
+          395
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-041",
+        "KS-082",
+        "KS-083"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 84,
+      "key_features": [
+        "Linde Kühlhaus",
+        "Elektro-Bergmann",
+        "Briefpostzentrum",
+        "Otto-Hahn-Straße"
+      ]
+    },
+    {
+      "id": "KS-085",
+      "tier": 3,
+      "district": "Niederzwehren",
+      "name": "Niederzwehren Ost / Gleisachse",
+      "bbox_world": [
+        4450,
+        5400,
+        -3050,
+        -2350
+      ],
+      "bbox_latlon": [
+        51.273512,
+        51.279861,
+        9.465193,
+        9.478877
+      ],
+      "anchor_xz": [
+        4925,
+        -2700
+      ],
+      "tiles": [
+        [
+          408,
+          393
+        ],
+        [
+          408,
+          394
+        ],
+        [
+          408,
+          395
+        ],
+        [
+          409,
+          393
+        ],
+        [
+          409,
+          394
+        ],
+        [
+          409,
+          395
+        ],
+        [
+          410,
+          393
+        ],
+        [
+          410,
+          394
+        ],
+        [
+          410,
+          395
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-048",
+        "KS-050",
+        "KS-083",
+        "KS-087"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 89,
+      "key_features": [
+        "Niederzwehren East",
+        "Feldlager",
+        "Rail Freight Axis",
+        "Unternehmenspark South"
+      ]
+    },
+    {
+      "id": "KS-086",
+      "tier": 3,
+      "district": "Oberzwehren",
+      "name": "Oberzwehren Gewerbe Süd / Hügelweg",
+      "bbox_world": [
+        3550,
+        4450,
+        -2150,
+        -1650
+      ],
+      "bbox_latlon": [
+        51.267272,
+        51.271819,
+        9.45223,
+        9.465175
+      ],
+      "anchor_xz": [
+        4000,
+        -1900
+      ],
+      "tiles": [
+        [
+          407,
+          395
+        ],
+        [
+          407,
+          396
+        ],
+        [
+          408,
+          395
+        ],
+        [
+          408,
+          396
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-049",
+        "KS-050",
+        "KS-087"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 95,
+      "key_features": [
+        "Oberzwehren Gewerbe",
+        "Am Goldbach",
+        "Wintertalstraße"
+      ]
+    },
+    {
+      "id": "KS-087",
+      "tier": 3,
+      "district": "Oberzwehren",
+      "name": "Oberzwehren Süd / Hannoversche Straße",
+      "bbox_world": [
+        4450,
+        5800,
+        -2350,
+        -1650
+      ],
+      "bbox_latlon": [
+        51.267194,
+        51.273566,
+        9.465129,
+        9.484545
+      ],
+      "anchor_xz": [
+        5125,
+        -2000
+      ],
+      "tiles": [
+        [
+          408,
+          395
+        ],
+        [
+          408,
+          396
+        ],
+        [
+          409,
+          395
+        ],
+        [
+          409,
+          396
+        ],
+        [
+          410,
+          395
+        ],
+        [
+          410,
+          396
+        ],
+        [
+          411,
+          395
+        ],
+        [
+          411,
+          396
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-050",
+        "KS-083",
+        "KS-085",
+        "KS-086"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 92,
+      "key_features": [
+        "Hannoversche Straße",
+        "Potsdamer Straße",
+        "Stuttgarter Straße",
+        "Gewerbe Oberzwehren Süd"
+      ]
+    },
+    {
+      "id": "KS-088",
+      "tier": 3,
+      "district": "Bettenhausen",
+      "name": "Bettenhausen Ost / Gartenstadt Eichwald",
+      "bbox_world": [
+        9600,
+        11100,
+        -6700,
+        -5300
+      ],
+      "bbox_latlon": [
+        51.299674,
+        51.312364,
+        9.539329,
+        9.560997
+      ],
+      "anchor_xz": [
+        10150,
+        -6000
+      ],
+      "tiles": [
+        [
+          419,
+          386
+        ],
+        [
+          419,
+          387
+        ],
+        [
+          419,
+          388
+        ],
+        [
+          419,
+          389
+        ],
+        [
+          420,
+          386
+        ],
+        [
+          420,
+          387
+        ],
+        [
+          420,
+          388
+        ],
+        [
+          420,
+          389
+        ],
+        [
+          421,
+          386
+        ],
+        [
+          421,
+          387
+        ],
+        [
+          421,
+          388
+        ],
+        [
+          421,
+          389
+        ],
+        [
+          422,
+          386
+        ],
+        [
+          422,
+          387
+        ],
+        [
+          422,
+          388
+        ],
+        [
+          422,
+          389
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-044",
+        "KS-089",
+        "KS-099"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 83,
+      "key_features": [
+        "Gartenstadt Eichwald",
+        "Dahlheimer Weg",
+        "Welleroder Straße",
+        "Eichwald"
+      ]
+    },
+    {
+      "id": "KS-089",
+      "tier": 3,
+      "district": "Forstfeld",
+      "name": "Forstfeld / Lindenberg & Fuldaauen",
+      "bbox_world": [
+        9100,
+        10800,
+        -5300,
+        -3650
+      ],
+      "bbox_latlon": [
+        51.284859,
+        51.299808,
+        9.531986,
+        9.556541
+      ],
+      "anchor_xz": [
+        9950,
+        -4475
+      ],
+      "tiles": [
+        [
+          418,
+          389
+        ],
+        [
+          418,
+          390
+        ],
+        [
+          418,
+          391
+        ],
+        [
+          418,
+          392
+        ],
+        [
+          419,
+          389
+        ],
+        [
+          419,
+          390
+        ],
+        [
+          419,
+          391
+        ],
+        [
+          419,
+          392
+        ],
+        [
+          420,
+          389
+        ],
+        [
+          420,
+          390
+        ],
+        [
+          420,
+          391
+        ],
+        [
+          420,
+          392
+        ],
+        [
+          421,
+          389
+        ],
+        [
+          421,
+          390
+        ],
+        [
+          421,
+          391
+        ],
+        [
+          421,
+          392
+        ]
+      ],
+      "existing_landmark_ids": [
+        "kassel_eastbank_forstfeld_lindenberg",
+        "kassel_forstfeld_lindenberg"
+      ],
+      "existing_model_dirs": [
+        "kassel_eastbank_bettenhausen_v300"
+      ],
+      "neighbors": [
+        "KS-042",
+        "KS-088"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 66,
+      "key_features": [
+        "Eastbank Forstfeld Lindenberg",
+        "Forstfeld Lindenberg",
+        "Wahlebach-Siedlung",
+        "Steinbruchweg"
+      ]
+    },
+    {
+      "id": "KS-090",
+      "tier": 3,
+      "district": "Harleshausen",
+      "name": "Habichtswald Ost / Dörnberg Foothills",
+      "bbox_world": [
+        200,
+        1500,
+        -8250,
+        -7100
+      ],
+      "bbox_latlon": [
+        51.316438,
+        51.326844,
+        9.404643,
+        9.423392
+      ],
+      "anchor_xz": [
+        850,
+        -7675
+      ],
+      "tiles": [
+        [
+          400,
+          383
+        ],
+        [
+          400,
+          384
+        ],
+        [
+          400,
+          385
+        ],
+        [
+          401,
+          383
+        ],
+        [
+          401,
+          384
+        ],
+        [
+          401,
+          385
+        ],
+        [
+          402,
+          383
+        ],
+        [
+          402,
+          384
+        ],
+        [
+          402,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-021",
+        "KS-022",
+        "KS-023",
+        "KS-065",
+        "KS-091",
+        "KS-093"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 96,
+      "key_features": [
+        "Habichtswald East Forest Edge",
+        "Daspel",
+        "Dörnberg Foothills"
+      ]
+    },
+    {
+      "id": "KS-091",
+      "tier": 3,
+      "district": "Harleshausen",
+      "name": "Harleshausen West / Daspel",
+      "bbox_world": [
+        200,
+        1500,
+        -9350,
+        -8250
+      ],
+      "bbox_latlon": [
+        51.326778,
+        51.336735,
+        9.404734,
+        9.423483
+      ],
+      "anchor_xz": [
+        850,
+        -8800
+      ],
+      "tiles": [
+        [
+          400,
+          381
+        ],
+        [
+          400,
+          382
+        ],
+        [
+          400,
+          383
+        ],
+        [
+          401,
+          381
+        ],
+        [
+          401,
+          382
+        ],
+        [
+          401,
+          383
+        ],
+        [
+          402,
+          381
+        ],
+        [
+          402,
+          382
+        ],
+        [
+          402,
+          383
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-071",
+        "KS-072",
+        "KS-090",
+        "KS-092",
+        "KS-093"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 97,
+      "key_features": [
+        "Harleshausen West",
+        "Daspel",
+        "Habichtswald East Fringe"
+      ]
+    },
+    {
+      "id": "KS-092",
+      "tier": 3,
+      "district": "Harleshausen",
+      "name": "Daspel / Ahnatal Forest Edge",
+      "bbox_world": [
+        -820,
+        1500,
+        -10700,
+        -9350
+      ],
+      "bbox_latlon": [
+        51.336669,
+        51.348924,
+        9.390179,
+        9.423595
+      ],
+      "anchor_xz": [
+        340,
+        -10025
+      ],
+      "tiles": [
+        [
+          398,
+          378
+        ],
+        [
+          398,
+          379
+        ],
+        [
+          398,
+          380
+        ],
+        [
+          398,
+          381
+        ],
+        [
+          399,
+          378
+        ],
+        [
+          399,
+          379
+        ],
+        [
+          399,
+          380
+        ],
+        [
+          399,
+          381
+        ],
+        [
+          400,
+          378
+        ],
+        [
+          400,
+          379
+        ],
+        [
+          400,
+          380
+        ],
+        [
+          400,
+          381
+        ],
+        [
+          401,
+          378
+        ],
+        [
+          401,
+          379
+        ],
+        [
+          401,
+          380
+        ],
+        [
+          401,
+          381
+        ],
+        [
+          402,
+          378
+        ],
+        [
+          402,
+          379
+        ],
+        [
+          402,
+          380
+        ],
+        [
+          402,
+          381
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-072",
+        "KS-091",
+        "KS-093",
+        "KS-094"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 98,
+      "key_features": [
+        "Daspel North",
+        "Ahnatal Forest Edge",
+        "Roter Pfahl"
+      ]
+    },
+    {
+      "id": "KS-093",
+      "tier": 3,
+      "district": "Bad Wilhelmshöhe",
+      "name": "Bergpark / Habichtswald West Forest Edge",
+      "bbox_world": [
+        -820,
+        200,
+        -9350,
+        -7350
+      ],
+      "bbox_latlon": [
+        51.318752,
+        51.336785,
+        9.390027,
+        9.404821
+      ],
+      "anchor_xz": [
+        -310,
+        -8350
+      ],
+      "tiles": [
+        [
+          398,
+          381
+        ],
+        [
+          398,
+          382
+        ],
+        [
+          398,
+          383
+        ],
+        [
+          398,
+          384
+        ],
+        [
+          398,
+          385
+        ],
+        [
+          399,
+          381
+        ],
+        [
+          399,
+          382
+        ],
+        [
+          399,
+          383
+        ],
+        [
+          399,
+          384
+        ],
+        [
+          399,
+          385
+        ],
+        [
+          400,
+          381
+        ],
+        [
+          400,
+          382
+        ],
+        [
+          400,
+          383
+        ],
+        [
+          400,
+          384
+        ],
+        [
+          400,
+          385
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-024",
+        "KS-090",
+        "KS-091",
+        "KS-092"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 100,
+      "key_features": [
+        "Bergpark West Outer Forest",
+        "Habichtswald Tram Edge",
+        "Silberborn Approach"
+      ]
+    },
+    {
+      "id": "KS-094",
+      "tier": 3,
+      "district": "Jungfernkopf",
+      "name": "Jungfernkopf West / Erlenloch",
+      "bbox_world": [
+        1500,
+        2600,
+        -10700,
+        -9550
+      ],
+      "bbox_latlon": [
+        51.33841,
+        51.348808,
+        9.423499,
+        9.439389
+      ],
+      "anchor_xz": [
+        2050,
+        -10125
+      ],
+      "tiles": [
+        [
+          403,
+          378
+        ],
+        [
+          403,
+          379
+        ],
+        [
+          403,
+          380
+        ],
+        [
+          404,
+          378
+        ],
+        [
+          404,
+          379
+        ],
+        [
+          404,
+          380
+        ],
+        [
+          405,
+          378
+        ],
+        [
+          405,
+          379
+        ],
+        [
+          405,
+          380
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-072",
+        "KS-074",
+        "KS-092"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 93,
+      "key_features": [
+        "Jungfernkopf West",
+        "Erlenloch",
+        "Am Kirschrain West"
+      ]
+    },
+    {
+      "id": "KS-095",
+      "tier": 3,
+      "district": "Philippinenhof-Warteberg",
+      "name": "Warteberg Nord / Rothwesten Edge",
+      "bbox_world": [
+        5800,
+        7400,
+        -11900,
+        -10850
+      ],
+      "bbox_latlon": [
+        51.34982,
+        51.359359,
+        9.485351,
+        9.50843
+      ],
+      "anchor_xz": [
+        6600,
+        -11375
+      ],
+      "tiles": [
+        [
+          411,
+          376
+        ],
+        [
+          411,
+          377
+        ],
+        [
+          411,
+          378
+        ],
+        [
+          412,
+          376
+        ],
+        [
+          412,
+          377
+        ],
+        [
+          412,
+          378
+        ],
+        [
+          413,
+          376
+        ],
+        [
+          413,
+          377
+        ],
+        [
+          413,
+          378
+        ],
+        [
+          414,
+          376
+        ],
+        [
+          414,
+          377
+        ],
+        [
+          414,
+          378
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-076"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 86,
+      "key_features": [
+        "Warteberg North",
+        "Rothwesten Edge",
+        "Udenhäuser Straße North"
+      ]
+    },
+    {
+      "id": "KS-096",
+      "tier": 3,
+      "district": "Fasanenhof",
+      "name": "Fasanenhof Nord / Ihringshausen Outer",
+      "bbox_world": [
+        7400,
+        8350,
+        -10850,
+        -10050
+      ],
+      "bbox_latlon": [
+        51.342567,
+        51.34982,
+        9.508246,
+        9.521966
+      ],
+      "anchor_xz": [
+        7875,
+        -10450
+      ],
+      "tiles": [
+        [
+          414,
+          378
+        ],
+        [
+          414,
+          379
+        ],
+        [
+          415,
+          378
+        ],
+        [
+          415,
+          379
+        ],
+        [
+          416,
+          378
+        ],
+        [
+          416,
+          379
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-076",
+        "KS-078",
+        "KS-080"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 79,
+      "key_features": [
+        "Fasanenhof North Outer",
+        "Ihringshausen Approach"
+      ]
+    },
+    {
+      "id": "KS-097",
+      "tier": 3,
+      "district": "Wolfsanger-Hasenhecke",
+      "name": "Wolfsanger Ost / Fulda Valley",
+      "bbox_world": [
+        10400,
+        11800,
+        -10200,
+        -8800
+      ],
+      "bbox_latlon": [
+        51.331096,
+        51.343781,
+        9.551181,
+        9.571431
+      ],
+      "anchor_xz": [
+        11100,
+        -9500
+      ],
+      "tiles": [
+        [
+          420,
+          379
+        ],
+        [
+          420,
+          380
+        ],
+        [
+          420,
+          381
+        ],
+        [
+          420,
+          382
+        ],
+        [
+          421,
+          379
+        ],
+        [
+          421,
+          380
+        ],
+        [
+          421,
+          381
+        ],
+        [
+          421,
+          382
+        ],
+        [
+          422,
+          379
+        ],
+        [
+          422,
+          380
+        ],
+        [
+          422,
+          381
+        ],
+        [
+          422,
+          382
+        ],
+        [
+          423,
+          379
+        ],
+        [
+          423,
+          380
+        ],
+        [
+          423,
+          381
+        ],
+        [
+          423,
+          382
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-079",
+        "KS-080",
+        "KS-098"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 91,
+      "key_features": [
+        "Wolfsanger East",
+        "Fulda Valley",
+        "Hasenhecke East"
+      ]
+    },
+    {
+      "id": "KS-098",
+      "tier": 3,
+      "district": "Wolfsanger-Hasenhecke",
+      "name": "Wolfsanger Süd / Sandershausen Edge",
+      "bbox_world": [
+        10400,
+        11800,
+        -8800,
+        -7800
+      ],
+      "bbox_latlon": [
+        51.322105,
+        51.331192,
+        9.551073,
+        9.571275
+      ],
+      "anchor_xz": [
+        11100,
+        -8300
+      ],
+      "tiles": [
+        [
+          420,
+          382
+        ],
+        [
+          420,
+          383
+        ],
+        [
+          420,
+          384
+        ],
+        [
+          421,
+          382
+        ],
+        [
+          421,
+          383
+        ],
+        [
+          421,
+          384
+        ],
+        [
+          422,
+          382
+        ],
+        [
+          422,
+          383
+        ],
+        [
+          422,
+          384
+        ],
+        [
+          423,
+          382
+        ],
+        [
+          423,
+          383
+        ],
+        [
+          423,
+          384
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-079",
+        "KS-097"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 87,
+      "key_features": [
+        "Wolfsanger South",
+        "Sandershausen West Approach",
+        "Fulda Meadow"
+      ]
+    },
+    {
+      "id": "KS-099",
+      "tier": 3,
+      "district": "Bettenhausen",
+      "name": "Bettenhausen Ost / Eichwald Nord",
+      "bbox_world": [
+        9600,
+        11100,
+        -7150,
+        -6700
+      ],
+      "bbox_latlon": [
+        51.312262,
+        51.31641,
+        9.539477,
+        9.561047
+      ],
+      "anchor_xz": [
+        10350,
+        -6925
+      ],
+      "tiles": [
+        [
+          419,
+          385
+        ],
+        [
+          419,
+          386
+        ],
+        [
+          420,
+          385
+        ],
+        [
+          420,
+          386
+        ],
+        [
+          421,
+          385
+        ],
+        [
+          421,
+          386
+        ],
+        [
+          422,
+          385
+        ],
+        [
+          422,
+          386
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-044",
+        "KS-088"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 80,
+      "key_features": [
+        "Bettenhausen East",
+        "Eichwald North",
+        "Sandershausen South"
+      ]
+    },
+    {
+      "id": "KS-100",
+      "tier": 3,
+      "district": "Waldau",
+      "name": "Waldau Ost / Wahlebach Logistics Strip",
+      "bbox_world": [
+        9100,
+        9715,
+        -3600,
+        -2200
+      ],
+      "bbox_latlon": [
+        51.271894,
+        51.284522,
+        9.531835,
+        9.540799
+      ],
+      "anchor_xz": [
+        9407,
+        -2900
+      ],
+      "tiles": [
+        [
+          418,
+          392
+        ],
+        [
+          418,
+          393
+        ],
+        [
+          418,
+          394
+        ],
+        [
+          418,
+          395
+        ],
+        [
+          419,
+          392
+        ],
+        [
+          419,
+          393
+        ],
+        [
+          419,
+          394
+        ],
+        [
+          419,
+          395
+        ]
+      ],
+      "existing_landmark_ids": [],
+      "existing_model_dirs": [],
+      "neighbors": [
+        "KS-082"
+      ],
+      "target_cycles": 15,
+      "priority_rank": 90,
+      "key_features": [
+        "Waldau East Logistics",
+        "Wahlebach Corridor",
+        "Lohfelden West Boundary"
+      ]
+    }
+  ]
+}

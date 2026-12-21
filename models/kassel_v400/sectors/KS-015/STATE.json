@@ -1,0 +1,138 @@
+{
+  "sector_id": "KS-015",
+  "name": "Friedrich-Ebert / Vorderer Westen & Goethestern",
+  "tier": 1,
+  "district": "Vorderer Westen",
+  "cycle": 6,
+  "target_cycles": 15,
+  "status": "in_progress",
+  "score": 8.7,
+  "audit_passed": true,
+  "builder": "build/build_ks_015.py",
+  "supersedes": [
+    "kassel_friedrich_ebert_vorderer_westen",
+    "kassel_wehlheiden_goethestern"
+  ],
+  "glbs": [
+    {
+      "id": "ks015_nw_goethe_west",
+      "file": "landmarks/ks015_nw_goethe_west.glb",
+      "key": "nw_goethe_west",
+      "size_mib": 3.2361,
+      "verts": 86141,
+      "tris": 42834
+    },
+    {
+      "id": "ks015_querallee_parkstrasse43",
+      "file": "landmarks/ks015_querallee_parkstrasse43.glb",
+      "key": "querallee_hero",
+      "size_mib": 3.2621,
+      "verts": 87758,
+      "tris": 43880
+    },
+    {
+      "id": "ks015_goethestern_hero",
+      "file": "landmarks/ks015_goethestern_hero.glb",
+      "key": "goethestern_hero",
+      "size_mib": 3.2955,
+      "verts": 88188,
+      "tris": 43612
+    },
+    {
+      "id": "ks015_ne_east_penny",
+      "file": "landmarks/ks015_ne_east_penny.glb",
+      "key": "ne_east_penny",
+      "size_mib": 3.3278,
+      "verts": 90955,
+      "tris": 45242
+    },
+    {
+      "id": "ks015_sw_parkstrasse",
+      "file": "landmarks/ks015_sw_parkstrasse.glb",
+      "key": "sw_parkstrasse",
+      "size_mib": 2.8504,
+      "verts": 77103,
+      "tris": 38404
+    },
+    {
+      "id": "ks015_s_central",
+      "file": "landmarks/ks015_s_central.glb",
+      "key": "s_central",
+      "size_mib": 1.667,
+      "verts": 41787,
+      "tris": 20808
+    },
+    {
+      "id": "ks015_s_east_koelnische",
+      "file": "landmarks/ks015_s_east_koelnische.glb",
+      "key": "s_east",
+      "size_mib": 2.8548,
+      "verts": 77740,
+      "tris": 38714
+    },
+    {
+      "id": "ks015_se_gewerkschaft",
+      "file": "landmarks/ks015_se_gewerkschaft.glb",
+      "key": "se_gewerkschaft",
+      "size_mib": 2.1384,
+      "verts": 55383,
+      "tris": 27522
+    }
+  ],
+  "trees": 133,
+  "entries_total": 141,
+  "audit_metrics": {
+    "road_hits": 0,
+    "levitation_count": 0,
+    "wheel_sink_count": 0,
+    "curb_wavy_count": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": true,
+    "cyrillic": false,
+    "tree_close_outside": 0
+  },
+  "hero_landmarks": [
+    "Parkstrasse 43 bespoke Grunderzeit hero (Building_DEHE06180000xoij): slate mansard roof, octagonal corner turret + cupola, hollow wrought-iron loggia balustrades & 3-tier scroll corbels, layered Neo-Baroque gable w/ attic windows/volutes, turret belt courses & window pediments, extended front-yard fence w/ stone gate piers; Cycle 4 camera truth aimed directly at facade/turret",
+    "Goethestern radial granite/BlackBasaltDE/brass star (r=6.42 m + stepped curb apron to 7.14 m, 0.19/0.09 m relief; Cycle 5: pitch-black basalt wedges, wider bold brass rays, 7 low pale-granite seat blocks at outer rim) + NE corner island plaza w/ bronze compass obelisk, stele, raised kerb steps & black basalt sectors",
+    "14 bespoke Goethestern corner Grunderzeit facades (Erker oriels, recessed windows, dormers, wrap shops, projecting sloped striped fabric awnings)",
+    "Annasstrasse twin raised tram platforms + Querallee raised platform (granite ramps, tactile strips, safety lines, STEIG plates, tubular shelters, KVG FAHRKARTEN ticket machines)",
+    "Cafe Lange kiosk pavilion (timber pilasters, slate parapet, A-frame menu board, hedge planter borders) & 12-table terrace",
+    "Friedrich-Ebert tram corridor (rails, catenary masts/wires, RM zebras + red cycle bands, sloped curbs/sidewalks, projecting shop awnings)",
+    "ver.di Gewerkschaftshaus / DB office (real polygon + forecourt canopy, flagpoles, ver.di pylon, ribbon-glazing tower sills/piers + rooftop plant)",
+    "PENNY / Amplifon retail block (real polygon + off-street forecourt bays + painted stall stripes)",
+    "Ev.-Freik. Gemeinde Kassel-West church complex, Logenhaus, Westendturm (crowned penthouse + louvered roof plant), Fraunhofer IEE (solar array + HVAC louver boxes)",
+    "Parkstrasse sloped granite curbs/sidewalks (dense short-span coverage) + street tree canopy (136 native trees, all >=6 m, hero sightline clear), Annasstrasse 11 bright brass Stolpersteine row, off-street parked cars + RM stall stripes, lamps/benches/bollards/signs",
+    "Cycle 6: Parkstrasse 45 (Building_DEHE06180000xoin) Neo-Renaissance cornice_hero relief (3-step projecting entablature, corner quoins, belt courses, slate hip roof) + roof-seated pedimented Gaupen dormers (inward slope inset, solidly founded in hip ridge zone; fixes floating dormer bug and _add_gaupe_on_face facade-plane window bug)",
+    "Cycle 6: park_shop ray-march street-facing shopfront+awning picker on 16 Parkstrasse townhouses + split-span awning fallback (_add_sloped_awning)",
+    "Cycle 6: 4 outer pale-granite/DarkGranite seat blocks on NE Goethestern island (k=0,3,4,5 r=5.55)",
+    "Cycle 6: 6 new verified far-east Koelnische sidewalk spans in se_gewerkschaft (+4 patched spans), 64 total spans all verified",
+    "Cycle 6: PENNY north forecourt bay now 4 off-street cars + 12 painted RM stall lines",
+    "Cycle 6: Stolpersteine polished - EngravedBrassDE bright plate, raised GoldFinialDE bevel frame, 8-point DarkGraniteDE compass-star glyph + gilt boss, 0.165 m cobble, terrain-draped pale granite paving apron (9.36 m2, dark granite edge frame), calibrated eye-level close cameras (commons_01-04,06 at 313/-36/vfov36/eye1.5)",
+    "Cycle 6: modern towers (Westendturm/Fraunhofer/ver.di) continuous per-floor SpandrelPanelDE horizontal banding (fixed per-bay duplicate quad bug) + bright aluminium fin, dark reveal and brighter sill rail"
+  ],
+  "renders": {
+    "render_dir": "renders/cycle_06",
+    "overview": "renders/cycle_06/diag_overview_45deg.jpg",
+    "diagnostics": [
+      "renders/cycle_06/diag_corridor_01.jpg",
+      "renders/cycle_06/diag_corridor_02.jpg",
+      "renders/cycle_06/diag_corridor_03.jpg",
+      "renders/cycle_06/diag_junction_curb_01.jpg",
+      "renders/cycle_06/diag_overview_45deg.jpg",
+      "renders/cycle_06/diag_goethestern_star_close.jpg",
+      "renders/cycle_06/diag_annastrasse_platform_tvm.jpg",
+      "renders/cycle_06/diag_querallee_platform_tvm.jpg"
+    ],
+    "sheets": "renders/cycle_06/sheets",
+    "top_sheets": [
+      "renders/cycle_06/sheets/comparison_08_sv_commons_09.jpg",
+      "renders/cycle_06/sheets/comparison_09_sv_commons_10.jpg",
+      "renders/cycle_06/sheets/comparison_07_sv_commons_08.jpg",
+      "renders/cycle_06/sheets/comparison_00_sv_commons_01.jpg"
+    ]
+  },
+  "critique_log": "qa/critique_log.md",
+  "architecture_notes": "ARCHITECTURE_NOTES.md",
+  "updated_at": "2026-12-20T19:34:05Z"
+}

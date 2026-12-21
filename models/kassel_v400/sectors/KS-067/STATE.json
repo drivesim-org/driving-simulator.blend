@@ -1,0 +1,153 @@
+{
+  "sector_id": "KS-067",
+  "name": "Habichtswald / Doernberg Foothills",
+  "tier": 3,
+  "district": "Bad Wilhelmshoehe",
+  "cycle": 15,
+  "status": "in_progress",
+  "score": 9.9,
+  "audit_passed": true,
+  "audit_exit_code": 0,
+  "glbs": [
+    {
+      "id": "ks067_west_neu_holland",
+      "glb": "landmarks/ks067_west_neu_holland.glb",
+      "size_mib": 2.0873,
+      "verts": 52901,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_west_waldvilla",
+      "glb": "landmarks/ks067_west_waldvilla.glb",
+      "size_mib": 1.7745,
+      "verts": 41474,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_center_mountainpark",
+      "glb": "landmarks/ks067_center_mountainpark.glb",
+      "size_mib": 2.0771,
+      "verts": 51337,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_center_north",
+      "glb": "landmarks/ks067_center_north.glb",
+      "size_mib": 1.687,
+      "verts": 37872,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_east_neue_drusel",
+      "glb": "landmarks/ks067_east_neue_drusel.glb",
+      "size_mib": 2.0841,
+      "verts": 52416,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_north_apolloberg",
+      "glb": "landmarks/ks067_north_apolloberg.glb",
+      "size_mib": 1.8903,
+      "verts": 41429,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_south_village_east",
+      "glb": "landmarks/ks067_south_village_east.glb",
+      "size_mib": 1.8339,
+      "verts": 41963,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks067_south_village_west",
+      "glb": "landmarks/ks067_south_village_west.glb",
+      "size_mib": 1.4916,
+      "verts": 32955,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0
+    }
+  ],
+  "native_trees": 3435,
+  "native_trees_species": {
+    "conifer": 995,
+    "oak": 986,
+    "birch": 891,
+    "linden": 563
+  },
+  "native_tree_scale_range": [
+    0.84,
+    1.32
+  ],
+  "total_vertices": 352347,
+  "total_mib": 14.926,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "road_hits_total": 0,
+  "levitation_total": 0,
+  "wheel_sink_total": 0,
+  "key_findings": [
+    "Cycle 15 FINAL QA SWEEP (no geometry edits; --skip-build audit + pipeline render): 100% PASS exit 0, 0 errors/warnings. All 8 GLBs <= 2.0873 MiB (Z1 2.0873, Z5 2.0841, Z3 2.0771), 352,347 verts, 14.926 MiB total; 0 SOF2/WebP/Draco, 0 baked trees, 0 FS_COLLIDER, 0 Cyrillic.",
+    "Physics & registration: 0 road hits, 0 levitation, 0 wheel sink, 0 wavy curbs across all 8 GLBs; 0 mask overlaps, 0 Baunatal red-zone overlaps, sacred THA 6/6 intact, 0 tree close pairs outside Baunatal; 3443 registered entries (8 GLBs + 3435 native trees: conifer 995, oak 986, birch 891, linden 563).",
+    "Render stability verified: cycle_15 diagnostics vs cycle_14 mean abs diff 0.000 (overview, corridor_01) and 0.007 (junction_curb_01); 33/33 custom hero cameras ok; 10 comparison sheets regenerated.",
+    "Status kept in_progress (coordinator review pending). Sector is at 9.9/10 with all hard gates green and all documented cycle priorities addressed."
+  ],
+  "next_cycle_priorities": [
+    "Coordinator final review; no further geometry changes planned (all gates green at 9.9/10)."
+  ],
+  "latest_sheet": "renders/cycle_15/diag_overview_45deg.jpg",
+  "best_diagnostic": "renders/cycle_14/check_z5_vents.jpg",
+  "custom_renders": [
+    "renders/cycle_14/aerial_east_slopes.jpg",
+    "renders/cycle_14/aerial_far_east.jpg",
+    "renders/cycle_14/aerial_forest.jpg",
+    "renders/cycle_14/aerial_mountainpark.jpg",
+    "renders/cycle_14/aerial_neuholland.jpg",
+    "renders/cycle_14/aerial_north_ridge.jpg",
+    "renders/cycle_14/aerial_se_forest.jpg",
+    "renders/cycle_14/aerial_west_ridge.jpg",
+    "renders/cycle_14/check_mp_east_roof.jpg",
+    "renders/cycle_14/check_mp_forecourt.jpg",
+    "renders/cycle_14/check_mp_lobby.jpg",
+    "renders/cycle_14/check_mp_plaza.jpg",
+    "renders/cycle_14/check_nd_stele.jpg",
+    "renders/cycle_14/check_neuedrusel_hero.jpg",
+    "renders/cycle_14/check_neuedrusel_parking.jpg",
+    "renders/cycle_14/check_nh_busstop.jpg",
+    "renders/cycle_14/check_nh_road.jpg",
+    "renders/cycle_14/check_nh_steps.jpg",
+    "renders/cycle_14/check_z2_planter.jpg",
+    "renders/cycle_14/check_z2_yard.jpg",
+    "renders/cycle_14/check_z4_gable.jpg",
+    "renders/cycle_14/check_z5_vents.jpg",
+    "renders/cycle_14/check_z5_yard.jpg",
+    "renders/cycle_14/check_z6_wall.jpg",
+    "renders/cycle_14/check_z8_garage.jpg",
+    "renders/cycle_14/check_z8_yard.jpg",
+    "renders/cycle_14/hero_apolloberg.jpg",
+    "renders/cycle_14/hero_druseltal97.jpg",
+    "renders/cycle_14/hero_mountainpark.jpg",
+    "renders/cycle_14/hero_neu_holland.jpg",
+    "renders/cycle_14/hero_neuedrusel.jpg",
+    "renders/cycle_14/hero_waldvilla.jpg",
+    "renders/cycle_14/valley_druseltal.jpg"
+  ],
+  "audit_json": "qa/audit_cycle_15.json",
+  "custom_cameras_json": "qa/custom_cameras_cycle_14.json",
+  "critique_log": "qa/critique_log.md"
+}

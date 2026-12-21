@@ -1,0 +1,163 @@
+{
+  "sector_id": "KS-094",
+  "name": "Jungfernkopf West / Erlenloch",
+  "tier": 3,
+  "cycle": 15,
+  "status": "completed",
+  "audit_passed": true,
+  "score": 9.7,
+  "bbox_world": [
+    1500.0,
+    2600.0,
+    -10700.0,
+    -9550.0
+  ],
+  "anchor_xz": [
+    2050.0,
+    -10125.0
+  ],
+  "glbs": [
+    {
+      "id": "ks094_w1_harleshausen_sw",
+      "file": "landmarks/ks094_w1_harleshausen_sw.glb",
+      "size_mib": 2.03,
+      "verts": 47246,
+      "mats": 74,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_w1b_harleshausen_mid",
+      "file": "landmarks/ks094_w1b_harleshausen_mid.glb",
+      "size_mib": 1.948,
+      "verts": 43839,
+      "mats": 71,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_w2a_harleshausen_west",
+      "file": "landmarks/ks094_w2a_harleshausen_west.glb",
+      "size_mib": 1.667,
+      "verts": 36551,
+      "mats": 72,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_w2b_freibad_apt813",
+      "file": "landmarks/ks094_w2b_freibad_apt813.glb",
+      "size_mib": 2.105,
+      "verts": 51029,
+      "mats": 89,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_w3a_wolfhager_daspel",
+      "file": "landmarks/ks094_w3a_wolfhager_daspel.glb",
+      "size_mib": 2.108,
+      "verts": 52959,
+      "mats": 85,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_w3b_firnskuppen_east",
+      "file": "landmarks/ks094_w3b_firnskuppen_east.glb",
+      "size_mib": 1.656,
+      "verts": 35158,
+      "mats": 70,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_e1a_erlenloch_north",
+      "file": "landmarks/ks094_e1a_erlenloch_north.glb",
+      "size_mib": 1.88,
+      "verts": 46345,
+      "mats": 46,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_e1b_erlenloch_orchideen_n",
+      "file": "landmarks/ks094_e1b_erlenloch_orchideen_n.glb",
+      "size_mib": 2.085,
+      "verts": 49500,
+      "mats": 58,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_e2a_orchideen_tower229",
+      "file": "landmarks/ks094_e2a_orchideen_tower229.glb",
+      "size_mib": 1.685,
+      "verts": 37761,
+      "mats": 67,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_e2b_heilhaus_cafe",
+      "file": "landmarks/ks094_e2b_heilhaus_cafe.glb",
+      "size_mib": 1.683,
+      "verts": 35088,
+      "mats": 87,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_e3a_reithalle_riding_hall",
+      "file": "landmarks/ks094_e3a_reithalle_riding_hall.glb",
+      "size_mib": 1.808,
+      "verts": 38644,
+      "mats": 82,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks094_e3b_farm_orchideen_s",
+      "file": "landmarks/ks094_e3b_farm_orchideen_s.glb",
+      "size_mib": 1.579,
+      "verts": 33792,
+      "mats": 65,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "registered_entries": 404,
+  "native_trees": 392,
+  "street_lamps": 43,
+  "collision_boxes": 583,
+  "parked_cars": 24,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "latest_sheet": "renders/cycle_15/sheets/comparison_08_sv_commons_09.jpg",
+  "notes": "Cycle 15 COMPLETE (PASS, honest 9.7/10, up from 9.65). 12 disjoint GLBs <=2.15 MiB (22.234 MiB total, 507,912 verts), 404 registered entries (12 sub-blocks + 392 native trees), 0 road_hits/levitation/wheel_sink/curb_wavy, 0 mask overlaps/20508 masks, 0 Baunatal overlaps, sacred THA 6/6 intact, tree_close_outside=0, 0 opaque water quads, 0 baked trees; manifest 583 boxes/43 lamps/394 trees/24 parked cars. Cycle 15 final polish: added 3 low faceted boulders + 1 low shrub framing sv02 foreground canopy (diff 0.64) and 2 extra size-varied shrub clusters in sv04 meadow (diff 0.49); verified SV02/03/04/06/09 + retail/creek/porch/parking closeups; all blocks <=2.108 MiB (w3 2.108, w2b 2.105, e1b 2.085). Sector complete."
+}

@@ -1,0 +1,229 @@
+{
+  "sector_id": "KS-027",
+  "cycle": 11,
+  "score": 9.7,
+  "status": "in_progress",
+  "glbs": [
+    "docs/game_assets/landmarks/ks027_n1_paulus.glb",
+    "docs/game_assets/landmarks/ks027_n2_karth_ebert.glb",
+    "docs/game_assets/landmarks/ks027_n3_altpost.glb",
+    "docs/game_assets/landmarks/ks027_n4_staende.glb",
+    "docs/game_assets/landmarks/ks027_s1_schiller_west.glb",
+    "docs/game_assets/landmarks/ks027_s2_familia.glb",
+    "docs/game_assets/landmarks/ks027_s3_sparkassen.glb",
+    "docs/game_assets/landmarks/ks027_s4_tower.glb"
+  ],
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/sheets/comparison_05_sv_kv_2621893813.jpg",
+  "best_renders": {
+    "overview_45deg": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_overview_45deg.jpg",
+    "st_familia_closeup": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_st_familia.jpg",
+    "alte_hauptpost_closeup": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_alte_hauptpost.jpg",
+    "pauluskirche_closeup": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_pauluskirche.jpg",
+    "sparkassen_closeup": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_sparkassen.jpg",
+    "staendeplatz_stop": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_staendeplatz.jpg",
+    "karthaeuserstrasse_stop": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_karthaeuserstrasse_stop.jpg",
+    "platform_detail": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_platform_detail.jpg",
+    "tram_catenary": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_tram_catenary.jpg",
+    "ad_column_racks": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_ad_column_racks.jpg",
+    "ad_drum_close": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_ad_drum_close.jpg",
+    "n3_rack2": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_n3_rack2.jpg",
+    "blind_facade": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_blind_facade.jpg",
+    "bike_racks": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_bike_racks.jpg",
+    "arkaden_streetlife": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_arkaden_streetlife.jpg",
+    "karthaeuserstrasse_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/sheets/comparison_05_sv_kv_2621893813.jpg",
+    "familia_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/sheets/comparison_06_sv_commons_07.jpg",
+    "familia_busstop_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/sheets/comparison_01_sv_commons_02.jpg",
+    "corridor_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_corridor_01.jpg",
+    "corridor_02": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_corridor_02.jpg",
+    "corridor_03": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_corridor_03.jpg",
+    "junction_curb_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_junction_curb_01.jpg",
+    "catenary_portal": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_catenary_portal.jpg",
+    "tower_crown": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_tower_crown.jpg",
+    "gantry_close": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-027/renders/cycle_11/diag_gantry_close.jpg"
+  },
+  "audit": {
+    "glbs_pass": "8/8",
+    "sizes_mib": {
+      "ks027_n1_paulus": 2.116,
+      "ks027_n2_karth_ebert": 1.919,
+      "ks027_n3_altpost": 1.924,
+      "ks027_n4_staende": 2.123,
+      "ks027_s1_schiller_west": 2.118,
+      "ks027_s2_familia": 2.122,
+      "ks027_s3_sparkassen": 2.0,
+      "ks027_s4_tower": 1.827
+    },
+    "glb_verts": {
+      "ks027_n1_paulus": 43905,
+      "ks027_n2_karth_ebert": 35151,
+      "ks027_n3_altpost": 38328,
+      "ks027_n4_staende": 44648,
+      "ks027_s1_schiller_west": 37755,
+      "ks027_s2_familia": 44061,
+      "ks027_s3_sparkassen": 39987,
+      "ks027_s4_tower": 29934
+    },
+    "total_verts": 313769,
+    "compaction": {
+      "ks027_n1_paulus": "jq=70, side=512",
+      "ks027_n2_karth_ebert": "jq=82, side=512",
+      "ks027_n3_altpost": "jq=82, side=512",
+      "ks027_n4_staende": "jq=72, side=512",
+      "ks027_s1_schiller_west": "jq=82, side=512",
+      "ks027_s2_familia": "jq=68, side=512",
+      "ks027_s3_sparkassen": "jq=82, side=512",
+      "ks027_s4_tower": "jq=82, side=512"
+    },
+    "buildings_modeled": 243,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha_intact": true,
+    "registered_entries": 206,
+    "trees": 198,
+    "platforms": 4,
+    "windscreens": 16,
+    "kvg_totems": 4,
+    "platform_benches": 8,
+    "ad_columns": 9,
+    "bike_racks": 17,
+    "sidewalk_runs": 22,
+    "sidewalk_m": 1148.7,
+    "zebra_crossings": 16,
+    "zebra_bars": 88,
+    "parked_cars": 38,
+    "catenary_masts": 38,
+    "catenary_spans": 37,
+    "catenary_portal_gantries": 17,
+    "full_detail_windows": 600,
+    "window_bays": 3828,
+    "window_blinds": 845,
+    "window_curtains": 188,
+    "window_reveals": 733,
+    "planters": 28,
+    "hedges": 36,
+    "shops": 29,
+    "cameras_cycle_11": 35
+  },
+  "cycle_5_fixes": [
+    "Brighter blind palette + coverage: 5 new pale/colour blind solids (BlindCream/Ivory/Silver/Sky/Warm) -> 8-material palette; street-facing upper lean windows 62% blind coverage (was 46%), secondary upper faces 34%; 541 blind cards (was 249), 43 side curtains, 179 reveal sills/lintels",
+    "Varied glass UV: lean windows and standard ribbon bands rotate across 4 quadrants of the THA7 dark-glass atlas (uv_rect varied per bay/floor)",
+    "Bicycle racks: 15 total across all 8 blocks (N1 2, N2 2, N3 1, N4 2, S1 2, S2 2, S3 2, S4 2) via multi-yaw fallback search and extra seeds; diag_bike_racks.jpg close-up",
+    "N4 clutter trim / crisp textures: commercial ribbon bands consolidated to wider 5.8 m mullion pitch with butt-joint ends, N4 cars 4->3, hedge core boxes shared across 3 samples; N4 50,717->40,186 verts and compaction restored jq=66/side=384 (was jq=54/320)",
+    "Thicker dual catenary wires: contact cross-ribbon 0.19x0.14 m, messenger 0.084 m, droppers 0.060 m; legible in diag_tram_catenary and diag_staendeplatz",
+    "8 vivid Litfasssaeule collage poster designs (96x256): accent disc, photo blocks, serif/sans title stack, colour band; tangent fixed so text reads left-to-right from outside; diag_ad_column_racks.jpg",
+    "Courtyard planting: hex planters 18->28 (3-5/block), organic alpha-MASK hedges 29->36 (up to 5/block on N1/N2/S1/S3/S4)"
+  ],
+  "cycle_5_remaining_defects": [
+    "N4/S2/S4 compact at 384 px side (jq 66-78) rather than 448-512 px; further geometry consolidation could lift them",
+    "Thickened catenary wires legible at street level but still subtle in diag_overview_45deg",
+    "N3 has only 1 bicycle rack (dense road/building pocket); other 7 blocks have 2",
+    "Ad column drum uses 6 flat poster chords on a 10-sided cylinder; an 8-panel wrap would read rounder up close",
+    "30 parked cars total (N4 3, S1/S2 3, rest 4-5) \u2014 curbside dry pockets nearing saturation",
+    "Lean upper windows still have no thin dark reveal frame at close range"
+  ],
+  "cycle_6_fixes": [
+    "Recovered 448 px opaque textures on ALL 8 blocks: extended compaction ladder with intermediate 448 steps (jq 74/68/64/60/56), lowered hard cap to 2.14 MiB. N4 lifted from jq66/384 to jq64/448, S2 from jq66/384 to jq68/448, N3 improved to jq74/448; max size 2.135 MiB.",
+    "Roof/plinth vertex trims (zero decimation): lean custom-poly parapet shells (skip inner parapet below 18 m + tower), tower ribbon mullions only on ground floor at 3.6 m pitch with ground-only sill (S4 27,214 -> 23,509 model verts), St. Familia buttress pinnacles trimmed on 64 piers (S2 40,418 -> 35,362), N4 full-detail window budget 95 -> 36, and lean NVV pylon/post box/bollard/simple bench on N4/S2/N1 (N2 keeps detailed pylon); N4 40,186 -> 36,246 model verts.",
+    "Catenary cross-span crossties + brighter/thicker wires: CatenaryWireDE (0.42,0.44,0.46) rough 0.38, contact 0.21 x 0.156 m, messenger 0.112 m, droppers 0.072 m; 38 dry-verified masts, 37 cross-seam track spans and 17 twin-track portal crossties with vertical dropper ties.",
+    "Ad column drum: 6 collage posters curved around drum as 18 wrap facets (3 sub-quads each) + slim dark frame rings; 9 Litfasssaelen (S4 got a 2nd column).",
+    "N3 second bicycle rack placed at (5881.4, -6964.0): 16 racks total, exactly 2 per block on all 8 blocks.",
+    "Curbside cars & street furniture: cars 30 -> 32 (S4 +1 = 6, S1 +1 = 4); all wheel_sink=0; 28 planters, 36 hedges, 544 blinds, 184 reveals, 16 windscreens, 8 platform benches, 4 totems.",
+    "Two new Cycle 6 diagnostic cameras (diag_ad_drum_close, diag_n3_rack2): 30 renders + 10 sheets in renders/cycle_06."
+  ],
+  "cycle_6_remaining_defects": [
+    "45-degree overview catenary still subtle at full frame scale despite crossties and brighter material; braced twin-track portal crossarms would read stronger",
+    "N4 at 448 px compacts at jq=64 (vs 72-78 on other blocks); further slimming would improve compression margin",
+    "Curved ad-drum sub-quads remain flat-shaded (smooth=False) with visible seams between posters up close; full smooth cylindrical UV wrap would be cleaner",
+    "32 parked cars total (N4 3, S2 3, rest 4-6) - dry curbside pockets saturating against sidewalks/platforms",
+    "S4 reaches 448 px at 1.816 MiB but 512 px needs ~0.08 MiB more trim (geom 0.98 + tex 1.18 = 2.22 MiB)"
+  ],
+  "cycle_7_fixes": [
+    "S4 tower reaches 512 px textures: tower fin pitch 4.4 -> 6.2 m (fewer giant vertical fins), S4 hedges 5 -> 3, compaction ladder adds 512 px steps jq 80/78/76/74 -> ks027_s4_tower 2.098 MiB (jq=80, side=512), model 20,893 verts.",
+    "N4 lifted from jq=64 to jq=70 at 448 px (2.140 MiB): office ribbon bands consolidated to one full-width band per face per floor with ground-floor-only mullions at 9.2 m pitch on N4, full-detail budget 42 -> 22; N4 model verts 34,852 -> 33,272; added 4th N4 car at (5980.7,-6959.8).",
+    "S2 improved to jq=68 at 448 px (2.137 MiB): full budget 48 -> 24; 4th car placed at (5830.7,-7210.3,92.8) -> S2 4 cars.",
+    "All 8 blocks now 448-512 px: N1 72/448, N2 78/448, N3 76/448, N4 70/448, S1 78/448, S2 68/448, S3 72/448, S4 80/512; max size 2.140 MiB (<=2.14 cap).",
+    "Brighter/thicker tram catenary: CatenaryWireDE (0.62,0.66,0.70) rough 0.32; contact ribbon 0.30 x 0.21 m cross-section, messenger 0.144 m, droppers 0.10 m; 17 twin-track portal cross-span ties now bowed (0.22 m rise at mid-span) with thicker 0.165 m portal wires + twin vertical hanger rods to contact wires; new diag_catenary_portal.jpg camera.",
+    "Smooth curved ad-column drum: 18-column shared-vertex poster cylinder (3 sub-quads per poster) with smooth shading around the ring and per-corner poster-local UVs; slim dark frame rings retained; diag_ad_drum_close.jpg.",
+    "Parked cars 32 -> 36 (N4 4, S2 4, S3 6, S4 6, N1/N2/N3/S1 4); all wheel_sink=0. 562 blinds, 47 curtains, 208 reveals, 28 planters, 34 hedges, 9 ad columns, 16 racks, 192 trees.",
+    "New Cycle 7 cameras diag_catenary_portal.jpg and diag_tower_crown.jpg: 32 EGL renders + 10 comparison sheets in renders/cycle_07."
+  ],
+  "cycle_7_remaining_defects": [
+    "45-degree overview catenary is stronger with bowed portal ties but still fine-grained at full frame scale; full gantry crossarm beams (solid steel portal) would read even bolder",
+    "N4 (jq=70) and S2 (jq=68) are at 448 px with tight margins; 512 px on N4/S2 would need further vertex consolidation",
+    "Smooth ad-drum ring reads rounder at distance; up-close poster seams remain visible where poster textures change at column boundaries",
+    "Full-detail 3D casements reduced on N4 (22) and S2 (24) budgets to pay for cars/compression; residential heritage blocks keep 110-120",
+    "36 parked cars total; S2 stays at 4 due to sidewalk/platform clearance"
+  ],
+  "cycle_8_fixes": [
+    "ALL 8 blocks now compact at 512 px opaque textures: 512-first ladder with jq steps 82..46 then 448/384 fallbacks. Final: N1 jq64/512, N2 jq68/512, N3 jq66/512, N4 jq56/512, S1 jq68/512, S2 jq56/512, S3 jq64/512, S4 jq80/512 \u2014 all sizes <=2.134 MiB.",
+    "Bold solid portal gantry crossarms: new PortalSteelDE (#8f99a3 metallic galvanized steel) crossarm beam (0.16 x 0.20 m solid bar, L+0.30 m overhang) spanning opposite mast heads at 17 twin-track portals with diagonal knee braces; bowed cross-span tie wires + twin vertical hanger rods retained. Clearly visible spanning Karthaeuserstrasse in 45-deg overview zoom and diag_catenary_portal.jpg.",
+    "Poster seam polish: all 8 collage posters redrawn with a dark printed frame border (outer 3 px near-black + 1 px tinted inner line) plus 6 slim 3D dark vertical divider strips at poster boundaries on each Litfasssaeule drum (18-column smooth ring kept).",
+    "Restored N4/S2 casement detail funded by 512 px efficiency: N4 full-detail 3D casements 22 -> 56, S2 24 -> 58 (total full-detail windows 444 -> 512, blinds 546, reveals 185); S2/S4 upper-floor ribbon mullions trimmed to ground-only on S2 to pay for casements.",
+    "Street realm totals held: 36 parked cars, 38 catenary masts / 37 track spans / 17 portal gantries, 16 bike racks (2/block), 9 Litfasssaelen, 28 hex planters, 34 hedges, 29 shops, 16 windscreens, 8 platform benches, 4 KVG totems, 22 beveled sidewalk runs (1,148.7 m), 16 zebra crossings (88 bars), 192 native trees.",
+    "Cycle 8 renders: 32 EGL shots + 10 comparison sheets in renders/cycle_08/ (PIPE_RC=0)."
+  ],
+  "cycle_8_remaining_defects": [
+    "N4 (jq=56) and S2 (jq=56) reach 512 px at lower JPEG quality than other blocks (64-80); subtle compression softness on close facade shots",
+    "Portal gantry crossarms read clearly in overview zoom but are still thin at full-frame 45-deg overview; crossarms could be slightly deeper",
+    "3D divider strips on ad-drum are straight chords while the poster ring is 18-column smooth; up close the 3D strip and curved ring diverge by ~1 cm at facet midpoints",
+    "36 parked cars total; S2 at 4, N4 at 4 due to sidewalk/platform clearance",
+    "Full-detail casements concentrated on street-facing lower floors; upper floors remain lean 8-vert window cards"
+  ],
+  "cycle_9_fixes": [
+    "Deepened bright PortalSteelDE portal gantry crossarms: 0.16 x 0.20 m -> 0.24 x 0.40 m (L+0.40 m overhang) + slim lower stiffening flange (0.30 x 0.10 m) + thicker knee braces (0.14 x 0.16 m); PortalSteelDE lifted to (0.70,0.74,0.78) rough 0.30. All 17 twin-track portals now read boldly across Karthaeuserstrasse in full-frame diag_overview_45deg.jpg and new street-level diag_gantry_close.jpg.",
+    "Lifted N4 from jq=56 to jq=80 and S2 from jq=56 to jq=72 at 512 px via per-block _tex_specs overrides switching 7 rare accent materials (<550 verts each: brick_sand_de, roof_clay_de, cobble_cool_de, block_warm_de, roof_slate_de, brick_red_de, stone_wall_de) to 384 px diffuse-only recipes (~280 KB/block saved); hero BasaltAshlarDE, plaster, concrete, granite and all window/glass stay full PBR 512 px. Final compaction: N1 62, N2 68, N3 66, N4 80, S1 68, S2 72, S3 64, S4 80 (all 512 px, sizes 2.096-2.137 MiB).",
+    "Curved mitered ad-drum ribs: 6 straight chord divider strips replaced by 12 half-strips lying on the adjacent planes of the 18-facet poster prism and mitered at the ridges (zero mid-facet divergence); drum/ring polygonization raised (plinth 16-seg, drum 18-seg, eaves/roof 16-seg, frame rings 36-seg).",
+    "Upper-floor casement polish: 3rd upper floor full 3D casements enabled on N1, N2, S1, N4, S2; full casements now carry recessed roller-blind and side-curtain cards inside the frame. Full-detail windows 512 -> 600, blinds 546 -> 678, curtains 45 -> 79, reveals 92.",
+    "Hard gates held: 100% audit PASS (8/8 GLBs, 0 errors, 0 warnings), 243/243 buildings, 0 decimation, 0 road_hits/levitation/wheel_sink/curb_wavy, mask_overlaps=0, Baunatal=0, THA 6/6, 192 native trees, 0 baked trees, SOF0 only, 36 cars, 16 racks, 9 ad columns, 38 masts/37 spans/17 portals, 22 sidewalk runs (1,148.7 m).",
+    "Cycle 9 renders: 33 EGL shots + 10 comparison sheets in renders/cycle_09/ (PIPE_RC=0)."
+  ],
+  "cycle_9_remaining_defects": [
+    "Reveal sills/lintels dropped 185 -> 92 as more upper windows became full casements (which use built-in frames/sills); could add lean lintels on courtyard faces",
+    "N1 dipped slightly from jq=64 to jq=62 to fund 25 extra blind/curtain cards; S2 and N4 stay at 4 parked cars each (curb/platform clearance)",
+    "Portal gantry lower flange is subtle at full 45-deg overview distance; vertical gusset plates at mast connections could thicken silhouette further",
+    "N4/S2 7 rare accent textures switched to 384 px diffuse-only (no normal/rough maps): invisible at street distance, slightly flatter in extreme close-up",
+    "Ad drum has 3 sub-facets per poster (18-gon); a 24-facet shared-vertex ring would be perfectly smooth in extreme close-up"
+  ],
+  "next_cycle_targets": [
+    "S2 jq=68 and N1 jq=70 are now the lowest-quality 512 px blocks; N1 has ~34 KB headroom that could lift jq toward 74",
+    "S4 still has ~0.32 MiB spare budget (1.827 MiB) - could fund more full-detail casements or extra planters/shopfronts",
+    "Reveal jamb cheeks are a single sloped quad per side without inner return lip or corner bead",
+    "Courtyard ground-floor windows remain mostly bare glass (blinds concentrated on upper floors)",
+    "N2/N3/S3 sit 0.20-0.23 MiB under the 2.15 cap - spare budget could fund extra courtyard casements or signage"
+  ],
+  "cycle_10_fixes": [
+    "Restored lean reveal sills/lintels on courtyard/secondary upper floors (non-main faces): reveals 92 -> 733 (+641), well beyond the 185 target; full casements remain 600 with 678 blinds and 79 curtains.",
+    "Thickened portal gantry mast-junction gussets: boxed steel junction collars (0.58 x 0.36 x 0.46 m) at both mast-head/crossarm nodes of all 17 twin-track portals, secondary gusset cheeks (0.16 x 0.30 x 0.34 m) and knee braces (0.17 x 0.20 m); visible in diag_gantry_close.jpg and diag_overview_45deg.jpg.",
+    "Raised Litfasssaeule poster ring from 18 to 24 shared-vertex columns (4 facets/poster), drum/plinth/eaves/roof cylinders to 24 segs, frame rings to 48 segs, and 12 mitered half-strip ribs on the 24-facet prism -> smooth up-close curve (diag_ad_drum_close.jpg).",
+    "Added 5th parked car on N4 (6021.8,-6848.7) and 5th on S2 (5849.7,-7262.5, cap 4->6): total parked cars 36 -> 38, all 0 wheel_sink / 0 road_hits.",
+    "Applied 384 px diffuse-only accent overrides (7 rare materials, 16-464 verts each) to all 8 blocks: N1 jq62->74, N2 68->82, N3 66->82, S1 68->82, S3 64->78, S4 80->82 (1.650 MiB), S2 jq68, N4 jq72; all 8 GLBs 512 px and <=2.140 MiB.",
+    "Hard gates held: 100% audit PASS (8/8 GLBs, 0 errors/warnings), 243/243 buildings, 0 decimation, 300,313 glTF verts, 0 road_hits/levitation/wheel_sink/curb_wavy, mask_overlaps=0, Baunatal=0, THA 6/6, 192 native trees, 0 baked trees, SOF0 only.",
+    "Cycle 10 renders: 33 EGL shots + 10 comparison sheets in renders/cycle_10/ (PIPE_RC=0)."
+  ],
+  "cycle_10_remaining_defects": [
+    "S3 (2.1396 MiB) and N1 (2.1345 MiB) are within a few KB of the 2.14 MiB cap; S2 jq=68 and N4 jq=72 are the lowest-quality blocks",
+    "S4 has ~0.49 MiB unused headroom (1.650 MiB) - could restore full PBR accent textures or add casements/detail there",
+    "Lean reveal sills/lintels are flat proud quads without recessed jamb/soffit cheeks or drip grooves",
+    "Accent roof/paving materials on tight blocks are diffuse-only 384 px (no normal/rough maps)",
+    "Courtyard-facing windows remain mostly bare glass (blinds/curtains concentrated on main street faces)"
+  ],
+  "cycle_11_fixes": [
+    "Relieved S3 and N1 headroom: concrete_conc switched to 512 px diff-only on all blocks; S3 BasaltAshlarDE/plaster_grey_de diff-only + plaster_cream_de 384 (S3 2.1396 -> 2.000 MiB, jq 78 -> 82); N1 plasters diff-only 512 (N1 2.1345 -> 2.116 MiB, jq 74 -> 70 offset by +40 blinds/+32 curtains). All 8 GLBs <=2.123 MiB with >=27 KB headroom.",
+    "Recessed reveal jambs: every lean sill/lintel is now a deep 3-face ledge (front + top return + soffit, d 0.020-0.115 m) plus two sloped recessed jamb cheeks returning into the glass plane (emit_reveal_jambs); all 733 reveals upgraded.",
+    "Courtyard blinds & curtains: upper non-main lean window blind coverage 34% -> 50% and 13% side curtain cards; totals blinds 678 -> 845, curtains 79 -> 188.",
+    "Used S4 spare budget: restored full PBR 512 px roof_slate_de and cobble_cool_de (normal+rough) on S4; S4 trees 24 -> 30, hedges 3 -> 5, bike racks 2 -> 3 -> sector 198 native trees, 36 hedges, 17 racks; S4 now 1.827 MiB / jq82.",
+    "Hard gates held: 100% audit PASS (8/8 GLBs, 0 errors/warnings), 243/243 buildings, 0 decimation, 313,769 glTF verts, 0 road_hits/levitation/wheel_sink/curb_wavy, mask_overlaps=0, Baunatal=0, THA 6/6, 198 native trees, 0 baked trees, SOF0 only, 206 registered entries.",
+    "Cycle 11 renders: 35 EGL shots (12 SV matches + 18 diag detail + 5 diag) + 12 comparison sheets in renders/cycle_11/ (PIPE_RC=0)."
+  ],
+  "cycle_11_remaining_defects": [
+    "S2 jq=68 and N1 jq=70 are now the lowest-quality 512 px blocks; N1 has ~34 KB headroom that could lift jq toward 74",
+    "S4 still has ~0.32 MiB spare budget (1.827 MiB) - could fund more full-detail casements or extra planters/shopfronts",
+    "Reveal jamb cheeks are a single sloped quad per side without inner return lip or corner bead",
+    "Courtyard ground-floor windows remain mostly bare glass (blinds concentrated on upper floors)",
+    "N2/N3/S3 sit 0.20-0.23 MiB under the 2.15 cap - spare budget could fund extra courtyard casements or signage"
+  ]
+}

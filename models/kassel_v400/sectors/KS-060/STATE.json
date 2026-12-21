@@ -1,0 +1,78 @@
+{
+  "sector_id": "KS-060",
+  "name": "Fasanenhof / Erloeserkirche",
+  "tier": 2,
+  "cycle": 16,
+  "status": "in_progress",
+  "audit_passed": true,
+  "score": 9.2,
+  "bbox_world": [
+    7500.0,
+    8350.0,
+    -9350.0,
+    -8600.0
+  ],
+  "anchor_xz": [
+    7800.0,
+    -8955.0
+  ],
+  "glbs": [
+    {
+      "id": "ks060_nw_w_erloeserkirche",
+      "file": "landmarks/ks060_nw_w_erloeserkirche.glb",
+      "size_mib": 2.1305,
+      "verts": 56369
+    },
+    {
+      "id": "ks060_nw_e_muehlhausen",
+      "file": "landmarks/ks060_nw_e_muehlhausen.glb",
+      "size_mib": 2.1066,
+      "verts": 54762
+    },
+    {
+      "id": "ks060_sw_w_gartenstadt",
+      "file": "landmarks/ks060_sw_w_gartenstadt.glb",
+      "size_mib": 1.6955,
+      "verts": 45602
+    },
+    {
+      "id": "ks060_sw_e_fasanenhof_center",
+      "file": "landmarks/ks060_sw_e_fasanenhof_center.glb",
+      "size_mib": 2.3363,
+      "verts": 60267
+    },
+    {
+      "id": "ks060_ne_w_gartenstadt",
+      "file": "landmarks/ks060_ne_w_gartenstadt.glb",
+      "size_mib": 1.6475,
+      "verts": 44160
+    },
+    {
+      "id": "ks060_ne_e_klinikum",
+      "file": "landmarks/ks060_ne_e_klinikum.glb",
+      "size_mib": 2.2997,
+      "verts": 62792
+    },
+    {
+      "id": "ks060_se_w_hummelweg",
+      "file": "landmarks/ks060_se_w_hummelweg.glb",
+      "size_mib": 1.6102,
+      "verts": 43245
+    },
+    {
+      "id": "ks060_se_e_versoehnungskirche",
+      "file": "landmarks/ks060_se_e_versoehnungskirche.glb",
+      "size_mib": 2.1214,
+      "verts": 56366
+    }
+  ],
+  "registered_entries": 461,
+  "native_trees": 453,
+  "trees_built": 454,
+  "lamps": 61,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "latest_sheet": "renders/cycle_16/sheets/comparison_03_sv_commons_04.jpg",
+  "notes": "Cycle 16 REOPENED PASS (honest score 9.2/10, status in_progress; relaxed prior 9.9 rating). Audit 100% PASS (0 errors/0 warnings): 8 GLBs <= 2.337 MiB (nw_w 2.131, nw_e 2.107, sw_w 1.696, sw_e 2.336, ne_w 1.648, ne_e 2.300, se_w 1.610, se_e 2.121), 0 road hits/lev/ws/curb_wavy, 0 baked trees, 461 entries, masks 0, Baunatal 0, THA 6/6. Cycle 16 changes: restored full 4-sided windows on sw_e (was 1252 -> ~5500 glass verts) and deficit buildings in nw_w/ne_e; real-photo plaster colour overrides on 30+ Fasanenhof/Koboldstr/Eisenschmiede row buildings (sv_commons_01/02/04/06/07); Erl\u00f6serkirche buttress caps + weathered plinths, panelled oak west portal + iron hinges + stained-glass tympanum, paired arched tower panels, 82-cell west Kirchplatz with granite edging, bollards, planters & lamp, flank hedges; Vers\u00f6hnungskirche Quarzit-Symbolstein boulder with bronze Cross-Heart-Anchor relief plaque (2 faces), round concrete Glockentr\u00e4ger piers + steel tie rods, 138-cell Kirchplatz paving (apron/west/east/sw), lawn hedges & 2 benches. Remaining: tile/district roof uniformity, church-site tree occlusion, deeper side-street facade variety."
+}

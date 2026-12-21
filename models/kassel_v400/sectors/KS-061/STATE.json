@@ -1,0 +1,136 @@
+{
+  "sector_id": "KS-061",
+  "district": "Susterfeld-Helleboehn",
+  "name": "Susterfeld / documenta urbana",
+  "tier": 2,
+  "cycle": 8,
+  "status": "in_progress",
+  "audit_passed": true,
+  "score": 9.7,
+  "glbs": [
+    {
+      "id": "ks061_blk1_susterfeld_w",
+      "file": "landmarks/ks061_blk1_susterfeld_w.glb",
+      "size_mib": 2.128,
+      "buildings": 112,
+      "trees": 36,
+      "shelters": 1,
+      "cars": 7,
+      "tris": 26385
+    },
+    {
+      "id": "ks061_blk2_susterfeld_e",
+      "file": "landmarks/ks061_blk2_susterfeld_e.glb",
+      "size_mib": 2.084,
+      "buildings": 106,
+      "trees": 40,
+      "shelters": 2,
+      "cars": 7,
+      "tris": 26578
+    },
+    {
+      "id": "ks061_blk3_mid_s",
+      "file": "landmarks/ks061_blk3_mid_s.glb",
+      "size_mib": 2.078,
+      "buildings": 99,
+      "trees": 34,
+      "shelters": 2,
+      "cars": 7,
+      "tris": 25883
+    },
+    {
+      "id": "ks061_blk4_mid_n",
+      "file": "landmarks/ks061_blk4_mid_n.glb",
+      "size_mib": 2.121,
+      "buildings": 90,
+      "trees": 34,
+      "shelters": 2,
+      "cars": 8,
+      "tris": 27804
+    },
+    {
+      "id": "ks061_blk5_hellboehn_s",
+      "file": "landmarks/ks061_blk5_hellboehn_s.glb",
+      "size_mib": 2.027,
+      "buildings": 77,
+      "trees": 43,
+      "shelters": 0,
+      "cars": 7,
+      "tris": 20538
+    },
+    {
+      "id": "ks061_blk6_hellboehn_ch",
+      "file": "landmarks/ks061_blk6_hellboehn_ch.glb",
+      "size_mib": 2.079,
+      "buildings": 101,
+      "trees": 32,
+      "shelters": 2,
+      "cars": 8,
+      "tris": 26481
+    },
+    {
+      "id": "ks061_blk7_doc_urbana_s",
+      "file": "landmarks/ks061_blk7_doc_urbana_s.glb",
+      "size_mib": 2.12,
+      "buildings": 74,
+      "trees": 34,
+      "shelters": 2,
+      "cars": 7,
+      "tris": 28362
+    },
+    {
+      "id": "ks061_blk8_doc_urbana_n",
+      "file": "landmarks/ks061_blk8_doc_urbana_n.glb",
+      "size_mib": 2.143,
+      "buildings": 78,
+      "trees": 34,
+      "shelters": 2,
+      "cars": 7,
+      "tris": 26474
+    }
+  ],
+  "buildings_placed": 737,
+  "buildings_matched": 738,
+  "shelters_placed": 13,
+  "trees_placed": 287,
+  "cars_placed": 58,
+  "tree_species": {
+    "linden": 102,
+    "oak": 68,
+    "birch": 74,
+    "conifer": 43
+  },
+  "registered_entries": 295,
+  "decimation": "none (raw geometry preserved)",
+  "audit_metrics": {
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "tree_close_outside": 0,
+    "baked_trees": 0,
+    "max_glb_mib": 2.143
+  },
+  "landmarks_summary": [
+    "Documenta urbana 1982 towers (25.6m x3, 31.8m x1): Cycle 8 polygon-conforming stepped setback crowns assembled from grid-eroded axis-aligned rectangles strictly inside the true 23-26-vertex stair-stepped footprints (replacing oversized OBB boxes); alternating cool/warm board-marked Sichtbeton, dark expansion-joint reveal strips, glazed ribbon bands, skylight lantern, 31.8m penthouse + louvered screen + cross-arm antenna; glazed stairwell cylinders, teal/white/terracotta balcony stacks + hanging planter troughs",
+    "documenta terraced housing rows with 4-tier folded dual-tone board-marked Sichtbeton roofs, dark expansion-joint reveals, hanging/angled terracotta planters, teal/white balcony plates, rooftop pergolas",
+    "documenta slabs with alternating dual-tone Sichtbeton loggia fins + reveal strips, glazed skylight vents, stepped roof pavilions, accent bands, vine troughs; exact cleaned stair-stepped footprints for 14-vertex stepped slabs (B443/K440/K4oi/K4kM etc.); 3 elevated deck bridges",
+    "DOP20 courtyard playground pockets (blk4/7/8) with timber sandbox, 2-swing A-frame, raised teal-canopy play deck, Cycle 7 slide/spring-rider/shade benches, plus Cycle 8 timber-slat picnic tables on teal steel trestles (1 per pocket, collider registered) and bike racks in blk2/4/5/7/8",
+    "Dreifaltigkeitskirche: raised south-gable Gothic rose window, recessed stone main portal arch w/ archivolts, hood mould, keystone + timber double doors/hinges/rings/3 granite steps/south gateway piers; NEW Cycle 8 flanking pointed Gothic lancet sidelights with stone mullions, transoms, hood-mould chevrons & sills; 63+ single-quad iron pickets; 7 lite benches + 7 planters; dedicated diag_kirche_portal_close camera",
+    "Rhoenplatz retail single-storey shopfronts w/ wrap-around faces, fascia signs, striped awnings; 58 break-jointed adaptive granite-curb sidewalks, 17 RM zebra crossings, live-asphalt tram corridor w/ rails + 15 masts/wires",
+    "58 grounded parked cars (7-8/block), 13 oriented enriched NVV shelters, Cycle 7 attic vent gables + ridge finials on pitched homes + Cycle 8 compact entry porch canopies (timber door, steel posts, concrete canopy/slab) in blk1/2/3/5, 7 sidewalk litter bins (blk1/2/3/5), 8 pedestrian Pilzleuchte mushroom lamps (blk1/2/3/5), varied wild/trimmed hedges",
+    "287 native mixed-species trees (linden 102, oak 68, birch 74, conifer 43) incl. Cycle 8 +3 blk2 & +6 blk5 curb-line trees"
+  ],
+  "next_cycle_focus": [
+    "Refine portal pointed arch geometry into true ogee/cusped stone archivolts (soften gable-like hood chevrons on lancets) & add carved tympanum relief",
+    "Add bespoke balcony/recessed-logia relief & stair-core windows on core Susterfeld/Helleboehn hero homes; check blk7 jq=52 texture compression on dense facade",
+    "Extend pedestrian Pilzleuchte lamps & litter bins to blk6 church quarter and blk7/8 Leuschner/Rhoenplatz; add 2-3 more picnic tables/bins",
+    "Add parking-lot curb islands, bollard rows and street-name signs at key intersections; enrich common spaces w/ flower beds",
+    "Verify 4-sided fenestration on remaining doc low-density tail buildings and improve blk8 2.143 MiB compression headroom"
+  ],
+  "renders_dir": "sectors/KS-061/renders/cycle_08",
+  "audit_json": "sectors/KS-061/qa/audit_cycle_08.json"
+}

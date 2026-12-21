@@ -1,0 +1,278 @@
+{
+  "sector_id": "KS-098",
+  "name": "Wolfsanger Sued / Sandershausen Edge",
+  "tier": 3,
+  "district": "Wolfsanger-Hasenhecke",
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 9.0,
+  "audit_passed": true,
+  "bbox_world": [
+    10400.0,
+    11800.0,
+    -8800.0,
+    -7800.0
+  ],
+  "anchor_xz": [
+    11100.0,
+    -8300.0
+  ],
+  "glbs": [
+    {
+      "id": "ks098_w1_fuchs",
+      "glb": "landmarks/ks098_w1_fuchs.glb",
+      "block": "w1",
+      "size_mib": 2.0679,
+      "verts": 55160,
+      "mats": 52,
+      "imgs": 47,
+      "buildings": 109,
+      "trees": 31,
+      "curbs": 12,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "anchor_xz": [
+        10557.5,
+        -8080.0
+      ],
+      "anchor_y": 143.54,
+      "cars": 2
+    },
+    {
+      "id": "ks098_w2_mitte",
+      "glb": "landmarks/ks098_w2_mitte.glb",
+      "block": "w2",
+      "size_mib": 1.9889,
+      "verts": 53354,
+      "mats": 50,
+      "imgs": 44,
+      "buildings": 108,
+      "trees": 31,
+      "curbs": 12,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "anchor_xz": [
+        10782.5,
+        -8080.0
+      ],
+      "anchor_y": 150.6,
+      "cars": 2
+    },
+    {
+      "id": "ks098_w3_nord",
+      "glb": "landmarks/ks098_w3_nord.glb",
+      "block": "w3",
+      "size_mib": 2.0906,
+      "verts": 56937,
+      "mats": 48,
+      "imgs": 44,
+      "buildings": 91,
+      "trees": 22,
+      "curbs": 14,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "anchor_xz": [
+        10925.0,
+        -8080.0
+      ],
+      "anchor_y": 158.88,
+      "cars": 3
+    },
+    {
+      "id": "ks098_e1_gewerbe_w",
+      "glb": "landmarks/ks098_e1_gewerbe_w.glb",
+      "block": "e1",
+      "size_mib": 1.7868,
+      "verts": 48437,
+      "mats": 36,
+      "imgs": 38,
+      "buildings": 126,
+      "trees": 22,
+      "curbs": 0,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "anchor_xz": [
+        10990.0,
+        -8280.0
+      ],
+      "anchor_y": 148.2,
+      "cars": 0
+    },
+    {
+      "id": "ks098_e2_gewerbe_o",
+      "glb": "landmarks/ks098_e2_gewerbe_o.glb",
+      "block": "e2",
+      "size_mib": 1.8612,
+      "verts": 50898,
+      "mats": 37,
+      "imgs": 38,
+      "buildings": 145,
+      "trees": 24,
+      "curbs": 0,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "anchor_xz": [
+        10990.0,
+        -8280.0
+      ],
+      "anchor_y": 148.2,
+      "cars": 0
+    },
+    {
+      "id": "ks098_n_fulda",
+      "glb": "landmarks/ks098_n_fulda.glb",
+      "block": "n",
+      "size_mib": 0.9884,
+      "verts": 24214,
+      "mats": 41,
+      "imgs": 33,
+      "buildings": 10,
+      "trees": 34,
+      "curbs": 0,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "anchor_xz": [
+        10880.0,
+        -8440.0
+      ],
+      "anchor_y": 134.24,
+      "cars": 0
+    }
+  ],
+  "total_entries": 170,
+  "native_trees": 164,
+  "tree_species": {
+    "linden": 62,
+    "birch": 41,
+    "oak": 40,
+    "conifer": 21
+  },
+  "matched_buildings": 589,
+  "osmlod2_candidates": 644,
+  "gt_total_footprints": 626,
+  "coverage_pct": 94.1,
+  "small_sheds_placed": 81,
+  "skipped_footprints": 33,
+  "curbs_total": 36,
+  "crosswalks_total": 8,
+  "parked_cars_total": 7,
+  "cleartrees_boxes": {
+    "ks098_w3_nord": [
+      {
+        "minX": 10850.0,
+        "maxX": 11080.0,
+        "minZ": -8408.0,
+        "maxZ": -8315.0
+      }
+    ],
+    "ks098_w1_fuchs": [
+      {
+        "minX": 10432.0,
+        "maxX": 10556.0,
+        "minZ": -8094.0,
+        "maxZ": -8012.0
+      },
+      {
+        "minX": 10550.0,
+        "maxX": 10605.0,
+        "minZ": -8092.0,
+        "maxZ": -7996.0
+      }
+    ],
+    "ks098_n_fulda": [
+      {
+        "minX": 10812.0,
+        "maxX": 11005.0,
+        "minZ": -8672.0,
+        "maxZ": -8448.0
+      },
+      {
+        "minX": 10480.0,
+        "maxX": 10812.0,
+        "minZ": -8708.0,
+        "maxZ": -8548.0
+      }
+    ]
+  },
+  "audit_cycle_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/qa/audit_cycle_05.json",
+  "critique_log": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/qa/critique_log.md",
+  "best_sheets": [
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/sheets/comparison_00_sv_commons_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/sheets/comparison_01_sv_commons_02.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/sheets/comparison_00_chapel_dop_vs_engine.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/sheets/comparison_01_lock_dop_vs_engine.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/sheets/comparison_02_fuldablick_dop_vs_engine.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/sheets/contact_all_cycle05.jpg"
+  ],
+  "diagnostics": [
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_overview_45deg.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_w1_hannover.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_w2_spieker.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_w3_fuldablick.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_w3_apart.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_chapel_west.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_lock_high.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_lock_weir.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_lock_bank.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/diag_junction_curb_01.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_chapel_hero.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_chapel_portal.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_lock_hero.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_lock_apron.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_lock_tail.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_lock_weir_boil.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_fuldablick_stop.jpg",
+    "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-098/renders/cycle_05/verify_spieker_stop.jpg"
+  ],
+  "render_caveat": "Rendered 30 in-cache C++ EGL cameras via render_engine_qa.py split=4 (~53 s, all 30 ok, boot state=drive, lm=9/9-10/10, ~140k-620k tris): 21 diagnostic/sv + 9 verify hero/portal/apron/tail/weir-boil/stop incl. new diag_lock_bank + verify_lock_weir_boil. Out-of-bounds Panoramax cams (x 11554-11628) and missing east tiles 422_382..384 remain excluded from in-cache render batch; audit run explicitly on the 6 non-tree sub-block GLBs (100% PASS, exit 0, 0 errors / 0 warnings).",
+  "cycle4_priorities": [
+    "Clear residual hillside/far-side trees in sv_commons_01 (extend clearTrees + native exclusions along z -8408..-8315, x 10850..11080) and verify shelter/pylon framing/scale",
+    "Fuldaschleuse polish: clear lower-left foreground trees in verify_lock_hero, thicker red/white signal masts, higher-contrast gates, stronger weir white-water",
+    "Chapel polish: clear right-edge tree in verify_chapel_hero, add gutter/eave trim, bolder clock/rose window, portal closeup verify",
+    "Add kerbed straight-run sidewalks and bus stop layby curb along Fuldablick / Hannoversche Str within MiB headroom",
+    "Trim four GLBs slightly below 2.15 MiB soft target (w1 2.131, w2 2.117, w3 2.132, e2 2.198)",
+    "Add pitched roof trims/windows on street-facing small garages/sheds",
+    "Report missing east map tiles 422_382..384 upstream (east half flat y=148.2)"
+  ],
+  "sidewalks_total": 10,
+  "cycle5_priorities": [
+    "Bring ks098_e2_gewerbe_o below 2.12 MiB soft target (2.135 MiB; trim far-east non-visible window bays / simplify 145 blds slightly)",
+    "Fuldaschleuse: remove/inspect residual low grey rock/bank cluster at lower-left of verify_lock_hero and the dark building/wedge near right edge; make weir foam more volumetric (fine crest boil + shadowed troughs) rather than ribbon strips; add lower weir sill/apron detail and chain/hoist hardware on gantries",
+    "Chapel: raise readability of gutters/downspouts & clock dial in verify_chapel_hero (bolder zinc tone / dial scale) and enrich portal (sandstone steps, gable rose tracery contrast, iron lantern)",
+    "Sidewalks: add remaining Hannoversche Str S, w2 vertical main-road and w3 apartment-road segments via segmented/shortened runs or relaxed profile thresholds; verify straight granite curb continuity around the Fuldablick layby",
+    "Improve far-right gable wall in sv_commons_01 (SlateBlue house sparse windows) and vary hillside house wall tones; verify clearTrees hillside x 11080..11150 if engine tile allows",
+    "Add 1-2 more parked-car variants in w2/w3 within MiB budget and small-scale street clutter (bike racks, signs) on new sidewalks",
+    "East half remains flat y=148.2 due to missing tiles 422_382..384 (report upstream); consider extra lock/chapel camera angles aligned to DOP crops"
+  ],
+  "cycle5_delivered": {
+    "e2_trim": "2.135 -> 1.861 MiB (default 2 corner downspout prisms stripped per pitched roof; e2 bay caps trimmed; 160px leaf/shrub alpha PNGs)",
+    "w1": "2.108 -> 2.068 MiB (+1 blue-grey van parked at Fuldablick verge, +w1_hannover_N2 sidewalk 13 m)",
+    "w2": "2.068 -> 1.989 MiB (+wagon variant replacing red sedan, +w2_mainstr_N sidewalk 24 m)",
+    "w3": "2.101 -> 2.091 MiB (+wagon variant, +w3_apart_W sidewalk 47 m, balanced white-frame windows on Fuldablick-view non-main gables)",
+    "e1": "1.963 -> 1.787 MiB (downspout trim)",
+    "n": "0.818 -> 0.988 MiB (volumetric 3D arched weir boil ridges + dark shadowed trough skirts, winch gearboxes/capstan drums/hoist chain links on gantries, 14 mossy basalt boulders + 20 reed/sedge alpha-MASK clumps along NW bank shoreline)",
+    "chapel": "bold dark-zinc gutters (0.20 m) + gold-brass hanger clips + 0.135 m downspouts with conical hopper heads & shoes; enlarged clock medallion (1.42 m sandstone, navy dial r=0.56, bold gold ring/ticks/hands); 16-gon gold rose-window ring; 3 sandstone/granite portal steps + wrought-iron gold bracket lantern",
+    "parked_cars_total": 7,
+    "sidewalks_total": 10
+  },
+  "cycle6_priorities": [
+    "Fuldaschleuse: verify weir boil visibility from verify_lock_hero (new camera verify_lock_weir_boil); consider warmer foam/light-grey trough contrast if dark troughs read too flat at 80 m, add upstream sill/apron and spray-mist cards at pier tails",
+    "Chapel: verify clock medallion + gold hanger clips readability at verify_chapel_hero distance; slightly enlarge rose window or brighten sandstone ring if still subtle from 64 m",
+    "Fuldablick sv_commons_01: residual ~40% green hillside; confirm right-side SlateBlue gable now has multi-bay white windows and check if engine clearTrees box can extend x 11080..11150 without exposing bare tile edge",
+    "Sidewalks: w1_hannover_S (15 m) and w1_hannover_NW (25 m) were still rejected by exact curb-mesh rollback; tighten profile sigma or move slightly inward; confirm w2_mainstr_N & w3_apart_W appear cleanly in diag renders",
+    "Keep all GLBs <= 2.12 MiB (w3 2.091, w1 2.068, w2 1.989, e2 1.861, e1 1.787, n 0.988) while adding remaining detail",
+    "Report missing east map tiles 422_382..384 upstream (east half flat y=148.2, east cameras out-of-bounds)"
+  ]
+}

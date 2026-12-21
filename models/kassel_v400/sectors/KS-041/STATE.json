@@ -1,0 +1,103 @@
+{
+  "sector_id": "KS-041",
+  "name": "Damaschkestraße / Messe Südost",
+  "district": "Waldau",
+  "tier": 2,
+  "cycle": 6,
+  "status": "in_progress",
+  "score": 8.9,
+  "max_mib_limit": 2.2,
+  "audit_passed": true,
+  "audit_errors": 0,
+  "audit_warnings": 0,
+  "glbs": [
+    {
+      "id": "ks041_nw_falderbaum_west",
+      "glb": "landmarks/ks041_nw_falderbaum_west.glb",
+      "size_mib": 2.1275,
+      "tris": 25414,
+      "verts": 51317,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "trees": 17
+    },
+    {
+      "id": "ks041_nc_falderbaum_mid",
+      "glb": "landmarks/ks041_nc_falderbaum_mid.glb",
+      "size_mib": 1.9215,
+      "tris": 17092,
+      "verts": 34433,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "trees": 16
+    },
+    {
+      "id": "ks041_ne_waldau_bildung",
+      "glb": "landmarks/ks041_ne_waldau_bildung.glb",
+      "size_mib": 1.9892,
+      "tris": 22852,
+      "verts": 45949,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "trees": 17
+    },
+    {
+      "id": "ks041_s_allotment_west",
+      "glb": "landmarks/ks041_s_allotment_west.glb",
+      "size_mib": 2.1166,
+      "tris": 26123,
+      "verts": 52582,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "trees": 40
+    },
+    {
+      "id": "ks041_s_allotment_mid",
+      "glb": "landmarks/ks041_s_allotment_mid.glb",
+      "size_mib": 1.9256,
+      "tris": 21487,
+      "verts": 43511,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "trees": 39
+    },
+    {
+      "id": "ks041_se_waitzstrasse",
+      "glb": "landmarks/ks041_se_waitzstrasse.glb",
+      "size_mib": 2.1274,
+      "tris": 26691,
+      "verts": 53400,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "trees": 24
+    }
+  ],
+  "total_registered_entries": 159,
+  "total_native_trees": 153,
+  "water_meshes": 0,
+  "global_checks": {
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "tree_close_outside": 0
+  },
+  "latest_audit": "qa/audit_cycle_06.json",
+  "latest_sheet": "renders/cycle_06/sheets/comparison_02_sv_commons_03.jpg",
+  "cycle2_summary": "6 strictly disjoint sub-block GLBs (2.174/2.165/1.777/1.728/1.936/2.132 MiB), 100% audit PASS (0 road hits, 0 levitation, 0 wheel sink, 0 curb wavy, 0 mask overlaps, 0 Baunatal overlaps, 0 water meshes, 98 entries incl. 92 native trees, 106,435 total tris). Added new heroes (GLS Logistik, Autohaus Intex, Inventarkreisel, Haus der Bildung annex, 18m tower), A7 pedestrian footbridge with stairs & railings, 1m-densified smooth sidewalks along Falderbaumstr/Gobietstr/Pielhofstr/Bergshaeuser Str/Waitzstr, relocated Waitzstrasse NVV shelter to real corner, parking bays + sculpted parked cars, street-tree rows with Baumscheiben, rich residential facade on Waitzstrasse, fixed rooftop HVAC spans. Honest score 7.2/10; Cycle 3 targets 100% Block 1/6 building coverage, denser Waitzstrasse parked-car row & remaining SV-visible rich facades, footbridge truss identity, allotment garden fences.",
+  "cycle3_summary": "6 strictly disjoint sub-block GLBs (2.030/2.175/1.695/1.951/1.751/2.010 MiB, all <=2.20 MiB), 100% audit PASS (0 road_hits, 0 levitation, 0 wheel_sink, 0 curb_wavy, 0 mask_overlaps, 0 Baunatal overlaps, sacred THA 6/6, 98 entries incl. 92 native trees, 190,825 verts / 104,739 tris). Cycle 3 fixes all 5 Cycle 2 defects: 100% Block 1 (58/58) & Block 6 (26/26) building coverage plus B2/B4 infill (all 229 LoD2 footprints present), 6 new terrain-levelled east Waitzstrasse parking-bay aprons seating 11 additional cars (with compact 170-vert lean cars), 9 SV-visible Waitzstrasse/Bergshaeuser houses rebuilt with varied plaster/brick walls, shutters, metal balconies & flower boxes, A7 footbridge upgraded to green steel tied-arch truss with anti-climb parapet, stair handrails & blue pedestrian/cycle signs, 27 timber allotment fence runs + gates, 8 glass greenhouses & 4 timber tool sheds in Blocks 4-5, plus recycling banks, bike racks & 4 extra detail diagnostics. Honest score 7.9/10; Cycle 4 targets B4 fence completeness, 3D recessed SV facades, foreground sculpted cars, commercial service/dock detail, more trees.",
+  "cycle4_summary": "6 strictly disjoint sub-block GLBs all <=2.20 MiB (2.092/2.148/1.987/2.187/1.876/2.172 MiB), 100% audit PASS (0 road_hits, 0 levitation, 0 wheel_sink, 0 curb_wavy, 0 mask_overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 bad-emissive Spandrel/Garage, 0 baked trees, 0 water meshes, 124 entries incl. 118 native trees, 255,881 verts / 126,845 tris). Cycle 4 fixes all 6 Cycle 3 defects: (1) TRUE 3D recessed 17cm mapkit window reveals + stone sills/mullions + projecting balconies + entry portal on SV-closest Waitzstr 2/4 & Bergsh 24/26 + 6 full-detail sculpted foreground cars alongside lean cars; (2) ALL 8 rejected B4 timber fence runs rerouted/shortened + 7 new = 28/28 B4 fences + 7 gates (B5 16/16), +26 native trees (92->118), 6 new clear hedges; (3) non-emissive GarageDoorSteelDE sectional service doors + concrete loading docks + yellow safety bumpers/bollards + south-facing rooftop solar PV banks across B1-B3 hero & medium commercial halls, Inventarkreisel fragmented footprint rebuilt via clear core, B2 trimmed 2.175->2.148 MiB; (4) 7 new Cycle-4 close-up diagnostics rendered. Honest visual score 8.3/10 (+0.4). Cycle 5 targets: textured plaster on recessed SV houses, more SV balconies, PV module seam detail, allotment garden interior beds/sheds, more commercial dock aprons, +12-18 more native trees.",
+  "cycle5_summary": "6 strictly disjoint sub-block GLBs ALL <= 2.14 MiB (2.039/1.837/2.124/2.025/1.842/2.020 MiB; down from 2.187 max), 100% audit PASS (0 road_hits, 0 levitation, 0 wheel_sink, 0 curb_wavy, 0 mask_overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 bad-emissive, 0 progressive WebP/Draco, 0 baked trees, 0 water meshes, 147 entries incl. 141 native trees, 264,576 verts / 131,361 tris). Cycle 5 fixes all 6 Cycle 4 defects: (1) Hero SV houses Waitzstr 2/4 & Bergsh 24/26 now use genuine textured PBR painted-plaster walls via a shared diff map with per-tint baseColorFactor (KS041_PlasterRosePBR/SagePBR/OchrePBR/SandstonePBR) plus zinc eave gutters, fascia soffits, painted soffit boards and grounded vertical downspouts; (2) projecting wrought-iron balconies with red geranium flower boxes & alpha-MASK geranium cards added to Waitzstr 4 (east face) and Bergsh 26 (south + west faces, both fully recessed), red geranium troughs added to existing Waitzstr 2 & Bergsh 24 balcony stacks, granite stone entry portal restored on Bergsh 24; true SV showcase faces prioritized (Bergsh 24 south, Waitzstr 4 east, Bergsh 26 south+west); (3) Allotment micro-life in B4/B5: 17 dark-soil tilled raised beds, 6 glazed cold frames, 8 timber pergolas with bean/vine leaf cards, 5 more boarded timber tool sheds (7 total), 6 more garden benches, +20 validated native trees (141 total); (4) silver-framed 6x2 multi-module SolarPVGridDE rooftop arrays with cell seams, silver front/rear rails & specular gloss on all hero + medium roofs; (5) concrete loading-dock aprons, yellow bumpers/guard bollards, sectional GarageDoorSteelDE doors (non-emissive) and steel weather rain hoods with galvanized support struts on 6 medium commercial halls across B1-B3 (tRkx, tRkp, tRE7, way/198875114, tREc, way/124905388); (6) budget rebalanced via compact 3-cell 480x160 StVO atlas (-50 KiB/block), 192px red-geranium planter card (-23 KiB), bus-shelter bench block_warm->FurnDE_Timber remap (-74 KiB B2), 256px leaf-mask PNG, cobble-free B2/B3/B4 sidewalks, shared plaster maps, and removal of 2 overlapping standalone sculpted cars in B6 (bay82 now seats 3 clean bay cars). Honest score 8.6/10 (+0.3); Cycle 6 targets: stronger eye-level SV facade realism on Waitzstrasse frontage, larger/clearer dock hoods & PV arrays, more allotment bed/shed density across blocks, roof/gutter detail on compact SV houses.",
+  "cycle6_summary": "6 strictly disjoint sub-block GLBs ALL <= 2.13 MiB (2.128/1.922/1.989/2.117/1.926/2.127 MiB), 100% audit PASS (0 road_hits, 0 levitation, 0 wheel_sink, 0 curb_wavy, 0 mask_overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 bad-emissive, 0 progressive JPEG/WebP/Draco, 0 baked trees, 0 water meshes, 0 Cyrillic, 159 entries incl. 153 native trees (+12), 281,192 verts / 139,659 tris). Cycle 6 fixes all 6 Cycle 5 defects: (1) Waitzstrasse eye-level frontage: pale neighbors way/251378225 & way/251378215 converted to rich PBR plaster houses with street-facing balconies + red geraniums, shutters, projecting 3-sided Erker bay windows, granite entry portals & zinc eave gutters/downspouts; mid-block Waitzstrasse rich houses street-aligned; 13 low plastered front-garden walls with stone caps/pillars + 9 front-garden leaf-card hedges; (2) 8 medium commercial docks across B1-B3 (+tRkk, +tRDS): enlarged 1.75m deep concrete aprons, yellow/anthracite hazard-striped edges, sectional steel doors with 5 horizontal slat ribs + rubber bottom seal, guards/bumpers, and deep 1.92m projecting corrugated steel rain hoods with galvanized fascia, side bands, wall flashing, brackets & tension rods; (3) Allotment gardens B4/B5: +13 raised tilled beds, +7 glazed cold frames, 9 slatted timber compost bins, 9 arched mini polytunnels with soil rows/crops, +8 deep walkway hedges, +12 validated native trees (153 total); (4) Expanded rooftop PV coverage (dropped idx%2 gating on large B1/B2/B3 flats, 3rd row on deep roofs) with sharper 4x2 silver-framed PV module grid texture; (5) NVV Waitzstrasse stop micro-furniture: 2 litter bins, double-sided timetable vitrine, extra bike rack; (6) B3/B6 texture-dim trims keep all 6 GLBs comfortably <= 2.13 MiB."
+}

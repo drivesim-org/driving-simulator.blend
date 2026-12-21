@@ -1,0 +1,166 @@
+{
+  "sector_id": "KS-012",
+  "name": "Wesertor Hafen & Fulda Quay",
+  "tier": 1,
+  "district": "Wesertor",
+  "city": "Kassel",
+  "cycle": 6,
+  "status": "in_progress",
+  "score": 9.4,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks012_hafen_quay",
+      "file": "landmarks/ks012_hafen_quay.glb",
+      "size_mib": 3.3985,
+      "verts": 88140,
+      "tris": 45439,
+      "mats": 80,
+      "imgs": 47,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks012_wesertor_nw",
+      "file": "landmarks/ks012_wesertor_nw.glb",
+      "size_mib": 2.6575,
+      "verts": 51604,
+      "mats": 39,
+      "imgs": 40,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks012_wesertor_ne",
+      "file": "landmarks/ks012_wesertor_ne.glb",
+      "size_mib": 2.7169,
+      "verts": 53909,
+      "tris": 27287,
+      "mats": 44,
+      "imgs": 37,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks012_werkhof_se",
+      "file": "landmarks/ks012_werkhof_se.glb",
+      "size_mib": 3.2085,
+      "verts": 83814,
+      "tris": 43338,
+      "mats": 70,
+      "imgs": 43,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "native_trees": 152,
+  "total_registered_entries": 156,
+  "supersedes": [
+    "kassel_barge_ms_fulda",
+    "kassel_wesertor_hafen"
+  ],
+  "hero_features": [
+    "Live Sierra Water Engine exposed (ZERO opaque water overlay quads) on native FSB COVER_WATER",
+    "MS Fulda 52m inland river cargo barge with derrick boom & mooring hawsers at water datum 133.44m",
+    "Hafenbruecke rebuilt as TRUE open 3-span masonry segmental arches with voussoir rings, open spandrel columns, cutwater piers, stone parapets & heritage lanterns",
+    "Quay promenade stone aprons, dark metal riverfront railings, dense bollards, timber fender piles, stepped river access stairs & organic alphaMASK reed clumps",
+    "Continuous Hafenstrasse/Bleichenweg/Schuetzenstrasse/Erlenstrasse granite-curb sidewalks & Hafenbruecke glass bus shelter + NVV stop pylon",
+    "125 native linden/oak/birch trees (121 retained, >=7m tall, 0 baked GLB tris)",
+    "SE harbor warehouses (xfQ6 6493m2 & xfQd 575m2): brick pilasters, loading docks, non-emissive GarageDoorSteelDE roller doors, canopies, rooftop HVAC, skylight monitors, exhaust stacks & conduits",
+    "Yacht Club Kassel timber pier with handrails, gangway, lifebuoy station & 4 moored sailboats/launches"
+  ],
+  "cycle_2_remaining_defects": [
+    "SE native FSB ground yard between xfQd and xfQ6 (x 8200..8330, z -7200..-7150) renders as flat pale grey-blue pavement/terrain next to our dark roofs; needs weathered yard slab/concrete paving + dock markings & perimeter curb in Cycle 4",
+    "NE riverbank meadow between riverside promenade and Bleichenweg remains an open empty green lawn in diag_ne_bank_01; needs footpath, benches, allotment/orchard planting & reed buffer in Cycle 4",
+    "Hafenbruecke river-level views still read slightly slim/smooth on pier bases; add rusticated dark pier plinth courses and deeper voussoir shadow contrast",
+    "Allotment garden camera at (7862,-7302) sits low on slope with foreground hedge blocking half the beds; relocate/tune shed roof visibility & add garden entrance arch/tool rack",
+    "SE xfQ6 massive roof shows uniform dark bitumen from overview; add 2-3 more skylight monitor rows / solar panel arrays and painted hall fascia lettering for silhouette break-up"
+  ],
+  "latest_overview": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-012/renders/cycle_06/diag_overview_45deg.jpg",
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-012/renders/cycle_06/sheets/comparison_08_sv_commons_09.jpg",
+  "cycle_3_features": [
+    "Cycle 3 monkeypatched earcut flat roofs with world-space UV weathered bitumen/gravel/corrugated metal decks + ParapetCopingDarkDE + tonal patches + rooftop HVAC/skylight monitors/vents",
+    "Darkened slate/clay roof tints; compact framed windows cut hero/nw/ne/se geometry; raised eave heights on low blocks + FSB gap shells (F#04, F#28, F#35, F#36)",
+    "Full-polygon halls xfQ6/xfQd/xfQa/xfQ8/xfQ5/xfsZ/xfCC/xfv4/xfCJ/xfVD/xfWX with road-safe OBB/grid colliders",
+    "Weathered dark quay masonry with QuayWaterlineDE algae band, QuayCourseDE ashlar bands, 34 recessed steel mooring ladders, riprap stones & fuller SW/NE reed beds",
+    "Working Wesertor Hafen: crane sleeper track + buffer stops, corrugated container stacks, timber stacks, gravel mound, cargo crates, cable reels, cast-iron cleats",
+    "West-bank Schrebergarten allotment: 5 timber raised beds with crop cards, 5 timber sheds, post-rail fence, gravel path; +24 native trees (145 requested/registered)",
+    "Landmark streaming radii increased (380/340/360/380 m) so all four KS-012 GLBs load from the 45deg overview camera",
+    "Extra river-level diagnostic cameras through Hafenbruecke arches, barge, Yacht Club, crane quay, allotment, school NW & NE bank"
+  ],
+  "cycle_3_remaining_defects": [
+    "SE native FSB ground yard between xfQd and xfQ6 (x 8200..8330, z -7200..-7150) renders as flat pale grey-blue pavement/terrain next to our dark roofs; needs weathered yard slab/concrete paving + dock markings & perimeter curb in Cycle 4",
+    "NE riverbank meadow between riverside promenade and Bleichenweg remains an open empty green lawn in diag_ne_bank_01; needs footpath, benches, allotment/orchard planting & reed buffer in Cycle 4",
+    "Hafenbruecke river-level views still read slightly slim/smooth on pier bases; add rusticated dark pier plinth courses and deeper voussoir shadow contrast",
+    "Allotment garden camera at (7862,-7302) sits low on slope with foreground hedge blocking half the beds; relocate/tune shed roof visibility & add garden entrance arch/tool rack",
+    "SE xfQ6 massive roof shows uniform dark bitumen from overview; add 2-3 more skylight monitor rows / solar panel arrays and painted hall fascia lettering for silhouette break-up"
+  ],
+  "cycle_4_features": [
+    "SE harbor logistics yard: 338 valid 4m cells (5,408 m2) off GM_ASPHALT/bldgs -> adaptive conforming concrete slab (2/4-split where terrain dev > 0.08-0.10m), checkerboard YardConcreteDE/YardConcreteDarkDE (0.118/0.082) + merged perimeter skirt buried 1.25m",
+    "SE yard markings & props: faded BayMarkingDE bay ticks, haul-lane dashes, yellow keep-clear hatch; 4 corrugated containers (stacked), 6 skip dumpsters, 9 timber crates, 2 pipe racks, 3 high-mast LED floodlights, 8 bollards; TreePlacer blocks SE slab cells (17 slab trees dropped -> 39 SE / 148 total)",
+    "SE xfQ6 roof: +2 skylight monitor rows, 8 tilted PV solar banks (SolarPanelDE/SolarFrameDE), roof-access penthouse + catwalk",
+    "Hafenbruecke piers: stepped projecting rusticated plinth courses, waterline stain band at 133.72m, vertical rustication pilasters, cutwater prow stain & reveals",
+    "NE riverside park (Bleichenweg meadow): 1.55m gravel footpath loop + spur (54 segs, edge-stone borders, buried skirts), 3 benches, 3 park lamps, green info board, 3 bollards, 3 alphaMASK shrub hedges, extra reed bed, 5 extra native trees",
+    "West-bank allotment: timber entrance gateway with pitched metal mini-roof, water butt, potting bench/tool rack; garden diagnostic camera raised to eyeHeight 4.2 / pitch -6",
+    "Cycle 4 extra diagnostics: diag_se_yard_01, diag_se_roof_01, diag_ne_park_01, diag_ne_bank_01, diag_garden_01, diag_river_bridge_01/02, diag_river_barge_01, diag_yacht_club_01, diag_quay_crane_01, diag_school_nw_01"
+  ],
+  "cycle_4_remaining_defects": [
+    "SE yard 4m checkerboard of YardConcreteDE/YardConcreteDarkDE is visibly regular in close-up diag_se_yard_01; replace with irregular tonal patches or a weathered PBR asphalt/gravel overlay on the largest yard bay",
+    "Hero GLB ks012_hafen_quay.glb at 3.398/3.45 MiB ceiling (geom 2.99 MiB, tex 0.33 MiB at jq=62/384px): further hero detail needs trimming ~400-600 verts (ladder rung density / reed seg_step) or primitive merging",
+    "NE park footpath ends slightly abrupt at NE bend (some segments dropped for tree clearance); add stone step pads / finish boulders",
+    "Bridge outer voussoir ring still close in tone to BridgeStoneDE at mid-distance; deepen BridgeVoussoirDE warmth or add alternating dark voussoir joint strips",
+    "Allotment gateway mini-roof partly cropped at frame edge in diag_garden_01; shift gateway ~1.5m along path or fine-tune camera"
+  ],
+  "cycle_4_key_metrics": {
+    "audit_passed": true,
+    "entries": 152,
+    "trees": 148,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "tree_close_outside": 0,
+    "se_yard_cells": 338,
+    "se_yard_area_m2": 5408
+  },
+  "cycle_5_features": [
+    "SE yard 8m hash-based 3-tone weathered concrete patches (YardConcreteDE/Dark/Light) replacing regular 4m checkerboard",
+    "Hero & SE budget trim: ladder rung spacing 0.32->0.44m + 3-seg grab hoops -> hero 3.354 MiB (-1,376 verts), SE 3.145 MiB (-976 verts); all 4 GLBs <= 3.40 MiB",
+    "NE park footpath terms: 3 dressed-stone finish pads + 6 riprap finish boulders at the 3 path ends",
+    "BridgeVoussoirDE warmed to (0.445,0.400,0.330) + alternating darker BridgeVoussoirAltDE (0.305,0.275,0.235) arch ring blocks (keystones bright)",
+    "Allotment gateway shifted 1.5m along path to (7871.44,-7306.43) with path-aligned yaw; diag_garden_01 camera at (7870.5,-7298.5) eyeHeight 3.2 hdg 52 pitch -5"
+  ],
+  "cycle_5_remaining_defects": [
+    "SE yard concrete slab is solid-albedo (no PBR normal/roughness); reuse an embedded concrete/gravel PBR pair for micro-relief on the largest bay",
+    "Solar PV banks are simplified 3-step tilted boxes; add thin cell-row mullions on xfQ6's 8 banks",
+    "NE park path single ribbon could use a low timber retaining edge on the steeper spur",
+    "Hafenbruecke spandrel columns uniform BridgeVoussoirDE tone; add darker alternate capitals/course bands",
+    "Hero ladder grab hoops now 3 segments (angular close-up); restore 4 segments once verts are freed elsewhere"
+  ],
+  "cycle_6_features": [
+    "Fixed silently-skipped Hafenbruecke bus stop: glass shelter moved to verified-dry Hafenstrasse west sidewalk (8104.81,-7160.96 yaw 37.67) + NVV H-sign/timetable/bin pylon (8101.96,-7158.76 yaw 135)",
+    "SE yard slab PBR micro-relief: ~56% of 8m hash patches use embedded roof_gravel_de/roof_gravel_warm_de/roof_bitumen_de normal+roughness maps with world-meter UVs (0 new images); rest solid concrete tones",
+    "xfQ6 8 PV banks: galvanized module-grid mullions (3 cross + 1 spine per tilted deck)",
+    "NE park path: 27 low timber retaining beams with buried posts on steeper spur & bend",
+    "Hafenbruecke open colonnade: alternating warm/dark column + capital tones and dark base collars (0 vert cost); nseg 14->12 and hidden-underside trim funded shelter+pylon",
+    "Hero SW lawn +4 native riverside trees (44 hero / 152 total); extra diagnostics re-aimed (barge hdg 53.8 from 8110,-7271.5; bridge hdg 88) + new diag_bus_stop_01"
+  ],
+  "cycle_6_remaining_defects": [
+    "sv_commons_09 corner context still boxy flat-roof infill vs ref pitched-roof terraced houses/garden wall/banners; add bespoke pitched corner houses, low wall/hedge, street sign cluster",
+    "Hero GLB 3.3985 MiB near ceiling; free ~400-600 verts (barge container ribs, bridge inner spandrel) to restore headroom and 4-seg ladder grab hoops",
+    "Solar PV decks flat dark-blue albedo; add cell-grid micro-texture or finer cell row strips",
+    "Bridge outer parapet panels plain; add recessed baluster niches / joint strips for close river views",
+    "SW bank tree density: add 2-3 more riverside willows/oaks once hero budget permits"
+  ]
+}

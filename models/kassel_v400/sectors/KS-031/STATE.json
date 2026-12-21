@@ -1,0 +1,327 @@
+{
+ "sector_id": "KS-031",
+ "name": "Wehlheiden Zentrum / Schönfelder Straße",
+ "tier": 2,
+ "district": "Wehlheiden",
+ "cycle": 15,
+ "status": "completed",
+ "score": 9.75,
+ "audit_passed": true,
+ "bbox_world": [
+  3500.0,
+  4450.0,
+  -6400.0,
+  -5850.0
+ ],
+ "anchor_xz": [
+  3975.0,
+  -6125.0
+ ],
+ "glbs": [
+  {
+   "id": "ks031_west_south",
+   "file": "landmarks/ks031_west_south.glb",
+   "size_mib": 1.9914,
+   "tris": 27456,
+   "verts": 54314,
+   "buildings": 39,
+   "cars": 6,
+   "trees": 27,
+   "sidewalk_m": 290,
+   "mansard": 3,
+   "hip_cap": 3,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_west_north",
+   "file": "landmarks/ks031_west_north.glb",
+   "size_mib": 1.5416,
+   "tris": 19206,
+   "verts": 41545,
+   "buildings": 61,
+   "cars": 8,
+   "trees": 23,
+   "sidewalk_m": 97,
+   "mansard": 4,
+   "hip_cap": 4,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_autohaus",
+   "file": "landmarks/ks031_autohaus.glb",
+   "size_mib": 1.6461,
+   "tris": 21105,
+   "verts": 44068,
+   "buildings": 36,
+   "cars": 15,
+   "trees": 22,
+   "sidewalk_m": 305,
+   "mansard": 4,
+   "hip_cap": 1,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_west_ne",
+   "file": "landmarks/ks031_west_ne.glb",
+   "size_mib": 1.7003,
+   "tris": 22041,
+   "verts": 47642,
+   "buildings": 57,
+   "cars": 6,
+   "trees": 25,
+   "sidewalk_m": 428,
+   "mansard": 4,
+   "hip_cap": 0,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_lidl_south",
+   "file": "landmarks/ks031_lidl_south.glb",
+   "size_mib": 2.0963,
+   "tris": 29479,
+   "verts": 57084,
+   "buildings": 44,
+   "cars": 21,
+   "trees": 27,
+   "sidewalk_m": 302,
+   "mansard": 2,
+   "hip_cap": 2,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_mid_center",
+   "file": "landmarks/ks031_mid_center.glb",
+   "size_mib": 1.9833,
+   "tris": 25698,
+   "verts": 54771,
+   "buildings": 70,
+   "cars": 6,
+   "trees": 27,
+   "sidewalk_m": 414,
+   "mansard": 4,
+   "hip_cap": 2,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_aral_starke",
+   "file": "landmarks/ks031_aral_starke.glb",
+   "size_mib": 2.0968,
+   "tris": 29230,
+   "verts": 57106,
+   "buildings": 43,
+   "cars": 21,
+   "trees": 25,
+   "sidewalk_m": 295,
+   "mansard": 2,
+   "hip_cap": 4,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_mid_north",
+   "file": "landmarks/ks031_mid_north.glb",
+   "size_mib": 1.9195,
+   "tris": 26723,
+   "verts": 52650,
+   "buildings": 75,
+   "cars": 6,
+   "trees": 28,
+   "sidewalk_m": 266,
+   "mansard": 4,
+   "hip_cap": 3,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_center_south",
+   "file": "landmarks/ks031_center_south.glb",
+   "size_mib": 1.7514,
+   "tris": 22672,
+   "verts": 47851,
+   "buildings": 48,
+   "cars": 7,
+   "trees": 21,
+   "sidewalk_m": 219,
+   "mansard": 4,
+   "hip_cap": 3,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  },
+  {
+   "id": "ks031_center_north",
+   "file": "landmarks/ks031_center_north.glb",
+   "size_mib": 1.0187,
+   "tris": 12631,
+   "verts": 26609,
+   "buildings": 21,
+   "cars": 6,
+   "trees": 20,
+   "sidewalk_m": 304,
+   "mansard": 4,
+   "hip_cap": 0,
+   "road_hits": 0,
+   "levitation": 0,
+   "wheel_sink": 0,
+   "curb_wavy": 0
+  }
+ ],
+ "total_mib": 17.75,
+ "max_glb_mib": 2.0968,
+ "total_entries": 340,
+ "native_trees": 330,
+ "matched_buildings": 495,
+ "bespoke_wehlheider_kirche": 1,
+ "parked_cars": 102,
+ "forecourt_cars": 38,
+ "sidewalk_runs": 72,
+ "sidewalk_m": 2920,
+ "mansard_roofs_total": 38,
+ "hip_cap_roofs_total": 22,
+ "apron_paver_quads": 1090,
+ "apron_stains": 17,
+ "sidewalk_amenities_benches_planters": 91,
+ "yard_fence_segments": 21,
+ "dock_placards_lamp_arms": 18,
+ "signals": 11,
+ "parking_meters": 14,
+ "audit_cycle_json": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/qa/audit_cycle_15.json",
+ "critique_log": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/qa/critique_log.md",
+ "best_sheets": [
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_00_sv_commons_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_01_sv_commons_02.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_02_sv_commons_03.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_03_sv_commons_04.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_04_sv_commons_05.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_05_sv_commons_06.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_06_sv_commons_07.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_07_sv_commons_08.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_08_sv_commons_09.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/sheets/comparison_09_sv_commons_10.jpg"
+ ],
+ "diagnostics": [
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_aral_forecourt_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_aral_forecourt_02.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_aral_pumps_close.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_autohaus_forecourt_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_autohaus_forecourt_02.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_car_close_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_corridor_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_corridor_02.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_corridor_03.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_junction_curb_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_kirche_churchyard_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_kirche_hero_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_kirche_hero_02.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_lidl_dock_close.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_lidl_forecourt_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_lidl_forecourt_02.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_lidl_lot_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_lidl_roof_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_overview_45deg.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_signal_junction_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_starke_dock_close.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_starke_yard_01.jpg",
+  "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-031/renders/cycle_15/diag_streetside_shops_01.jpg"
+ ],
+ "before_after": {
+  "cycle6_to_cycle7": {
+   "apron_paver_quads": [
+    740,
+    1226
+   ],
+   "sidewalk_amenities": [
+    39,
+    49
+   ],
+   "max_glb_mib": [
+    2.1048,
+    2.1429
+   ],
+   "total_mib": [
+    17.33,
+    17.47
+   ]
+  }
+ },
+ "cycle_6_upgrades": [
+  "Paved Lidl east lot + Autohaus + Esso + Starke yard aprons (740 quads) with slab tints, joints, 17 oil stains + 18 wheel stops.",
+  "Dock placards/lamp arms + Lidl yellow hazard strips/side guides; framed secondary street-face windows, 35 mansard roofs, double hip skylights.",
+  "39 lean sidewalk benches/planters; 245 native trees; wall signs; Starke yard lean perimeter fence."
+ ],
+ "cycle_7_upgrades": [
+  "Boundary half-cell apron infill (border_fill, border_pad 0.028) at all apron zones: apron paver quads 740 -> 1226 (Lidl 515, Autohaus 336, ARAL 214, Esso 98, Starke 63).",
+  "Painted forecourt lane arrows (emit_lane_arrow) + driveway thresholds / bay boxes on Lidl lot, Autohaus, Esso, ARAL and Starke yard.",
+  "Dock text glyph strip ('WARENEINGANG' / 'ANLIEFERUNG') via ShopSign_ATLAS on all 18 loading doors, plus door status light pods (black pod + SignalGreenDE lens) and bottom rubber weather-seal strips on Starke/Lidl doors.",
+  "Shared sign atlas expanded 8 -> 10 cells (512x240); side-projected blade sign faces now use glyph text from ShopSign_ATLAS; corner-building second shopfront added on shop streets (no awning).",
+  "aral_starke secondary street faces now receive framed windows on every 2nd building (_win_enh_mod=2); sidewalk amenities raised 39 -> 49 (benches/planters).",
+  "Texture compaction: leaf/shrub 96 px (40 colors), furniture H-sign 96 px jpg q72, skipped planter-shrub/furniture sub-sign re-encode. 0 audit errors/warnings, road_hits=0, lev=0, sink=0, curb_wavy=0, mask_overlaps=0, baunatal_overlaps=0, THA 6/6, tree_close_outside=0. All 10 GLBs <= 2.1429 MiB (total 17.47 MiB), 245 native trees, 0 baked trees."
+ ],
+ "next_cycle_priorities": [
+  "Final QA of remaining comparisons; enrich facade trim on high-headroom center_north/west_north if Cycle 15 is run."
+ ],
+ "yard_lamp_posts": 2,
+ "cycle_8_upgrades": [
+  "Fixed tree-pit gating (fsb reference + CP distance 1.10 m + flat tol 0.32) -> framed granite Baumscheibe pits now emit across all 10 blocks (pits_left=0).",
+  "Dock doors: alternating yellow hazard chevron segments across Starke + Lidl door bottoms; 2 compact yard lamp posts (add_yard_lamp_post) over Starke yard.",
+  "Sidewalk amenities raised 49 -> 65 (benches/planters/bollards + compact 2-hoop bike racks via _sw_bike_ok on 8 blocks).",
+  "Compacted textures: leaf/shrub 48 px 24 colors, STVO atlas 384x192 q32 PNG, sign atlas 32-color PNG, BordsteinGranitDE PBR 96 px (c8_bordstein_*), roof_clay/roof_slate capped 96 px, HSign 80 px q68. All 10 GLBs <= 2.103 MiB (lidl 2.092, aral 2.103, west_south 2.013), total 17.21 MiB (down from 17.47).",
+  "0 audit errors/warnings; road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0 on all 10 GLBs; mask_overlaps=0, baunatal_redzone_overlaps=0, sacred_tha_intact=True (6/6), tree_close_pairs_outside_baunatal=0, cyrillic=False; 255 entries (10 GLBs + 245 native trees), 0 baked trees."
+ ],
+ "roof_lamp_posts": 0,
+ "cycle_9_upgrades": [
+  "Native trees raised 245 -> 274 (linden 158 / oak 52..60 / birch 32 / conifer 24) across all 10 blocks, 0 baked trees.",
+  "Extra roof/gutter detail on 6 roomy blocks (_roof_enh): second gutter+downspout on non-main face (every 2nd pitched building) and lean galvanised roof vent pipe clusters near ridge (every 3rd building).",
+  "Sidewalk amenities raised 65 -> 75 (up to 9/block on roomy blocks): benches, bollards, planters and 2-hoop bike racks.",
+  "All 10 GLBs <= 2.103 MiB (max ks031_aral_starke 2.103, lidl 2.092, west_south 2.013; total 17.48 MiB); 0 audit errors/warnings, road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0; mask_overlaps=0, baunatal_redzone_overlaps=0, sacred THA 6/6, tree_close_outside=0, cyrillic=False; 284 entries (10 GLBs + 274 native trees)."
+ ],
+ "cycle_10_upgrades": [
+  "Native trees raised 274 -> 314 (linden 178 / oak 70 / birch 36 / conifer 30) across all 10 blocks, 0 baked trees; 324 total registered entries.",
+  "Sidewalk amenities raised 75 -> 107 (up to 12/block on roomy blocks autohaus, west_ne, center_north; 9 on mid_center; 7 elsewhere) incl. benches, bollards, planters and bike racks.",
+  "Framed granite Baumscheibe pits expanded (pits_max 13 on 6 roomy blocks, 9 elsewhere) alongside denser street tree rows.",
+  "All 10 GLBs <= 2.103 MiB (aral 2.103, lidl 2.092, west_south 2.013; total 17.51 MiB); 0 audit errors/warnings, road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, mask_overlaps=0, baunatal_redzone_overlaps=0, sacred THA 6/6, tree_close_outside=0, cyrillic=False."
+ ],
+ "cycle_11_upgrades": [
+  "Downscaled shared ShopSign_ATLAS to 384x180 (32-color PNG) before JPEG embedding, cutting 3-7 KB per block: all 10 GLBs now <= 2.096 MiB (total 17.45 MiB)."
+ ],
+ "cycle_12_upgrades": [
+  "Native trees raised 314 -> 330 (linden 188 / oak 74 / birch 37 / conifer 31) across all 10 blocks, 0 baked trees; 340 total entries.",
+  "Mansard roofs raised 35 -> 38 (west_north/center_north up to 6, autohaus/west_ne/center_south 5, mid_center 4, mid_north 3, others 2).",
+  "Framed granite Baumscheibe pits expanded (pits_max 15 on 6 roomy blocks, 9 elsewhere); sidewalk amenities 91 (benches/bollards/planters/bike racks, up to 14/block on roomy blocks).",
+  "Lidl loading doors got alternating black/yellow hazard chevron blocks across bottom; all 10 GLBs <= 2.0968 MiB (aral 2.097, lidl 2.086, west_south 1.991; total 17.49 MiB); 0 audit errors/warnings, road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, mask_overlaps=0, baunatal_redzone_overlaps=0, sacred THA 6/6, tree_close_outside=0."
+ ],
+ "cycle_13_upgrades": [
+  "Extra roof details on 6 roomy blocks: second eave gutter+downspout on non-main faces on every pitched building (was every 2nd), lean galvanised ridge vent pipe clusters on every 2nd (was every 3rd).",
+  "Extra balconies (n_stacks threshold lowered to 10.5 m on roomy blocks) and 3rd courtyard clutter cluster on 6 roomy blocks (total clutter clusters 26).",
+  "All 10 GLBs <= 2.0968 MiB (aral 2.097, lidl 2.086, west_south 1.991; total 17.74 MiB); 0 errors/warnings, road_hits=0 lev=0 sink=0 curb_wavy=0, mask_overlaps=0, baunatal_overlaps=0, sacred THA 6/6, tree_close_outside=0; 340 entries (330 native trees), 0 baked trees."
+ ],
+ "cycle_14_upgrades": [
+  "Lidl east wall high strip window upgraded to framed glazing (THA7WindowAtlasDE + white sill/head + vertical mullions) + east-wall LIDL wordmark from ShopSign_ATLAS (replaces bare dark band seen in C13 comparison_02).",
+  "Mullion count relaxed (every ~6.2 m) to keep lidl_south under 2.10 MiB (2.096 MiB); all 10 GLBs <= 2.097 MiB, total 17.75 MiB.",
+  "0 errors/warnings; road_hits=0 levitation=0 wheel_sink=0 curb_wavy=0; mask_overlaps=0; Baunatal untouched; sacred THA 6/6; tree_close_outside=0; 340 entries / 330 native trees / 0 baked trees."
+ ],
+ "cycle_15_final_verification": "Clean end-to-end rebuild + audit + 23 diagnostics + 10 comparison sheets: 10/10 GLBs PASS, 0 errors/warnings, all <= 2.097 MiB (aral_starke 2.0968, lidl_south 2.0963, west_south 1.9914; total 17.75 MiB), road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, mask_overlaps=0, baunatal_redzone_overlaps=0, sacred_tha_intact=True (6/6), tree_close_pairs_outside_baunatal=0, cyrillic=False; 340 entries (10 GLBs + 330 native trees), 0 baked trees; 495 matched buildings + bespoke Kirche, 102 polished cars, 17 forecourt, 23 diagnostics visually verified."
+}

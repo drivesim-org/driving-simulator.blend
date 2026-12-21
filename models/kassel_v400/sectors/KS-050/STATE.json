@@ -1,0 +1,125 @@
+{
+  "sector_id": "KS-050",
+  "name": "Oberzwehren Ost / Keilsberg",
+  "tier": 2,
+  "district": "Oberzwehren",
+  "cycle": 5,
+  "status": "in_progress",
+  "score": 9.3,
+  "audit_passed": true,
+  "audit_errors": [],
+  "glbs": [
+    {
+      "id": "ks050_nw_oberzwehren_ost",
+      "file": "landmarks/ks050_nw_oberzwehren_ost.glb",
+      "size_mib": 2.0493,
+      "tris": 17639,
+      "bld_count": 60,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "tree_instances": 34
+    },
+    {
+      "id": "ks050_n_goldbach_mid",
+      "file": "landmarks/ks050_n_goldbach_mid.glb",
+      "size_mib": 2.1314,
+      "tris": 19075,
+      "bld_count": 64,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "tree_instances": 124
+    },
+    {
+      "id": "ks050_sw_bahnhof_oberzwehren",
+      "file": "landmarks/ks050_sw_bahnhof_oberzwehren.glb",
+      "size_mib": 2.0371,
+      "tris": 24515,
+      "bld_count": 80,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "tree_instances": 47
+    },
+    {
+      "id": "ks050_c_goldbach_simmedenweg",
+      "file": "landmarks/ks050_c_goldbach_simmedenweg.glb",
+      "size_mib": 2.0674,
+      "tris": 24729,
+      "bld_count": 80,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "tree_instances": 65
+    },
+    {
+      "id": "ks050_e_polizei_keilsberg",
+      "file": "landmarks/ks050_e_polizei_keilsberg.glb",
+      "size_mib": 2.0985,
+      "tris": 18703,
+      "bld_count": 79,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "tree_instances": 27
+    },
+    {
+      "id": "ks050_ne_keilsberg",
+      "file": "landmarks/ks050_ne_keilsberg.glb",
+      "size_mib": 2.1342,
+      "tris": 19084,
+      "bld_count": 61,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0,
+      "tree_instances": 54
+    }
+  ],
+  "registered_entries_total": 357,
+  "native_trees_total": 351,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha_intact": true,
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-050/renders/cycle_05/sheets/comparison_00_sv_commons_01.jpg",
+  "overview_render": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-050/renders/cycle_05/diag_overview_45deg.jpg",
+  "next_cycle_priorities": [
+    "Break up the remaining smooth inner bank wall with small erosion notches, bank rock clusters and overhanging grass clumps at the pond edge",
+    "Refine compact cars with a sloped windshield/hood silhouette and wheel-arch darkening, or upgrade hero-adjacent curbside spots to mapkit-detail cars",
+    "Restore twin dormers on the largest roofs (>150 m2) where texture budget allows via compaction dimension cascade or alternate hero rooms",
+    "Add small street furniture clusters (benches, bins, bike hoops) in NG, E and NE along clear walkway pockets",
+    "Explore a few additional subtle secondary-facade details: door handles/doorbells, window shutters on select residential fronts"
+  ],
+  "cycle3_highlights": [
+    "Goldbach stream banks: stone coping blocks, riparian boulders, reed tufts (blocks 2 & 4)",
+    "Bahnhof Oberzwehren: second departure route totem, platform benches + bins, OSM ticket vending, guideposts, info boards, dispensers",
+    "Attic dormers + flush dark roof skylights on pitched gable/hip houses",
+    "Vertical mullion + transom relief on all secondary/primary windows",
+    "423/424 main buildings + 57 small outbuildings/garages recovered; garage heights capped realistic; all GLBs <= 2.20 MiB"
+  ],
+  "cycle4_highlights": [
+    "Goldbach stream: removed opaque bright-blue/plastic water ribbon & custom gravel path strip over live FSB COVER_WATER; added recessed stone-and-earth banks (dark bank slope + wet-pebble berm + wet-stone inner wall to water edge), intermittent weathered stone coping blocks, boulders, reeds; live engine water now visible (0 opaque water quads)",
+    "West Goldbach branches converted to dry weathered dark-pebble/earth swales (GoldbachCreekBedDE) with scattered stones, no bright water",
+    "Bank tree sightlines cleared (>=6.2m from channel centerline + commons_01/02/03 sightline cones); 304 native trees retained (NG 124, CS 65)",
+    "Rustic timber footbridge at Luedersweg crossing + 9 timber bank handrails (NG 5, CS 4, ~0.96m high posts/rails) + stone Simmedenweg bridge kept",
+    "SW collision box warning eliminated: added _obb_hits_asphalt validation to all building recovery candidates (OBB 3x3 sample grid matches verify.verify_scene); b_017 recovered within bbox and 0 warnings across all blocks",
+    "Dormers upgraded (dark frame + mullion/transom + projecting granite sill + dark eaves fascia; slimmer geometry), skylights upgraded with proud dark frame + raised glass + centre glazing bar",
+    "Secondary facades: projecting stone sills on secondary windows + grounded rear/side entrance doors with buried thresholds on deep-yard buildings",
+    "Curbside street life: 4 grounded parked cars (NW 2, SW 1, CS 1, NE 1, wheel_sink=0), OSM bike rack clusters near Bahnhof (SW +5), Luedersweg/Wintertal (NG +3), Goldbach footbridge (CS +3), plus 30m smooth granite curb continuation in NW"
+  ],
+  "cycle5_highlights": [
+    "Smooth pond inlet/outlet banks: 34 dense smoothstep CS_ST stations around z -2727..-2759 hugging live COVER_WATER envelope with 0.000m violation; removed 5m width jump and angular duplicated-station corner",
+    "Natural bank & swale albedo variation: GoldbachBankMossDE / GoldbachBankEarthDE / GoldbachPebblePaleDE / GoldbachTuftDE patchwork + low grass/reed tufts along bank crests & dry swale edges (0 opaque water quads preserved)",
+    "Luedersweg timber bridge widened to 5 planks / 1.32m with 2 mid posts & twin rails in 2 spans; timber bank handrails refined (0.10m posts, mid rail, 0.98m height)",
+    "Deep-yard secondary doors upgraded with stone/trim lintel band + shallow sloped rain canopy (depth-clamped off asphalt)",
+    "13 grounded parked cars across all 6 blocks (NW 2, NG 3, SW 1, CS 2, E 4, NE 1) via compact ~135-tri cars validated to wheel_sink=0 / road_hits=0; first cars in NG and E",
+    "E reaches 79/79 main buildings (424/424 = 100% coverage) via validated dry-pocket recovery of Building_DEHE06180000K6LC flat pavilion",
+    "351 native trees (+47 new interior/park candidates); all 6 GLBs 2.037-2.134 MiB (<=2.15 cap); 100% audit PASS 0 errors 0 warnings"
+  ]
+}

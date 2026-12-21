@@ -1,0 +1,85 @@
+{
+  "sector_id": "KS-013",
+  "name": "Altmarkt Leipziger Gateway / Platz der Einheit",
+  "tier": 1,
+  "district": "Bettenhausen",
+  "cycle": 2,
+  "status": "completed_cycle_2",
+  "score": 6.8,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks013_pde_leipziger_nw",
+      "file": "landmarks/ks013_pde_leipziger_nw.glb",
+      "size_mib": 2.9778,
+      "tris": 23676,
+      "verts": 47242,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks013_salzmann_factory",
+      "file": "landmarks/ks013_salzmann_factory.glb",
+      "size_mib": 2.5379,
+      "tris": 22221,
+      "verts": 44244,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks013_scharnhorst_south",
+      "file": "landmarks/ks013_scharnhorst_south.glb",
+      "size_mib": 2.2676,
+      "tris": 14986,
+      "verts": 29815,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks013_bettenhausen_ne",
+      "file": "landmarks/ks013_bettenhausen_ne.glb",
+      "size_mib": 2.564,
+      "tris": 21366,
+      "verts": 42909,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    {
+      "id": "ks013_obi_se",
+      "file": "landmarks/ks013_obi_se.glb",
+      "size_mib": 1.7448,
+      "tris": 11018,
+      "verts": 20367,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  ],
+  "registered_entries": 11,
+  "native_trees": 6,
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6",
+  "clear_trees_boxes": 7,
+  "builder": "sectors/KS-013/build/build_ks_013.py",
+  "audit_json": "sectors/KS-013/qa/audit_cycle_02.json",
+  "renders_dir": "sectors/KS-013/renders/cycle_02",
+  "latest_sheet": "sectors/KS-013/renders/cycle_02/sheets/comparison_02_sv_commons_03.jpg",
+  "next_cycle_priorities": [
+    "Improve commons_01 framing/Sudhaus facade color so red-brick industrial mass dominates",
+    "Reduce screening of Hallenbad Ost front by way/252175757 (D block) and brighten portal/glass contrast",
+    "Adjust commons_03 pitch/zoom to include full chimney cap and add roof-ridge depth",
+    "Enlarge Platz der Einheit multi-island plaza presence and crosswalk visibility",
+    "Enlarge OBI fascia wordmark height + add roof-edge parapet trim",
+    "Hedge/crosswalk readability polish and remaining interior block detailing"
+  ]
+}

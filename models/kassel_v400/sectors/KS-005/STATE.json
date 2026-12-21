@@ -1,0 +1,58 @@
+{
+  "sector_id": "KS-005",
+  "name": "Altmarkt / Brüderkirche / Martinskirche",
+  "tier": 1,
+  "district": "Mitte",
+  "cycle": 3,
+  "status": "in_progress",
+  "score": 8.5,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks005_martinskirche",
+      "file": "landmarks/ks005_martinskirche.glb",
+      "size_mib": 2.8166,
+      "tris": 20342
+    },
+    {
+      "id": "ks005_kolping_west",
+      "file": "landmarks/ks005_kolping_west.glb",
+      "size_mib": 1.7486,
+      "tris": 12350
+    },
+    {
+      "id": "ks005_bruederkirche_north",
+      "file": "landmarks/ks005_bruederkirche_north.glb",
+      "size_mib": 2.4648,
+      "tris": 23061
+    },
+    {
+      "id": "ks005_altmarkt_markthalle",
+      "file": "landmarks/ks005_altmarkt_markthalle.glb",
+      "size_mib": 3.407,
+      "tris": 42493
+    },
+    {
+      "id": "ks005_rp_hansa_east",
+      "file": "landmarks/ks005_rp_hansa_east.glb",
+      "size_mib": 3.1294,
+      "tris": 31694
+    }
+  ],
+  "native_trees": 70,
+  "registered_entries": 75,
+  "supersedes": [
+    "kassel_markthalle_bruederkirche",
+    "kassel_martinskirche_druselturm"
+  ],
+  "metrics": {
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0
+  },
+  "latest_sheet": "sectors/KS-005/renders/cycle_03/sheets/comparison_04_sv_commons_05.jpg",
+  "render_dir": "sectors/KS-005/renders/cycle_03"
+}

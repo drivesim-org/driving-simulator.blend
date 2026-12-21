@@ -1,0 +1,46 @@
+# KS-017 — Wilhelmshöher Allee Mid-West (Vorderer Westen, Tier 1 Hero)
+
+## Sector Envelope & Ground Truth
+- `bbox_world`: `[4250, 4950, -6950, -6480]`, `anchor_xz`: `[4540, -6660]`, 4 `.fsb` tiles (`408_386`, `408_387`, `409_386`, `409_387`).
+- Elevation: `anchor_y = 160.08 m`, rising from west (`~155 m` at Kirchweg / Wehlheider Platz) to east/south (`~178 m` at Goethe/Querallee ridge).
+- Matched GT buildings: 412 (180 LoD2 + 381 OSM inside bbox, 11 named landmarks).
+- Existing landmark superseded: `['kassel_wilhelmshoeher_allee_mid_west']`.
+
+## Visual & Architectural Summary (Aerial DOP20 + Street Refs)
+- **Wilhelmshöher Allee Tram Boulevard** cuts WSW-ENE across the northern half (`z ≈ -6698` at west to `-6649` at east), carrying dual tram tracks (FSB `tram_rails`) with granite-sett track beds (`RM_TrackBedSettDE`) and twin steel rails (`RM_TramRailDE`), dense curb-side linden/oak rows (native `tree_*_lod1.glb`), LED lamp masts, catenary masts with ceramic insulators, longitudinal contact wires and cross-boulevard span wires, and tram/bus stops at **Kirchweg**, **Rudolphsplatz**, and **Goethestraße**.
+- **Kirchweg median interchange**: two continuous sloped raised platforms (OSM `way/180750000/180750001`) aligned to `_z_allee(x)` with granite kerb skirts, tactile guidance strips, rotated 2-bay glass shelters, benches, NVV stop pylons, ticket machine, planter, stop masts & bin.
+- **Goethestraße tram corridor** (south of Kirchweg, curving SSE from x≈4480): cobble/sett track beds + twin rails, overhead catenary masts (6 m arms/contact wires/insulators), street trees, and raised Goethestraße stop platform (x 4894.6..4925.4, z -6904.0..-6901.0) with glass shelter, seating, NVV pylon, stop mast & bike rack.
+- **Gründerzeit blocks (Wilhelmshöher Allee 106–117, Wehlheider Platz / Einkaufsecke, Rudolphsplatz)**: warm ochre/cream stucco and red brick walls, weathered terracotta/brick-red clay tile roofs on ~70% of pitched blocks, medium blue-grey slate on ~30% + historic heroes; pale weathered light-grey gravel/bitumen membrane on flat commercial/institutional roofs; projecting 3-sided Erker stacks, stucco/sandstone eave cornices & string courses, pitched-roof dormers, burgundy Raffstore roller-shutter cassettes/slats, recessed window emitters, ~41 OSM-matched shopfronts with awnings and ONE shared `ShopSign_AtlasDE` texture per GLB.
+- **Adventskirche** (`way/290642912`, ctr `[4649.6, -6845.1]`): stone Gothic church with pointed-arch stained-glass lancets (leaded cobalt/ruby/amber/emerald glass `ShopSign_ChurchStainedGlassDE`, stone surrounds, mullions, spring transoms, tracery rosettes), 3D radial stained-glass rose window on the west gable, stepped buttresses, corner bell tower with louvered belfry openings, octagonal slate spire with lucarnes/pinnacles/cross, monumental west portal with timber double doors + bronze handles, iron gate piers & open wrought-iron gate leaves, 6 bronze heritage lanterns, railed churchyard with headstones.
+- **Fachgerichtszentrum** (`way/37770630`, ctr `[4841.3, -6883.2]`, 30-vertex footprint): 10 articulated flat-roofed wings & pavilions tracing the exact OSM polygon, two open light-well courtyards with cobble paving/benches/planters, monumental 6-column south portico with sandstone base/capital, entablature, shared-atlas FACHGERICHT fascia, steps, flagpoles, forecourt cobble apron, rooftop HVAC penthouses & antenna mast.
+- **Gesundheitszentrum & AWO-Pflegeheim** (`way/147975177`, `way/148894794`): modern medical center in NE with pale light-grey membrane flat roofs, ribbon windows, sandstone/grey trim, entrance canopy, cobble forecourts, benches, planters, bike racks & bins.
+- **Wehlheider Platz / Einkaufsecke** (`[4418,-6661]`): neighborhood plaza with two cobble slabs (main + west promenade), tactile guidance/warning strips, kiosk canopy, benches, planters, post box, bollards, bike racks, bin, NVV ticket machine, timetable board, bus shelter, trees & hedges.
+- **Residential courtyard fabric**: dense perimeter blocks filled with 228 native `tree_*_lod1.glb` instances, hedges, grounded garden sheds, and 2–4 bay cobble parking bays per block; zero blank rear walls.
+
+## Build Strategy (Cycle 3 — 6 Disjoint Sub-Block GLBs, Tier-1 <= 3.45 MiB each)
+1. `ks017_wehlheider_platz_nw` (`x < 4600, z > -6700`, 3.246 MiB): Wehlheider Platz + promenade + furniture, Einkaufsecke, NW blocks (priority deep facades, Erker/dormers/Raffstore), Kirchweg platforms, Allee north-side curb/masts/lamps/wires + cross-spans, north avenue trees, courtyard bay.
+2. `ks017_rudolphsplatz_sw` (`x < 4600, z <= -6700`, 3.438 MiB): SW blocks (deep facades, Erker/Raffstore), Allee south-side curb/masts/lamps/wires, south avenue trees, SW Goethestraße catenary + trees, courtyard bays.
+3. `ks017_allee_mitte_ne` (`4600 <= x < 4775, z > -6740`, 3.348 MiB): mid-boulevard Gründerzeit frontage with Erker/cornices/dormers/Raffstore, extended OSM shopfronts, school complex, full Allee corridor, trees.
+4. `ks017_gesundheitszentrum_ne` (`x >= 4775, z > -6740`, 3.393 MiB): Gesundheitszentrum + AWO-Pflegeheim, flat roofs with HVAC/skylights, forecourts, furniture, trees.
+5. `ks017_adventskirche_sw_se` (`4600 <= x < 4775, z <= -6740`, 3.243 MiB): **Adventskirche** bespoke stained-glass Gothic hero + gate/lanterns/churchyard, Rudolphsplatz stop furniture/signage/shelter, Goethestraße catenary + trees, courtyard bays.
+6. `ks017_fachgericht_se` (`x >= 4775, z <= -6740`, 3.430 MiB): **Fachgerichtszentrum** bespoke multi-wing courthouse + light-wells + portico/forecourt, Goethestraße stop platform/shelter/signage, Goethe catenary + trees, courtyard bays.
+
+All masks strictly disjoint (2×2 quadrants per sub-block, 24 masks total) clipped inside `[4250, 4950, -6950, -6480]`; 228 native `tree_*_lod1.glb` instances (0 baked trees); `0` road_hits, `0` levitation, `0` wheel_sink, `0` curb_wavy, `0` mask overlaps, `0` Baunatal overlaps, sacred THA 6/6 intact.
+
+## Cycle 4 Upgrades (Final State — 6 GLBs, 100% 512 px PBR, 234 entries)
+- **Full 512 px PBR textures on all 6 GLBs (incl. NW)**: compact furniture/prop/railing/window emitters freed ~0.2–0.4 MiB per GLB -> NW 27×512px, SW 27, NEM 26, GES 26, SEA 27, SEF 23; zero 384 px maps left. Sizes: 3.402 / 3.443 / 3.400 / 3.231 / 3.322 / 2.699 MiB.
+- **Two-tier 512×512 crisp sign atlases** (8× 512×64 cells each) using installed Noto Sans Bold (`_load_font` patch; mapkit's default fell back to 8 px bitmap font on this host). All shop/stop/FACHGERICHT names full-width legible.
+- **Flat roofs**: classification post-pitched-conversion; 18 institutional/commercial flat decks carry skylight strips + HVAC boxes (dark louvre bands) + stair/machine penthouses.
+- **Facades**: deep 3D recessed windows on ALL upper floors of deep primary facades; `deep_sides` on way/147975177, 148894794, 40631631, 39268025; secondary-face Erker stacks (`erker_extra`).
+- **Courtyards**: 3 weathered-stone garden sheds + 2–5 organic privet hedges per block, benches, cobble parking bays.
+- **Adventskirche**: 12 stepped Gothic sandstone buttresses (plinth, two shafts, sloped water-table caps, crocket finials), tower lower 3 floors × 4 faces recessed stained-glass lancets, churchyard paved paths, 12 varied headstones (slab/round/cross/obelisk).
+- **Audit**: PASS, 0 errors/warnings; 0 road_hits, 0 levitation, 0 wheel_sink, 0 curb_wavy, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6; 228 native trees; registration 234 entries.
+- **Cycle 5 focus**: near-field facade articulation (downspouts, plinth mouldings), Fachgericht wing skylights/parapet coping, larger hero sign cells, NW/SW courtyard cobble patches, churchyard perimeter wall/railing, remove stale `ks017_adventskirche_se.glb`.
+
+## Cycle 5 Upgrades (Final State — 6 GLBs, 100% 512 px PBR, 234 entries, 9.0/10)
+- **Near-field facades**: `add_plinth_moulding` (SandstoneTrim/StuccoCornice water-table band) + `add_downspout` (galvanized pipe, plinth shoe, eave hopper) wired onto deep/hero blocks and large generic blocks; secondary-face Erker bays via `erker_mode`.
+- **Fachgerichtszentrum**: all 10 wings now carry pale sandstone parapet coping + inner upstand, plinth moulding/downspout (except annex/mid wing), and 13 explicit clear-band skylight strips placed on true deck (`eave_y+0.14`) clear of `roof_box` plant; roof_box units grounded on deck.
+- **Courtyards**: 21 compact sculpted parked cars (428 verts each, 8-seg flush wheels, 0.004 m ground offset, direction-correct collision boxes) + 12 compact Parkscheinautomaten placed only on verified flat/off-asphalt spots; cobble patio slabs added in NW/SW and other cleared courtyards.
+- **Signage**: 512x512 two-tier atlases retained after proving 1024px gets capped by post-export compaction; Noto Bold at 93% cell height, 0.78 m fascias with frame rails + centered aspect-clamped plates; stop names pre-stretched 2.1x. Shopfront awnings now probed against GM_ASPHALT (prevents RedSteelDE road hits).
+- **Adventskirche**: north/east churchyard railings trimmed to clear NE asphalt edge (x<=4670.8); stale `ks017_adventskirche_se.glb` and manifest removed.
+- **Audit**: PASS, 0 errors/warnings; max size 3.373 MiB (SW); road_hits=0, levitation=0, wheel_sink=0, curb_wavy=0, mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6.

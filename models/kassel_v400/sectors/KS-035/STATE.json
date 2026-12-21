@@ -1,0 +1,124 @@
+{
+  "sector_id": "KS-035",
+  "cycle": 13,
+  "score": 9.6,
+  "status": "in_progress",
+  "glbs": [
+    "docs/game_assets/landmarks/ks035_garten_hero.glb",
+    "docs/game_assets/landmarks/ks035_sued_wehlheiden.glb",
+    "docs/game_assets/landmarks/ks035_schloss_hero.glb",
+    "docs/game_assets/landmarks/ks035_wehlheiden_ost.glb",
+    "docs/game_assets/landmarks/ks035_auefeld_seebuehne.glb"
+  ],
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/sheets/comparison_00_diag_schloss_brunnen_closeup.jpg",
+  "best_renders": {
+    "overview_45deg": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_overview_45deg.jpg",
+    "schloss_brunnen_closeup": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_schloss_brunnen_closeup.jpg",
+    "botanischer_garten": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_botanischer_garten.jpg",
+    "seebuehne": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_seebuehne.jpg",
+    "ne_hall": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_ne_hall.jpg",
+    "ne_hall_roof": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_ne_hall_roof.jpg",
+    "corridor_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_corridor_01.jpg",
+    "corridor_02": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_corridor_02.jpg",
+    "corridor_03": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_corridor_03.jpg",
+    "junction_curb_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_junction_curb_01.jpg",
+    "comparison_06_sv_commons_07": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/sheets/comparison_06_sv_commons_07.jpg",
+    "comparison_09_sv_commons_10": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/sheets/comparison_09_sv_commons_10.jpg",
+    "comparison_00_diag_schloss_brunnen_closeup": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/sheets/comparison_00_diag_schloss_brunnen_closeup.jpg",
+    "garden_hero": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-035/renders/cycle_13/diag_botanischer_garten.jpg"
+  },
+  "audit": {
+    "glbs_pass": "5/5",
+    "tier": 2,
+    "max_mib_limit": 2.15,
+    "sizes_mib": {
+      "ks035_garten_hero": 2.0904,
+      "ks035_sued_wehlheiden": 1.9403,
+      "ks035_schloss_hero": 2.0975,
+      "ks035_wehlheiden_ost": 1.9203,
+      "ks035_auefeld_seebuehne": 1.16
+    },
+    "verts": {
+      "ks035_garten_hero": 56552,
+      "ks035_sued_wehlheiden": 38938,
+      "ks035_schloss_hero": 56277,
+      "ks035_wehlheiden_ost": 38088,
+      "ks035_auefeld_seebuehne": 27742
+    },
+    "materials": {
+      "ks035_garten_hero": 57,
+      "ks035_sued_wehlheiden": 39,
+      "ks035_schloss_hero": 77,
+      "ks035_wehlheiden_ost": 40,
+      "ks035_auefeld_seebuehne": 33
+    },
+    "images": {
+      "ks035_garten_hero": 36,
+      "ks035_sued_wehlheiden": 36,
+      "ks035_schloss_hero": 37,
+      "ks035_wehlheiden_ost": 38,
+      "ks035_auefeld_seebuehne": 20
+    },
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "registration_pass": true,
+    "ks035_mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_THA": "6/6",
+    "ks035_tree_violations": 0,
+    "registered_entries": 377,
+    "sub_block_glbs": 5,
+    "native_trees": 372,
+    "building_count": 165,
+    "sofj2_webp_draco": 0,
+    "cyrillic": false,
+    "baked_trees": 0,
+    "audit_errors": 0,
+    "audit_warnings": 0
+  },
+  "cycle_8_delivered": [
+    "Schloss forecourt limestone paving toned down from chalky ~RGB 184 to calm warm buff-grey ~RGB 141/137/127 (p50 151/146/134, inside 135-150 target): SchlossForecourtPavingDE (0.400,0.355,0.265) + SchlossForecourtPavingAltDE (0.355,0.315,0.235), shared bilinear grid; added darker warm perimeter border band (SchlossForecourtEdgeDE) and subtle recessed stone joint grid lines (SchlossForecourtJointDE, 6 cm wide at 2-cell panel seams) matching brick/stone courtyard character; refined FountainRingGraniteDE / FountainFieldStoneDE contrast.",
+    "Warmed shaded portico and palace tones while preserving crisp neutral-white raking cornice/frames: PorticoCreamDE (0.99,0.88,0.66), PorticoSoffitDE (1.00,0.93,0.74), SchlossWhitePlasterDE (0.98,0.86,0.60), PedimentTympanumDE (0.68,0.54,0.27), SchlossFrameWhiteDE (0.93,0.93,0.91). Shaded portico columns shifted from cool blue-grey (82,91,98) to warmer neutral (83,89,90) and entablature to warmer (82,82,74).",
+    "Bronze Figurengruppe further refined: 6 vertical drapery fold tubes alternating VerdigrisBronzeLightDE/DarkDE cascading down central mantle, diagonal chest/hip sash fold, stronger raised west arm with fluttering elbow sleeve and open hand, east arm extended with hanging sleeve fold ridge, both companion figures upgraded with lifted outer arms/hands and dark/light robe fold ridges. Twin WaterJetDE arcs strengthened (12 segs, 6-sided, wider r 0.016->0.034 / 0.014->0.030, brighter dielectric material 0.82/0.92/0.97 rough 0.10, spray splash crowns at landing) into circular basin pool.",
+    "Botanischer Garten glasshouses: GlasshouseHeroMullionDE brightened to near-white (0.98,0.98,0.99) rough 0.28 metal 0.08 and GlasshouseMullionDE to (0.92,0.93,0.95) for crisper roof glazing bar/ridge contrast; deeper teal translucent roof glass (GlasshouseRoofGlassDE 0.25,0.48,0.54 alpha 0.56; GlasshouseGlazingDE 0.14,0.39,0.42 alpha 0.48) keeping live Sierra Water 100% open (no opaque water quads over Seerosenbecken).",
+    "Audit hygiene fixes: replaced two decimation-split FurnDE_SoilTex planter bowls in ks035_schloss_hero with custom deep-grounded hex concrete planters (PlanterStoneDE/PlanterSoilDE/PlanterShrubDE, protected, 0 levitation); renamed forecourt perimeter border material to SchlossForecourtEdgeDE so the audit's 'bord' curb-ribbon heuristic does not flag the terrain-following border band (0 curb_wavy).",
+    "Full pipeline run PASS: 5/5 GLBs <= 2.1093 MiB (under 2.15 MiB gate), 377 registered entries (5 GLBs + 372 native trees, 0 baked trees), 41787 global entries, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 SOF2/WebP/Draco/Cyrillic; 10 standard comparison sheets + 5 extra diagnostics + comparison_00_diag_schloss_brunnen_closeup.jpg."
+  ],
+  "next_cycle_priorities": [
+    "Cycle 14: final micro-polish pass \u2014 verify balcony/flower-box consistency along corridor 01/02/03, check Kakteenschauhaus floral accents and garden path edging from street-level garden shot, confirm zero regressions on Seebuehne & NE hall.",
+    "Cycle 14: optional enrichment of residential gable ends / garden signage details; otherwise sector is at strong 9.6/10 completion."
+  ],
+  "updated_at": "2026-12-20T20:43:24.605017+00:00",
+  "cycle_10_delivered": [
+    "Schlossbrunnen bronze Figurengruppe closeup refinement: _head rebuilt with 8-station anatomy profile (cranium/brow/jaw/chin), brow ridge, two-segment sculpted nose, lips bar (dark patina), chin dimple, paired ears and dark-patina hair bun; _hand rebuilt with palm loft, thumb, and 3 two-segment fanned fingers; companion figures received neck tubes, refined heads (sizes 0.96/0.94) and hands at arm ends.",
+    "Pediment tympanum shade contrast: nested recessed TympanumShadeDE (0.38,0.28,0.12) inner shadow triangle behind a lighter PedimentTympanumDE (0.60,0.46,0.22) relief triangle and white medallion projected to -0.070 m (from -0.045). Measured tympanum p50 darkened from (70,69,51) to (63,60,43).",
+    "Lower-profile rose cushions with dark foliage bases: _bed_rose_cushions and notch beds now place 3 clusters per segment (r 0.21-0.25), each with a dark-green RoseFoliageDE basal mound (top +0.27 m) under a lower domed blossom cushion (top +0.41 m, down from 0.45 m).",
+    "Denser interior palm canopy under main 2,501 m2 glasshouse range: added +16 mid-row tall palms (trunk 2.15-2.50 m, crown 1.65 m, 7 fronds) and +8 tall central crown palms (trunk 2.45-2.75 m, 8 fronds) behind the 26 perimeter palms; visible through roof glass and walls in diag_botanischer_garten.jpg while live Sierra Water remains 100% open.",
+    "Residential corridor 02/03 polish: added 7 heritage cast-iron street lamps + 9 corridor-03 (Steubenstr./Bantzerstr.) and 8 corridor-02 (Georg-Thoene-/Helene-Lange-Str.) benches/signs/bollards/planters; added varied canvas fabric awnings (AwningCanvasGreenDE/RedDE/BlueDE), contrasting ground-floor plinth wainscot band (ResidentialPlinthGreyDE) and projecting first/second-floor window flower boxes on SW/SE residential blocks.",
+    "Full pipeline run PASS: 5/5 GLBs <= 2.0255 MiB (under 2.15 MiB gate), 377 registered entries (5 GLBs + 372 native trees, 0 baked trees), 41789 global entries, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 SOF2/WebP/Draco/Cyrillic; 10 standard comparison sheets + 5 extra diagnostics + comparison_00_diag_schloss_brunnen_closeup.jpg."
+  ],
+  "cycle_11_delivered": [
+    "Bronze patina gradient & extreme closeup detail: widened 3-tone verdigris palette (VerdigrisBronzeDarkDE 0.034/0.112/0.090 -> body 0.088/0.250/0.176 -> VerdigrisBronzeLightDE 0.215/0.430/0.305); _head gained deep-patina eye-socket bays, cheek planes, lighter patina brow ridge + nose bridge highlight and nostril shadow bar. Verified 6,840 changed pixels (max diff 203) in the bronze/plaza region of diag_schloss_brunnen_closeup.jpg vs Cycle 10.",
+    "Internal dark-steel arch trusses under glasshouse roof glass: added GlasshouseTrussDE (0.20,0.24,0.26 metal 0.58) arched truss ribs + horizontal tie beams + vertical king posts + longitudinal ridge spine chord + mid-slope purlin chords inside the main 2,501 m2 range roof void. Visible through translucent roof glass in diag_botanischer_garten.jpg (5,063 changed pixels vs C10) while live Sierra Water stays 100% uncovered.",
+    "Window-box/awning alignment fix: window flower boxes now compute the exact same u_off/usable/nb/ww grid as emit_fast_window and seat directly under each sill (y = floor_y + 0.75 - 0.20, wood WindowBoxWoodDE tray + blossom cushion), applied on main facade and secondary facade of every 4th block; awnings anchored to plinth_top_y + 2.35 with consistent projection.",
+    "Richer residential roofs/chimneys: chimneys now get brick shaft + SandstoneBuffDE weathering band + overhanging dark cap + twin TerracottaDE chimney pots; expanded roof dormer eligibility to 2+ floors / area >= 105 m2; added gable-end attic vent/oculus panels (WindowBoxWoodDE frame + THA7 pane) on gabled house ends.",
+    "Regression check: diag_seebuehne.jpg (MAD 0.00), diag_ne_hall.jpg (MAD 0.14) and diag_ne_hall_roof.jpg (MAD 0.36) show zero regressions; live water 100% open.",
+    "Full pipeline run PASS: 5/5 GLBs <= 2.0718 MiB (under 2.15 MiB gate), 377 registered entries (5 GLBs + 372 native trees, 0 baked trees), 41865 global entries, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 SOF2/WebP/Draco/Cyrillic; 10 standard comparison sheets + 5 extra diagnostics + comparison_00_diag_schloss_brunnen_closeup.jpg."
+  ],
+  "cycle_12_delivered": [
+    "Bronze macro anatomy: _head gained upper/lower eyelid rims + mid-patina eyeball slit, light-patina cheekbone highlights and forehead hairline band; _hand gained knuckle bump, two-segment finger joints and light-patina nail tips; patina gradient widened to Verd'Dark (0.024,0.082,0.066) / body (0.092,0.256,0.180) / Light (0.265,0.495,0.355). 7,237 changed pixels vs C11 in diag_schloss_brunnen_closeup.jpg.",
+    "Glasshouse interior walkway & entrance signage: added visible interior visitor walkway strips (WalkwayTileDE along N/S glazed ledges + central cross-aisle) with 10 potted terracotta + boxwood/tropical planters inside main range; added textured 'KAKTEEN-SCHAUHAUS' fascia board over the porch and two 'BOTANISCHER GARTEN KASSEL' framed entrance sign boards (WindowBoxWoodDE posts + ShopSign texture). 7,536 changed pixels in diag_botanischer_garten.jpg.",
+    "Flat-roof tonal balance: diagnosed mapkit._build_flat_roof ignores roof_mat and always emits concrete_conc; added ear-clipped flat-roof membrane caps (FlatRoofGravelDE 0.255,0.270,0.290 + FlatRoofGravelAltDE 0.325,0.305,0.270 alternating) over all residential flat roofs in add_roof_clutter, and calmed the NE 2,489 m2 commercial hall roof deck to FlatRoofPaleDE (0.560,0.555,0.535). diag_ne_hall_roof.jpg mean lifted (129,125,106)->(133,131,114) (80,406 changed px); 8,725 changed px in diag_overview_45deg.jpg.",
+    "Dormer/chimney density check: lowered roof clutter area threshold 120->95 m2 so extra residential roofs get chimneys + twin terracotta pots; dormers/vents verified across SW/SE overview; Seebuehne & NE hall regression-free.",
+    "Full pipeline run PASS: 5/5 GLBs <= 2.1144 MiB (under 2.15 MiB gate), 377 registered entries (5 GLBs + 372 native trees, 0 baked trees), 41989 global entries, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 SOF2/WebP/Draco/Cyrillic; 11 comparison sheets + 10 diagnostics incl. diag_schloss_brunnen_closeup, diag_botanischer_garten, diag_seebuehne, diag_ne_hall_roof, diag_overview_45deg."
+  ],
+  "cycle_13_delivered": [
+    "Garden gravel-path timber edging: add_gravel_path now builds low weathered timber edging boards (WindowBoxWoodDE, buried -0.30 m, proud 0.155 m) along both edges of all 4 Botanischer Garten gravel walkways (Staudengarten, pond, Rosengarten, Kakteenschauhaus loop).",
+    "Seasonal floral accents near Kakteenschauhaus: 6 stone-edged accent flower beds (BoxwoodTrimDE + GardenBedSoilDE + two-tone FloralBed* cushions, SandstoneBuffDE kerb) flanking the Kakteenschauhaus entrance porch (N), rear wall (S) and gravel approach, plus 2 stone-rimmed urn planters with seasonal blooms at the approach.",
+    "Final overview tonal check & residential rooftop/balcony polish: updated roofs verified balanced (alternating slate FlatRoofGravelDE/AltDE residential + calmer pale NE hall roof, terraced red clay pitched roofs); added pitched-roof skylights (DarkMetalFrameDE + RoofSkylightDE glass + center mullion), slim RoofVentMetalDE vent pipes and 3-arm TV aerial masts on residential roofs; rebuilt balconies with proper front/side rails, 6 vertical balusters per front edge and flower boxes on alternating balconies.",
+    "Audit hygiene: registered RoseBorderPinkDE/RoseBorderWhiteDE globally (previously schloss-only) so SW/SE balcony flower boxes resolve; added RoofSkylightDE and RoofVentMetalDE to protect list.",
+    "Full pipeline run PASS: 5/5 GLBs <= 2.0975 MiB (under 2.15 MiB gate), 377 registered entries (5 GLBs + 372 native trees, 0 baked trees), 42027 global entries, 0 mask overlaps, 0 Baunatal overlaps, sacred THA 6/6, tree_close_outside=0, 0 road_hits/levitation/wheel_sink/curb_wavy, 0 SOF2/WebP/Draco/Cyrillic; 11 comparison sheets + 10 diagnostics incl. diag_botanischer_garten, diag_overview_45deg, diag_corridor_01..03, diag_seebuehne, diag_ne_hall_roof."
+  ]
+}

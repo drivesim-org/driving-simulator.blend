@@ -1,0 +1,102 @@
+{
+  "sector_id": "KS-070",
+  "name": "Nordshausen / Klosterkirche",
+  "district": "Nordshausen",
+  "tier": 3,
+  "cycle": 4,
+  "status": "in_progress",
+  "score": 8.9,
+  "audit_passed": true,
+  "glbs": [
+    {
+      "id": "ks070_west_forest_hill",
+      "name": "KS-070 West Habichtswald Forest Hillside",
+      "size_mib": 1.911,
+      "buildings": 35,
+      "trees": 300,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks070_northwest_village",
+      "name": "KS-070 North-West Felchenstrasse Village",
+      "size_mib": 1.983,
+      "buildings": 99,
+      "trees": 72,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks070_klosterkirche_core",
+      "name": "KS-070 Klosterkirche Nordshausen Village Core",
+      "size_mib": 2.147,
+      "buildings": 109,
+      "trees": 70,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks070_southwest_gaenseweide",
+      "name": "KS-070 South-West Gaenseweide / Dornlaenderweg",
+      "size_mib": 2.098,
+      "buildings": 142,
+      "trees": 74,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks070_southeast_korbacher",
+      "name": "KS-070 South-East Korbacher / Klosterkirche Stop",
+      "size_mib": 2.139,
+      "buildings": 146,
+      "trees": 74,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks070_east_hallenbad",
+      "name": "KS-070 East Hallenbad Sued / TSV Sports",
+      "size_mib": 2.179,
+      "buildings": 46,
+      "trees": 62,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    },
+    {
+      "id": "ks070_east_south",
+      "name": "KS-070 East South Tennis / Pflanzenhof",
+      "size_mib": 2.015,
+      "buildings": 84,
+      "trees": 66,
+      "road_hits": 0,
+      "levitation": 0,
+      "curb_wavy": 0,
+      "wheel_sink": 0
+    }
+  ],
+  "total_entries": 725,
+  "total_glbs": 7,
+  "total_buildings": 661,
+  "total_trees": 718,
+  "latest_audit": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-070/qa/audit_cycle_04.json",
+  "latest_critique": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-070/qa/critique_log.md",
+  "latest_overview_render": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-070/renders/cycle_04/diag_overview_45deg.jpg",
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-070/renders/cycle_04/sheets/comparison_05_sv_commons_01.jpg",
+  "builder": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-070/build/build_ks_070.py",
+  "cycle2_notes": "7 disjoint GLBs (1.83-2.145 MiB), 650 buildings (94% candidate coverage via lean terrain-conforming shells + bespoke Klosterkirche & Hallenbad Sued), bespoke Klosterkirche with deep Gothic windows/4 clocks/timber portal/lantern/churchyard stone walls/gates/paths/22 gravestones/2 notice boards, Hallenbad Sued blue glass band/skylights/canopy/HVAC, Feuerwehr 3 red framed GarageDoorSteelDE bays, Schwaelmer Haus Fachwerk, 18 mapped shopfronts/signs, Klosterkirche bus stop (pylons+shelter), 76 sidewalk/curb runs, 24 parked cars, 718 native trees, 71 lamps, 6 shelters. Audit 100% PASS; score 7.8.",
+  "cycle3_notes": "Cycle 3: 7 disjoint GLBs (2.032-2.198 MiB), 661 building shells incl. 26 block-seam continuations + bespoke Klosterkirche & Hallenbad Sued; 1,587 recessed-reveal windows + stone sills/lintels across 124 blds, 22 stacked residential balconies, 170 pitched-roof dormers (Dachgauben), 3 new PBR roof variants (AgedClay/Terracotta/WeatheredSlate); 98 sidewalk/curb runs (22 new junction connector ribbons); 15 flush RM_ZebraWhiteDE crosswalks (57 bars across all 7 blocks); 6 enriched NVV burgundy/glass shelters (curved roof, bench, vitrine, bin) + 12 pylons, 6 timetable boards, 6 waste bins; Hallenbad Sued lot expanded to 7 striped bays / 14 flush parked cars + 4 bike racks + parking meter + 2 info totems + 2 urban bollards; 3 new hero diagnostics (diag_klosterkirche/diag_hallenbad/diag_schwaelmer_haus) rendered & verified. Audit 100% PASS (0 errors, road_hits=0/lev=0/ws=0/wavy=0, mask_overlaps=0, baunatal_overlaps=0, sacred_THA=6/6); score 8.3.",
+  "total_vehicles": 70,
+  "cycle4_notes": "Cycle 4: 7 disjoint GLBs 1.911-2.179 MiB (W -287 KiB to 1.911), 661 building shells (109 kloster core incl. bespoke Klosterkirche, 46 EN incl. Hallenbad Sued); Klosterkirche re-textured to warm weathered Hessian sandstone w/ damp+moss plinth bands, triple-lancet Gothic tracery, 3-order portal archivolts + jamb colonnettes, 3 extra churchyard walks, iron-cross graves; Hallenbad 3 kerbed planted islands (granite edging/lawn/shrubs/Baumscheibe) + 3 native lindens + 3 lot lamps + 2 extra 2-bay strips = 18 lot cars (EN 23) + secondary facades w/ sandstone stringcourses + mullioned upper ribbon glazing; sector vehicles 25 -> 70 via 30 kerbside bays (all blocks populated); 30 dropped-kerb ramps + yellow tactile pads at all 15 zebras; 33 junction connectors (110 curb runs); 14 flower beds; world-meter roof UVs; 157 varied dormers; 24 balconies; 6 diag cameras + 10 sheets rendered & inspected; Audit 100% PASS (0 errors, road_hits=0/lev=0/wheel_sink=0/curb_wavy=0, mask_overlaps=0, baunatal=0, sacred_THA=6/6); score 8.9."
+}

@@ -1,0 +1,28 @@
+{
+  "sector_id": "KS-011",
+  "cycle": 6,
+  "status": "completed",
+  "score": 8.7,
+  "audit_passed": true,
+  "glbs": [
+    {"id": "ks011_riverfront_quay_west", "file": "landmarks/ks011_riverfront_quay_west.glb", "size_mib": 2.401, "tris": 24198, "buildings": 36},
+    {"id": "ks011_kirchplatz_nw", "file": "landmarks/ks011_kirchplatz_nw.glb", "size_mib": 2.345, "tris": 25203, "buildings": 41},
+    {"id": "ks011_unterneustadt_kirche", "file": "landmarks/ks011_unterneustadt_kirche.glb", "size_mib": 3.225, "tris": 35670, "buildings": 37},
+    {"id": "ks011_hafen_sued_ufer", "file": "landmarks/ks011_hafen_sued_ufer.glb", "size_mib": 2.473, "tris": 22723, "buildings": 30},
+    {"id": "ks011_schillstrasse_north", "file": "landmarks/ks011_schillstrasse_north.glb", "size_mib": 2.271, "tris": 23633, "buildings": 45},
+    {"id": "ks011_schillstrasse_south", "file": "landmarks/ks011_schillstrasse_south.glb", "size_mib": 2.880, "tris": 31237, "buildings": 35}
+  ],
+  "total_buildings_built": 224,
+  "total_buildings_gt": 224,
+  "native_trees": 207,
+  "total_entries": 213,
+  "supersedes": ["kassel_fulda_riverfront_unterneustadt", "kassel_unterneustadt_schillstrasse"],
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-011/renders/cycle_06/sheets/comparison_05_sv_commons_06.jpg",
+  "top_defects_for_next_cycle": [
+    "Close remaining thin ~1-1.5m bright-green strip on far right of sv_commons_07 (x 7654..7663, z -6978..-6983 behind north retaining wall) and tiny sliver at church north plinth (x~7635, z~-6973.5)",
+    "Replace near-white sunlit coping on north/south retaining curbs with weathered warm sandstone material (KircheSandstoneLightDE / lowered brightness) so coping reads natural limestone instead of stark white in sv_commons_07",
+    "Fill residual narrow triangular green fillets along diagonal Wallstrasse/Salztorstrasse road borders in sv_commons_02 (14.2% bottom green) and sv_commons_01 (7.5% bottom green) via fine diagonal triangle strip pavers",
+    "Increase contrast/size of East gable oculus/rose window by ~15% in sv_commons_06 so the carved ring and radial stone spokes read unmistakably at 25m",
+    "Verify diag_hafen_barge_close.jpg barge hull & cabin window rhythm plus check quay railing intersection near gangway"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "sector_id": "KS-083",
+  "name": "Industriepark West / Kraftwerk & Neue Mühle",
+  "tier": 3,
+  "cycle": 6,
+  "status": "completed",
+  "audit_passed": true,
+  "score": 9.5,
+  "glbs": [
+    "landmarks/ks083_kraftwerk_hero.glb",
+    "landmarks/ks083_neue_muehle_west.glb",
+    "landmarks/ks083_neue_muehle_ost.glb",
+    "landmarks/ks083_industriepark_nord.glb",
+    "landmarks/ks083_werkstatt_sued.glb",
+    "landmarks/ks083_metropark_sued.glb",
+    "landmarks/ks083_metro_nord.glb"
+  ],
+  "metrics": {
+    "ks083_kraftwerk_hero.glb": {
+      "size_mib": 1.4706,
+      "tris": 16450,
+      "verts": 32809,
+      "mats": 56,
+      "masks": 24,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    "ks083_neue_muehle_west.glb": {
+      "size_mib": 1.2547,
+      "tris": 13370,
+      "verts": 27431,
+      "mats": 31,
+      "masks": 26,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    "ks083_neue_muehle_ost.glb": {
+      "size_mib": 2.0673,
+      "tris": 27514,
+      "verts": 56191,
+      "mats": 51,
+      "masks": 48,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    "ks083_industriepark_nord.glb": {
+      "size_mib": 2.0747,
+      "tris": 24800,
+      "verts": 49618,
+      "mats": 66,
+      "masks": 20,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    "ks083_werkstatt_sued.glb": {
+      "size_mib": 1.9049,
+      "tris": 22066,
+      "verts": 44780,
+      "mats": 61,
+      "masks": 19,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    "ks083_metropark_sued.glb": {
+      "size_mib": 1.4907,
+      "tris": 16803,
+      "verts": 33202,
+      "mats": 54,
+      "masks": 18,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    },
+    "ks083_metro_nord.glb": {
+      "size_mib": 2.0164,
+      "tris": 24717,
+      "verts": 49029,
+      "mats": 55,
+      "masks": 31,
+      "road_hits": 0,
+      "levitation": 0,
+      "wheel_sink": 0,
+      "curb_wavy": 0
+    }
+  },
+  "registered_entries": 375,
+  "native_trees": 368,
+  "tree_species": {
+    "oak": 99,
+    "linden": 223,
+    "birch": 26,
+    "conifer": 20
+  },
+  "mask_overlaps": 0,
+  "baunatal_overlaps": 0,
+  "sacred_tha": "6/6",
+  "audit_json": "qa/audit_cycle_06.json",
+  "latest_render": "renders/cycle_06/diag_overview_45deg.jpg",
+  "latest_sheet": "renders/cycle_06/sheets/comparison_00_sv_commons_01.jpg",
+  "extra_diagnostics": [
+    "renders/cycle_06/diag_c6_metro_yard.jpg",
+    "renders/cycle_06/diag_c6_metro_yard_east.jpg",
+    "renders/cycle_06/diag_c6_metro_stalls.jpg",
+    "renders/cycle_06/diag_c6_metro_corral.jpg",
+    "renders/cycle_06/diag_c6_metropark_corral.jpg",
+    "renders/cycle_06/diag_c6_kraftwerk_roof.jpg",
+    "renders/cycle_06/diag_c6_kraftwerk_bay.jpg",
+    "renders/cycle_06/diag_c6_ind_nord_guardrail.jpg",
+    "renders/cycle_06/diag_c6_werkstatt_guardrail.jpg"
+  ],
+  "next_cycle_focus": [
+    "FSB map-tile GM_ASPHALT/GM_VERGE striping in METRO south yard remains an upstream terrain-data artifact (not GLB)",
+    "Optional extra parked cars / hydrants / utility cabinets in verified flat bays",
+    "Final overview polish if desired; all 7 GLBs <= 2.075 MiB with 0 errors/warnings"
+  ]
+}

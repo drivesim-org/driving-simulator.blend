@@ -1,0 +1,59 @@
+{
+  "sector_id": "KS-004",
+  "name": "Am Stern & Lutherturm",
+  "tier": 1,
+  "district": "Mitte",
+  "cycle": 5,
+  "score": 9.0,
+  "status": "in_progress",
+  "audit_passed": true,
+  "glbs": [
+    {"id": "ks004_west_hotels", "file": "ks004_west_hotels.glb", "size_mib": 2.666, "tris": 24950, "verts": 48999, "entries": 1},
+    {"id": "ks004_west_retail", "file": "ks004_west_retail.glb", "size_mib": 2.186, "tris": 16074, "verts": 31722, "entries": 1},
+    {"id": "ks004_lutherplatz_w", "file": "ks004_lutherplatz_w.glb", "size_mib": 2.649, "tris": 24302, "verts": 48050, "entries": 1},
+    {"id": "ks004_luther_hub", "file": "ks004_luther_hub.glb", "size_mib": 2.314, "tris": 21032, "verts": 41748, "entries": 1},
+    {"id": "ks004_behoerden_north", "file": "ks004_behoerden_north.glb", "size_mib": 2.397, "tris": 18722, "verts": 37148, "entries": 1},
+    {"id": "ks004_am_stern_hub", "file": "ks004_am_stern_hub.glb", "size_mib": 2.639, "tris": 24722, "verts": 48676, "entries": 1},
+    {"id": "ks004_sternhochhaus", "file": "ks004_sternhochhaus.glb", "size_mib": 3.440, "tris": 37300, "verts": 73883, "entries": 1},
+    {"id": "ks004_east_blocks", "file": "ks004_east_blocks.glb", "size_mib": 3.301, "tris": 34532, "verts": 68742, "entries": 1},
+    {"id": "ks004_artillerie_blocks", "file": "ks004_artillerie_blocks.glb", "size_mib": 2.911, "tris": 29390, "verts": 57810, "entries": 1},
+    {"id": "ks004_zeughaus_school", "file": "ks004_zeughaus_school.glb", "size_mib": 2.122, "tris": 19462, "verts": 38370, "entries": 1}
+  ],
+  "total_tris": 250486,
+  "total_entries": 166,
+  "native_trees": 156,
+  "audit": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "road_hits": 0,
+    "levitation_count": 0,
+    "wheel_sink_count": 0,
+    "curb_wavy_count": 0,
+    "mask_overlaps_count": 0,
+    "baunatal_redzone_overlaps_count": 0,
+    "sacred_tha_present": 6,
+    "cyrillic": false,
+    "max_glb_mib": 3.44
+  },
+  "renders_dir": "renders/cycle_05",
+  "latest_sheet": "renders/cycle_05/sheets/comparison_06_sv_commons_06.jpg",
+  "cycle_5_improvements": [
+    "Crisp real-TTF Latin Bold font patch + isolated ks004_c5 texture cache: all signs, plaques, StVO atlas, NVV pylons, posthorn/Leerung plates and glass-bank labels now render true readable text",
+    "Lutherkirche west portal fix: removed obstructing central buttress/lancet tri & replaced with corner buttresses only so the 3-ring stepped archivolt portal + tympanum is fully exposed; added gold gable crosses at both true nave gable apexes, slate roof ribs, 4 gabled nave dormers",
+    "Parkhaus Vaterland SE corner: projecting double-sided vertical BAECKEREI/KIOSK blade sign, 4.5m blue/white 'P' parking pylon sign, aligned south forecourt entry-lane barrier with 3D striped boom arm + EINFAHRT plate, 3D striped box-beam boom on east lane barrier",
+    "Traffic signals: all 9 cantilever arms recalibrated perpendicular to face (perp=0.00) over asphalt lanes; second overhead signal span gantry added across block-6 Am Stern east arm (13.0m span, >=5.95m road clearance)",
+    "Tram infrastructure: exposed point blades (4.4m tapered steel), cross-gauge tie rods, flat RM conduit strips + 7 grounded wayside switch actuator cabinets at real frog intersections",
+    "Compact grounded street furniture emitters (benches 632->148 tris, bollards 216->96, recycling 1996->250 tris) grounded at local min ground (-0.03m embed vs old -0.35m sinking) recovering 54,860 tris total and enabling 384px PBR textures across all 10 GLBs",
+    "Zeughaus ruin: added 15 upper-crown & inner courtyard ivy drapes (BotanicalLeaf cards) plus 3 angular chamfered rubble blocks per heap",
+    "Sternhochhaus: secondary eastern edge-8 podium bay with blue awning + CAFE AM STERN sign, STERN PASSAGE shared fascia signs, extra balcony spans on narrower edges 4/5"
+  ],
+  "next_cycle_targets": [
+    "Lutherkirche west portal: close-up frame still shows dark arch recess vs light tracery; add visible open iron double-door leaves set back in the voussoir recess + gabled portal gablet stone relief",
+    "Parkhaus Vaterland: replace flat green grass under forecourt queue with proper asphalt/paved forecourt apron flush to barrier & walls; deepen SE corner blade sign lettering scale & add entry/exit lane markings",
+    "Sternhochhaus east plaza: consolidate duplicate camera angle; add street-level pavilion/canopy detail and shopfront glazing on ground floor edge 8",
+    "Am Stern block 6 span: add visible illuminated signal lenses / hanging backplates contrast against bright sky and block-6 ground-floor shop signs on blank bastion wall",
+    "Optimize block-6/7 geometry budget to restore 384px minor PBR sets on blocks 0,2,3,5,6,7,8,9 (currently 256px minor)",
+    "Tram switch close-up: add painted yellow switch-point lever cover plates and frog wear marks for legibility at street level"
+  ]
+}

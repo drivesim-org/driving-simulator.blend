@@ -1,0 +1,56 @@
+{
+  "sector_id": "KS-002",
+  "cycle": 3,
+  "score": 7.7,
+  "status": "in_progress",
+  "glbs": [
+    "docs/game_assets/landmarks/ks002_staendehaus_west.glb",
+    "docs/game_assets/landmarks/ks002_nw_kurfuersten.glb",
+    "docs/game_assets/landmarks/ks002_scheidemannplatz_hub.glb",
+    "docs/game_assets/landmarks/ks002_sw_theater.glb",
+    "docs/game_assets/landmarks/ks002_lutherplatz_kirche.glb",
+    "docs/game_assets/landmarks/ks002_treppenstrasse_steps.glb"
+  ],
+  "latest_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/sheets/comparison_04_sv_commons_05.jpg",
+  "best_renders": {
+    "overview_45deg": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/diag_overview_45deg.jpg",
+    "treppenstrasse_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/sheets/comparison_04_sv_commons_05.jpg",
+    "scheidemannplatz_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/sheets/comparison_06_sv_commons_07.jpg",
+    "scheidemannplatz_halt2": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/sheets/comparison_09_sv_commons_10.jpg",
+    "staendeplatz_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/sheets/comparison_07_sv_commons_08.jpg",
+    "kurfurstenstrasse_sheet": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/sheets/comparison_00_sv_commons_01.jpg",
+    "corridor_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/diag_corridor_01.jpg",
+    "junction_curb_01": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-002/renders/cycle_03/diag_junction_curb_01.jpg"
+  },
+  "audit": {
+    "glbs_pass": "6/6",
+    "sizes_mib": {
+      "ks002_staendehaus_west": 2.598,
+      "ks002_nw_kurfuersten": 2.339,
+      "ks002_scheidemannplatz_hub": 3.268,
+      "ks002_sw_theater": 3.079,
+      "ks002_lutherplatz_kirche": 3.196,
+      "ks002_treppenstrasse_steps": 3.128
+    },
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "registration_pass": true,
+    "registered_entries": 43,
+    "registered_trees": 37,
+    "ks002_mask_overlaps": 0,
+    "global_mask_overlaps": 0,
+    "ks002_tree_violations": 0,
+    "tree_close_outside": 0,
+    "sacred_tha": "6/6"
+  },
+  "next_cycle_priorities": [
+    "Treppenstrasse: prune residual bright-green raw terrain islands between paving apron cells and Kammbauten base; make paving apron continuous (zero green gaps) and add kiosk/tram stop scale props at top shelf",
+    "Hub east plaza (sv_commons_07/10): brighten mid-ground building facades facing the platform (larger glazed shopfronts & bolder ground-floor signs), refine curved green verge near platform tip into gray paver curb",
+    "Staendeplatz / Raiffeisenhaus (sv_commons_08): darkest camera angle — add bright sandstone low storefront band & lamp points along Reiffeisen ground floor, plus window glow/reflection variation",
+    "Kurfuerstenstrasse (comparison_00/01): street-wall corner blocks need deeper window recess shadows and more colorful ground-floor retail awnings/signs at eye level",
+    "Lutherkirche spire/plaza: verify gablet visibility against sky in next close-up; add up to 10 more street trees along NW/SW blocks where flat verges remain, staying <=3.3 MiB budget"
+  ],
+  "updated_at": "2026-12-20T04:12:00+00:00"
+}

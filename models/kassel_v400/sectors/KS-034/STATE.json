@@ -1,0 +1,47 @@
+{
+  "sector_id": "KS-034",
+  "name": "Auestadion / Eissporthalle / Damaschke",
+  "tier": 2,
+  "district": "Südstadt",
+  "bbox_world": [5300.0, 6000.0, -5450.0, -4850.0],
+  "anchor_xz": [5650.0, -5150.0],
+  "latest_cycle": 9,
+  "status": "in_progress",
+  "audit_passed": true,
+  "score": 9.80,
+  "glbs": [
+    {"id": "ks034_auestadion_arena", "file": "landmarks/ks034_auestadion_arena.glb", "size_mib": 2.1096, "tris": 27138, "verts": 53118, "trees": 21},
+    {"id": "ks034_eissporthalle_hub", "file": "landmarks/ks034_eissporthalle_hub.glb", "size_mib": 2.1542, "tris": 22704, "verts": 44015, "trees": 20},
+    {"id": "ks034_auepark_north", "file": "landmarks/ks034_auepark_north.glb", "size_mib": 1.5002, "tris": 13740, "verts": 27105, "trees": 97},
+    {"id": "ks034_suedstadt_west_government", "file": "landmarks/ks034_suedstadt_west_government.glb", "size_mib": 1.6744, "tris": 16512, "verts": 32828, "trees": 23},
+    {"id": "ks034_damaschke_south", "file": "landmarks/ks034_damaschke_south.glb", "size_mib": 2.0631, "tris": 22374, "verts": 43791, "trees": 11},
+    {"id": "ks034_eiss_parking_lot", "file": "landmarks/ks034_eiss_parking_lot.glb", "size_mib": 1.8876, "tris": 19764, "verts": 40546, "trees": 18}
+  ],
+  "audit_metrics": {
+    "entries_registered": 193,
+    "native_trees_registered": 187,
+    "road_hits": 0,
+    "levitation": 0,
+    "wheel_sink": 0,
+    "curb_wavy": 0,
+    "mask_overlaps": 0,
+    "baunatal_overlaps": 0,
+    "sacred_tha": "6/6",
+    "tree_close_outside": 0,
+    "audit_errors": 0,
+    "audit_warnings": 0
+  },
+  "renders_dir": "/home/user/Projects/drivesim/driving-simulator.blend/models/kassel_v400/sectors/KS-034/renders/cycle_09",
+  "best_sheets": [
+    "renders/cycle_09/qa_contact_overview.jpg",
+    "renders/cycle_09/sheets/comparison_01_sv_commons_02.jpg",
+    "renders/cycle_09/sheets/comparison_04_sv_commons_05.jpg",
+    "renders/cycle_09/sheets/comparison_06_sv_commons_07.jpg",
+    "renders/cycle_09/sheets/comparison_09_sv_commons_10.jpg",
+    "renders/cycle_09/diag_c8_coach_lot_close.jpg",
+    "renders/cycle_09/diag_c8_damaschke_bays.jpg",
+    "renders/cycle_09/diag_c8_eiss_annex_roof.jpg",
+    "renders/cycle_09/diag_c8_vorplatz_led.jpg",
+    "renders/cycle_09/diag_c8_auepark_ebike.jpg"
+  ]
+}
