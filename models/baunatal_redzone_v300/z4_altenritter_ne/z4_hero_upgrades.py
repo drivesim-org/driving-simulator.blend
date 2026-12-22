@@ -2008,6 +2008,10 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
     KP = 1.099
     s_kb = 0.0
     kb_pit_ranges = [(-224.0, -220.2), (-213.5, -210.0)]
+    med_first_cap = None
+    med_last_cap = None
+    east_first_cap = None
+    east_last_cap = None
 
     for i in range(len(kb_slices) - 1):
         z0, xw_r0, xe_r0, xw0, xe0, med0 = kb_slices[i]
@@ -2036,16 +2040,20 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                 if not any(_hits_f32_asph(guard, ax_anc, az_anc, vx, vz) for vx, vz in v_chk):
                     hm_cb = 0.030
                     hm_cr = 0.044
-                    pL0_b, pL0_t = kb_v(m0_a, z0, -0.06), kb_v(m0_a, z0, hm_cb)
-                    pL1_b, pL1_t = kb_v(m1_a, z1, -0.06), kb_v(m1_a, z1, hm_cb)
-                    pR0_b, pR0_t = kb_v(m0_b, z0, -0.06), kb_v(m0_b, z0, hm_cb)
-                    pR1_b, pR1_t = kb_v(m1_b, z1, -0.06), kb_v(m1_b, z1, hm_cb)
+                    pL0_b, pL0_t = kb_v(m0_a, z0, -0.45), kb_v(m0_a, z0, hm_cb)
+                    pL1_b, pL1_t = kb_v(m1_a, z1, -0.45), kb_v(m1_a, z1, hm_cb)
+                    pR0_b, pR0_t = kb_v(m0_b, z0, -0.45), kb_v(m0_b, z0, hm_cb)
+                    pR1_b, pR1_t = kb_v(m1_b, z1, -0.45), kb_v(m1_b, z1, hm_cb)
                     pIL0, pIL1 = kb_v(m0_a + cb0, z0, hm_cr), kb_v(m1_a + cb1, z1, hm_cr)
                     pIR0, pIR1 = kb_v(m0_b - cb0, z0, hm_cr), kb_v(m1_b - cb1, z1, hm_cr)
 
-                    ab.add_quad(pL0_b, pL1_b, pL1_t, pL0_t, [(0, 0), (0.5, 0), (0.5, 0.18), (0, 0.18)], M["PH_GRANITE_CURB"])
+                    if med_first_cap is None:
+                        med_first_cap = (pL0_b, pR0_b, pR0_t, pIR0, pIL0, pL0_t)
+                    med_last_cap = (pL1_b, pR1_b, pR1_t, pIR1, pIL1, pL1_t)
+
+                    ab.add_quad(pL0_b, pL1_b, pL1_t, pL0_t, [(0, 0), (0.5, 0), (0.5, 0.48), (0, 0.48)], M["PH_GRANITE_CURB"])
                     ab.add_quad(pL1_t, pIL1, pIL0, pL0_t, [(u1_k, 0), (u1_k, 0.25), (u0_k, 0.25), (u0_k, 0)], M["PH_GRANITE_CURB"])
-                    ab.add_quad(pR1_b, pR0_b, pR0_t, pR1_t, [(0, 0), (0.5, 0), (0.5, 0.18), (0, 0.18)], M["PH_GRANITE_CURB"])
+                    ab.add_quad(pR1_b, pR0_b, pR0_t, pR1_t, [(0, 0), (0.5, 0), (0.5, 0.48), (0, 0.48)], M["PH_GRANITE_CURB"])
                     ab.add_quad(pIR1, pR1_t, pR0_t, pIR0, [(u1_k, 0.25), (u1_k, 0), (u0_k, 0), (u0_k, 0.25)], M["PH_GRANITE_CURB"])
                     wm_in = max(0.2, 0.5 * ((w0_m - 2 * cb0) + (w1_m - 2 * cb1)))
                     ab.add_quad(
@@ -2098,9 +2106,14 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                 ab.add_quad(kb_v(xe_r1_s, z1, -0.06, xe_r1_s), kb_v(xe1 + 0.10, z1, 0.012, xe_r1_s),
                             kb_v(xe0 + 0.10, z0, 0.012, xe_r0_s), kb_v(xe_r0_s, z0, -0.06, xe_r0_s),
                             [(0, 0.5), (0.2, 0.5), (0.2, 0), (0, 0)], M["PH_ASPH_APRON"])
-                ab.add_quad(kb_v(xe_r0_s, z0, -0.14, xe_r0_s), kb_v(xe_r1_s, z1, -0.14, xe_r1_s),
+                ab.add_quad(kb_v(xe_r0_s, z0, -0.45, xe_r0_s), kb_v(xe_r1_s, z1, -0.45, xe_r1_s),
                             kb_v(xe_r1_s, z1, 0.012, xe_r1_s), kb_v(xe_r0_s, z0, 0.012, xe_r0_s),
-                            [(0, 0), (0.5, 0), (0.5, 0.15), (0, 0.15)], M["PH_ASPH_APRON"])
+                            [(0, 0), (0.5, 0), (0.5, 0.46), (0, 0.46)], M["PH_ASPH_APRON"])
+                if east_first_cap is None:
+                    east_first_cap = (kb_v(xe_r0_s, z0, -0.45, xe_r0_s), kb_v(xe0 + 3.00 * KP, z0, -0.45, xe_r0_s),
+                                      kb_v(xe0 + 3.00 * KP, z0, 0.038, xe_r0_s), kb_v(xe_r0_s, z0, 0.014, xe_r0_s))
+                east_last_cap = (kb_v(xe_r1_s, z1, -0.45, xe_r1_s), kb_v(xe1 + 3.00 * KP, z1, -0.45, xe_r1_s),
+                                 kb_v(xe1 + 3.00 * KP, z1, 0.038, xe_r1_s), kb_v(xe_r1_s, z1, 0.014, xe_r1_s))
 
             add_kb_east_band(0.00, 0.28, 0.014, 0.018, M["PH_DARK_CURB"], uv_sc=1.0)
             add_kb_east_band(0.28, 0.46, 0.018, 0.050, M["PH_DARK_CURB"], uv_sc=1.0)
@@ -2148,7 +2161,8 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
                             ab.add_obox(wc_e, u_ew, out_ew, -seg_lw * 0.52, seg_lw * 0.52, -0.27, 0.27, -0.55, wall_h, M["PH_STONE_WALL"], uv=1.75)
                             ab.add_obox(wc_e, u_ew, out_ew, -seg_lw * 0.53, seg_lw * 0.53, -0.31, 0.31, wall_h, wall_h + 0.075, M["PH_GRANITE_CURB"], uv=1.4, skip_bottom=False)
                             # Authentic 8.5m open grassy cemetery park lawn right above stone wall (#89!)
-                            ab.add_obox(wc_e + out_ew * 5.2, u_ew, out_ew, -seg_lw * 0.52, seg_lw * 0.52, -5.0, 5.0, wall_h - 0.12, wall_h + 0.06, M["PH_CEMETERY_LAWN"], uv=3.6)
+                            # Extend bottom down to -0.60 m so the elevated cemetery terrace never floats above sloped terrain.
+                            ab.add_obox(wc_e + out_ew * 5.2, u_ew, out_ew, -seg_lw * 0.52, seg_lw * 0.52, -5.0, 5.0, -0.60, wall_h + 0.06, M["PH_CEMETERY_LAWN"], uv=3.6)
                             if mz_w > -216.5:
                                 la_hx, la_hy = zb.w2l_xy(ts, mx_w - u_ew.x * seg_lw * 0.48, mz_w + u_ew.y * seg_lw * 0.48)
                                 lb_hx, lb_hy = zb.w2l_xy(ts, mx_w + u_ew.x * seg_lw * 0.48, mz_w - u_ew.y * seg_lw * 0.48)
@@ -2223,9 +2237,9 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             ab.add_quad(kb_v(xw1 - 0.10, z1, 0.012, xw_r1_s, True), kb_v(xw_r1_s, z1, -0.06, xw_r1_s, True),
                         kb_v(xw_r0_s, z0, -0.06, xw_r0_s, True), kb_v(xw0 - 0.10, z0, 0.012, xw_r0_s, True),
                         [(0, 0.5), (0.2, 0.5), (0.2, 0), (0, 0)], M["PH_ASPH_APRON"])
-            ab.add_quad(kb_v(xw_r1_s, z1, -0.14, xw_r1_s, True), kb_v(xw_r0_s, z0, -0.14, xw_r0_s, True),
+            ab.add_quad(kb_v(xw_r1_s, z1, -0.45, xw_r1_s, True), kb_v(xw_r0_s, z0, -0.45, xw_r0_s, True),
                         kb_v(xw_r0_s, z0, 0.012, xw_r0_s, True), kb_v(xw_r1_s, z1, 0.012, xw_r1_s, True),
-                        [(0, 0), (0.5, 0), (0.5, 0.15), (0, 0.15)], M["PH_ASPH_APRON"])
+                        [(0, 0), (0.5, 0), (0.5, 0.46), (0, 0.46)], M["PH_ASPH_APRON"])
 
         if zm <= -234.0:
             # Raised Bus Stop Boarding Platform with crisp white Kasseler Sonderbord curb & weathered grey platform (#86!)
@@ -2236,6 +2250,22 @@ def upgrade_fea_and_kirchbaunaer_streetscape(ab, ts, mats, M, guard, collisions,
             # Flush dark granite sett Shell driveway drop-curb + grey block sidewalk (step_109_shot_1 right!)
             add_kb_west_band(0.00, 0.52, 0.014, 0.020, M["PH_DARK_CURB"], uv_sc=0.9)
             add_kb_west_band(0.52, 3.45, 0.022, 0.032, M["PH_PAVER_LIGHT"], uv_sc=1.35)
+
+    # Close north and south nose ends of the Kirchbaunaer median and east verge curb cleanly into terrain (-0.45 m)
+    if med_first_cap is not None:
+        pLb, pRb, pRt, pIR, pIL, pLt = med_first_cap
+        ab.add_quad(pRb, pLb, pLt, pRt, [(0, 0), (1.0, 0), (1.0, 0.48), (0, 0.48)], M["PH_GRANITE_CURB"])
+        ab.add_quad(pRt, pLt, pIL, pIR, [(0, 0), (1.0, 0), (0.8, 0.12), (0.2, 0.12)], M["PH_GRANITE_CURB"])
+    if med_last_cap is not None:
+        pLb, pRb, pRt, pIR, pIL, pLt = med_last_cap
+        ab.add_quad(pLb, pRb, pRt, pLt, [(0, 0), (1.0, 0), (1.0, 0.48), (0, 0.48)], M["PH_GRANITE_CURB"])
+        ab.add_quad(pLt, pRt, pIR, pIL, [(0, 0), (1.0, 0), (0.8, 0.12), (0.2, 0.12)], M["PH_GRANITE_CURB"])
+    if east_first_cap is not None:
+        eb0, eb1, et1, et0 = east_first_cap
+        ab.add_quad(eb1, eb0, et0, et1, [(0, 0), (1.0, 0), (1.0, 0.48), (0, 0.48)], M["PH_GRANITE_CURB"])
+    if east_last_cap is not None:
+        eb0, eb1, et1, et0 = east_last_cap
+        ab.add_quad(eb0, eb1, et1, et0, [(0, 0), (1.0, 0), (1.0, 0.48), (0, 0.48)], M["PH_GRANITE_CURB"])
 
     # --------------------------------------------------------------------------
     # 2D. FULLY PAVED P1 PARKING LOT & SHELL FORECOURT APRON (#93 -> 0.00m2 GRASS!)
