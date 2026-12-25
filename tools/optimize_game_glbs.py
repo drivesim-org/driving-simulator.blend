@@ -82,6 +82,7 @@ ASSETS = [
     ("bus_setra", "setra_s315nf/Setra_S315NF_1996.blend", "fleet"),
     ("tram_ngt6c", "duewag_ngt6c/DUEWAG_NGT6C_1996_Tram.blend", "fleet"),
     ("tram_n8c", "duewag_n8c/DUEWAG_N8C_1986_Tram.blend", "fleet"),
+    ("tram_trailer", "duewag_nb4_trailer/DUEWAG_NB4_1998_Trailer.blend", "fleet"),
     ("motorcycle_650", "generic_motorcycle/Generic_Road_Motorcycle_650.blend", "fleet"),
     ("tractor_fendt", "generic_tractor_trailer/Generic_Tractor_Trailer.blend", "fleet"),
     ("plane_c172", "generic_aircraft/Generic_Light_Aircraft.blend", "fleet"),
